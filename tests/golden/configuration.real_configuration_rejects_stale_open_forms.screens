@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 70x22 · keyboard
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 70x22 · keyboard
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 70x22 · keyboard
@@ -225,6 +225,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

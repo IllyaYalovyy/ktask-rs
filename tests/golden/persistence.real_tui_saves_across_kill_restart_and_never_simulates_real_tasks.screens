@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL ADD · 70x22 · keyboard
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RUN PREFLIGHT · 70x22 · keyboard
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
 │• #1 revision 2 saved            ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
@@ -87,6 +87,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
 │• #1 revision 2 saved            ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

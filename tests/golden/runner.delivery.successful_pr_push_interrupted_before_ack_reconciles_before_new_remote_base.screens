@@ -18,7 +18,7 @@
 │• Paused; useful work and        ││                                 │
 │  session retained               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED PR PATH · 70x22 · keyboard+mouse
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED PR PATH · 120x35 · keyboard+mouse
@@ -113,7 +113,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED PR PATH · 70x22 · keyboard+mouse
@@ -172,6 +172,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

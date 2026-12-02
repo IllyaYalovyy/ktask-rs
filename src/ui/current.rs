@@ -21,20 +21,32 @@ use ratatui::{
 
 /// Current Task commands in their default order. The bar can promote an intervention.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
-    let [first, second] = super::actions::task_completion_controls(app);
-    let mut controls = vec![
-        (run_label(app), Action::Run),
+    let manual = app
+        .current()
+        .is_some_and(|task| !task.definition().kind.runs_ai());
+    let done = ("D Mark done", Action::MarkDone);
+    let pause = ("p Pause", Action::Pause);
+    let has_forward = app.enabled(Action::Run) || app.enabled(Action::Answer);
+    let mut controls = vec![(run_label(app), Action::Run), ("w Answer", Action::Answer)];
+    controls.extend((!has_forward).then_some(pause));
+    controls.extend(manual.then_some(done));
+    controls.extend([
+        ("Enter Details", Action::Inspect),
+        (output_label(app), Action::Output),
+        ("End Follow", Action::Follow),
+        ("g Path", Action::Workflow),
+    ]);
+    // A queue waiting for the owner can still be paused, but its next action leads.
+    controls.extend(has_forward.then_some(pause));
+    controls.extend([
         ("X Decline", Action::DeclineDependency),
-        ("+ Raise and resume", Action::RaiseResume),
-        ("w Answer", Action::Answer),
-        ("p Pause", Action::Pause),
         ("v Approve", Action::Approve),
-        first,
-        second,
-        ("a Add", Action::Add),
-        (super::stop_after_label(app), Action::SetStopAfter),
         ("n Reject", Action::Reject),
         ("s Stop", Action::Stop),
+    ]);
+    controls.extend((!manual).then_some(done));
+    controls.extend([
+        (super::stop_after_label(app), Action::SetStopAfter),
         ("T Restart", Action::Restart),
         ("x Cancel", Action::CancelTask),
         ("R Supersede", Action::Supersede),
@@ -42,16 +54,11 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         ("e Edit", Action::Edit),
         ("b Break down", Action::Breakdown),
         ("u Readiness", Action::Readiness),
-        (output_label(app), Action::Output),
-        ("g Path", Action::Workflow),
-        ("End Follow", Action::Follow),
+        ("a Add", Action::Add),
         ("i Investigate", Action::Investigate),
         ("f Fix", Action::Fix),
         ("S Stats", Action::Stats),
-    ];
-    if app.follow {
-        controls.retain(|(_, action)| *action != Action::Follow);
-    }
+    ]);
     controls
 }
 

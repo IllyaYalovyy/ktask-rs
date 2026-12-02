@@ -522,9 +522,9 @@ impl Terminal {
                 && (key.as_bytes()[0].is_ascii_alphabetic() || matches!(key, "/" | "?" | "+")))
                 || matches!(key, "Enter" | "Esc" | "End")
         });
-        if has_shortcut && !screen.contains(&button) && screen.contains("[F8 More actions]") {
+        if has_shortcut && !screen.contains(&button) && screen.contains("[F8 More]") {
             if !screen.contains("╭ More actions ") {
-                self.click("F8 More actions")?;
+                self.click("F8 More")?;
                 screen = self.screen("More actions opens", |s| s.contains("╭ More actions "))?;
             }
             while !screen.contains(&button) {

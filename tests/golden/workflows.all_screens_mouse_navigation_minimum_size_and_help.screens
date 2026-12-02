@@ -26,7 +26,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE · 120x30 · mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Retry] [i Insert] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY · 120x30 · mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #138 Done     Instance isolation · case 138                     1 <t> $0.03││                                        │
 │  #139 Done     Queue pagination · case 139                       1 <t> $0.03││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#121 [C Copy to queue] [F8 More actions]
+#121 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG · 120x30 · mouse
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [F8 More actions]
+[e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ABOUT · 120x30 · mouse
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Esc Back] [l Events] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 0 Projects · 70x22 · mouse
@@ -173,7 +173,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[i Investigate] [F8 More actions]
+[i Investigate] [f Fix] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 1 Current · 70x22 · mouse
@@ -196,7 +196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 2 Queue · 70x22 · mouse
@@ -219,7 +219,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [r Retry] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 3 History · 70x22 · mouse
@@ -242,7 +242,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #130 Done     Failure recovery · case 130               1 <t> $0.03│
 │  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
-#121 [C Copy to queue] [F8 More actions]
+#121 [Enter Details] [C Copy to queue] [V Reviews] [S Stats] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 4 Config · 70x22 · mouse
@@ -265,7 +265,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [F8 More actions]
+[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 5 About · 70x22 · mouse
@@ -288,7 +288,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Esc Back] [l Events] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 120x30 · mouse
@@ -319,6 +319,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Esc Back] [l Events]│                                                                            │
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

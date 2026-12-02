@@ -18,7 +18,7 @@
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
@@ -29,19 +29,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ──────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                  │
-│  #2 [Enter Details]                                                │
-│  [a Add]                                                           │
+│› #1 [r Retry]                                                      │
+│  #2 [D Mark done]                                                  │
 │  #2 [B Stop after]                                                 │
 │  [i Insert]                                                        │
-│  #2 [e Edit]                                                       │
-│  #2 [m Move]                                                       │
-│  #2 [b Break down]                                                 │
 │  #2 [c Models]                                                     │
-│  #2 [x Cancel]                                                     │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 19               │
+│  #2 [b Break down]                                                 │
+│  #2 [R Supersede]                                                  │
+│  [/ Search]                                                        │
+│  [f Filter]                                                        │
+│  [o Import]                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 15               │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITING SELECTED TASK · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY RUNS CURRENT TASK · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU · 70x22 · keyboard+mouse
@@ -99,18 +99,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ──────────────────────────────────────────────────────╮
 │› #2 [D Mark done]                                                  │
-│  #2 [Enter Details]                                                │
-│  [a Add]                                                           │
 │  #2 [B Stop after]                                                 │
 │  [i Insert]                                                        │
-│  #2 [e Edit]                                                       │
-│  #2 [m Move]                                                       │
-│  #2 [b Break down]                                                 │
 │  #2 [c Models]                                                     │
-│  #2 [x Cancel]                                                     │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 19               │
+│  #2 [b Break down]                                                 │
+│  #2 [R Supersede]                                                  │
+│  [/ Search]                                                        │
+│  [f Filter]                                                        │
+│  [o Import]                                                        │
+│  [E Export]                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 14               │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PENDING QUEUE · 100x30 · keyboard+mouse
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        ││                            │
 │  #19  Pending  Queue pagination · case 19                          ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse
@@ -152,27 +152,50 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                                                │
-│  #2 [Enter Details]                                                                              │
-│  [a Add]                                                                                         │
-│  #2 [B Stop after]                                                                               │
+│› #2 [B Stop after]                                                                               │
 │  [i Insert]                                                                                      │
-│  #2 [e Edit]                                                                                     │
-│  #2 [m Move]                                                                                     │
-│  #2 [b Break down]                                                                               │
 │  #2 [c Models]                                                                                   │
-│  #2 [x Cancel]                                                                                   │
+│  #2 [b Break down]                                                                               │
 │  #2 [R Supersede]                                                                                │
+│  [/ Search]                                                                                      │
+│  [f Filter]                                                                                      │
 │  [o Import]                                                                                      │
 │  [E Export]                                                                                      │
-│  [f Filter]                                                                                      │
-│  [/ Search]                                                                                      │
 │  [S Stats]                                                                                       │
 │  [l Events]                                                                                      │
 │  [? Help]                                                                                        │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                             │
+│  [q Quit]                                                                                        │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ ↑↓ or scroll · Enter choose · Esc close   1–13 of 13                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [F8 More]
+Configuration applied · session only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETRY MOVES TO MORE ON RESIZE · 70x22 · keyboard+mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 120 · History 120
+ Queue · Next #2: Approve the queue interaction
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ More actions ──────────────────────────────────────────────────────╮
+│› #1 [r Retry]                                                      │
+│  #2 [D Mark done]                                                  │
+│  #2 [B Stop after]                                                 │
+│  [i Insert]                                                        │
+│  #2 [c Models]                                                     │
+│  #2 [b Break down]                                                 │
+│  #2 [R Supersede]                                                  │
+│  [/ Search]                                                        │
+│  [f Filter]                                                        │
+│  [o Import]                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 15               │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITING SELECTED TASK · 100x30 · keyboard+mouse
@@ -203,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        ││                            │
 │  #19  Pending  Queue pagination · case 19                          ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY RUNS CURRENT TASK · 100x30 · keyboard+mouse
@@ -234,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        ││                            │
 │  #19  Pending  Queue pagination · case 19                          ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU · 100x30 · keyboard+mouse
@@ -245,27 +268,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                                                │
-│  #2 [Enter Details]                                                                              │
-│  [a Add]                                                                                         │
-│  #2 [B Stop after]                                                                               │
-│  [i Insert]                                                                                      │
-│  #2 [e Edit]                                                                                     │
-│  #2 [m Move]                                                                                     │
-│  #2 [b Break down]                                                                               │
+│› [i Insert]                                                                                      │
 │  #2 [c Models]                                                                                   │
-│  #2 [x Cancel]                                                                                   │
+│  #2 [b Break down]                                                                               │
 │  #2 [R Supersede]                                                                                │
+│  [/ Search]                                                                                      │
+│  [f Filter]                                                                                      │
 │  [o Import]                                                                                      │
 │  [E Export]                                                                                      │
-│  [f Filter]                                                                                      │
-│  [/ Search]                                                                                      │
 │  [S Stats]                                                                                       │
 │  [l Events]                                                                                      │
 │  [? Help]                                                                                        │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                             │
+│  [q Quit]                                                                                        │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ ↑↓ or scroll · Enter choose · Esc close   1–12 of 12                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PENDING QUEUE · 120x30 · keyboard+mouse
@@ -296,7 +319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 120x30 · keyboard+mouse
@@ -307,27 +330,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                                                                    │
-│  #2 [Enter Details]                                                                                                  │
-│  [a Add]                                                                                                             │
-│  #2 [B Stop after]                                                                                                   │
-│  [i Insert]                                                                                                          │
-│  #2 [e Edit]                                                                                                         │
-│  #2 [m Move]                                                                                                         │
+│› #2 [c Models]                                                                                                       │
 │  #2 [b Break down]                                                                                                   │
-│  #2 [c Models]                                                                                                       │
-│  #2 [x Cancel]                                                                                                       │
 │  #2 [R Supersede]                                                                                                    │
+│  [/ Search]                                                                                                          │
+│  [f Filter]                                                                                                          │
 │  [o Import]                                                                                                          │
 │  [E Export]                                                                                                          │
-│  [f Filter]                                                                                                          │
-│  [/ Search]                                                                                                          │
 │  [S Stats]                                                                                                           │
 │  [l Events]                                                                                                          │
 │  [? Help]                                                                                                            │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                                                 │
+│  [q Quit]                                                                                                            │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│ ↑↓ or scroll · Enter choose · Esc close   1–11 of 11                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITING SELECTED TASK · 120x30 · keyboard+mouse
@@ -358,7 +381,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY RUNS CURRENT TASK · 120x30 · keyboard+mouse
@@ -389,7 +412,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU · 120x30 · keyboard+mouse
@@ -400,26 +423,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                                                                    │
-│  #2 [Enter Details]                                                                                                  │
-│  [a Add]                                                                                                             │
-│  #2 [B Stop after]                                                                                                   │
-│  [i Insert]                                                                                                          │
-│  #2 [e Edit]                                                                                                         │
-│  #2 [m Move]                                                                                                         │
-│  #2 [b Break down]                                                                                                   │
-│  #2 [c Models]                                                                                                       │
-│  #2 [x Cancel]                                                                                                       │
+│› #2 [b Break down]                                                                                                   │
 │  #2 [R Supersede]                                                                                                    │
+│  [/ Search]                                                                                                          │
+│  [f Filter]                                                                                                          │
 │  [o Import]                                                                                                          │
 │  [E Export]                                                                                                          │
-│  [f Filter]                                                                                                          │
-│  [/ Search]                                                                                                          │
 │  [S Stats]                                                                                                           │
 │  [l Events]                                                                                                          │
 │  [? Help]                                                                                                            │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 19                                                                 │
+│  [q Quit]                                                                                                            │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 10                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

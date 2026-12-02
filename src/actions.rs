@@ -224,8 +224,7 @@ impl App {
         let menu_was_open = self.action_menu.take().is_some();
         if action == Action::MoreActions {
             if !menu_was_open {
-                self.selection.clear();
-                self.action_menu = Some(crate::ui::actions::ActionMenu::open(self));
+                self.action_menu = crate::ui::actions::ActionMenu::open(self);
             }
             return;
         }

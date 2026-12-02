@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 revision 2 saved            ││Proof: result.txt contains verif…│
 │• #1 created: Current needs an   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LATER DRAFT SELECTED · 120x30 · keyboard+mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [a Add] #1 [r Run] [u Readiness] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 120x30 · keyboard+mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [u Readiness] [F8 │                                                                            │
+#1 [u Readiness] [r R│                                                                            │odels] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MODEL REPAIRED · 120x30 · keyboard+mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

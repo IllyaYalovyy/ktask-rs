@@ -30,7 +30,7 @@
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Done · 120x34 · keyboard
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#4 [u Readiness] [F8 More actions]
+#5 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #4 [r Run] [u Readiness] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Cancelled · 120x34 · keyboard
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#2 [C Copy to queue] [F8 More actions]
+#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · keyboard
@@ -135,7 +135,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#4 [u Readiness] [F8 More actions]
+#6 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #4 [r Run] [u Readiness] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Superseded · 120x34 · keyboard
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#3 [C Copy to queue] [F8 More actions]
+#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · keyboard
@@ -205,7 +205,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#4 [u Readiness] [F8 More actions]
+#7 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #4 [r Run] [u Readiness] [F8 More]
 Copied to the queue as #7
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Done · 120x34 · mouse
@@ -240,7 +240,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#5 [u Readiness] [F8 More actions]
+#5 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Cancelled · 120x34 · mouse
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#2 [C Copy to queue] [F8 More actions]
+#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · mouse
@@ -310,7 +310,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#5 [u Readiness] [F8 More actions]
+#6 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #5 [r Run] [u Readiness] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Superseded · 120x34 · mouse
@@ -345,7 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#3 [C Copy to queue] [F8 More actions]
+#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · mouse
@@ -380,6 +380,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#5 [u Readiness] [F8 More actions]
+#7 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #5 [r Run] [u Readiness] [F8 More]
 Copied to the queue as #7
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

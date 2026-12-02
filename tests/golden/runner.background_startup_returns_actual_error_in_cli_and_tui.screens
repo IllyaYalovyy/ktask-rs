@@ -18,7 +18,7 @@
 │  identity is not configured for…││Proof: result.txt contains verif…│
 │• #1 created: Commit identity is ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 command conflict: Git commit identity is not configured for this proj…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP ERROR · 120x30 · mouse
@@ -49,6 +49,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 command conflict: Git commit identity is not configured for this project; run git config user.name 'Your Name' && git c…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

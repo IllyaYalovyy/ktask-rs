@@ -32,7 +32,7 @@
 │  Why: command confl│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
 │• Workflow · Remedia│                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [r Retry] [F8 More╰────────────────────────────────────────────────────────────────────────────╯
+#1 [r Retry] [Enter D╰────────────────────────────────────────────────────────────────────────────╯[c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse
@@ -69,6 +69,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

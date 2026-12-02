@@ -293,9 +293,8 @@ fn assert_raise_leads(screen: &str, rows: u16) {
         .lines()
         .nth(usize::from(rows - 3))
         .unwrap_or_default();
-    assert_eq!(
-        bar.trim_end(),
-        "#1 [+ Raise and resume] [F8 More actions]",
+    assert!(
+        bar.starts_with("#1 [+ Raise and resume] [Enter Details]"),
         "{screen}"
     );
 }
@@ -322,11 +321,8 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             crate::support::record("resource-pause", mouse, &paused);
             f.supervisor_stopped()?;
 
-            if mouse {
-                t.click_action("r Resume")?;
-            } else {
-                t.send("r")?;
-            }
+            // The direct shortcut still explains why an unchanged resume is refused.
+            t.send("r")?;
             let refused = t.screen("plain resume refused", |s| {
                 s.contains("Resume refused") && s.contains("New value")
             })?;
@@ -339,7 +335,11 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             t.screen("refusal closed", |s| !s.contains("New value"))?;
             press(&mut t, mouse, "2 Queue", "2")?;
             let queued = t.screen("queued resource pause", |s| s.contains("Queue · 1 shown"))?;
-            assert_raise_leads(&queued, rows);
+            let bar = queued.lines().nth(usize::from(rows - 3)).unwrap();
+            assert!(
+                bar.starts_with("#1 [Enter Details]") && bar.contains("[+ Raise and resume]"),
+                "{queued}"
+            );
             crate::support::record("resource-pause-queue", mouse, &queued);
             press(&mut t, mouse, "+ Raise and resume", "+")?;
             let dialog = t.screen("raise dialog", |s| {
@@ -1142,11 +1142,8 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             assert_raise_leads(&paused, rows);
             crate::support::record("storage-pause", mouse, &paused);
 
-            if mouse {
-                t.click_action("r Resume")?;
-            } else {
-                t.send("r")?;
-            }
+            // The direct shortcut still explains why an unchanged resume is refused.
+            t.send("r")?;
             let refused = t.screen("plain resume refused", |s| {
                 s.contains("Resume refused") && s.contains("New value")
             })?;

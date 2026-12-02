@@ -38,7 +38,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SHARED STORAGE CEILING · 105x32 · keyboard+mouse
@@ -71,6 +71,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

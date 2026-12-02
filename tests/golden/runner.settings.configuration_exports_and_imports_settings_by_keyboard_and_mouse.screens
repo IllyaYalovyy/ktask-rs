@@ -18,7 +18,7 @@
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 70x22 · keyboard+mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 70x22 · keyboard+mouse
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 70x22 · keyboard+mouse
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG · 120x36 · keyboard+mouse
@@ -285,7 +285,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 120x36 · keyboard+mouse
@@ -322,7 +322,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 120x36 · keyboard+mouse
@@ -359,7 +359,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
@@ -396,7 +396,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
@@ -433,7 +433,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 120x36 · keyboard+mouse
@@ -470,7 +470,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 120x36 · keyboard+mouse
@@ -507,7 +507,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW END · 120x36 · keyboard+mouse
@@ -544,7 +544,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORTED · 120x36 · keyboard+mouse
@@ -581,7 +581,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 120x36 · keyboard+mouse
@@ -618,7 +618,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 120x36 · keyboard+mouse
@@ -655,6 +655,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -24,7 +24,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#111 [r Recheck] [X Decline] [F8 More actions]
+#111 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
 ╰──────────│                                                                            │──────────╯
-#111 [r Rec│                                                                            │
+#111 [r Rec│                                                                            │] [F8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency config · 100x28 · keyboard+mouse
@@ -82,7 +82,7 @@ Dependency setup required · r Recheck                                          
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-#111 [r Recheck] [F8 More actions]
+[Enter Edit] #111 [r Recheck] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY QUEUE · 100x28 · keyboard+mouse
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #126 Pending          Dependency fixture 126                      ││Remediation: unconfigured / │
 │  #127 Pending          Dependency fixture 127                      ││none                        │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#111 [r Recheck] [F8 More actions]
+#111 [Enter Details] [s Stop] [D Mark done] [B Stop after] [a Add] [r Recheck] [i Insert] [F8 More]
 Dependency not verified · u Readiness shows the observed result
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY HISTORY · 100x28 · keyboard+mouse
@@ -140,6 +140,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #95  Done     Dependency fixture 95 <date> 0 <t> -           ││                                 │
 │  #94  Done     Dependency fixture 94 <date> 0 <t> -           ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#110 [C Copy to queue] [F8 More actions]
+#110 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [? Help] [F8 More]
 Dependency not verified · u Readiness shows the observed result
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

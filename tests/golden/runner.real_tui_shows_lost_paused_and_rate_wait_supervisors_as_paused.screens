@@ -28,7 +28,7 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Queue · 110x32 · keyboard
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused History · 110x32 · keyboard
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
-[/ Search] [F8 More actions]
+[/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Config · 110x32 · keyboard
@@ -127,7 +127,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused About · 110x32 · keyboard
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Esc Back] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED paused · 110x32 · keyboard
@@ -193,7 +193,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE WAIT · 110x32 · keyboard
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOST waiting · 110x32 · keyboard
@@ -259,7 +259,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Queue · 110x32 · keyboard
@@ -292,7 +292,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting History · 110x32 · keyboard
@@ -325,7 +325,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
-[/ Search] [F8 More actions]
+[/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Config · 110x32 · keyboard
@@ -358,7 +358,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting About · 110x32 · keyboard
@@ -391,7 +391,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Esc Back] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT SUPERVISOR MISSING · 110x32 · mouse
@@ -424,7 +424,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED waiting · 110x32 · mouse
@@ -457,6 +457,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

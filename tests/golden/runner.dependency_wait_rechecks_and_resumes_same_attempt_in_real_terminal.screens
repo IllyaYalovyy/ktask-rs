@@ -24,7 +24,7 @@
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Resume dependency in Current      ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [X Decline] [s Stop] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live wait · 70x22 · keyboard+mouse
@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• executable                     ││                                 │
 │  missing-runtime-tool 1.2.3:…   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency setup details · 100x28 · keyboard+mouse
@@ -76,7 +76,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current │                                                                            │          │
 │• #1 creat│[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
 ╰──────────│                                                                            │──────────╯
-#1 [r Reche│                                                                            │
+#1 [r Reche│                                                                            │ More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live paused · 100x28 · keyboard+mouse
@@ -105,7 +105,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  execution: fixture tool: command not found    ││                                                │
 │• Workflow · Implement · repair round 0/10      ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Dependency wait cleared · r continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency admission wait · 100x28 · keyboard+mouse
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  version 1.2.3. The fixture acceptance…        ││                                                │
 │• executable missing-runtime-tool required for  ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
 Dependency not verified · u Readiness shows the observed result
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live complete · 100x28 · keyboard+mouse
@@ -163,6 +163,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

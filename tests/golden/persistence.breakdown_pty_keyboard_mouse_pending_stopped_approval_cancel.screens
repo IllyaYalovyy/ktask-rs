@@ -18,7 +18,7 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=false approval=Automatic cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││Proof: Survives restart          │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=false approval=ReviewRequired cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED #2 · 70x22 · keyboard+mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [v Approve] [F8 More actions]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=false approval=ReviewRequired cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED #2 · 70x22 · keyboard+mouse
@@ -179,7 +179,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││Proof: Survives restart          │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=true approval=Automatic cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED #3 · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=true approval=Automatic cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED #3 · 70x22 · keyboard+mouse
@@ -271,7 +271,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  starts fresh                   ││Proof: Survives restart          │
 │• Failed check with review       ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=true approval=ReviewRequired cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -294,7 +294,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED #4 · 70x22 · keyboard+mouse
@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [v Approve] [F8 More actions]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=true approval=ReviewRequired cancel=true PROPOSAL · 70x22 · keyboard+mouse
@@ -340,7 +340,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED #4 · 70x22 · keyboard+mouse
@@ -363,6 +363,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  starts fresh                   ││Proof: Survives restart          │
 │• Failed check with review       ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

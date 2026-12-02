@@ -26,7 +26,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ATTEMPT STOPPED · 100x30 · keyboard
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE FORM · 100x30 · mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER MARK DONE · 100x30 · mouse
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE IN HISTORY · 100x30 · mouse
@@ -150,6 +150,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││none                             │
 │                                                               ││Remediation: codex/remediation / │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

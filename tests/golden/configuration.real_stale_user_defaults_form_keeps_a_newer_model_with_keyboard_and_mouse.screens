@@ -66,7 +66,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults changed elsewhere · 100x70 · keyboard+mouse
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE USER DEFAULTS · 100x70 · keyboard+mouse
@@ -350,7 +350,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
@@ -421,7 +421,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED USER DEFAULTS · 100x70 · keyboard+mouse
@@ -492,7 +492,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
@@ -563,6 +563,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

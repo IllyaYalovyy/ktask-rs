@@ -28,7 +28,7 @@
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │                                                                            │             │
 │            │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │             │
 ╰────────────│                                                                            │─────────────╯
-#1 [+ Raise a│                                                                            │
+#1 [+ Raise a│                                                                            │e] [F8 More]
 Pause request╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 120x42 · mouse
@@ -147,6 +147,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

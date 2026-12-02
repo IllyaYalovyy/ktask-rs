@@ -26,7 +26,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR RUNNING · 70x22 · keyboard+mouse
@@ -49,7 +49,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow · Validate · repair   ││                                 │
 │  round 0/10                     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR PAUSED · 100x30 · keyboard+mouse
@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor started                            ││                                                │
 │• Current task attempt recorded                 ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR RESUMED · 100x30 · keyboard+mouse
@@ -111,6 +111,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

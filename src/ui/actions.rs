@@ -1,11 +1,11 @@
 //! The main action bar and its overflow menu share the same eligible commands.
 use super::{
-    ACCENT, BG, MUTED, PANEL, TEXT, button_layout, buttons, current, panel, run_label,
-    stop_after_label,
+    ACCENT, BG, MUTED, PANEL, TEXT, current, panel, run_label, stop_after_label, text::width,
 };
 use crate::{
     app::{Action, App, View as ScreenView},
     application::situation::Situation,
+    presentation::Status,
 };
 use ratatui::{
     Frame,
@@ -23,49 +23,120 @@ struct Control {
 }
 
 impl Control {
+    fn button(self) -> String {
+        format!("[{}]", self.label)
+    }
+
     fn text(self) -> String {
         match self.task {
-            Some(id) => format!("#{id} [{}]", self.label),
-            None => format!("[{}]", self.label),
+            Some(id) => format!("#{id} {}", self.button()),
+            None => self.button(),
         }
     }
 }
 
-fn available(app: &App) -> (Control, Option<Control>, Vec<Control>) {
+const MORE: Control = Control {
+    label: "F8 More",
+    action: Action::MoreActions,
+    task: None,
+};
+const COPY: Control = Control {
+    label: "Copy",
+    action: Action::Copy,
+    task: None,
+};
+
+fn project_navigation(app: &App) -> Vec<Control> {
+    if app.view != ScreenView::Projects || app.hub.rows.len() <= 1 {
+        return Vec::new();
+    }
+    [
+        ("↑ Select", Action::BrowseProjects(KeyCode::Up)),
+        ("↓ Select", Action::BrowseProjects(KeyCode::Down)),
+    ]
+    .into_iter()
+    .map(|(label, action)| Control {
+        label,
+        action,
+        task: None,
+    })
+    .collect()
+}
+
+fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
     use Action::*;
-    let [first, second] = task_completion_controls(app);
-    let mut commands = match app.view {
-        ScreenView::Current => current::controls(app),
-        ScreenView::Queue => vec![
-            (run_label(app), Run),
-            ("p Pause", Pause),
-            ("v Approve", Approve),
-            first,
-            second,
-            ("a Add", Add),
-            (stop_after_label(app), SetStopAfter),
-            ("i Insert", Insert),
-            ("e Edit", Edit),
+    let details = ("Enter Details", Inspect);
+    let edit = ("e Edit", Edit);
+    let stop = ("s Stop", Stop);
+    let selected = app.selected_task();
+    let mut commands = if offered(app, Approve) {
+        vec![("v Approve", Approve), ("n Reject", Reject), edit, details]
+    } else if selected.is_some_and(|task| task.status() == Status::Running) {
+        vec![details, stop]
+    } else {
+        vec![
+            details,
+            edit,
             ("m Move", Move),
-            ("b Break down", Breakdown),
-            ("n Reject", Reject),
-            ("c Models", Models),
-            ("s Stop", Stop),
-            ("T Restart", Restart),
             ("x Cancel", CancelTask),
-            ("R Supersede", Supersede),
-            ("o Import", Import),
-            ("E Export", Export),
-            ("f Filter", Filter),
-            ("/ Search", Search),
-            ("Esc Clear", Clear),
-            ("S Stats", Stats),
-            ("w Review queue", QueueReview),
-        ],
+            stop,
+        ]
+    };
+    commands.push(("a Add", Add));
+    if raise_is_preferred(app) {
+        commands.push(("+ Raise and resume", RaiseResume));
+        if app.launch_storage_pause.is_some() {
+            commands.push((run_label(app), Run));
+        }
+    } else {
+        commands.push((run_label(app), Run));
+    }
+    if shows_readiness(app) {
+        commands.push(("u Readiness", Readiness));
+    }
+    commands.extend([
+        ("D Mark done", MarkDone),
+        (stop_after_label(app), SetStopAfter),
+        ("i Insert", Insert),
+        ("c Models", Models),
+        ("b Break down", Breakdown),
+        ("T Restart", Restart),
+        ("R Supersede", Supersede),
+        ("/ Search", Search),
+        ("f Filter", Filter),
+        ("Esc Clear", Clear),
+        ("o Import", Import),
+        ("E Export", Export),
+        ("S Stats", Stats),
+        ("w Review queue", QueueReview),
+    ]);
+    commands
+}
+
+fn available(app: &App) -> Vec<Control> {
+    use Action::*;
+    let mut commands = match app.view {
+        ScreenView::Current => {
+            let mut commands = current::controls(app);
+            if raise_is_preferred(app) {
+                let launch_wait = app.launch_storage_pause.is_some();
+                commands.retain(|&(_, action)| action != Run && (launch_wait || action != Pause));
+                commands.insert(0, ("+ Raise and resume", RaiseResume));
+                // Launch storage can become available from ordinary cleanup or an external
+                // limit change. Run rechecks that capacity without raising the limit.
+                if launch_wait {
+                    commands.push((run_label(app), Run));
+                }
+            } else if shows_readiness(app) {
+                commands.retain(|&(_, action)| action != Readiness);
+                commands.insert(0, ("u Readiness", Readiness));
+            }
+            commands
+        }
+        ScreenView::Queue => queue_controls(app),
         ScreenView::History => vec![
-            ("p Pause", Pause),
-            ("C Copy to queue", CopyToQueue),
             ("Enter Details", Inspect),
+            ("C Copy to queue", CopyToQueue),
             ("V Reviews", InspectSection(4)),
             ("F Failures", InspectSection(5)),
             ("/ Search", Search),
@@ -76,38 +147,29 @@ fn available(app: &App) -> (Control, Option<Control>, Vec<Control>) {
         ],
         ScreenView::Config => {
             let mut commands = app.backend.config_controls();
-            if !app.configuration.rows.is_empty() {
-                commands.retain(|&(_, action)| action != Back);
-                let after_recheck =
-                    usize::from(commands.first().is_some_and(|&(_, action)| action == Run));
-                commands.insert(after_recheck, ("Esc Back", Back));
+            if app.configuration.selected().is_some() {
+                commands.insert(0, ("Enter Edit", ConfigOpen));
             }
-            commands.insert(0, ("p Pause", Pause));
             commands
         }
-        ScreenView::About => vec![("p Pause", Pause), ("Esc Back", Back)],
+        ScreenView::About => vec![("Esc Back", Back)],
         ScreenView::Projects => app.project_controls(),
     };
-    if matches!(app.view, ScreenView::Current | ScreenView::Queue)
-        && let Some(primary) = execution_priority(app)
-    {
-        commands.retain(|&(_, action)| action != primary.1);
-        commands.insert(0, primary);
-    }
+    commands.push(("d Discussion", Discussion));
     if app.view != ScreenView::Projects {
         commands.push(("l Events", Events));
     }
-    commands.push(("d Discussion", Discussion));
     commands.extend([("? Help", Help), ("q Quit", Quit)]);
-    let mut controls = commands
+    commands
         .into_iter()
         .filter(|&(_, action)| offered(app, action))
         .map(|(label, action)| {
             let task = match action {
-                Run | Answer | Pause | RaiseResume | Readiness | Output | Follow => app.current(),
+                Run | Answer | Pause | RaiseResume | Readiness | Output | Follow
+                | DeclineDependency => app.current(),
                 Approve | Reject | MarkDone | SetStopAfter | CancelTask | Supersede | Models
                 | Edit | Move | Breakdown | Discussion | Inspect | InspectSection(_)
-                | CopyToQueue | Stop | Restart => app.target(action),
+                | CopyToQueue | Stop | Restart | Workflow => app.target(action),
                 _ => None,
             };
             Control {
@@ -115,32 +177,13 @@ fn available(app: &App) -> (Control, Option<Control>, Vec<Control>) {
                 action,
                 task: task.map(|t| t.id),
             }
-        });
-    let primary = controls.next().expect("Help and Quit are always available");
-    let mut overflow: Vec<_> = controls.collect();
-    let decline = overflow
-        .iter()
-        .position(|control| control.action == DeclineDependency)
-        .map(|position| overflow.remove(position));
-    (primary, decline, overflow)
+        })
+        .collect()
 }
 
-pub(super) fn task_completion_controls(app: &App) -> [(&'static str, Action); 2] {
-    let done = ("D Mark done", Action::MarkDone);
-    let details = ("Enter Details", Action::Inspect);
-    if app
-        .target(Action::MarkDone)
-        .is_some_and(|task| !task.definition().kind.runs_ai())
-    {
-        [done, details]
-    } else {
-        [details, done]
-    }
-}
-
-/// Prioritize the action that can make progress when execution needs intervention.
-fn execution_priority(app: &App) -> Option<(&'static str, Action)> {
-    if app.enabled(Action::RaiseResume)
+/// A repeat or a launch reserve can be resolved by raising the limit.
+fn raise_is_preferred(app: &App) -> bool {
+    app.enabled(Action::RaiseResume)
         && app.current().is_some_and(|task| {
             match app
                 .launch_storage_pause
@@ -155,17 +198,16 @@ fn execution_priority(app: &App) -> Option<(&'static str, Action)> {
                     .is_some_and(|pause| pause.repeats() && pause.proposal.is_some()),
             }
         })
-    {
-        return Some(("+ Raise and resume", Action::RaiseResume));
-    }
-    (app.needs_initial_setup()
+}
+
+fn shows_readiness(app: &App) -> bool {
+    app.needs_initial_setup()
         || matches!(app.current_situation, Some(Situation::Setup(_)))
         || app.current().is_some()
             && app
                 .readiness
                 .as_ref()
-                .is_some_and(|report| report.refresh_failed))
-    .then_some(("u Readiness", Action::Readiness))
+                .is_some_and(|report| report.refresh_failed)
 }
 
 /// Keep shortcuts' refusal messages, but omit commands that cannot act on this screen.
@@ -174,6 +216,9 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
         && match action {
             Action::Clear => app.catalog().filter != 0 || !app.catalog().query.is_empty(),
             Action::Answer => !app.enabled(Action::Run),
+            Action::Run if app.view == ScreenView::Queue => !app.enabled(Action::Pause),
+            Action::Pause => app.view == ScreenView::Current,
+            Action::Follow => app.enabled(Action::Output) && !app.follow,
             Action::OpenProject => app
                 .hub
                 .selected_row()
@@ -187,56 +232,106 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
         }
 }
 
+/// The bar and popup use the same partition, measured in terminal cells.
+struct Bar {
+    visible: Vec<Control>,
+    overflow: Vec<Control>,
+}
+
+impl Control {
+    fn new_task(self, shown: &[usize]) -> Option<usize> {
+        self.task.filter(|id| !shown.contains(id))
+    }
+
+    fn cells(self, new_task: Option<usize>) -> usize {
+        let prefix = new_task.map_or(0, |id| format!("#{id} ").len());
+        // Include one space after each button. The caller budgets one extra cell for the last one.
+        prefix + width(self.label) + 3
+    }
+}
+
+fn bar(app: &App, columns: u16) -> Bar {
+    let commands = available(app);
+    let mut pinned = project_navigation(app);
+    if app.dialog.is_none() && app.selection.text().is_some() {
+        pinned.push(COPY);
+    }
+    let mut tasks = Vec::new();
+    let pinned_width: usize = pinned.iter().map(|c| c.cells(None)).sum();
+    let all_width: usize = commands
+        .iter()
+        .map(|&control| {
+            let task = control.new_task(&tasks);
+            tasks.extend(task);
+            control.cells(task)
+        })
+        .sum();
+    let mut remaining = usize::from(columns) + 1;
+    let mut overflow = Vec::new();
+    let mut visible = Vec::new();
+    if all_width + pinned_width <= remaining {
+        visible = commands;
+    } else {
+        tasks.clear();
+        remaining = remaining.saturating_sub(pinned_width + MORE.cells(None));
+        for control in commands {
+            let task = control.new_task(&tasks);
+            let cells = control.cells(task);
+            if cells <= remaining {
+                visible.push(control);
+                tasks.extend(task);
+                remaining -= cells;
+            } else {
+                overflow.push(control);
+            }
+        }
+    }
+
+    if app.view == ScreenView::Queue {
+        // Keep the chosen row commands together. Add and the current task's
+        // run control get space before less common commands for the selected row.
+        visible.sort_by_key(|control| match control.action {
+            Action::Run | Action::RaiseResume | Action::Readiness => 2,
+            _ if control.task.is_some() => 0,
+            Action::Add => 1,
+            _ => 3,
+        });
+    }
+    visible.extend(pinned);
+    if !overflow.is_empty() {
+        visible.push(MORE);
+    }
+    Bar { visible, overflow }
+}
+
 pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
-    let (primary, decline, _) = available(app);
-    let more = Control {
-        label: "F8 More actions",
-        action: Action::MoreActions,
-        task: None,
-    };
-    let copy = Control {
-        label: "Copy",
-        action: Action::Copy,
-        task: None,
-    };
-    let copy = app.selection.text().is_some().then_some(copy);
-    let controls = [primary]
-        .into_iter()
-        .chain(decline)
-        .chain([more])
-        .chain(copy);
+    if app.action_bar.width != area.width {
+        app.screen.action_menu = None;
+    }
+    app.screen.action_bar = area;
+    let mut tasks = Vec::new();
     let mut x = area.x;
-    for control in controls {
-        let label = control.text();
-        let rect = Rect::new(x, area.y, super::text::width(&label) as u16, 1);
+    for control in bar(app, area.width).visible {
+        let task = control.new_task(&tasks);
+        tasks.extend(task);
+        let cells = control.cells(task) as u16 - 1;
+        let button_width = (control.cells(None) - 1) as u16;
+        let label = if task.is_some() {
+            control.text()
+        } else {
+            control.button()
+        };
+        let rect = Rect::new(x, area.y, cells, 1);
         debug_assert!(rect.right() <= area.right());
         frame.render_widget(
             Paragraph::new(label).style(Style::new().fg(ACCENT).bg(PANEL)),
             rect,
         );
-        let button_width = super::text::width(control.label) as u16 + 2;
         app.hits.push((
             Rect::new(rect.right() - button_width, rect.y, button_width, 1),
             control.action,
         ));
         x = rect.right() + 1;
-    }
-    if app.view == ScreenView::Projects && app.hub.rows.len() > 1 {
-        let controls = [
-            ("↑ Select", Action::BrowseProjects(KeyCode::Up)),
-            ("↓ Select", Action::BrowseProjects(KeyCode::Down)),
-        ];
-        let (rects, _) = button_layout(&controls, area.width);
-        let width = rects[1].right();
-        let start = area.right() - width;
-        debug_assert!(start >= x);
-        buttons(
-            frame,
-            app,
-            Rect::new(start, area.y, width, 1),
-            &controls,
-            false,
-        );
     }
 }
 
@@ -257,18 +352,20 @@ pub(crate) struct ActionMenu {
 }
 
 impl ActionMenu {
-    pub fn open(app: &App) -> Self {
-        Self {
-            controls: available(app).2,
+    pub fn open(app: &App) -> Option<Self> {
+        let controls = bar(app, app.action_bar.width).overflow;
+        (!controls.is_empty()).then_some(Self {
+            controls,
             selected_project: selected_project(app),
             list: ListState::default().with_selected(Some(0)),
             page: 1,
             pressed: None,
-        }
+        })
     }
 
     pub fn is_current(&self, app: &App) -> bool {
-        self.selected_project == selected_project(app) && self.controls == available(app).2
+        self.selected_project == selected_project(app)
+            && self.controls == bar(app, app.action_bar.width).overflow
     }
 
     pub fn navigate(&mut self, delta: isize) {

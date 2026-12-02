@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-refused · 120x36 · keyboard+mouse
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  with ceiling inherited by human owner                   ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause-queue · 120x36 · keyboard+mouse
@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││call(s) unreported) · 70 new      │
 │                                                                                  ││tokens + 1 call(s) unreported     │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [+ Raise and resume] [i Insert] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-raise · 120x36 · keyboard+mouse
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││call(s) unreported) · 70 new      │
 │                                                                                  ││tokens + 1 call(s) unreported     │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [+ Raise and resume] [i Insert] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-resumed · 120x36 · keyboard+mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause · 80x24 · keyboard+mouse
@@ -205,7 +205,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  resume                              ││Proof: result.txt contains verified   │
 │• Resource limit: managed scratch     ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-refused · 80x24 · keyboard+mouse
@@ -230,7 +230,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │╰────────────────────────────────────────────────────────────────────────────╯│
 │• Supervisor yielded this attempt for ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause-queue · 80x24 · keyboard+mouse
@@ -255,7 +255,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [+ Raise and resume] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-raise · 80x24 · keyboard+mouse
@@ -280,7 +280,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [+ Raise and resume] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-resumed · 80x24 · keyboard+mouse
@@ -305,6 +305,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

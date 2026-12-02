@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKED SUPERVISOR PTY recovered · 120x36 · keyboard+mouse
@@ -69,6 +69,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

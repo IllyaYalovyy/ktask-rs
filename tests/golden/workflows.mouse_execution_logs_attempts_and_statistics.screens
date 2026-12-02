@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM PAUSED · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Paused by user; progress retained                                   │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Close output] [g Path] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM HUMAN · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  remain pending                 ││                                 │
 │• Current running · simulation   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [D Mark done] [F8 More actions]
+#2 [D Mark done] [Enter Details] [B Stop after] [x Cancel] [F8 More]
 #1 done · Marked done by owner
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION SELECTED · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current running · simulation   ││used?                            │
 │  only                           ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#3 [r Answer] [F8 More actions] [Copy]
+#3 [r Answer] [Enter Details] [o Log] [g Path] [Copy] [F8 More]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │  only                           ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#3 [r Answer] [F8 More actions]
+#3 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse
@@ -133,6 +133,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
 #3 completed · queue complete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

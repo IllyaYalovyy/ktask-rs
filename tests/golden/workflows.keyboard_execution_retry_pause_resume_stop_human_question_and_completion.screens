@@ -26,7 +26,7 @@
 │• Mock workspace reset                                    ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION · 120x30 · keyboard
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 stopped · changes stashed (mock) · Run starts it     ││                                                          │
 │  fresh                                                   ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#3 [r Answer] [F8 More actions]
+#3 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE COMPLETE · 120x30 · keyboard
@@ -88,6 +88,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 #3 completed · queue complete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

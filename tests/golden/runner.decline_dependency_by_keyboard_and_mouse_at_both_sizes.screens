@@ -24,7 +24,7 @@
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Build RetroWork for Linux         ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 100x28 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Build RetroWork for Linux         ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 100x28 · keyboard+mouse
@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Build RetroWork for Linux         ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 100x28 · keyboard+mouse
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Dependency declined
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SDK dependency wait · 140x45 · keyboard+mouse
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 140x45 · keyboard+mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 140x45 · keyboard+mouse
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 140x45 · keyboard+mouse
@@ -295,6 +295,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Dependency declined
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

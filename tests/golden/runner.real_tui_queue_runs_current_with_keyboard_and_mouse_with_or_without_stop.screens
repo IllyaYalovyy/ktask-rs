@@ -18,7 +18,7 @@
 │  task                           ││Proof: result.txt contains verif…│
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=false · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=false · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[a Add] [i Insert] [/ Search] [f Filter] [o Import] [? Help] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=true · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  task                           ││Proof: result.txt contains verif…│
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=true · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=true · 70x22 · keyboard+mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [r Run] [F8 More actions]
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=false · 120x30 · keyboard+mouse
@@ -164,7 +164,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=false · 120x30 · keyboard+mouse
@@ -195,7 +195,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││none                              │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Run] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=false · 120x30 · keyboard+mouse
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-[a Add] [F8 More actions]
+[a Add] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=true · 120x30 · keyboard+mouse
@@ -257,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE BEFORE RUN marked=true · 120x30 · keyboard+mouse
@@ -288,7 +288,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Remediation: codex/remediation /  │
 │                                                                                  ││none                              │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Clear stop after] [a Add] #1 [r Run] [? Help] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN RESULT marked=true · 120x30 · keyboard+mouse
@@ -319,6 +319,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││none                              │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#3 [r Run] [F8 More actions]
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [i Insert] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

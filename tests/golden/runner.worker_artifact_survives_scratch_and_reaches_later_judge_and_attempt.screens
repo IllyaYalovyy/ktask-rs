@@ -26,7 +26,7 @@
 │  Why: comma│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │─────────────╯
-#1 [r Retry] │[Up] [Down] [Close] [Copy]                                                  │
+#1 [r Retry] │[Up] [Down] [Close] [Copy]                                                  │dit] [F8 More]
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Why: comma│                                                                            │             │
 │• Workflow ·╰────────────────────────────────────────────────────────────────────────────╯             │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT OPEN · 125x42 · keyboard+mouse
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
 │• #1 revision 2 saved │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
 ╰──────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │───────────────────────╯
-#1 [r Retry] [F8 More a│[Up] [Down] [Close] [Copy]                                                  │
+#1 [r Retry] [Enter Det│[Up] [Down] [Close] [Copy]                                                  │ Models] [F8 More]
 Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse
@@ -143,6 +143,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                              ││                                                            │
 │• #1 revision 2 saved                                        ││                                                            │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

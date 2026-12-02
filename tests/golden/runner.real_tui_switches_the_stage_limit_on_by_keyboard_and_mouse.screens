@@ -36,6 +36,6 @@
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

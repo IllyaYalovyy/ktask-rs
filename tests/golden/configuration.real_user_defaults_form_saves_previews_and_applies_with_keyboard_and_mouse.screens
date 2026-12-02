@@ -66,7 +66,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS FORM · 100x70 · keyboard+mouse
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Apply user defaults to this project? · 100x70 · keyboard+mouse
@@ -350,7 +350,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS PREVIEW · 100x70 · keyboard+mouse
@@ -421,7 +421,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults applied to this project · 100x70 · keyboard+mouse
@@ -492,7 +492,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Planner approval: Review required · 100x70 · keyboard+mouse
@@ -563,7 +563,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
@@ -634,7 +634,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 100x70 · keyboard+mouse
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 100x70 · keyboard+mouse
@@ -776,7 +776,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST CHECK FORM · 100x70 · keyboard+mouse
@@ -847,7 +847,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
@@ -918,7 +918,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 100x70 · keyboard+mouse
@@ -989,7 +989,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 100x70 · keyboard+mouse
@@ -1060,7 +1060,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
@@ -1131,7 +1131,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                           │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
@@ -1156,7 +1156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││                                                                            ││
 ││[Copy] [Apply] [Cancel] [Up] [Down]                                         ││
 ╰│                                                                            │╯
-[╰────────────────────────────────────────────────────────────────────────────╯
+[╰────────────────────────────────────────────────────────────────────────────╯]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 80x24 · keyboard+mouse
@@ -1181,6 +1181,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                       │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

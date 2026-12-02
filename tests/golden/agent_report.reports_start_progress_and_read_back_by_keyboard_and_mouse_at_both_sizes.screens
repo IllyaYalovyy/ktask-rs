@@ -18,7 +18,7 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 70x22 · keyboard+mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││task                      │
 │                                        ││Queue: 0 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [↑ Select] [↓ Select] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [↑ Select] [↓ Select] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS LIVE PROGRESS · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││Pending                   │
 │                                        ││Queue: 1 unfinished ·     │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 70x22 · keyboard
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 70x22 · keyboard+mouse
@@ -409,7 +409,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                   [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 120x36 · keyboard+mouse
@@ -446,7 +446,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 120x36 · keyboard
@@ -483,7 +483,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED REPORT · 120x36 · keyboard
@@ -520,7 +520,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CAUSE · 120x36 · keyboard
@@ -557,7 +557,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO [owner only] · 120x36 · keyboard
@@ -594,7 +594,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OTHER PROJECT SELECTED · 120x36 · keyboard+mouse
@@ -631,7 +631,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 120x36 · keyboard+mouse
@@ -668,7 +668,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS LIVE PROGRESS · 120x36 · keyboard+mouse
@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED REPORT · 120x36 · keyboard+mouse
@@ -742,7 +742,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWN PROJECT SELECTED · 120x36 · keyboard+mouse
@@ -779,7 +779,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 120x36 · keyboard
@@ -816,7 +816,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 120x36 · keyboard
@@ -853,7 +853,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #2: stop╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND REPORT · 120x36 · keyboard+mouse
@@ -890,7 +890,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER REPORT · 120x36 · keyboard
@@ -927,7 +927,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER REPORT · 120x36 · keyboard+mouse
@@ -964,7 +964,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 120x36 · keyboard+mouse
@@ -1001,7 +1001,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 120x36 · mouse
@@ -1038,7 +1038,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED REPORT · 120x36 · mouse
@@ -1075,7 +1075,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CAUSE · 120x36 · mouse
@@ -1112,7 +1112,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO [owner only] · 120x36 · mouse
@@ -1149,7 +1149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 120x36 · mouse
@@ -1186,7 +1186,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                                     [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Agent report #2: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORT · 120x36 · mouse
@@ -1223,7 +1223,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #2: stop╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER REPORT · 120x36 · mouse
@@ -1260,6 +1260,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-[Enter Open] [F8 More│                                                                            │[↑ Select] [↓ Select]
+[Enter Open] [m Move]│                                                                            │
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

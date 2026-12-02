@@ -24,7 +24,7 @@
 │                                           ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 90x28 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                           ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 90x28 · keyboard+mouse
@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Pause before an owner answer ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING QUEUE CAN PAUSE · 110x32 · keyboard+mouse
@@ -115,7 +115,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 110x32 · keyboard+mouse
@@ -148,7 +148,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Answer] [F8 More actions]
+#1 [r Answer] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 110x32 · keyboard+mouse
@@ -181,6 +181,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

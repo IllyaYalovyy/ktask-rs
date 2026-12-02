@@ -36,7 +36,7 @@
 │• Workflow · Review · repair round 9/10         ││                                                │
 │• Workflow · Check · repair round 9/10          ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRIED CURRENT · 100x40 · keyboard+mouse
@@ -77,6 +77,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

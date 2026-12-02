@@ -18,7 +18,7 @@
 │• Current task attempt recorded  ││                                 │
 │• #1 created: Failed current     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded  ││                                 │
 │• #1 created: Failed current     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [Copy] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT RAW LOG · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Sent 15 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse

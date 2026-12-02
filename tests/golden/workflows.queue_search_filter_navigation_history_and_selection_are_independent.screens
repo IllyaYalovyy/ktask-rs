@@ -26,6 +26,6 @@
 │  #239 Done     Work│                                                                            │                    │
 │› #240 Done     Inst╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#240 [C Copy to queue] [F8 More actions]
+#240 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 #240: Edit is not available for a done task; it offers Copy to queue
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

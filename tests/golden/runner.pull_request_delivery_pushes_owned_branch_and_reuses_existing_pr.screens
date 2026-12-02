@@ -168,7 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR OPEN · 120x34 · keyboard+mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR CLOSED · 120x34 · keyboard+mouse
@@ -238,7 +238,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR REOPENED · 120x34 · keyboard+mouse
@@ -273,7 +273,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED · 120x34 · keyboard+mouse
@@ -308,7 +308,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED OFFLINE · 120x34 · keyboard+mouse
@@ -343,6 +343,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [C Copy to queue] │                                                                            │
+#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

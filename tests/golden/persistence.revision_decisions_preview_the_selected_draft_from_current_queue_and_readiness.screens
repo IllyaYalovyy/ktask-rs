@@ -191,7 +191,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [F8 More actions]
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Approve definition · 120x34 · keyboard+mouse
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [a Add] #1 [r Run] [u Readiness] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness Reject definition · 120x34 · keyboard+mouse
@@ -261,7 +261,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [F8 More actions]
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READY REVISION REJECTION CONFIRMATION · 120x34 · keyboard+mouse
@@ -296,6 +296,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [F8 More actions]
+#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

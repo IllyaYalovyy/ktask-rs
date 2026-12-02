@@ -26,7 +26,7 @@
 │                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE MENU · 100x30 · mouse
@@ -37,27 +37,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [Enter Details]                                                                              │
-│  #2 [D Mark done]                                                                                │
-│  [a Add]                                                                                         │
-│  #2 [B Stop after]                                                                               │
-│  [i Insert]                                                                                      │
-│  #2 [e Edit]                                                                                     │
-│  #2 [m Move]                                                                                     │
-│  #2 [b Break down]                                                                               │
+│› [i Insert]                                                                                      │
 │  #2 [c Models]                                                                                   │
-│  #2 [x Cancel]                                                                                   │
+│  #2 [b Break down]                                                                               │
 │  #2 [R Supersede]                                                                                │
+│  [/ Search]                                                                                      │
+│  [f Filter]                                                                                      │
 │  [o Import]                                                                                      │
 │  [E Export]                                                                                      │
-│  [f Filter]                                                                                      │
-│  [/ Search]                                                                                      │
 │  [S Stats]                                                                                       │
 │  [w Review queue]                                                                                │
+│  #2 [d Discussion]                                                                               │
 │  [l Events]                                                                                      │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 21                                             │
+│  [? Help]                                                                                        │
+│  [q Quit]                                                                                        │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│ ↑↓ or scroll · Enter choose · Esc close   1–14 of 14                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU INVALIDATED · 100x30 · mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││Attempt 1 · Running · Active│
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE · 70x22 · keyboard
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE MENU · 70x22 · mouse
@@ -122,19 +122,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ More actions ──────────────────────────────────────────────────────╮
-│› #2 [Enter Details]                                                │
-│  #2 [D Mark done]                                                  │
-│  [a Add]                                                           │
+│› #2 [D Mark done]                                                  │
 │  #2 [B Stop after]                                                 │
 │  [i Insert]                                                        │
-│  #2 [e Edit]                                                       │
-│  #2 [m Move]                                                       │
-│  #2 [b Break down]                                                 │
 │  #2 [c Models]                                                     │
-│  #2 [x Cancel]                                                     │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 21               │
+│  #2 [b Break down]                                                 │
+│  #2 [R Supersede]                                                  │
+│  [/ Search]                                                        │
+│  [f Filter]                                                        │
+│  [o Import]                                                        │
+│  [E Export]                                                        │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 16               │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU INVALIDATED · 70x22 · mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

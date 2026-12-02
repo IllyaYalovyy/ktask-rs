@@ -1,0 +1,702 @@
+@@ CURRENT RUNNING · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Supervisor missing · Resume continues the attempt
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Current task attempt recorded  ││Goal: Persist a real task        │
+│• #1 created: Active first       ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Active first · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 3 · Supervisor missing ────────────────────────────────╮
+│› #1   Running        Active first                                  │
+│  #2   Pending        Ready second                                  │
+│  #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Ready second · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Running        Active first                                  │
+│› #2   Pending        Ready second                                  │
+│  #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Draft third · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮
+│  #1   Running        Active first                                  │
+│  #2   Pending        Ready second                                  │
+│› #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Active first · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮
+│› #1   Paused         Active first                                  │
+│  #2   Pending        Ready second                                  │
+│  #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [r Resume] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Ready second · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Paused         Active first                                  │
+│› #2   Pending        Ready second                                  │
+│  #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Draft third · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮
+│  #1   Paused         Active first                                  │
+│  #2   Pending        Ready second                                  │
+│› #3   Needs approval Draft third                                   │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT PAUSED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Paused · r Resume continues this attempt · s Stop returns it to Pendi
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Supervisor yielded this        ││Goal: Persist a real task        │
+│  attempt for resume             ││Proof: Survives restart          │
+│• Paused for inspection          ││                                 │
+│• Current task attempt recorded  ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT FAILED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                     │
+│✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Check failed for fixture                                            │
+│Budget 1 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Check failed for fixture       ││Goal: Persist a real task        │
+│• Existing attempt resumed       ││Proof: Survives restart          │
+│• Supervisor yielded this        ││                                 │
+│  attempt for resume             ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
+│› #4   Done     Closed fourth <date> 0 <t> -                        │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CONFIGURATION ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Enabled                                            │
+│  Baseline checks: Enabled                                          │
+│  Delivery: direct                                                  │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ABOUT ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ About
+
+╭ About ─────────────────────────────────────────────────────────────╮
+│ktask RS                                                            │
+│A visual workspace for supervising AI coding tasks.                 │
+│                                                                    │
+│Codex, Claude Code or OpenCode can execute, review and validate     │
+│tasks.                                                              │
+│                                                                    │
+│Production and development use separate data roots.                 │
+│--demo uses simulated tasks. --paths shows data locations.          │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Esc Back] [l Events] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECTS ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Projects · 1 registered · 0 running · 1 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 1 · * open ─────────────╮╭ Project ─────────────────╮
+│› * project Failed   3 queued · #1 Acti…││project · open            │
+│                                        ││/tmp/ktask-screens--------│
+│                                        ││---------------/ktask-test│
+│                                        ││-scratch/run-000000/projec│
+│                                        ││t                         │
+│                                        ││                          │
+│                                        ││State: Failed             │
+│                                        ││Runner: not running       │
+│                                        ││Current: #1 Active first ·│
+│                                        ││Failed                    │
+│                                        ││Queue: 3 unfinished ·     │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT RUNNING · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Supervisor missing · Resume continues the attempt
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push     │
+│Supervisor missing · Resume continues the attempt                                                 │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Current task attempt recorded                 ││Goal: Persist a real task                       │
+│• #1 created: Active first                      ││Proof: Survives restart                         │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Active first · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Running        Active first                                  ││Active first                │
+│  #2   Pending        Ready second                                  ││#1 · Supervisor missing · AI│
+│  #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 1 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││Attempt 1 · Running · Active│
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Ready second · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Running        Active first                                  ││Ready second                │
+│› #2   Pending        Ready second                                  ││#2 · Queued · AI            │
+│  #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Running · Draft third · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Running        Active first                                  ││Draft third                 │
+│  #2   Pending        Ready second                                  ││#3 · Needs approval · AI    │
+│› #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [B Stop after] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Active first · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Paused         Active first                                  ││Active first                │
+│  #2   Pending        Ready second                                  ││#1 · Paused · AI            │
+│  #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 1 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││Attempt 1 · Paused · Active │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Ready second · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Paused         Active first                                  ││Ready second                │
+│› #2   Pending        Ready second                                  ││#2 · Queued · AI            │
+│  #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Resume] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE Paused · Draft third · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Paused         Active first                                  ││Draft third                 │
+│  #2   Pending        Ready second                                  ││#3 · Needs approval · AI    │
+│› #3   Needs approval Draft third                                   ││                            │
+│                                                                    ││Goal: Persist a real task   │
+│                                                                    ││                            │
+│                                                                    ││Check: Survives restart     │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
+│                                                                    ││Execution:                  │
+│                                                                    ││codex/fixture-model / none  │
+│                                                                    ││Review:                     │
+│                                                                    ││codex/fixture-judge-1 / none│
+│                                                                    ││Validation:                 │
+│                                                                    ││codex/fixture-judge-2 / none│
+│                                                                    ││Remediation:                │
+│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [a Add] #1 [r Resume] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT PAUSED · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push     │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume    ││Goal: Persist a real task                       │
+│• Paused for inspection                         ││Proof: Survives restart                         │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Active first                      ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT FAILED · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ #1 Active first
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt 1                                                                   │
+│✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push     │
+│Check failed for fixture                                                                          │
+│Budget 1 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Check failed for fixture                      ││Goal: Persist a real task                       │
+│• Existing attempt resumed                      ││Proof: Survives restart                         │
+│• Supervisor yielded this attempt for resume    ││                                                │
+│• Paused for inspection                         ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Active first                      ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
+│› #4   Done     Closed fourth <date> 0 <t> -                   ││Closed fourth                    │
+│                                                               ││#4 · Marked done · AI · finished │
+│                                                               ││<date>                           │
+│                                                               ││                                 │
+│                                                               ││Goal: Persist a real task        │
+│                                                               ││                                 │
+│                                                               ││Check: Survives restart          │
+│                                                               ││                                 │
+│                                                               ││Attempts: 0 · none yet           │
+│                                                               ││                                 │
+│                                                               ││Models:                          │
+│                                                               ││Execution: codex/fixture-model / │
+│                                                               ││none                             │
+│                                                               ││Review: codex/fixture-judge-1 /  │
+│                                                               ││none                             │
+│                                                               ││Validation: codex/fixture-judge-2│
+│                                                               ││/ none                           │
+│                                                               ││Remediation:                     │
+│                                                               ││codex/fixture-judge-3 / none     │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CONFIGURATION ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                  │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: Enabled                                                                          │
+│  Baseline checks: Enabled                                                                        │
+│  Delivery: direct                                                                                │
+│  Storage: task output · 30 days retention                                                        │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review model: claude/opus / high [user defaults]                                                │
+│  Validation model: claude/sonnet / high [user defaults]                                          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│Mouse                                                                                             │
+│Enabled                                                                                           │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [L Review lenses] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ABOUT ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ About
+
+╭ About ───────────────────────────────────────────────────────────────────────────────────────────╮
+│ktask RS                                                                                          │
+│A visual workspace for supervising AI coding tasks.                                               │
+│                                                                                                  │
+│Codex, Claude Code or OpenCode can execute, review and validate tasks.                            │
+│                                                                                                  │
+│Production and development use separate data roots.                                               │
+│--demo uses simulated tasks. --paths shows data locations.                                        │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Esc Back] [l Events] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECTS ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Failed   |   Queue 3 · History 1
+ Queue · Next #2: Ready second
+ Projects · 1 registered · 0 running · 1 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 1 · * open ───────────────────────────────╮╭ Project ─────────────────────────────╮
+│› * project Failed   3 queued · #1 Active first           ││project · open                        │
+│                                                          ││/tmp/ktask-screens--------------------│
+│                                                          ││---/ktask-test-scratch/run-000000/proj│
+│                                                          ││ect                                   │
+│                                                          ││                                      │
+│                                                          ││State: Failed                         │
+│                                                          ││Runner: not running                   │
+│                                                          ││Current: #1 Active first · Failed     │
+│                                                          ││Queue: 3 unfinished · History: 1      │
+│                                                          ││finished                              │
+│                                                          ││                                      │
+│                                                          ││This project is open · Enter returns  │
+│                                                          ││to it.                                │
+│                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
+│                                                          ││                                      │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

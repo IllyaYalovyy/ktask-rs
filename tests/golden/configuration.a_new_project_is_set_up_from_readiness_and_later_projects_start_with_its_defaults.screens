@@ -40,7 +40,7 @@
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue · 0 shown · 110x44 · keyboard+mouse
@@ -85,7 +85,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││                               │
 │                                                                           ││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-[u Readiness] [F8 More actions]
+[a Add] [u Readiness] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Set up this project first #2 · 110x44 · keyboard+mouse
@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCK · Project check · 110x44 · keyboard+mouse
@@ -175,7 +175,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 110x44 · keyboard+mouse
@@ -220,7 +220,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Command suggested from Makefile · 110x44 · keyboard+mouse
@@ -265,7 +265,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 110x44 · keyboard+mouse
@@ -310,7 +310,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCK · execution model · 110x44 · keyboard+mouse
@@ -355,7 +355,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 110x44 · keyboard+mouse
@@ -400,7 +400,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │───────────────╯
-[u Readiness] [F│                                                                            │
+[u Readiness] [a│                                                                            │
 Project configur╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ < Start with these > · 110x44 · keyboard+mouse
@@ -445,7 +445,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │───────────────╯
-[u Readiness] [F│                                                                            │
+[u Readiness] [a│                                                                            │
 Project configur╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #2 · 110x44 · keyboard+mouse
@@ -490,7 +490,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OK · Project setup · 110x44 · keyboard+mouse
@@ -535,7 +535,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 110x44 · keyboard+mouse
@@ -580,7 +580,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 110x44 · keyboard+mouse
@@ -625,7 +625,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #3 · 110x44 · keyboard+mouse
@@ -670,6 +670,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

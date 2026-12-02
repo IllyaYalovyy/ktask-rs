@@ -18,7 +18,7 @@
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [? Help] [Copy] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD AFTER MOUSE · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [? Help] [Copy] [F8 More]
 Sent 21 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SELECTION · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [Copy] [F8 More]
 Sent 21 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ F2 NORMAL KEY REACHES HISTORY · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #130 Done     Failure recovery · case 130               1 <t> $0.03│
 │  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
-#121 [C Copy to queue] [F8 More actions]
+#121 [Enter Details] [C Copy to queue] [V Reviews] [S Stats] [F8 More]
 Sent 36 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NATIVE FALLBACK · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mouse capture off · use the terminal's native text selection
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SELECTED QUEUE · 120x30 · mouse
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Retry] [i Insert] [? Help] [Copy] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD AFTER MOUSE · 120x30 · mouse
@@ -172,7 +172,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Retry] [i Insert] [? Help] [Copy] [F8 More]
 Sent 41 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SELECTION · 120x30 · mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [Copy] [F8 More]
 Sent 41 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ F2 NORMAL KEY REACHES HISTORY · 120x30 · mouse
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #138 Done     Instance isolation · case 138                     1 <t> $0.03││                                        │
 │  #139 Done     Queue pagination · case 139                       1 <t> $0.03││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#121 [C Copy to queue] [F8 More actions]
+#121 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Sent 80 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NATIVE FALLBACK · 120x30 · mouse
@@ -265,6 +265,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Mouse capture off · use the terminal's native text selection
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

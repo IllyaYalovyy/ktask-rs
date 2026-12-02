@@ -18,7 +18,7 @@
 │                                                                    │
 │LAST LOG MARKER                                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Pending 8                                           │
 │  #11  Pending  Pending 9                                           │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD QUEUE · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Pending 8                                           │
 │  #11  Pending  Pending 9                                           │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT CACHE UPDATED · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │LAST LOG MARKER                                                     │
 │NEW OUTPUT INVALIDATES CACHE                                        │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW OUTPUT INVALIDATES CACHE                                        │
 │OUTPUT DURING CONTINUOUS HOVER                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE CURRENT · 120x30 · keyboard
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │LAST LOG MARKER                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 120x30 · mouse
@@ -172,7 +172,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
 │  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD QUEUE · 120x30 · mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
 │  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT CACHE UPDATED · 120x30 · mouse
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │LAST LOG MARKER                                                                                                       │
 │NEW OUTPUT INVALIDATES CACHE                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 120x30 · mouse
@@ -265,6 +265,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW OUTPUT INVALIDATES CACHE                                                                                          │
 │OUTPUT DURING CONTINUOUS HOVER                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -18,7 +18,7 @@
 │  scheduled resume in 3 seconds… ││Proof: All 240 tasks are reachab…│
 │• Current running · simulation   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Provider rate limit · scheduled resume in 3 seconds (mock)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAIT NOT CHARGED · 70x22 · keyboard
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

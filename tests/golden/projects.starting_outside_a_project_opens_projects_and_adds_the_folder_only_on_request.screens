@@ -26,7 +26,7 @@
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [m Move] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit]
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ADD THIS FOLDER · 110x30 · keyboard
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [m Move] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit]
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ADDED AND OPENED · 110x30 · keyboard+mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Opened fresh-folder · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ADD THIS FOLDER · 110x30 · mouse
@@ -119,6 +119,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [m Move] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit]
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

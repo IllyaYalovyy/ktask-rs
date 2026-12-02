@@ -1423,7 +1423,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 t.send("\x1b")?;
             }
             t.screen("usage details closed", |s| {
-                !s.contains("Task details / attempts") && s.contains("[F8 More actions]")
+                !s.contains("Task details / attempts") && s.contains("[F8 More]")
             })?;
             if mouse {
                 t.click_action("S Stats")?;
@@ -1448,7 +1448,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 t.send("\x1b")?;
             }
             t.screen("usage statistics closed", |s| {
-                !s.contains("Project statistics") && s.contains("[F8 More actions]")
+                !s.contains("Project statistics") && s.contains("[F8 More]")
             })?;
             quit(&mut t)?;
         }
@@ -7118,6 +7118,230 @@ fn refused_keys_on_failed_current_name_the_offered_actions() -> Result {
     Ok(())
 }
 
+/// Activates the actual one-row button, even when the same action also has a toolbar button.
+fn action_line_command(
+    t: &mut Terminal,
+    mouse: bool,
+    screen: &str,
+    rows: u16,
+    label: &str,
+    key: &str,
+) -> Result {
+    let row = usize::from(rows - 3);
+    let bar = screen.lines().nth(row).unwrap();
+    let button = format!("[{label}]");
+    let (column, _) = location(bar, &button)?;
+    if mouse {
+        t.send(&format!(
+            "\x1b[<0;{};{}M\x1b[<0;{};{}m",
+            column + 1,
+            row + 1,
+            column + 1,
+            row + 1
+        ))
+    } else {
+        t.send(key)
+    }
+}
+
+#[test]
+fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result {
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let sandbox = support::sandbox()?;
+            let root = sandbox.path();
+            let (mut writer, run) = running_fixture(root, "Active first")?;
+            writer.create(&[runnable("Ready second")], None, true)?;
+            writer.create(&[runnable("Draft third")], None, false)?;
+            let id = writer.create(&[runnable("Closed fourth")], None, true)?[0];
+            let closed = target(&mut writer, id)?;
+            writer.mark_done(closed, "Closed for History")?;
+
+            let mut t = terminal_at(root, cols, rows)?;
+            let bar = |s: &str| s.lines().nth(usize::from(rows - 3)).unwrap().to_owned();
+            let current = t.screen("running Current", |s| s.contains("Current #1 · Running"))?;
+            assert!(
+                bar(&current).starts_with("#1 [p Pause] [Enter Details] [o Log]"),
+                "{current}"
+            );
+            support::record("CURRENT RUNNING", mouse, &current);
+            action_line_command(&mut t, mouse, &current, rows, "Enter Details", "\r")?;
+            t.screen("running Current details open", |s| {
+                s.contains("Task details / attempts")
+            })?;
+            t.send("\x1b")?;
+            t.screen("running Current details close", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+            for running in [true, false] {
+                if !running {
+                    // Advance the same persisted attempt while the TUI is open.
+                    writer.finish_run(&run, "paused", None, "Paused for inspection", None)?;
+                    writer.release_supervisor(&run)?;
+                }
+                let state = if running { "Running" } else { "Paused" };
+                tab(&mut t, mouse, "2 Queue")?;
+                t.screen("Queue opens", |s| {
+                    on_queue(s) && s.contains(&format!("Current #1 · {state}"))
+                })?;
+                if !running {
+                    // Queue remembers the previous selection.
+                    if mouse {
+                        t.click_after("╭ Queue ·", "Active first")?;
+                    } else {
+                        t.send("\x1b[H")?;
+                    }
+                }
+                for (id, title, prefix, label, shortcut, dialog) in [
+                    (
+                        1,
+                        "Active first",
+                        if running {
+                            "#1 [Enter Details] [s Stop]"
+                        } else {
+                            "#1 [Enter Details] [e Edit]"
+                        },
+                        "Enter Details",
+                        "\r",
+                        "Task details / attempts",
+                    ),
+                    (
+                        2,
+                        "Ready second",
+                        "#2 [Enter Details] [e Edit] [m Move] [x Cancel]",
+                        "e Edit",
+                        "e",
+                        "Edit task",
+                    ),
+                    (
+                        3,
+                        "Draft third",
+                        "#3 [v Approve] [n Reject] [e Edit] [Enter Details]",
+                        "v Approve",
+                        "v",
+                        "Approve revision",
+                    ),
+                ] {
+                    if id > 1 {
+                        if mouse {
+                            t.click_after("╭ Queue ·", title)?;
+                        } else {
+                            t.send("j")?;
+                        }
+                    }
+                    let selected = t.screen(title, |s| {
+                        on_queue(s)
+                            && s.contains(&format!("› #{id} "))
+                            && bar(s).starts_with(prefix)
+                    })?;
+                    let actions = bar(&selected);
+                    assert_eq!(actions.matches(&format!("#{id} ")).count(), 1, "{selected}");
+                    assert!(
+                        actions.contains("[a Add]") && !actions.contains("[p Pause]"),
+                        "{selected}"
+                    );
+                    if cols == 100 {
+                        assert_eq!(actions.contains("[r Resume]"), !running, "{selected}");
+                    }
+                    support::record(&format!("QUEUE {state} · {title}"), mouse, &selected);
+                    action_line_command(&mut t, mouse, &selected, rows, label, shortcut)?;
+                    t.screen(dialog, |s| s.contains(dialog))?;
+                    t.send("\x1b")?;
+                    t.screen("Queue dialog closes", |s| {
+                        on_queue(s) && !s.contains(dialog)
+                    })?;
+                }
+            }
+
+            tab(&mut t, mouse, "1 Current")?;
+            let paused = t.screen("paused Current", |s| {
+                bar(s).starts_with("#1 [r Resume] [Enter Details]")
+            })?;
+            support::record("CURRENT PAUSED", mouse, &paused);
+            action_line_command(&mut t, mouse, &paused, rows, "Enter Details", "\r")?;
+            t.screen("paused Current details open", |s| {
+                s.contains("Task details / attempts")
+            })?;
+            t.send("\x1b")?;
+            t.screen("paused Current details close", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+
+            let current = target(&mut writer, run.task)?;
+            let resumed = writer.begin_run(current, "resume-token", "test-base", false)?;
+            assert_eq!(resumed.attempt, run.attempt);
+            writer.finish_run(
+                &resumed,
+                "failed",
+                Some("check"),
+                "Check failed for fixture",
+                None,
+            )?;
+            let failed = t.screen("failed Current", |s| {
+                bar(s).starts_with("#1 [r Retry] [Enter Details]")
+            })?;
+            support::record("CURRENT FAILED", mouse, &failed);
+            action_line_command(&mut t, mouse, &failed, rows, "Enter Details", "\r")?;
+            t.screen("failed Current details open", |s| {
+                s.contains("Task details / attempts")
+            })?;
+            t.send("\x1b")?;
+            t.screen("failed Current details close", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+
+            tab(&mut t, mouse, "3 History")?;
+            let history = t.screen("History action line", |s| {
+                bar(s).starts_with("#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter]")
+            })?;
+            support::record("HISTORY ACTIONS", mouse, &history);
+            action_line_command(&mut t, mouse, &history, rows, "C Copy to queue", "C")?;
+            t.screen("copy opens", |s| s.contains("Copy to queue #4"))?;
+            t.send("\x1b")?;
+            t.screen("copy closes", |s| !s.contains("Copy to queue #4"))?;
+
+            tab(&mut t, mouse, "4 Config")?;
+            let config = t.screen("Configuration action line", |s| {
+                bar(s).starts_with("[Enter Edit] [e Preferences]")
+            })?;
+            support::record("CONFIGURATION ACTIONS", mouse, &config);
+            action_line_command(&mut t, mouse, &config, rows, "Enter Edit", "\r")?;
+            t.screen("selected setting opens", |s| {
+                s.contains("Project preferences")
+            })?;
+            t.send("\x1b")?;
+            t.screen("selected setting closes", |s| {
+                !s.contains("Project preferences")
+            })?;
+
+            tab(&mut t, mouse, "5 About")?;
+            let about = t.screen("About action line", |s| bar(s).starts_with("[Esc Back]"))?;
+            assert!(!bar(&about).contains("F8 More"), "{about}");
+            support::record("ABOUT ACTIONS", mouse, &about);
+            t.send("\x1b[19~")?;
+            t.still("F8 is inert when every action fits", |s| {
+                !s.contains("╭ More actions ")
+            })?;
+            action_line_command(&mut t, mouse, &about, rows, "Esc Back", "\x1b")?;
+            t.screen("About returns to Configuration", |s| {
+                s.contains("╭ Config ·")
+            })?;
+
+            tab(&mut t, mouse, "0 Projects")?;
+            let projects = t.screen("Projects action line", |s| {
+                bar(s).starts_with("[Enter Open]")
+            })?;
+            support::record("PROJECTS ACTIONS", mouse, &projects);
+            action_line_command(&mut t, mouse, &projects, rows, "Enter Open", "\r")?;
+            t.screen("opening active project returns to Configuration", |s| {
+                s.contains("╭ Config ·")
+            })?;
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_sizes() -> Result {
     for (cols, rows) in [(100, 30), (70, 22)] {
@@ -7135,13 +7359,17 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
         let screen = key(&mut t, "j", "› #2 ")?;
         crate::support::record("RUNNING PENDING QUEUE", false, &screen);
         let bar = screen.lines().nth(usize::from(rows - 3)).unwrap();
-        assert_eq!(bar.trim(), "#1 [p Pause] [F8 More actions]");
-        t.click("F8 More actions")?;
-        let menu = t.screen("running Queue has selected-row controls", |s| {
-            s.contains("╭ More actions ") && s.contains("#2 [e Edit]")
+        assert!(
+            bar.starts_with("#2 [Enter Details] [e Edit] [m Move] [x Cancel]"),
+            "{screen}"
+        );
+        t.click("F8 More")?;
+        let menu = t.screen("running Queue has overflow controls", |s| {
+            s.contains("╭ More actions ")
         })?;
         crate::support::record("RUNNING PENDING QUEUE MENU", true, &menu);
-        assert!(menu.contains("#2 [B Stop after]"));
+        let popup = support::dialog_text(&menu, "More actions", None);
+        assert!(!popup.contains("[e Edit]"), "{menu}");
         assert!(!menu.contains("[r Run]") && !menu.contains("[Esc Clear]"));
         let second = target(&mut writer, ids[0])?;
         writer.cancel(second, "Removed while the menu was open")?;

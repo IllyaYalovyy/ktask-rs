@@ -30,7 +30,7 @@
 │                                                                                  ││· output unknown · ? new tokens   │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [r Resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #2 [r Resume] [i Insert] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=true · 120x34 · keyboard+mouse
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · none yet       │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [r Resume] [F8 More actions]
+#2 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Resume] [i Insert] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=false #2 · 120x34 · keyboard+mouse
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││· output unknown · ? new tokens   │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [r Resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #2 [r Resume] [i Insert] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=true #2 · 120x34 · keyboard+mouse
@@ -135,6 +135,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · none yet       │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [r Resume] [F8 More actions]
+#2 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Resume] [i Insert] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

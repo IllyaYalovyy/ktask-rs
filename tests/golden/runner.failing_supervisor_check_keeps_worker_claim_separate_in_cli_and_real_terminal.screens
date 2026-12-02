@@ -36,7 +36,7 @@
 │Check build failed (exit 1)                                                                                           │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RAW LOG · 120x40 · keyboard+mouse
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail after 10 repair rounds · the remediator takes over                                                  │
 │Attempt failed (check); evaluating automatic recovery                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM ATTEMPT OUTPUT · 120x40 · keyboard+mouse
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#1 [r Retry] [F8 More│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry] [Enter D│[Refresh] [Up] [Down] [Close] [Copy]                                        │[c Models] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RESULTS · 120x40 · keyboard+mouse
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
-#1 [r Retry] [F8 More│                                                                            │
+#1 [r Retry] [Enter D│                                                                            │[c Models] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM HISTORY · 120x40 · keyboard
@@ -200,6 +200,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
 │                    │[Overview] [Failures] [Results] [Output] [Transcripts] [Down] [Close] [Copy]│                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [C Copy to queue] │                                                                            │
+#1 [Enter Details] [C│                                                                            │cussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

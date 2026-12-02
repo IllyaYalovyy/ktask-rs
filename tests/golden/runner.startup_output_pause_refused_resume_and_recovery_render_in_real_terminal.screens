@@ -30,7 +30,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY refused · 120x34 · keyboard+mouse
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 command conflict: Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that caused the pause has change…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY recovered · 120x34 · keyboard+mouse
@@ -100,6 +100,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

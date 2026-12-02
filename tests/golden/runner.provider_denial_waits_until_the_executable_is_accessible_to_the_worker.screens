@@ -28,7 +28,7 @@
 │               │                                                                            │               │
 │               │[c Checks] [r Recheck] [u Refresh] [Close]                                  │               │
 ╰───────────────│                                                                            │───────────────╯
-#1 [r Recheck] [│                                                                            │
+#1 [r Recheck] [│                                                                            │after] [F8 More]
 Dependency not v╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
@@ -61,6 +61,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Use a worker-denied tool               ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Dependency wait cleared · r continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

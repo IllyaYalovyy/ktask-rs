@@ -18,7 +18,7 @@
 │• Workspace #241: useful work    ││                                 │
 │  checkpointed (mock); existing… ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#241 [r Run] [F8 More actions]
+#241 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HANDOFF EVENTS · 70x22 · keyboard

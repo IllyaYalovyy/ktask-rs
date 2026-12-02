@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [r Run] [u Readiness] [i Insert] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE DEFAULT MODELS · 100x30 · keyboard
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
-#1 [u Readi│                                                                            │
+#1 [Enter D│                                                                            │[F8 More]
 Saved      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE EFFORT FORM · 100x30 · keyboard
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Tab: field · Space: choice                                                  │          │
 │          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
 ╰──────────│                                                                            │──────────╯
-#1 [u Readi╰────────────────────────────────────────────────────────────────────────────╯
+#1 [Enter D╰────────────────────────────────────────────────────────────────────────────╯[F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRIMMED EFFORT SAVED · 100x30 · keyboard
@@ -150,6 +150,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

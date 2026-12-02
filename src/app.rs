@@ -283,6 +283,7 @@ pub struct Screen {
     pub dialog: Option<Dialog>,
     pub search_before: Option<Catalog>,
     pub(crate) action_menu: Option<crate::ui::actions::ActionMenu>,
+    pub(crate) action_bar: Rect,
     menu_press: bool,
     pub notice: String,
     pub events: Vec<String>,
@@ -304,7 +305,7 @@ pub struct Screen {
     pub evidence_attempts: BTreeMap<EvidenceAttemptKey, EvidenceAttemptState>,
     pub inspected_attempts: BTreeMap<(View, usize), i64>,
     pub copy_pending: Option<String>,
-    copy_pressed: bool,
+    bar_pressed: Option<(Rect, Action)>,
     pub page_size: usize,
     pub log_offset: usize,
     pub log_rows: usize,
@@ -411,6 +412,7 @@ impl Screen {
             dialog: None,
             search_before: None,
             action_menu: None,
+            action_bar: Rect::default(),
             menu_press: false,
             notice: String::new(),
             events: Vec::new(),
@@ -431,7 +433,7 @@ impl Screen {
             evidence_attempts: BTreeMap::new(),
             inspected_attempts: BTreeMap::new(),
             copy_pending: None,
-            copy_pressed: false,
+            bar_pressed: None,
             page_size: 1,
             log_offset: 0,
             log_rows: 0,
@@ -664,6 +666,10 @@ impl App {
             }
             return;
         }
+        if key.code == KeyCode::F(8) && self.dialog.is_none() && self.search_before.is_none() {
+            self.act(Action::MoreActions);
+            return;
+        }
         if key.code == KeyCode::Esc && self.selection.active() {
             self.selection.clear();
             return;
@@ -690,7 +696,6 @@ impl App {
         }
         let action = match key.code {
             KeyCode::Char('q') => Some(Action::Quit),
-            KeyCode::F(8) => Some(Action::MoreActions),
             KeyCode::Char('?') => Some(Action::Help),
             KeyCode::Char(ch @ '0'..='5') => {
                 Some(Action::View(View::ALL[(ch as u8 - b'0') as usize]))
@@ -718,7 +723,7 @@ impl App {
         }
     }
     fn view_key(&mut self, code: KeyCode) -> Option<Action> {
-        if code == KeyCode::Char('p') && !matches!(self.view, View::Current | View::Projects) {
+        if code == KeyCode::Char('p') && self.view != View::Current {
             return self.enabled(Action::Pause).then_some(Action::Pause);
         }
         if code == KeyCode::Char('d') && self.enabled(Action::Discussion) {
@@ -1138,11 +1143,18 @@ impl App {
         }
         match event.kind {
             MouseEventKind::Down(MouseButton::Left) => {
-                self.copy_pressed = self
+                let in_action_bar = self.action_bar.contains(point)
+                    && self.dialog.is_none()
+                    && self.search_before.is_none();
+                self.screen.bar_pressed = self
                     .hits
                     .iter()
-                    .any(|(rect, action)| rect.contains(point) && matches!(action, Action::Copy));
-                if self.copy_pressed {
+                    .rev()
+                    .find(|(rect, action)| {
+                        rect.contains(point) && (in_action_bar || *action == Action::Copy)
+                    })
+                    .copied();
+                if self.bar_pressed.is_some() {
                     return;
                 }
                 self.selection.mouse_down(event.column, event.row);
@@ -1158,11 +1170,9 @@ impl App {
                 self.selection.mouse_drag(event.column, event.row);
             }
             MouseEventKind::Up(MouseButton::Left) => {
-                if std::mem::take(&mut self.copy_pressed) {
-                    if self.hits.iter().any(|(rect, action)| {
-                        rect.contains(point) && matches!(action, Action::Copy)
-                    }) {
-                        self.act(Action::Copy);
+                if let Some((rect, action)) = self.screen.bar_pressed.take() {
+                    if rect.contains(point) && self.hits.contains(&(rect, action)) {
+                        self.act(action);
                     }
                     return;
                 }

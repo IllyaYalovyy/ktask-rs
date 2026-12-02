@@ -18,7 +18,7 @@
 │• Current task attempt recorded  ││                                 │
 │• #1 created: Live recorded usage││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE USAGE PAUSED · 70x22 · keyboard+mouse
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Paused; useful work and        ││                                 │
 │  session retained               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

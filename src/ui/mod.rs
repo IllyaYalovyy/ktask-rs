@@ -58,6 +58,8 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     app.log_rect = Rect::default();
     frame.render_widget(Block::new().style(Style::new().bg(BG).fg(TEXT)), area);
     if !fits(area.as_size()) {
+        app.screen.action_menu = None;
+        app.screen.action_bar = Rect::default();
         frame.render_widget(
             Paragraph::new("Please resize to at least 70 x 22.\nq or Ctrl-C: quit"),
             area,
@@ -176,7 +178,9 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         footer,
     );
     if app.action_menu.is_some() {
+        app.selection.finish_frame(frame.buffer_mut());
         actions::draw_menu(frame, app, body);
+        return;
     }
     if app.search_before.is_some() {
         draw_search(frame, app, toolbar, actions);

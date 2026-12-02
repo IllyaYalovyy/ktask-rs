@@ -598,16 +598,22 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
         )?;
         let mut t = Terminal::open_project(BIN, root, &project, 110, 44)?;
         let startup = screen(&t, mouse, "Set up this project first")?;
-        assert_eq!(
-            startup.lines().nth(41).map(str::trim_end),
-            Some("[u Readiness] [F8 More actions]"),
+        assert!(
+            startup
+                .lines()
+                .nth(41)
+                .unwrap()
+                .starts_with("[u Readiness]"),
             "{startup}"
         );
         activate(&mut t, mouse, "2", "2 Queue")?;
         let setup_queue = screen(&t, mouse, "Queue · 0 shown")?;
-        assert_eq!(
-            setup_queue.lines().nth(41).map(str::trim_end),
-            Some("[u Readiness] [F8 More actions]"),
+        assert!(
+            setup_queue
+                .lines()
+                .nth(41)
+                .unwrap()
+                .starts_with("[a Add] [u Readiness]"),
             "{setup_queue}"
         );
         open(&mut t, mouse, "1", "1 Current", "Set up this project first")?;

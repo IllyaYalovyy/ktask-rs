@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 70x22 · keyboard+mouse
@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 70x22 · keyboard+mouse
@@ -386,7 +386,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 70x22 · keyboard+mouse
@@ -653,7 +653,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIX FORM · 120x36 · keyboard+mouse
@@ -690,7 +690,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRMATION · 120x36 · keyboard+mouse
@@ -727,7 +727,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 120x36 · keyboard+mouse
@@ -764,7 +764,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 120x36 · keyboard+mouse
@@ -801,7 +801,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 120x36 · keyboard+mouse
@@ -838,7 +838,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live · 120x36 · keyboard+mouse
@@ -875,7 +875,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED FIX · 120x36 · keyboard+mouse
@@ -912,7 +912,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ done · 120x36 · keyboard+mouse
@@ -949,7 +949,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO STEPS · 120x36 · keyboard+mouse
@@ -986,7 +986,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 120x36 · keyboard+mouse
@@ -1023,7 +1023,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 120x36 · keyboard+mouse
@@ -1060,7 +1060,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 120x36 · keyboard+mouse
@@ -1097,7 +1097,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 120x36 · keyboard+mouse
@@ -1134,7 +1134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 120x36 · keyboard+mouse
@@ -1171,7 +1171,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT PRESELECTED · 120x36 · keyboard+mouse
@@ -1208,7 +1208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT CONFIRMATION · 120x36 · keyboard+mouse
@@ -1245,7 +1245,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 120x36 · keyboard+mouse
@@ -1282,7 +1282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │s stop · [ ] older/newer · b fixes · Esc: close, it keeps running           │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #3 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED FIX · 120x36 · keyboard+mouse
@@ -1319,7 +1319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER FIX · 120x36 · keyboard+mouse
@@ -1356,7 +1356,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FIX · 120x36 · keyboard+mouse
@@ -1393,7 +1393,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-#1 [r Run] [F8 More a│                                                                            │
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 120x36 · keyboard+mouse
@@ -1430,7 +1430,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [F8 More actions]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
 Agent fix #3: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST FIX · 120x36 · keyboard+mouse
@@ -1467,7 +1467,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-[Enter Open] [F8 More│                                                                            │
+[Enter Open] [m Move]│                                                                            │
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 120x36 · keyboard+mouse
@@ -1504,6 +1504,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Agent fix #3: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

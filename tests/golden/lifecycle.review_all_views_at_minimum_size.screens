@@ -18,7 +18,7 @@
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [a Add] [r Retry] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VIEW 3 History · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #130 Done     Failure recovery · case 130               1 <t> $0.03│
 │  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
-#121 [C Copy to queue] [F8 More actions]
+#121 [Enter Details] [C Copy to queue] [V Reviews] [S Stats] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VIEW 4 Config · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [F8 More actions]
+[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VIEW 5 About · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Esc Back] [l Events] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VIEW 1 Current · 70x22 · mouse
@@ -110,6 +110,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

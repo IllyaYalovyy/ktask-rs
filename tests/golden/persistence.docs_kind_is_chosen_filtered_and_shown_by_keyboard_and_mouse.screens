@@ -26,7 +26,7 @@
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE DOCS TASK SAVED · 100x30 · mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD DOCS FILTER · 100x30 · mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE DOCS FILTER · 100x30 · mouse
@@ -119,6 +119,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

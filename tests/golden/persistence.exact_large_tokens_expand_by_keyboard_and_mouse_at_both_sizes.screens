@@ -18,7 +18,7 @@
 │• Current task attempt recorded  ││                                 │
 │• #1 created: Failed current     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 197,530,864,218 · 70x22 · keyboard+mouse
@@ -179,7 +179,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 175,308,642,196 · 70x22 · keyboard+mouse
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 153,086,421,974 · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 70x22 · mouse
@@ -363,7 +363,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 100x45 · keyboard+mouse
@@ -409,7 +409,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
@@ -455,7 +455,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
@@ -501,7 +501,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
@@ -547,7 +547,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
@@ -593,7 +593,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │
+#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 246,913,578,024 · 100x45 · keyboard+mouse
@@ -639,7 +639,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 197,530,864,218 · 100x45 · keyboard+mouse
@@ -685,7 +685,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 175,308,642,196 · 100x45 · keyboard+mouse
@@ -731,7 +731,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE STATS 153,086,421,974 · 100x45 · keyboard+mouse
@@ -777,7 +777,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY · 70x22 · keyboard+mouse
@@ -800,7 +800,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 70x22 · keyboard+mouse
@@ -1053,7 +1053,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 │                                                               ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS FIRST · 100x45 · keyboard+mouse
@@ -1099,7 +1099,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
@@ -1145,7 +1145,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
@@ -1191,7 +1191,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
@@ -1237,7 +1237,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE HISTORY DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
@@ -1283,6 +1283,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [C Copy to queue] [F8 More actions]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

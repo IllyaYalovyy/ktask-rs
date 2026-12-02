@@ -410,12 +410,12 @@ impl App {
         if !self.hub.rows.is_empty() {
             controls.push(("Enter Open", Action::OpenProject));
         }
-        if self.hub.unregistered.is_some() {
-            controls.push(("n Add this folder", Action::RegisterProject));
-        }
         if self.hub.selected_row().is_some() {
             controls.push(("m Move", Action::MoveProject));
             controls.push(("D Delete", Action::DeleteProject));
+        }
+        if self.hub.unregistered.is_some() {
+            controls.push(("n Add this folder", Action::RegisterProject));
         }
         if self.hub.selected_row().is_some() || !self.hub.stored() {
             controls.push(("i Investigate", Action::Investigate));

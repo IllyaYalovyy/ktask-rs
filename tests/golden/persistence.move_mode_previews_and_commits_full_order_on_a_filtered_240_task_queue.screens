@@ -18,7 +18,7 @@
 │  #10  Pending  Durable task 10                                     │
 │  #11  Pending  Durable task 11                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FILTERED QUEUE · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #11  Pending  Durable task 11                                     │
 │  #12  Pending  Durable task 12                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT QUEUE DETAILS · 70x22 · keyboard+mouse
@@ -179,7 +179,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #11  Pending  Durable task 11                                     │
 │  #12  Pending  Durable task 12                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DESTINATION CHANGED ELSEWHERE · 70x22 · keyboard+mouse
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #10  Pending  Durable task 10                                     │
 │  #11  Pending  Durable task 11                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE TITLES AT FULL LENGTH · 120x30 · keyboard+mouse
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Durable task 18                               unconfigured        ││/ none                            │
 │  #19  Pending  Durable task 19                               unconfigured        ││Attempt 1 · Running · Active <t>  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FILTERED QUEUE · 120x30 · keyboard+mouse
@@ -310,7 +310,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
 │  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT QUEUE DETAILS · 120x30 · keyboard+mouse
@@ -341,7 +341,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #19  Pending  Dura│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │dex/fixture-judge-2 │
 │  #20  Pending  Dura│[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ENTER MOVE MODE · 120x30 · keyboard+mouse
@@ -496,7 +496,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
 │  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DESTINATION CHANGED ELSEWHERE · 120x30 · keyboard+mouse
@@ -589,6 +589,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #18  Pending  Durable task 18                               unconfigured        ││Validation: codex/fixture-judge-2 │
 │  #19  Pending  Durable task 19                               unconfigured        ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

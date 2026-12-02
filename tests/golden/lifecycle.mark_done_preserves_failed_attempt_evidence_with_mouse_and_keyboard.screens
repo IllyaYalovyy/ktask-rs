@@ -18,7 +18,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 │• Stopped for a decision         ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY · 70x22 · mouse

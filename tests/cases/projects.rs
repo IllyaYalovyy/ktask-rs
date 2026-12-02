@@ -239,7 +239,7 @@ fn starting_outside_a_project_opens_projects_and_adds_the_folder_only_on_request
         let started = t.screen("projects at startup", |s| {
             s.contains("Projects · 1 registered")
                 && s.contains("is not a project · n adds it")
-                && s.contains("[F8 More actions]")
+                && s.contains("[n Add this folder]")
         })?;
         crate::support::record("STARTUP OUTSIDE A PROJECT", mouse, &started);
         assert!(started.starts_with(" alpha-app"));
@@ -468,8 +468,11 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
                         .unwrap()
                         .contains(env!("CARGO_PKG_VERSION"))
                 );
-                let more = support::location(&shown, "[F8 More actions]")?;
-                assert_eq!(more.1, usize::from(rows - 3), "{shown}");
+                let bar = shown.lines().nth(usize::from(rows - 3)).unwrap();
+                assert!(
+                    bar.contains("[F8 More]") || bar.contains("[q Quit]"),
+                    "{shown}"
+                );
             }
 
             if !mouse {
@@ -521,7 +524,7 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     })?;
     crate::support::record("PROJECTS AT 70 x 22", false, &narrow);
     assert!(row(&narrow, "beta-lib").contains("* beta-lib"));
-    assert!(narrow.contains("[Enter Open]") && narrow.contains("[F8 More actions]"));
+    assert!(narrow.contains("[Enter Open]") && narrow.contains("[F8 More]"));
     let (column, line) = support::location(&narrow, "gamma-docs")?;
     // One notch moves three rows: from the third project to the last.
     t.wheel(true, column as u16, line as u16)?;
@@ -591,7 +594,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
         fs::create_dir(&restored)?;
         let mut t = Terminal::open_project(DEV, root, &restored, 110, 30)?;
         t.screen("projects at startup", |s| {
-            s.contains("Projects · 4 registered") && s.contains("[F8 More actions]")
+            s.contains("Projects · 4 registered") && s.contains("[n Add this folder]")
         })?;
 
         if mouse {

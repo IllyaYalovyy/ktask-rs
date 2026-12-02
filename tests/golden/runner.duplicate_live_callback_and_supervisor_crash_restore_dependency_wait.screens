@@ -24,6 +24,6 @@
 │  Why: Check build failed (exit 127) · The…     ││                                                │
 │• Workflow · Remediate · repair round 0/10      ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [X Decline] [F8 More actions]
+#1 [r Recheck] [Enter Details] [o Report] [g Path] [X Decline] [s Stop] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

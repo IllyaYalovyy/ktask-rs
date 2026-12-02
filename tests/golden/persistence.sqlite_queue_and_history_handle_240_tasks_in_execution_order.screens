@@ -18,7 +18,7 @@
 │  #239 Pending  Durable task 239                                    │
 │› #240 Pending  Durable task 240                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#121 [u Readiness] [F8 More actions]
+#240 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY · 70x22 · keyboard
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #111 Done     [Human] Durable task 111 <date> 0 <t> -             │
 │  #110 Done     [Human] Durable task 110 <date> 0 <t> -             │
 ╰────────────────────────────────────────────────────────────────────╯
-#120 [C Copy to queue] [F8 More actions]
+#120 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY DETAILS · 70x22 · keyboard

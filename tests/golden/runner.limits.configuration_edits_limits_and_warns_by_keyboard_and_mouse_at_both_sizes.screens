@@ -32,7 +32,7 @@
 │                                                                                                                      │
 │Limit warnings: 1 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · keyboard
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Limit warnings: 1 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · keyboard
@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved artifact_attempt_files: 6 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 120x36 · mouse
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · mouse
@@ -217,7 +217,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved artifact_attempt_files: 7 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 80x24 · keyboard
@@ -242,7 +242,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
 ││                                                                            ││
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
-[│                                                                            │
+[│                                                                            │]
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · keyboard
@@ -267,7 +267,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · keyboard
@@ -292,7 +292,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │Limit warnings: 2 · Select a marked limit for details                         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
 Saved artifact_attempt_files: 4 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 80x24 · mouse
@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
 ││                                                                            ││
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
-[│                                                                            │
+[│                                                                            │]
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · mouse
@@ -342,7 +342,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · mouse
@@ -367,7 +367,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │Limit warnings: 2 · Select a marked limit for details                         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [c Checks] [F8 More]
 Saved artifact_attempt_files: 5 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 70x22 · keyboard
@@ -413,7 +413,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · keyboard
@@ -436,7 +436,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 6 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_bytes · 70x22 · keyboard
@@ -459,7 +459,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the 3 bytes a successful task needed                                │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 6 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_files · 70x22 · keyboard
@@ -482,7 +482,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the 4 files a successful task needed                                │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 6 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 70x22 · mouse
@@ -528,7 +528,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · mouse
@@ -551,7 +551,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 7 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_bytes · 70x22 · mouse
@@ -574,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the 3 bytes a successful task needed                                │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 7 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_files · 70x22 · mouse
@@ -597,6 +597,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the 4 files a successful task needed                                │
 │Limit warnings: 2 · Select a marked limit for details               │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved artifact_attempt_files: 7 in force (project)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

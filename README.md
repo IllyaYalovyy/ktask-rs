@@ -56,8 +56,10 @@ use, launch with `--project-name UNIQUE_NAME`. Each instance retains its own dat
 
 Click tabs, rows, buttons, and form fields; use the wheel to scroll. `0`–`5` or `Tab`
 switches screens (`0` is **Projects**); `j/k`, arrows, `PgUp/PgDn`, and `Home/End`
-navigate. Click **More actions** or press `F8` for secondary commands. Use the arrows and
-Enter to choose, or use a command’s shortcut from the screen. `?` shows shortcuts.
+navigate. The action line shows the applicable commands that fit, starting with the selected
+item's most useful actions and then the screen's actions. **F8 More** appears when commands
+remain. Click it or press `F8` to see those commands, then use the arrows and Enter to choose.
+You can use a command’s shortcut directly from the screen. `?` shows shortcuts.
 
 **Current Task** leads with the situation: one line says what is happening and which action it
 calls for, and the action bar lists that action first. An open question from the worker gets its
@@ -67,8 +69,8 @@ and the source of any reused checks. Press `o` to open the log or report and swi
 Press Enter for task details, including models and token usage. Activity shows events for the
 current task and `l` opens all events.
 
-The task state determines which commands appear. Each task command shows the ID of the
-task it acts on.
+The task state determines which commands appear. The action line shows a task's ID once,
+before the actions that apply to it.
 
 | State | Actions |
 | --- | --- |

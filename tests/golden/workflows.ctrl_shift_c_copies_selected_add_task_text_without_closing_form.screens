@@ -24,6 +24,6 @@
 │  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
 │  #17  Pending  Workspace cleanup · case 17                         ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [r Retry] [F8 More actions] [Copy]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Retry] [F8 More]
 Sent 9 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

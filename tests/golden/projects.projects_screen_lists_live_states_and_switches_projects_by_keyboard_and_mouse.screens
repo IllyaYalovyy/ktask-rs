@@ -26,7 +26,7 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#111 [u Readiness] [F8 More actions]
+#111 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS · 110x30 · keyboard+mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [F8 More actions]                                                           [↑ Select] [↓ Select]
+[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#221 [v Approve] [F8 More actions]
+#221 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING FOLDER · 110x30 · keyboard+mouse
@@ -181,7 +181,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[m Move] [F8 More actions]                                                               [↑ Select] [↓ Select]
+[m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
@@ -212,6 +212,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #128 Pending  Projects fixture 128                           unconfigured││                               │
 │  #129 Pending  Projects fixture 129                           unconfigured││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-#111 [u Readiness] [F8 More actions]
+#114 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #111 [r Run] [u Readiness] [F8 More]
 Opened alpha-app · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

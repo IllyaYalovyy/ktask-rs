@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PASTED CRITERIA · 120x30 · keyboard+mouse
@@ -264,7 +264,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
@@ -295,7 +295,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Tab: field · Space: choice                                                  │                    │
 │                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[u Readiness] [F8 Mor╰────────────────────────────────────────────────────────────────────────────╯
+[u Readiness] [a Add]╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 120x30 · keyboard+mouse
@@ -326,7 +326,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 120x30 · keyboard+mouse
@@ -357,7 +357,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [F8 More actions]
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
@@ -388,6 +388,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Tab: field · Space: choice                                                  │                    │
 │                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [u Readiness] [F8 ╰────────────────────────────────────────────────────────────────────────────╯
+#1 [u Readiness] [r R╰────────────────────────────────────────────────────────────────────────────╯odels] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

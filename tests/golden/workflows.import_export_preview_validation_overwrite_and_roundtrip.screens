@@ -26,7 +26,7 @@
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Retry] [i Insert] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OVERWRITE CONFIRMATION · 120x30 · mouse
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [r Retry] [F8 More actions]
+#241 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Imported 2 tasks · simulated files only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -32,7 +32,7 @@
 │                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Close] [Copy]        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [C Copy to queue] ╰────────────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯ussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 120x36 · keyboard+mouse
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
 │                    │[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#1 [C Copy to queue] │                                                                            │
+#1 [Enter Details] [C│                                                                            │ussion] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report in attempt summary · 80x24 · keyboard+mouse
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
 ││[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] ││
 ╰│                                                                            │╯
-#│                                                                            │
+#│                                                                            │]
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 80x24 · keyboard+mouse
@@ -119,6 +119,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││←/→ section · / find · PgUp/PgDn scroll · Esc close                         ││
 ││[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   ││
 ╰│[Close] [Copy]                                                              │╯
-#│                                                                            │
+#│                                                                            │]
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

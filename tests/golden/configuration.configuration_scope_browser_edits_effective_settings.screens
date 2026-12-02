@@ -18,7 +18,7 @@
 │codex/inherited [user defaults]                                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/own-model [project override]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms                                                           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 70x22 · keyboard+mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │45000 ms                                                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 70x22 · keyboard+mouse
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │100000 / 400000 [built-in]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit editor · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 70x22 · keyboard
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │12345 / 49380 [instance default]                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 70x22 · keyboard+mouse
@@ -271,7 +271,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Also affects existing projects that inherit user default models.    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 70x22 · keyboard+mouse
@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 0 user · 2 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 70x22 · keyboard+mouse
@@ -340,7 +340,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 1 user · 1 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 70x22 · keyboard+mouse
@@ -363,7 +363,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │12345 / 49380 [instance default]                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 70x22 · mouse
@@ -386,7 +386,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/inherited [user defaults]                                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 70x22 · mouse
@@ -409,7 +409,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/own-model [project override]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit setting · 70x22 · mouse
@@ -432,7 +432,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │100000 / 400000 [built-in]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 70x22 · mouse
@@ -455,7 +455,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │12345 / 49380 [instance default]                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 70x22 · mouse
@@ -478,7 +478,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 0 user · 2 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 120x36 · keyboard+mouse
@@ -515,7 +515,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/inherited [user defaults]                                                                                       │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 120x36 · keyboard+mouse
@@ -552,7 +552,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/inherited [use│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 120x36 · keyboard+mouse
@@ -589,7 +589,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/own-model [project override]                                                                                    │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 120x36 · keyboard+mouse
@@ -626,7 +626,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms                                                                                                             │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 120x36 · keyboard+mouse
@@ -663,7 +663,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │600000 ms           │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
 Project configuration╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default saved · 120x36 · keyboard+mouse
@@ -700,7 +700,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │45000 ms                                                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 120x36 · keyboard+mouse
@@ -737,7 +737,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │3 available template│                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 120x36 · keyboard+mouse
@@ -774,7 +774,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │3 available template│                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[Esc Back] [F8 More a╰────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [e Prefe╰────────────────────────────────────────────────────────────────────────────╯iew lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit setting · 120x36 · keyboard+mouse
@@ -811,7 +811,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │100000 / 400000 [built-in]                                                                                            │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit editor · 120x36 · keyboard+mouse
@@ -848,7 +848,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │100000 / 400000 [built-in]                                                                                            │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 120x36 · keyboard+mouse
@@ -885,7 +885,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │12345 / 49380 [instance default]                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 120x36 · keyboard+mouse
@@ -922,7 +922,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Also affects existing projects that inherit user default models.                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 120x36 · keyboard+mouse
@@ -959,7 +959,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Also affects existin│                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[Esc Back] [F8 More a│                                                                            │
+[Enter Edit] [e Prefe│                                                                            │iew lenses] [F8 More]
 Saved output_rows: 12╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 120x36 · keyboard+mouse
@@ -996,7 +996,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 0 user · 2 built-in                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 120x36 · keyboard+mouse
@@ -1033,7 +1033,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1 project override · 1 user · 1 built-in                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 120x36 · keyboard+mouse
@@ -1070,6 +1070,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │12345 / 49380 [instance default]                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [F8 More]
 Saved output_rows: 12345 in force (instance)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

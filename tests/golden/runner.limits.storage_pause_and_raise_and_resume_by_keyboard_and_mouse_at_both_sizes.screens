@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-refused · 120x36 · keyboard+mouse
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-raise · 120x36 · keyboard+mouse
@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes and nothing that caused the …
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-resumed · 120x36 · keyboard+mouse
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-pause · 80x24 · keyboard+mouse
@@ -168,7 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  resume                              ││Proof: result.txt contains verified   │
 │• Resource limit: shared storage      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-refused · 80x24 · keyboard+mouse
@@ -193,7 +193,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │╰────────────────────────────────────────────────────────────────────────────╯│
 │• Supervisor yielded this attempt for ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-raise · 80x24 · keyboard+mouse
@@ -218,7 +218,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  storage_max_bytes is 1048576 bytes,…││Proof: result.txt contains verified   │
 │• Supervisor yielded this attempt for ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 command conflict: Resume refused: storage_max_bytes is 1048576 bytes, needed 00…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ storage-resumed · 80x24 · keyboard+mouse
@@ -243,6 +243,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[a Add] [F8 More actions]
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

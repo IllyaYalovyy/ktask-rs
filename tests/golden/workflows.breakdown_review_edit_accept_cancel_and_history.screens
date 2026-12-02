@@ -24,6 +24,6 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [F8 More actions]
+#1 [r Run] [Enter Details] [o Log] [g Path] [D Mark done] [B Stop after] [x Cancel] [F8 More]
 #1 stopped · changes stashed (mock) · Run starts it fresh
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

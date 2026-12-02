@@ -14234,7 +14234,10 @@ fn queue_readiness_actions_target_current_instead_of_the_selected_draft() -> Res
             t.screen("Queue open", |s| shows_view(s, "Queue"))?;
             press(&mut t, mouse, "#2   Needs approval", "j")?;
             let selected = t.screen("later draft selected", |s| {
-                s.contains("› #2   Needs approval") && s.contains("#1 [u Readiness]")
+                s.contains("› #2   Needs approval")
+                    && s.lines()
+                        .nth(usize::from(rows - 3))
+                        .is_some_and(|bar| bar.starts_with("#2 [v Approve]"))
             })?;
             crate::support::record("LATER DRAFT SELECTED", mouse, &selected);
 
@@ -14760,16 +14763,18 @@ fn queue_leads_with_details_for_ai_waiting_behind_a_human_task() -> Result {
             t.screen("Queue open", |s| shows_view(s, "Queue"))?;
             press(&mut t, mouse, "#2   Pending", "j")?;
             let ai = t.screen("pending AI selected", |s| s.contains("› #2   Pending"))?;
-            assert_eq!(
-                ai.lines().nth(usize::from(rows - 3)).map(str::trim_end),
-                Some("#2 [Enter Details] [F8 More actions]"),
+            let bar = ai.lines().nth(usize::from(rows - 3)).unwrap();
+            assert!(
+                bar.starts_with("#2 [Enter Details] [e Edit] [m Move] [x Cancel]"),
                 "{ai}"
             );
             crate::support::record("AI DETAILS LEAD", mouse, &ai);
 
-            press(&mut t, mouse, "F8 More actions", "\x1b[19~")?;
+            press(&mut t, mouse, "F8 More", "\x1b[19~")?;
             let menu = t.screen("AI work's More actions", |s| s.contains("╭ More actions "))?;
-            assert!(menu.contains("#2 [D Mark done]"), "{menu}");
+            let popup = support::dialog_text(&menu, "More actions", None);
+            assert!(!popup.contains("[Enter Details]"), "{menu}");
+            assert_eq!(popup.contains("#2 [D Mark done]"), cols == 70, "{menu}");
             crate::support::record("AI COMPLETION IN MENU", mouse, &menu);
             t.send("\x1b")?;
             t.screen("More actions closed", |s| !s.contains("╭ More actions "))?;
@@ -14833,7 +14838,9 @@ exec /usr/bin/git "$@"
             && !s.contains("Supervisor preparing the next task")
     })?;
     assert!(
-        paused.contains("#2 [Enter Details] [F8 More actions]"),
+        paused
+            .lines()
+            .any(|line| line.starts_with("#2 [Enter Details]")),
         "{paused}"
     );
     crate::support::record("PAUSED AT HANDOFF", true, &paused);
@@ -17668,18 +17675,15 @@ fn pause_ends_runners_gracefully_from_the_cli_and_any_tui_screen() -> Result {
         } else {
             t.send("2")?;
         }
-        let queue = t.screen("queue offers pause", |s| {
+        let queue = t.screen("queue offers details and stop", |s| {
             shows_view(s, "Queue")
-                && s.contains("p Pause")
+                && s.contains("#1 [Enter Details] [s Stop]")
                 && s.contains("Workflow · Implement · repair round 0/10")
                 && s.contains("? new tokens")
         })?;
+        assert!(!queue.contains("[p Pause]"), "{queue}");
         crate::support::record("QUEUE WHILE RUNNING", mouse, &queue);
-        if mouse {
-            t.click_action("p Pause")?;
-        } else {
-            t.send("p")?;
-        }
+        t.send("p")?;
         f.supervisor_stopped()?;
         let paused = t.screen("paused from queue", |s| s.contains("Current #1 · Paused"))?;
         crate::support::record("PAUSED FROM QUEUE", mouse, &paused);

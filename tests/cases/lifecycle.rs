@@ -397,7 +397,10 @@ fn review_all_views_at_minimum_size() -> Result {
         ("1 Current", "╭ Workflow "),
     ] {
         let screen = click(&mut t, tab, marker)?;
-        assert!(screen.contains("[F8 More actions]"), "{screen}");
+        assert!(
+            screen.contains("[? Help]") || screen.contains("[F8 More]"),
+            "{screen}"
+        );
         crate::support::record(&format!("VIEW {tab}"), true, &screen);
     }
     quit(&mut t)

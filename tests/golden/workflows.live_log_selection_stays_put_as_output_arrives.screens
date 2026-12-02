@@ -26,7 +26,7 @@
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions] [Copy]
+#1 [p Pause] [Enter Details] [o Close output] [End Follow] [g Path] [s Stop] [D Mark done] [T Restart] [Copy] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE LOG UPDATED · 120x30 · mouse
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions] [Copy]
+#1 [p Pause] [Enter Details] [o Close output] [End Follow] [g Path] [s Stop] [D Mark done] [T Restart] [Copy] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

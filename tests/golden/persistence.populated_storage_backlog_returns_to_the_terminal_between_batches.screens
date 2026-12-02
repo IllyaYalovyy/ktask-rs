@@ -38,7 +38,7 @@
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Cleaned 1 attempt(s), 896 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION POPULATED KEYBOARD BATCH · 110x42 · mouse
@@ -81,7 +81,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [F8 More actions]
+[Enter Edit] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Cleaned 1 attempt(s), 398 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETENTION PARTIAL HISTORY SCREEN · 110x42 · mouse
@@ -124,6 +124,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │               │
 │               │[Overview] [Summary] [Reviews] [Failures] [Results] [Transcripts] [Find]    │               │
 ╰───────────────│[Down] [Close] [Copy]                                                       │───────────────╯
-#1 [C Copy to qu│                                                                            │
+#1 [Enter Detail│                                                                            │ [F8 More]
 Cleaned 1 attemp╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

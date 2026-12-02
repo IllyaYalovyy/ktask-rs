@@ -467,7 +467,9 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
         t.resize(70, 22)?;
         let screen = t.screen("minimum view with controls", |s| {
             // Wait for the application redraw, not the parser's cropped old frame.
-            s.contains(marker) && s.lines().count() <= 22 && s.contains("[F8 More actions]")
+            s.contains(marker)
+                && s.lines().count() <= 22
+                && (s.contains("[F8 More]") || s.contains("[? Help]"))
         })?;
         crate::support::record(&format!("MINIMUM {tab}"), true, &screen);
         t.resize(120, 30)?;
@@ -1257,8 +1259,11 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             let queue = t.screen("second task selected", |s| s.contains("› #2 "))?;
             crate::support::record("PENDING QUEUE", mouse, &queue);
             let bar = queue.lines().nth(usize::from(rows - 3)).unwrap();
-            assert_eq!(bar.trim(), "#1 [r Retry] [F8 More actions]");
-            assert!(!queue.contains("[e Edit]"));
+            assert!(
+                bar.starts_with("#2 [Enter Details] [e Edit] [m Move] [x Cancel]"),
+                "{queue}"
+            );
+            assert_eq!(bar.contains("#1 [r Retry]"), cols >= 100, "{queue}");
             assert!(queue.lines().next().unwrap().starts_with(" demo workspace"));
             assert!(
                 queue
@@ -1270,25 +1275,43 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             assert!(t.bold_at(1, 0));
 
             if mouse {
-                t.click("F8 More actions")?;
+                t.click("F8 More")?;
             } else {
                 t.send("\x1b[19~")?;
             }
-            let menu = t.screen("More actions scopes the selected task", |s| {
-                s.contains("╭ More actions ") && s.contains("#2 [e Edit]")
+            let menu = t.screen("More contains only commands off the line", |s| {
+                s.contains("╭ More actions ")
             })?;
             crate::support::record("QUEUE MORE ACTIONS", mouse, &menu);
-            assert!(!menu.contains("#1 [e Edit]"));
-            if mouse {
-                t.click("e Edit")?;
+            let popup = support::dialog_text(&menu, "More actions", None);
+            assert_eq!(popup.contains("#1 [r Retry]"), cols == 70, "{menu}");
+            assert!(!popup.contains("[e Edit]"), "{menu}");
+            if cols == 100 {
+                t.resize(70, 22)?;
+                let narrow = closed(&t, "╭ More actions ", "› #2 ")?;
+                assert!(
+                    !narrow.lines().nth(19).unwrap().contains("[r Retry]"),
+                    "{narrow}"
+                );
+                if mouse {
+                    t.click("F8 More")?;
+                } else {
+                    t.send("\x1b[19~")?;
+                }
+                let resized = t.screen("Retry moves to More on resize", |s| {
+                    support::dialog_text(s, "More actions", None).contains("#1 [r Retry]")
+                })?;
+                support::record("RETRY MOVES TO MORE ON RESIZE", mouse, &resized);
+                t.resize(cols, rows)?;
+                closed(&t, "╭ More actions ", "› #2 ")?;
             } else {
-                let (start, _) = menu
-                    .lines()
-                    .enumerate()
-                    .find(|(_, line)| line.contains("› #"))
-                    .unwrap();
-                let (_, edit) = location(&menu, "#2 [e Edit]")?;
-                t.send(&format!("{}\r", "\x1b[B".repeat(edit - start)))?;
+                t.send("\x1b")?;
+                closed(&t, "╭ More actions ", "› #2 ")?;
+            }
+            if mouse {
+                t.click_action("e Edit")?;
+            } else {
+                t.send("e")?;
             }
             let editing = t.screen("editing the selected task", |s| {
                 s.contains("Edit task") && s.contains("Approve the queue interaction")
@@ -1298,30 +1321,34 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             closed(&t, "Edit task", "› #2 ")?;
 
             if mouse {
-                t.click("r Retry")?;
+                t.click_action("r Retry")?;
             } else {
                 t.send("r")?;
             }
             let running = t.screen("retry starts current task", |s| {
-                s.contains("Current #1 · Running") && s.contains("#1 [p Pause]")
+                s.contains("Current #1 · Running") && s.contains("#2 [Enter Details]")
             })?;
             crate::support::record("RETRY RUNS CURRENT TASK", mouse, &running);
-            assert!(!running.contains("[r Run]") && !running.contains("[r Retry]"));
+            assert!(
+                !running.contains("[r Run]")
+                    && !running.contains("[r Retry]")
+                    && !running.contains("[p Pause]")
+            );
             if mouse {
-                t.click("F8 More actions")?;
+                t.click("F8 More")?;
             } else {
                 t.send("\x1b[19~")?;
             }
             let running_menu = t.screen("running queue menu", |s| s.contains("╭ More actions "))?;
             crate::support::record("RUNNING QUEUE MENU", mouse, &running_menu);
-            assert!(!running_menu.contains("[r Run]") && !running_menu.contains("[r Retry]"));
+            assert!(
+                !running_menu.contains("[r Run]")
+                    && !running_menu.contains("[r Retry]")
+                    && !running_menu.contains("[p Pause]")
+            );
             t.send("\x1b")?;
-            closed(&t, "╭ More actions ", "#1 [p Pause]")?;
-            if mouse {
-                t.click("p Pause")?;
-            } else {
-                t.send("p")?;
-            }
+            closed(&t, "╭ More actions ", "#2 [Enter Details]")?;
+            t.send("p")?;
             t.screen("retry paused", |s| s.contains("Current #1 · Paused"))?;
             if mouse {
                 t.click_action("q Quit")?;

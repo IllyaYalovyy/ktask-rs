@@ -32,6 +32,6 @@
 │                              │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                              │
 │                              │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                              │
 ╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯
-#1 [C Copy to queue] [F8 More a│                                                                            │
+#1 [Enter Details] [C Copy to q│                                                                            │ Events] [? Help] [q Quit]
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

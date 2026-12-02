@@ -32,7 +32,7 @@
 │• #1 created: Show what was left out                      ││                                                          │
 │• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#1 [C Copy to queue] │                                                                            │
+#1 [Enter Details] [C│                                                                            │tats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [F8 More actions]
+#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse
@@ -119,6 +119,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
 ││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      ││
 ╰│[Close] [Copy]                                                              │╯
-#│                                                                            │
+#│                                                                            │]
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

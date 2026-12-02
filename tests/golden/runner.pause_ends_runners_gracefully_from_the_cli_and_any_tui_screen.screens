@@ -28,7 +28,7 @@
 │                                                                           ││Attempt 1 · Running · Active <t>│
 │                                                                           ││1 calls · uncached unknown ·   │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED FROM QUEUE · 110x32 · keyboard+mouse
@@ -61,6 +61,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

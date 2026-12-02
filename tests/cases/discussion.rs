@@ -211,7 +211,7 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
 
 fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.still("task controls", |s| {
-        s.contains("Current #1") && s.contains("[F8 More actions]")
+        s.contains("Current #1") && s.contains("[F8 More]")
     })?;
     press(terminal, mouse, "d Discussion", "d")?;
     terminal.screen("discussion", |s| s.contains("Task #1 · Discussion"))?;

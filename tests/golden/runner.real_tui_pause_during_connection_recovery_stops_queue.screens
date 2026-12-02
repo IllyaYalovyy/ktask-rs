@@ -18,7 +18,7 @@
 │Provider turn failed · automatic retry 1/2 after 1s · same attempt, │
 │work retained; Pause cancels                                        │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [F8 More actions]
+#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY PAUSED · 70x22 · keyboard+mouse
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Provider turn failed · automatic retry 1/2 after 1s · same attempt, │
 │work retained; Pause cancels                                        │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [F8 More actions]
+#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
