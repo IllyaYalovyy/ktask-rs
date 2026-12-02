@@ -15619,6 +15619,83 @@ fn cli_marked_human_completion_stops_active_queue() -> Result {
 }
 
 #[test]
+fn cli_marked_completion_allows_the_current_provider_wait_to_resume() -> Result {
+    let f = Fixture::new()?;
+    for title in [
+        "Waiting for provider",
+        "Successor",
+        "Already completed work",
+    ] {
+        f.add(title)?;
+    }
+    f.provider("rate")?;
+    let mut run = Running(
+        f.process()
+            .args(["run", "--queue"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    f.next_limit_wait()?;
+    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+
+    f.ok(&["stop-after", "3"])?;
+    f.ok(&["done", "3"])?;
+    let service = Service::open(f.db()?, &f.root, None)?;
+    let state = service.execution_session()?.unwrap().state;
+    assert!(matches!(state.as_str(), "running" | "resume_requested"));
+    f.provider("normal")?;
+    f.db()?.connection().execute(
+        "UPDATE attempts SET resume_at_ms=waiting_since_ms WHERE task_id=1 AND wait_reason='rate_limit'",
+        [],
+    )?;
+    assert!(run.0.wait()?.success());
+
+    let completed = f.ok(&["show", "1"])?;
+    assert_eq!(completed["status"], "succeeded");
+    assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(completed["attempts"][0]["id"], attempt);
+    let session = service.execution_session()?.unwrap();
+    assert_eq!(session.state, "stopped");
+    assert_eq!(session.reason, "Stopped after task #3 completed");
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn cli_marked_completion_allows_an_answer_to_resume_the_current_task() -> Result {
+    for mode in ["--queue", "--one"] {
+        let f = Fixture::new()?;
+        for title in ["Waiting for answer", "Successor", "Already completed work"] {
+            f.add(title)?;
+        }
+        f.provider("question")?;
+        f.ok(&["run", mode])?;
+        f.state("waiting")?;
+        let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+
+        f.ok(&["stop-after", "3"])?;
+        f.ok(&["done", "3"])?;
+        let service = Service::open(f.db()?, &f.root, None)?;
+        assert_eq!(service.execution_session()?.unwrap().state, "waiting");
+        let receipt = f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+        assert!(receipt["continuation_error"].is_null(), "{receipt}");
+        f.state("succeeded")?;
+        f.supervisor_stopped()?;
+
+        let completed = f.ok(&["show", "1"])?;
+        assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
+        assert_eq!(completed["attempts"][0]["id"], attempt);
+        let session = service.execution_session()?.unwrap();
+        assert_eq!(session.state, "stopped");
+        assert_eq!(session.reason, "Stopped after task #3 completed");
+        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn observer_recovers_interrupted_marked_task_and_stops_before_successor() -> Result {
     use nix::sys::signal::Signal;
     let f = Fixture::new()?;

@@ -57,10 +57,10 @@ fn continue_session_inner(
     paths: &Paths,
     intervention: bool,
 ) -> Result<bool> {
-    let Some(session) = service.execution_session()? else {
+    let Some(session) = service.session_before_admission()? else {
         return Ok(false);
     };
-    if session.stopped_after_task.is_some() {
+    if session.completion_stop_applied() {
         return Ok(false);
     }
     if session.mode == "one" {

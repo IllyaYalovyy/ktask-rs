@@ -552,7 +552,8 @@ impl Service {
             "UPDATE tasks SET reset_pending=1, reset_worktree=NULL WHERE id=?1",
             [target.id],
         )?;
-        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
+        tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3,
+            completion_continuation_task=NULL WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
         super::session::revoke_observer(&tx, self.project_id, Some(target.id))?;
         event(
             &tx,
@@ -665,7 +666,7 @@ impl Service {
         )?;
         if was_current {
             tx.execute(
-                "UPDATE execution_sessions SET state=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1) THEN 'stopped' ELSE 'completed' END,reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state='paused'",
+                "UPDATE execution_sessions SET state=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1) THEN 'stopped' ELSE 'completed' END,reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state='paused' AND stopped_after_task IS NULL",
                 params![self.project_id,reason,now],
             )?;
         }

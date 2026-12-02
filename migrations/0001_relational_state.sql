@@ -112,6 +112,7 @@ CREATE TABLE execution_sessions (
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0),
     observer_enabled INTEGER CHECK (observer_enabled IN (0,1)),
     stopped_after_task INTEGER REFERENCES tasks(id),
+    completion_continuation_task INTEGER REFERENCES tasks(id),
     observer_key TEXT,
     observer_claimed_at_ms INTEGER CHECK (observer_claimed_at_ms >= 0),
     observer_retry_at_ms INTEGER CHECK (observer_retry_at_ms >= 0),

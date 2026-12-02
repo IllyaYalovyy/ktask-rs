@@ -249,6 +249,7 @@ erDiagram
     projects ||--o| instance_runner_log_baselines : "project_id"
     projects ||--o| execution_sessions : "project_id"
     tasks o|--o{ execution_sessions : "stopped_after_task"
+    tasks o|--o{ execution_sessions : "completion_continuation_task"
     execution_sessions ||--o| launch_storage_pauses : "project_id"
     tasks ||--o{ launch_storage_pauses : "task_id"
     projects ||--o| pending_controls : "project_id"
@@ -990,9 +991,12 @@ is removed when its attempt directory is gone.
 
 One project-scoped execution intent. Ordinary Run opens a queue session. The one mode
 retains the intent of existing sessions and the legacy CLI flag. A waiting queue resumes
-after an authorized intervention. Completing marked work clears the task marker, revokes
-observer claims and records the stop in the same transaction that closes the task. Both attempt
-admission and observer launch honor the durable stop until an explicit Run opens a new session.
+after an authorized intervention. Completing marked work consumes the task marker and records
+the stop in the transaction that closes the task. When a different task already owns the
+current work, attempt admission and observer launches may continue only that task while it
+remains current. The stop revokes observer claims once this continuation ends or if none
+was allowed. A pending pause retains its state and reason. An explicit Run opens a new session
+and clears the stop.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1003,7 +1007,8 @@ admission and observer launch honor the durable stop until an explicit Run opens
 | `reason` | TEXT | no | Durable reason for the current scheduler state. |
 | `updated_at_ms` | INTEGER | no | Last state change time. |
 | `observer_enabled` | INTEGER | yes | Whether this project has a queue run the owner wants to continue. NULL derives intent from earlier session state. |
-| `stopped_after_task` | INTEGER | yes | Task whose completion stopped this session. An explicit Run clears it. |
+| `stopped_after_task` | INTEGER | yes | Completed task that triggered the admission stop. An explicit Run clears it. |
+| `completion_continuation_task` | INTEGER | yes | Current task allowed to continue after the stop was recorded. Cleared when the continuation ends or an explicit Run starts. |
 | `observer_key` | TEXT | yes | Identity of the most recent observer launch claim. |
 | `observer_claimed_at_ms` | INTEGER | yes | Time of the most recent observer launch reservation. |
 | `observer_retry_at_ms` | INTEGER | yes | Earliest next retry of a transient failure. |
@@ -1017,6 +1022,7 @@ admission and observer launch honor the durable stop until an explicit Run opens
 - PK `(project_id)`.
 - FK `(project_id)` → `projects(id)`.
 - FK `(stopped_after_task)` → `tasks(id)`.
+- FK `(completion_continuation_task)` → `tasks(id)`.
 
 ### launch_storage_pauses
 

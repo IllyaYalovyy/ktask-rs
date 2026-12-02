@@ -566,7 +566,12 @@ impl Service {
                 params![attempt, DECLINED_RESUME],
             )?;
             if paused > 0 {
-                super::session::request_dependency_continuation(&tx, self.project_id, now)?;
+                super::session::request_dependency_continuation(
+                    &tx,
+                    self.project_id,
+                    target.id,
+                    now,
+                )?;
             }
         }
         bump(&tx, target, now)?;

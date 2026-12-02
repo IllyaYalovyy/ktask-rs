@@ -184,10 +184,10 @@ fn reconcile_before_resume(
 
 /// Records how this run left its session; true when a continuation was requested meanwhile.
 fn settle_session(service: &mut Service, result: &Result<String>) -> Result<bool> {
-    let Some(session) = service.execution_session()? else {
+    let Some(session) = service.session_before_admission()? else {
         return Ok(false);
     };
-    if session.state == "paused" || session.stopped_after_task.is_some() {
+    if session.state == "paused" || session.completion_stop_applied() {
         return Ok(false);
     }
     let (state, reason) = session_end(service, &session, result)?;
@@ -429,23 +429,23 @@ fn session_paused(service: &Service) -> Result<bool> {
         .is_some_and(|s| s.state == "paused"))
 }
 
-fn completion_stop(service: &Service) -> Result<Option<String>> {
+fn completion_stop(service: &mut Service) -> Result<Option<String>> {
     Ok(service
-        .execution_session()?
-        .filter(|session| session.stopped_after_task.is_some())
+        .session_before_admission()?
+        .filter(|session| session.state == "stopped" && session.completion_stop_applied())
         .map(|session| session.reason))
 }
 
 /// Why no next task starts, checked before preparing each attempt.
-fn halted(service: &Service, stop: &AtomicBool) -> Result<Option<String>> {
-    let session = service.execution_session()?;
+fn halted(service: &mut Service, stop: &AtomicBool) -> Result<Option<String>> {
+    let session = service.session_before_admission()?;
     Ok(if session.as_ref().is_some_and(|s| s.state == "paused") {
         Some(PAUSED.into())
     } else if stop.load(Ordering::Relaxed) {
         Some(STOPPED.into())
     } else {
         session
-            .filter(|s| s.stopped_after_task.is_some())
+            .filter(ExecutionSession::completion_stop_applied)
             .map(|s| s.reason)
     })
 }

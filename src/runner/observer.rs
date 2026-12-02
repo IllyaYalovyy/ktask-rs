@@ -286,7 +286,7 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
         return Ok(());
     }
     let Some(intent) = service
-        .execution_session()?
+        .session_before_admission()?
         .filter(|intent| intent.observer_enabled && !intent.intervention_launch_reserved)
     else {
         return Ok(());
