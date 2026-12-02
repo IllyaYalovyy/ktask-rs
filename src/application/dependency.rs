@@ -664,7 +664,7 @@ impl Service {
             params![attempt, token],
             |r| r.get(0),
         )?;
-        settle_dependency_wait(&tx, self.project_id, attempt, task, now, reason)?;
+        settle_dependency_wait(&tx, self.project_id, attempt, task, now, reason, false)?;
         tx.commit()?;
         Ok(())
     }
@@ -911,6 +911,7 @@ pub(super) fn settle_dependency_wait(
     task: i64,
     now: i64,
     reason: &str,
+    orphaned: bool,
 ) -> Result<()> {
     require(
         confirmed_dependency_reason(tx, attempt)?.is_some(),
@@ -930,12 +931,19 @@ pub(super) fn settle_dependency_wait(
     if refunded > 0 {
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'workflow.progress','info','Dependency discovery returned the provisional baseline repair round; repair round 0/10')",params![project,task,attempt,now])?;
     }
-    super::execution::close_unfinished(tx, attempt, now, reason, "interrupted")?;
+    super::execution::close_unfinished(
+        tx,
+        attempt,
+        (!orphaned).then_some(now),
+        reason,
+        "interrupted",
+    )?;
     tx.execute(
         "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
         params![task, now],
     )?;
-    tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'attempt.waiting','warning',?5)",params![project,task,attempt,now,reason])?;
+    let timing = orphaned.then_some(super::execution::ORPHANED_PAUSE);
+    tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key) VALUES (?1,?2,?3,?4,'attempt.waiting','warning',?5,?6)",params![project,task,attempt,now,reason,timing])?;
     Ok(())
 }
 

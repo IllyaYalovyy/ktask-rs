@@ -2,7 +2,7 @@
 //! their own authority. A resumed attempt reads the same records as before the pause.
 use super::{
     delivery,
-    execution::Run,
+    execution::{ORPHANED_PAUSE, Run, legacy_orphan_report},
     progress::{Decision, Phase},
     *,
 };
@@ -356,6 +356,7 @@ struct Events {
     prepared_at: Option<i64>,
     waits: Vec<(i64, i64)>,
     wait: Option<i64>,
+    first_unknown_stop: Option<i64>,
 }
 
 fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Events> {
@@ -365,8 +366,9 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
     let mut prepared_at = None;
     let mut waits = Vec::new();
     let mut wait = None;
+    let mut first_unknown_stop = None;
     let mut statement = db.prepare_cached(
-        "SELECT id,occurred_at_ms,kind,message,workflow_key FROM events WHERE attempt_id=?1 AND
+        "SELECT id,occurred_at_ms,kind,message,workflow_key,level='warning' FROM events WHERE attempt_id=?1 AND
          kind IN ('workflow.progress','workflow.delivery','workflow.publish','workflow.recheck',
          'attempt.waiting','attempt.paused','attempt.resumed','attempt.interrupted','attempt.succeeded','attempt.failed')
          ORDER BY id",
@@ -378,9 +380,10 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
             r.get::<_, String>(2)?,
             r.get::<_, String>(3)?,
             r.get::<_, Option<String>>(4)?,
+            r.get::<_, bool>(5)?,
         ))
     })? {
-        let (id, at, kind, message, key) = event?;
+        let (id, at, kind, message, key, warning) = event?;
         match kind.as_str() {
             "workflow.progress" => {
                 let Some(mut event) = phase_event(id, at, key.as_deref(), &message) else {
@@ -461,6 +464,16 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
                 }
             }
             "attempt.waiting" | "attempt.paused" => {
+                if key.as_deref() == Some(ORPHANED_PAUSE)
+                    || (kind == "attempt.paused" && warning && legacy_orphan_report(&message))
+                {
+                    // If the supervisor died during an existing wait, the stage
+                    // already had a known boundary. Otherwise its duration is unknown.
+                    stages.close_delivery(State::Interrupted, wait);
+                    if wait.is_none() && prepared_at.is_none() {
+                        first_unknown_stop.get_or_insert(at);
+                    }
+                }
                 wait.get_or_insert(at);
             }
             _ => {
@@ -477,6 +490,7 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
         prepared_at,
         waits,
         wait,
+        first_unknown_stop,
     })
 }
 
@@ -514,6 +528,7 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         prepared_at,
         waits,
         wait,
+        first_unknown_stop,
     } = events(db, attempt, delivery)?;
     let running = state == "running";
     let clock = end.or(wait).or_else(|| running.then(now_ms));
@@ -531,7 +546,13 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         |visit| visit.remediator,
     );
     let producer = producer.map(|visit| visit.stage);
-    let proof = stages.open();
+    let proof = stages.open().or_else(|| {
+        stages
+            .delivery
+            .last()
+            .filter(|v| v.state == State::Interrupted && Some(v.stage) == stages.last)
+            .map(|v| v.stage)
+    });
     stages.close_delivery(State::Active, clock);
     let setup_end = prepared_at.or_else(|| {
         (delivery_stage != Some(delivery::Stage::Preparing))
@@ -549,6 +570,15 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         visit.at = record.start.or(record.end);
         visit
     }));
+    let setup_clock = match setup_end {
+        Some(at) if first_unknown_stop.is_none_or(|stop| at <= stop) => Some(at),
+        None if first_unknown_stop.is_none()
+            && delivery_stage == Some(delivery::Stage::Preparing) =>
+        {
+            clock
+        }
+        _ => None,
+    };
     let mut setup = Visit::new(
         Stage::Setup,
         if setup_end.is_some() || state == "succeeded" {
@@ -556,9 +586,7 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         } else {
             State::Active
         },
-        setup_end
-            .or(clock.filter(|_| delivery_stage == Some(delivery::Stage::Preparing)))
-            .map(|at| elapsed(start, at)),
+        setup_clock.map(|at| elapsed(start, at)),
     );
     setup.at = Some(start);
     visits.insert(0, setup);
@@ -704,8 +732,10 @@ fn steps(
                 });
             let phase = recorded_phase.or_else(|| event.map(|p| p.phase));
             let reused: Option<i64> = r.get(6)?;
-            let elapsed = reused
-                .is_none()
+            let report: Option<String> = r.get(7)?;
+            let legacy_orphan =
+                state == State::Interrupted && report.as_deref().is_some_and(legacy_orphan_report);
+            let elapsed = (reused.is_none() && !legacy_orphan)
                 .then(|| {
                     end.or(clock.filter(|_| state == State::Active))
                         .filter(|&end| end >= start)
@@ -728,9 +758,7 @@ fn steps(
             visit.pass = Some(pass);
             previous = Some((visit.stage, pass));
             if state == State::Failed && role == "check" {
-                visit.trigger = r
-                    .get::<_, Option<String>>(7)?
-                    .and_then(|s| s.lines().next().map(str::to_owned));
+                visit.trigger = report.and_then(|s| s.lines().next().map(str::to_owned));
             }
             Ok(visit)
         })?

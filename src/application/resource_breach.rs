@@ -175,7 +175,7 @@ impl Service {
             "Attempt ownership lost",
         )?;
         let now = now_ms();
-        close_unfinished(&tx, run.attempt, now, &breach.reason, "failed")?;
+        close_unfinished(&tx, run.attempt, Some(now), &breach.reason, "failed")?;
         let open: bool = tx.query_row(
             "SELECT EXISTS(SELECT 1 FROM resource_breaches WHERE attempt_id=?1 AND decision IS NULL)",
             [run.attempt],

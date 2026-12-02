@@ -170,13 +170,13 @@ pub struct RoleUsage {
     pub model: String,
     pub effort: Option<String>,
     pub totals: UsageTotals,
-    /// Live provider calls advance until the call or its parent attempt finishes.
+    /// Known provider time. Live calls advance until the call or attempt finishes.
     pub provider_elapsed_ms: i64,
 }
 
 pub fn attempt(db: &Connection, id: i64) -> Result<(UsageTotals, Vec<RoleUsage>)> {
     let mut stmt = db.prepare_cached(
-        "SELECT c.role,c.provider || '/' || c.model,c.effort,c.input_tokens,c.cache_read_tokens,c.cache_write_tokens,c.output_tokens,c.cost_microusd,c.started_at_ms,c.finished_at_ms,a.finished_at_ms
+        "SELECT c.role,c.provider || '/' || c.model,c.effort,c.input_tokens,c.cache_read_tokens,c.cache_write_tokens,c.output_tokens,c.cost_microusd,c.started_at_ms,c.finished_at_ms,a.finished_at_ms,c.state,c.error
          FROM model_calls c JOIN attempt_steps s ON s.id=c.step_id JOIN attempts a ON a.id=s.attempt_id WHERE s.attempt_id=?1 ORDER BY c.id",
     )?;
     let rows = stmt.query_map([id], |r| {
@@ -188,16 +188,26 @@ pub fn attempt(db: &Connection, id: i64) -> Result<(UsageTotals, Vec<RoleUsage>)
             r.get::<_, i64>(8)?,
             r.get::<_, Option<i64>>(9)?,
             r.get::<_, Option<i64>>(10)?,
+            r.get::<_, String>(11)?,
+            r.get::<_, Option<String>>(12)?,
         ))
     })?;
     let mut total = UsageTotals::default();
     let mut roles: Vec<RoleUsage> = Vec::new();
     for row in rows {
-        let (role, model, effort, fields, started, finished, attempt_finished) = row?;
-        let elapsed = finished
-            .or(attempt_finished)
-            .unwrap_or_else(super::now_ms)
-            .saturating_sub(started);
+        let (role, model, effort, fields, started, finished, attempt_finished, state, error) = row?;
+        let end = if state == "running" {
+            Some(attempt_finished.unwrap_or_else(super::now_ms))
+        } else if state == "interrupted"
+            && error
+                .as_deref()
+                .is_some_and(super::execution::legacy_orphan_report)
+        {
+            None
+        } else {
+            finished
+        };
+        let elapsed = end.map_or(0, |end| end.saturating_sub(started));
         total.add(fields);
         if let Some(existing) = roles
             .iter_mut()

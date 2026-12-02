@@ -13,6 +13,14 @@ use std::{
 };
 
 pub(super) const SUPERVISOR_CUSTODY_EVENTS: &str = "('attempt.started','attempt.resumed','attempt.paused','attempt.waiting','supervisor.released')";
+pub(super) const ORPHANED_PAUSE: &str = "orphaned";
+
+pub(super) fn legacy_orphan_report(report: &str) -> bool {
+    matches!(
+        report,
+        super::session::ORPHANED | super::dependency::UNVERIFIED_RESUME
+    )
+}
 
 /// The current task can be admitted by the scheduler, including an answered
 /// question or an attempt parked at a provider limit.
@@ -495,6 +503,7 @@ impl Service {
                 task,
                 now,
                 &reason,
+                true,
             )?;
             tx.execute("UPDATE execution_sessions SET state='waiting',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')",params![self.project_id,reason,now])?;
             tx.commit()?;
@@ -511,12 +520,14 @@ impl Service {
             super::session::ORPHANED
         };
         tx.execute("UPDATE attempts SET state='paused',report=?2,wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL,observer_handoff='retained',observer_blocker=NULL WHERE id=?1", params![attempt,report])?;
-        close_unfinished(&tx, attempt, now, report, "interrupted")?;
+        // active_ms already contains the last supervisor heartbeat. Recovery can
+        // record when the pause was discovered, but cannot date the interruption.
+        close_unfinished(&tx, attempt, None, report, "interrupted")?;
         tx.execute(
             "UPDATE tasks SET row_version=row_version+1, updated_at_ms=max(updated_at_ms,?2) WHERE id=?1",
             params![task, now],
         )?;
-        tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'attempt.paused','warning',?5)", params![self.project_id,task,attempt,now,report])?;
+        tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key) VALUES (?1,?2,?3,?4,'attempt.paused','warning',?5,?6)", params![self.project_id,task,attempt,now,report,ORPHANED_PAUSE])?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'supervisor.released','info',?5)", params![self.project_id,task,attempt,now,report])?;
         tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=coalesce(observer_enabled,mode='queue') WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')", params![self.project_id,report,now])?;
         tx.commit()?;
@@ -1267,7 +1278,7 @@ impl Service {
             }
         };
         require(tx.execute("UPDATE attempts SET state='waiting',wait_reason='rate_limit',waiting_since_ms=?2,resume_at_ms=?5,rate_waits=min(rate_waits+1,3),report=?3 WHERE id=?1 AND execution_token=?4 AND state='running'",params![run.attempt,now,message,run.token,resume_at])?==1,"Attempt ownership lost during rate-limit wait")?;
-        close_unfinished(&tx, run.attempt, now, &message, "failed")?;
+        close_unfinished(&tx, run.attempt, Some(now), &message, "failed")?;
         tx.execute(
             "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
             params![run.task, now],
@@ -2037,7 +2048,7 @@ impl Service {
              WHERE id=?1 AND execution_token=?10 AND state='running'",
             params![run.attempt,state,(!live).then_some(now),(!live).then_some(report),if live {None} else {category},report,head,(state=="waiting").then_some("question"),(state=="waiting").then_some(now),run.token,disposition.handoff,disposition.blocker],
         )? == 1, "Attempt is no longer owned by this runner")?;
-        close_unfinished(&tx, run.attempt, now, report, "interrupted")?;
+        close_unfinished(&tx, run.attempt, Some(now), report, "interrupted")?;
         if matches!(state, "failed" | "interrupted") {
             // Claimable delivery ownership is committed with the terminal attempt state.
             // A later prerequisite insertion reroutes it in that same command's transaction.
@@ -2108,19 +2119,19 @@ pub(super) fn reserve_supervisor_worker(
 pub(super) fn close_unfinished(
     tx: &Transaction<'_>,
     attempt: i64,
-    now: i64,
+    finished_at: Option<i64>,
     reason: &str,
     call_state: &str,
 ) -> Result<()> {
     tx.execute(
         "UPDATE model_calls SET state=?4, finished_at_ms=?2, error=?3
          WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id=?1) AND state='running'",
-        params![attempt, now, reason, call_state],
+        params![attempt, finished_at, reason, call_state],
     )?;
     tx.execute(
         "UPDATE attempt_steps SET state='interrupted', finished_at_ms=?2, report=?3
          WHERE attempt_id=?1 AND state='running'",
-        params![attempt, now, reason],
+        params![attempt, finished_at, reason],
     )?;
     Ok(())
 }
@@ -2151,7 +2162,7 @@ fn end_attempt(
     };
     if matches!(state.as_str(), "running" | "paused" | "waiting") {
         require(tx.execute("UPDATE attempts SET state='interrupted',finished_at_ms=?2,outcome=?3,failure_category='interrupted',report=?3,wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL,observer_handoff='retained',observer_blocker=NULL WHERE id=?1 AND state IN ('paused','waiting')", params![attempt,now,reason])? == 1, "The task is still running; stop its worker first")?;
-        close_unfinished(tx, attempt, now, reason, "interrupted")?;
+        close_unfinished(tx, attempt, Some(now), reason, "interrupted")?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'attempt.interrupted','info',?5)", params![project,task,attempt,now,reason])?;
     }
     tx.execute("UPDATE questions SET state='cancelled',resolved_at_ms=?2 WHERE attempt_id=?1 AND state='open'", params![attempt,now])?;

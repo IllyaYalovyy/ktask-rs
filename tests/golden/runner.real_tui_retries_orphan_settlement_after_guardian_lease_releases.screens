@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Supervisor missing · Resume continues the attempt
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
+│✓ Setup <t> → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Supervisor missing · Resume continues the attempt                                                           │
 │Budget 0 of 3 used                                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

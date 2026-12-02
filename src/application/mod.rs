@@ -300,6 +300,7 @@ pub struct Attempt {
     pub outcome: Option<String>,
     /// check, review, validation, agent, transport, protocol, environment, timeout, ...
     pub failure_category: Option<String>,
+    /// Work time recorded by the supervisor, through its last heartbeat after a crash.
     pub active_ms: i64,
     /// Live waits advance until the attempt finishes; closed intervals remain fixed.
     pub waiting_ms: i64,

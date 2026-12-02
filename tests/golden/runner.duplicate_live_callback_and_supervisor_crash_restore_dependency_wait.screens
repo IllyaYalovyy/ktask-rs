@@ -7,7 +7,7 @@
  Make fixture-rg executable on PATH · r Recheck · u Readiness
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
-│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2 <t> → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
+│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
 │Make fixture-rg executable on PATH · r Recheck · u Readiness                                      │
 │↶ Repair → Repair · Check build failed (exit 127) · The starting checks fail before any work began│

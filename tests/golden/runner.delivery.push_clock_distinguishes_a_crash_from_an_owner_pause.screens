@@ -1,0 +1,162 @@
+@@ PUSH PAUSED BY OWNER · 132x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · Paused; worker stopped, Resume continues the same attempt
+ #1 Recover push timing
+ Paused · r Resume continues this attempt · s Stop returns it to Pending
+╭ Workflow ────────────────╭ Attempt workflow ──────────────────────────────────────────────────────────╮──────────[g Path]─[o Log]╮
+│Push · Next: Owner · Attem│#1 Recover push timing                                                      │                          │
+│✓ Setup <t> → – Baseline →│                                                                            │ → ‖ Push <t>             │
+│Paused · r Resume continue│Attempt 1 · Paused                                                          │                          │
+│Budget 0 of 3 used        │Current · Push · waiting                                                    │                          │
+╰──────────────────────────│✓ Setup · passed · <t>                                                      │──────────────────────────╯
+╭ Activity · #1 ───────────│✓ Implement · passed · <t>                                                  │───────────[Enter Details]╮
+│• Supervisor yielded this │✓ Verify · passed · <t> · build · executed                                  │ified                     │
+│• Paused; useful work and │✓ Review · passed · <t>                                                     │                          │
+│• Pause requested; stoppin│✓ Validate · passed · <t>                                                   │                          │
+│• Workflow · Complete · re│✓ Commit · passed · <t>                                                     │                          │
+│• Workflow · Validate · re│× Push · interrupted · <t>                                                  │                          │
+│• Workflow · Review · repa│                                                                            │                          │
+│• Workflow · Check · repai│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                          │
+│• Workflow · Implement · r│                                                                            │                          │
+│• Supervisor started      │[Copy] [Close] [Up] [Down]                                                  │                          │
+│• Current task attempt rec│                                                                            │                          │
+│• #1 created: Recover push╰────────────────────────────────────────────────────────────────────────────╯                          │
+│                                                                ││                                                                │
+│                                                                ││                                                                │
+╰────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PUSH INTERRUPTED BY CRASH · 132x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ #1 Recover push timing
+ Supervisor missing · Resume continues the attempt
+╭ Workflow ────────────────╭ Attempt workflow ──────────────────────────────────────────────────────────╮──────────[g Path]─[o Log]╮
+│Push · Next: Owner · Attem│#1 Recover push timing                                                      │                          │
+│✓ Setup <t> → – Baseline →│                                                                            │ → ‖ Push   ?             │
+│Supervisor missing · Resum│Attempt 1 · Paused                                                          │                          │
+│Budget 0 of 3 used        │Current · Push · waiting                                                    │                          │
+╰──────────────────────────│✓ Setup · passed · <t>                                                      │──────────────────────────╯
+╭ Activity · #1 ───────────│✓ Implement · passed · <t>                                                  │───────────[Enter Details]╮
+│• The supervisor stopped u│✓ Verify · passed · <t> · build · executed                                  │ified                     │
+│  attempt                 │✓ Review · passed · <t>                                                     │                          │
+│• The supervisor stopped u│✓ Validate · passed · <t>                                                   │                          │
+│  attempt                 │✓ Commit · passed · <t>                                                     │                          │
+│• Workflow · Complete · re│× Push · interrupted · time unknown                                         │                          │
+│• Workflow · Validate · re│                                                                            │                          │
+│• Workflow · Review · repa│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                          │
+│• Workflow · Check · repai│                                                                            │                          │
+│• Workflow · Implement · r│[Copy] [Close] [Up] [Down]                                                  │                          │
+│• Supervisor started      │                                                                            │                          │
+│• Current task attempt rec╰────────────────────────────────────────────────────────────────────────────╯                          │
+│• #1 created: Recover push timing                               ││                                                                │
+│                                                                ││                                                                │
+╰────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PUSH RESUMED AFTER CRASH · 132x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Session: Queue · complete · no queued work
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: ╭ Attempt workflow ──────────────────────────────────────────────────────────╮
+╭ History · 1 / 1 · Finishe│#1 Recover push timing                                                      │──────────────────────────╮
+│› #1   Done     Recover pu│                                                                            │g                         │
+│                          │Attempt 1 · Done                                                            │uccess · AI · finished <mon>│
+│                          │✓ Setup · passed · <t>                                                      │                          │
+│                          │✓ Implement · passed · <t>                                                  │                          │
+│                          │✓ Verify · passed · <t> · build · executed                                  │t.txt containing verified │
+│                          │✓ Review · passed · <t>                                                     │                          │
+│                          │✓ Validate · passed · <t>                                                   │contains verified         │
+│                          │✓ Commit · passed · <t>                                                     │                          │
+│                          │× Push · interrupted · time unknown                                         │new tokens                │
+│                          │✓ Commit · passed · <t>                                                     │                          │
+│                          │✓ Push · passed · <t>                                                       │                          │
+│                          │                                                                            │xecution / none           │
+│                          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │ew / none                 │
+│                          │                                                                            │validation / none         │
+│                          │[Copy] [Close] [Up] [Down]                                                  │/remediation / none       │
+│                          │                                                                            │ Active <t> · waited <t>  │
+│                          ╰────────────────────────────────────────────────────────────────────────────╯ 180 · cache read 120 ·   │
+│                                                                                    ││cache write 0 · output 30 · 210 new tokens  │
+│                                                                                    ││                                            │
+╰────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PUSH PAUSED BY OWNER · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Recover push timing                                              │
+│                                                                    │
+│Attempt 1 · Paused                                                  │
+│Current · Push · waiting                                            │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│× Push · interrupted · <t>                                          │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PUSH INTERRUPTED BY CRASH · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Recover push timing                                              │
+│                                                                    │
+│Attempt 1 · Paused                                                  │
+│Current · Push · waiting                                            │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│× Push · interrupted · time unknown                                 │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PUSH RESUMED AFTER CRASH · 70x22 · keyboard+mouse
+ project
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Recover push timing                                              │
+│                                                                    │
+│Attempt 1 · Done                                                    │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│× Push · interrupted · time unknown                                 │
+│✓ Commit · passed · <t>                                             │
+│✓ Push · passed · <t>                                               │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1580,12 +1580,14 @@ fn recovered_open_intervals_and_json_timing_remain_fixed() -> Result {
     );
     // The runner died: its attempt settles to Paused, and Stop ends it.
     assert!(writer.settle_orphan()?);
+    assert!(!writer.settle_orphan()?);
     let paused = target(&mut writer, run.task)?;
     writer.stop_task(paused, "Recovered after the runner died")?;
     let completed = writer.task(run.task)?.unwrap().attempts.pop().unwrap();
     let completed_json = serde_json::to_value(&completed)?;
     let waiting = completed.waiting_ms;
     let provider = completed.role_usage[0].provider_elapsed_ms;
+    assert_eq!(provider, 0, "the interrupted call has no known end time");
     assert_eq!(completed_json["waiting_ms"], waiting);
     assert_eq!(
         completed_json["role_usage"][0]["provider_elapsed_ms"],

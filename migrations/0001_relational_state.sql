@@ -780,7 +780,9 @@ CREATE TABLE attempt_steps (
     FOREIGN KEY (attempt_id, project_id, task_id, revision) REFERENCES attempts(id, project_id, task_id, revision),
     FOREIGN KEY (session_id, project_id, task_id, role, provider) REFERENCES ai_sessions(id, project_id, task_id, role, provider),
     FOREIGN KEY (project_check_id, project_id) REFERENCES project_checks(id, project_id),
-    CHECK ((state = 'running' AND finished_at_ms IS NULL) OR (state <> 'running' AND finished_at_ms IS NOT NULL)),
+    -- Orphan settlement interrupts work without establishing when it ended.
+    CHECK ((state = 'running' AND finished_at_ms IS NULL) OR state = 'interrupted'
+        OR (state <> 'running' AND finished_at_ms IS NOT NULL)),
     CHECK ((passed_count IS NULL AND failed_count IS NULL AND ignored_count IS NULL)
         OR (role = 'check' AND passed_count IS NOT NULL AND failed_count IS NOT NULL AND ignored_count IS NOT NULL)),
     CHECK ((role IN ('execution', 'review', 'validation', 'remediation') AND session_id IS NOT NULL
@@ -957,7 +959,8 @@ CREATE TABLE model_calls (
     CHECK ((task_id IS NULL AND revision IS NULL AND step_id IS NULL) OR (task_id IS NOT NULL AND revision IS NOT NULL)),
     CHECK ((state = 'running' AND finished_at_ms IS NULL AND error IS NULL)
         OR (state = 'succeeded' AND finished_at_ms IS NOT NULL AND error IS NULL)
-        OR (state IN ('failed', 'interrupted') AND finished_at_ms IS NOT NULL AND error IS NOT NULL AND length(trim(error)) > 0))
+        OR (state IN ('failed', 'interrupted') AND error IS NOT NULL AND length(trim(error)) > 0
+            AND (finished_at_ms IS NOT NULL OR (state = 'interrupted' AND step_id IS NOT NULL))))
 ) STRICT;
 
 CREATE TABLE questions (

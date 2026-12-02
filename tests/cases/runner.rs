@@ -7478,7 +7478,12 @@ fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
 
 #[test]
 fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -> Result {
-    for mouse in [false, true] {
+    for (cols, rows, mouse) in [
+        (120, 30, false),
+        (120, 30, true),
+        (70, 22, false),
+        (70, 22, true),
+    ] {
         let f = Fixture::new()?;
         f.provider("slow-review")?;
         f.add("Survive a killed runner")?;
@@ -7498,16 +7503,30 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         // The guardian outlives the killed supervisor and reaps its worker.
         f.guardian_finished()?;
         f.supervisor_stopped()?;
-        assert_eq!(f.ok(&["show", "1"])?["status"], "running");
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
+        let running = f.ok(&["show", "1"])?;
+        assert_eq!(running["status"], "running");
+        let active = running["attempts"][0]["active_ms"].as_i64().unwrap();
+        assert!(active > 0);
+        age_attempt_timestamps(&f)?;
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let paused = t.screen("orphan settled to paused", |s| {
-            s.contains("Current #1 · Paused · runner stopped") && s.contains("[r Resume]")
+            s.contains("Current #1 · Paused · runner stopped")
+                && s.contains("[r Resume]")
+                && s.contains("‖ Review   ?")
         })?;
         crate::support::record("KILLED SUPERVISOR SETTLED", mouse, &paused);
         assert!(!paused.contains("Running"), "{paused}");
         let before = f.ok(&["show", "1"])?;
         assert_eq!(before["state"], "paused");
         assert_eq!(before["attempts"].as_array().unwrap().len(), 1);
+        assert_eq!(before["attempts"][0]["active_ms"], active);
+        press(&mut t, mouse, "g Path", "g")?;
+        let path = t.screen("orphaned review has unknown time", |s| {
+            s.contains("× Review · interrupted · time unknown")
+        })?;
+        crate::support::record("KILLED SUPERVISOR PATH", mouse, &path);
+        press(&mut t, mouse, "Close", "\x1b")?;
+        t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
         f.provider("normal")?;
         if mouse {
             t.click_action("r Resume")?;
@@ -7526,10 +7545,39 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         assert_eq!(after["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
         assert_eq!(after["attempts"][0]["state"], "succeeded");
+        let resumed_active = after["attempts"][0]["active_ms"].as_i64().unwrap();
+        assert!((active..ORPHAN_GAP_MS).contains(&resumed_active));
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
     }
+    Ok(())
+}
+
+const ORPHAN_GAP_MS: i64 = 8 * 60 * 60 * 1000;
+
+// Move the whole attempt's wall clock back, preserving recorded durations and
+// the last active heartbeat. Recovery now sees an eight-hour gap without a sleep.
+fn age_attempt_timestamps(f: &Fixture) -> Result {
+    let mut db = f.db()?;
+    let tx = db.connection_mut().transaction()?;
+    tx.execute(
+        "UPDATE attempts SET started_at_ms=started_at_ms-?1",
+        [ORPHAN_GAP_MS],
+    )?;
+    tx.execute(
+        "UPDATE events SET occurred_at_ms=occurred_at_ms-?1 WHERE attempt_id IS NOT NULL",
+        [ORPHAN_GAP_MS],
+    )?;
+    for table in ["attempt_steps", "model_calls"] {
+        tx.execute(
+            &format!(
+                "UPDATE {table} SET started_at_ms=started_at_ms-?1,finished_at_ms=finished_at_ms-?1"
+            ),
+            [ORPHAN_GAP_MS],
+        )?;
+    }
+    tx.commit()?;
     Ok(())
 }
 

@@ -7,7 +7,7 @@
  Supervisor missing · Resume continues the attempt
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Owner · Attempt 1                                                                                      │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review   ? → ○ Validate → ○ Commit → – Push             │
 │Supervisor missing · Resume continues the attempt                                                                     │
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -21,6 +21,37 @@
 │• Workflow · Implement · repair round 0/10                ││                                                          │
 │• Supervisor started                                      ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
+│• #1 created: Survive a killed runner                     ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ KILLED SUPERVISOR PATH · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ #1 Survive a killed runner
+ Supervisor missing · Resume continues the attempt
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Review · Next: Owner╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│✓ Setup <t> → – Base│#1 Survive a killed runner                                                  │ – Push             │
+│Supervisor missing ·│                                                                            │                    │
+│Budget 0 of 3 used  │Attempt 1 · Paused                                                          │                    │
+╰────────────────────│Current · Review · waiting                                                  │────────────────────╯
+╭ Activity · #1 ─────│✓ Setup · passed · <t>                                                      │─────[Enter Details]╮
+│• The supervisor sto│✓ Implement · passed · <t>                                                  │ified               │
+│  this attempt      │✓ Verify · passed · <t> · build · executed                                  │                    │
+│• The supervisor sto│× Review · interrupted · time unknown                                       │                    │
+│  this attempt      │                                                                            │                    │
+│• Workflow · Review │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│• Workflow · Check ·│                                                                            │                    │
+│• Workflow · Impleme│[Copy] [Close] [Up] [Down]                                                  │                    │
+│• Supervisor started│                                                                            │                    │
+│• Current task attem╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• #1 created: Survive a killed runner                     ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -58,5 +89,74 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+Supervisor started · close TUI safely · Pause stops execution
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ KILLED SUPERVISOR SETTLED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · The supervisor stopped unexpectedly; Res…
+ #1 Survive a killed runner
+ Supervisor missing · Resume continues the attempt
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Review · Next: Owner · Attempt 1                                    │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ‖ Review   ? → ○ Validate → ○ Commit → – Push                     │
+│Supervisor missing · Resume continues the attempt                   │
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• The supervisor stopped         ││Goal: Create result.txt containi…│
+│  unexpectedly; Resume continues…││Proof: result.txt contains verif…│
+│• The supervisor stopped         ││                                 │
+│  unexpectedly; Resume continues…││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ KILLED SUPERVISOR PATH · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Survive a killed runner                                          │
+│                                                                    │
+│Attempt 1 · Paused                                                  │
+│Current · Review · waiting                                          │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│× Review · interrupted · time unknown                               │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ KILLED SUPERVISOR RESUMED · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 1
+ Session: Queue · complete · no queued work
+ Current Task
+
+╭ Ready ─────────────────────────────────────────────────────────────╮
+│Queue complete.                                                     │
+│Inspect results in History, or add more work.                       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

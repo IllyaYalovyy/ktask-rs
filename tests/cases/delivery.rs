@@ -1393,6 +1393,112 @@ exec /usr/bin/git "$@"
     }
     Ok(())
 }
+#[test]
+fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
+    for (cols, rows) in [(132, 30), (70, 22)] {
+        for mouse in [false, true] {
+            for crashed in [false, true] {
+                assert_push_clock(cols, rows, mouse, crashed)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn assert_push_clock(cols: u16, rows: u16, mouse: bool, crashed: bool) -> Result {
+    let f = Fixture::new()?;
+    let bare = remote(&f)?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        br#"#!/bin/sh
+case " $* " in
+ *" push "*) if [ ! -f "$HOME/release-push" ]; then touch "$HOME/push-waiting"; sleep 30; fi;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    f.add("Recover push timing")?;
+    f.ok(&["run", "--one", "--background"])?;
+    support::eventually("push held", || {
+        Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
+    })?;
+    if crashed {
+        nix::sys::signal::kill(
+            nix::unistd::Pid::from_raw(f.supervisor_pid()?),
+            nix::sys::signal::Signal::SIGKILL,
+        )?;
+    } else {
+        f.ok(&["pause"])?;
+    }
+    f.guardian_finished()?;
+    f.supervisor_stopped()?;
+    if crashed {
+        age_attempt_timestamps(&f)?;
+    }
+
+    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    t.screen("push paused", |s| {
+        s.contains("Current #1 · Paused · runner stopped")
+            && s.contains("‖ Push")
+            && s.contains("r Resume")
+    })?;
+    let time = if crashed {
+        "time unknown".into()
+    } else {
+        let elapsed = f.db()?.connection().query_row(
+            "SELECT paused.occurred_at_ms - push.occurred_at_ms FROM events paused
+             JOIN events push ON push.attempt_id=paused.attempt_id
+             WHERE paused.kind='attempt.paused' AND push.kind='workflow.publish'",
+            [],
+            |r| r.get(0),
+        )?;
+        ktask_rs_mk3::application::limits::elapsed(elapsed)
+    };
+    let interrupted_push = format!("× Push · interrupted · {time}");
+    press(&mut t, mouse, "g Path", "g")?;
+    let paused = t.screen("interrupted push duration", |s| {
+        s.contains(&interrupted_push)
+    })?;
+    support::record(
+        if crashed {
+            "PUSH INTERRUPTED BY CRASH"
+        } else {
+            "PUSH PAUSED BY OWNER"
+        },
+        mouse,
+        &paused,
+    );
+    press(&mut t, mouse, "Close", "\x1b")?;
+    t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+    fs::write(f.scratch.path().join("release-push"), "")?;
+    press(&mut t, mouse, "r Resume", "r")?;
+    t.screen("push completed", |s| s.contains("Queue complete."))?;
+    assert_eq!(
+        remote_ref(&bare, "refs/heads/main")?,
+        Some(f.git(&["rev-parse", "HEAD"])?.trim().into())
+    );
+    one_attempt(&f)?;
+
+    if crashed {
+        press(&mut t, mouse, "3 History", "3")?;
+        t.screen("delivered task in history", |s| {
+            shows_view(s, "History") && s.contains("Recover push timing")
+        })?;
+        press(&mut t, mouse, "g Path", "g")?;
+        let resumed = t.screen("crash and completed push remain separate", |s| {
+            s.contains(&interrupted_push) && s.contains("✓ Push · passed")
+        })?;
+        support::record("PUSH RESUMED AFTER CRASH", mouse, &resumed);
+        press(&mut t, mouse, "Close", "\x1b")?;
+        t.screen("history path closed", |s| !s.contains("Attempt workflow"))?;
+    }
+    t.send("q")?;
+    t.finish()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
 fn gh(f: &Fixture, lose_creation_ack: bool) -> Result {
     support::write_executable(
         &f.scratch.path().join("bin/gh"),
