@@ -85,6 +85,12 @@ pub enum DialogKind {
     CancelTask(usize),
     Supersede(usize),
     CopyToQueue(usize),
+    QueueReviewPending,
+    QueueReview {
+        snapshot: String,
+        data_version: i64,
+        stale: bool,
+    },
     BreakdownPending,
     BreakdownReview {
         proposal: crate::runner::agent::BreakdownProposal,
@@ -629,6 +635,8 @@ impl Dialog {
         matches!(
             self.kind,
             DialogKind::Readiness
+                | DialogKind::QueueReviewPending
+                | DialogKind::QueueReview { .. }
                 | DialogKind::BreakdownPending
                 | DialogKind::Help
                 | DialogKind::Stats

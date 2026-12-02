@@ -71,6 +71,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> &str {
         DialogKind::RaiseLimit(_) | DialogKind::RaiseStorage(_) => {
             "Enter / Ctrl-S: raise and resume · Esc: cancel"
         }
+        DialogKind::QueueReviewPending => "Esc: cancel",
         _ if dialog.read_only() => "Wheel / PgUp / PgDn: scroll · Esc: close",
         _ => "Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply",
     }
@@ -399,7 +400,7 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
     }
     let submit = match dialog.kind {
         Discussion { .. } => return vec![("Open", Submit), ("Close", Cancel)],
-        BreakdownPending => return vec![("Cancel", Cancel)],
+        BreakdownPending | QueueReviewPending => return vec![("Cancel", Cancel)],
         _ if dialog.read_only() => return vec![("Close", Cancel)],
         DiscussionEdit { .. } => "Save",
         StorageConfirm(_) => "Delete evidence",

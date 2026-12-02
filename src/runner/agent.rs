@@ -325,6 +325,17 @@ pub(super) fn readonly_proposal(
     paths: &crate::instance::Paths,
     cwd: &std::path::Path,
 ) -> Result<String> {
+    readonly_proposal_while(turn, paths, cwd, || {
+        Ok(!cancelled.load(std::sync::atomic::Ordering::Relaxed))
+    })
+}
+
+pub(super) fn readonly_proposal_while(
+    turn: ReadOnlyTurn<'_>,
+    paths: &crate::instance::Paths,
+    cwd: &std::path::Path,
+    continue_turn: impl FnMut() -> Result<bool>,
+) -> Result<String> {
     use crate::scratch::Scratch;
     let ReadOnlyTurn {
         name,
@@ -344,11 +355,11 @@ pub(super) fn readonly_proposal(
         scratch.path().join("worker"),
         scratch.path().join("worker.lock"),
     )?;
-    let (code, stdout, stderr) = super::process::capture_readonly(
+    let (code, stdout, stderr) = super::process::capture_readonly_while(
         &paths.executable,
         &invocation,
-        cancelled,
         std::time::Duration::from_secs(120),
+        continue_turn,
     )?;
     if code != 0 {
         return Err(Error::Conflict(format!(

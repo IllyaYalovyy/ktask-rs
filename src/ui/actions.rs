@@ -60,6 +60,7 @@ fn available(app: &App) -> (Control, Vec<Control>) {
             ("/ Search", Search),
             ("Esc Clear", Clear),
             ("S Stats", Stats),
+            ("w Review queue", QueueReview),
         ],
         ScreenView::History => vec![
             ("p Pause", Pause),

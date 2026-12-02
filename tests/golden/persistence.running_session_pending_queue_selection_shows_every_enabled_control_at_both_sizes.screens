@@ -53,9 +53,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  [f Filter]                                                                                      │
 │  [/ Search]                                                                                      │
 │  [S Stats]                                                                                       │
+│  [w Review queue]                                                                                │
 │  [l Events]                                                                                      │
-│  #2 [d Discussion]                                                                               │
-│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 20                                             │
+│ ↑↓ or scroll · Enter choose · Esc close   1–18 of 21                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -132,7 +132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #2 [b Break down]                                                 │
 │  #2 [c Models]                                                     │
 │  #2 [x Cancel]                                                     │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 20               │
+│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 21               │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [F8 More actions]
 Runs happen in a background supervisor; quitting this screen does not…

@@ -41,7 +41,7 @@ pub(super) fn read_output_range(
 
 /// Preserve raw bytes for matching/cursors; make terminal controls visible only
 /// when presenting evidence. Newlines and tabs retain their layout meaning.
-pub(super) fn visible_controls(text: &str) -> String {
+pub(crate) fn visible_controls(text: &str) -> String {
     text.chars()
         .map(|character| match character {
             '\n' | '\t' => character,

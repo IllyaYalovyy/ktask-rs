@@ -511,6 +511,25 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     if let Command::Agent { action } = command {
         return emit(agent::run(&mut service, &paths, actor, action)?, cli.json);
     }
+    if matches!(command, Command::QueueReview) {
+        let request = crate::runner::queue_review::Request::prepare(&service)?;
+        let session = crate::instance::Session::register(&paths)?;
+        let stopped = crate::runner::process::stopped()?;
+        let response =
+            request.run(&paths, || {
+                Ok(!stopped.load(std::sync::atomic::Ordering::Relaxed)
+                    && !session.close_requested()?)
+            })?;
+        let review = response.finish(&mut service)?;
+        session.close()?;
+        return emit(
+            output::Reply {
+                text: crate::presentation::queue_review_text::review(&review),
+                data: json!(review),
+            },
+            cli.json,
+        );
+    }
     if service
         .pending_control()?
         .is_some_and(|control| !control.completed)

@@ -31,6 +31,7 @@ mod output;
 pub(crate) mod process;
 pub(crate) mod provider;
 pub(crate) mod queue;
+pub(crate) mod queue_review;
 mod recovery;
 pub(crate) mod registration;
 pub mod remediation;

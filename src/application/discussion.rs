@@ -810,3 +810,94 @@ impl Message {
         heading
     }
 }
+
+impl Service {
+    /// Review questions belong to the exact revision discussed. Publish all or none, and
+    /// reuse matching messages if the owner retries after losing the report.
+    pub(crate) fn finish_queue_review(
+        &mut self,
+        snapshot: super::queue_review::Snapshot,
+        model: ModelConfig,
+        proposal: super::queue_review::Proposal,
+    ) -> Result<super::queue_review::Review> {
+        use super::queue_review::{DiscussionReceipt, Snapshot};
+
+        snapshot.validate(&proposal)?;
+        for question in &proposal.questions {
+            checked_text(&question.question, 4000, "Queue review question")?;
+        }
+        let snapshot_id = snapshot.id();
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let stale = Snapshot::read(&tx, self.project_id)?.id() != snapshot_id;
+        let mut discussion = Vec::new();
+        if !stale {
+            let title = format!("Queue review {snapshot_id}");
+            let actor = Actor {
+                kind: ActorKind::Ai,
+                name: format!("queue planner {}/{}", model.provider, model.model),
+            };
+            for question in &proposal.questions {
+                let task = question.task_id;
+                let topic = queue_review_topic(&tx, task, &title)?;
+                let message = tx
+                    .query_row(
+                        "SELECT id FROM discussion_messages
+                     WHERE topic_id=?1 AND revision=?2 AND kind='question'
+                       AND author_kind='ai' AND author LIKE 'queue planner %' AND body=?3
+                     ORDER BY id LIMIT 1",
+                        params![topic, question.revision, question.question.trim()],
+                        |row| row.get(0),
+                    )
+                    .optional()?;
+                let message_id = match message {
+                    Some(id) => id,
+                    None => append(
+                        &tx,
+                        task,
+                        topic,
+                        question.revision,
+                        &actor,
+                        Post {
+                            kind: MessageKind::Question,
+                            body: &question.question,
+                            reply_to: None,
+                            planning: None,
+                        },
+                        None,
+                    )?,
+                };
+                discussion.push(DiscussionReceipt {
+                    task_id: task,
+                    topic_id: topic,
+                    message_id,
+                });
+            }
+        }
+        tx.commit()?;
+        Ok(snapshot.finish(snapshot_id, model, proposal, stale, discussion))
+    }
+}
+
+fn queue_review_topic(db: &Connection, task: i64, title: &str) -> Result<i64> {
+    let existing = db
+        .query_row(
+            "SELECT t.id FROM discussion_topics t WHERE t.task_id=?1 AND t.title=?2
+          AND EXISTS(SELECT 1 FROM discussion_messages m WHERE m.topic_id=t.id
+                     AND m.author_kind='ai' AND m.author LIKE 'queue planner %')
+         ORDER BY t.id LIMIT 1",
+            params![task, title],
+            |row| row.get(0),
+        )
+        .optional()?;
+    if let Some(topic) = existing {
+        return Ok(topic);
+    }
+    db.execute(
+        "INSERT INTO discussion_topics(task_id,title) VALUES (?1,?2)",
+        params![task, title],
+    )?;
+    Ok(db.last_insert_rowid())
+}

@@ -1037,6 +1037,8 @@ impl Backend for DemoWorkspace {
             | DialogKind::Inspect { .. } => {}
             DialogKind::Discussion { .. }
             | DialogKind::DiscussionEdit { .. }
+            | DialogKind::QueueReviewPending
+            | DialogKind::QueueReview { .. }
             | DialogKind::BreakdownPending
             | DialogKind::BreakdownReview { .. } => {
                 return Err("Persistent proposal is unavailable in demo mode".into());

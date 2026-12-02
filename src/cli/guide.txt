@@ -37,7 +37,7 @@ CONCEPTS
   Roles      execution, review, validation and remediation; every task needs all four.
              Each role uses its configured model; the same model may serve multiple roles.
              Review and validation still run independently with read-only access.
-             planning (project default only) serves discussion and breakdown. Operator (project default
+             planning (project default only) serves discussion, breakdown and queue review. Operator (project default
              only; unset, the remediation model) by agent reports and fixes. Models are written
              PROVIDER/MODEL: codex/gpt-6-sol, claude/sonnet, opencode/VENDOR/MODEL. A bare
              "claude" means claude/sonnet. Providers: codex, claude or opencode.

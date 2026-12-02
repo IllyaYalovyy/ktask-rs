@@ -833,6 +833,11 @@ pub enum Command {
         #[arg(long, value_parser = nonempty)]
         reason: String,
     },
+    /// Ask the planning model to review the project's unfinished tasks.
+    ///
+    /// Returns recommendations for a queue snapshot and posts questions to the tasks'
+    /// discussions while the snapshot is current. Use edit and move to make changes.
+    QueueReview,
     /// Ask the planning model to split a task into ordered subtasks.
     ///
     /// Works on a pending task. With --apply the subtasks are added in its place and the

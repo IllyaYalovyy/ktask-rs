@@ -155,7 +155,8 @@ fn scope(command: &Command) -> Scope {
         | Command::Supersede { .. }
         | Command::Reject { .. }
         | Command::Copy { .. }
-        | Command::Breakdown { .. } => Refused(OWNER_JUDGMENT),
+        | Command::Breakdown { .. }
+        | Command::QueueReview => Refused(OWNER_JUDGMENT),
         Command::Import { .. } | Command::Export { .. } => {
             Refused("importing and exporting task files is not part of a fix")
         }

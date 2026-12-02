@@ -1088,6 +1088,7 @@ pub(super) fn command(
         }
         Command::Stats => stats(service),
         Command::Breakdown { .. } => Err(Failure::usage("proposal command was not dispatched")),
+        Command::QueueReview => unreachable!("queue review dispatch"),
     }
 }
 

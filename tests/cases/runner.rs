@@ -23,6 +23,8 @@ mod cache_maintenance;
 mod discussion;
 #[path = "limits.rs"]
 mod limits;
+#[path = "queue_review.rs"]
+mod queue_review;
 
 #[test]
 fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> Result {

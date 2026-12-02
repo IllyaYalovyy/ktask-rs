@@ -64,6 +64,7 @@ pub mod resource_limits;
 mod review_bundle;
 pub use commands::Deferred;
 pub use evidence::{EvidenceCursor, EvidenceMatch, EvidenceSearch};
+pub(crate) use output_text::visible_controls;
 pub(crate) use review_bundle::{SCREEN_REPORT, has_golden_screens};
 pub mod categories;
 pub mod collection;
@@ -85,6 +86,7 @@ pub mod profiles;
 pub mod progress;
 pub mod prompt;
 mod queries;
+pub(crate) mod queue_review;
 pub mod registry;
 pub mod retention;
 pub(crate) mod scoped;
@@ -649,11 +651,14 @@ impl Service {
         }))
     }
     pub fn externally_changed(&self) -> Result<bool> {
-        let version: i64 = self
+        Ok(self.data_version()? != self.observed_data_version)
+    }
+
+    pub(crate) fn data_version(&self) -> Result<i64> {
+        Ok(self
             .db
             .connection()
-            .query_row("PRAGMA data_version", [], |r| r.get(0))?;
-        Ok(version != self.observed_data_version)
+            .query_row("PRAGMA data_version", [], |r| r.get(0))?)
     }
 }
 

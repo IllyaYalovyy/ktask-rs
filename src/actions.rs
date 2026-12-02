@@ -98,6 +98,11 @@ impl App {
                     && selected.is_some_and(|t| !t.attempts.is_empty())
             }
             Action::Insert | Action::Import => self.view == View::Queue,
+            Action::QueueReview => {
+                self.view == View::Queue
+                    && self.backend.discussion_available()
+                    && !self.queue.is_empty()
+            }
             Action::Inspect => selected.is_some(),
             Action::Discussion => {
                 self.backend.discussion_available()
@@ -430,6 +435,7 @@ impl App {
             | Action::Edit
             | Action::Move
             | Action::Breakdown
+            | Action::QueueReview
             | Action::Discussion
             | Action::Answer
             | Action::Models

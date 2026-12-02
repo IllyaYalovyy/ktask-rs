@@ -115,7 +115,9 @@ pub(super) fn capture_readonly_while(
     loop {
         if !continue_turn()? || started.elapsed() >= timeout {
             worker.join()?;
-            return Err(Error::Conflict("Remediation cancelled or timed out".into()));
+            return Err(Error::Conflict(
+                "Read-only turn cancelled or timed out".into(),
+            ));
         }
         match worker.receive(Duration::from_millis(25))? {
             Received::Idle => {}
@@ -127,7 +129,7 @@ pub(super) fn capture_readonly_while(
                 };
                 if output.len() + bytes.len() > 8 * 1024 * 1024 {
                     worker.join()?;
-                    return Err(Error::Conflict("Remediation response exceeds limit".into()));
+                    return Err(Error::Conflict("Read-only response exceeds limit".into()));
                 }
                 output.extend(bytes);
             }
@@ -135,7 +137,7 @@ pub(super) fn capture_readonly_while(
             Received::Note(_) => {}
             Received::Failed(error) => return Err(worker.failure(error)),
             Received::Disconnected => {
-                return Err(Error::Conflict("Remediation worker disconnected".into()));
+                return Err(Error::Conflict("Read-only worker disconnected".into()));
             }
         }
     }

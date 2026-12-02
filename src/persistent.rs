@@ -1,5 +1,7 @@
 //! The SQLite workspace: forms become application commands, then read projections reload.
 //! No SQL, demo execution, or write-back of UI task objects lives here.
+mod queue_review;
+
 use crate::{
     app::{Action, EvidenceSection, Screen, View},
     application::{
@@ -44,6 +46,7 @@ pub(crate) struct StoredWorkspace {
     /// The stored tasks the screen's projection came from, by id.
     pub(crate) stored: BTreeMap<usize, domain::Task>,
     proposal_job: Option<ProposalJob>,
+    queue_review: Option<queue_review::Job>,
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
     pr_check: Option<PrCheck>,
@@ -98,6 +101,7 @@ impl StoredWorkspace {
             service,
             stored: BTreeMap::new(),
             proposal_job: None,
+            queue_review: None,
             pending_control: None,
             pending_queue_launch: None,
             pr_check: None,
@@ -869,7 +873,7 @@ impl StoredWorkspace {
         let expected = dialog.expected;
         let target = || expected.ok_or_else(|| "Missing task version; reopen the form".to_owned());
         match dialog.kind.clone() {
-            DialogKind::BreakdownPending => return Ok(false),
+            DialogKind::BreakdownPending | DialogKind::QueueReviewPending => return Ok(false),
             DialogKind::Stop(id) | DialogKind::Restart(id) | DialogKind::MarkDone(id) => {
                 let action = match dialog.kind {
                     DialogKind::Stop(_) => Action::Stop,
@@ -944,6 +948,7 @@ impl StoredWorkspace {
             | DialogKind::Fixes
             | DialogKind::FixConfirm(_)
             | DialogKind::FixView { .. }
+            | DialogKind::QueueReview { .. }
             | DialogKind::Inspect { .. } => return Ok(true),
             DialogKind::Readiness
             | DialogKind::Config
@@ -1178,6 +1183,7 @@ impl Backend for StoredWorkspace {
                 .transpose()?,
             Action::ExportSettings | Action::ImportSettings => Some(self.open_settings(action)?),
             Action::Breakdown => Some(self.propose_breakdown(screen)?),
+            Action::QueueReview => Some(self.start_queue_review(screen)?),
             Action::Discussion => target
                 .map(|task| crate::discussion_ui::open(&self.service, task.id as i64, None))
                 .transpose()?,
@@ -1355,13 +1361,21 @@ impl Backend for StoredWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if self.poll_history_pr(screen) || self.poll_proposal(screen) || self.poll_control(screen) {
+        if self.poll_history_pr(screen)
+            || self.poll_proposal(screen)
+            || self.poll_queue_review(screen)
+            || self.poll_control(screen)
+        {
             return true;
         }
         if screen.last_tick.elapsed() < REFRESH_INTERVAL {
             return false;
         }
         if let Some(dialog) = &mut screen.dialog {
+            if matches!(dialog.kind, DialogKind::QueueReview { .. }) {
+                screen.last_tick = Instant::now();
+                return queue_review::refresh(&self.service, dialog);
+            }
             if !matches!(dialog.kind, DialogKind::Discussion { .. }) {
                 return false;
             }
