@@ -1,4 +1,4 @@
-use super::agent::{ReadOnlyTurn, readonly_proposal_while};
+use super::agent::{DEFAULT_READ_ONLY_TIMEOUT, ReadOnlyTurn, readonly_proposal_while};
 use crate::{
     application::{
         Service,
@@ -83,6 +83,7 @@ fn review(
             model: &model,
             schema: schema(),
             prompt,
+            timeout: DEFAULT_READ_ONLY_TIMEOUT,
         },
         paths,
         &service.project_root()?,

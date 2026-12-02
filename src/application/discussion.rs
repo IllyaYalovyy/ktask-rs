@@ -51,6 +51,7 @@ impl MessageKind {
 }
 
 pub(crate) const DISCUSSION_TASK_CHANGED: &str = "Task changed or does not exist in this project";
+const QUEUE_PLANNER_AUTHOR_PREFIX: &str = "queue planner ";
 
 // After a failed planner turn, actionable owner guidance is still executor input.
 // Use the same eligibility rule when deciding to run and when preparing the prompt.
@@ -1005,20 +1006,29 @@ impl Service {
         let mut prepared = Vec::new();
         if current_snapshot.is_some() {
             let title = format!("Queue review {snapshot_id}");
+            let author_pattern = format!("{QUEUE_PLANNER_AUTHOR_PREFIX}%");
             let actor = Actor {
                 kind: ActorKind::Ai,
-                name: format!("queue planner {}/{}", model.provider, model.model),
+                name: format!(
+                    "{QUEUE_PLANNER_AUTHOR_PREFIX}{}/{}",
+                    model.provider, model.model
+                ),
             };
             for question in &proposal.questions {
                 let task = question.task_id;
-                let topic = queue_review_topic(&tx, task, &title)?;
+                let topic = queue_review_topic(&tx, task, &title, &author_pattern)?;
                 let message = tx
                     .query_row(
                         "SELECT id FROM discussion_messages
                      WHERE topic_id=?1 AND revision=?2 AND kind='question'
-                       AND author_kind='ai' AND author LIKE 'queue planner %' AND body=?3
+                       AND author_kind='ai' AND author LIKE ?3 AND body=?4
                      ORDER BY id LIMIT 1",
-                        params![topic, question.revision, question.question.trim()],
+                        params![
+                            topic,
+                            question.revision,
+                            author_pattern,
+                            question.question.trim()
+                        ],
                         |row| row.get(0),
                     )
                     .optional()?;
@@ -1062,14 +1072,19 @@ impl Service {
     }
 }
 
-fn queue_review_topic(db: &Connection, task: i64, title: &str) -> Result<i64> {
+fn queue_review_topic(
+    db: &Connection,
+    task: i64,
+    title: &str,
+    author_pattern: &str,
+) -> Result<i64> {
     let existing = db
         .query_row(
             "SELECT t.id FROM discussion_topics t WHERE t.task_id=?1 AND t.title=?2
           AND EXISTS(SELECT 1 FROM discussion_messages m WHERE m.topic_id=t.id
-                     AND m.author_kind='ai' AND m.author LIKE 'queue planner %')
+                     AND m.author_kind='ai' AND m.author LIKE ?3)
          ORDER BY t.id LIMIT 1",
-            params![task, title],
+            params![task, title, author_pattern],
             |row| row.get(0),
         )
         .optional()?;

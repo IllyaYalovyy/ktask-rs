@@ -577,14 +577,28 @@ fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() ->
         assert_eq!(failed.status.code(), Some(4), "{args:?}: {failed:?}");
     }
 
-    // Reject an invented ID before publishing even a well-formed question for another task.
-    let mut invalid = proposal;
-    invalid["findings"][0]["task_ids"] = json!([1, 6]);
-    invalid["questions"][0]["question"] = json!("This should never be published.");
-    reply(&f, invalid)?;
-    let invalid = f.process().args(["queue-review"]).output()?;
-    assert_eq!(invalid.status.code(), Some(4), "{invalid:?}");
-    assert_eq!(task_discussion(&f, "3")?, topic);
+    // Reject each invalid reply before publishing its otherwise valid question.
+    let mut repeated_task = proposal;
+    repeated_task["questions"][0]["question"] = json!("This should never be published.");
+    let mut unknown_task = repeated_task.clone();
+    unknown_task["findings"][0]["task_ids"] = json!([1, 6]);
+    repeated_task["proposed_order"]["task_ids"] = json!([2, 1, 3, 4, 4]);
+    for (invalid, reason) in [
+        (unknown_task, "Queue review finding needs known task IDs"),
+        (
+            repeated_task,
+            "Proposed order must contain every reviewed task once",
+        ),
+    ] {
+        reply(&f, invalid)?;
+        let rejected = f.process().args(["queue-review"]).output()?;
+        assert_eq!(rejected.status.code(), Some(4), "{rejected:?}");
+        assert!(
+            String::from_utf8_lossy(&rejected.stderr).contains(reason),
+            "{rejected:?}"
+        );
+        assert_eq!(task_discussion(&f, "3")?, topic);
+    }
     f.no_scratch()?;
     Ok(())
 }
@@ -997,6 +1011,12 @@ fn queue_review_runner_pause_interrupts_preparation_and_owner_can_retry_it() -> 
     assert!(runner.0.wait()?.success());
     assert_eq!(f.ok(&["show", "2"])?["attempts"], json!([]));
     assert_eq!(f.ok(&["show", "3"])?, draft);
+    let events = f.ok(&["events", "--limit", "100"])?;
+    assert!(events["events"].as_array().unwrap().iter().any(|event| {
+        event["kind"] == "queue_review.progress"
+            && event["message"]
+                == "Queue review left drafts unchanged: command conflict: Read-only turn cancelled"
+    }));
     release_review(&f)?;
     f.no_scratch()?;
 

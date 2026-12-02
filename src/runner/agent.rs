@@ -11,6 +11,9 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use std::time::Duration;
+
+pub(super) const DEFAULT_READ_ONLY_TIMEOUT: Duration = Duration::from_secs(120);
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -291,6 +294,7 @@ pub fn propose_breakdown(
             model,
             schema: breakdown_schema(),
             prompt,
+            timeout: DEFAULT_READ_ONLY_TIMEOUT,
         },
         paths,
         cwd,
@@ -311,12 +315,13 @@ pub fn propose_breakdown(
     Ok(proposal)
 }
 
-/// One read-only turn outside any attempt: the task planner.
+/// One read-only provider turn outside a task attempt.
 pub(super) struct ReadOnlyTurn<'a> {
     pub(super) name: &'a str,
     pub(super) model: &'a ModelConfig,
     pub(super) schema: Value,
     pub(super) prompt: String,
+    pub(super) timeout: Duration,
 }
 
 pub(super) fn readonly_proposal(
@@ -342,6 +347,7 @@ pub(super) fn readonly_proposal_while(
         model,
         schema,
         prompt,
+        timeout,
     } = turn;
     let provider = Provider::of(model)?;
     let launch = provider.launch(model, None, Access::ReadOnly, false, &schema, prompt);
@@ -358,7 +364,7 @@ pub(super) fn readonly_proposal_while(
     let (code, stdout, stderr) = super::process::capture_readonly_while(
         &paths.executable,
         &invocation,
-        std::time::Duration::from_secs(120),
+        timeout,
         continue_turn,
     )?;
     if code != 0 {

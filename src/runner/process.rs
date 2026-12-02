@@ -109,15 +109,19 @@ pub(super) fn capture_readonly_while(
     mut continue_turn: impl FnMut() -> Result<bool>,
 ) -> Result<(i32, Vec<u8>, Vec<u8>)> {
     let mut worker = Worker::spawn(supervisor, spec)?;
-    let started = std::time::Instant::now();
+    let started = Instant::now();
     let mut stdout = Vec::new();
     let mut stderr = Vec::new();
     loop {
-        if !continue_turn()? || started.elapsed() >= timeout {
+        let cancelled = !continue_turn()?;
+        if cancelled || started.elapsed() >= timeout {
             worker.join()?;
-            return Err(Error::Conflict(
-                "Read-only turn cancelled or timed out".into(),
-            ));
+            let reason = if cancelled {
+                "Read-only turn cancelled".into()
+            } else {
+                format!("Read-only turn timed out after {timeout:?}")
+            };
+            return Err(Error::Conflict(reason));
         }
         match worker.receive(Duration::from_millis(25))? {
             Received::Idle => {}
@@ -1109,6 +1113,26 @@ mod tests {
             );
             thread::sleep(Duration::from_millis(5));
         }
+    }
+
+    #[test]
+    fn read_only_turn_distinguishes_timeout_from_cancellation() -> Result<()> {
+        let (_fixture, spec) = probe_fixture("sleep 30")?;
+        let supervisor = fixture_supervisor()?;
+        let timeout =
+            capture_readonly_while(&supervisor, &spec, Duration::from_millis(50), || Ok(true))
+                .expect_err("a slow turn must time out");
+        assert!(
+            matches!(timeout, Error::Conflict(reason) if reason == "Read-only turn timed out after 50ms")
+        );
+
+        let cancellation =
+            capture_readonly_while(&supervisor, &spec, Duration::from_secs(10), || Ok(false))
+                .expect_err("an interrupted turn must be cancelled");
+        assert!(
+            matches!(cancellation, Error::Conflict(reason) if reason == "Read-only turn cancelled")
+        );
+        Ok(())
     }
 
     #[test]

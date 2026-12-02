@@ -2,7 +2,7 @@
 //! that input is independent of observer recovery and the task's review workflow.
 use super::{
     Context, Outcome,
-    agent::{ReadOnlyTurn, readonly_proposal},
+    agent::{DEFAULT_READ_ONLY_TIMEOUT, ReadOnlyTurn, readonly_proposal},
 };
 use crate::{
     application::{
@@ -150,6 +150,7 @@ fn plan(
             model: &model,
             schema,
             prompt,
+            timeout: DEFAULT_READ_ONLY_TIMEOUT,
         },
         paths,
         &service.project_root()?,

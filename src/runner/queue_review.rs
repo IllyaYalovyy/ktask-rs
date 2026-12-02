@@ -12,7 +12,10 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeSet,
     sync::atomic::{AtomicBool, Ordering},
+    time::Duration,
 };
+
+const QUEUE_REVIEW_TIMEOUT: Duration = Duration::from_secs(10 * 60);
 
 pub(crate) struct Request {
     model: ModelConfig,
@@ -84,6 +87,7 @@ impl Request {
                 model: &self.model,
                 schema: schema(),
                 prompt,
+                timeout: QUEUE_REVIEW_TIMEOUT,
             },
             paths,
             &self.snapshot.root,
