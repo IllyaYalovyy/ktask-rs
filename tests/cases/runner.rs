@@ -1251,7 +1251,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         let setup = f.root.join("ktask-dependencies.json");
         fs::write(
             &setup,
-            r#"[{"kind":"executable","item":"missing-runtime-tool","version":"1.2.3","setup":"Run ./setup-runtime"}]"#,
+            r#"[{"kind":"executable","item":"missing-runtime-tool","version":"1.2.3","install_script":"./setup-runtime"}]"#,
         )?;
         support::write_executable(
             &f.root.join("setup-runtime"),
@@ -1269,7 +1269,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         let waiting = f.ok(&["current"])?;
         assert_eq!(
             waiting["explanation"],
-            "missing-runtime-tool 1.2.3 · Run ./setup-runtime · ktask dependency-recheck 1"
+            "missing-runtime-tool 1.2.3 · Install script ./setup-runtime · ktask dependency-recheck 1"
         );
         let attempt = waiting["attempts"][0]["id"].clone();
         let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
@@ -1278,7 +1278,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
             s.contains("Current #1 · Needs dependency")
                 && s.contains("[r Recheck]")
                 && s.contains(
-                    "missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness",
+                    "missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness",
                 )
         })?;
         crate::support::record("dependency live wait", mouse, &wait_screen);
@@ -1309,7 +1309,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
             &t.screen("recorded dependency details", |s| {
                 let detail = support::dialog_text(s, "Execution readiness", None);
                 detail.contains("ktask-dependencies.json")
-                    && detail.contains("Run ./setup-runtime")
+                    && detail.contains("Install script ./setup-runtime")
                     && detail.contains("command not found")
             })?,
         );
@@ -1357,6 +1357,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         assert_eq!(done["status"], "succeeded");
         assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(done["attempts"][0]["id"], attempt);
+        assert!(!f.root.join("setup-ran").exists());
         t.send("q")?;
         t.finish()?;
     }
@@ -11050,7 +11051,7 @@ fn a_check_count_drop_reaches_the_final_judge_as_an_advisory_and_forces_nothing(
     f.provider("sequential-pr")?;
     f.ok(&[
         "check-set", "build", "--command",
-        "case \"$(cat result.txt)\" in 'verified 2') printf 'test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out\\n'; printf 'test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n';; *) printf 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n'; printf 'test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n';; esac",
+        "case \"$(cat result.txt)\" in 'verified 2') printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":1}\\n'; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":0}\\n';; *) printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":3,\"failed\":0,\"skipped\":0}\\n'; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":0}\\n';; esac",
     ])?;
     f.add("Baseline counts")?;
     f.ok(&["run", "--one"])?;
@@ -11130,7 +11131,7 @@ fn failing_tests_block_acceptance_even_when_the_check_exits_zero() -> Result {
     // exits 0. Nothing earlier was checkpointed, and every fixture judge would accept.
     f.ok(&[
         "check-set", "build", "--command",
-        "if [ ! -f \"$HOME/masked-once\" ]; then touch \"$HOME/masked-once\"; printf 'test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out\\n'; else printf 'test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n'; fi; true",
+        "if [ ! -f \"$HOME/masked-once\" ]; then touch \"$HOME/masked-once\"; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"failed\",\"passed\":3,\"failed\":1,\"skipped\":0}\\n'; else printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":4,\"failed\":0,\"skipped\":0}\\n'; fi; true",
     ])?;
     f.add("Masked test failure")?;
     f.ok(&["run", "--one"])?;
@@ -11219,7 +11220,7 @@ fn missing_counts_after_a_counted_checkpoint_reach_the_final_judge_as_an_advisor
     f.provider("sequential-pr")?;
     f.ok(&[
         "check-set", "build", "--command",
-        "if [ ! -f \"$HOME/count-baseline\" ]; then touch \"$HOME/count-baseline\"; printf 'test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n'; elif [ ! -f \"$HOME/count-missing\" ]; then touch \"$HOME/count-missing\"; printf 'check succeeded without a test summary\\n'; else printf 'test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n'; fi; test -f result.txt",
+        "if [ ! -f \"$HOME/count-baseline\" ]; then touch \"$HOME/count-baseline\"; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":5,\"failed\":0,\"skipped\":0}\\n'; elif [ ! -f \"$HOME/count-missing\" ]; then touch \"$HOME/count-missing\"; printf 'check succeeded without a test summary\\n'; else printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":5,\"failed\":0,\"skipped\":0}\\n'; fi; test -f result.txt",
     ])?;
     f.add("Counted checkpoint")?;
     f.ok(&["run", "--one"])?;
@@ -11248,13 +11249,13 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
     f.provider("noisy-review-once")?;
     f.ok(&[
         "check-set", "build", "--command",
-        "printf 'run\\n' >> \"$HOME/check-runs\"; if [ ! -f \"$HOME/count-first\" ]; then touch \"$HOME/count-first\"; passed=3; else passed=5; fi; printf 'test result: ok. %s passed; 0 failed; 1 ignored; 0 measured; 0 filtered out\\n' \"$passed\"; test -f result.txt",
+        "printf 'run\\n' >> \"$HOME/check-runs\"; if [ ! -f \"$HOME/count-first\" ]; then touch \"$HOME/count-first\"; passed=3; else passed=5; fi; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":%s,\"failed\":0,\"skipped\":1}\\n' \"$passed\"; test -f result.txt",
     ])?;
     f.ok(&[
         "check-set",
         "zero\t\u{1b}",
         "--command",
-        "printf 'test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\\n'",
+        "printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":0,\"failed\":0,\"skipped\":0}\\n'",
     ])?;
     f.ok(&["check-set", "uncounted", "--command", "true"])?;
     f.add("Persist check counts beyond log retention")?;
@@ -11307,7 +11308,7 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
     assert_eq!(logs.len(), 2000);
     assert!(logs.iter().all(|line| {
         let line = line.as_str().unwrap();
-        !line.contains("Check ") && !line.contains("test result:")
+        !line.contains("Check ") && !line.contains("KTASK_CHECK_RESULT")
     }));
     let shown = f.process().args(["show", "1"]).output()?;
     assert!(shown.status.success());
@@ -11341,7 +11342,7 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
 fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     let f = Fixture::new()?;
     f.provider("slow-review")?;
-    f.ok(&["check-set", "build", "--command", "printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out\\n'; test -f result.txt"])?;
+    f.ok(&["check-set", "build", "--command", "printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":3,\"failed\":0,\"skipped\":1}\\n'; test -f result.txt"])?;
     f.add("Visible check counts")?;
     let mut runner = f.process().args(["run", "--one"]).spawn()?;
     support::eventually("review starts after the count-bearing check", || {
@@ -11382,6 +11383,234 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     crate::support::record("PAUSED COUNT REPORT MOUSE", true, &report);
     t.send("q")?;
     t.finish()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn versioned_project_reports_reach_runner_review_and_terminal() -> Result {
+    let f = Fixture::new()?;
+    fs::write(
+        f.root.join("shell-check"),
+        r#"printf 'native shell output\n' >&2
+printf '%s' 'KTASK_CHECK_RESULT {"version":1,"check":"build",'
+printf 'interleaved stderr\n' >&2
+printf '%s\n' '"name":"unit","status":"passed","passed":5,"failed":0,"skipped":0}'
+if [ ! -f "$HOME/emitted-partial" ]; then
+    touch "$HOME/emitted-partial"
+    exit 0
+fi
+if [ ! -f "$HOME/emitted-failure" ]; then
+    touch "$HOME/emitted-failure"
+    printf '%s\n' 'request timed out' > "$KTASK_ARTIFACT_DIR/probe.txt"
+    printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","name":"probe","status":"failed","passed":2,"failed":1,"skipped":0,"diagnostics":["request timed out"],"evidence":"artifact:probe.txt"}'
+else
+    printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","name":"probe","status":"passed","passed":3,"failed":0,"skipped":0}'
+fi
+printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","suites":["unit","probe"]}'
+"#,
+    )?;
+    fs::write(
+        f.root.join("inventory.awk"),
+        r#"{
+    printf "KTASK_CHECK_RESULT {\"version\":1,\"check\":\"%s\",\"name\":\"inventory\",\"status\":\"passed\",\"passed\":%d,\"failed\":0,\"skipped\":%d}\n", ENVIRON["KTASK_CHECK_NAME"], $1, $2
+}
+END {
+    printf "KTASK_CHECK_RESULT {\"version\":1,\"check\":\"%s\",\"suites\":[\"inventory\"]}\n", ENVIRON["KTASK_CHECK_NAME"]
+}
+"#,
+    )?;
+    fs::write(
+        f.root.join("inventory.tsv"),
+        "4	2
+",
+    )?;
+    f.git(&["add", "shell-check", "inventory.awk", "inventory.tsv"])?;
+    f.git(&["commit", "-qm", "Declare project check producers"])?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "sh shell-check",
+        "--report",
+        "required",
+    ])?;
+    f.ok(&[
+        "check-set",
+        "plain",
+        "--command",
+        "printf 'test result: FAILED. 0 passed; 99 failed; 0 ignored\n'",
+    ])?;
+    f.ok(&[
+        "check-set",
+        "inventory",
+        "--command",
+        "awk -f inventory.awk inventory.tsv",
+        "--report",
+        "required",
+    ])?;
+    f.add("Protocol check results")?;
+    f.ok(&["run", "--one"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded");
+    let attempt = &task["attempts"][0];
+    let checks = attempt["steps"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|step| step["role"] == "check")
+        .collect::<Vec<_>>();
+    assert_eq!(checks.len(), 5, "{checks:?}");
+    assert_eq!(checks[0]["state"], "failed");
+    assert!(checks[0]["counts"].is_null());
+    assert_eq!(
+        checks[0]["check_report"]["errors"][0],
+        "Missing check completion record"
+    );
+    assert_eq!(checks[1]["state"], "failed");
+    assert_eq!(checks[1]["check_report"]["suites"][0]["status"], "passed");
+    assert_eq!(checks[1]["check_report"]["suites"][1]["status"], "failed");
+    assert_eq!(
+        checks[1]["check_report"]["suites"][1]["diagnostics"][0],
+        "request timed out"
+    );
+    assert_eq!(
+        checks[1]["check_report"]["suites"][1]["evidence"],
+        "artifact:probe.txt"
+    );
+    let failure = checks[1]["report"].as_str().unwrap();
+    assert!(
+        failure.contains(
+            "Suite unit · passed\nSuite probe · failed\nrequest timed out\nEvidence: artifact:probe.txt"
+        ),
+        "{failure}"
+    );
+    assert_eq!(
+        checks[1]["counts"],
+        serde_json::json!({"passed":7,"failed":1,"ignored":0})
+    );
+    assert_eq!(checks[2]["counts"]["passed"], 8);
+    assert_eq!(checks[3]["state"], "succeeded");
+    assert!(checks[3]["counts"].is_null());
+    assert_eq!(checks[4]["check_report"]["suites"][0]["name"], "inventory");
+    assert_eq!(
+        checks[4]["counts"],
+        serde_json::json!({"passed":4,"failed":0,"ignored":2})
+    );
+
+    let packet = fs::read_to_string(f.scratch.path().join("packet-review"))?;
+    let packet = Path::new(packet.trim());
+    let steps = fs::read_to_string(packet.join("steps.jsonl"))?;
+    assert!(steps.contains(r#""evidence":"artifact:probe.txt""#));
+    assert!(steps.contains(r#""name":"inventory""#));
+    let artifacts = fs::read_to_string(packet.join("artifacts.jsonl"))?;
+    assert!(artifacts.contains("probe.txt"), "{artifacts}");
+    let log: String = f.db()?.connection().query_row(
+        "SELECT relative_path FROM artifacts WHERE name='build' ORDER BY id LIMIT 1",
+        [],
+        |row| row.get(0),
+    )?;
+    let raw = fs::read_to_string(f.scratch.path().join("state/ktask-dev").join(log))?;
+    assert!(raw.contains("interleaved stderr") && raw.contains("KTASK_CHECK_RESULT"));
+
+    record_versioned_check_results(&f)?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+fn record_versioned_check_results(f: &Fixture) -> Result {
+    for (cols, rows) in [(120, 35), (70, 22)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("terminal ready", |s| s.contains("3 History"))?;
+            press(&mut t, mouse, "3 History", "3")?;
+            t.screen("protocol task in History", |s| {
+                s.contains("Protocol check results")
+            })?;
+            press(&mut t, mouse, "Enter Details", "\r")?;
+            t.screen("task details", |s| s.contains("Task details / attempts"))?;
+            if mouse {
+                t.click("Results")?;
+            } else {
+                t.send("g")?;
+            }
+            let mut screen = t.screen("missing completion in Results", |s| {
+                s.contains("Missing check completion")
+            })?;
+            crate::support::record("INCOMPLETE PROJECT REPORT", mouse, &screen);
+            let failure_visible = |screen: &str| {
+                screen
+                    .split_once("Suite probe · failed")
+                    .and_then(|(_, details)| details.split_once("request timed out"))
+                    .is_some_and(|(_, details)| details.contains("Evidence: artifact:probe.txt"))
+            };
+            for _ in 0..20 {
+                if failure_visible(&screen) {
+                    break;
+                }
+                press(&mut t, mouse, "Down", "\x1b[B")?;
+                screen = t.screen("scroll to the failed suite", |s| s != screen)?;
+            }
+            assert!(failure_visible(&screen), "{screen}");
+            crate::support::record("FAILED SUITE DIAGNOSTICS", mouse, &screen);
+            press(&mut t, mouse, "Close", "\x1b")?;
+            t.screen("back in History", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn required_report_cannot_reuse_a_historical_exit_only_result() -> Result {
+    let f = Fixture::new()?;
+    f.provider("sequential-pr")?;
+    let command = "printf 'run\n' >> \"$HOME/legacy-check-runs\"";
+    f.ok(&["check-set", "build", "--command", command])?;
+    f.add("Record an exit-only check")?;
+    f.ok(&["run", "--one"])?;
+    f.db()?.connection().execute(
+        "UPDATE attempt_steps SET check_report=NULL,passed_count=3,failed_count=0,ignored_count=1 WHERE role='check'",
+        [],
+    )?;
+    let previous = f.ok(&["show", "1"])?;
+    let original = &previous["attempts"][0]["steps"][1];
+    assert_eq!(original["state"], "succeeded");
+    assert_eq!(original["counts"]["passed"], 3);
+    assert!(original.get("check_report").is_none());
+
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        command,
+        "--report",
+        "required",
+    ])?;
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("A missing report fails on the same source")?;
+    let outcome = f.process().args(["run", "--one"]).output()?;
+    assert_eq!(outcome.status.code(), Some(4));
+    let step: (String, String, Option<i64>) = f.db()?.connection().query_row(
+        "SELECT state,report,reused_from_step_id FROM attempt_steps WHERE role='check' AND task_id=2 ORDER BY id LIMIT 1",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+    )?;
+    assert_eq!(step.0, "failed");
+    assert!(
+        step.1
+            .contains("Required version 1 check report is missing")
+    );
+    assert_eq!(step.2, None);
+    assert!(
+        fs::read_to_string(f.scratch.path().join("legacy-check-runs"))?
+            .lines()
+            .count()
+            > 1
+    );
     f.no_scratch()?;
     Ok(())
 }
@@ -13169,7 +13398,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     f.git(&["add", "checks"])?;
     f.git(&["commit", "-qm", "Add a check directory"])?;
 
-    let command = r#"printf 'original %s\n' "$(basename "$PWD")" >> "$HOME/check-runs"; printf 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n'"#;
+    let command = r#"printf 'original %s\n' "$(basename "$PWD")" >> "$HOME/check-runs"; printf 'KTASK_CHECK_RESULT {"name":"suite","status":"passed","passed":3,"failed":0,"skipped":0}\n'"#;
     f.ok(&["check-set", "build", "--command", command])?;
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("First verified tree")?;
@@ -13335,11 +13564,18 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
 fn check_reuse_ignores_interrupted_runs_and_missing_transcripts() -> Result {
     let f = Fixture::new()?;
     let command = r#"
-printf 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n'
+printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","name":"suite","status":"passed","passed":3,"failed":0,"skipped":0}' 'KTASK_CHECK_RESULT {"version":1,"check":"build","suites":["suite"]}'
 printf 'run\n' >> "$HOME/check-runs"
 until test -f "$HOME/release-check"; do sleep 0.05; done
 "#;
-    f.ok(&["check-set", "build", "--command", command])?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        command,
+        "--report",
+        "required",
+    ])?;
     f.add("Interrupt a check before exit")?;
     let runs = f.scratch.path().join("check-runs");
     let mut runner = Running(
@@ -18486,7 +18722,7 @@ fn failing_checks_return_to_the_worker_with_their_errors_and_no_judge() -> Resul
         "check-set",
         "build",
         "--command",
-        r#"test -f result.txt || exit 1; if [ -f ../check-failed-once ]; then echo 'test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out'; exit 0; fi; touch ../check-failed-once; printf "test demo::adds ... FAILED\nthread 'demo::adds' (7) panicked at src/demo.rs:3:5:\nexpected 2, got 3\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out\n"; exit 101"#,
+        r#"test -f result.txt || exit 1; if [ -f ../check-failed-once ]; then echo 'KTASK_CHECK_RESULT {"name":"demo","status":"passed","passed":1,"failed":0,"skipped":0}'; exit 0; fi; touch ../check-failed-once; printf "test demo::adds ... FAILED\nthread 'demo::adds' (7) panicked at src/demo.rs:3:5:\nexpected 2, got 3\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out\n"; printf '%s\n' 'KTASK_CHECK_RESULT {"name":"demo","status":"failed","passed":0,"failed":1,"skipped":0,"diagnostics":["test demo::adds ... FAILED","panicked at src/demo.rs:3:5: expected 2, got 3"]}'; exit 101"#,
     ])?;
     f.add("Fix failing tests without a judge")?;
     f.ok(&["run"])?;

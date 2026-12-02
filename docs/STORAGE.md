@@ -597,7 +597,7 @@ The most managed scratch any one worker of an attempt used, as its guardian meas
 
 Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require finish time. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
 
-Check counts sum completed Rust test-harness summaries in an actual check's retained transcript. All three counts are NULL when no supported summary was reported. Within a project, the reuse key is the verified Git tree, command, and working directory. The latest completed run for that key must have passed, exited zero, and have its transcript retained. A reused check step copies the counts and exit code and records the original run in `reused_from_step_id`. The History step summary shows the source step and attempt, and the full report also gives the transcript path. Review and validation see the current step's counts and the latest successful check from the checkpoint matching the attempt's base commit. When passed tests drop, ignored tests rise, or a previously counted check stops reporting counts, the supervisor tells the final judge as an advisory; it forces no finding.
+Check counts come from complete project-owned reports in [the reporting contract](REPORTING.md). An exit-only check or a report without complete counts stores NULL for all three counts. Historical tallies remain visible. Within a project, reuse requires the verified Git tree, command, working directory, and report requirement to match. A versioned report also requires the same check identity. The latest completed run for the source, command and directory must have passed, exited zero, recorded a protocol-aware result, and have its transcript retained. A reused check step copies the report, counts and exit code and records the original run in `reused_from_step_id`. Review and validation see the current report and counts and the protocol-aware counts from the checkpoint matching the attempt's base commit. Drops, increases in skipped tests, or missing counts after a counted checkpoint are advisories.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -625,6 +625,8 @@ Check counts sum completed Rust test-harness summaries in an actual check's reta
 | `workflow_phase` | TEXT | yes | Workflow phase captured when the step is recorded. A supervisor repair records `fix`. NULL when no phase was recorded. |
 | `workflow_event_id` | INTEGER | yes | Progress or recheck event in this attempt in effect when the step started. NULL when unavailable. |
 | `exit_code` | INTEGER | yes | Tool exit status; NULL if no exit was observed. |
+| `report_required` | INTEGER | no | Whether this invocation requires a complete version 1 project report. |
+| `check_report` | TEXT | yes | Structured project report and protocol errors. NULL for historical, interrupted or unlaunched checks. |
 | `passed_count` | INTEGER | yes | Nonnegative passed test count parsed from the check transcript; NULL when no supported summary was found. |
 | `failed_count` | INTEGER | yes | Nonnegative failed test count, stored with passed and ignored counts. |
 | `ignored_count` | INTEGER | yes | Nonnegative ignored test count, stored with passed and failed counts. |
@@ -1575,6 +1577,7 @@ Configured tool commands (tests, Clippy, etc.), distinct from AI review and goal
 | `timeout_ms` | INTEGER | no | Positive execution timeout. |
 | `enabled` | INTEGER | no | 0 disabled; 1 enabled. |
 | `quick` | INTEGER | no | Selects the ten-minute quick-check preset when applying defaults. |
+| `report_required` | INTEGER | no | Whether this check requires a complete version 1 project report. |
 
 - PK `(id)`.
 - FK `(project_id)` → `projects(id)`.

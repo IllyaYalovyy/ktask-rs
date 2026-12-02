@@ -122,6 +122,7 @@ fn configured_source() -> Result<Computer> {
     service.save_check(
         &service.project_checks()?,
         &ProjectCheck {
+            report_required: true,
             quick: false,
             id: None,
             name: "lint".into(),

@@ -4,12 +4,12 @@
  Current #1 · Needs dependency   |   Queue 1 · History 0
 
  #1 Resume dependency in Current
- missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness
+ missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness                        │
+│missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness             │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
@@ -56,7 +56,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1│Run blocked · 1 blocker(s)                                                  │
            │                                                                            │
  #1 Resume │missing-runtime-tool 1.2.3 · ktask-dependencies.json                        │
- missing-ru│Run ./setup-runtime                                                         │
+ missing-ru│Install script ./setup-runtime                                              │
 ╭ Workflow │BLOCK · executable missing-runtime-tool 1.2.3 · execution: MISSING:         │[o Report]╮
 │Implement │missing-runtime-tool is not executable on PATH · fixture tool: command not  │          │
 │✓ Setup  0│found → install/configure externally, then r Recheck                        │date      │
@@ -114,12 +114,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Needs dependency   |   Queue 1 · History 0
 
  #1 Resume dependency in Current
- missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness
+ missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│missing-runtime-tool 1.2.3 · Run ./setup-runtime · r Recheck · u Readiness                        │
+│missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness             │
 │Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮

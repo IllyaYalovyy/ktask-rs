@@ -247,6 +247,7 @@ CREATE TABLE project_checks (
     timeout_ms INTEGER NOT NULL CHECK (timeout_ms > 0),
     enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),
     quick INTEGER NOT NULL DEFAULT 0 CHECK (quick IN (0, 1)),
+    report_required INTEGER NOT NULL DEFAULT 0 CHECK (report_required IN (0, 1)),
     UNIQUE (project_id, name),
     UNIQUE (id, project_id)
 ) STRICT;
@@ -761,6 +762,8 @@ CREATE TABLE attempt_steps (
     workflow_phase TEXT,
     workflow_event_id INTEGER,
     exit_code INTEGER,
+    report_required INTEGER NOT NULL DEFAULT 0 CHECK (report_required = 0 OR (report_required = 1 AND role = 'check')),
+    check_report TEXT CHECK (check_report IS NULL OR (role = 'check' AND exit_code IS NOT NULL AND json_valid(check_report))),
     passed_count INTEGER CHECK (passed_count >= 0),
     failed_count INTEGER CHECK (failed_count >= 0),
     ignored_count INTEGER CHECK (ignored_count >= 0),

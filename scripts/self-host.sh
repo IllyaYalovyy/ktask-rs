@@ -86,7 +86,11 @@ run() {
 
 echo "Supervisor: $ktask ($reported)"
 echo "Project:    $project"
-run check-set build --command "$check_command" --timeout-ms "$check_timeout"
+report=optional
+if [ "$project" = "$repo" ] && [ "$check_command" = 'make check' ]; then
+    report=required
+fi
+run check-set build --command "$check_command" --timeout-ms "$check_timeout" --report "$report"
 set_default() {
     local role=$1 model=$2 effort=$3
     if [ -n "$effort" ]; then

@@ -13,7 +13,7 @@ check:
 	cargo clippy --locked --all-targets -- -D warnings
 	cargo deny --offline check bans licenses sources
 	rm -rf "$(SCREENS)"
-	$(SUITE) -- --show-output
+	bash scripts/check-tests.sh $(SUITE) -- --show-output
 	cargo run --locked --quiet --example screens -- verify "$(SCREENS)"
 	cargo build --locked
 

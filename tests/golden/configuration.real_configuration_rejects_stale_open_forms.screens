@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │< Full >   click / Space to change                                  │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -132,7 +132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │< Full >   click / Space to change                                  │
 │command conflict: Checks changed elsewhere; cancel and reopen this  │
 │form                                                                │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

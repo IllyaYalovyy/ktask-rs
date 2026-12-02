@@ -666,7 +666,7 @@ pub enum Command {
         /// Check name; an existing name is replaced.
         #[arg(value_parser=nonempty)]
         name: String,
-        /// Shell command; exit status 0 means passed.
+        /// Shell command to run.
         #[arg(long, value_parser=nonempty)]
         command: String,
         /// Choose the timeout preset for this check. An explicit timeout overrides it.
@@ -675,6 +675,9 @@ pub enum Command {
         /// Time allowed for one run of the check.
         #[arg(long, value_parser=positive)]
         timeout_ms: Option<i64>,
+        /// Whether the command must emit a complete version 1 result report.
+        #[arg(long, value_parser = ["optional", "required"])]
+        report: Option<String>,
     },
     /// List enabled project checks.
     Checks,

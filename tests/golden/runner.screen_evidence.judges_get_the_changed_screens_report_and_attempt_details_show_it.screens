@@ -13,26 +13,26 @@
 │                    │Worker claim (unverified): Verified result                                  │txt containing      │
 │                    │Step 2 · check · succeeded                                                  │                    │
 │                    │Supervisor check build · succeeded: Check exited 0                          │                    │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │ntains verified     │
-│                    │Step 3 · review · succeeded · codex/review                                  │                    │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │w tokens            │
-│                    │Step 4 · validation · succeeded · codex/validation                          │                    │
+│                    │Step 3 · review · succeeded · codex/review                                  │ntains verified     │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
+│                    │Step 4 · validation · succeeded · codex/validation                          │w tokens            │
 │                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
-│                    │Accepted: validation passed                                                 │cution / none       │
-│                    │                                                                            │ / none             │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │lidation / none     │
-│                    │#1 changed-screens.txt · text/plain · 106 bytes                             │emediation / none   │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │ctive <t>           │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │80 · cache read 120 │
-│                    │#2 build · text/plain · 0 bytes                                             │tput 30 · 210 new   │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
+│                    │Accepted: validation passed                                                 │                    │
+│                    │                                                                            │cution / none       │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │ / none             │
+│                    │#1 changed-screens.txt · text/plain · 106 bytes                             │lidation / none     │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │emediation / none   │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │ctive <t>           │
+│                    │#2 build · text/plain · 0 bytes                                             │80 · cache read 120 │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 30 · 210 new   │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
 │                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
 │                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Close] [Copy]        │                    │
 │                    │                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯ussion] [F8 More]
+│                    │                                                                            │                    │
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 120x36 · keyboard+mouse
@@ -86,11 +86,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Worker claim (unverified): Verified result                                  ││
 ││Step 2 · check · succeeded                                                  ││
 ││Supervisor check build · succeeded: Check exited 0                          ││
-││Suite results: {"suites":[],"errors":[]}                                    ││
 ││Step 3 · review · succeeded · codex/review                                  ││
 ││review verdict · succeeded (open Reviews or Results for findings)           ││
 ││Step 4 · validation · succeeded · codex/validation                          ││
 ││validation verdict · succeeded (open Reviews or Results for findings)       ││
+││Accepted: validation passed                                                 ││
 ││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
 ││[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] ││
 ╰│                                                                            │╯

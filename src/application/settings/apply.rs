@@ -252,6 +252,9 @@ fn checks(tx: &Transaction<'_>, project: &Project<'_>, values: &[Check]) -> Resu
             quick: value
                 .quick
                 .unwrap_or_else(|| existing.is_some_and(|check| check.quick)),
+            report_required: value
+                .report_required
+                .unwrap_or_else(|| existing.is_some_and(|check| check.report_required)),
             id: existing.and_then(|check| check.id),
             name: value.name.clone(),
             command: value.command.clone(),

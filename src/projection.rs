@@ -124,6 +124,14 @@ fn report_text(attempt: &domain::Attempt) -> String {
             {
                 text.push_str(&format!("\n{}", report.lines().next().unwrap_or_default()));
             }
+            if let Some(report) = &step.check_report
+                && report.check.is_some()
+            {
+                for detail in report.details() {
+                    text.push('\n');
+                    text.push_str(&detail);
+                }
+            }
             continue;
         }
         let finding = step.report.as_deref().unwrap_or_default().trim();

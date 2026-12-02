@@ -202,7 +202,7 @@ fn dependency_message(
             let step = if setup.contains(['\n', '\t']) {
                 FOLLOW_PROJECT_SETUP
             } else {
-                setup
+                setup.as_str()
             };
             (
                 format!("{} · {step}", first.label(item)),
@@ -239,10 +239,11 @@ struct Setup {
     kind: String,
     item: String,
     version: Option<String>,
-    setup: String,
+    setup: Option<String>,
+    install_script: Option<String>,
 }
 
-fn setup_for<'a>(dependency: &Unmet, instructions: &'a [Setup]) -> Option<&'a str> {
+fn setup_for(dependency: &Unmet, instructions: &[Setup]) -> Option<String> {
     if !matches!(dependency.kind.as_str(), "executable" | "capability") {
         return None;
     }
@@ -256,13 +257,38 @@ fn setup_for<'a>(dependency: &Unmet, instructions: &'a [Setup]) -> Option<&'a st
             && entry.item == dependency.item
             && entry.version == dependency.version
     });
-    let setup = matching.next()?.setup.trim();
-    (matching.next().is_none()
-        && !setup.is_empty()
-        && !setup
-            .chars()
-            .any(|ch| ch.is_control() && !matches!(ch, '\n' | '\t')))
-    .then_some(setup)
+    let entry = matching.next()?;
+    if matching.next().is_some() {
+        return None;
+    }
+    let text = entry.setup.as_deref().map(str::trim).filter(|setup| {
+        !setup.is_empty()
+            && !setup
+                .chars()
+                .any(|ch| ch.is_control() && !matches!(ch, '\n' | '\t'))
+    });
+    let script = entry
+        .install_script
+        .as_deref()
+        .filter(|path| {
+            !path.is_empty()
+                && !path.chars().any(char::is_control)
+                && !Path::new(path).is_absolute()
+                && Path::new(path).file_name().is_some()
+                && Path::new(path).components().all(|part| {
+                    matches!(
+                        part,
+                        std::path::Component::CurDir | std::path::Component::Normal(_)
+                    )
+                })
+        })
+        .map(|path| format!("Install script {path}"));
+    let setup = text
+        .into_iter()
+        .map(str::to_owned)
+        .chain(script)
+        .collect::<Vec<_>>();
+    (!setup.is_empty()).then(|| setup.join("\n"))
 }
 
 fn read_setup(project: &Path, baseline: &str) -> Option<Vec<Setup>> {

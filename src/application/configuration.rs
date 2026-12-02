@@ -71,6 +71,7 @@ pub struct ProjectCheck {
     pub timeout_ms: i64,
     pub enabled: bool,
     pub quick: bool,
+    pub report_required: bool,
 }
 
 pub(super) fn defaults(db: &Connection, project: i64) -> Result<Defaults> {
@@ -207,6 +208,7 @@ pub(super) fn discover_checks(
                 command: check.command,
                 directory: ".".into(),
                 quick: check.quick,
+                report_required: false,
                 enabled: true,
                 timeout_ms: if index == 0 { timeout } else { None }
                     .unwrap_or_else(|| defaults.timeout_for_check(check.quick)),
@@ -217,7 +219,7 @@ pub(super) fn discover_checks(
 }
 
 pub(super) fn checks(db: &Connection, project: i64) -> Result<Vec<ProjectCheck>> {
-    Ok(db.prepare("SELECT id,name,command,working_directory,timeout_ms,enabled,quick FROM project_checks WHERE project_id=?1 ORDER BY id")?.query_map([project], |r| Ok(ProjectCheck { id: Some(r.get(0)?), name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, enabled: r.get(5)?, quick: r.get(6)? }))?.collect::<rusqlite::Result<_>>()?)
+    Ok(db.prepare("SELECT id,name,command,working_directory,timeout_ms,enabled,quick,report_required FROM project_checks WHERE project_id=?1 ORDER BY id")?.query_map([project], |r| Ok(ProjectCheck { id: Some(r.get(0)?), name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, enabled: r.get(5)?, quick: r.get(6)?, report_required: r.get(7)? }))?.collect::<rusqlite::Result<_>>()?)
 }
 pub(super) fn delivery(db: &Connection, project: i64) -> Result<DeliveryConfig> {
     Ok(db
@@ -283,9 +285,9 @@ pub(super) fn validate_check(root: &std::path::Path, value: &ProjectCheck) -> Re
 /// Updates the check `value.id` names, or adds a new one.
 pub(super) fn write_check(db: &Connection, project: i64, value: &ProjectCheck) -> Result<()> {
     if let Some(id) = value.id {
-        require(db.execute("UPDATE project_checks SET name=?3,command=?4,working_directory=?5,timeout_ms=?6,enabled=?7,quick=?8 WHERE project_id=?1 AND id=?2", params![project,id,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick])? == 1, "Check no longer exists")?;
+        require(db.execute("UPDATE project_checks SET name=?3,command=?4,working_directory=?5,timeout_ms=?6,enabled=?7,quick=?8,report_required=?9 WHERE project_id=?1 AND id=?2", params![project,id,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick,value.report_required])? == 1, "Check no longer exists")?;
     } else {
-        db.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick) VALUES (?1,?2,?3,?4,?5,?6,?7)", params![project,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick])?;
+        db.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick,report_required) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)", params![project,value.name,value.command,value.directory,value.timeout_ms,value.enabled,value.quick,value.report_required])?;
     }
     Ok(())
 }

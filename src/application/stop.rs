@@ -140,47 +140,20 @@ pub fn unresolvable(task: &Task) -> Option<Stop> {
     })
 }
 
-/// Compare diagnostics rather than per-run evidence locations. Keep failure messages,
-/// test identities and suite counts; only known volatile metadata is removed.
+/// Compare the diagnostic text without the report's per-run locations.
 pub(super) fn check_failure_identity(report: &str) -> String {
     report
         .lines()
+        .filter(|line| !line.starts_with("Evidence: "))
         .map(|line| {
-            if let Some(json) = line.strip_prefix("Suite results: ")
-                && let Ok(mut suites) = serde_json::from_str::<serde_json::Value>(json)
+            if let Some((prefix, rest)) = line.split_once("Report ")
+                && let Some((stream, rest)) = rest.split_once(" line ")
+                && matches!(stream, "stdout" | "stderr")
+                && let Some((number, message)) = rest.split_once(": ")
+                && !number.is_empty()
+                && number.bytes().all(|byte| byte.is_ascii_digit())
             {
-                if let Some(entries) = suites["suites"].as_array_mut() {
-                    for entry in entries {
-                        if let Some(object) = entry.as_object_mut() {
-                            if object
-                                .get("evidence")
-                                .and_then(|v| v.as_str())
-                                .and_then(|s| s.strip_prefix("transcript line "))
-                                .is_some_and(|s| {
-                                    !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
-                                })
-                            {
-                                object.remove("evidence");
-                            }
-                            if object
-                                .get("name")
-                                .and_then(|v| v.as_str())
-                                .is_some_and(|s| s.starts_with("framework summary at line "))
-                            {
-                                object.insert("name".into(), "framework summary".into());
-                            }
-                        }
-                    }
-                }
-                return format!("Suite results: {suites}");
-            }
-            if line.starts_with("thread '")
-                && let Some((thread, rest)) = line.split_once("' (")
-                && let Some((id, diagnostic)) = rest.split_once(") panicked at ")
-                && !id.is_empty()
-                && id.bytes().all(|b| b.is_ascii_digit())
-            {
-                return format!("{thread}' panicked at {diagnostic}");
+                return format!("{prefix}{message}");
             }
             line.to_owned()
         })
@@ -194,23 +167,23 @@ mod tests {
 
     #[test]
     fn failure_identity_ignores_locations_but_preserves_diagnostics_and_counts() {
-        let report = |thread, line, message: &str, failed| {
+        let report = |line, message: &str, failed| {
             format!(
-                "thread 'demo::adds' ({thread}) panicked at src/demo.rs:3:5: {message}\nSuite results: {{\"suites\":[{{\"name\":\"framework summary at line {line}\",\"status\":\"failed\",\"failed\":{failed},\"evidence\":\"transcript line {line}\"}}],\"errors\":[]}}"
+                "Check failed · {failed} failed\nReport stdout line {line}: {message}\nEvidence: report-{line}.xml"
             )
         };
-        let original = check_failure_identity(&report(123, 17, "expected 2, got 3", 1));
+        let original = check_failure_identity(&report(17, "failure A", 1));
         assert_eq!(
             original,
-            check_failure_identity(&report(456, 29, "expected 2, got 3", 1))
+            check_failure_identity(&report(29, "failure A", 1))
         );
         assert_ne!(
             original,
-            check_failure_identity(&report(456, 29, "expected 4, got 3", 1))
+            check_failure_identity(&report(29, "failure B", 1))
         );
         assert_ne!(
             original,
-            check_failure_identity(&report(456, 29, "expected 2, got 3", 2))
+            check_failure_identity(&report(29, "failure A", 2))
         );
     }
 }

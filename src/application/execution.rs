@@ -1,4 +1,5 @@
 //! Runner-facing commands. Attempts own live state; clients request control through events.
+use super::check_report::Report as CheckReport;
 use super::commands::{allowed, labelled, reason_or};
 use super::lifecycle::Action;
 use super::progress::{Decision, Progress};
@@ -155,6 +156,7 @@ pub struct Check {
     pub command: String,
     pub directory: String,
     pub quick: bool,
+    pub report_required: bool,
     pub timeout_ms: i64,
 }
 /// A finished check whose transcript is still only in the retained output.
@@ -165,7 +167,7 @@ pub(crate) struct PendingTranscript {
     pub bytes: Option<i64>,
     pub passed: bool,
     pub report: String,
-    pub counts: Option<CheckCounts>,
+    pub check_report: Option<CheckReport>,
 }
 
 pub(crate) struct DeferredCheckLog {
@@ -192,11 +194,19 @@ pub(crate) struct TranscriptSizePage {
     pub bytes: Option<i64>,
 }
 
+#[derive(Default)]
+pub(crate) struct CheckOutput {
+    pub stdout: String,
+    pub stderr: String,
+    pub bytes: i64,
+}
+
 pub(crate) struct CheckResult<'a> {
     pub passed: bool,
     pub report: &'a str,
     pub exit: Option<i32>,
     pub counts: Option<CheckCounts>,
+    pub check_report: Option<&'a CheckReport>,
 }
 
 fn save_check_result(
@@ -210,11 +220,16 @@ fn save_check_result(
         report,
         exit,
         counts,
+        check_report,
     } = result;
+    let encoded = check_report
+        .map(serde_json::to_string)
+        .transpose()
+        .map_err(std::io::Error::other)?;
     require(
         db.execute(
             "UPDATE attempt_steps SET state=?2, report=?3, finished_at_ms=?4, exit_code=?5,
-                passed_count=?6, failed_count=?7, ignored_count=?8, source_tree=?9
+                passed_count=?6, failed_count=?7, ignored_count=?8, source_tree=?9, check_report=?10
              WHERE id=?1 AND role='check' AND state='running'",
             params![
                 step.id,
@@ -225,7 +240,8 @@ fn save_check_result(
                 counts.map(|c| c.passed),
                 counts.map(|c| c.failed),
                 counts.map(|c| c.ignored),
-                tree
+                tree,
+                encoded,
             ],
         )? == 1,
         "Check step changed before its result was recorded",
@@ -237,6 +253,7 @@ pub(crate) struct ReusedCheck {
     pub attempt: i64,
     pub transcript: PathBuf,
     pub counts: Option<CheckCounts>,
+    pub check_report: CheckReport,
 }
 #[derive(Clone)]
 pub struct Run {
@@ -717,10 +734,10 @@ impl Service {
             .optional()?)
     }
     pub fn checks(&self) -> Result<Vec<Check>> {
-        Ok(self.db.connection().prepare("SELECT id, name, command, working_directory, timeout_ms, quick FROM project_checks WHERE project_id = ?1 AND enabled = 1 ORDER BY id")?.query_map([self.project_id], |r| Ok(Check { id: r.get(0)?, name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, quick: r.get(5)? }))?.collect::<rusqlite::Result<_>>()?)
+        Ok(self.db.connection().prepare("SELECT id, name, command, working_directory, timeout_ms, quick, report_required FROM project_checks WHERE project_id = ?1 AND enabled = 1 ORDER BY id")?.query_map([self.project_id], |r| Ok(Check { id: r.get(0)?, name: r.get(1)?, command: r.get(2)?, directory: r.get(3)?, timeout_ms: r.get(4)?, quick: r.get(5)?, report_required: r.get(6)? }))?.collect::<rusqlite::Result<_>>()?)
     }
     pub fn set_check(&mut self, name: &str, command: &str, timeout_ms: i64) -> Result<()> {
-        self.configure_check(name, command, Some(timeout_ms), None)
+        self.configure_check(name, command, Some(timeout_ms), None, None)
     }
 
     pub fn configure_check(
@@ -729,22 +746,25 @@ impl Service {
         command: &str,
         timeout_ms: Option<i64>,
         quick: Option<bool>,
+        report_required: Option<bool>,
     ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let existing: Option<(bool, i64)> = tx
+        let existing: Option<(bool, i64, bool)> = tx
             .query_row(
-                "SELECT quick,timeout_ms FROM project_checks WHERE project_id=?1 AND name=?2",
+                "SELECT quick,timeout_ms,report_required FROM project_checks WHERE project_id=?1 AND name=?2",
                 params![self.project_id, name],
-                |row| Ok((row.get(0)?, row.get(1)?)),
+                |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
             )
             .optional()?;
         let quick = quick.or(existing.map(|check| check.0)).unwrap_or(matches!(
             name,
             "quick" | "quick-check" | "check-quick" | "lint" | "format"
         ));
+        let report_required =
+            report_required.unwrap_or_else(|| existing.is_some_and(|check| check.2));
         let defaults = super::user_defaults::read_user_defaults(&tx)?;
         let timeout_ms = timeout_ms
             .or(existing.filter(|c| c.0 == quick).map(|c| c.1))
@@ -754,7 +774,7 @@ impl Service {
             "Check needs a name, command and positive timeout",
         )?;
         require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE project_id = ?1 AND state IN ('running','paused','waiting'))", [self.project_id], |r| r.get::<_, bool>(0))?, "Cannot change checks during a live attempt")?;
-        tx.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick) VALUES (?1,?2,?3,'.',?4,1,?5) ON CONFLICT(project_id,name) DO UPDATE SET command=excluded.command, timeout_ms=excluded.timeout_ms, enabled=1, quick=excluded.quick", params![self.project_id,name,command,timeout_ms,quick])?;
+        tx.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick,report_required) VALUES (?1,?2,?3,'.',?4,1,?5,?6) ON CONFLICT(project_id,name) DO UPDATE SET command=excluded.command, timeout_ms=excluded.timeout_ms, enabled=1, quick=excluded.quick, report_required=excluded.report_required", params![self.project_id,name,command,timeout_ms,quick,report_required])?;
         tx.commit()?;
         Ok(())
     }
@@ -1030,6 +1050,31 @@ impl Service {
             "The captured check output range is no longer retained in full",
         )
     }
+    /// Keep report streams separate so stderr cannot split a stdout record.
+    pub(crate) fn check_output(&self, run: &Run, (start, end): (i64, i64)) -> Result<CheckOutput> {
+        let mut query = self.db.connection().prepare(
+            "SELECT stream,content FROM attempt_output WHERE attempt_id=?1 AND sequence>?2 AND sequence<=?3 ORDER BY sequence",
+        )?;
+        let mut rows = query.query(params![run.attempt, start, end])?;
+        let mut output = CheckOutput::default();
+        let mut read = 0;
+        while let Some(row) = rows.next()? {
+            let content = row.get_ref(1)?.as_str().map_err(std::io::Error::other)?;
+            output.bytes += content.len() as i64;
+            match row.get_ref(0)?.as_str().map_err(std::io::Error::other)? {
+                "stdout" => output.stdout.push_str(content),
+                "stderr" => output.stderr.push_str(content),
+                _ => {}
+            }
+            read += 1;
+        }
+        require(
+            read == end - start,
+            "The captured check output range is no longer retained in full",
+        )?;
+        Ok(output)
+    }
+
     /// The last `cap` bytes at most of the captured output range, cut on a
     /// character boundary. Rows are read newest first and never past what the cap needs.
     pub(crate) fn output_tail(
@@ -1434,9 +1479,9 @@ impl Service {
     pub fn start_check(&self, run: &Run, check: &Check) -> Result<Step> {
         self.db.connection().execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
-                project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms,
+                project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms,report_required,
                 workflow_phase,workflow_event_id)
-             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10,
+             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10,?11,
                 (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
                 (SELECT id FROM events WHERE attempt_id=?1
                     AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
@@ -1451,7 +1496,8 @@ impl Service {
                 check.command,
                 check.directory,
                 check.timeout_ms,
-                now_ms()
+                now_ms(),
+                check.report_required,
             ],
         )?;
         Ok(Step {
@@ -1471,7 +1517,7 @@ impl Service {
         // recording the reference that protects it.
         let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
         let source = tx.query_row(
-            "SELECT s.id,s.attempt_id,a.relative_path,s.passed_count,s.failed_count,s.ignored_count
+            "SELECT s.id,s.attempt_id,a.relative_path,s.passed_count,s.failed_count,s.ignored_count,s.check_report
              FROM attempt_steps s JOIN artifacts a ON a.attempt_id=s.attempt_id
                AND a.relative_path='evidence/attempt-'||s.attempt_id||'/step-'||s.id||'.log'
                AND a.source_tree=s.source_tree
@@ -1480,8 +1526,11 @@ impl Service {
                  WHERE project_id=?1 AND source_tree=?2 AND command=?3 AND working_directory=?4
                    AND role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed')
                  ORDER BY id DESC LIMIT 1)
-               AND s.state='succeeded' AND s.exit_code=0 AND coalesce(s.failed_count,0)=0",
-            params![self.project_id, tree, check.command, check.directory],
+               AND s.state='succeeded' AND s.exit_code=0 AND coalesce(s.failed_count,0)=0
+               AND s.check_report IS NOT NULL AND s.report_required=?5
+               AND (json_extract(s.check_report,'$.check') IS NULL OR s.check_name=?6)
+               AND (?5=0 OR (json_extract(s.check_report,'$.version')=1 AND json_extract(s.check_report,'$.complete')=1))",
+            params![self.project_id, tree, check.command, check.directory, check.report_required, check.name],
             |r| {
                 let relative: String = r.get(2)?;
                 let Some(transcript) = super::queries::retained_artifact_path(state_dir, &relative)
@@ -1502,6 +1551,7 @@ impl Service {
                     attempt: r.get(1)?,
                     transcript,
                     counts,
+                    check_report: CheckReport::decode(r.get(6)?)?,
                 }))
             },
         ).optional()?.flatten();
@@ -1514,15 +1564,16 @@ impl Service {
             source.step,
             source.transcript.display()
         );
+        let encoded = serde_json::to_string(&source.check_report).map_err(std::io::Error::other)?;
         require(tx.execute(
-            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report,workflow_phase,workflow_event_id)
+            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report,report_required,check_report,workflow_phase,workflow_event_id)
              SELECT id,project_id,task_id,revision,(SELECT coalesce(max(ordinal),0)+1 FROM attempt_steps WHERE attempt_id=?1),
-                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13,
+                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13,?15,?16,
                     (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
                     (SELECT id FROM events WHERE attempt_id=?1
                         AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
              FROM attempts WHERE id=?1 AND execution_token=?14 AND state='running'",
-            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token],
+            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token,check.report_required,encoded],
         )? == 1, "Runner lost ownership before recording the reused check")?;
         tx.commit()?;
         Ok(Some(source))
@@ -1547,6 +1598,7 @@ impl Service {
                 report,
                 exit,
                 counts,
+                check_report: None,
             },
             None,
         )
@@ -1586,29 +1638,21 @@ impl Service {
             .db
             .connection()
             .query_row(
-                "SELECT p.step_id,p.relative_path,p.output_start,p.output_end,s.state,coalesce(s.report,''),s.passed_count,s.failed_count,s.ignored_count,p.output_bytes
+                "SELECT p.step_id,p.relative_path,p.output_start,p.output_end,s.state,coalesce(s.report,''),p.output_bytes,s.check_report
                  FROM pending_transcripts p JOIN attempt_steps s ON s.id=p.step_id
                  WHERE p.attempt_id=?1 AND p.source_tree=?2 AND s.source_tree=p.source_tree AND s.project_check_id=?3 AND s.check_name=?4
-                   AND s.command=?5 AND s.working_directory=?6 AND s.timeout_ms=?7
+                   AND s.command=?5 AND s.working_directory=?6 AND s.timeout_ms=?7 AND s.report_required=?8
                    AND s.state IN ('succeeded','failed') ORDER BY p.step_id DESC LIMIT 1",
-                params![run.attempt, tree, check.id, check.name, check.command, check.directory, check.timeout_ms],
+                params![run.attempt, tree, check.id, check.name, check.command, check.directory, check.timeout_ms, check.report_required],
                 |r| {
-                    let counts = match r.get::<_, Option<i64>>(6)? {
-                        Some(passed) => Some(CheckCounts {
-                            passed,
-                            failed: r.get(7)?,
-                            ignored: r.get(8)?,
-                        }),
-                        None => None,
-                    };
                     Ok(PendingTranscript {
                         step: r.get(0)?,
                         relative: r.get(1)?,
                         output: (r.get(2)?, r.get(3)?),
-                        bytes: r.get(9)?,
+                        bytes: r.get(6)?,
                         passed: r.get::<_, String>(4)? == "succeeded",
                         report: r.get(5)?,
-                        counts,
+                        check_report: r.get::<_, Option<String>>(7)?.map(CheckReport::decode).transpose()?,
                     })
                 },
             )
@@ -1760,7 +1804,7 @@ impl Service {
                WHERE previous.project_id=?1 AND previous.state='succeeded'
                  AND previous.head_commit=(SELECT base_commit FROM attempts WHERE id=?2)
                ORDER BY previous.id DESC LIMIT 1)
-               AND s.project_check_id=?3 AND s.role='check' AND s.state='succeeded'
+               AND s.project_check_id=?3 AND s.role='check' AND s.state='succeeded' AND s.check_report IS NOT NULL
                ORDER BY s.id DESC LIMIT 1",
                 params![self.project_id, run.attempt, check],
                 |r| {

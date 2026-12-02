@@ -23,6 +23,7 @@ const NAME: &str = "Name";
 const COMMAND: &str = "Command";
 const DIRECTORY: &str = "Working directory (relative)";
 const CHECK_CLASS: &str = "Check class";
+const CHECK_REPORT: &str = "Result report";
 pub(crate) const TIMEOUT: &str = "Timeout (ms)";
 const STATE: &str = "State";
 pub(crate) const MODE: &str = "Mode";
@@ -454,6 +455,7 @@ impl StoredWorkspace {
                     ProjectCheck {
                         id: None,
                         quick: false,
+                        report_required: false,
                         name: detected.as_ref().map_or("", |_| "check").into(),
                         command: detected.as_ref().map_or_else(String::new, |d| d.0.clone()),
                         directory: ".".into(),
@@ -489,6 +491,15 @@ impl StoredWorkspace {
                         &["Full", "Quick"],
                         if value.quick { "Quick" } else { "Full" },
                     ),
+                    Field::choice(
+                        CHECK_REPORT,
+                        &["Optional", "Required"],
+                        if value.report_required {
+                            "Required"
+                        } else {
+                            "Optional"
+                        },
+                    ),
                 ];
                 *dialog = Dialog::new(
                     DialogKind::ProjectCheck {
@@ -510,6 +521,7 @@ impl StoredWorkspace {
                 let value = ProjectCheck {
                     id: *id,
                     quick: dialog.get(CHECK_CLASS) == "Quick",
+                    report_required: dialog.get(CHECK_REPORT) == "Required",
                     name: dialog.get(NAME).into(),
                     command: dialog.get(COMMAND).into(),
                     directory: dialog.get(DIRECTORY).into(),

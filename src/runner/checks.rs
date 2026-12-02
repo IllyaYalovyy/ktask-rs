@@ -1,13 +1,14 @@
 use super::{
     Context, Outcome,
     backoff::{self, Notice},
-    failure_summary, test_summary,
+    check_output,
     worker_io::{Finish, execute, producer_notice},
 };
 use crate::{
     application::{
-        CheckCounts, Service,
+        Service,
         artifacts::Publication,
+        check_report::Report as CheckReport,
         execution::{Check, CheckResult, Run},
         require,
     },
@@ -22,6 +23,8 @@ use std::{
 
 /// Tells a check the commit the change under verification starts from.
 const BASE_COMMIT: &str = "KTASK_BASE_COMMIT";
+const CHECK_NAME: &str = "KTASK_CHECK_NAME";
+const DIAGNOSTIC_TAIL_BYTES: usize = 16 * 1024;
 
 pub(super) fn run(
     service: &mut Service,
@@ -80,6 +83,7 @@ pub(super) fn run(
                     "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
                     "transcript": source.transcript, "reused_from_attempt": source.attempt,
                     "reused_from_step": source.step, "current_counts": source.counts,
+                    "check_report": source.check_report,
                     "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
                 })
             ));
@@ -142,7 +146,16 @@ fn recorded_result(
     } else {
         Outcome::Failed("check", pending.report)
     };
-    report_with_log(service, run, ctx, check, outcome, &log, pending.counts).map(Some)
+    report_with_log(
+        service,
+        run,
+        ctx,
+        check,
+        outcome,
+        &log,
+        pending.check_report.as_ref(),
+    )
+    .map(Some)
 }
 
 enum CheckLog {
@@ -174,8 +187,8 @@ fn run_recorded(
     check: &Check,
     source: (&str, &str),
 ) -> Result<Outcome> {
-    let (outcome, log, counts) = run_one(service, run, ctx, check, source)?;
-    report_with_log(service, run, ctx, check, outcome, &log, counts)
+    let (outcome, log, report) = run_one(service, run, ctx, check, source)?;
+    report_with_log(service, run, ctx, check, outcome, &log, report.as_ref())
 }
 
 fn report_with_log(
@@ -185,7 +198,7 @@ fn report_with_log(
     check: &Check,
     outcome: Outcome,
     log: &CheckLog,
-    counts: Option<CheckCounts>,
+    report: Option<&CheckReport>,
 ) -> Result<Outcome> {
     Ok(match outcome {
         Outcome::Passed(_) => {
@@ -195,7 +208,7 @@ fn report_with_log(
             };
             let mut evidence = serde_json::json!({
                 "name": check.name, "command": check.command, "exit_code": 0, "timeout_ms": check.timeout_ms,
-                "transcript": path, "current_counts": counts,
+                "transcript": path, "current_counts": report.and_then(CheckReport::counts), "check_report": report,
                 "previous_checkpoint_counts": service.previous_check_counts(run, check.id)?,
             });
             if let CheckLog::Pending { .. } = log {
@@ -265,7 +278,7 @@ fn run_one(
     ctx: &mut Context<'_>,
     check: &Check,
     (tree, base): (&str, &str),
-) -> Result<(Outcome, CheckLog, Option<CheckCounts>)> {
+) -> Result<(Outcome, CheckLog, Option<CheckReport>)> {
     let step = service.start_check(run, check)?;
     let cwd = ctx.workspace.root.join(&check.directory).canonicalize()?;
     require(
@@ -291,6 +304,7 @@ fn run_one(
     // A check that compares against what the change started from, such as approved screens,
     // needs it also once the work is committed.
     invocation.env.push((BASE_COMMIT.into(), base.to_owned()));
+    invocation.env.push((CHECK_NAME.into(), check.name.clone()));
     let cursor = service.output_cursor(run)?;
     let finish = execute(
         service,
@@ -320,13 +334,24 @@ fn run_one(
         output,
         bytes,
     };
-    let (outcome, exit, counts, bytes) = match finish {
+    let (outcome, exit, check_report, bytes) = match finish {
         Ok(Finish::Exited(code)) => {
-            let mut bytes = Vec::new();
-            service.write_output_range(run.attempt, output, &mut bytes)?;
-            let (outcome, counts) =
-                judge_output(&check.name, code, &String::from_utf8_lossy(&bytes));
-            (outcome, Some(code), counts, Some(bytes.len() as i64))
+            let captured = service.check_output(run, output)?;
+            let check_report = CheckReport::parse(
+                &check.name,
+                check.report_required,
+                &captured.stdout,
+                &captured.stderr,
+            );
+            let outcome = judge_output(&check.name, code, &check_report, || {
+                service.output_tail(run, output, DIAGNOSTIC_TAIL_BYTES)
+            })?;
+            (
+                outcome,
+                Some(code),
+                Some(check_report),
+                Some(captured.bytes),
+            )
         }
         // A check that could not be launched is a recorded failure without an exit status.
         Ok(Finish::Stopped(failed @ Outcome::Failed(..))) => (failed, None, None, None),
@@ -354,6 +379,7 @@ fn run_one(
             };
         }
     };
+    let counts = check_report.as_ref().and_then(CheckReport::counts);
     let (passed, report) = match &outcome {
         Outcome::Passed(report) => (true, report),
         Outcome::Failed(_, report) => (false, report),
@@ -366,6 +392,7 @@ fn run_one(
             report,
             exit,
             counts,
+            check_report: check_report.as_ref(),
         },
         (&relative, &transcript_tree),
         (output, bytes),
@@ -389,35 +416,55 @@ fn run_one(
             ),
         )?;
     }
-    Ok((outcome, log, counts))
+    Ok((outcome, log, check_report))
 }
 
-/// The verdict on an exited check from its exit status and its own test summaries.
-fn judge_output(name: &str, code: i32, transcript: &str) -> (Outcome, Option<CheckCounts>) {
-    let counts = test_summary::parse(transcript);
-    let suites = super::check_report::parse(transcript);
-    let suite_json = serde_json::to_string(&suites).expect("suite serialization");
-    let verdict = match verdict(name, code, counts) {
-        Outcome::Passed(_) if suites.blocks() => Outcome::Failed(
-            "check",
-            format!("Check {name} has failed, crashed, incomplete or unknown suites"),
-        ),
-        other => other,
-    };
-    let outcome = match verdict {
-        Outcome::Failed(category, headline) => Outcome::Failed(
-            category,
-            format!(
-                "{headline}\n{}\nSuite results: {suite_json}",
-                failure_summary::summarize(transcript).join("\n")
-            ),
-        ),
-        Outcome::Passed(message) => {
-            Outcome::Passed(format!("{message}\nSuite results: {suite_json}"))
+/// Exit status and the project report are independent requirements for a pass.
+fn judge_output(
+    name: &str,
+    code: i32,
+    report: &CheckReport,
+    output_tail: impl FnOnce() -> Result<String>,
+) -> Result<Outcome> {
+    let counts = report.counts();
+    let tally = counts.map_or(String::new(), |c| {
+        format!(
+            " · {} passed, {} failed, {} ignored",
+            c.passed, c.failed, c.ignored
+        )
+    });
+    let headline = if code != 0 {
+        format!("Check {name} failed (exit {code}){tally}")
+    } else if let Some(error) = report.errors.first() {
+        format!("Check {name}: {error}")
+    } else if report.blocks() {
+        if counts.is_some_and(|counts| counts.failed > 0) {
+            format!("Check {name} exited 0 but its tests failed{tally}")
+        } else {
+            format!("Check {name} reported unsuccessful suites")
         }
-        other => other,
+    } else {
+        return Ok(Outcome::Passed("Check exited 0".into()));
     };
-    (outcome, counts)
+
+    let mut details = report
+        .details()
+        .skip(usize::from(code == 0 && !report.errors.is_empty()))
+        .collect::<Vec<_>>();
+    if code != 0
+        && !report
+            .suites
+            .iter()
+            .any(|suite| !suite.diagnostics.is_empty())
+    {
+        details.extend(check_output::tail(&output_tail()?));
+    }
+    let mut message = headline;
+    if !details.is_empty() {
+        message.push('\n');
+        message.push_str(&details.join("\n"));
+    }
+    Ok(Outcome::Failed("check", message))
 }
 
 pub(super) struct Transcript<'a> {
@@ -712,32 +759,11 @@ fn with_storage_full_context(error: Error, operation: &str) -> Error {
     }
 }
 
-/// A check passes only when it exits 0 and its own test summaries report no failed test, so a
-/// wrapper that hides the test runner's exit status cannot turn failing tests into a pass.
-fn verdict(name: &str, code: i32, counts: Option<CheckCounts>) -> Outcome {
-    let tally = counts.map_or(String::new(), |c| {
-        format!(
-            " · {} passed, {} failed, {} ignored",
-            c.passed, c.failed, c.ignored
-        )
-    });
-    match counts {
-        _ if code != 0 => {
-            Outcome::Failed("check", format!("Check {name} failed (exit {code}){tally}"))
-        }
-        Some(counts) if counts.failed > 0 => Outcome::Failed(
-            "check",
-            format!("Check {name} exited 0 but its tests failed{tally}"),
-        ),
-        _ => Outcome::Passed("Check exited 0".into()),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::{
-        application::{Definition, Kind, ModelConfig, VersionedTask},
+        application::{CheckCounts, Definition, Kind, ModelConfig, VersionedTask},
         instance::Paths,
         scratch::Scratch,
         storage::{Database, OutputReference},
@@ -816,7 +842,9 @@ mod tests {
                 service.output(&run, "stdout", chunk)?;
             }
             let text = chunks.concat();
-            let (outcome, counts) = judge_output("build", code, &text);
+            let check_report = CheckReport::parse("build", false, &text, "");
+            let counts = check_report.counts();
+            let outcome = judge_output("build", code, &check_report, || Ok(text.clone()))?;
             let (passed, report) = match &outcome {
                 Outcome::Passed(report) => (true, report),
                 Outcome::Failed("check", report) => (false, report),
@@ -830,6 +858,7 @@ mod tests {
                     report,
                     exit: Some(code),
                     counts,
+                    check_report: Some(&check_report),
                 },
                 (&relative, TREE),
                 (
@@ -959,9 +988,15 @@ mod tests {
     fn check_storage_full(code: i32, archive_full: bool) -> Result<()> {
         let mut f = Fixture::new()?;
         let text = if code == 0 {
-            "test result: ok. 1 passed; 0 failed; 0 ignored\n"
+            concat!(
+                r#"KTASK_CHECK_RESULT {"name":"suite","status":"passed","passed":1,"failed":0,"skipped":0}"#,
+                "\n"
+            )
         } else {
-            "test result: FAILED. 0 passed; 1 failed; 0 ignored\n"
+            concat!(
+                r#"KTASK_CHECK_RESULT {"name":"suite","status":"failed","passed":0,"failed":1,"skipped":0}"#,
+                "\n"
+            )
         };
         let (run, step, relative) = f.record(code, &[text], true)?;
         let output = (0, 1);
@@ -1010,7 +1045,7 @@ mod tests {
         assert_eq!(result.bytes, Some(text.len() as i64));
         assert_eq!(result.passed, code == 0);
         assert_eq!(
-            result.counts,
+            result.check_report.as_ref().and_then(CheckReport::counts),
             counts(i64::from(code == 0), i64::from(code != 0), 0)
         );
         let packet = f.paths.state.join("packet");
@@ -1098,14 +1133,27 @@ mod tests {
     }
 
     #[test]
-    fn any_reported_failure_fails_the_check() {
-        let failed =
-            |code, counts| matches!(verdict("build", code, counts), Outcome::Failed("check", _));
-        assert!(
-            failed(0, counts(7, 1, 1)),
-            "exit 0 cannot hide a failed test"
-        );
-        assert!(failed(2, counts(1, 0, 0)) && failed(2, None));
-        assert!(!failed(0, counts(1, 0, 0)) && !failed(0, None));
+    fn any_reported_failure_fails_the_check() -> Result<()> {
+        let passed = r#"KTASK_CHECK_RESULT {"name":"first","status":"passed","passed":7,"failed":0,"skipped":1}"#;
+        let failed = r#"KTASK_CHECK_RESULT {"name":"second","status":"failed"}"#;
+        for (code, text) in [
+            (0, format!("{passed}\n{failed}")),
+            (2, passed.to_owned()),
+            (2, String::new()),
+        ] {
+            let report = CheckReport::parse("build", false, &text, "");
+            assert!(matches!(
+                judge_output("build", code, &report, || Ok(text.clone()))?,
+                Outcome::Failed("check", _)
+            ));
+        }
+        for text in [passed, "test result: FAILED. 0 passed; 1 failed; 0 ignored"] {
+            let report = CheckReport::parse("build", false, text, "");
+            assert!(matches!(
+                judge_output("build", 0, &report, || Ok(text.to_owned()))?,
+                Outcome::Passed(_)
+            ));
+        }
+        Ok(())
     }
 }

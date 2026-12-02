@@ -733,28 +733,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build cache: Off                                                                                │
-│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  Report a│Leave the timeout blank to use the selected class default.                  │          │
 │  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
+│  scratch_│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
 │  artifact│Command                                                                     │          │
-│  output_b│                                                                            │          │
-│  output_r│Working directory (relative)                                                │          │
-│  runner_l│.                                                                           │          │
-│          │Timeout (ms)                                                                │          │
+│  artifact│                                                                            │          │
+│  output_b│Working directory (relative)                                                │          │
+│  output_r│.                                                                           │          │
+│  runner_l│Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
 │          │Check class                                                                 │          │
 │          │< Full >   click / Space to change                                          │          │
+│          │Result report                                                               │          │
+│          │< Optional >   click / Space to change                                      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -804,28 +804,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build cache: Off                                                                                │
-│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  Report a│Leave the timeout blank to use the selected class default.                  │          │
 │  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
+│  scratch_│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
 │  artifact│Command                                                                     │          │
-│  output_b│                                                                            │          │
-│  output_r│Working directory (relative)                                                │          │
-│  runner_l│.                                                                           │          │
-│          │Timeout (ms)                                                                │          │
+│  artifact│                                                                            │          │
+│  output_b│Working directory (relative)                                                │          │
+│  output_r│.                                                                           │          │
+│  runner_l│Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
 │          │Check class                                                                 │          │
 │          │< Full >   click / Space to change                                          │          │
+│          │Result report                                                               │          │
+│          │< Optional >   click / Space to change                                      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1017,28 +1017,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build cache: Off                                                                                │
-│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  Report a│Leave the timeout blank to use the selected class default.                  │          │
 │  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
+│  scratch_│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
 │  artifact│Command                                                                     │          │
-│  output_b│                                                                            │          │
-│  output_r│Working directory (relative)                                                │          │
-│  runner_l│.                                                                           │          │
-│          │Timeout (ms)                                                                │          │
+│  artifact│                                                                            │          │
+│  output_b│Working directory (relative)                                                │          │
+│  output_r│.                                                                           │          │
+│  runner_l│Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
 │          │Check class                                                                 │          │
 │          │< Full >   click / Space to change                                          │          │
+│          │Result report                                                               │          │
+│          │< Optional >   click / Space to change                                      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1088,28 +1088,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build cache: Off                                                                                │
-│  Report a╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  Report a│Leave the timeout blank to use the selected class default.                  │          │
 │  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
+│  scratch_│Name                                                                        │          │
 │  artifact│version-bump                                                                │          │
 │  artifact│Command                                                                     │          │
-│  output_b│true                                                                        │          │
-│  output_r│Working directory (relative)                                                │          │
-│  runner_l│.                                                                           │          │
-│          │Timeout (ms)                                                                │          │
+│  artifact│true                                                                        │          │
+│  output_b│Working directory (relative)                                                │          │
+│  output_r│.                                                                           │          │
+│  runner_l│Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
 │          │Check class                                                                 │          │
 │          │< Quick >   click / Space to change                                         │          │
+│          │Result report                                                               │          │
+│          │< Required >   click / Space to change                                      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1136,13 +1136,12 @@ Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
  run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  ╭ Edit project check ────────────────────────────────────────────────────────╮
  │Leave the timeout blank to use the selected class default.                  │
  │Checks cannot change during running, paused or waiting attempts.            │
-←│Name                                                                        │]
-╭│version-bump                                                                │╮
-││Command                                                                     ││
+ │Name                                                                        │
+←│version-bump                                                                │]
+╭│Command                                                                     │╮
 ││true                                                                        ││
 ││Working directory (relative)                                                ││
 ││.                                                                           ││
@@ -1152,12 +1151,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││< Enabled >   click / Space to change                                       ││
 ││Check class                                                                 ││
 ││< Quick >   click / Space to change                                         ││
+││Result report                                                               ││
+││< Required >   click / Space to change                                      ││
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
 ││                                                                            ││
-││[Copy] [Apply] [Cancel] [Up] [Down]                                         ││
-╰│                                                                            │╯
-[╰────────────────────────────────────────────────────────────────────────────╯]
-Project configuration saved
+╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
+[│                                                                            │]
+P╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 80x24 · keyboard+mouse
  run-000000

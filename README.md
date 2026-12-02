@@ -130,9 +130,8 @@ final judge lists every case that violates the criterion, so one round fixes the
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
 the project checks on its clean starting commit. A red start is the project's problem, not the
 task's: the remediator settles it, no repair round is spent, and the worker then implements the
-task. A check that fails after work goes to the worker with its
-failing test names, panic or assertion messages and compiler errors, read from the transcript
-without a model; the same summary is the failure's recorded reason. The worker keeps fixing for
+task. When a check fails after work, the worker receives the project’s reported diagnostics
+or a short excerpt of the captured output, with a link to the full transcript. The worker keeps fixing for
 as long as the task has repair rounds; at round ten the remediator takes over. A worker that
 finds the failure is not caused by its task says so instead of editing unrelated code, and the
 remediator takes over at once. The remediator disables a test it has shown to be flaky and files
@@ -391,11 +390,10 @@ changes affect only tasks defined afterwards.
 Set up the project with `ktask init` as described in [Configure ktask](#configure-ktask).
 Workers run focused tests; the supervisor's full check run is the gate that reviewers read.
 
-The supervisor reads the test summaries of `cargo test`, pytest, unittest (and Django), Jest,
-Vitest, Mocha and `node --test`: a reported failed test fails the check even when the command
-exits 0, and fewer passing or more ignored tests than at the previous checkpoint block
-validation. Other runners, such as `go test`, are judged by exit code alone. `--agent-network on`
-is enabled by default for writable agent turns. `init` exits 4 and lists each fix when the project
+Checks can use exit status alone or publish project-owned suite results, diagnostics, counts,
+and evidence using [the reporting contract](docs/REPORTING.md). Require structured results with
+`check-set NAME --command CMD --report required` or the corresponding **Configuration → Checks** setting.
+`--agent-network on` is enabled by default for writable agent turns. `init` exits 4 and lists each fix when the project
 still cannot run tasks and prints "Project-specific setup still to do": the verification
 command, the delivery destination (when the inherited mode pushes) and domain instructions.
 In the TUI, **u Readiness** lists what is missing, with **c Checks** (the first check is
@@ -784,17 +782,11 @@ Screens are compared as laid out. Test sandboxes are named after their test and 
 path length, so `TMPDIR` must be at most 41 characters long (a ktask worker's scratch directory
 and `/tmp` both are).
 
-Checks can print one `KTASK_CHECK_RESULT ` line per suite followed by JSON, for example:
-```text
-KTASK_CHECK_RESULT {"name":"integration","status":"passed","passed":42,"failed":0,"skipped":0}
-```
-Statuses are `passed`, `failed`, `crashed`, `incomplete`, and `unknown`. Optional count fields
-and an `evidence` reference describe the suite. Malformed records or any non-passing suite
-fail the check even if its process exits zero. A nonzero exit still fails. Native framework
-summaries and Minecraft GameTest completion/crash messages produce separate suite records;
-Python results cannot stand in for GameTests. Checks without recognized suite reports retain
-their exit-code contract and have no invented suite completion proof. Full transcripts remain
-archived under the finite safeguards in [resource limits](docs/RESOURCE_LIMITS.md).
+ktask reads suite results only from project-emitted `KTASK_CHECK_RESULT` records. Projects own
+the adapters that translate native tool output into version 1 records. Optional reporting also
+supports unversioned records and exit-code-only checks. See [Check reporting](docs/REPORTING.md)
+for examples and migration guidance. Full transcripts remain archived under the finite safeguards
+in [resource limits](docs/RESOURCE_LIMITS.md).
 
 Opt-in live verification (incurs model usage; disposable project and app state):
 ```sh

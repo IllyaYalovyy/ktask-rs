@@ -56,6 +56,7 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
             .into_iter()
             .map(|check| Check {
                 quick: Some(check.quick),
+                report_required: Some(check.report_required),
                 name: check.name,
                 command: check.command,
                 directory: check.directory,

@@ -1,0 +1,177 @@
+@@ INCOMPLETE PROJECT REPORT · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+ Session: Run one · c│Outcome: Checks, independent review and validation passed after 2 repair    │ter 2 repair rounds
+ History · 1 shown / │rounds                                                                      │
+[f Filter: All] [/ Se│Role steps, findings and acceptance results                                 │
+╭ History · 1 / 1 · F│                                                                            │────────────────────╮
+│› #1   Done     Prot│Step 1 · execution · codex/execution · succeeded                            │ts                  │
+│                    │Worker claim (unverified): Verified result                                  │cess · AI · finished│
+│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
+│                    │                                                                            │                    │
+│                    │Step 2 · check · build · failed                                             │txt containing      │
+│                    │Supervisor check result: Check build: Missing check completion record       │                    │
+│                    │Suite unit · passed                                                         │                    │
+│                    │Command: sh shell-check                                                     │ntains verified     │
+│                    │Exit code: 0                                                                │                    │
+│                    │                                                                            │w tokens            │
+│                    │Step 3 · execution · codex/execution · succeeded                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │cution / none       │
+│                    │                                                                            │ / none             │
+│                    │Step 4 · check · build · failed                                             │lidation / none     │
+│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │emediation / none   │
+│                    │passed, 1 failed, 0 ignored                                                 │ctive <t>           │
+│                    │Suite unit · passed                                                         │80 · cache read 120 │
+│                    │Suite probe · failed                                                        │tput 30 · 210 new   │
+│                    │request timed out                                                           │                    │
+│                    │Find results                                                                │                    │
+│                    │▏                                                                           │                    │
+│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
+╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
+#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FAILED SUITE DIAGNOSTICS · 120x35 · keyboard
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │Outcome: Checks, independent review and validation passed after 2 repair    │
+ Session: Run one · c│rounds                                                                      │ter 2 repair rounds
+ History · 1 shown / │Role steps, findings and acceptance results                                 │
+[f Filter: All] [/ Se│                                                                            │
+╭ History · 1 / 1 · F│Step 1 · execution · codex/execution · succeeded                            │────────────────────╮
+│› #1   Done     Prot│Worker claim (unverified): Verified result                                  │ts                  │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │cess · AI · finished│
+│                    │                                                                            │                    │
+│                    │Step 2 · check · build · failed                                             │                    │
+│                    │Supervisor check result: Check build: Missing check completion record       │txt containing      │
+│                    │Suite unit · passed                                                         │                    │
+│                    │Command: sh shell-check                                                     │                    │
+│                    │Exit code: 0                                                                │ntains verified     │
+│                    │                                                                            │                    │
+│                    │Step 3 · execution · codex/execution · succeeded                            │w tokens            │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
+│                    │                                                                            │cution / none       │
+│                    │Step 4 · check · build · failed                                             │ / none             │
+│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │lidation / none     │
+│                    │passed, 1 failed, 0 ignored                                                 │emediation / none   │
+│                    │Suite unit · passed                                                         │ctive <t>           │
+│                    │Suite probe · failed                                                        │80 · cache read 120 │
+│                    │request timed out                                                           │tput 30 · 210 new   │
+│                    │Evidence: artifact:probe.txt                                                │                    │
+│                    │Find results                                                                │                    │
+│                    │▏                                                                           │                    │
+│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
+╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
+#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FAILED SUITE DIAGNOSTICS · 120x35 · mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │                                                                            │
+ Session: Run one · c│Step 2 · check · build · failed                                             │ter 2 repair rounds
+ History · 1 shown / │Supervisor check result: Check build: Missing check completion record       │
+[f Filter: All] [/ Se│Suite unit · passed                                                         │
+╭ History · 1 / 1 · F│Command: sh shell-check                                                     │────────────────────╮
+│› #1   Done     Prot│Exit code: 0                                                                │ts                  │
+│                    │                                                                            │cess · AI · finished│
+│                    │Step 3 · execution · codex/execution · succeeded                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │txt containing      │
+│                    │                                                                            │                    │
+│                    │Step 4 · check · build · failed                                             │                    │
+│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │ntains verified     │
+│                    │passed, 1 failed, 0 ignored                                                 │                    │
+│                    │Suite unit · passed                                                         │w tokens            │
+│                    │Suite probe · failed                                                        │                    │
+│                    │request timed out                                                           │                    │
+│                    │Evidence: artifact:probe.txt                                                │cution / none       │
+│                    │Command: sh shell-check                                                     │ / none             │
+│                    │Exit code: 0                                                                │lidation / none     │
+│                    │Check counts: 7 passed, 1 failed, 0 ignored                                 │emediation / none   │
+│                    │                                                                            │ctive <t>           │
+│                    │Step 5 · execution · codex/execution · succeeded                            │80 · cache read 120 │
+│                    │Worker claim (unverified): Verified result                                  │tput 30 · 210 new   │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
+│                    │Find results                                                                │                    │
+│                    │▏                                                                           │                    │
+│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
+╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
+#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ INCOMPLETE PROJECT REPORT · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│Attempt 1 / 1 · #1 · revision 1 · succeeded                         │
+│Outcome: Checks, independent review and validation passed after 2   │
+│repair rounds                                                       │
+│Role steps, findings and acceptance results                         │
+│                                                                    │
+│Step 1 · execution · codex/execution · succeeded                    │
+│Worker claim (unverified): Verified result                          │
+│Criterion 1 · passed: Inspected result.txt                          │
+│                                                                    │
+│Step 2 · check · build · failed                                     │
+│Supervisor check result: Check build: Missing check completion      │
+│record                                                              │
+│Find results                                                        │
+│▏                                                                   │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
+│[Find] [Down] [Close] [Copy]                                        │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FAILED SUITE DIAGNOSTICS · 70x22 · keyboard
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│                                                                    │
+│Step 3 · execution · codex/execution · succeeded                    │
+│Worker claim (unverified): Verified result                          │
+│Criterion 1 · passed: Inspected result.txt                          │
+│                                                                    │
+│Step 4 · check · build · failed                                     │
+│Supervisor check result: Check build exited 0 but its tests failed  │
+│· 7 passed, 1 failed, 0 ignored                                     │
+│Suite unit · passed                                                 │
+│Suite probe · failed                                                │
+│request timed out                                                   │
+│Evidence: artifact:probe.txt                                        │
+│Find results                                                        │
+│▏                                                                   │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
+│[Find] [Up] [Down] [Close] [Copy]                                   │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FAILED SUITE DIAGNOSTICS · 70x22 · mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│Step 3 · execution · codex/execution · succeeded                    │
+│Worker claim (unverified): Verified result                          │
+│Criterion 1 · passed: Inspected result.txt                          │
+│                                                                    │
+│Step 4 · check · build · failed                                     │
+│Supervisor check result: Check build exited 0 but its tests failed  │
+│· 7 passed, 1 failed, 0 ignored                                     │
+│Suite unit · passed                                                 │
+│Suite probe · failed                                                │
+│request timed out                                                   │
+│Evidence: artifact:probe.txt                                        │
+│Command: sh shell-check                                             │
+│Find results                                                        │
+│▏                                                                   │
+│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
+│[Find] [Up] [Down] [Close] [Copy]                                   │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

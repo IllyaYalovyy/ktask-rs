@@ -161,19 +161,21 @@ impl Service {
              JOIN attempts a ON a.id=s.attempt_id
              WHERE a.project_id=?1 AND a.state='succeeded' AND s.project_check_id=?2
                AND s.command=?3 AND s.working_directory=?4 AND s.timeout_ms=?5
-               AND t.decision='extend'
+               AND t.decision='extend' AND s.report_required=?6
                AND EXISTS (SELECT 1 FROM attempt_steps verified
                  WHERE verified.attempt_id=a.id AND verified.project_check_id=s.project_check_id
                    AND verified.id>s.id AND verified.state='succeeded' AND verified.exit_code=0
                    AND verified.command=s.command AND verified.working_directory=s.working_directory
-                   AND verified.timeout_ms=t.extension_ms AND verified.reused_from_step_id IS NULL)
+                   AND verified.timeout_ms=t.extension_ms AND verified.reused_from_step_id IS NULL
+                   AND verified.report_required=s.report_required AND verified.check_report IS NOT NULL)
              ORDER BY s.id DESC LIMIT 1",
                 params![
                     self.project_id,
                     check.id,
                     check.command,
                     check.directory,
-                    check.timeout_ms
+                    check.timeout_ms,
+                    check.report_required,
                 ],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )

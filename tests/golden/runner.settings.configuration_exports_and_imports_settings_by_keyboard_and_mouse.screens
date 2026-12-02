@@ -148,11 +148,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Settings (shared ones apply to every project of this instance):     │
 │- change check build:                                               │
 │{"command":"false","directory":".","enabled":true,"name":"build","qu│
-│ick":false,"timeout_ms":3600000} -> {"command":"test -d             │
-│.","directory":".","enabled":true,"name":"build","quick":false,"time│
-│out_ms":3600000}                                                    │
+│ick":false,"report_required":false,"timeout_ms":360… ->             │
+│{"command":"test -d                                                 │
+│.","directory":".","enabled":true,"name":"build","quick":false,"repo│
+│rt_required":false,"timeout_ms"…                                    │
 │- change resource limit output_rows:                                │
-│{"ceiling":4000,"extended":null,"value":2000} ->                    │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
@@ -484,9 +484,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: Enabled    │Settings (shared ones apply to every project of this instance):             │                    │
 │  Planner approval: │- change check build:                                                       │                    │
 │  Agent network: Ena│{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
-│  Baseline checks: E│se,"timeout_ms":3600000} -> {"command":"test -d                             │                    │
-│  Delivery: direct v│.","directory":".","enabled":true,"name":"build","quick":false,"timeout_ms":│                    │
-│  Storage: task outp│3600000}                                                                    │                    │
+│  Baseline checks: E│se,"report_required":false,"timeout_ms":360… -> {"command":"test -d         │                    │
+│  Delivery: direct v│.","directory":".","enabled":true,"name":"build","quick":false,"report_requi│                    │
+│  Storage: task outp│red":false,"timeout_ms"…                                                    │                    │
 │  Project checks: 1 │- change resource limit output_rows:                                        │                    │
 │  Project profile: N│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
 │  Default review len│{"ceiling":3000,"extended":null,"value":1000}                               │                    │

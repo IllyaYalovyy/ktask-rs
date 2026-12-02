@@ -2,9 +2,9 @@
 use super::{
     Context, Outcome,
     backoff::Notice,
+    check_output,
     checks::{Transcript, archive_transcript},
     diagnosis::{self, Diagnosed, Inquiry, Judgment},
-    failure_summary,
 };
 use crate::{
     application::{
@@ -185,7 +185,7 @@ fn archive_timeout(
     };
     let bytes = std::fs::read(&path)?;
     let transcript = String::from_utf8_lossy(&bytes);
-    let summary = failure_summary::summarize(transcript.as_ref());
+    let summary = check_output::tail(transcript.as_ref());
     let partial = if summary.is_empty() {
         "(no output captured)".to_owned()
     } else {

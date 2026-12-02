@@ -234,7 +234,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
 │                                                                                                            │
-│                                                                                                            │
 │               ╭ Edit project check ────────────────────────────────────────────────────────╮               │
 │               │Leave the timeout blank to use the selected class default.                  │               │
 │               │Checks cannot change during running, paused or waiting attempts.            │               │
@@ -252,12 +251,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │< Enabled >   click / Space to change                                       │               │
 │               │Check class                                                                 │               │
 │               │< Full >   click / Space to change                                          │               │
+│               │Result report                                                               │               │
+│               │< Optional >   click / Space to change                                      │               │
 │               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

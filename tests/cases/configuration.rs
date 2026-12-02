@@ -460,6 +460,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
     b.save_project_overrides(&configured, &updated)?;
     assert_eq!(a.task(id)?.unwrap().definition().definition, d);
     let mut check = ProjectCheck {
+        report_required: false,
         quick: false,
         id: None,
         name: "build".into(),
@@ -802,6 +803,7 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
     own.save_check(
         &[],
         &ProjectCheck {
+            report_required: false,
             quick: false,
             id: None,
             name: "check".into(),
@@ -1023,8 +1025,9 @@ fn verify_quick_check(t: &mut Terminal, mouse: bool, service: &Service) -> Resul
         t.click("Command")?;
         t.send("true")?;
         t.click_after("Check class", "< Full >")?;
+        t.click_after("Result report", "< Optional >")?;
     } else {
-        t.send("version-bump\ttrue\t\t\t\t ")?;
+        t.send("version-bump\ttrue\t\t\t\t \t ")?;
     }
     let quick = t.screen("quick check preset", |s| {
         dfield(s, "Check class").contains("< Quick >")
@@ -1038,6 +1041,7 @@ fn verify_quick_check(t: &mut Terminal, mouse: bool, service: &Service) -> Resul
     apply(t, mouse)?;
     let checks = service.project_checks()?;
     assert!(checks[1].quick);
+    assert!(checks[1].report_required);
     assert_eq!(checks[1].timeout_ms, 600_000);
     Ok(())
 }
@@ -1064,6 +1068,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
     own.save_check(
         &[],
         &ProjectCheck {
+            report_required: false,
             quick: false,
             id: None,
             name: "check".into(),

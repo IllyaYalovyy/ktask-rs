@@ -839,9 +839,9 @@ fn exited_checks_keep_verdict_and_exact_output_while_transcript_publication_is_p
             }
         }
         let summary = if code == 0 {
-            "test result: ok. 1 passed; 0 failed; 0 ignored"
+            r#"KTASK_CHECK_RESULT {"name":"limit","status":"passed","passed":1,"failed":0,"skipped":0}"#
         } else {
-            "test result: FAILED. 0 passed; 1 failed; 0 ignored"
+            r#"KTASK_CHECK_RESULT {"name":"limit","status":"failed","passed":0,"failed":1,"skipped":0}"#
         };
         let output = format!("{}\n{summary}", "界Z".repeat(250));
         let command = format!(
@@ -897,11 +897,11 @@ fn exited_checks_keep_verdict_and_exact_output_while_transcript_publication_is_p
                 "evidence",
                 reference.to_str().unwrap(),
                 "--search",
-                "ignored",
+                "skipped",
             ])?;
             assert_eq!(
                 result["matches"][0]["offset"],
-                output.find("ignored").unwrap()
+                output.find("skipped").unwrap()
             );
             references.push(reference);
         }

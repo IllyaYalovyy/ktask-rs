@@ -16,9 +16,9 @@
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
-│Check build: printf 'test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out\n'; test -f           │
-│result.txt (timeout 3600000 ms)                                                                                       │
-│test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out                                            │
+│Check build: printf 'KTASK_CHECK_RESULT {"name":"suite","status":"passed","passed":3,"failed":0,"skipped":1}\n'; test │
+│-f result.txt (timeout 3600000 ms)                                                                                    │
+│KTASK_CHECK_RESULT {"name":"suite","status":"passed","passed":3,"failed":0,"skipped":1}                               │
 │                                                                                                                      │
 │Check build: 3 passed, 0 failed, 1 ignored                                                                            │
 │review: codex/review · new session                                                                                    │

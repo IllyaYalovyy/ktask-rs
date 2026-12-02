@@ -52,6 +52,7 @@ macro_rules! stored_names {
 }
 
 pub(crate) mod artifacts;
+pub(crate) mod check_report;
 pub(crate) mod check_timeout;
 mod commands;
 mod evidence;
@@ -363,6 +364,8 @@ pub struct Step {
     pub model: Option<String>,
     pub check_name: Option<String>,
     pub counts: Option<CheckCounts>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub check_report: Option<check_report::Report>,
 }
 #[derive(Clone, Copy, Debug, Serialize, PartialEq, Eq)]
 pub struct CheckCounts {

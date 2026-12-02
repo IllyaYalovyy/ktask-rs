@@ -400,7 +400,7 @@ fn init(
 ) -> Result<Reply> {
     let root = service.project_root()?;
     let check_source = if let Some(command) = check_command {
-        service.configure_check(check_name, command, timeout_ms, None)?;
+        service.configure_check(check_name, command, timeout_ms, None, None)?;
         Some("given".to_owned())
     } else {
         service
@@ -924,12 +924,14 @@ pub(super) fn command(
             command,
             timeout_ms,
             class,
+            report,
         } => {
             service.configure_check(
                 name,
                 command,
                 *timeout_ms,
                 class.as_deref().map(|c| c == "quick"),
+                report.as_deref().map(|r| r == "required"),
             )?;
             Ok(Reply {
                 data: json!({"checks":service.checks()?}),
@@ -944,10 +946,15 @@ pub(super) fn command(
                     .iter()
                     .map(|c| {
                         format!(
-                            "{}\t{}\t{} ms\n",
+                            "{}\t{}\t{} ms{}\n",
                             output::safe(&c.name),
                             output::safe(&c.command),
-                            c.timeout_ms
+                            c.timeout_ms,
+                            if c.report_required {
+                                " · report required"
+                            } else {
+                                ""
+                            }
                         )
                     })
                     .collect(),

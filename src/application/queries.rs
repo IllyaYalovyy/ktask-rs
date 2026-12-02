@@ -327,7 +327,7 @@ impl Service {
     pub fn browse_results(&self, attempt: i64) -> Result<String> {
         let db = self.db.connection();
         let mut text = String::from("Role steps, findings and acceptance results\n");
-        let mut stmt = db.prepare("SELECT s.id,s.ordinal,s.role,s.state,coalesce(c.name,''),coalesce(s.report,''),s.command,s.exit_code,s.passed_count,s.failed_count,s.ignored_count,s.provider,s.model,(SELECT lens FROM lens_reviews WHERE step_id=s.id) FROM attempt_steps s LEFT JOIN project_checks c ON c.id=s.project_check_id WHERE s.attempt_id=?1 ORDER BY s.ordinal")?;
+        let mut stmt = db.prepare("SELECT s.id,s.ordinal,s.role,s.state,coalesce(s.check_name,c.name,''),coalesce(s.report,''),s.command,s.exit_code,s.passed_count,s.failed_count,s.ignored_count,s.provider,s.model,(SELECT lens FROM lens_reviews WHERE step_id=s.id),s.check_report FROM attempt_steps s LEFT JOIN project_checks c ON c.id=s.project_check_id WHERE s.attempt_id=?1 ORDER BY s.ordinal")?;
         let steps = stmt
             .query_map([attempt], |r| {
                 Ok((
@@ -345,6 +345,9 @@ impl Service {
                     r.get::<_, Option<String>>(11)?,
                     r.get::<_, Option<String>>(12)?,
                     r.get::<_, Option<String>>(13)?,
+                    r.get::<_, Option<String>>(14)?
+                        .map(super::check_report::Report::decode)
+                        .transpose()?,
                 ))
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;
@@ -366,6 +369,7 @@ impl Service {
             provider,
             model,
             lens,
+            check_report,
         ) in steps
         {
             text.push_str(&format!(
@@ -395,6 +399,14 @@ impl Service {
                     _ => "Report",
                 };
                 text.push_str(&format!("{label}: {report}\n"));
+            }
+            if state == "succeeded"
+                && let Some(report) = check_report
+            {
+                for detail in report.details() {
+                    text.push_str(&detail);
+                    text.push('\n');
+                }
             }
             if let Some(command) = command {
                 text.push_str(&format!("Command: {command}\n"));
@@ -1227,7 +1239,7 @@ fn attempts(
             }
         }
         let mut steps = db.prepare_cached(
-            "SELECT s.role, s.state, s.report, c.name, s.passed_count, s.failed_count, s.ignored_count, s.provider, s.model, l.lens
+            "SELECT s.role, s.state, s.report, coalesce(s.check_name,c.name), s.passed_count, s.failed_count, s.ignored_count, s.provider, s.model, l.lens, s.check_report
              FROM attempt_steps s LEFT JOIN project_checks c ON c.id=s.project_check_id
              LEFT JOIN lens_reviews l ON l.step_id=s.id
              WHERE s.attempt_id = ?1 ORDER BY s.ordinal",
@@ -1253,6 +1265,10 @@ fn attempts(
                     provider: r.get(7)?,
                     model: r.get(8)?,
                     check_name: r.get(3)?,
+                    check_report: r
+                        .get::<_, Option<String>>(10)?
+                        .map(super::check_report::Report::decode)
+                        .transpose()?,
                     counts: match r.get::<_, Option<i64>>(4)? {
                         Some(passed) => Some(CheckCounts {
                             passed,

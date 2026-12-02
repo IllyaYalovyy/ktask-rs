@@ -9,18 +9,18 @@
 │› #1   Done     Earlier escalation <date> 1 <t> 210 tkn                     ││Earlier escalation                      │
 │                                                                            ││#1 · Verified AI success · AI · finished│
 │                                                                            ││<date>                                  │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
-│                    │#1 Earlier escalation                                                       │txt containing      │
+│                                                                            ││                                        │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮txt containing      │
+│                    │#1 Earlier escalation                                                       │                    │
 │                    │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │                    │
-│                    │Outcome: Checks, independent review and validation passed after 0 repair    │                    │
-│                    │rounds                                                                      │ntains verified     │
-│                    │                                                                            │                    │
-│                    │Recorded steps (select Reviews or Failures for findings)                    │w tokens            │
+│                    │Outcome: Checks, independent review and validation passed after 0 repair    │ntains verified     │
+│                    │rounds                                                                      │                    │
+│                    │                                                                            │w tokens            │
+│                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
 │                    │Step 1 · execution · succeeded · codex/execution                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │                    │
-│                    │Step 2 · check · succeeded                                                  │cution / none       │
-│                    │Supervisor check build · succeeded: Check exited 0                          │ / none             │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │lidation / none     │
+│                    │Worker claim (unverified): Verified result                                  │cution / none       │
+│                    │Step 2 · check · succeeded                                                  │ / none             │
+│                    │Supervisor check build · succeeded: Check exited 0                          │lidation / none     │
 │                    │Step 3 · review · succeeded · codex/review                                  │emediation / none   │
 │                    │review verdict · succeeded (open Reviews or Results for findings)           │ctive <t>           │
 │                    │Step 4 · validation · succeeded · codex/validation                          │80 · cache read 120 │

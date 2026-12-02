@@ -63,7 +63,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │< Full >   click / Space to change                                  │
 │command conflict: Cannot change checks during a live attempt        │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

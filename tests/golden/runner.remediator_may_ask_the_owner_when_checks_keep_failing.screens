@@ -19,11 +19,11 @@
 │• Workflow · Remediate · repair round 10/10     ││                                                │
 │  Why: Check build failed (exit 1) · Checks…    ││                                                │
 │• Workflow · Check · repair round 10/10         ││                                                │
-│  Why: Check build failed (exit 1) ·            ││                                                │
+│  Why: Check build failed (exit 1) · Full log:… ││                                                │
 │• Workflow · Fix · repair round 10/10           ││                                                │
-│  Why: Check build failed (exit 1) ·            ││                                                │
+│  Why: Check build failed (exit 1) · Full log:… ││                                                │
 │• Workflow · Check · repair round 9/10          ││                                                │
-│  Why: Check build failed (exit 1) ·            ││                                                │
+│  Why: Check build failed (exit 1) · Full log:… ││                                                │
 │• Workflow · Fix · repair round 9/10            ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
@@ -52,9 +52,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow│                                                                            │          │
 │  Why: Che╰────────────────────────────────────────────────────────────────────────────╯          │
 │• Workflow · Fix · repair round 10/10           ││                                                │
-│  Why: Check build failed (exit 1) ·            ││                                                │
+│  Why: Check build failed (exit 1) · Full log:… ││                                                │
 │• Workflow · Check · repair round 9/10          ││                                                │
-│  Why: Check build failed (exit 1) ·            ││                                                │
+│  Why: Check build failed (exit 1) · Full log:… ││                                                │
 │• Workflow · Fix · repair round 9/10            ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]

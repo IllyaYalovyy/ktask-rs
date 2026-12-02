@@ -6,8 +6,9 @@
 use super::{
     Context, Outcome,
     backoff::Notice,
+    check_output,
     diagnosis::{self, Diagnosed, Inquiry, Judgment},
-    record_pause, test_summary,
+    record_pause,
 };
 use crate::{
     application::{
@@ -190,7 +191,7 @@ fn context(
 /// The end of the stopped work's output, which shows what it was doing when the limit broke.
 fn transcript(service: &Service, run: &Run, breach: &Breached) -> Result<String> {
     let tail = service.output_tail(run, (0, breach.output_end), TRANSCRIPT_BYTES)?;
-    let plain: Vec<_> = tail.lines().map(test_summary::plain).collect();
+    let plain: Vec<_> = tail.lines().map(check_output::plain).collect();
     Ok(format!(
         "Transcript of the stopped work (last {TRANSCRIPT_BYTES} bytes at most):\n{}",
         if plain.is_empty() {

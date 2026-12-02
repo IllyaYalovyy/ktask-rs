@@ -21,11 +21,10 @@
 │                    │Worker claim (unverified): Verified result                                  │cution / none       │
 │                    │Step 2 · check · succeeded                                                  │ / none             │
 │                    │Supervisor check build · succeeded: Check exited 0                          │lidation / none     │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │emediation / none   │
-│                    │Step 3 · review · succeeded · codex/review                                  │ctive <t>           │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │80 · cache read 120 │
-│                    │Step 4 · validation · succeeded · codex/validation                          │tput 30 · 210 new   │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
+│                    │Step 3 · review · succeeded · codex/review                                  │emediation / none   │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │ctive <t>           │
+│                    │Step 4 · validation · succeeded · codex/validation                          │80 · cache read 120 │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │tput 30 · 210 new   │
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │                    │
 │                    │Artifacts (open text in Transcripts; ,/. selects file)                      │                    │
@@ -38,6 +37,7 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

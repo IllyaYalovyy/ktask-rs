@@ -117,19 +117,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Step 2 · check · build · succeeded                                          │txt containing      │
 │                    │Supervisor check result: Check exited 0                                     │                    │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
-│                    │Command: test -f result.txt                                                 │ntains verified     │
-│                    │Exit code: 0                                                                │                    │
-│                    │                                                                            │w tokens + 1 call(s)│
-│                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │                    │
+│                    │Command: test -f result.txt                                                 │                    │
+│                    │Exit code: 0                                                                │ntains verified     │
+│                    │                                                                            │                    │
+│                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │w tokens + 1 call(s)│
 │                    │Review verdict: concurrency lens: concurrency has only a polish note        │                    │
 │                    │Minor: result.txt:1: optional concurrency polish                            │                    │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │cution / none       │
-│                    │                                                                            │ / none             │
-│                    │Step 4 · review · codex/review · interrupted                                │lidation / none     │
-│                    │Review verdict: Paused; useful work and session retained                    │emediation / none   │
-│                    │                                                                            │ctive <t> · waited <t>│
-│                    │Step 5 · review (security lens) · codex/review · succeeded                  │40 · cache read 160 │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
+│                    │                                                                            │cution / none       │
+│                    │Step 4 · review · codex/review · interrupted                                │ / none             │
+│                    │Review verdict: Paused; useful work and session retained                    │lidation / none     │
+│                    │                                                                            │emediation / none   │
+│                    │Step 5 · review (security lens) · codex/review · succeeded                  │ctive <t> · waited <t>│
+│                    │Review verdict: security lens: security review passed                       │40 · cache read 160 │
 │                    │Find results                                                                │tput 40 (+1 call(s) │
 │                    │▏                                                                           │w tokens + 1 call(s)│
 │                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
@@ -151,25 +151,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Worker claim (unverified): Verified result                                  │                    │
 │                    │Step 2 · check · succeeded                                                  │                    │
 │                    │Supervisor check build · succeeded: Check exited 0                          │txt containing      │
-│                    │Suite results: {"suites":[],"errors":[]}                                    │                    │
 │                    │Step 3 · review (concurrency lens) · succeeded · codex/review               │                    │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │ntains verified     │
-│                    │Step 4 · review · interrupted · codex/review                                │                    │
-│                    │review verdict · interrupted (open Reviews or Results for findings)         │w tokens + 1 call(s)│
-│                    │Step 5 · review (security lens) · succeeded · codex/review                  │                    │
+│                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
+│                    │Step 4 · review · interrupted · codex/review                                │ntains verified     │
+│                    │review verdict · interrupted (open Reviews or Results for findings)         │                    │
+│                    │Step 5 · review (security lens) · succeeded · codex/review                  │w tokens + 1 call(s)│
 │                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
 │                    │Step 6 · validation · succeeded · codex/validation                          │                    │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │cution / none       │
-│                    │Accepted: validation passed                                                 │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │emediation / none   │
-│                    │#1 build · text/plain · 0 bytes                                             │ctive <t> · waited <t>│
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │40 · cache read 160 │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │tput 40 (+1 call(s) │
-│                    │                                                                            │w tokens + 1 call(s)│
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
+│                    │Accepted: validation passed                                                 │cution / none       │
+│                    │                                                                            │ / none             │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │lidation / none     │
+│                    │#1 build · text/plain · 0 bytes                                             │emediation / none   │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │ctive <t> · waited <t>│
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │40 · cache read 160 │
+│                    │                                                                            │tput 40 (+1 call(s) │
+│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │w tokens + 1 call(s)│
 │                    │[Overview] [Reviews] [Failures] [Results] [Output] [Transcripts] [Close]    │                    │
-╰────────────────────│[Copy]                                                                      │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy]                                                                      │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯tats] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
