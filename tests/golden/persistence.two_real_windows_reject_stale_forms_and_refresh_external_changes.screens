@@ -7,7 +7,7 @@
 │Goal                                                                │
 │Persist a real task                                                 │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 1                              │
 │Survives restart                                                    │
 │                                                                    │
 │Kind                                                                │
@@ -15,8 +15,8 @@
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
 │command conflict: Task changed elsewhere; refresh the task          │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Ctrl-T: settings                                                    │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…

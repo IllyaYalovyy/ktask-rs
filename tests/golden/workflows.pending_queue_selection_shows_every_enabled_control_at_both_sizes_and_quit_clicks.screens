@@ -54,14 +54,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal                                                                │
 │Inspect the queue and mark the result done.                         │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 1                              │
 │A person confirms the interaction works.                            │
 │                                                                    │
 │Kind                                                                │
 │< Human >   click / Space to change                                 │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
@@ -212,15 +212,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #4   Pen│Inspect the queue and mark the result done.                                 │          │
 │  #5   Pen│                                                                            │queue and │
 │  #6   Pen│                                                                            │ne.       │
-│  #7   Pen│Acceptance criteria (one per line)                                          │          │
+│  #7   Pen│Acceptance criteria (one per line) · 1                                      │          │
 │  #8   Pen│A person confirms the interaction works.                                    │nfirms the│
 │  #9   Pen│                                                                            │          │
 │  #10  Pen│                                                                            │          │
 │  #11  Pen│Kind                                                                        │0         │
 │  #12  Pen│< Human >   click / Space to change                                         │          │
-│  #13  Pen│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
-│  #14  Pen│                                                                            │ / medium │
-│  #15  Pen│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │high      │
+│  #13  Pen│Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
+│  #14  Pen│Tab: field · Ctrl-A: clear                                                  │ / medium │
+│  #15  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │high      │
 │  #16  Pen│                                                                            │e / high  │
 │  #17  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
 │  #18  Pending  Instance isolation · case 18                        ││                            │
@@ -367,15 +367,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #4   Pending  Fail│Inspect the queue and mark the result done.                                 │the queue and mark  │
 │  #5   Pending  Work│                                                                            │e.                  │
 │  #6   Pending  Inst│                                                                            │                    │
-│  #7   Pending  Queu│Acceptance criteria (one per line)                                          │n confirms the      │
+│  #7   Pending  Queu│Acceptance criteria (one per line) · 1                                      │n confirms the      │
 │  #8   Pending  Keyb│A person confirms the interaction works.                                    │rks.                │
 │  #9   Pending  Sear│                                                                            │                    │
 │  #10  Pending  Fail│                                                                            │$0.00               │
 │  #11  Pending  Work│Kind                                                                        │                    │
 │  #12  Pending  Inst│< Human >   click / Space to change                                         │                    │
-│  #13  Pending  Queu│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │nomy / medium       │
-│  #14  Pending  Keyb│                                                                            │e / high            │
-│  #15  Pending  Sear│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │pable / high        │
+│  #13  Pending  Queu│Enter / Ctrl-S: save · Ctrl-T: settings                                     │nomy / medium       │
+│  #14  Pending  Keyb│Tab: field · Ctrl-A: clear                                                  │e / high            │
+│  #15  Pending  Sear│[Task settings] [Copy] [Apply] [Cancel]                                     │pable / high        │
 │  #16  Pending  Fail│                                                                            │apable / high       │
 │  #17  Pending  Work╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │

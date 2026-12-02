@@ -7,15 +7,15 @@
 │Goal                                                                │
 │Keep the report readable when the input spans more than one         │
 │terminal row and all headings have long names.▏                     │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 0                              │
 │                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
-│Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings      │
-│                                                                    │
+│Enter: new line · Ctrl-S: save · Ctrl-T: settings                   │
+│Tab: field · Ctrl-A: clear                                          │
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -28,17 +28,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Title                                                               │
 │Readable report                                                     │
 │Goal ↑                                                              │
-│terminal row and all headings have long names.                      │
-│Preserve the original labels.                                       │
-│Acceptance criteria (one per line)                                  │
-│Export matches the fixture                                          │
-│All headings are present▏                                           │
+│Goal final marker                                                   │
+│                                                                    │
+│Acceptance criteria (one per line) · 2                              │
+│  Export matches the fixture                                        │
+│  All headings are present  ▏                                       │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
-│Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings      │
-│                                                                    │
+│Enter: new line · Ctrl-S: save · Ctrl-T: settings                   │
+│Tab: field · Ctrl-A: clear                                          │
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -48,9 +48,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/author / high                              │
-│Blank model uses default; a custom model uses the entered effort.   │
+│Blank model uses the project default. Entered effort overrides any  │
+│default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary review)                       │
+│Default review lenses: none (ordinary single review)                │
+│                                                                    │
 │Execution provider/model                                            │
 │▏                                                                   │
 │Execution effort (optional)                                         │
@@ -59,23 +61,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │< Default >   click / Space to change                               │
 │Review lens 1                                                       │
 │< Project default >   click / Space to change                       │
-│Review lens 2                                                       │
-│< - >   click / Space to change                                     │
 │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
-│Tab: field · Space: choice                                          │
-│[Back] [Copy] [Apply] [Up] [Down] [Fields -] [Fields +]             │
+│Tab: field · Space: choice · Ctrl-A: clear                          │
+│[Back] [Copy] [Apply] [Fields -] [Fields +]                         │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ LATER REVIEW LENSES · 70x22 · keyboard
+@@ LATER REVIEW LENSES · 70x22 · keyboard+mouse
  project
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/author / high                              │
-│Blank model uses default; a custom model uses the entered effort.   │
+│Blank model uses the project default. Entered effort overrides any  │
+│default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary review)                       │
-│Review lens 1                                                       │
-│< Project default >   click / Space to change                       │
+│Default review lenses: none (ordinary single review)                │
+│                                                                    │
 │Review lens 2                                                       │
 │< - >   click / Space to change                                     │
 │Review lens 3                                                       │
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review lens 5                                                       │
 │< - >   click / Space to change                                     │
 │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
-│Tab: field · Space: choice                                          │
-│[Back] [Copy] [Apply] [Up] [Down] [Fields -] [Fields +]             │
+│Tab: field · Space: choice · Ctrl-A: clear                          │
+│[Back] [Copy] [Apply] [Fields -] [Fields +]                         │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,41 +97,87 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Title                                                               │
 │Readable report▏                                                    │
 │Goal ↓                                                              │
-│Keep the report readable when the input spans more than one         │
+│!Keep the report readable when the input spans more than one        │
 │terminal row and all headings have long names.                      │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 2                              │
 │Export matches the fixture                                          │
 │All headings are present                                            │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ DRAFT APPROVAL · 70x22 · keyboard
+@@ GOAL PAGED DOWN · 70x22 · keyboard+mouse
  project
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
 │Readable report                                                     │
-│Goal ↑                                                              │
+│Goal ↑ ↓                                                            │
 │terminal row and all headings have long names.                      │
-│Preserve the original labels.                                       │
-│Acceptance criteria (one per line) ↑                                │
-│Verify: All headings are present                                    │
-│Report opens without errors                                         │
+│▏Preserve the original labels.                                      │
+│Acceptance criteria (one per line) · 2                              │
+│Export matches the fixture                                          │
+│All headings are present                                            │
+│Kind                                                                │
+│< AI >   click / Space to change                                    │
+│Approval                                                            │
+│< Ready >   click / Space to change                                 │
+│Enter: new line · Ctrl-S: save · Ctrl-T: settings                   │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ SOFT WRAPPED CRITERION COUNT · 70x22 · keyboard+mouse
+ project
+╭ Edit task ─────────────────────────────────────────────────────────╮
+│Needs review saves a draft. Previous ready revisions stay usable.   │
+│Title                                                               │
+│Readable report                                                     │
+│Goal ↓                                                              │
+│!Keep the report readable when the input spans more than one        │
+│terminal row and all headings have long names.                      │
+│Acceptance criteria (one per line) · 3 ↑                            │
+│Keep the report readable when the input spans more than one         │
+│terminal row and all headings have long names.▏                     │
+│Kind                                                                │
+│< AI >   click / Space to change                                    │
+│Approval                                                            │
+│< Ready >   click / Space to change                                 │
+│Enter: new line · Ctrl-S: save · Ctrl-T: settings                   │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DRAFT APPROVAL · 70x22 · keyboard+mouse
+ project
+╭ Edit task ─────────────────────────────────────────────────────────╮
+│Needs review saves a draft. Previous ready revisions stay usable.   │
+│Title                                                               │
+│Readable report                                                     │
+│Goal ↓                                                              │
+│!Keep the report readable when the input spans more than one        │
+│terminal row and all headings have long names.                      │
+│Acceptance criteria (one per line) · 3 ↑                            │
+│Keep the report readable when the input spans more than one         │
+│terminal row and all headings have long names.                      │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Approval                                                            │
 │< Needs review >   click / Space to change                          │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…
@@ -140,70 +186,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/revised-default / medium                   │
-│Blank model uses default; a custom model uses the entered effort.   │
+│Blank model uses the project default. Entered effort overrides any  │
+│default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary review)                       │
+│Default review lenses: none (ordinary single review)                │
+│                                                                    │
 │Execution provider/model                                            │
 │codex/author▏                                                       │
 │Execution effort (optional)                                         │
 │high                                                                │
 │Work category                                                       │
-│< code >   click / Space to change                                  │
+│< Default >   click / Space to change                               │
 │Review lens 1                                                       │
 │< None (ordinary review) >   click / Space to change                │
-│Review lens 2                                                       │
-│< - >   click / Space to change                                     │
 │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
-│Tab: field · Space: choice                                          │
-│[Back] [Copy] [Apply] [Up] [Down] [Fields -] [Fields +]             │
+│Tab: field · Space: choice · Ctrl-A: clear                          │
+│[Back] [Copy] [Apply] [Fields -] [Fields +]                         │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ LATER REVIEW LENSES · 70x22 · mouse
- project
-╭ Task settings ─────────────────────────────────────────────────────╮
-│Default execution: codex/author / high                              │
-│Blank model uses default; a custom model uses the entered effort.   │
-│Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary review)                       │
-│                                                                    │
-│                                                                    │
-│                                                                    │
-│                                                                    │
-│Review lens 3                                                       │
-│< - >   click / Space to change                                     │
-│Review lens 4                                                       │
-│< - >   click / Space to change                                     │
-│Review lens 5                                                       │
-│< - >   click / Space to change                                     │
-│Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
-│Tab: field · Space: choice                                          │
-│[Back] [Copy] [Apply] [Up] [Down] [Fields -] [Fields +]             │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ DRAFT APPROVAL · 70x22 · mouse
- project
-╭ Edit task ─────────────────────────────────────────────────────────╮
-│Needs review saves a draft. Previous ready revisions stay usable.   │
-│Title                                                               │
-│Readable report                                                     │
-│Goal ↓                                                              │
-│Keep the report readable when the input spans more than one         │
-│terminal row and all headings have long names.                      │
-│Acceptance criteria (one per line) ↑                                │
-│Verify: All headings are present                                    │
-│Report opens without errors                                         │
-│Kind                                                                │
-│< AI >   click / Space to change                                    │
-│Approval                                                            │
-│< Needs review >   click / Space to change                          │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRAPPING GOAL · 120x30 · keyboard+mouse
  project
@@ -218,7 +218,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Keep the report readable when the input spans more than one terminal row    │                    │
 │                    │and all headings have long names.▏                                          │                    │
 │                    │                                                                            │                    │
-│                    │Acceptance criteria (one per line)                                          │                    │
+│                    │Acceptance criteria (one per line) · 0                                      │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -226,8 +226,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
-│                    │Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings              │                    │
-│                    │                                                                            │                    │
+│                    │Enter: new line · Ctrl-S: save · Ctrl-T: settings                           │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -245,20 +245,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                      │Needs review saves a draft.                                                 │
 ╭ Ready ─────────────│Title                                                                       │────────────────────╮
 │No current task.    │Readable report                                                             │                    │
-│Set up this project │Goal                                                                        │                    │
-│                    │Keep the report readable when the input spans more than one terminal row    │                    │
-│                    │and all headings have long names.                                           │                    │
-│                    │Preserve the original labels.                                               │                    │
-│                    │Acceptance criteria (one per line)                                          │                    │
-│                    │Export matches the fixture                                                  │                    │
-│                    │All headings are present▏                                                   │                    │
+│Set up this project │Goal ↑                                                                      │                    │
+│                    │Goal middle three                                                           │                    │
+│                    │Goal final marker                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Acceptance criteria (one per line) · 2                                      │                    │
+│                    │  Export matches the fixture                                                │                    │
+│                    │  All headings are present  ▏                                               │                    │
 │                    │                                                                            │                    │
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
-│                    │Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings              │                    │
-│                    │                                                                            │                    │
+│                    │Enter: new line · Ctrl-S: save · Ctrl-T: settings                           │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -269,12 +269,12 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   | ╭ Task settings ─────────────────────────────────────────────────────────────╮
- Queue · no queued wo│Default execution: codex/author / high                                      │
- Current Task        │Blank model uses default; a custom model uses the entered effort.           │
+ 0 Projects   1 Curre╭ Task settings ─────────────────────────────────────────────────────────────╮
+ No current task   | │Default execution: codex/author / high                                      │
+ Queue · no queued wo│Blank model uses the project default. Entered effort overrides any default. │
+ Current Task        │With a custom model, blank effort means none.                               │
                      │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ─────────────│Default review lenses: none (ordinary review)                               │────────────────────╮
+╭ Ready ─────────────│Default review lenses: none (ordinary single review)                        │────────────────────╮
 │No current task.    │Execution provider/model                                                    │                    │
 │Set up this project │▏                                                                           │                    │
 │                    │Execution effort (optional)                                                 │                    │
@@ -292,8 +292,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│                    │Tab: field · Space: choice                                                  │                    │
-│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│                    │[Back] [Copy] [Apply]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 [u Readiness] [a Add]╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -307,20 +307,82 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
 ╭ Workflow ──────────│Title                                                                       │────────────────────╮
 │Setup · Next: Owner │Readable report▏                                                            │                    │
-│‖ Setup → ○ Baseline│Goal                                                                        │                    │
-│Run blocked · Missin│Keep the report readable when the input spans more than one terminal row    │                    │
+│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
+│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
 │Run blocked (7) · u │and all headings have long names.                                           │                    │
 │Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
-╰────────────────────│Acceptance criteria (one per line)                                          │────────────────────╯
+╰────────────────────│Acceptance criteria (one per line) · 2                                      │────────────────────╯
 ╭ Activity · #1 ─────│Export matches the fixture                                                  │─────[Enter Details]╮
-│• #1 created: Readab│All headings are present                                                    │e input spans more …│
+│• #1 created: Readab│All headings are present                                                    │he input spans more…│
 │                    │                                                                            │ headings are prese…│
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
-│                    │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │                    │
+│                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
+│                    │[Task settings] [Copy] [Apply] [Cancel]                                     │                    │
 │                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ GOAL PAGED DOWN · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
+ Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
+╭ Workflow ──────────│Title                                                                       │────────────────────╮
+│Setup · Next: Owner │Readable report                                                             │                    │
+│‖ Setup → ○ Baseline│Goal ↑ ↓                                                                    │                    │
+│Run blocked · Missin│and all headings have long names.                                           │                    │
+│Run blocked (7) · u │Preserve the original labels.                                               │                    │
+│Budget 0 of 3 used  │▏Goal middle one                                                            │                    │
+╰────────────────────│Acceptance criteria (one per line) · 2                                      │────────────────────╯
+╭ Activity · #1 ─────│Export matches the fixture                                                  │─────[Enter Details]╮
+│• #1 created: Readab│All headings are present                                                    │he input spans more…│
+│                    │                                                                            │ headings are prese…│
+│                    │Kind                                                                        │                    │
+│                    │< AI >   click / Space to change                                            │                    │
+│                    │Approval                                                                    │                    │
+│                    │< Ready >   click / Space to change                                         │                    │
+│                    │Enter: new line · Ctrl-S: save · Ctrl-T: settings                           │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
+│                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ SOFT WRAPPED CRITERION COUNT · 120x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
+ Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
+╭ Workflow ──────────│Title                                                                       │────────────────────╮
+│Setup · Next: Owner │Readable report                                                             │                    │
+│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
+│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
+│Run blocked (7) · u │and all headings have long names.                                           │                    │
+│Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
+╰────────────────────│Acceptance criteria (one per line) · 3 ↑                                    │────────────────────╯
+╭ Activity · #1 ─────│Verify: All headings are present                                            │─────[Enter Details]╮
+│• #1 created: Readab│Keep the report readable when the input spans more than one terminal row    │he input spans more…│
+│                    │and all headings have long names.▏                                          │ headings are prese…│
+│                    │Kind                                                                        │                    │
+│                    │< AI >   click / Space to change                                            │                    │
+│                    │Approval                                                                    │                    │
+│                    │< Ready >   click / Space to change                                         │                    │
+│                    │Enter: new line · Ctrl-S: save · Ctrl-T: settings                           │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -338,21 +400,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
 ╭ Workflow ──────────│Title                                                                       │────────────────────╮
 │Setup · Next: Owner │Readable report                                                             │                    │
-│‖ Setup → ○ Baseline│Goal                                                                        │                    │
-│Run blocked · Missin│Keep the report readable when the input spans more than one terminal row    │                    │
+│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
+│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
 │Run blocked (7) · u │and all headings have long names.                                           │                    │
 │Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
-╰────────────────────│Acceptance criteria (one per line)                                          │────────────────────╯
-╭ Activity · #1 ─────│Export matches the fixture                                                  │─────[Enter Details]╮
-│• #1 created: Readab│Verify: All headings are present                                            │e input spans more …│
-│                    │Report opens without errors                                                 │ headings are prese…│
+╰────────────────────│Acceptance criteria (one per line) · 3 ↑                                    │────────────────────╯
+╭ Activity · #1 ─────│Verify: All headings are present                                            │─────[Enter Details]╮
+│• #1 created: Readab│Keep the report readable when the input spans more than one terminal row    │he input spans more…│
+│                    │and all headings have long names.                                           │ headings are prese…│
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
 │                    │< Needs review >   click / Space to change                                  │                    │
-│                    │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │                    │
-│                    │                                                                            │                    │
-│                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │                    │
+│                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │                    │
+│                    │Tab: field · Ctrl-A: clear                                                  │                    │
+│                    │[Task settings] [Copy] [Apply] [Cancel]                                     │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
@@ -362,20 +424,20 @@ Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending╭ Task settings ─────────────────────────────────────────────────────────────╮
- Queue · last task   │Default execution: codex/revised-default / medium                           │
- #1 Readable report  │Blank model uses default; a custom model uses the entered effort.           │
+ 0 Projects   1 Curre╭ Task settings ─────────────────────────────────────────────────────────────╮
+ Current #1 · Pending│Default execution: codex/revised-default / medium                           │
+ Queue · last task   │Blank model uses the project default. Entered effort overrides any default. │
+ #1 Readable report  │With a custom model, blank effort means none.                               │
  Run blocked · Missin│Default category: AI → code, Docs → documents, Human → none                 │
-╭ Workflow ──────────│Default review lenses: none (ordinary review)                               │────────────────────╮
+╭ Workflow ──────────│Default review lenses: none (ordinary single review)                        │────────────────────╮
 │Setup · Next: Owner │Execution provider/model                                                    │                    │
 │‖ Setup → ○ Baseline│codex/author▏                                                               │                    │
 │Run blocked · Missin│Execution effort (optional)                                                 │                    │
 │Run blocked (7) · u │high                                                                        │                    │
 │Budget 0 of 3 used  │Work category                                                               │                    │
-╰────────────────────│< code >   click / Space to change                                          │────────────────────╯
+╰────────────────────│< Default >   click / Space to change                                       │────────────────────╯
 ╭ Activity · #1 ─────│Review lens 1                                                               │─────[Enter Details]╮
-│• #1 created: Readab│< None (ordinary review) >   click / Space to change                        │e input spans more …│
+│• #1 created: Readab│< None (ordinary review) >   click / Space to change                        │he input spans more…│
 │                    │Review lens 2                                                               │ headings are prese…│
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Review lens 3                                                               │                    │
@@ -385,8 +447,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│                    │Tab: field · Space: choice                                                  │                    │
-│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│                    │[Back] [Copy] [Apply]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [u Readiness] [r R╰────────────────────────────────────────────────────────────────────────────╯odels] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them

@@ -54,14 +54,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal                                                                │
 │Include every task on the final queue page.                         │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 1                              │
 │All 240 tasks are reachable.                                        │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
@@ -77,14 +77,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal                                                                │
 │                                                                    │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 0                              │
 │                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
@@ -278,20 +278,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
-│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
 │                                                                    │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 0                              │
 │                                                                    │
 │                                                                    │
 │Kind                                                                │
 │< AI >   click / Space to change                                    │
 │Before task ID                                                      │
 │                                                                    │
-│Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                │
+│Enter / Ctrl-S: save · Ctrl-T: settings                             │
+│Tab: field · Ctrl-A: clear                                          │
 │Alt-Up/Down: position · Esc: cancel                                 │
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier]       │
 │[Later]                                                             │

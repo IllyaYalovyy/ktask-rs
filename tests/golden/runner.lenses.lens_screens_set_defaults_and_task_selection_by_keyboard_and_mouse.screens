@@ -187,10 +187,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find]
 ╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │No tasks here.                                                                    ││Nothing selected.                 │
-│                                                                                  ││                                  │
 │                    ╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
 │                    │Default execution: codex/execution / none                                   │                    │
-│                    │Blank model uses default; a custom model uses the entered effort.           │                    │
+│                    │Blank model uses the project default. Entered effort overrides any default. │                    │
+│                    │With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
 │                    │Default review lenses: security, simplicity                                 │                    │
 │                    │Execution provider/model                                                    │                    │
@@ -210,8 +210,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│                    │Tab: field · Space: choice                                                  │                    │
-│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│                    │[Back] [Copy] [Apply]                                                       │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                  ││                                  │
@@ -232,10 +232,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find]
 ╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │No tasks here.                                                                    ││Nothing selected.                 │
-│                                                                                  ││                                  │
 │                    ╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
 │                    │Default execution: codex/execution / none                                   │                    │
-│                    │Blank model uses default; a custom model uses the entered effort.           │                    │
+│                    │Blank model uses the project default. Entered effort overrides any default. │                    │
+│                    │With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
 │                    │Default review lenses: security, simplicity                                 │                    │
 │                    │Execution provider/model                                                    │                    │
@@ -255,8 +255,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│                    │Tab: field · Space: choice                                                  │                    │
-│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│                    │[Back] [Copy] [Apply]                                                       │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                  ││                                  │

@@ -308,6 +308,99 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Open] [m │                                                                            │
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK FORM HELP · 110x30 · keyboard
+ alpha-app   Projects: 1 need you · 0 running
+ 0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
+ Current #2 · Pe│S: project statistics; l: events; a: add; ?: help; q: quit                  │
+ Queue · last ta│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
+ Projects · 2 re│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
+ Click a project│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │
+╭ Projects · 1 /│Ctrl-A clears the whole field · Enter applies outside multiline editors     │───────────────╮
+│› * alpha-app M│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │               │
+│    beta-lib  I│Search: Enter applies; Esc restores previous query                          │--------------/│
+│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │f4/alpha-app   │
+│               │Changes save immediately. r runs the current task in a background           │               │
+│               │supervisor; p pauses it.                                                    │le models      │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │               │
+│               │keeping the code and restarting the limits.                                 │Pending        │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │ry: 1 finished │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
+│               │current HEAD.                                                               │r returns to   │
+│               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
+│               │superseded (R); History offers C Copy to queue.                             │               │
+│               │Checks gate every result; review and validation judge it once the checks    │               │
+│               │pass.                                                                       │               │
+│               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
+│               │keeps its own queue and background runner. There m points a project at      │               │
+│               │another folder and D deletes one permanently.                               │               │
+│               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│               │                                                                            │               │
+╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
+[Enter Open] [m │                                                                            │
+Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HELP · 110x30 · mouse
+ alpha-app   Projects: 1 need you · 0 running
+ 0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
+ Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
+ Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
+ Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
+ Click a project│F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+╭ Projects · 1 /│Drag body text to select; click Copy or press F6 for OSC 52.                │───────────────╮
+│› * alpha-app M│Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
+│    beta-lib  I│F2 selects a text pane; F2 again moves to the next pane.                    │--------------/│
+│               │Shift-arrows extend selection; Enter copies; Esc clears.                    │a7/alpha-app   │
+│               │F7 releases mouse capture for native terminal selection.                    │               │
+│               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │le models      │
+│               │Current: D mark done, x cancel pending, R supersede pending                 │               │
+│               │Current: c models/limits, e edit, b break down; v approve, n reject         │Pending        │
+│               │Current: w answer, o report / raw log, u readiness, B stop after completion │ry: 1 finished │
+│               │Queue: a add, i insert, e edit, m move, b break down, r run current         │               │
+│               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │r returns to   │
+│               │Queue: c models/limits, B stop after completion, v approve, n reject        │               │
+│               │Queue/History: / search, f filter, Esc clear                                │               │
+│               │History: C copy to queue, V reviews, F failures                             │               │
+│               │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │               │
+│               │Home/End: first/last; End follows current output                            │               │
+│               │Enter: inspect selected task; [ / ]: inspect attempts                       │               │
+│               │Details: s summary, v reviews, f failures, g results, o output, t           │               │
+│               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│               │                                                                            │               │
+╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
+[Enter Open] [m │                                                                            │
+Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK FORM HELP · 110x30 · mouse
+ alpha-app   Projects: 1 need you · 0 running
+ 0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
+ Current #2 · Pe│S: project statistics; l: events; a: add; ?: help; q: quit                  │
+ Queue · last ta│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
+ Projects · 2 re│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
+ Click a project│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │
+╭ Projects · 1 /│Ctrl-A clears the whole field · Enter applies outside multiline editors     │───────────────╮
+│› * alpha-app M│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │               │
+│    beta-lib  I│Search: Enter applies; Esc restores previous query                          │--------------/│
+│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │a7/alpha-app   │
+│               │Changes save immediately. r runs the current task in a background           │               │
+│               │supervisor; p pauses it.                                                    │le models      │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │               │
+│               │keeping the code and restarting the limits.                                 │Pending        │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │ry: 1 finished │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
+│               │current HEAD.                                                               │r returns to   │
+│               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
+│               │superseded (R); History offers C Copy to queue.                             │               │
+│               │Checks gate every result; review and validation judge it once the checks    │               │
+│               │pass.                                                                       │               │
+│               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
+│               │keeps its own queue and background runner. There m points a project at      │               │
+│               │another folder and D deletes one permanently.                               │               │
+│               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│               │                                                                            │               │
+╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
+[Enter Open] [m │                                                                            │
+Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP · 70x22 · keyboard+mouse
  alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
@@ -515,7 +608,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ HELP · 70x22 · keyboard
+@@ HELP · 70x22 · keyboard+mouse
  alpha-app   Projects: 1 need you · 0 running
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
@@ -532,6 +625,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Current: w answer, o report / raw log, u readiness, B stop after    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK FORM HELP · 70x22 · keyboard+mouse
+ alpha-app   Projects: 1 need you · 0 running
+╭ Keyboard help ─────────────────────────────────────────────────────╮
+│Details: s summary, v reviews, f failures, g results, o output, t   │
+│transcripts                                                         │
+│Details: n/p step, Left/Right section, < / > evidence page          │
+│S: project statistics; l: events; a: add; ?: help; q: quit          │
+│Forms: Tab/Shift-Tab focus · Space cycles choices                   │
+│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves       │
+│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line     │
+│Ctrl-A clears the whole field · Enter applies outside multiline     │
+│editors                                                             │
+│Esc cancels dialogs/search; Ctrl-C copies selection or quits        │
+│Search: Enter applies; Esc restores previous query                  │
+│Current/Projects: i agent report; in it s stop, [ ] older/newer     │
+│Changes save immediately. r runs the current task in a background   │
+│supervisor; p pauses it.                                            │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

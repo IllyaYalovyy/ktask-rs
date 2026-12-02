@@ -218,6 +218,8 @@ pub enum DialogKind {
     },
 }
 
+const FIELD_CHAR_LIMIT: usize = 8000;
+
 pub struct Field {
     pub label: String,
     pub value: String,
@@ -280,14 +282,15 @@ impl Field {
         for (index, ch) in self.value.chars().enumerate() {
             if ch != '\n' || continuation.next_if_eq(&&index).is_some() {
                 line.push(ch);
-            } else if line.trim().is_empty() {
-                line.clear();
             } else {
-                criteria.push(std::mem::take(&mut line));
+                if !line.trim().is_empty() {
+                    criteria.push(line.trim().to_owned());
+                }
+                line.clear();
             }
         }
         if !line.trim().is_empty() {
-            criteria.push(line);
+            criteria.push(line.trim().to_owned());
         }
         criteria
     }
@@ -338,10 +341,10 @@ impl Field {
             return;
         }
         match key.code {
-            KeyCode::Char(ch) if !ch.is_control() && len < 8000 => {
+            KeyCode::Char(ch) if !ch.is_control() && len < FIELD_CHAR_LIMIT => {
                 self.replace(self.cursor..self.cursor, ch.encode_utf8(&mut [0; 4]));
             }
-            KeyCode::Enter if self.editor.is_some() && len < 8000 => {
+            KeyCode::Enter if self.editor.is_some() && len < FIELD_CHAR_LIMIT => {
                 self.replace(self.cursor..self.cursor, "\n");
             }
             KeyCode::Backspace if self.cursor > 0 => self.replace(self.cursor - 1..self.cursor, ""),
@@ -377,15 +380,17 @@ impl Field {
         self.cursor = range.start + len;
     }
 
-    pub fn paste(&mut self, text: &str) {
+    /// Returns whether any of the pasted text exceeded the field's character limit.
+    fn paste(&mut self, text: &str) -> bool {
         if !self.choices.is_empty() {
-            return;
+            return false;
         }
         let multiline = self.editor.is_some();
         let text = text.replace("\r\n", if multiline { "\n" } else { "  " });
-        let room = 8000_usize.saturating_sub(self.value.chars().count());
-        let pasted: String = text
-            .chars()
+        let room = FIELD_CHAR_LIMIT.saturating_sub(self.value.chars().count());
+        let mut chars = text.chars();
+        let pasted: String = chars
+            .by_ref()
             .take(room)
             .map(|ch| match ch {
                 '\r' | '\n' if multiline => '\n',
@@ -394,6 +399,7 @@ impl Field {
             })
             .collect();
         self.replace(self.cursor..self.cursor, &pasted);
+        chars.next().is_some()
     }
 }
 
@@ -436,6 +442,7 @@ pub struct TaskSettings {
     pub body: String,
     pub open: bool,
     author_focus: usize,
+    initial_category: Option<(String, String)>,
 }
 
 pub struct Dialog {
@@ -480,6 +487,7 @@ impl Dialog {
             body,
             open: false,
             author_focus: 0,
+            initial_category: None,
         });
         self.fields.extend(fields);
     }
@@ -516,6 +524,108 @@ impl Dialog {
         self.fields
             .get(self.focus)
             .is_some_and(|field| field.editor.is_some())
+    }
+
+    pub fn page_editor(&mut self, index: usize, down: bool) {
+        let field = &mut self.fields[index];
+        let Some(editor) = &field.editor else {
+            return;
+        };
+        if index != self.focus
+            && let Some(row) = editor.rows.get(editor.offset)
+        {
+            field.cursor = row.start;
+        }
+        self.focus = index;
+        let key = if down {
+            KeyCode::PageDown
+        } else {
+            KeyCode::PageUp
+        };
+        if let Some(cursor) = editor.navigate(field.cursor, key) {
+            field.cursor = cursor;
+        }
+    }
+
+    pub fn scroll_by(&mut self, delta: i32) {
+        if let DialogKind::Move(proposal) = &mut self.kind {
+            if proposal.select(proposal.position.saturating_add_signed(delta as isize)) {
+                self.error.clear();
+            }
+        } else {
+            self.scroll = self
+                .scroll
+                .saturating_add_signed(delta as isize)
+                .min(self.max_scroll);
+        }
+    }
+
+    pub fn page_fields(&mut self, delta: i32) {
+        let visible = self.visible_fields();
+        if visible.is_empty() {
+            return;
+        }
+        let start = if self.settings_open() {
+            self.field_offset
+        } else {
+            self.focus
+        };
+        self.focus = start
+            .saturating_add_signed(delta as isize * self.field_capacity as isize)
+            .clamp(visible.start, visible.end - 1);
+        if self.settings_open() {
+            self.field_offset = self.focus;
+        }
+    }
+
+    pub fn click_field(&mut self, index: usize) {
+        self.focus = index;
+        if let DialogKind::Inspect { search_active, .. } = &mut self.kind {
+            *search_active = true;
+        }
+        if let Some(field) = self.fields.get_mut(index)
+            && !field.choices.is_empty()
+        {
+            field.cycle();
+            self.choice_changed();
+            self.error.clear();
+        }
+    }
+
+    pub fn remember_category(&mut self) {
+        use crate::forms::{CATEGORY, KIND};
+        let initial = (self.get(KIND).to_owned(), self.get(CATEGORY).to_owned());
+        self.task_settings
+            .as_mut()
+            .expect("task settings")
+            .initial_category = Some(initial);
+    }
+
+    fn choice_changed(&mut self) {
+        use crate::forms::{CATEGORY, DEFAULT_CATEGORY, KIND};
+        let Some(settings) = &mut self.task_settings else {
+            return;
+        };
+        let field = &self.fields[self.focus];
+        match field.label.as_str() {
+            CATEGORY => settings.initial_category = None,
+            KIND => {
+                if let Some((kind, category)) = &settings.initial_category {
+                    let category = if field.value == *kind {
+                        category
+                    } else {
+                        DEFAULT_CATEGORY
+                    };
+                    if let Some(field) =
+                        self.fields.iter_mut().find(|field| field.label == CATEGORY)
+                    {
+                        field.value = category.to_owned();
+                        field.cursor = field.value.chars().count();
+                    }
+                }
+            }
+            _ => {}
+        }
     }
 
     pub fn click_editor(&mut self, index: usize, row: usize, column: usize) {
@@ -615,6 +725,9 @@ impl Dialog {
                     let before = field.value.clone();
                     field.key(key);
                     if field.value != before {
+                        if !field.choices.is_empty() {
+                            self.choice_changed();
+                        }
                         self.error.clear();
                         self.scroll = 0;
                         if let DialogKind::Inspect {
@@ -671,8 +784,13 @@ impl Dialog {
                 excerpt.clear();
             }
         }
-        if let Some(field) = self.fields.get_mut(self.focus) {
-            field.paste(text);
+        if let Some(field) = self.fields.get_mut(self.focus)
+            && field.paste(text)
+        {
+            self.error = format!(
+                "{}: paste shortened to the {FIELD_CHAR_LIMIT}-character limit",
+                field.label
+            );
         }
     }
 }
@@ -690,9 +808,10 @@ mod tests {
 
     #[test]
     fn criteria_keep_old_embedded_breaks_and_split_new_breaks() {
-        let mut field = Field::criteria("Criteria", &["First\ncontinued".into(), "Second".into()]);
+        let mut field =
+            Field::criteria("Criteria", &["First\ncontinued".into(), "Second  ".into()]);
         field.cursor = 0;
-        field.paste("新\r\n\r\n");
+        field.paste("  新  \r\n\r\n");
         field.key(KeyEvent::new(KeyCode::End, KeyModifiers::CONTROL));
         field.key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
         field.paste("Third");
@@ -700,11 +819,43 @@ mod tests {
             field.criterion_lines(),
             ["新", "First\ncontinued", "Second", "Third"]
         );
-        field.cursor = "新\n\nFirst".chars().count();
+        field.cursor = "  新  \n\nFirst".chars().count();
         field.key(KeyEvent::new(KeyCode::Delete, KeyModifiers::NONE));
         assert_eq!(
             field.criterion_lines(),
             ["新", "Firstcontinued", "Second", "Third"]
         );
+    }
+
+    #[test]
+    fn category_follows_kind_until_explicitly_changed() {
+        use crate::forms::{CATEGORY, DEFAULT_CATEGORY, KIND};
+        let mut dialog = Dialog::new(
+            DialogKind::Task {
+                id: Some(1),
+                insert: false,
+            },
+            "Edit task",
+            "",
+            vec![Field::choice(KIND, &["AI", "Docs", "Human"], "AI")],
+        );
+        dialog.task_settings(
+            String::new(),
+            vec![Field::choice(
+                CATEGORY,
+                &[DEFAULT_CATEGORY, "code", "custom"],
+                "code",
+            )],
+        );
+        dialog.remember_category();
+        dialog.click_field(0);
+        assert_eq!(dialog.get(CATEGORY), DEFAULT_CATEGORY);
+        dialog.click_field(0);
+        assert_eq!(dialog.get(CATEGORY), DEFAULT_CATEGORY);
+        dialog.click_field(0);
+        assert_eq!(dialog.get(CATEGORY), "code");
+        dialog.click_field(1);
+        dialog.click_field(0);
+        assert_eq!(dialog.get(CATEGORY), "custom");
     }
 }

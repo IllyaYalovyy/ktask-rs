@@ -3,17 +3,17 @@
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Failed   |   Queue 120 · History 120
  Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: economy / medium                                 │
-│Blank model uses default; a custom model uses the entered effort.   │
+│Blank model uses the project default. Entered effort overrides any  │
+│default. With a custom model, blank effort means none.              │
 │Execution provider/model                                            │
 │custom▏                                                             │
 │Execution effort (optional)                                         │
 │high                                                                │
 │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
-│Tab: field · Space: choice                                          │
-│[Back] [Copy] [Apply] [Up] [Down]                                   │
+│Tab: field · Space: choice · Ctrl-A: clear                          │
+│[Back] [Copy] [Apply]                                               │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 │• Execution stopped              ││                                 │
@@ -30,17 +30,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
-│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
-│Simulation · step 6/│Default execution: economy / medium                                         │                    │
-│Budget 1 of 3 used  │Blank model uses default; a custom model uses the entered effort.           │                    │
+│○ Setup → – Baseline╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
+│Failed: final row om│Default execution: economy / medium                                         │                    │
+│Simulation · step 6/│Blank model uses the project default. Entered effort overrides any default. │                    │
+│Budget 1 of 3 used  │With a custom model, blank effort means none.                               │                    │
 ╰────────────────────│Execution provider/model                                                    │────────────────────╯
 ╭ Activity ──────────│custom▏                                                                     │─────[Enter Details]╮
 │• #1 saved · mock wo│Execution effort (optional)                                                 │queue page.         │
 │• Check failed · #1 │high                                                                        │                    │
 │• Execution stopped │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│• Stopped for a deci│Tab: field · Space: choice                                                  │                    │
-│                    │[Back] [Copy] [Apply] [Up] [Down]                                           │                    │
+│• Stopped for a deci│Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│                    │[Back] [Copy] [Apply]                                                       │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │

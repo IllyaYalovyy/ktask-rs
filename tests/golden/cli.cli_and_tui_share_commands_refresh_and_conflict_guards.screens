@@ -30,7 +30,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal                                                                │
 │Goal                                                                │
 │                                                                    │
-│Acceptance criteria (one per line)                                  │
+│Acceptance criteria (one per line) · 1                              │
 │Check                                                               │
 │                                                                    │
 │Kind                                                                │
@@ -38,8 +38,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
 │command conflict: Task changed elsewhere; refresh the task          │
-│                                                                    │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
+│Ctrl-T: settings                                                    │
+│[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not…

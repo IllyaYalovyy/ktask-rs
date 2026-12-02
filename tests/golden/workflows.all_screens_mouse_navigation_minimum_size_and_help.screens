@@ -322,3 +322,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Esc Back] [l Events]│                                                                            │
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK FORM HELP · 120x30 · mouse
+ demo workspace   DEMO · MOCK DATA
+ 0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
+ Current #1 · Failed │F7 releases mouse capture for native terminal selection.                    │
+ Queue · Next #2: App│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │
+ About               │Current: D mark done, x cancel pending, R supersede pending                 │
+                     │Current: c models/limits, e edit, b break down; v approve, n reject         │
+╭ About ─────────────│Current: w answer, o report / raw log, u readiness, B stop after completion │────────────────────╮
+│ktask RS            │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
+│                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
+│A visual workspace f│Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
+│                    │Queue/History: / search, f filter, Esc clear                                │                    │
+│MOCK DATA: tasks, mo│History: C copy to queue, V reviews, F failures                             │                    │
+│are simulated; no ba│j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
+│                    │Home/End: first/last; End follows current output                            │                    │
+│Development and prod│Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
+│Use --paths to inspe│Details: s summary, v reviews, f failures, g results, o output, t           │                    │
+│                    │transcripts                                                                 │                    │
+│                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
+│                    │S: project statistics; l: events; a: add; ?: help; q: quit                  │                    │
+│                    │Forms: Tab/Shift-Tab focus · Space cycles choices                           │                    │
+│                    │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │                    │
+│                    │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │                    │
+│                    │Ctrl-A clears the whole field · Enter applies outside multiline editors     │                    │
+│                    │Esc cancels dialogs/search; Ctrl-C copies selection or quits                │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
+[Esc Back] [l Events]│                                                                            │
+Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -478,9 +478,11 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     let help = click(&mut t, "? Help", "Keyboard help")?;
     crate::support::record("HELP", true, &help);
     t.click("Down")?;
-    t.screen("Help scrolls down", |s| {
-        s.contains("Keyboard help") && !s.contains("1 Current  2 Queue")
+    let form_help = t.screen("Help explains the task editors", |s| {
+        s.contains("Ctrl-T switches task text/settings") && s.contains("Enter adds a line")
     })?;
+    assert!(!form_help.contains("1 Current  2 Queue"));
+    crate::support::record("TASK FORM HELP", true, &form_help);
     click(&mut t, "Up", "1 Current  2 Queue")?;
     t.click("Close")?;
     t.screen("help closed", |s| {

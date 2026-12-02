@@ -1,7 +1,7 @@
 //! Modal dialogs: body, fields, hint and buttons; details dialogs jump to search matches.
 use super::{
     ACCENT, BG, MUTED, TEXT, WARN, buttons, panel, run_label,
-    text::{clip, tail, wrapped},
+    text::{clip, tail, wrap_rows, wrapped},
 };
 use crate::{
     app::{Action, App},
@@ -18,30 +18,38 @@ use ratatui::{
     text::Line,
     widgets::{Clear, Paragraph},
 };
+use std::{borrow::Cow, ops::Range};
 
-fn hint(dialog: &Dialog, has_position: bool) -> &str {
+fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
     if !dialog.error.is_empty() {
-        return &dialog.error;
+        if dialog.task_settings.is_some() {
+            let other_panel = if dialog.settings_open() {
+                "task text"
+            } else {
+                "settings"
+            };
+            return format!("{}\nCtrl-T: {other_panel}", dialog.error).into();
+        }
+        return dialog.error.as_str().into();
     }
     if dialog.task_settings.is_some() {
-        return match (dialog.settings_open(), dialog.editing_lines(), has_position) {
-            (true, _, _) => {
-                "Enter / Ctrl-S: save task · Esc / Ctrl-T: task text\nTab: field · Space: choice"
-            }
-            (false, true, true) => {
-                "Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings\nAlt-Up/Down: position · Esc: cancel"
-            }
-            (false, true, false) => {
-                "Enter: new line · Tab: field · Ctrl-S: save · Ctrl-T: settings"
-            }
-            (false, false, true) => {
-                "Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings\nAlt-Up/Down: position · Esc: cancel"
-            }
-            (false, false, false) => "Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings",
+        if dialog.settings_open() {
+            return "Enter / Ctrl-S: save task · Esc / Ctrl-T: task text\nTab: field · Space: choice · Ctrl-A: clear".into();
+        }
+        let save = if dialog.editing_lines() {
+            "Enter: new line · Ctrl-S: save"
+        } else {
+            "Enter / Ctrl-S: save"
         };
+        let position = if has_position {
+            "\nAlt-Up/Down: position · Esc: cancel"
+        } else {
+            ""
+        };
+        return format!("{save} · Ctrl-T: settings\nTab: field · Ctrl-A: clear{position}").into();
     }
     if has_position {
-        return "Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel";
+        return "Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel".into();
     }
     match dialog.kind {
         DialogKind::Inspect { .. } => {
@@ -75,6 +83,48 @@ fn hint(dialog: &Dialog, has_position: bool) -> &str {
         _ if dialog.read_only() => "Wheel / PgUp / PgDn: scroll · Esc: close",
         _ => "Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply",
     }
+    .into()
+}
+
+fn field_height(field: &Field, editor_height: usize) -> usize {
+    1 + if field.editor.is_some() {
+        editor_height
+    } else {
+        1
+    }
+}
+
+fn field_window(dialog: &mut Dialog, budget: usize, editor_height: usize) -> (Range<usize>, usize) {
+    let visible = dialog.visible_fields();
+    if visible.is_empty() {
+        return (visible, 0);
+    }
+    let height = |index: usize| field_height(&dialog.fields[index], editor_height);
+    let capacity = (budget / 2)
+        .min(dialog.field_limit.unwrap_or(usize::MAX))
+        .max(1);
+    let focus = dialog.focus.clamp(visible.start, visible.end - 1);
+    let mut start = dialog
+        .field_offset
+        .clamp(visible.start, focus)
+        .max((focus + 1).saturating_sub(capacity));
+    let mut rows = (start..focus).map(height).sum::<usize>();
+    while start < focus && rows + height(focus) > budget {
+        rows -= height(start);
+        start += 1;
+    }
+    let mut end = focus;
+    while end < visible.end && end - start < capacity && rows + height(end) <= budget {
+        rows += height(end);
+        end += 1;
+    }
+    dialog.field_offset = start;
+    dialog.field_capacity = if dialog.settings_open() {
+        capacity
+    } else {
+        (end - start).max(1)
+    };
+    (start..end, rows)
 }
 
 pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
@@ -101,23 +151,18 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     };
     let width = area.width.min(78).saturating_sub(2) as usize;
     let editor_height = if area.height < 24 { 2 } else { 3 };
-    let visible = dialog.visible_fields();
-    let field_height = |index: usize| {
-        1 + if dialog.fields[index].editor.is_some() {
-            editor_height
-        } else {
-            1
-        }
-    };
-    let all_field_rows: usize = visible.clone().map(field_height).sum();
+    let all_field_rows: usize = dialog
+        .visible_fields()
+        .map(|index| field_height(&dialog.fields[index], editor_height))
+        .sum();
     let lines = wrapped(&body_text, width);
     // Errors wrap in full: their end often names the file or value to fix.
     let history_inspect =
         app.view == View::History && matches!(dialog.kind, DialogKind::Inspect { .. });
     let help = if history_inspect && dialog.error.is_empty() {
-        history_hint(app, &dialog)
+        Cow::Owned(history_hint(app, &dialog))
     } else {
-        hint(&dialog, position.is_some()).to_owned()
+        hint(&dialog, position.is_some())
     };
     let hint = wrapped(help.trim_end(), width);
     let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RevisionDecision { .. }));
@@ -171,46 +216,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             .height
             .saturating_sub(body_min + action_rows + hint_rows),
     );
-    let (field_rows, capacity) =
-        if dialog.task_settings.is_some() || matches!(dialog.kind, DialogKind::Knowledge(_)) {
-            let mut start = dialog.field_offset.clamp(visible.start, dialog.focus);
-            while (start..=dialog.focus).map(field_height).sum::<usize>() > field_budget
-                && start < dialog.focus
-            {
-                start += 1;
-            }
-            let mut rows = 0;
-            let end = (start..visible.end)
-                .take_while(|&index| {
-                    let next = rows + field_height(index);
-                    if next > field_budget {
-                        return false;
-                    }
-                    rows = next;
-                    true
-                })
-                .count();
-            dialog.field_offset = start;
-            (
-                rows,
-                if dialog.settings_open() {
-                    field_budget / 2
-                } else {
-                    end
-                },
-            )
-        } else {
-            let capacity = visible
-                .len()
-                .min(field_budget / 2)
-                .min(dialog.field_limit.unwrap_or(usize::MAX))
-                .max(1);
-            dialog.field_offset = dialog
-                .field_offset
-                .clamp((dialog.focus + 1).saturating_sub(capacity), dialog.focus);
-            (visible.len().min(capacity) * 2, capacity)
-        };
-    dialog.field_capacity = capacity;
+    let (shown, field_rows) = field_window(&mut dialog, field_budget, editor_height);
+    let fields_overflow = shown != dialog.visible_fields();
     let [body, fields, error, actions] = Layout::vertical([
         Constraint::Min(1),
         Constraint::Length(field_rows as u16),
@@ -237,7 +244,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         body,
     );
     app.selection.zone(body);
-    draw_fields(frame, app, &mut dialog, fields, editor_height);
+    draw_fields(frame, app, &mut dialog, fields, shown, editor_height);
     let mut hint = hint
         .into_iter()
         .take(usize::from(error.height).saturating_sub(overflow_rows))
@@ -274,13 +281,18 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     } else if history_inspect {
         history_controls(app, &dialog)
     } else {
-        controls(app, &dialog, position.is_some())
+        controls(app, &dialog, position.is_some(), fields_overflow)
     };
     buttons(frame, app, actions, &controls, true);
     app.dialog = Some(dialog);
 }
 
-fn controls(app: &App, dialog: &Dialog, has_position: bool) -> Vec<(&'static str, Action)> {
+fn controls(
+    app: &App,
+    dialog: &Dialog,
+    has_position: bool,
+    fields_overflow: bool,
+) -> Vec<(&'static str, Action)> {
     if let DialogKind::Inspect { section, .. } = dialog.kind {
         let mut controls = vec![
             ("Summary", Action::EvidenceOpen(3)),
@@ -364,8 +376,15 @@ fn controls(app: &App, dialog: &Dialog, has_position: bool) -> Vec<(&'static str
     }
     let mut controls = form_controls(dialog);
     controls.insert(0, ("Copy", Action::Copy));
-    controls.extend([("Up", Action::Scroll(-8)), ("Down", Action::Scroll(8))]);
-    if dialog.visible_fields().len() > dialog.field_capacity {
+    if dialog.task_settings.is_some() && dialog.editing_lines() {
+        controls.extend([
+            ("Up", Action::EditorPage(false)),
+            ("Down", Action::EditorPage(true)),
+        ]);
+    } else if dialog.task_settings.is_none() || dialog.max_scroll > 0 {
+        controls.extend([("Up", Action::Scroll(-8)), ("Down", Action::Scroll(8))]);
+    }
+    if fields_overflow {
         controls.extend([
             ("Fields -", Action::Fields(-1)),
             ("Fields +", Action::Fields(1)),
@@ -628,6 +647,7 @@ fn draw_fields(
     app: &mut App,
     dialog: &mut Dialog,
     area: Rect,
+    shown: Range<usize>,
     editor_height: usize,
 ) {
     let rejection_effect = match dialog.kind {
@@ -644,19 +664,10 @@ fn draw_fields(
         _ => "",
     };
     let mut y = area.y;
-    for (index, field) in dialog
-        .fields
-        .iter_mut()
-        .enumerate()
-        .skip(dialog.field_offset)
-        .take(dialog.field_capacity)
-    {
+    for index in shown {
+        let field = &mut dialog.fields[index];
         let focused = index == dialog.focus;
-        let height = if field.editor.is_some() {
-            editor_height
-        } else {
-            1
-        };
+        let height = field_height(field, editor_height) - 1;
         let rect = Rect::new(area.x, y, area.width, height as u16 + 1);
         let style = Style::new()
             .fg(if focused { ACCENT } else { TEXT })
@@ -673,6 +684,9 @@ fn draw_fields(
                 .collect()
         };
         let mut label = field.label.clone();
+        if label == crate::forms::CHECK {
+            label.push_str(&format!(" · {}", field.criterion_lines().len()));
+        }
         label.push_str(rejection_effect);
         if let Some(editor) = &field.editor {
             if editor.offset > 0 {
@@ -702,7 +716,7 @@ fn draw_fields(
 
 fn editor_lines(field: &mut Field, width: usize, height: usize, focused: bool) -> Vec<String> {
     let editor = field.editor.as_mut().expect("multiline field");
-    editor.rows = super::text::editor_rows(&field.value, width.saturating_sub(1));
+    editor.rows = wrap_rows(&field.value, width.saturating_sub(1));
     editor.height = height;
     let cursor_row = editor.row_at(field.cursor);
     if focused {

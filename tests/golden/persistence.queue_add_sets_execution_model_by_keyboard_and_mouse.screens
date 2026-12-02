@@ -1,11 +1,11 @@
 @@ KEYBOARD NEW TASK FORM · 100x30 · keyboard
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current╭ Task settings ─────────────────────────────────────────────────────────────╮
- Queue · no│Default execution: claude/sonnet / high                                     │
- Current Ta│Blank model uses default; a custom model uses the entered effort.           │
+ 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
+ No current│Default execution: claude/sonnet / high                                     │
+ Queue · no│Blank model uses the project default. Entered effort overrides any default. │
+ Current Ta│With a custom model, blank effort means none.                               │
            │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ───│Default review lenses: none (ordinary review)                               │──────────╮
+╭ Ready ───│Default review lenses: none (ordinary single review)                        │──────────╮
 │No current│Execution provider/model                                                    │          │
 │Set up thi│▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
@@ -23,8 +23,8 @@
 │          │Review lens 5                                                               │          │
 │          │< - >   click / Space to change                                             │          │
 │          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
-│          │Tab: field · Space: choice                                                  │          │
-│          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear                                  │          │
+│          │[Back] [Copy] [Apply]                                                       │          │
 ╰──────────│                                                                            │──────────╯
 [u Readines╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
-│          │Acceptance criteria (one per line)                                          │          │
+│          │Acceptance criteria (one per line) · 0                                      │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │                                                                            │ yet      │
@@ -81,9 +81,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │< AI >   click / Space to change                                            │          │
 │          │Approval                                                                    │orker /   │
 │          │< Ready >   click / Space to change                                         │          │
-│          │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │s / high  │
-│          │                                                                            │/sonnet / │
-│          │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │          │
+│          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │s / high  │
+│          │Tab: field · Ctrl-A: clear                                                  │/sonnet / │
+│          │[Task settings] [Copy] [Apply] [Cancel]                                     │          │
 │          │                                                                            │e/fable / │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                    ││                            │
@@ -156,29 +156,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERT TASK FORM · 100x30 · mouse
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 3 · History 0
- Queue · Ne╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · 3 │Position: after #2 / before end                                             │
-[f Filter: │Needs review saves a draft.                                                 │
-╭ Queue · 1│Title                                                                       │──────────╮
-│› #3   Pen│▏                                                                           │k         │
-│  #1   Pen│Goal                                                                        │ct check ·│
+ Current #3╭ Insert task ───────────────────────────────────────────────────────────────╮
+ Queue · Ne│Position: after #2 / before end                                             │
+ Queue · 3 │Needs review saves a draft.                                                 │
+[f Filter: │Title                                                                       │
+╭ Queue · 1│▏                                                                           │──────────╮
+│› #3   Pen│Goal                                                                        │k         │
+│  #1   Pen│                                                                            │ct check ·│
 │  #2   Pen│                                                                            │          │
 │          │                                                                            │          │
+│          │Acceptance criteria (one per line) · 0                                      │          │
 │          │                                                                            │          │
-│          │Acceptance criteria (one per line)                                          │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
-│          │                                                                            │ yet      │
-│          │Kind                                                                        │          │
+│          │Kind                                                                        │ yet      │
 │          │< AI >   click / Space to change                                            │          │
-│          │Before task ID                                                              │nsert /   │
-│          │                                                                            │          │
-│          │Approval                                                                    │s / high  │
-│          │< Ready >   click / Space to change                                         │/sonnet / │
-│          │Enter / Ctrl-S: save · Tab: field · Ctrl-T: settings                        │          │
+│          │Before task ID                                                              │          │
+│          │                                                                            │nsert /   │
+│          │Approval                                                                    │          │
+│          │< Ready >   click / Space to change                                         │s / high  │
+│          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │/sonnet / │
+│          │Tab: field · Ctrl-A: clear                                                  │          │
 │          │Alt-Up/Down: position · Esc: cancel                                         │e/fable / │
-│          │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]       │          │
+│          │[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]                   │          │
 │          │                                                                            │          │
 ╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [r Run] [u Readiness] [i Insert] [F8 More]

@@ -111,6 +111,7 @@ pub enum Action {
     Cancel,
     Field(usize),
     EditorRow(usize, usize),
+    EditorPage(bool),
     TaskSettings,
     Select(usize),
     PreviousAttempt,
@@ -1214,14 +1215,10 @@ impl App {
                         _ => None,
                     });
                     if let Some(field) = editor {
-                        let dialog = self.dialog.as_mut().expect("open dialog");
-                        dialog.focus = field;
-                        let key = if delta < 0 {
-                            KeyCode::PageUp
-                        } else {
-                            KeyCode::PageDown
-                        };
-                        dialog.key(KeyEvent::new(key, KeyModifiers::NONE));
+                        self.dialog
+                            .as_mut()
+                            .expect("open dialog")
+                            .page_editor(field, delta > 0);
                     } else {
                         self.act(Action::Scroll(delta));
                     }

@@ -108,7 +108,7 @@ fn help_text() -> String {
     )
 }
 
-fn defaults_text(defaults: &[String]) -> String {
+pub(crate) fn defaults_text(defaults: &[String]) -> String {
     if defaults.is_empty() {
         "none (ordinary single review)".into()
     } else {

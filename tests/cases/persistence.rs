@@ -5075,80 +5075,7 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
             });
             writer.save_project_overrides(&original, &defaults)?;
             let mut t = terminal_at(root, cols, rows)?;
-            t.screen("empty", |s| s.contains("No current task."))?;
-            if mouse {
-                t.click_action("a Add")?;
-            } else {
-                t.send("a")?;
-            }
-            let form = t.screen("task authoring fields", |s| {
-                s.contains("╭ Add task") && s.contains("[Task settings]")
-            })?;
-            assert!(
-                form.contains("Title")
-                    && form.contains("Goal")
-                    && form.contains("Acceptance criteria")
-            );
-            assert!(form.contains("Approval") && !form.contains("Execution provider/model"));
-            assert!(form.contains("Enter / Ctrl-S: save") && !form.contains("Enter: new line"));
-            t.send("Readable report")?;
-            if mouse {
-                t.click_after("╭ Add task", "Goal")?;
-            } else {
-                t.send("\t")?;
-            }
-            key(
-                &mut t,
-                &format!("\x1b[200~{FIRST_LINE}\x1b[201~"),
-                "long names.▏",
-            )?;
-            let wrapped = t.screen("goal wraps across visible rows", |s| {
-                s.lines()
-                    .any(|row| row.contains("Keep the report readable"))
-                    && s.lines().any(|row| {
-                        row.contains("long names.▏") && !row.contains("Keep the report readable")
-                    })
-            })?;
-            assert!(wrapped.contains("Enter: new line"));
-            support::record("WRAPPING GOAL", mouse, &wrapped);
-            key(
-                &mut t,
-                &format!("\r{SECOND_LINE}"),
-                "Preserve the original labels.▏",
-            )?;
-            if mouse {
-                t.click("Acceptance criteria")?;
-            } else {
-                t.send("\t")?;
-            }
-            let pasted = key(
-                &mut t,
-                "\x1b[200~Export matches the fixture\r\nAll headings are present\x1b[201~",
-                "All headings are present▏",
-            )?;
-            assert!(
-                pasted
-                    .lines()
-                    .any(|row| row.contains("Export matches the fixture")
-                        && !row.contains("All headings are present"))
-            );
-            support::record("PASTED CRITERIA", mouse, &pasted);
-            view_task_settings(&mut t, mouse)?;
-            t.screen("task text survives settings", |s| {
-                s.contains("╭ Add task")
-                    && s.contains("Readable report")
-                    && s.contains(SECOND_LINE)
-                    && s.contains("Export matches the fixture")
-                    && s.contains("All headings are present▏")
-            })?;
-            if mouse {
-                t.click("Apply")?;
-            } else {
-                t.send("\x13")?;
-            }
-            t.screen("saved task", |s| {
-                on_queue(s) && !s.contains("╭ Add task") && s.contains("Readable report")
-            })?;
+            create_task_with_editors(&mut t, mouse, FIRST_LINE, SECOND_LINE)?;
             t.kill()?;
 
             let shown = crate::cli::process(crate::cli::DEV, root)
@@ -5157,7 +5084,12 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
                 .output()?;
             let shown = crate::cli::json_result(shown, 0)?;
             let saved = &shown["data"]["definition"];
-            assert_eq!(saved["goal"], format!("{FIRST_LINE}\n{SECOND_LINE}"));
+            assert_eq!(
+                saved["goal"],
+                format!(
+                    "!{FIRST_LINE}\n{SECOND_LINE}\nGoal middle one\nGoal middle two\nGoal middle three\nGoal final marker"
+                )
+            );
             assert_eq!(
                 saved["criteria"],
                 serde_json::json!(["Export matches the fixture", "All headings are present"])
@@ -5183,21 +5115,22 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
                     && s.contains("All headings are present")
             })?;
             support::record("REOPENED CRITERIA", mouse, &reopened);
+            page_goal_from_top(&mut t, mouse, rows, &reopened)?;
             if mouse {
                 t.click("All headings are present")?;
                 key(&mut t, "Verify: ", "Verify: ▏All headings are present")?;
             } else {
                 key(
                     &mut t,
-                    "\t\t\x1b[HVerify: ",
+                    "\t\x1b[HVerify: ",
                     "Verify: ▏All headings are present",
                 )?;
             }
-            key(
-                &mut t,
-                "\x1b[F\rReport opens without errors",
-                "Report opens without errors▏",
-            )?;
+            key(&mut t, &format!("\x1b[F\r{FIRST_LINE}"), "long names.▏")?;
+            let count = t.screen("soft wrap still counts as one criterion", |s| {
+                s.contains("Acceptance criteria (one per line) · 3") && s.contains("long names.▏")
+            })?;
+            support::record("SOFT WRAPPED CRITERION COUNT", mouse, &count);
             if mouse {
                 t.click("Approval")?;
             } else {
@@ -5208,6 +5141,14 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
             })?;
             assert!(draft.contains("Enter / Ctrl-S: save") && !draft.contains("Enter: new line"));
             support::record("DRAFT APPROVAL", mouse, &draft);
+            if mouse {
+                t.click_after("╭ Edit task", "Kind")?;
+                t.screen("kind advanced to Human", |s| s.contains("< Human >"))?;
+                t.click_after("╭ Edit task", "Kind")?;
+                t.screen("kind advanced to Docs", |s| s.contains("< Docs >"))?;
+            } else {
+                key(&mut t, "\x1b[Z  ", "< Docs >")?;
+            }
             clear_edit_execution_and_save(&mut t, mouse)?;
             t.screen("new revision stored", |s| {
                 s.contains("Pending revision 2") && !s.contains("╭ Task settings")
@@ -5222,16 +5163,160 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
                 ["Export matches the fixture", "All headings are present"]
             );
             assert_eq!(task.revisions[1].lifecycle, "draft");
+            assert_eq!(task.revisions[1].definition.kind, Kind::Docs);
+            assert_eq!(
+                task.revisions[1].definition.category.as_deref(),
+                Some("documents")
+            );
             assert_eq!(
                 task.revisions[1].definition.criteria,
                 [
                     "Export matches the fixture",
                     "Verify: All headings are present",
-                    "Report opens without errors"
+                    FIRST_LINE
                 ]
             );
-            assert_eq!(task.revisions[1].definition.models[0], changed_defaults[1]);
+            let mut expected = changed_defaults[1].clone().unwrap();
+            expected.effort = Some("high".into());
+            assert_eq!(task.revisions[1].definition.models[0], Some(expected));
+            assert_eq!(
+                task.revisions[1].definition.models[1..],
+                task.revisions[0].definition.models[1..]
+            );
         }
+    }
+    Ok(())
+}
+
+fn create_task_with_editors(
+    t: &mut Terminal,
+    mouse: bool,
+    first_line: &str,
+    second_line: &str,
+) -> Result {
+    t.screen("empty", |s| s.contains("No current task."))?;
+    if mouse {
+        t.click_action("a Add")?;
+    } else {
+        t.send("a")?;
+    }
+    let form = t.screen("task authoring fields", |s| {
+        s.contains("╭ Add task") && s.contains("[Task settings]")
+    })?;
+    assert!(
+        form.contains("Title") && form.contains("Goal") && form.contains("Acceptance criteria")
+    );
+    assert!(form.contains("Approval") && !form.contains("Execution provider/model"));
+    assert!(form.contains("Enter / Ctrl-S: save") && !form.contains("Enter: new line"));
+    t.send("Readable report")?;
+    if mouse {
+        t.click_after("╭ Add task", "Goal")?;
+    } else {
+        t.send("\t")?;
+    }
+    key(
+        t,
+        &format!("\x1b[200~{first_line}\x1b[201~"),
+        "long names.▏",
+    )?;
+    let wrapped = t.screen("goal wraps across visible rows", |s| {
+        s.lines()
+            .any(|row| row.contains("Keep the report readable"))
+            && s.lines().any(|row| {
+                row.contains("long names.▏") && !row.contains("Keep the report readable")
+            })
+    })?;
+    assert!(wrapped.contains("Enter: new line"));
+    assert!(wrapped.contains("Ctrl-A: clear"));
+    support::record("WRAPPING GOAL", mouse, &wrapped);
+    key(t, "\x1b[A\x1b[H  !", "!▏Keep the report readable")?;
+    key(t, "\x1b[B\x1b[F", "long names.▏")?;
+    key(
+        t,
+        &format!("\r{second_line}"),
+        "Preserve the original labels.▏",
+    )?;
+    key(
+        t,
+        "\x1b[200~\r\nGoal middle one\r\nGoal middle two\r\nGoal middle three\r\nGoal final marker  \r\n\x1b[201~",
+        "Goal final marker",
+    )?;
+    if mouse {
+        t.click("Acceptance criteria")?;
+    } else {
+        t.send("\t")?;
+    }
+    let pasted = key(
+        t,
+        "\x1b[200~  Export matches the fixture  \r\n  All headings are present  \x1b[201~",
+        "All headings are present  ▏",
+    )?;
+    assert!(
+        pasted
+            .lines()
+            .any(|row| row.contains("Export matches the fixture")
+                && !row.contains("All headings are present"))
+    );
+    assert!(pasted.contains("Acceptance criteria (one per line) · 2"));
+    support::record("PASTED CRITERIA", mouse, &pasted);
+    view_task_settings(t, mouse)?;
+    t.screen("task text survives settings", |s| {
+        s.contains("╭ Add task")
+            && s.contains("Readable report")
+            && s.contains("Goal final marker")
+            && s.contains("Export matches the fixture")
+            && s.contains("All headings are present  ▏")
+    })?;
+    if mouse {
+        t.click("Apply")?;
+    } else {
+        t.send("\x13")?;
+    }
+    t.screen("saved task", |s| {
+        on_queue(s) && !s.contains("╭ Add task") && s.contains("Readable report")
+    })?;
+    Ok(())
+}
+
+fn page_goal_from_top(t: &mut Terminal, mouse: bool, rows: u16, reopened: &str) -> Result {
+    if mouse {
+        let (column, row) = location(reopened, "!Keep the report readable")?;
+        t.wheel(true, column as u16, row as u16)?;
+    } else {
+        key(t, "\t\x1b[1;5H", "▏!Keep the report readable")?;
+        t.send("\x1b[6~")?;
+    }
+    let paged = t.screen("one page reaches the middle goal rows", |s| {
+        s.contains(if rows == 22 {
+            "▏Preserve the original labels."
+        } else {
+            "▏Goal middle one"
+        }) && !s.contains("Goal final marker")
+    })?;
+    support::record("GOAL PAGED DOWN", mouse, &paged);
+    if mouse {
+        t.click("Down")?;
+        t.screen("Down pages the focused goal", |s| {
+            s.contains(if rows == 22 {
+                "▏Goal middle two"
+            } else {
+                "▏Goal final marker"
+            })
+        })?;
+        t.click("Up")?;
+        t.screen("Up pages the focused goal", |s| {
+            s.contains(if rows == 22 {
+                "▏Preserve the original labels."
+            } else {
+                "▏Goal middle one"
+            })
+        })?;
+        t.click("Up")?;
+        t.screen("goal pages up to the first row", |s| {
+            s.contains("▏!Keep the report readable")
+        })?;
+    } else {
+        key(t, "\x1b[5~", "▏!Keep the report readable")?;
     }
     Ok(())
 }
@@ -5288,15 +5373,105 @@ fn clear_edit_execution_and_save(t: &mut Terminal, mouse: bool) -> Result {
             && s.contains("Default execution: codex/revised-default / medium")
             && s.contains("codex/author▏")
     })?;
+    assert!(
+        settings
+            .lines()
+            .skip_while(|line| !line.contains("Work category"))
+            .nth(1)
+            .is_some_and(|line| line.contains("< Default >"))
+    );
     support::record("EDIT TASK SETTINGS DEFAULTS", mouse, &settings);
     t.send("\x01")?;
     if mouse {
-        t.click("Execution effort")?;
-        t.screen("edit execution effort focused", |s| s.contains("high▏"))?;
-        t.send("\x01")?;
         t.click("Apply")?;
     } else {
-        t.send("\t\x01\x13")?;
+        t.send("\x13")?;
+    }
+    Ok(())
+}
+
+#[test]
+fn task_authoring_insert_validates_both_panels_and_retries() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let mut writer = service(root)?;
+            writer.create(&[definition("Existing task")], None, true)?;
+            let lenses = writer.lenses()?;
+            let lens = &lenses[0].lens.name;
+            let lens_choice = format!("< {lens} >");
+            let mut t = terminal_at(root, cols, rows)?;
+            t.send("2")?;
+            t.screen("seeded queue", |s| {
+                on_queue(s) && s.contains("Existing task")
+            })?;
+            if mouse {
+                t.click_action("i Insert")?;
+            } else {
+                t.send("i")?;
+            }
+            let insert = t.screen("real Insert opens", |s| {
+                s.contains("╭ Insert task") && s.contains("Before task ID")
+            })?;
+            assert_eq!(insert.contains("Approval"), rows != 22, "{insert}");
+            support::record("INSERT FORM", mouse, &insert);
+            if rows == 22 {
+                if mouse {
+                    t.click("Fields +")?;
+                } else {
+                    t.send(&"\t".repeat(5))?;
+                }
+                let approval =
+                    t.screen("Insert Approval is reachable", |s| s.contains("Approval"))?;
+                support::record("INSERT APPROVAL", mouse, &approval);
+            }
+            key(&mut t, "\x14", "╭ Task settings")?;
+            let title_refusal = key(&mut t, "\x13", "Task text · Title and goal are required")?;
+            assert!(title_refusal.contains("Ctrl-T: task text"));
+            support::record("TASK TEXT REFUSAL FROM SETTINGS", mouse, &title_refusal);
+            key(&mut t, "\x14", "╭ Insert task")?;
+            // Reopen after cancellation so the original attempt cannot create a partial row.
+            t.send("\x1b")?;
+            t.screen("insert closed", |s| !s.contains("╭ Insert task"))?;
+            assert_eq!(writer.snapshot()?.queue.len(), 1);
+            key(&mut t, "iInserted task\t", "Inserted task")?;
+            let paste = format!("\x1b[200~{}\x1b[201~", "界".repeat(8001));
+            let capped = key(&mut t, &paste, "8000-character limit")?;
+            support::record("GOAL PASTE LIMIT", mouse, &capped);
+            key(&mut t, "\x01Retry goal\tCriterion\x14", "╭ Task settings")?;
+            key(&mut t, "\t\t\t\t ", &lens_choice)?;
+            key(&mut t, "\x14", "╭ Insert task")?;
+            let lens_refusal = key(
+                &mut t,
+                "\x13",
+                "Task settings · Choose a lens in Review lens 1",
+            )?;
+            assert!(lens_refusal.contains("Ctrl-T: settings"));
+            support::record("SETTINGS REFUSAL FROM TASK TEXT", mouse, &lens_refusal);
+            assert_eq!(writer.snapshot()?.queue.len(), 1);
+            t.send(&format!("\x14\t\t\t  \t{}", " ".repeat(lenses.len())))?;
+            t.screen("lens fields corrected", |s| {
+                s.contains(&lens_choice) && s.contains("< - >") && s.contains("╭ Task settings")
+            })?;
+            t.send("\x13")?;
+            t.screen("corrected insert saves", |s| {
+                s.contains("Inserted task") && !s.contains("╭ Task settings")
+            })?;
+            quit(&mut t)?;
+            let snapshot = writer.snapshot()?;
+            assert_eq!(snapshot.queue.len(), 2);
+            let saved = snapshot
+                .queue
+                .iter()
+                .find(|task| task.definition().definition.title == "Inserted task")
+                .unwrap()
+                .definition();
+            assert_eq!(saved.definition.goal, "Retry goal");
+            assert_eq!(saved.definition.criteria, ["Criterion"]);
+            assert_eq!(saved.lenses.len(), 1);
+            assert_eq!(&saved.lenses[0].name, lens);
+        }
     }
     Ok(())
 }

@@ -1,7 +1,7 @@
 //! Forms both workspaces offer with the same fields. Each workspace reads fields by label.
 use crate::{
     app::{Action, View},
-    application::limits,
+    application::{ModelConfig, limits},
     dialog::{Dialog, DialogKind, Field},
     presentation::{Kind, Settings, Task},
 };
@@ -17,8 +17,7 @@ pub const DEFAULT_CATEGORY: &str = "Default";
 pub const BEFORE: &str = "Before task ID";
 pub const MODEL: &str = "Execution provider/model";
 pub const EFFORT: &str = "Execution effort (optional)";
-pub const EXECUTION_DEFAULT_HINT: &str =
-    "Blank model uses default; a custom model uses the entered effort.";
+const EXECUTION_DEFAULT_HINT: &str = "Blank model uses the project default. Entered effort overrides any default. With a custom model, blank effort means none.";
 pub const REASON: &str = "Reason (optional)";
 pub const REPLACED_BY: &str = "Replaced by task IDs (comma separated)";
 pub const COPY_BEFORE: &str = "Before task ID (blank = end of Queue)";
@@ -70,6 +69,40 @@ pub fn task(action: Action, task: Option<&Task>, body: &str, criteria: Field) ->
 
 pub fn execution_fields(model: &str, effort: &str) -> Vec<Field> {
     vec![Field::text(MODEL, model), Field::text(EFFORT, effort)]
+}
+
+pub fn execution_preview(default: Option<(&str, Option<&str>)>) -> String {
+    let execution = crate::presentation::role_model("Default execution", default);
+    format!("{execution}\n{EXECUTION_DEFAULT_HINT}")
+}
+
+pub fn set_task_execution_model(
+    default: Option<ModelConfig>,
+    pinned: Option<ModelConfig>,
+    identifier: &str,
+    effort: &str,
+) -> Result<Option<ModelConfig>, String> {
+    let identifier = identifier.trim();
+    let effort = effort.trim();
+    if !identifier.is_empty() {
+        // An imported revision can contain a model spelling the form parser would trim.
+        if pinned.as_ref().is_some_and(|model| {
+            model.identifier().trim() == identifier
+                && model.effort.as_deref().unwrap_or_default() == effort
+        }) {
+            return Ok(pinned);
+        }
+        return ModelConfig::from_fields(identifier, effort);
+    }
+    match default {
+        Some(mut model) => {
+            if !effort.is_empty() {
+                model.effort = Some(effort.into());
+            }
+            Ok(Some(model))
+        }
+        None => ModelConfig::from_fields(identifier, effort),
+    }
 }
 
 /// The attempt, task and stage limit fields of a Models form.
@@ -230,7 +263,7 @@ pub fn help(note: &str) -> Dialog {
         DialogKind::Help,
         "Keyboard help",
         &format!(
-            "0 Projects  1 Current  2 Queue  3 History  4 Config  5 About\nTab / Shift-Tab: next / previous screen\nClick tabs, rows, buttons, and fields; wheel scrolls.\nF8 opens More actions; arrows choose, Enter applies, Esc closes.\nDrag body text to select; click Copy or press F6 for OSC 52.\nCtrl-Shift-C copies selection when terminal reports modifiers.\nF2 selects a text pane; F2 again moves to the next pane.\nShift-arrows extend selection; Enter copies; Esc clears.\nF7 releases mouse capture for native terminal selection.\nCurrent: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending)\nCurrent: D mark done, x cancel pending, R supersede pending\nCurrent: c models/limits, e edit, b break down; v approve, n reject\nCurrent: w answer, o report / raw log, u readiness, B stop after completion\nQueue: a add, i insert, e edit, m move, b break down, r run current\nQueue: s stop, D mark done, x cancel, R supersede, o import, E export\nQueue: c models/limits, B stop after completion, v approve, n reject\nQueue/History: / search, f filter, Esc clear\nHistory: C copy to queue, V reviews, F failures\nj/k or arrows: move/scroll; PgUp/PgDn: page\nHome/End: first/last; End follows current output\nEnter: inspect selected task; [ / ]: inspect attempts\nDetails: s summary, v reviews, f failures, g results, o output, t transcripts\nDetails: n/p step, Left/Right section, < / > evidence page\nS: project statistics; l: events; a: add; ?: help; q: quit\nForms: Tab/arrows focus; Space cycles choices\nForms: Ctrl-A clears field; Ctrl-S/Enter applies\nEsc cancels dialogs/search; Ctrl-C copies selection or quits\nSearch: Enter applies; Esc restores previous query\nCurrent/Projects: i agent report; in it s stop, [ ] older/newer\n{note}"
+            "0 Projects  1 Current  2 Queue  3 History  4 Config  5 About\nTab / Shift-Tab: next / previous screen\nClick tabs, rows, buttons, and fields; wheel scrolls.\nF8 opens More actions; arrows choose, Enter applies, Esc closes.\nDrag body text to select; click Copy or press F6 for OSC 52.\nCtrl-Shift-C copies selection when terminal reports modifiers.\nF2 selects a text pane; F2 again moves to the next pane.\nShift-arrows extend selection; Enter copies; Esc clears.\nF7 releases mouse capture for native terminal selection.\nCurrent: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending)\nCurrent: D mark done, x cancel pending, R supersede pending\nCurrent: c models/limits, e edit, b break down; v approve, n reject\nCurrent: w answer, o report / raw log, u readiness, B stop after completion\nQueue: a add, i insert, e edit, m move, b break down, r run current\nQueue: s stop, D mark done, x cancel, R supersede, o import, E export\nQueue: c models/limits, B stop after completion, v approve, n reject\nQueue/History: / search, f filter, Esc clear\nHistory: C copy to queue, V reviews, F failures\nj/k or arrows: move/scroll; PgUp/PgDn: page\nHome/End: first/last; End follows current output\nEnter: inspect selected task; [ / ]: inspect attempts\nDetails: s summary, v reviews, f failures, g results, o output, t transcripts\nDetails: n/p step, Left/Right section, < / > evidence page\nS: project statistics; l: events; a: add; ?: help; q: quit\nForms: Tab/Shift-Tab focus · Space cycles choices\nTask forms: Ctrl-T switches task text/settings · Ctrl-S saves\nGoal/criteria: arrows move · PgUp/PgDn page · Enter adds a line\nCtrl-A clears the whole field · Enter applies outside multiline editors\nEsc cancels dialogs/search; Ctrl-C copies selection or quits\nSearch: Enter applies; Esc restores previous query\nCurrent/Projects: i agent report; in it s stop, [ ] older/newer\n{note}"
         ),
         vec![],
     )
@@ -282,5 +315,45 @@ mod tests {
         let edit = task(Action::Edit, Some(&existing), "", criteria());
         assert_eq!(edit.get(TITLE), "Existing");
         assert_eq!(edit.position_field(), None);
+    }
+
+    #[test]
+    fn task_execution_fields_override_the_current_default() {
+        let default = ModelConfig::from_fields("codex/default", "medium").unwrap();
+        assert_eq!(
+            set_task_execution_model(default.clone(), None, "  ", "  "),
+            Ok(default.clone())
+        );
+        assert_eq!(
+            set_task_execution_model(default.clone(), None, "", " high "),
+            ModelConfig::from_fields("codex/default", "high")
+        );
+        assert_eq!(
+            set_task_execution_model(default, None, "codex/custom", ""),
+            ModelConfig::from_fields("codex/custom", "")
+        );
+        assert_eq!(set_task_execution_model(None, None, "", ""), Ok(None));
+        assert_eq!(
+            set_task_execution_model(None, None, "", "high"),
+            Err("Effort requires a provider/model".into())
+        );
+        assert!(set_task_execution_model(None, None, "worker", "high").is_err());
+    }
+
+    #[test]
+    fn an_unchanged_execution_model_preserves_imported_spelling() {
+        let pinned = Some(ModelConfig {
+            provider: "codex".into(),
+            model: "imported ".into(),
+            effort: Some("high".into()),
+        });
+        assert_eq!(
+            set_task_execution_model(None, pinned.clone(), "codex/imported", "high"),
+            Ok(pinned.clone())
+        );
+        assert_eq!(
+            set_task_execution_model(None, pinned, "codex/imported", "low"),
+            ModelConfig::from_fields("codex/imported", "low")
+        );
     }
 }

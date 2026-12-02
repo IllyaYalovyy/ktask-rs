@@ -11,15 +11,15 @@
 │  #3   Pen│                                                                            │          │
 │  #4   Pen│                                                                            │y task on │
 │  #5   Pen│                                                                            │ge.       │
-│  #6   Pen│Acceptance criteria (one per line)                                          │          │
+│  #6   Pen│Acceptance criteria (one per line) · 0                                      │          │
 │  #7   Pen│                                                                            │ks are    │
 │  #8   Pen│                                                                            │          │
 │  #9   Pen│                                                                            │          │
 │  #10  Pen│Kind                                                                        │8         │
 │  #11  Pen│< AI >   click / Space to change                                            │          │
-│  #12  Pen│Title, goal, and acceptance criteria are required                           │          │
-│  #13  Pen│                                                                            │ / medium │
-│  #14  Pen│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                         │high      │
+│  #12  Pen│Task text · Title, goal, and acceptance criteria are required               │          │
+│  #13  Pen│Ctrl-T: settings                                                            │ / medium │
+│  #14  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │high      │
 │  #15  Pen│                                                                            │e / high  │
 │  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
 │  #17  Pending  Workspace cleanup · case 17                         ││                            │

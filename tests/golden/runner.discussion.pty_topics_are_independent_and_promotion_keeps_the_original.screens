@@ -36,13 +36,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ╭ New topic ─────────────────────────────────────────────────────────────────╮──────────╮
 │Setup · Ne│Start an independent discussion.                                            │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Topic title                                                                 │          │
-│Budget 0 o│▏                                                                           │          │
-╰──────────│Message kind                                                                │──────────╯
-╭ Activity │< comment >   click / Space to change                                       │r Details]╮
-│• #1 creat│Message                                                                     │ified     │
+│○ Setup → │Topic title                                                                 │h         │
+│Ready · r │▏                                                                           │          │
+│Can run · │Message kind                                                                │          │
+│Budget 0 o│< comment >   click / Space to change                                       │          │
+╰──────────│Message                                                                     │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│                                                                            │ified     │
 │          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
@@ -94,13 +94,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Ready · r Run; checks and repair run automatically
 ╭ Workflow ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮──────────╮
 │Setup · Ne│Use the question's message ID when posting an answer.                       │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Message kind                                                                │          │
-│Budget 0 o│< comment >   click / Space to change                                       │          │
-╰──────────│Reply to message # (optional)                                               │──────────╯
+│○ Setup → │Message kind                                                                │h         │
+│Ready · r │< comment >   click / Space to change                                       │          │
+│Can run · │Reply to message # (optional)                                               │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│Message                                                                     │──────────╯
 ╭ Activity │                                                                            │r Details]╮
-│• #1 creat│Message                                                                     │ified     │
+│• #1 creat│                                                                            │ified     │
 │          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
@@ -271,10 +271,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → ╭ Ask planner · topic #1 ────────────────────────────────────────────────────╮h         │
 │Ready · r │The planner replies in this topic.                                          │          │
 │Can run · │                                                                            │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │Message                                                                     │r Details]╮
-│• #1 creat│▏                                                                           │ified     │
+│Budget 0 o│Message                                                                     │          │
+╰──────────│▏                                                                           │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│                                                                            │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
@@ -329,10 +329,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → ╭ Challenge · topic #1 ──────────────────────────────────────────────────────╮h         │
 │Ready · r │Describe the task or proposed design for the planner to challenge.          │          │
 │Can run · │                                                                            │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │Message                                                                     │r Details]╮
-│• #1 creat│▏                                                                           │ified     │
+│Budget 0 o│Message                                                                     │          │
+╰──────────│▏                                                                           │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│                                                                            │ified     │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
@@ -439,13 +439,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
 │                              │Start an independent discussion.                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
 │                              │Topic title                                                                 │                              │
 │                              │▏                                                                           │                              │
 │                              │Message kind                                                                │                              │
 │                              │< comment >   click / Space to change                                       │                              │
 │                              │Message                                                                     │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
 │                              │                                                                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
@@ -531,13 +531,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                              ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮                              │
 │                              │Use the question's message ID when posting an answer.                       │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
 │                              │Message kind                                                                │                              │
 │                              │< comment >   click / Space to change                                       │                              │
 │                              │Reply to message # (optional)                                               │                              │
 │                              │                                                                            │                              │
 │                              │Message                                                                     │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
 │                              │                                                                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
@@ -809,10 +809,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              ╭ Ask planner · topic #1 ────────────────────────────────────────────────────╮                              │
 │                              │The planner replies in this topic.                                          │                              │
 │                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
 │                              │Message                                                                     │                              │
 │                              │▏                                                                           │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
@@ -901,10 +901,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              ╭ Challenge · topic #1 ──────────────────────────────────────────────────────╮                              │
 │                              │Describe the task or proposed design for the planner to challenge.          │                              │
 │                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
 │                              │Message                                                                     │                              │
 │                              │▏                                                                           │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │

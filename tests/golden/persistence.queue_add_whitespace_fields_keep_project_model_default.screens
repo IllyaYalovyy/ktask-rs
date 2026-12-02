@@ -1,11 +1,11 @@
 @@ WHITESPACE DEFAULT FORM · 100x30 · keyboard
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current╭ Task settings ─────────────────────────────────────────────────────────────╮
- Queue · no│Default execution: codex/default / medium                                   │
- Current Ta│Blank model uses default; a custom model uses the entered effort.           │
+ 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
+ No current│Default execution: codex/default / medium                                   │
+ Queue · no│Blank model uses the project default. Entered effort overrides any default. │
+ Current Ta│With a custom model, blank effort means none.                               │
            │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ───│Default review lenses: none (ordinary review)                               │──────────╮
+╭ Ready ───│Default review lenses: none (ordinary single review)                        │──────────╮
 │No current│Execution provider/model                                                    │          │
 │Set up thi│▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
@@ -23,8 +23,8 @@
 │          │Review lens 5                                                               │          │
 │          │< - >   click / Space to change                                             │          │
 │          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
-│          │Tab: field · Space: choice                                                  │          │
-│          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear                                  │          │
+│          │[Back] [Copy] [Apply]                                                       │          │
 ╰──────────│                                                                            │──────────╯
 [u Readines╰────────────────────────────────────────────────────────────────────────────╯
 Runs happen in a background supervisor; quitting this screen does not stop them
@@ -93,12 +93,12 @@ Saved      ╰──────────────────────
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE EFFORT FORM · 100x30 · keyboard
  project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1╭ Task settings ─────────────────────────────────────────────────────────────╮
- Queue · la│Default execution: codex/default / medium                                   │
- Queue · 1 │Blank model uses default; a custom model uses the entered effort.           │
+ 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
+ Current #1│Default execution: codex/default / medium                                   │
+ Queue · la│Blank model uses the project default. Entered effort overrides any default. │
+ Queue · 1 │With a custom model, blank effort means none.                               │
 [f Filter: │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Queue · 1│Default review lenses: none (ordinary review)                               │──────────╮
+╭ Queue · 1│Default review lenses: none (ordinary single review)                        │──────────╮
 │› #1   Pen│Execution provider/model                                                    │ task     │
 │          │▏                                                                           │ct check ·│
 │          │Execution effort (optional)                                                 │          │
@@ -116,8 +116,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Review lens 5                                                               │/sonnet / │
 │          │< - >   click / Space to change                                             │          │
 │          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │e/fable / │
-│          │Tab: field · Space: choice                                                  │          │
-│          │[Back] [Copy] [Apply] [Up] [Down]                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear                                  │          │
+│          │[Back] [Copy] [Apply]                                                       │          │
 ╰──────────│                                                                            │──────────╯
 #1 [Enter D╰────────────────────────────────────────────────────────────────────────────╯[F8 More]
 Saved

@@ -264,17 +264,28 @@ pub(crate) fn task_form(
         current.as_deref().unwrap_or(forms::DEFAULT_CATEGORY),
     ));
     settings.extend(lens_slots(stored, choices));
-    let execution = model::role_setting("Default execution", execution_default);
-    let execution_hint = forms::EXECUTION_DEFAULT_HINT;
-    let lenses = if choices.lens_defaults.is_empty() {
-        "none (ordinary review)".into()
-    } else {
-        choices.lens_defaults.join(", ")
-    };
+    let identifier = execution_default.map(domain::ModelConfig::identifier);
+    let execution = forms::execution_preview(
+        identifier
+            .as_deref()
+            .zip(execution_default)
+            .map(|(identifier, model)| (identifier, model.effort.as_deref())),
+    );
+    let lenses = lens_ui::defaults_text(&choices.lens_defaults);
+    let categories = [model::Kind::Ai, model::Kind::Docs, model::Kind::Human]
+        .map(|kind| {
+            let category = domain::categories::Category::for_kind(self::kind(kind.label()));
+            let name = category
+                .as_ref()
+                .map_or("none", |category| category.name.as_str());
+            format!("{} → {name}", kind.label())
+        })
+        .join(", ");
     dialog.task_settings(
-        format!("{execution}\n{execution_hint}\nDefault category: AI → code, Docs → documents, Human → none\nDefault review lenses: {lenses}"),
+        format!("{execution}\nDefault category: {categories}\nDefault review lenses: {lenses}"),
         settings,
     );
+    dialog.remember_category();
     dialog.expected = stored.map(versioned);
     dialog
 }
@@ -291,8 +302,7 @@ fn lens_slots(stored: Option<&domain::Task>, choices: &FormChoices) -> Vec<Field
                 .collect()
         })
         .unwrap_or_default();
-    // An edited task that pinned no lens while the project defaults select some chose the
-    // ordinary review; keep that choice rather than silently adopting the defaults.
+    // An edited task with no pinned lenses keeps the ordinary single review.
     let mut fields = lens_ui::slots(&pinned, &choices.lenses, true);
     if stored.is_some() && pinned.is_empty() {
         fields[0].value = lens_ui::NO_LENS.into();
@@ -314,30 +324,6 @@ pub(crate) fn with_version(
 ) -> Dialog {
     dialog.expected = stored.get(&id).map(versioned);
     dialog
-}
-
-/// The category a saved task form names. Changing the kind while leaving the category
-/// alone returns to the new kind's default; Human work has none.
-pub(crate) fn chosen_category(
-    chosen: &str,
-    previous: &(domain::Kind, Option<String>),
-    kind: domain::Kind,
-) -> Result<Option<String>, String> {
-    let explicit = (chosen != forms::DEFAULT_CATEGORY).then(|| chosen.to_owned());
-    let unchanged = explicit.as_deref() == previous.1.as_deref();
-    if kind == domain::Kind::Human {
-        return match explicit {
-            Some(_) if !unchanged => {
-                Err("Human tasks are done by the owner and have no work category".into())
-            }
-            _ => Ok(None),
-        };
-    }
-    Ok(if unchanged && kind != previous.0 {
-        None
-    } else {
-        explicit
-    })
 }
 
 pub(crate) fn kind(label: &str) -> domain::Kind {

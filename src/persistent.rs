@@ -16,8 +16,7 @@ use crate::{
     forms, lens_ui,
     presentation::{self as model, ROLES, Status, Task},
     project_view::{
-        self, APPROVAL, EvidencePageAt, FormChoices, before_id, chosen_category, control_notice,
-        versioned,
+        self, APPROVAL, EvidencePageAt, FormChoices, before_id, control_notice, versioned,
     },
     runner::TerminalLaunch,
 };
@@ -786,21 +785,35 @@ impl StoredWorkspace {
             }
         };
         definition.title = dialog.get(forms::TITLE).into();
-        definition.goal = dialog.field(forms::GOAL).value.clone();
+        definition.goal = dialog.get(forms::GOAL).into();
         definition.criteria = dialog.field(forms::CHECK).criterion_lines();
-        let previous = (definition.kind, definition.category.clone());
+        definition
+            .validate_text()
+            .map_err(|error| format!("Task text · {error}"))?;
         definition.kind = project_view::kind(dialog.get(forms::KIND));
-        definition.category =
-            chosen_category(dialog.get(forms::CATEGORY), &previous, definition.kind)?;
-        definition.lenses = lens_ui::selection(dialog)?;
+        let category = dialog.get(forms::CATEGORY);
+        definition.category = (category != forms::DEFAULT_CATEGORY).then(|| category.to_owned());
+        definition.lenses =
+            lens_ui::selection(dialog).map_err(|error| format!("Task settings · {error}"))?;
         let ready = dialog.get(APPROVAL) == "Ready";
         let model = dialog.get(forms::MODEL);
         let effort = dialog.get(forms::EFFORT);
-        if id.is_some() && model.is_empty() {
-            let [execution, ..] = self.service.defaults().map_err(|e| e.to_string())?;
-            definition.models[0] = execution;
+        let execution = definition.models[0].take();
+        let (default, pinned) = match id {
+            None => (execution, None),
+            Some(_) if model.is_empty() => {
+                let [default, ..] = self.service.defaults().map_err(|e| e.to_string())?;
+                (default, execution)
+            }
+            Some(_) => (None, execution),
+        };
+        definition.models[0] = forms::set_task_execution_model(default, pinned, model, effort)
+            .map_err(|error| format!("Task settings · {error}"))?;
+        if let Some(model) = &definition.models[0] {
+            self.service
+                .validate_model("execution", model)
+                .map_err(|error| format!("Task settings · {error}"))?;
         }
-        set_task_execution_model(&mut definition, model, effort)?;
         let selected = if let Some(id) = id {
             self.service
                 .revise(target()?, &definition, ready)
@@ -808,7 +821,8 @@ impl StoredWorkspace {
             id
         } else {
             let before = if insert {
-                before_id(dialog.get(forms::BEFORE))?
+                before_id(dialog.get(forms::BEFORE))
+                    .map_err(|error| format!("Task text · {error}"))?
             } else {
                 None
             };
@@ -1721,30 +1735,6 @@ fn defaults_preview(defaults: &[Option<ModelConfig>; 4]) -> String {
         .join("\n")
 }
 
-fn set_task_execution_model(
-    definition: &mut Definition,
-    identifier: &str,
-    effort: &str,
-) -> Result<(), String> {
-    let identifier = identifier.trim();
-    let effort = effort.trim();
-    if !identifier.is_empty() {
-        let unchanged = definition.models[0].as_ref().is_some_and(|model| {
-            model.identifier().trim() == identifier
-                && model.effort.as_deref().unwrap_or_default() == effort
-        });
-        if !unchanged {
-            definition.models[0] = ModelConfig::from_fields(identifier, effort)?;
-        }
-    } else if !effort.is_empty() {
-        let model = definition.models[0]
-            .as_mut()
-            .ok_or("Set an execution provider/model before setting effort")?;
-        model.effort = Some(effort.to_owned());
-    }
-    Ok(())
-}
-
 fn limit(text: &str) -> Result<Option<i64>, String> {
     if text.is_empty() {
         Ok(None)
@@ -1754,106 +1744,5 @@ fn limit(text: &str) -> Result<Option<i64>, String> {
             .filter(|n| *n > 0)
             .map(Some)
             .ok_or_else(|| "Limits must be positive integers or blank".into())
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_saved_form_names_the_category_or_returns_to_the_kinds_default() {
-        use domain::Kind::{Ai, Docs, Human};
-        let named = |name: &str| Some(name.to_owned());
-        // A new task: Default follows the kind, a choice is kept.
-        assert_eq!(chosen_category("Default", &(Ai, None), Docs), Ok(None));
-        assert_eq!(chosen_category("art", &(Ai, None), Ai), Ok(named("art")));
-        // Editing: the kind changes while the category is left alone, so the new kind's
-        // default applies; changing the category too keeps the choice.
-        assert_eq!(
-            chosen_category("code", &(Ai, named("code")), Docs),
-            Ok(None)
-        );
-        assert_eq!(
-            chosen_category("art", &(Ai, named("code")), Docs),
-            Ok(named("art"))
-        );
-        assert_eq!(
-            chosen_category("code", &(Ai, named("code")), Ai),
-            Ok(named("code"))
-        );
-        // Human work has no category; choosing one is refused.
-        assert_eq!(
-            chosen_category("code", &(Ai, named("code")), Human),
-            Ok(None)
-        );
-        assert_eq!(
-            chosen_category("Default", &(Ai, named("code")), Human),
-            Ok(None)
-        );
-        assert!(chosen_category("art", &(Ai, named("code")), Human).is_err());
-    }
-
-    #[test]
-    fn new_task_execution_override_keeps_other_role_defaults() {
-        let default = Some(ModelConfig {
-            provider: "codex".into(),
-            model: "default".into(),
-            effort: Some("medium".into()),
-        });
-        let mut definition = Definition {
-            title: "Dummy task".into(),
-            goal: "Exercise model selection".into(),
-            kind: domain::Kind::Ai,
-            category: None,
-            lenses: None,
-            criteria: vec!["Saved".into()],
-            models: std::array::from_fn(|_| default.clone()),
-            attempt_limit: Some(3),
-            timeout_ms: None,
-            stage_timeout_ms: None,
-        };
-        set_task_execution_model(&mut definition, "dummy/worker", "high").unwrap();
-        assert_eq!(
-            definition.models[0],
-            Some(ModelConfig {
-                provider: "dummy".into(),
-                model: "worker".into(),
-                effort: Some("high".into()),
-            })
-        );
-        assert_eq!(
-            definition.models[1..],
-            [default.clone(), default.clone(), default]
-        );
-        assert!(set_task_execution_model(&mut definition, "worker", "high").is_err());
-    }
-
-    #[test]
-    fn whitespace_execution_fields_keep_configured_default_and_trim_effort() {
-        let default = Some(ModelConfig {
-            provider: "dummy".into(),
-            model: "default".into(),
-            effort: Some("medium".into()),
-        });
-        let mut definition = Definition {
-            title: "Dummy task".into(),
-            goal: "Use configured model".into(),
-            kind: domain::Kind::Ai,
-            category: None,
-            lenses: None,
-            criteria: vec!["Saved".into()],
-            models: std::array::from_fn(|_| default.clone()),
-            attempt_limit: Some(3),
-            timeout_ms: None,
-            stage_timeout_ms: None,
-        };
-        set_task_execution_model(&mut definition, "  \t ", " \t ").unwrap();
-        assert_eq!(definition.models[0], default);
-        set_task_execution_model(&mut definition, " \t ", "  high \t").unwrap();
-        assert_eq!(
-            definition.models[0].as_ref().unwrap().effort.as_deref(),
-            Some("high")
-        );
     }
 }

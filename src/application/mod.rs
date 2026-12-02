@@ -250,15 +250,19 @@ pub struct Definition {
     pub stage_timeout_ms: Option<i64>,
 }
 impl Definition {
+    pub(crate) fn validate_text(&self) -> std::result::Result<(), &'static str> {
+        if self.title.trim().is_empty() || self.goal.trim().is_empty() {
+            return Err("Title and goal are required");
+        }
+        if self.criteria.is_empty() || self.criteria.iter().any(|s| s.trim().is_empty()) {
+            return Err("At least one nonempty acceptance criterion is required");
+        }
+        Ok(())
+    }
+
     pub fn validate(&self) -> Result<()> {
-        require(
-            !self.title.trim().is_empty() && !self.goal.trim().is_empty(),
-            "Title and goal are required",
-        )?;
-        require(
-            !self.criteria.is_empty() && self.criteria.iter().all(|s| !s.trim().is_empty()),
-            "At least one nonempty acceptance criterion is required",
-        )?;
+        self.validate_text()
+            .map_err(|message| Error::Conflict(message.into()))?;
         require(
             self.attempt_limit.is_none_or(|n| n > 0)
                 && self.timeout_ms.is_none_or(|n| n > 0)

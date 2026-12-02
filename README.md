@@ -158,6 +158,9 @@ queue. The remediator gets
 three decided turns per task since the last Run or Retry (a question does not count); then the
 task stops with "Remediation did not finish the task" and you decide.
 Forms support paste, cursor editing, `Ctrl-A` to clear, `Ctrl-S` to apply, and `Esc` to cancel.
+In task forms, `Ctrl-T` switches between task text and Task settings. In Goal and Acceptance
+criteria, the arrow keys move the cursor, `PgUp`/`PgDn` or the mouse wheel page through the text,
+and `Enter` adds a line. Enter one acceptance criterion per line. `Ctrl-A` clears the entire field.
 Insertion/move dialogs offer Earlier/Later buttons (`Alt-Up/Down`) and show neighboring IDs.
 Mouse can be disabled in Configuration; keyboard controls always remain available.
 

@@ -427,20 +427,31 @@ impl DemoWorkspace {
         insert: bool,
     ) -> Result<(), String> {
         let title = dialog.get(forms::TITLE);
-        let goal = &dialog.field(forms::GOAL).value;
-        let check = dialog.get(forms::CHECK);
-        if title.is_empty() || goal.trim().is_empty() || check.is_empty() {
-            return Err("Title, goal, and acceptance criteria are required".into());
+        let goal = dialog.get(forms::GOAL);
+        let check = dialog.field(forms::CHECK).criterion_lines().join("\n");
+        if title.is_empty() || goal.is_empty() || check.is_empty() {
+            return Err("Task text · Title, goal, and acceptance criteria are required".into());
         }
         let kind = Kind::from_label(dialog.get(forms::KIND)).unwrap_or(Kind::Ai);
         let (model, effort) = (dialog.get(forms::MODEL), dialog.get(forms::EFFORT));
-        let [mut execution, ..] = crate::presentation::Settings::default().models;
-        if !model.is_empty() {
-            execution.name = model.into();
-            execution.effort = (!effort.is_empty()).then(|| effort.into());
-        } else if !effort.is_empty() {
-            execution.effort = Some(effort.into());
-        }
+        let [default, ..] = crate::presentation::Settings::default().models;
+        // Demo identifiers are fixture names, so give them a local provider for resolution.
+        let default = crate::application::ModelConfig {
+            provider: "demo".into(),
+            model: default.name,
+            effort: default.effort,
+        };
+        let identifier = if model.is_empty() {
+            String::new()
+        } else {
+            format!("demo/{model}")
+        };
+        let selected = forms::set_task_execution_model(Some(default), None, &identifier, effort)?
+            .expect("demo has an execution default");
+        let execution = crate::presentation::Model {
+            name: selected.model,
+            effort: selected.effort,
+        };
         let id = if let Some(id) = id {
             let task = screen
                 .queue
@@ -453,7 +464,7 @@ impl DemoWorkspace {
             let mut revision = task.definition().clone();
             revision.title = title.into();
             revision.goal = goal.into();
-            revision.check = check.into();
+            revision.check = check;
             revision.kind = kind;
             revision.settings.models[0] = execution;
             revision.actor = "Human: owner".into();
@@ -475,7 +486,7 @@ impl DemoWorkspace {
             let mut task = Task::pending(id, title);
             let revision = &mut task.revisions[0];
             revision.goal = goal.into();
-            revision.check = check.into();
+            revision.check = check;
             revision.kind = kind;
             revision.settings.models[0] = execution;
             screen.queue.insert(position, task);
@@ -864,7 +875,7 @@ impl Backend for DemoWorkspace {
                 let default = &defaults.models[0];
                 let pinned = task.map(|task| &task.definition().settings.models[0]);
                 dialog.task_settings(
-                    format!("{}\n{}", crate::presentation::role_model("Default execution", Some((&default.name, default.effort.as_deref()))), forms::EXECUTION_DEFAULT_HINT),
+                    forms::execution_preview(Some((&default.name, default.effort.as_deref()))),
                     forms::execution_fields(
                         pinned.map_or("", |model| model.name.as_str()),
                         pinned.and_then(|model| model.effort.as_deref()).unwrap_or_default(),

@@ -583,15 +583,32 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
                     t.still("6 on Projects changes nothing", |s| s.contains(TABS[0].1))?;
                 crate::support::record("AFTER KEY 6", mouse, &ignored);
                 assert_tab_bar(&t, &ignored, 0);
-                t.send("?")?;
-                let help = t.screen("help names the screens", |s| s.contains("Keyboard help"))?;
-                crate::support::record("HELP", mouse, &help);
-                assert!(
-                    help.contains("0 Projects  1 Current  2 Queue  3 History  4 Config  5 About")
-                );
-                t.send("\x1b")?;
-                t.screen("help closed", |s| !s.contains("Keyboard help"))?;
             }
+            if mouse {
+                t.click_action("? Help")?;
+            } else {
+                t.send("?")?;
+            }
+            let help = t.screen("help names the screens", |s| s.contains("Keyboard help"))?;
+            crate::support::record("HELP", mouse, &help);
+            assert!(help.contains("0 Projects  1 Current  2 Queue  3 History  4 Config  5 About"));
+            if mouse {
+                for _ in 0..3 {
+                    t.click("Down")?;
+                }
+            } else {
+                t.send(&"\x1b[6~".repeat(3))?;
+            }
+            let form_help = t.screen("help names task form shortcuts", |s| {
+                s.contains("Ctrl-T switches task text/settings") && s.contains("Enter adds a line")
+            })?;
+            crate::support::record("TASK FORM HELP", mouse, &form_help);
+            if mouse {
+                t.click("Close")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            t.screen("help closed", |s| !s.contains("Keyboard help"))?;
             t.send("q")?;
             t.finish()?;
         }

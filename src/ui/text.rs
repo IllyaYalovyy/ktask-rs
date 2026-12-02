@@ -72,71 +72,58 @@ pub(super) fn tail(text: &str, width: usize) -> String {
 }
 
 pub fn wrapped(text: &str, width: usize) -> Vec<String> {
+    wrap_rows(text, width)
+        .into_iter()
+        .map(|row| row.text)
+        .collect()
+}
+
+/// Keep source character offsets so the same word wrapping also supports editor navigation.
+pub(super) fn wrap_rows(text: &str, width: usize) -> Vec<EditorRow> {
     let width = width.max(1);
     let mut rows = Vec::new();
+    let mut line_start = 0;
     for line in text.split('\n') {
-        let mut current = String::new();
+        let mut start = 0;
+        let mut start_char = 0;
         let mut current_width = 0;
-        for ch in line.chars() {
+        let mut space = None;
+        let mut line_chars = 0;
+        for (index, (byte, ch)) in line.char_indices().enumerate() {
             let ch_width = if ch.is_ascii() {
                 usize::from(!ch.is_ascii_control())
             } else {
                 Span::raw(ch.to_string()).width()
             };
-            if current_width + ch_width > width {
-                if let Some(space) = current.rfind(' ').filter(|n| *n > 0) {
-                    rows.push(current[..space].into());
-                    current = current[space + 1..].to_owned();
-                } else {
-                    rows.push(std::mem::take(&mut current));
-                }
-                current_width = Line::raw(current.as_str()).width();
+            if current_width + ch_width > width && byte > start {
+                let (end, next, next_char) = match space.take() {
+                    Some((at, offset)) if at > start => (at, at + 1, offset + 1),
+                    _ => (byte, byte, index),
+                };
+                rows.push(EditorRow {
+                    start: line_start + start_char,
+                    text: line[start..end].into(),
+                });
+                start = next;
+                start_char = next_char;
+                current_width = self::width(&line[start..byte]);
             }
-            current.push(ch);
+            if ch == ' ' {
+                space = Some((byte, index));
+            }
             current_width = if ch.is_ascii() {
                 current_width + ch_width
             } else {
-                // Non-ASCII can change the width of a preceding grapheme (ZWJ,
-                // variation selectors); ASCII appends need no full-line scan.
-                Line::raw(current.as_str()).width()
+                // A non-ASCII append can change the width of the previous grapheme.
+                self::width(&line[start..byte + ch.len_utf8()])
             };
-        }
-        rows.push(current);
-    }
-    rows
-}
-
-/// Keep the source character offsets so wrapping never changes the edited text.
-pub(super) fn editor_rows(text: &str, width: usize) -> Vec<EditorRow> {
-    let mut rows = Vec::new();
-    let mut start = 0;
-    for line in text.split('\n') {
-        let mut rest = line;
-        while !rest.is_empty() {
-            let clipped = clip(rest, width);
-            if clipped.len() == rest.len() {
-                break;
-            }
-            let (end, next) = if let Some(space) = clipped.rfind(' ').filter(|&i| i > 0) {
-                (space, space + 1)
-            } else {
-                let end = clipped
-                    .len()
-                    .max(rest.chars().next().expect("nonempty").len_utf8());
-                (end, end)
-            };
-            rows.push(EditorRow {
-                start,
-                text: rest[..end].into(),
-            });
-            start += rest[..next].chars().count();
-            rest = &rest[next..];
+            line_chars = index + 1;
         }
         rows.push(EditorRow {
-            start,
-            text: rest.into(),
+            start: line_start + start_char,
+            text: line[start..].into(),
         });
-        start += rest.chars().count() + 1;
+        line_start += line_chars + 1;
     }
     rows
 }
@@ -152,6 +139,19 @@ mod tests {
         assert_eq!(shortened("abcdef", 0), "");
         assert_eq!(clip("你好世界", 5), "你好");
         assert_eq!(tail("你好世界", 5), "世界");
+    }
+
+    #[test]
+    fn wrapping_keeps_character_offsets_across_wide_text_and_blank_lines() {
+        let rows = wrap_rows("界 a bcdefg\n\nend", 5);
+        let rows: Vec<_> = rows
+            .iter()
+            .map(|row| (row.start, row.text.as_str()))
+            .collect();
+        assert_eq!(
+            rows,
+            [(0, "界 a"), (4, "bcdef"), (9, "g"), (11, ""), (12, "end")]
+        );
     }
 
     #[test]
