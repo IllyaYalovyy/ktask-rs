@@ -36,27 +36,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ More actions ────────────────────────────────────────────────────────────────────────────────────╮
-│› [i Insert]                                                                                      │
-│  #2 [c Models]                                                                                   │
-│  #2 [b Break down]                                                                               │
-│  #2 [R Supersede]                                                                                │
-│  [/ Search]                                                                                      │
-│  [f Filter]                                                                                      │
-│  [o Import]                                                                                      │
-│  [E Export]                                                                                      │
-│  [S Stats]                                                                                       │
-│  [w Review queue]                                                                                │
-│  #2 [d Discussion]                                                                               │
-│  [l Events]                                                                                      │
-│  [? Help]                                                                                        │
-│  [q Quit]                                                                                        │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│                                                                                                  │
-│ ↑↓ or scroll · Enter choose · Esc close   1–14 of 14                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮
+│  #1   Running  Running first                                       │
+│› #2   Pending  Pending second                                      │          ╭ More actions ────╮
+│  #3   Pending  Pending third                                       │          │ Task #2          │
+│                                                                    │          │› c  Models       │
+│                                                                    │          │  b  Break down   │
+│                                                                    │          │  R  Supersede    │
+│                                                                    │          │  d  Discussion   │
+│                                                                    │          │ Queue            │
+│                                                                    │          │  i  Insert       │
+│                                                                    │          │  /  Search       │
+│                                                                    │          │  f  Filter       │
+│                                                                    │          │  o  Import       │
+│                                                                    │          │  E  Export       │
+│                                                                    │          │  w  Review queue │
+│                                                                    │          │ ktask            │
+│                                                                    │          │  S  Stats        │
+│                                                                    │          │  l  Events       │
+│                                                                    │          │  ?  Help         │
+│                                                                    │          │  q  Quit         │
+╰────────────────────────────────────────────────────────────────────╯          ╰──────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -121,19 +121,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: Pending second
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ More actions ──────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                  │
-│  #2 [B Stop after]                                                 │
-│  [i Insert]                                                        │
-│  #2 [c Models]                                                     │
-│  #2 [b Break down]                                                 │
-│  #2 [R Supersede]                                                  │
-│  [/ Search]                                                        │
-│  [f Filter]                                                        │
-│  [o Import]                                                        │
-│  [E Export]                                                        │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 16               │
-╰────────────────────────────────────────────────────────────────────╯
+╭ Queue · 2 / 3 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #1   Running  Running first                  │ │ Task #2          │
+│› #2   Pending  Pending second                 │ │› D  Mark done    │
+│  #3   Pending  Pending third                  │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+╰───────────────────────────────────────────────╯ ╰ 1–9 of 16 ───────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

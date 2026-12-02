@@ -175,6 +175,22 @@ pub fn dialog_text(screen: &str, title: &str, stop_at: Option<&str>) -> String {
         .join(" ")
 }
 
+pub fn more_position(screen: &str) -> Option<(usize, usize, usize)> {
+    let (left, top) = location(screen, "╭ More actions ").ok()?;
+    let bottom = screen
+        .lines()
+        .skip(top + 1)
+        .map(|line| line.chars().skip(left).collect::<String>())
+        .find(|line| line.starts_with('╰'))?;
+    let (first, rest) = bottom.strip_prefix("╰ ")?.split_once('–')?;
+    let (last, rest) = rest.split_once(" of ")?;
+    Some((
+        first.parse().ok()?,
+        last.parse().ok()?,
+        rest.split_whitespace().next()?.parse().ok()?,
+    ))
+}
+
 pub fn drag(t: &mut Terminal, from: (usize, usize), to: (usize, usize)) -> Result {
     let (x, y) = from;
     let (end_x, end_y) = to;
@@ -522,29 +538,53 @@ impl Terminal {
                 && (key.as_bytes()[0].is_ascii_alphabetic() || matches!(key, "/" | "?" | "+")))
                 || matches!(key, "Enter" | "Esc" | "End")
         });
-        if has_shortcut && !screen.contains(&button) && screen.contains("[F8 More]") {
+        if has_shortcut && screen.contains("[F8 More]") {
             if !screen.contains("╭ More actions ") {
+                if screen.contains(&button) {
+                    return self.click(label);
+                }
                 self.click("F8 More")?;
                 screen = self.screen("More actions opens", |s| s.contains("╭ More actions "))?;
             }
-            while !screen.contains(&button) {
-                let hint = screen.lines().find(|line| line.contains("Enter choose"));
-                let bounds = hint
-                    .and_then(|line| line.split_once('–'))
-                    .and_then(|(_, range)| range.split_once(" of "))
-                    .and_then(|(end, total)| {
-                        Some((
-                            end.parse::<usize>().ok()?,
-                            total.split_whitespace().next()?.parse::<usize>().ok()?,
-                        ))
+            let (col, top) = location(&screen, "╭ More actions ")?;
+            let (key, name) = label.split_once(' ').unwrap();
+            let key = match key {
+                "Enter" => "Space",
+                "Esc" if name == "Clear" => "Del",
+                "Esc" => "←",
+                _ => key,
+            };
+            loop {
+                let row = screen
+                    .lines()
+                    .enumerate()
+                    .skip(top + 1)
+                    .take_while(|(_, line)| line.chars().nth(col) == Some('│'))
+                    .find_map(|(row, line)| {
+                        let line = line.chars().skip(col + 3).collect::<String>();
+                        let (entry, _) = line.split_once('│')?;
+                        let (shortcut, text) = entry.trim().split_once(' ')?;
+                        (shortcut == key && text.trim() == name).then_some(row)
                     });
-                if !bounds.is_some_and(|(end, total)| end < total) {
+                if let Some(row) = row {
+                    return self.send(&format!(
+                        "\x1b[<0;{};{}M\x1b[<0;{};{}m",
+                        col + 2,
+                        row + 1,
+                        col + 2,
+                        row + 1
+                    ));
+                }
+                let position = more_position(&screen);
+                let Some((_, last, total)) = position else {
+                    return Err(format!("action {label:?} missing:\n{screen}").into());
+                };
+                if last == total {
                     return Err(format!("action {label:?} missing:\n{screen}").into());
                 }
-                self.wheel(true, 1, 7)?;
+                self.wheel(true, (col + 1) as u16, (top + 1) as u16)?;
                 screen = self.screen("More actions scrolls", |s| {
-                    s.contains("╭ More actions ")
-                        && s.lines().find(|line| line.contains("Enter choose")) != hint
+                    more_position(s).is_some_and(|next| Some(next) != position)
                 })?;
             }
         }

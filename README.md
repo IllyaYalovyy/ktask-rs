@@ -58,8 +58,9 @@ Click tabs, rows, buttons, and form fields; use the wheel to scroll. `0`–`5` o
 switches screens (`0` is **Projects**); `j/k`, arrows, `PgUp/PgDn`, and `Home/End`
 navigate. The action line shows the applicable commands that fit, starting with the selected
 item's most useful actions and then the screen's actions. **F8 More** appears when commands
-remain. Click it or press `F8` to see those commands, then use the arrows and Enter to choose.
-You can use a command’s shortcut directly from the screen. `?` shows shortcuts.
+remain. Click it or press `F8` to open a popup grouped by task, screen, and ktask actions.
+Choose a command with its displayed shortcut, the arrows and Enter, or a click. Esc and
+`F8` close the popup. You can also use shortcuts directly from the screen. `?` shows shortcuts.
 
 **Current Task** leads with the situation: one line says what is happening and which action it
 calls for, and the action bar lists that action first. An open question from the worker gets its

@@ -283,7 +283,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
  Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
  Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
- Click a project│F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+ Click a project│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │
 ╭ Projects · 1 /│Drag body text to select; click Copy or press F6 for OSC 52.                │───────────────╮
 │› * alpha-app M│Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
 │    beta-lib  I│F2 selects a text pane; F2 again moves to the next pane.                    │--------------/│
@@ -345,7 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
  Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
  Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
- Click a project│F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+ Click a project│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │
 ╭ Projects · 1 /│Drag body text to select; click Copy or press F6 for OSC 52.                │───────────────╮
 │› * alpha-app M│Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
 │    beta-lib  I│F2 selects a text pane; F2 again moves to the next pane.                    │--------------/│
@@ -614,7 +614,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
 │Tab / Shift-Tab: next / previous screen                             │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
-│F8 opens More actions; arrows choose, Enter applies, Esc closes.    │
+│F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
 │Ctrl-Shift-C copies selection when terminal reports modifiers.      │
 │F2 selects a text pane; F2 again moves to the next pane.            │

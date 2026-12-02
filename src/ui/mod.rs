@@ -76,6 +76,14 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         Constraint::Length(2),
     ])
     .areas(area);
+    if app.action_bar.width != actions.width {
+        app.screen.action_menu = None;
+    }
+    let menu_area = app
+        .screen
+        .action_menu
+        .as_mut()
+        .map(|menu| menu.layout(body));
     let context = if app.hub.stored() {
         projects::summary(app)
     } else {
@@ -156,8 +164,14 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     );
     match app.view {
         View::Current => current::draw(frame, app, toolbar, body),
-        View::Queue | View::History => catalog::draw(frame, app, toolbar, body),
-        View::Config => configuration::draw(frame, app, toolbar, body),
+        View::Queue | View::History => catalog::draw(frame, app, toolbar, body, menu_area),
+        View::Config => {
+            let mut settings = body;
+            if let Some(menu) = menu_area {
+                settings.width = menu.x - body.x;
+            }
+            configuration::draw(frame, app, toolbar, settings);
+        }
         View::About => draw_information(frame, app, toolbar, body),
         View::Projects => projects::draw(frame, app, toolbar, body),
     }
@@ -179,7 +193,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     );
     if app.action_menu.is_some() {
         app.selection.finish_frame(frame.buffer_mut());
-        actions::draw_menu(frame, app, body);
+        actions::draw_menu(frame, app);
         return;
     }
     if app.search_before.is_some() {

@@ -1,0 +1,285 @@
+@@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ #2 Failed current
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D
+╭ Workflow ───────────────────────────────────────[╭ More actions ───╮
+│Validate · Next: Owner · Attempt 1                │ Task #2         │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify │› D  Mark done   │
+│→ ✗ Validate <t> → ○ Commit → ○ Push              │  B  Stop after  │
+│Failed check with review finding                  │  T  Restart     │
+│Budget 1 of 3 used                                │  c  Models      │
+╰──────────────────────────────────────────────────│  e  Edit        │
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ───│  u  Readiness   │
+│• Failed check with review       ││Goal: Persist a│  d  Discussion  │
+│  finding                        ││Proof: Survives│ Current         │
+│• Current task attempt recorded  ││               │  a  Add         │
+│• #2 created: Failed current     ││               │  i  Investigate │
+╰─────────────────────────────────╯╰───────────────╰ 1–9 of 14 ──────╯
+#2 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #2   Failed   Failed current                 │ │ Task #3          │
+│› #3   Pending  Queued next task               │ │› D  Mark done    │
+│                                               │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Current #2       │
+│                                               │ │  r  Retry        │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+╰───────────────────────────────────────────────╯ ╰ 1–8 of 17 ───────╯
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS SCROLLED · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #2   Failed   Failed current                 │ │  i  Insert       │
+│› #3   Pending  Queued next task               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+│                                               │ │  o  Import       │
+│                                               │ │  E  Export       │
+│                                               │ │  w  Review queue │
+│                                               │ │ ktask            │
+│                                               │ │  S  Stats        │
+│                                               │ │  l  Events       │
+│                                               │ │  ?  Help         │
+│                                               │ │› q  Quit         │
+╰───────────────────────────────────────────────╯ ╰ 8–17 of 17 ──────╯
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY MORE ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 ────────────────────────────────╮ ╭ More actions ──╮
+│› #1   Done     Failed current                   │ │ Task #1        │
+│                                                 │ │› F  Failures   │
+│                                                 │ │  d  Discussion │
+│                                                 │ │ History        │
+│                                                 │ │  f  Filter     │
+│                                                 │ │  E  Export     │
+│                                                 │ │ ktask          │
+│                                                 │ │  S  Stats      │
+│                                                 │ │  l  Events     │
+│                                                 │ │  ?  Help       │
+│                                                 │ │  q  Quit       │
+╰─────────────────────────────────────────────────╯ ╰────────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY MORE ACTIONS WITH CLEAR · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: Failed] [Enter Details] [g Path]
+╭ History · 1 / 1 ──────────────────────────────╮ ╭ More actions ────╮
+│› #1   Done     Failed current                 │ │ Task #1          │
+│                                               │ │› F    Failures   │
+│                                               │ │  d    Discussion │
+│                                               │ │ History          │
+│                                               │ │  f    Filter     │
+│                                               │ │  Del  Clear      │
+│                                               │ │  E    Export     │
+│                                               │ │ ktask            │
+│                                               │ │  S    Stats      │
+│                                               │ │  l    Events     │
+│                                               │ │  ?    Help       │
+╰───────────────────────────────────────────────╯ ╰ 1–8 of 9 ────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CONFIG MORE ACTIONS · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ──────────────────────╮╭ More actions ───────╮
+│› Mouse: Enabled                             ││ Config              │
+│  Planner approval: Automatic                ││› u  User defaults   │
+│  Agent network: On                          ││  f  Profiles        │
+│  Check before task: On                      ││  w  Work categories │
+│  Delivery: Direct push · remote or base bra…││  L  Review lenses   │
+│  Storage: task output · 30 days retention   ││  c  Checks          │
+│  Project checks: 0 enabled of 0             ││  g  Git delivery    │
+│  Project profile: None                      ││  k  Storage         │
+│Mouse                                        ││  R  Limits          │
+│Enabled                                      ││  b  Build cache     │
+│                                             ││  i  Report limits   │
+╰─────────────────────────────────────────────╯╰ 1–10 of 15 ─────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS SCROLLED · 70x22 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #2   Failed   Failed current                 │ │› c  Models       │
+│› #3   Pending  Queued next task               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Current #2       │
+│                                               │ │  r  Retry        │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+│                                               │ │  o  Import       │
+╰───────────────────────────────────────────────╯ ╰ 3–11 of 17 ──────╯
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT MORE ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ #2 Failed current
+ Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Validate · Next: Owner · Attempt 1                                                                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
+│→ ○ Push                                                                                          │
+│Failed check with review finding                                                ╭ More actions ───╮
+│Budget 1 of 3 used                                                              │ Task #2         │
+╰────────────────────────────────────────────────────────────────────────────────│› T  Restart     │
+╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ──────────────────│  c  Models      │
+│• Failed check with review finding              ││Goal: Persist a real task     │  e  Edit        │
+│• Current task attempt recorded                 ││Proof: Survives restart       │  u  Readiness   │
+│• #2 created: Failed current                    ││                              │  d  Discussion  │
+│                                                ││                              │ Current         │
+│                                                ││                              │  a  Add         │
+│                                                ││                              │  i  Investigate │
+│                                                ││                              │  f  Fix         │
+│                                                ││                              │ ktask           │
+│                                                ││                              │  S  Stats       │
+│                                                ││                              │  l  Events      │
+│                                                ││                              │  ?  Help        │
+│                                                ││                              │  q  Quit        │
+╰────────────────────────────────────────────────╯╰──────────────────────────────╰─────────────────╯
+#2 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
+│  #2   Failed   Failed current                                      │          ╭ More actions ────╮
+│› #3   Pending  Queued next task                                    │          │ Task #3          │
+│                                                                    │          │› B  Stop after   │
+│                                                                    │          │  c  Models       │
+│                                                                    │          │  b  Break down   │
+│                                                                    │          │  R  Supersede    │
+│                                                                    │          │  d  Discussion   │
+│                                                                    │          │ Queue            │
+│                                                                    │          │  i  Insert       │
+│                                                                    │          │  /  Search       │
+│                                                                    │          │  f  Filter       │
+│                                                                    │          │  o  Import       │
+│                                                                    │          │  E  Export       │
+│                                                                    │          │  w  Review queue │
+│                                                                    │          │ ktask            │
+│                                                                    │          │  S  Stats        │
+│                                                                    │          │  l  Events       │
+│                                                                    │          │  ?  Help         │
+│                                                                    │          │  q  Quit         │
+╰────────────────────────────────────────────────────────────────────╯          ╰──────────────────╯
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #2 [r Retry] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY MORE ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
+│› #1   Done     Failed current <date> 1 <t> ? tkn              ││Failed current                   │
+│                                                               ││#1 · Marked done · AI · finished │
+│                                                               ││<date>                           │
+│                                                               ││                                 │
+│                                                               ││Goal: Persist a real task        │
+│                                                               ││                                 │
+│                                                               ││Check: Survives restart          │
+│                                                               ││                                 │
+│                                                               │╰─────────────────────────────────╯
+│                                                               │                 ╭ More actions ──╮
+│                                                               │                 │ Task #1        │
+│                                                               │                 │› d  Discussion │
+│                                                               │                 │ History        │
+│                                                               │                 │  E  Export     │
+│                                                               │                 │ ktask          │
+│                                                               │                 │  S  Stats      │
+│                                                               │                 │  l  Events     │
+│                                                               │                 │  ?  Help       │
+│                                                               │                 │  q  Quit       │
+╰───────────────────────────────────────────────────────────────╯                 ╰────────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CONFIG MORE ACTIONS · 100x30 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #2 · Failed   |   Queue 2 · History 1
+ Queue · Next #3: Queued next task
+ This project   Defaults for new projects   Shared instance
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
+╭ Config · This project ────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                           │
+│  Planner approval: Automatic                                              │
+│  Agent network: On                                                        │
+│  Check before task: On                                                    │╭ More actions ───────╮
+│  Delivery: Direct push · remote or base branch not set                    ││ Config              │
+│  Storage: task output · 30 days retention                                 ││› w  Work categories │
+│  Project checks: 0 enabled of 0                                           ││  L  Review lenses   │
+│  Project profile: None                                                    ││  c  Checks          │
+│  Default review lenses: None                                              ││  g  Git delivery    │
+│  Planning model: claude/opus / high [user defaults]                       ││  k  Storage         │
+│  Execution model: claude/sonnet / high [user defaults]                    ││  R  Limits          │
+│  Review model: claude/opus / high [user defaults]                         ││  b  Build cache     │
+│  Validation model: claude/sonnet / high [user defaults]                   ││  i  Report limits   │
+│  Remediation model: claude/fable / high [user defaults]                   ││  E  Export settings │
+│  Operator model: claude/fable / high [remediation model]                  ││  o  Import settings │
+│  Work categories: 0 project overrides · 0 user · 3 built-in               ││ ktask               │
+│Mouse                                                                      ││  l  Events          │
+│Enabled                                                                    ││  ?  Help            │
+│                                                                           ││  q  Quit            │
+╰───────────────────────────────────────────────────────────────────────────╯╰─────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

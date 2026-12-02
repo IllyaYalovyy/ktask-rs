@@ -7753,6 +7753,163 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
 }
 
 #[test]
+fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
+    const MENU: &str = "╭ More actions ";
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let open_more = |t: &mut Terminal| {
+                if mouse {
+                    t.click("F8 More")
+                } else {
+                    t.send("\x1b[19~")
+                }
+            };
+            let (history, _) = failed_task(root)?;
+            let mut writer = service(root)?;
+            let closed = target(&mut writer, history)?;
+            writer.mark_done(closed, "Reviewed for History")?;
+            failed_task(root)?;
+            let mut queued = runnable("Queued next task");
+            queued.models[0].as_mut().unwrap().model = "queued-model".into();
+            writer.create(&[queued], None, true)?;
+
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("Current task ready", |s| s.contains("Current #2 · Failed"))?;
+            open_more(&mut t)?;
+            let current = t.screen("Current overflow", |s| s.contains(MENU))?;
+            assert!(current.contains("#2 Failed current"), "{current}");
+            assert!(cols == 70 || support::more_position(&current).is_none());
+            support::record("CURRENT MORE ACTIONS", mouse, &current);
+            t.send("\x1b[19~")?;
+            t.screen("F8 closes More", |s| !s.contains(MENU))?;
+
+            tab(&mut t, mouse, "2 Queue")?;
+            t.screen("Queue opens", on_queue)?;
+            if mouse {
+                t.click_after("╭ Queue ·", "Queued next task")?;
+            } else {
+                t.send("\x1b[B")?;
+            }
+            t.screen("Queue selects the next task", |s| s.contains("› #3 "))?;
+            open_more(&mut t)?;
+            let queue = t.screen("Queue overflow", |s| s.contains(MENU))?;
+            assert!(
+                queue.contains("› #3 ") && queue.contains("Queued next task"),
+                "{queue}"
+            );
+            let popup = support::dialog_text(&queue, "More actions", None);
+            assert_eq!(popup.matches("#3").count(), 1, "{queue}");
+            assert!(
+                popup.contains("Task #3") && popup.contains("Queue"),
+                "{queue}"
+            );
+            assert_eq!(popup.contains("ktask"), cols == 100, "{queue}");
+            let position = support::more_position(&queue);
+            assert_eq!(position.is_some(), cols == 70, "{queue}");
+            support::record("QUEUE MORE ACTIONS", mouse, &queue);
+
+            if mouse {
+                if let Some((first, _, _)) = position {
+                    let (left, top) = location(&queue, MENU)?;
+                    t.wheel(true, (left + 2) as u16, (top + 1) as u16)?;
+                    let scrolled = t.screen("wheel advances the overflow", |s| {
+                        support::more_position(s).is_some_and(|(next, _, _)| next > first)
+                    })?;
+                    support::record("QUEUE MORE ACTIONS SCROLLED", mouse, &scrolled);
+                }
+                t.click_action("? Help")?;
+            } else {
+                t.send("e")?;
+                t.still("a shortcut from the bar leaves the popup alone", |s| {
+                    s == queue
+                })?;
+                t.send("\x1b[F")?;
+                let end = t.screen("End selects Quit", |s| s.contains("│› q"))?;
+                if cols == 70 {
+                    let (first, last, total) = support::more_position(&end).unwrap();
+                    assert!(first > 1 && last == total, "{end}");
+                    support::record("QUEUE MORE ACTIONS SCROLLED", mouse, &end);
+                }
+                t.send("\x1b[A")?;
+                t.screen("Up selects Help", |s| s.contains("│› ?"))?;
+                t.send("\r")?;
+            }
+            t.screen("More opens Help", |s| {
+                s.contains("Keyboard help") && !s.contains(MENU)
+            })?;
+            t.send("\x1b")?;
+            t.screen("Help closes", |s| !s.contains("Keyboard help"))?;
+            if !mouse {
+                open_more(&mut t)?;
+                t.screen("Queue More reopens", |s| s.contains(MENU))?;
+                if cols == 70 {
+                    t.send("\x1b[F")?;
+                    let end = t.screen("Queue More scrolls to the last action", |s| {
+                        s.contains("│› q")
+                    })?;
+                    assert!(!support::dialog_text(&end, "More actions", None).contains("Models"));
+                }
+                t.send("c")?;
+                t.screen("Models shortcut chooses the selected task", |s| {
+                    s.contains("Task models and limits")
+                        && s.contains("codex/queued-model")
+                        && !s.contains(MENU)
+                })?;
+                t.send("\x1b")?;
+                t.screen("Models closes", |s| !s.contains("Task models and limits"))?;
+            }
+
+            tab(&mut t, mouse, "3 History")?;
+            t.screen("History opens", on_history)?;
+            open_more(&mut t)?;
+            let history = t.screen("History overflow", |s| s.contains(MENU))?;
+            assert!(
+                history.contains("› #1 ") && history.contains("Failed current"),
+                "{history}"
+            );
+            assert!(cols == 70 || support::more_position(&history).is_none());
+            support::record("HISTORY MORE ACTIONS", mouse, &history);
+            t.send("\x1b")?;
+            t.screen("Escape closes More", |s| !s.contains(MENU) && on_history(s))?;
+            if cols == 70 && !mouse {
+                t.send("/Failed\r")?;
+                t.screen("History search applied", |s| {
+                    s.contains("[/ Search: Failed]") && !s.contains("Apply search")
+                })?;
+                open_more(&mut t)?;
+                let filtered = t.screen("Filtered History overflow", |s| s.contains(MENU))?;
+                assert!(
+                    support::dialog_text(&filtered, "More actions", None).contains("Del  Clear")
+                );
+                support::record("HISTORY MORE ACTIONS WITH CLEAR", mouse, &filtered);
+                t.send("\x1b[3~")?;
+                t.screen("Delete clears the History search", |s| {
+                    s.contains("[/ Search: type to find]") && !s.contains(MENU)
+                })?;
+            }
+
+            tab(&mut t, mouse, "4 Config")?;
+            t.screen("Settings open", |s| s.contains("╭ Config ·"))?;
+            open_more(&mut t)?;
+            let settings = t.screen("Settings overflow", |s| s.contains(MENU))?;
+            assert!(cols == 70 || support::more_position(&settings).is_none());
+            assert!(support::dialog_text(&settings, "More actions", None).contains("Storage"));
+            support::record("CONFIG MORE ACTIONS", mouse, &settings);
+            control(&mut t, mouse, "k Storage")?;
+            t.screen("k selects Storage rather than moving the highlight", |s| {
+                s.contains("╭ Storage retention") && !s.contains(MENU)
+            })?;
+            t.send("\x1b")?;
+            t.screen("Storage closes", |s| !s.contains("╭ Storage retention"))?;
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_sizes() -> Result {
     for (cols, rows) in [(100, 30), (70, 22)] {
         let scratch = support::sandbox()?;
@@ -7779,7 +7936,10 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
         })?;
         crate::support::record("RUNNING PENDING QUEUE MENU", true, &menu);
         let popup = support::dialog_text(&menu, "More actions", None);
-        assert!(!popup.contains("[e Edit]"), "{menu}");
+        assert!(
+            !popup.contains("Edit") && !popup.contains("Clear"),
+            "{menu}"
+        );
         assert!(!menu.contains("[r Run]") && !menu.contains("[Esc Clear]"));
         let second = target(&mut writer, ids[0])?;
         writer.cancel(second, "Removed while the menu was open")?;

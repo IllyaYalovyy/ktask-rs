@@ -1,7 +1,5 @@
 //! The main action bar and its overflow menu share the same eligible commands.
-use super::{
-    ACCENT, BG, MUTED, PANEL, TEXT, current, panel, run_label, stop_after_label, text::width,
-};
+use super::{ACCENT, BG, PANEL, TEXT, current, panel, run_label, stop_after_label, text::width};
 use crate::{
     app::{Action, App, EvidenceSection as Section, View as ScreenView},
     application::situation::Situation,
@@ -9,10 +7,10 @@ use crate::{
 };
 use ratatui::{
     Frame,
-    crossterm::event::KeyCode,
-    layout::{Constraint, Layout, Rect},
+    crossterm::event::{KeyCode, KeyEvent, KeyModifiers},
+    layout::Rect,
     style::Style,
-    widgets::{Clear, List, ListItem, ListState, Paragraph},
+    widgets::{Clear, List, ListItem, Paragraph},
 };
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -305,9 +303,6 @@ fn bar(app: &App, columns: u16) -> Bar {
 }
 
 pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
-    if app.action_bar.width != area.width {
-        app.screen.action_menu = None;
-    }
     app.screen.action_bar = area;
     let mut tasks = Vec::new();
     let mut x = area.x;
@@ -343,22 +338,112 @@ fn selected_project(app: &App) -> Option<i64> {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum MenuGroup {
+    Selected(usize),
+    Current(usize),
+    Screen,
+    Ktask,
+}
+
+enum MenuRow {
+    Heading(String),
+    Entry {
+        action: Action,
+        shortcut: KeyCode,
+        key_label: &'static str,
+        label: &'static str,
+    },
+}
+
+impl MenuRow {
+    fn entry(control: Control) -> Self {
+        let (key, label) = control.label.split_once(' ').expect("command has a key");
+        // Enter and Esc belong to the popup itself. Use alternate keys for
+        // commands that advertise them on the action bar.
+        let (key_label, shortcut) = match key {
+            "Enter" => ("Space", KeyCode::Char(' ')),
+            "Esc" if control.action == Action::Clear => ("Del", KeyCode::Delete),
+            "Esc" => ("←", KeyCode::Left),
+            "End" => (key, KeyCode::End),
+            _ => (key, KeyCode::Char(key.chars().next().expect("shortcut"))),
+        };
+        Self::Entry {
+            action: control.action,
+            shortcut,
+            key_label,
+            label,
+        }
+    }
+
+    fn action(&self) -> Option<Action> {
+        match *self {
+            Self::Entry { action, .. } => Some(action),
+            Self::Heading(_) => None,
+        }
+    }
+}
+
+fn menu_rows(app: &App, controls: &[Control]) -> Vec<MenuRow> {
+    let selected = app.selected_task().map(|task| task.id);
+    let group = |control: &Control| match control.task {
+        Some(id) if Some(id) == selected => MenuGroup::Selected(id),
+        Some(id) => MenuGroup::Current(id),
+        None => match control.action {
+            Action::Stats | Action::Events | Action::Help | Action::Quit => MenuGroup::Ktask,
+            _ => MenuGroup::Screen,
+        },
+    };
+    let mut grouped = controls.to_vec();
+    grouped.sort_by_key(group);
+    let mut rows = Vec::new();
+    for section in grouped.chunk_by(|a, b| group(a) == group(b)) {
+        let heading = match group(&section[0]) {
+            MenuGroup::Selected(id) => format!("Task #{id}"),
+            MenuGroup::Current(id) => format!("Current #{id}"),
+            MenuGroup::Screen => app.view.label().into(),
+            MenuGroup::Ktask => "ktask".into(),
+        };
+        rows.push(MenuRow::Heading(heading));
+        rows.extend(section.iter().copied().map(MenuRow::entry));
+    }
+    rows
+}
+
 pub(crate) struct ActionMenu {
     controls: Vec<Control>,
     selected_project: Option<i64>,
-    list: ListState,
-    page: usize,
+    rows: Vec<MenuRow>,
+    selected: usize,
+    offset: usize,
+    key_column: usize,
+    pub area: Rect,
     pub pressed: Option<Action>,
 }
 
 impl ActionMenu {
     pub fn open(app: &App) -> Option<Self> {
         let controls = bar(app, app.action_bar.width).overflow;
-        (!controls.is_empty()).then_some(Self {
+        if controls.is_empty() {
+            return None;
+        }
+        let rows = menu_rows(app, &controls);
+        let key_column = rows
+            .iter()
+            .filter_map(|row| match row {
+                MenuRow::Entry { key_label, .. } => Some(width(key_label)),
+                MenuRow::Heading(_) => None,
+            })
+            .max()
+            .unwrap_or(1);
+        Some(Self {
             controls,
             selected_project: selected_project(app),
-            list: ListState::default().with_selected(Some(0)),
-            page: 1,
+            rows,
+            selected: 1,
+            offset: 0,
+            key_column,
+            area: Rect::default(),
             pressed: None,
         })
     }
@@ -368,83 +453,145 @@ impl ActionMenu {
             && self.controls == bar(app, app.action_bar.width).overflow
     }
 
-    pub fn navigate(&mut self, delta: isize) {
-        let position = self
-            .list
-            .selected()
+    pub fn layout(&mut self, body: Rect) -> Rect {
+        let cols = self
+            .rows
+            .iter()
+            .map(|row| match row {
+                MenuRow::Heading(title) => width(title) + 2,
+                MenuRow::Entry { label, .. } => self.key_column + width(label) + 5,
+            })
+            .max()
             .unwrap_or(0)
-            .saturating_add_signed(delta)
-            .min(self.controls.len().saturating_sub(1));
-        self.list.select(Some(position));
+            .max(width(" More actions "));
+        let cols = (cols as u16 + 2).min(body.width);
+        // A large terminal can lend a long popup the right side of the toolbar
+        // and status lines. Smaller terminals keep the menu inside the body.
+        let extra = if body.width >= 100 && body.height >= 21 {
+            4
+        } else {
+            0
+        };
+        let height = (self.rows.len() as u16 + 2).min(body.height + extra);
+        self.area = Rect::new(body.right() - cols, body.bottom() - height, cols, height);
+        self.area
+    }
+
+    fn page(&self) -> usize {
+        usize::from(self.area.height.saturating_sub(2)).max(1)
+    }
+
+    fn select_from(&mut self, row: usize, forward: bool) {
+        // The first row is a heading. The next and last rows are always entries.
+        let last = self.rows.len() - 1;
+        let row = row.clamp(1, last);
+        self.selected = if forward {
+            (row..=last).find(|&i| self.rows[i].action().is_some())
+        } else {
+            (1..=row).rev().find(|&i| self.rows[i].action().is_some())
+        }
+        .expect("menu has an entry in this direction");
     }
 
     pub fn scroll(&mut self, delta: isize) {
-        let offset = self.list.offset();
-        let next = offset
+        let page = self.page();
+        self.offset = self
+            .offset
             .saturating_add_signed(delta)
-            .min(self.controls.len().saturating_sub(self.page));
-        let position = self.list.selected().unwrap_or(offset);
-        self.list.select(Some(
-            position.clamp(next, next + self.page.saturating_sub(1)),
-        ));
-        *self.list.offset_mut() = next;
+            .min(self.rows.len().saturating_sub(page));
+        if self.selected < self.offset {
+            self.select_from(self.offset, true);
+        } else if self.selected >= self.offset + page {
+            self.select_from(self.offset + page - 1, false);
+        }
     }
 
-    pub fn key(&mut self, key: KeyCode) -> Option<Action> {
-        match key {
-            KeyCode::Down | KeyCode::Char('j') => self.navigate(1),
-            KeyCode::Up | KeyCode::Char('k') => self.navigate(-1),
-            KeyCode::PageDown => self.navigate(self.page as isize),
-            KeyCode::PageUp => self.navigate(-(self.page as isize)),
-            KeyCode::Home => self.navigate(isize::MIN),
-            KeyCode::End => self.navigate(isize::MAX),
-            KeyCode::Enter => return self.list.selected().map(|i| self.controls[i].action),
+    pub fn key(&mut self, key: KeyEvent) -> Option<Action> {
+        if !KeyModifiers::SHIFT.contains(key.modifiers) {
+            return None;
+        }
+        match key.code {
             KeyCode::Esc | KeyCode::F(8) => return Some(Action::Cancel),
+            KeyCode::Enter => return self.rows[self.selected].action(),
             _ => {}
         }
+        for row in &self.rows {
+            if let MenuRow::Entry {
+                shortcut, action, ..
+            } = *row
+                && shortcut == key.code
+            {
+                return Some(action);
+            }
+        }
+        let delta = match key.code {
+            KeyCode::Down => 1,
+            KeyCode::Up => -1,
+            KeyCode::PageDown => self.page() as isize,
+            KeyCode::PageUp => -(self.page() as isize),
+            KeyCode::Home => isize::MIN,
+            KeyCode::End => isize::MAX,
+            _ => return None,
+        };
+        self.select_from(self.selected.saturating_add_signed(delta), delta > 0);
         None
     }
 }
 
-pub fn draw_menu(frame: &mut Frame, app: &mut App, area: Rect) {
+pub fn draw_menu(frame: &mut Frame, app: &mut App) {
     // The action bar remains visible. The popup owns input until closed.
     app.hits
         .retain(|(_, action)| *action == Action::MoreActions);
-    app.hits.insert(0, (frame.area(), Action::Cancel));
-    let menu = app.screen.action_menu.as_mut().expect("menu is open");
-    frame.render_widget(Clear, area);
-    let block = panel(" More actions ");
-    let inner = block.inner(area);
-    frame.render_widget(block, area);
-    let [list, hint] = Layout::vertical([Constraint::Min(0), Constraint::Length(1)]).areas(inner);
-    menu.page = list.height as usize;
-    let entries = menu
-        .controls
-        .iter()
-        .map(|control| ListItem::new(control.text()));
-    frame.render_stateful_widget(
-        List::new(entries)
-            .style(Style::new().fg(TEXT).bg(PANEL))
-            .highlight_symbol("› ")
-            .highlight_style(Style::new().fg(BG).bg(ACCENT).bold()),
-        list,
-        &mut menu.list,
-    );
-    let end = (menu.list.offset() + menu.page).min(menu.controls.len());
-    for (row, control) in menu.controls[menu.list.offset()..end].iter().enumerate() {
-        app.screen.hits.push((
-            Rect::new(list.x, list.y + row as u16, list.width, 1),
-            control.action,
-        ));
+    let screen = &mut app.screen;
+    let menu = screen.action_menu.as_mut().expect("menu is open");
+    let page = menu.page();
+    menu.offset = menu
+        .offset
+        .min(menu.selected)
+        .max((menu.selected + 1).saturating_sub(page));
+    menu.offset = menu.offset.min(menu.rows.len().saturating_sub(page));
+    let end = (menu.offset + page).min(menu.rows.len());
+    let mut block = panel(" More actions ");
+    if page < menu.rows.len() {
+        let count_entries = |rows: &[MenuRow]| rows.iter().filter_map(MenuRow::action).count();
+        let first = count_entries(&menu.rows[..menu.offset]) + 1;
+        let last = count_entries(&menu.rows[..end]);
+        block = block.title_bottom(format!(" {first}–{last} of {} ", menu.controls.len()));
     }
+    frame.render_widget(Clear, menu.area);
+    let list = block.inner(menu.area);
+    frame.render_widget(block, menu.area);
+    let items = menu.rows[menu.offset..end]
+        .iter()
+        .enumerate()
+        .map(|(index, row)| match *row {
+            MenuRow::Heading(ref title) => {
+                ListItem::new(format!(" {title}")).style(Style::new().fg(ACCENT).bold())
+            }
+            MenuRow::Entry {
+                action,
+                key_label,
+                label,
+                ..
+            } => {
+                screen.hits.push((
+                    Rect::new(list.x, list.y + index as u16, list.width, 1),
+                    action,
+                ));
+                let selected = index + menu.offset == menu.selected;
+                let cursor = if selected { "› " } else { "  " };
+                let mut item = ListItem::new(format!(
+                    "{cursor}{key_label:<column$}  {label}",
+                    column = menu.key_column
+                ));
+                if selected {
+                    item = item.style(Style::new().fg(BG).bg(ACCENT).bold());
+                }
+                item
+            }
+        });
     frame.render_widget(
-        Paragraph::new(format!(
-            " ↑↓ or scroll · Enter choose · Esc close   {}–{} of {}",
-            menu.list.offset() + 1,
-            end,
-            menu.controls.len()
-        ))
-        .style(Style::new().fg(MUTED).bg(PANEL)),
-        hint,
+        List::new(items).style(Style::new().fg(TEXT).bg(PANEL)),
+        list,
     );
 }

@@ -187,7 +187,13 @@ fn details(app: &App, task: &Task) -> String {
     )
 }
 
-pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
+pub(super) fn draw(
+    frame: &mut Frame,
+    app: &mut App,
+    toolbar: Rect,
+    area: Rect,
+    menu: Option<Rect>,
+) {
     app.reconcile();
     let visible = app.visible();
     let catalog = app.catalog();
@@ -248,7 +254,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         View::Queue => area.width < QUEUE_SPLIT_MIN_WIDTH,
         _ => area.width < 90,
     };
-    let [list, detail] = if compact {
+    let [mut list, mut detail] = if compact {
         [area, Rect::default()]
     } else {
         let list_share = if app.view == View::History { 65 } else { 70 };
@@ -258,6 +264,12 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         ])
         .areas(area)
     };
+    if let Some(menu) = menu {
+        list.width = list.width.min((menu.x - list.x).saturating_sub(1));
+        if menu.x < detail.right() {
+            detail.height = detail.height.min(menu.y.saturating_sub(detail.y));
+        }
+    }
     let position = visible
         .iter()
         .position(|id| Some(*id) == app.catalog().selected);
@@ -281,7 +293,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         .saturating_sub(id_width + status_width + 3 + QUEUE_TITLE_MIN_WIDTH + 1)
         .min(row_width / 4);
     let columns = match app.view {
-        View::History => app.backend.history_columns(),
+        // Keep the History title readable beside the popup at the minimum size.
+        View::History if !compact || menu.is_none() => app.backend.history_columns(),
         View::Queue if !compact && model_width >= 12 => MODEL,
         _ => &[],
     };
@@ -322,8 +335,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
                 status: task.status(),
                 title: tagged(task),
                 cells: match app.view {
-                    View::History => app.backend.history_cells(task),
                     _ if columns.is_empty() => Vec::new(),
+                    View::History => app.backend.history_cells(task),
                     _ => vec![shortened(
                         &model_summary(&task.definition().settings),
                         model_width,
@@ -365,7 +378,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
             ));
         }
     }
-    if compact {
+    if detail.height <= 2 {
         return;
     }
     let text = app

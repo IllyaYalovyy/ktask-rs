@@ -15416,8 +15416,8 @@ fn queue_leads_with_details_for_ai_waiting_behind_a_human_task() -> Result {
             press(&mut t, mouse, "F8 More", "\x1b[19~")?;
             let menu = t.screen("AI work's More actions", |s| s.contains("╭ More actions "))?;
             let popup = support::dialog_text(&menu, "More actions", None);
-            assert!(!popup.contains("[Enter Details]"), "{menu}");
-            assert_eq!(popup.contains("#2 [D Mark done]"), cols == 70, "{menu}");
+            assert!(!popup.contains("Details"), "{menu}");
+            assert_eq!(popup.contains("Mark done"), cols == 70, "{menu}");
             crate::support::record("AI COMPLETION IN MENU", mouse, &menu);
             t.send("\x1b")?;
             t.screen("More actions closed", |s| !s.contains("╭ More actions "))?;

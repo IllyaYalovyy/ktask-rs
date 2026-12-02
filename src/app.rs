@@ -643,6 +643,12 @@ impl Screen {
 
 impl App {
     pub fn key(&mut self, key: KeyEvent, fits: bool) {
+        if fits && let Some(menu) = &mut self.action_menu {
+            if let Some(action) = menu.key(key) {
+                self.act(action);
+            }
+            return;
+        }
         if matches!(key.code, KeyCode::Char('c' | 'C'))
             && key.modifiers.contains(KeyModifiers::CONTROL)
         {
@@ -674,12 +680,6 @@ impl App {
         }
         if key.code == KeyCode::F(6) {
             self.copy_selection();
-            return;
-        }
-        if let Some(menu) = &mut self.action_menu {
-            if let Some(action) = menu.key(key.code) {
-                self.act(action);
-            }
             return;
         }
         if key.code == KeyCode::F(8) && self.dialog.is_none() && self.search_before.is_none() {
@@ -1129,7 +1129,13 @@ impl App {
                 .hits
                 .iter()
                 .rev()
-                .find_map(|(rect, action)| rect.contains(point).then_some(*action));
+                .find_map(|(rect, action)| rect.contains(point).then_some(*action))
+                .or_else(|| {
+                    self.action_menu
+                        .as_ref()
+                        .filter(|menu| !menu.area.contains(point))
+                        .map(|_| Action::Cancel)
+                });
             match event.kind {
                 MouseEventKind::Down(MouseButton::Left) => {
                     if let Some(menu) = &mut self.action_menu {

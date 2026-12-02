@@ -51,19 +51,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ More actions ──────────────────────────────────────────────────────╮
-│› #2 [D Mark done]                                                  │
-│  #2 [B Stop after]                                                 │
-│  [i Insert]                                                        │
-│  #2 [c Models]                                                     │
-│  #2 [b Break down]                                                 │
-│  #2 [R Supersede]                                                  │
-│  [/ Search]                                                        │
-│  [f Filter]                                                        │
-│  [o Import]                                                        │
-│  [E Export]                                                        │
-│ ↑↓ or scroll · Enter choose · Esc close   1–10 of 16               │
-╰────────────────────────────────────────────────────────────────────╯
+╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #1   Pending  [Human] Owner decision         │ │ Task #2          │
+│› #2   Pending  AI work waiting behind the own…│ │› D  Mark done    │
+│                                               │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+╰───────────────────────────────────────────────╯ ╰ 1–9 of 16 ───────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -136,27 +136,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · Next #2: AI work waiting behind the owner
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ More actions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│› #2 [b Break down]                                                                                                   │
-│  #2 [R Supersede]                                                                                                    │
-│  [/ Search]                                                                                                          │
-│  [f Filter]                                                                                                          │
-│  [o Import]                                                                                                          │
-│  [E Export]                                                                                                          │
-│  [S Stats]                                                                                                           │
-│  [w Review queue]                                                                                                    │
-│  #2 [d Discussion]                                                                                                   │
-│  [l Events]                                                                                                          │
-│  [? Help]                                                                                                            │
-│  [q Quit]                                                                                                            │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│ ↑↓ or scroll · Enter choose · Esc close   1–12 of 12                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  [Human] Owner decision                             codex/execution││AI work waiting behind the owner  │
+│› #2   Pending  AI work waiting behind the owner                   codex/execution││#2 · Queued · AI                  │
+│                                                                                  │╰──────────────────────────────────╯
+│                                                                                  │                ╭ More actions ────╮
+│                                                                                  │                │ Task #2          │
+│                                                                                  │                │› b  Break down   │
+│                                                                                  │                │  R  Supersede    │
+│                                                                                  │                │  d  Discussion   │
+│                                                                                  │                │ Queue            │
+│                                                                                  │                │  /  Search       │
+│                                                                                  │                │  f  Filter       │
+│                                                                                  │                │  o  Import       │
+│                                                                                  │                │  E  Export       │
+│                                                                                  │                │  w  Review queue │
+│                                                                                  │                │ ktask            │
+│                                                                                  │                │  S  Stats        │
+│                                                                                  │                │  l  Events       │
+│                                                                                  │                │  ?  Help         │
+│                                                                                  │                │  q  Quit         │
+╰──────────────────────────────────────────────────────────────────────────────────╯                ╰──────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

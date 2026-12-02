@@ -1287,8 +1287,8 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             })?;
             crate::support::record("QUEUE MORE ACTIONS", mouse, &menu);
             let popup = support::dialog_text(&menu, "More actions", None);
-            assert_eq!(popup.contains("#1 [r Retry]"), cols == 70, "{menu}");
-            assert!(!popup.contains("[e Edit]"), "{menu}");
+            assert_eq!(popup.contains("Retry"), cols == 70, "{menu}");
+            assert!(!popup.contains("Edit"), "{menu}");
             if cols == 100 {
                 t.resize(70, 22)?;
                 let narrow = closed(&t, "╭ More actions ", "› #2 ")?;
@@ -1302,7 +1302,8 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
                     t.send("\x1b[19~")?;
                 }
                 let resized = t.screen("Retry moves to More on resize", |s| {
-                    support::dialog_text(s, "More actions", None).contains("#1 [r Retry]")
+                    support::dialog_text(s, "More actions", None).contains("Current #1")
+                        && support::dialog_text(s, "More actions", None).contains("Retry")
                 })?;
                 support::record("RETRY MOVES TO MORE ON RESIZE", mouse, &resized);
                 t.resize(cols, rows)?;
@@ -1344,10 +1345,14 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             }
             let running_menu = t.screen("running queue menu", |s| s.contains("╭ More actions "))?;
             crate::support::record("RUNNING QUEUE MENU", mouse, &running_menu);
+            let popup = support::dialog_text(&running_menu, "More actions", None);
             assert!(
                 !running_menu.contains("[r Run]")
                     && !running_menu.contains("[r Retry]")
                     && !running_menu.contains("[p Pause]")
+                    && !popup.contains("Run")
+                    && !popup.contains("Retry")
+                    && !popup.contains("Pause")
             );
             t.send("\x1b")?;
             closed(&t, "╭ More actions ", "#2 [Enter Details]")?;

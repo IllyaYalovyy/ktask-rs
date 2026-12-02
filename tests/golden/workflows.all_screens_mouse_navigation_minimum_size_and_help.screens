@@ -297,7 +297,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Current #1 · Failed │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
  Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
  About               │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
-                     │F8 opens More actions; arrows choose, Enter applies, Esc closes.            │
+                     │F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │
 ╭ About ─────────────│Drag body text to select; click Copy or press F6 for OSC 52.                │────────────────────╮
 │ktask RS            │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
 │                    │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
