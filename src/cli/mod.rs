@@ -581,11 +581,12 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             },
             reason,
         )?;
+        let options = crate::runner::Options::default();
         let message = if *background {
-            crate::runner::background(&mut service, &paths, true, false)?;
+            crate::runner::background_run(&mut service, &paths, &options)?;
             "Runner started; inspect Current in the TUI".to_owned()
         } else {
-            crate::runner::run(&mut service, &paths, &crate::runner::Options::default())?
+            crate::runner::run(&mut service, &paths, &options)?
         };
         return emit(
             output::Reply {

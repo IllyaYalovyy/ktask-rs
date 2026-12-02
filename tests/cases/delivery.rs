@@ -467,7 +467,7 @@ fn restart_command_recovers_stale_checkpoint_in_private_project() -> Result {
         .args(["--json", "restart", "1", "--if-version", "1"])
         .output()?;
     assert_eq!(stale.status.code(), Some(4));
-    f.add("Later task cannot restart first")?;
+    f.add("Continue queued work after restart")?;
     let later = f.process().args(["--json", "restart", "2"]).output()?;
     assert_eq!(later.status.code(), Some(4));
     let output = f
@@ -492,6 +492,11 @@ fn restart_command_recovers_stale_checkpoint_in_private_project() -> Result {
     let result: Value = serde_json::from_slice::<Value>(&output.stdout)?["data"].clone();
     assert_eq!(result["action"], "restarted");
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    let service = Service::open(f.db()?, &f.root, None)?;
+    let session = service.execution_session()?.expect("restart session");
+    assert_eq!(session.mode, "queue");
+    assert_eq!(session.state, "completed");
     let event: String = f.db()?.connection().query_row("SELECT message FROM events WHERE kind='task.restart_requested' AND task_id=1 ORDER BY id DESC LIMIT 1",[],|r|r.get(0))?;
     assert_eq!(event, "Restart requested by ai repair-bot");
     Ok(())
@@ -635,15 +640,21 @@ fn inherited_checkpoint_survives_stop_run_and_repeated_restart() -> Result {
     for restart in [false, true] {
         let f = Fixture::new()?;
         let checkpoint = inherited_checkpoint(&f)?;
+        f.add("Leave the successor queued when stopping after the checkpoint task")?;
         interrupt_inherited_checkpoint(&f, &checkpoint, "successor")?;
         f.ok(&["stop", "1"])?;
         if restart {
             interrupt_inherited_checkpoint(&f, &checkpoint, "next-successor")?;
-            f.ok(&["restart", "1"])?;
+            f.ok(&["stop-after", "1"])?;
+            let result = f.ok(&["restart", "1"])?;
+            assert_eq!(result["message"], "Stopped after task #1 completed");
         } else {
             f.ok(&["run", "--one"])?;
         }
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        let successor = f.ok(&["show", "2"])?;
+        assert_eq!(successor["status"], "ready");
+        assert_eq!(successor["attempts"], serde_json::json!([]));
         assert!(
             f.git(&["ls-remote", "origin", "refs/heads/main"])?
                 .starts_with(&checkpoint),
