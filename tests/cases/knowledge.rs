@@ -47,6 +47,202 @@ fn missing(f: &Fixture, root: &Path, id: &str) -> Result {
     Ok(())
 }
 
+fn save(f: &Fixture, root: &Path, id: &str, options: &[&str]) -> Result<Value> {
+    let mut args = vec![
+        "knowledge",
+        "save",
+        id,
+        "--reason",
+        "The evidence supports the selected scope",
+    ];
+    args.extend_from_slice(options);
+    let preview = f.ok_in(root, &args)?;
+    args.extend(["--apply", preview["token"].as_str().unwrap()]);
+    f.ok_in(root, &args)
+}
+
+#[test]
+fn owner_preview_binds_exact_wording_and_scope_and_withdrawal_keeps_local_advice() -> Result {
+    let f = Fixture::new()?;
+    let other = f.second_project("another")?;
+    f.add("Agree on checkpoint recovery")?;
+    f.ok(&[
+        "discussion",
+        "1",
+        "topic",
+        "Recovery",
+        "Use atomic rename. Private customer note.",
+        "--kind",
+        "decision",
+    ])?;
+    let id = propose(&f, "discussion", "1/1", "Rename checkpoints into place")?;
+    let default = f.ok(&["knowledge", "save", &id, "--reason", "Use in this project"])?;
+    assert_eq!(default["scope_label"], "This project");
+    assert_eq!(
+        default["scope_choices"],
+        serde_json::json!(["This project", "All my projects on this instance"])
+    );
+    missing(&f, &other, &id)?;
+    let args = [
+        "knowledge",
+        "save",
+        &id,
+        "--scope",
+        "instance",
+        "--guidance",
+        "Rename completed checkpoints atomically",
+        "--reason",
+        "Portable rule selected by the owner",
+    ];
+    let preview = f.ok(&args)?;
+    assert_eq!(preview["scope_label"], "All my projects on this instance");
+    assert_eq!(
+        preview["advice"]["guidance"],
+        "Rename completed checkpoints atomically"
+    );
+    assert!(!preview.to_string().contains("Private customer note"));
+    missing(&f, &other, &id)?;
+    let token = preview["token"].as_str().unwrap();
+    let unauthorized = f
+        .process()
+        .args(["--json", "--actor-kind", "ai"])
+        .args(args)
+        .args(["--apply", token])
+        .output()?;
+    assert!(!unauthorized.status.success(), "{unauthorized:?}");
+
+    // A matching token cannot authorize different wording, even after a process restart.
+    let wrong = f
+        .process()
+        .arg("--json")
+        .args([
+            "knowledge",
+            "save",
+            &id,
+            "--scope",
+            "instance",
+            "--guidance",
+            "Different wording",
+            "--reason",
+            "Portable rule selected by the owner",
+            "--apply",
+            token,
+        ])
+        .output()?;
+    assert_eq!(wrong.status.code(), Some(4), "{wrong:?}");
+    missing(&f, &other, &id)?;
+    f.ok(&["shutdown"])?;
+    let mut apply = args.to_vec();
+    apply.extend(["--apply", token]);
+    let local = f.ok(&apply)?;
+    assert_eq!(local["sources"][0]["locator"], "1/1");
+    let remote = f.ok_in(&other, &["knowledge", "get", &id, "--all"])?;
+    assert_eq!(remote["scope"], "instance");
+    assert_eq!(remote["advice"], preview["advice"]);
+    assert_eq!(remote["provenance"], local["provenance"]);
+    assert_eq!(remote["sources"], serde_json::json!([]));
+    assert!(remote.get("history").is_none());
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "search", "atomic"])?["entries"][0]["scope"],
+        "instance"
+    );
+    assert_eq!(
+        f.process()
+            .arg("--json")
+            .args(apply)
+            .output()?
+            .status
+            .code(),
+        Some(4)
+    );
+
+    let withdrawn = save(&f, &f.root, &id, &[])?;
+    assert_eq!(withdrawn["status"], "active");
+    assert_eq!(withdrawn["scope"], "project");
+    assert_eq!(withdrawn["publication"]["status"], "withdrawn");
+    missing(&f, &other, &id)?;
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "search", "atomic"])?["entries"],
+        serde_json::json!([])
+    );
+    assert_eq!(
+        f.ok(&["knowledge", "get", &id])?["advice"],
+        preview["advice"]
+    );
+    Ok(())
+}
+
+#[test]
+fn shared_admission_flags_cross_project_conflicts_without_retiring_local_claims() -> Result {
+    let f = Fixture::new()?;
+    let another = f.second_project("another")?;
+    let third = f.second_project("third")?;
+    let first = propose(
+        &f,
+        "file",
+        "README.md",
+        "Rename completed checkpoints into place",
+    )?;
+    let second = f.ok_in(
+        &another,
+        &[
+            "knowledge",
+            "propose",
+            "--kind",
+            "fix",
+            "--topic",
+            "atomic-writes",
+            "--title",
+            "Atomic writes",
+            "--applicability",
+            "Checkpoint files on local disks",
+            "--guidance",
+            "Update checkpoints in place",
+            "--reusable-because",
+            "Audit the checkpoint writer",
+            "--source-kind",
+            "file",
+            "--source",
+            "README.md",
+        ],
+    )?;
+    let second = second["id"].as_str().unwrap();
+    let shared = [
+        "--scope",
+        "instance",
+        "--role",
+        "review",
+        "--category",
+        "code",
+    ];
+    save(&f, &f.root, &first, &shared)?;
+    assert_eq!(
+        f.ok_in(&third, &["knowledge", "get", &first])?["scope"],
+        "instance"
+    );
+    let conflict = save(&f, &another, second, &shared)?;
+    assert_eq!(conflict["publication"]["status"], "conflicted");
+    missing(&f, &third, &first)?;
+    missing(&f, &third, second)?;
+    assert_eq!(f.ok(&["knowledge", "get", &first])?["scope"], "project");
+    assert_eq!(
+        f.ok_in(&another, &["knowledge", "get", second])?["status"],
+        "active"
+    );
+
+    save(&f, &another, second, &[])?;
+    missing(&f, &third, &first)?;
+    let mut excepted = shared.to_vec();
+    excepted.extend(["--except-project", "third"]);
+    save(&f, &f.root, &first, &excepted)?;
+    missing(&f, &third, &first)?;
+    assert_eq!(
+        f.ok_in(&third, &["knowledge", "search", "atomic"])?["entries"],
+        serde_json::json!([])
+    );
+    Ok(())
+}
+
 #[test]
 fn selected_transfer_preserves_provenance_across_projects_and_instances() -> Result {
     let f = Fixture::new()?;
@@ -106,6 +302,211 @@ fn selected_transfer_preserves_provenance_across_projects_and_instances() -> Res
     );
 
     preserve_divergent_edits(&fresh, saved, &id)
+}
+
+#[test]
+fn second_project_worker_reads_shared_rule_and_fresh_reviews_receive_only_applicable_guidance()
+-> Result {
+    let f = Fixture::new()?;
+    let other = f.second_project("another")?;
+    let rule = propose(
+        &f,
+        "file",
+        "README.md",
+        "Review checkpoint recovery after interruption",
+    )?;
+    let private = f.ok(&[
+        "knowledge",
+        "propose",
+        "--kind",
+        "decision",
+        "--topic",
+        "private-notes",
+        "--title",
+        "Private notes",
+        "--applicability",
+        "Origin project",
+        "--guidance",
+        "Private customer deployment detail",
+        "--reusable-because",
+        "Local operations reference",
+        "--source-kind",
+        "file",
+        "--source",
+        "README.md",
+    ])?;
+    let private = private["id"].as_str().unwrap();
+    approve(&f, private)?;
+    let shared = [
+        "--scope",
+        "instance",
+        "--role",
+        "review",
+        "--category",
+        "code",
+    ];
+    save(&f, &f.root, &rule, &shared)?;
+    fs::write(f.scratch.path().join("shared-id"), &rule)?;
+    fs::write(f.scratch.path().join("private-id"), private)?;
+    support::write_executable(
+        &f.scratch.path().join("bin/codex"),
+        r#"#!/bin/sh
+set -eu
+model=
+while [ "$#" -gt 0 ]; do
+  case "$1" in -m) shift; model=$1;; esac
+  shift
+done
+prompt=$(cat)
+case_id=$(cat "$HOME/knowledge-case")
+shared=$(cat "$HOME/shared-id")
+private=$(cat "$HOME/private-id")
+printf '{"type":"thread.started","thread_id":"knowledge-%s-%s"}\n' "$case_id" "$model"
+if [ "$model" = execution ]; then
+  if printf '%s\n' "$prompt" | grep -qF "$shared"; then exit 9; fi
+  call=$(printf '%s\n' "$prompt" | grep -m1 -oE "'[^']+' --json --worker-token '[^']+' knowledge search QUERY")
+  bin=$(printf '%s' "$call" | cut -d "'" -f 2)
+  token=$(printf '%s' "$call" | cut -d "'" -f 4)
+  "$bin" --json --worker-token "$token" knowledge search atomic > "$TMPDIR/search.json"
+  if [ "$case_id" = withdrawn ] || [ "$case_id" = excepted ]; then
+    if grep -qF "$shared" "$TMPDIR/search.json"; then exit 9; fi
+    rc=0
+    "$bin" --json --worker-token "$token" knowledge get "$shared" || rc=$?
+    test "$rc" = 3
+  else
+    grep -qF "$shared" "$TMPDIR/search.json"
+    "$bin" --json --worker-token "$token" knowledge get "$shared" > "$TMPDIR/get.json"
+    grep -q '"scope":"instance"' "$TMPDIR/get.json"
+    grep -q '"sources":\[\]' "$TMPDIR/get.json"
+    if [ "$case_id" = edited ]; then
+      grep -qF 'Review staged checkpoint recovery and verify the prior file' "$TMPDIR/get.json"
+      if grep -qF 'Review checkpoint recovery after interruption' "$TMPDIR/get.json"; then exit 9; fi
+    else
+      grep -qF 'Review checkpoint recovery after interruption' "$TMPDIR/get.json"
+    fi
+  fi
+  rc=0
+  "$bin" --json --worker-token "$token" knowledge get "$private" || rc=$?
+  test "$rc" = 3
+  "$bin" --json --worker-token "$token" knowledge search private > "$TMPDIR/private.json"
+  if grep -qF "$private" "$TMPDIR/private.json"; then exit 9; fi
+  if [ "$case_id" = initial ]; then
+    propose() {
+      "$bin" --json --worker-token "$token" knowledge propose --kind decision \
+        --topic scratch-work --title "Private worker proposal" --applicability "This project" \
+        --guidance "Keep scratch separate" --reusable-because "Every task uses scratch" \
+        --source-kind discussion --source "$1"
+    }
+    task=$(cat "$HOME/discussion-task")
+    message=$(cat "$HOME/discussion-message")
+    first=$(propose "$task/$message")
+    test "$first" = "$(propose "$task/$message")"
+    printf '%s\n' "$first" > "$HOME/worker-proposal"
+    if propose "1/$message"; then exit 9; fi
+    if "$bin" --json --worker-token "$token" knowledge save "$shared" --scope instance --reason test; then exit 9; fi
+  fi
+  printf 'verified\n' > result.txt
+  printf '%s\n' "$case_id" > work-marker.txt
+elif [ "$model" = review ]; then
+  printf '%s\n' "$prompt" > "$HOME/review-prompt-$case_id"
+fi
+printf '%s\n' '{"type":"item.completed","item":{"type":"agent_message","text":"{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Verified result.txt\"}],\"findings\":[]}"}}'
+printf '%s\n' '{"type":"turn.completed","usage":{}}'
+"#,
+    )?;
+
+    f.add("Reserve a task in the source project")?;
+    for (scenario, category, wanted) in [
+        (
+            "initial",
+            "code",
+            Some("Review checkpoint recovery after interruption"),
+        ),
+        ("writing", "documents", None),
+        ("excepted", "code", None),
+        (
+            "edited",
+            "code",
+            Some("Review staged checkpoint recovery and verify the prior file"),
+        ),
+        ("withdrawn", "code", None),
+    ] {
+        fs::write(f.scratch.path().join("knowledge-case"), scenario)?;
+        if scenario == "edited" {
+            let mut options = shared.to_vec();
+            options.extend(["--guidance", wanted.unwrap(), "--clear-exceptions"]);
+            save(&f, &f.root, &rule, &options)?;
+        } else if scenario == "excepted" {
+            let mut options = shared.to_vec();
+            options.extend(["--except-project", "another"]);
+            save(&f, &f.root, &rule, &options)?;
+        } else if scenario == "withdrawn" {
+            save(&f, &f.root, &rule, &[])?;
+        }
+        let task = f.ok_in(
+            &other,
+            &[
+                "add",
+                "--title",
+                "Prepare a release",
+                "--goal",
+                "Record a verified release marker",
+                "--criterion",
+                "result.txt contains verified",
+                "--category",
+                category,
+            ],
+        )?["tasks"][0]["id"]
+            .to_string();
+        if scenario == "initial" {
+            let post = f.ok_in(
+                &other,
+                &[
+                    "discussion",
+                    &task,
+                    "topic",
+                    "Scratch",
+                    "Keep scratch separate",
+                    "--kind",
+                    "decision",
+                ],
+            )?;
+            fs::write(f.scratch.path().join("discussion-task"), &task)?;
+            fs::write(
+                f.scratch.path().join("discussion-message"),
+                post["posted"]["message"].to_string(),
+            )?;
+        }
+        let outcome = f
+            .process_in(&other)
+            .args(["--json", "run", "--one"])
+            .output()?;
+        assert!(outcome.status.success(), "scenario {scenario}: {outcome:?}");
+        let prompt =
+            fs::read_to_string(f.scratch.path().join(format!("review-prompt-{scenario}")))?;
+        let present = prompt.contains(&rule);
+        assert_eq!(present, wanted.is_some(), "{scenario}: {prompt}");
+        if let Some(wording) = wanted {
+            assert!(prompt.contains(wording));
+            let count: i64 = f.db()?.connection().query_row(
+                "SELECT count(*) FROM attempt_output o JOIN attempts a ON a.id=o.attempt_id
+                 WHERE a.task_id=?1 AND o.content=?2",
+                rusqlite::params![task, format!("Shared knowledge used (review): {rule}")],
+                |r| r.get(0),
+            )?;
+            assert_eq!(count, 1);
+        }
+        assert!(!prompt.contains(private));
+    }
+    let response: Value =
+        serde_json::from_slice(&fs::read(f.scratch.path().join("worker-proposal"))?)?;
+    let proposal = response["data"]["id"].as_str().unwrap();
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "get", proposal, "--all"])?["status"],
+        "proposed"
+    );
+    missing(&f, &f.root, proposal)?;
+    Ok(())
 }
 
 fn assert_other_project_import(
@@ -371,5 +772,71 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
             .unwrap()
             > 1
     );
+    Ok(())
+}
+
+#[test]
+fn periodic_review_narrows_shared_advice_and_keeps_the_project_card() -> Result {
+    let f = Fixture::new()?;
+    let other = f.second_project("another")?;
+    f.ok(&[
+        "model-default",
+        "planning",
+        "--provider",
+        "codex",
+        "--model",
+        "planning",
+    ])?;
+    fs::write(
+        f.root.join("README.md"),
+        "Atomic rename applies only to the current project's checkpoint layout.\n",
+    )?;
+    let id = propose(&f, "file", "README.md", "Use atomic rename for checkpoints")?;
+    save(&f, &f.root, &id, &["--scope", "instance"])?;
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "get", &id])?["scope"],
+        "instance"
+    );
+    fs::write(f.scratch.path().join("shared-maintenance-id"), &id)?;
+    support::write_executable(
+        &f.scratch.path().join("bin/codex"),
+        r#"#!/bin/sh
+set -eu
+prompt=$(cat)
+id=$(cat "$HOME/shared-maintenance-id")
+case "$prompt" in *'"publication":'*) ;; *) exit 9 ;; esac
+case "$prompt" in *"only to the current project"*) ;; *) exit 9 ;; esac
+printf '%s\n' '{"type":"thread.started","thread_id":"shared-maintenance"}'
+printf '{"type":"item.completed","item":{"type":"agent_message","text":"{\\"decisions\\":[{\\"id\\":\\"%s\\",\\"action\\":\\"narrow_shared\\",\\"source_index\\":1,\\"related_id\\":null,\\"reason\\":\\"The evidence limits this technique to one checkpoint layout.\\"}]}"}}\n' "$id"
+printf '%s\n' '{"type":"turn.completed","usage":{}}'
+"#,
+    )?;
+    f.ok(&["shutdown"])?;
+    f.db()?
+        .connection()
+        .execute("UPDATE knowledge_catalogs SET due_at_ms=1", [])?;
+    f.ok(&["knowledge", "schedule"])?;
+    support::eventually("periodic sharing decision", || {
+        let card = f.ok(&["knowledge", "get", &id, "--all"])?;
+        let schedule = f.ok(&["knowledge", "schedule"])?;
+        assert!(schedule["schedule"]["last_error"].is_null(), "{schedule}");
+        Ok((card["publication"]["status"] == "withdrawn").then_some(card))
+    })?;
+    missing(&f, &other, &id)?;
+    assert_eq!(
+        f.ok_in(&other, &["knowledge", "search", "atomic"])?["entries"],
+        serde_json::json!([])
+    );
+    let local = f.ok(&["knowledge", "get", &id, "--all"])?;
+    assert_eq!(local["status"], "active");
+    assert!(
+        local["history"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|record| record["action"] == "sharing_narrowed_to_project"
+                && record["actor_kind"] == "ai")
+    );
+    f.ok(&["shutdown"])?;
     Ok(())
 }

@@ -74,6 +74,7 @@ pub enum DialogKind {
         version: i64,
         edit: crate::discussion_ui::Edit,
     },
+    Knowledge(Box<crate::knowledge_ui::Session>),
     Task {
         id: Option<usize>,
         insert: bool,

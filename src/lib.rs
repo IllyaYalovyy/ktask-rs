@@ -25,6 +25,7 @@ mod discussion_ui;
 mod fix_ui;
 mod forms;
 pub mod instance;
+mod knowledge_ui;
 mod lens_ui;
 mod limits_ui;
 mod mock;

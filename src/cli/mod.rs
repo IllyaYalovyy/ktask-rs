@@ -421,8 +421,8 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     if let Command::Knowledge { action } = command
         && let Some(token) = &cli.worker_token
     {
-        let lookup = knowledge::worker_lookup(action).ok_or_else(|| {
-            Failure::usage("Workers can only search and get verified project guidance")
+        let lookup = knowledge::worker_action(action).ok_or_else(|| {
+            Failure::usage("Workers can read verified guidance or propose private guidance from this task's discussion")
         })?;
         let data = crate::runner::callback::knowledge(token, lookup)?;
         return emit(knowledge::lookup_reply(data)?, cli.json);
@@ -852,10 +852,10 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
 
 fn validate(cli: &Cli) -> Result<()> {
     let knowledge_lookup = matches!(&cli.command, Some(Command::Knowledge { action })
-        if cli.worker_token.is_some() && knowledge::worker_lookup(action).is_some());
+        if cli.worker_token.is_some() && knowledge::worker_action(action).is_some());
     if knowledge_lookup && cli.project.is_some() {
         return Err(Failure::usage(
-            "Worker knowledge lookups use the capability's project; omit --project",
+            "Worker knowledge commands use the capability's project; omit --project",
         ));
     }
     let callback = knowledge_lookup

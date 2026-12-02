@@ -283,6 +283,7 @@ impl Service {
         request: &Request,
         model: &ModelConfig,
         reply: PlannerReply,
+        shared_ids: &[String],
     ) -> Result<()> {
         require(
             reply.messages.len() <= 6 && !reply.messages.is_empty(),
@@ -332,6 +333,19 @@ impl Service {
             kind: ActorKind::Ai,
             name: format!("planner {}/{}", model.provider, model.model),
         };
+        if !shared_ids.is_empty() {
+            event(
+                &tx,
+                self.project_id,
+                request.task,
+                now_ms(),
+                "discussion.knowledge",
+                &format!(
+                    "Shared knowledge used (planning): {}",
+                    shared_ids.join(", ")
+                ),
+            )?;
+        }
         for message in &reply.messages {
             require(
                 matches!(

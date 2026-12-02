@@ -240,6 +240,149 @@ fn choose(terminal: &mut Terminal, mouse: bool, field: &str, current: &str) -> R
 }
 
 #[test]
+fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog() -> Result {
+    for (width, height) in [(100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = setup()?;
+            let other = f.second_project("another")?;
+            f.ok(&[
+                "discussion",
+                "1",
+                "topic",
+                "Code review guidance",
+                "Cover retry in review. Private customer detail.",
+                "--kind",
+                "decision",
+            ])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            open(&mut t, mouse)?;
+            for (current, next) in [
+                ("Open topic", "New topic"),
+                ("New topic", "Promote"),
+                ("Promote", "Knowledge"),
+            ] {
+                choose(&mut t, mouse, "Action", current)?;
+                t.screen(next, |s| s.contains(&format!("< {next} >")))?;
+            }
+            submit(&mut t, mouse, "Open")?;
+            let catalog = t.screen("knowledge catalog", |s| {
+                s.contains("Project knowledge") && s.contains("Edit entry")
+            })?;
+            support::record("knowledge catalog", mouse, &catalog);
+            choose(&mut t, mouse, "Action", "Edit entry")?;
+            t.screen("draft action selected", |s| {
+                s.contains("< Draft from message >")
+            })?;
+            if mouse {
+                t.click("Entry ID or source message #")?;
+                t.send("1")?;
+            } else {
+                t.send("\t1")?;
+            }
+            submit(&mut t, mouse, "Open")?;
+            let draft = t.screen("draft selected message", |s| {
+                s.contains("Draft reusable knowledge") && s.contains("Private customer detail")
+            })?;
+            support::record("draft selected message", mouse, &draft);
+            if mouse {
+                t.click("Topic key")?;
+                t.send("retry-review")?;
+                t.click("Applicability")?;
+                t.send("Recovery code")?;
+                t.click("Why reusable")?;
+                t.send("Every recovery path can be interrupted")?;
+            } else {
+                t.send("retry-review\t\tRecovery code\t\tEvery recovery path can be interrupted")?;
+            }
+            submit(&mut t, mouse, "Create proposal")?;
+            let editor = t.screen("private default", |s| {
+                s.contains("Edit guidance")
+                    && s.contains("< This project >")
+                    && s.contains("All my projects on this instance")
+            })?;
+            support::record("scope defaults to this project", mouse, &editor);
+            let search = f.ok(&["knowledge", "search", "retry", "--all"])?;
+            let id = search["entries"][0]["id"].as_str().unwrap();
+            choose(&mut t, mouse, "Scope", "This project")?;
+            t.screen("instance scope", |s| {
+                s.contains("< All my projects on this instance >")
+            })?;
+            if mouse {
+                t.click("Guidance")?;
+                t.send("\x01Review recovery after interruption.")?;
+                t.click("Decision reason")?;
+                t.send("The retry rule applies to recovery code")?;
+            } else {
+                t.send("\t")?;
+                t.send("\x01Review recovery after interruption.\t\tThe retry rule applies to recovery code")?;
+            }
+            submit(&mut t, mouse, "Preview")?;
+            let preview = t.screen("exact publication preview", |s| {
+                s.contains("Knowledge preview")
+                    && s.contains("Review recovery after interruption.")
+                    && s.contains("[Save]")
+            })?;
+            support::record("exact publication preview", mouse, &preview);
+            assert_eq!(
+                f.ok_in(&other, &["knowledge", "search", "retry"])?["entries"],
+                serde_json::json!([])
+            );
+            submit(&mut t, mouse, "Save")?;
+            let saved = t.screen("shared entry saved", |s| {
+                s.contains("Knowledge saved") && s.contains("All my projects on this instance")
+            })?;
+            support::record("shared entry saved", mouse, &saved);
+            let remote = f.ok_in(&other, &["knowledge", "get", id])?;
+            assert_eq!(
+                remote["advice"]["guidance"],
+                "Review recovery after interruption."
+            );
+            assert_eq!(remote["sources"], serde_json::json!([]));
+
+            if mouse {
+                t.click("Entry ID or source message #")?;
+                t.send(id)?;
+            } else {
+                t.send(&format!("\t{id}"))?;
+            }
+            submit(&mut t, mouse, "Open")?;
+            t.screen("edit instance entry", |s| {
+                s.contains("Edit guidance") && s.contains("< All my projects on this instance >")
+            })?;
+            choose(&mut t, mouse, "Scope", "All my projects on this instance")?;
+            t.screen("project scope selected", |s| s.contains("< This project >"))?;
+            if mouse {
+                t.click("Decision reason")?;
+                t.send("Keep this rule local")?;
+            } else {
+                t.send("\t\t\tKeep this rule local")?;
+            }
+            submit(&mut t, mouse, "Preview")?;
+            let withdrawal = t.screen("project-only preview", |s| {
+                s.contains("Knowledge preview") && s.contains("This project ·")
+            })?;
+            support::record("project-only preview", mouse, &withdrawal);
+            submit(&mut t, mouse, "Save")?;
+            let local = t.screen("local entry saved", |s| {
+                s.contains("Knowledge saved") && s.contains("active · This project")
+            })?;
+            support::record("local entry saved", mouse, &local);
+            assert_eq!(
+                f.ok_in(&other, &["knowledge", "search", "retry"])?["entries"],
+                serde_json::json!([])
+            );
+            assert_eq!(f.ok(&["knowledge", "get", id])?["status"], "active");
+            press(&mut t, mouse, "Cancel", "\x1b")?;
+            t.screen("knowledge closed", |s| !s.contains("Project knowledge"))?;
+            t.send("q")?;
+            t.finish()?;
+            f.ok(&["shutdown"])?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {

@@ -171,44 +171,45 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             .height
             .saturating_sub(body_min + action_rows + hint_rows),
     );
-    let (field_rows, capacity) = if dialog.task_settings.is_some() {
-        let mut start = dialog.field_offset.clamp(visible.start, dialog.focus);
-        while (start..=dialog.focus).map(field_height).sum::<usize>() > field_budget
-            && start < dialog.focus
-        {
-            start += 1;
-        }
-        let mut rows = 0;
-        let end = (start..visible.end)
-            .take_while(|&index| {
-                let next = rows + field_height(index);
-                if next > field_budget {
-                    return false;
-                }
-                rows = next;
-                true
-            })
-            .count();
-        dialog.field_offset = start;
-        (
-            rows,
-            if dialog.settings_open() {
-                field_budget / 2
-            } else {
-                end
-            },
-        )
-    } else {
-        let capacity = visible
-            .len()
-            .min(field_budget / 2)
-            .min(dialog.field_limit.unwrap_or(usize::MAX))
-            .max(1);
-        dialog.field_offset = dialog
-            .field_offset
-            .clamp((dialog.focus + 1).saturating_sub(capacity), dialog.focus);
-        (visible.len().min(capacity) * 2, capacity)
-    };
+    let (field_rows, capacity) =
+        if dialog.task_settings.is_some() || matches!(dialog.kind, DialogKind::Knowledge(_)) {
+            let mut start = dialog.field_offset.clamp(visible.start, dialog.focus);
+            while (start..=dialog.focus).map(field_height).sum::<usize>() > field_budget
+                && start < dialog.focus
+            {
+                start += 1;
+            }
+            let mut rows = 0;
+            let end = (start..visible.end)
+                .take_while(|&index| {
+                    let next = rows + field_height(index);
+                    if next > field_budget {
+                        return false;
+                    }
+                    rows = next;
+                    true
+                })
+                .count();
+            dialog.field_offset = start;
+            (
+                rows,
+                if dialog.settings_open() {
+                    field_budget / 2
+                } else {
+                    end
+                },
+            )
+        } else {
+            let capacity = visible
+                .len()
+                .min(field_budget / 2)
+                .min(dialog.field_limit.unwrap_or(usize::MAX))
+                .max(1);
+            dialog.field_offset = dialog
+                .field_offset
+                .clamp((dialog.focus + 1).saturating_sub(capacity), dialog.focus);
+            (visible.len().min(capacity) * 2, capacity)
+        };
     dialog.field_capacity = capacity;
     let [body, fields, error, actions] = Layout::vertical([
         Constraint::Min(1),
@@ -403,6 +404,7 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
         BreakdownPending | QueueReviewPending => return vec![("Cancel", Cancel)],
         _ if dialog.read_only() => return vec![("Close", Cancel)],
         DiscussionEdit { .. } => "Save",
+        Knowledge(ref session) => session.submit_label(),
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
         FixConfirm(_) => "Start fix",

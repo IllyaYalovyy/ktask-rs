@@ -247,15 +247,18 @@ RULES FOR AI CALLERS
   - Read before you write: take version from show or list and pass --if-version.
   - Do not edit or commit the project's worktree while an attempt is running, paused or
     waiting; the supervisor owns it. Check with: ktask --json current
-  - Agents working inside an attempt cannot manage tasks. They may only file a follow-up
-    draft (follow-up), using the callback the supervisor provides.
+  - Agents working inside an attempt use the supervisor's callbacks to file follow-up
+    drafts, request prerequisites, search knowledge and propose guidance from their discussion.
 
-Project knowledge
+Project and instance knowledge
   ktask --json knowledge search QUERY --limit 10
   ktask --json knowledge get ID
   ktask knowledge search --all                 # inspect proposals, conflicts and archives
   ktask knowledge get ID --all                 # source links, conflicts and decision history
   ktask knowledge propose --help               # record a reusable decision or proven fix
+  ktask knowledge save ID --reason REASON       # preview "This project" (default)
+  ktask knowledge save ID --scope instance --reason REASON
+  ktask knowledge save ID --scope instance --reason REASON --apply TOKEN
   ktask knowledge approve ID --reason REASON
   ktask knowledge archive ID --reason REASON
   ktask knowledge export FILE ID [ID ...]
@@ -273,3 +276,18 @@ approve the surviving claim. Reuse the topic key for claims about the same
 decision. Use exact version and environment labels for different applicable
 guidance. The observer runs bounded reviews when due and
 resumes the persisted schedule when the instance starts again.
+
+From a discussion, use the planner's proposal ID or propose a card using
+--source-kind discussion --source TASK/MESSAGE. Use knowledge save to preview
+the exact card and pick "This project" or "All my projects on this instance".
+In the terminal UI, open Discussion and choose Knowledge to draft from a
+selected message or open an existing entry.
+You can add --title, --guidance, --applicability or --reusable-because to edit
+the card in place. Repeat
+the preview's arguments with --apply TOKEN to confirm. Choose "This project"
+to withdraw a publication while keeping the card locally. Only the owner can
+save a publication. Other projects see the selected card and its attribution.
+Source paths, discussion links, conflicts and decision history stay local.
+Use --role and --category (for example review and code), --keywords and
+--except-project to target automatic use. Task turns receive up to four
+matching cards. The attempt output lists the entry IDs supplied to each turn.

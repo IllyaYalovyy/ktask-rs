@@ -1,11 +1,11 @@
 use super::{
     Failure, Result,
-    args::{KnowledgeAction, KnowledgeKind, KnowledgeSource},
+    args::{KnowledgeAction, KnowledgeKind, KnowledgeScope, KnowledgeSource},
     output::Reply,
 };
 use crate::application::{
     Service,
-    knowledge::{Advice, Bundle, EntryKind, source::Kind},
+    knowledge::{Advice, Bundle, EntryKind, Save as SaveRequest, source::Kind},
     now_ms, transfer,
 };
 use serde::{Deserialize, Serialize};
@@ -16,16 +16,34 @@ use serde_json::{Value, json};
 pub(crate) enum Lookup {
     Search { query: String, limit: u32 },
     Get { id: String },
+    ProposeDiscussion { advice: Advice, source: String },
 }
 
 impl Lookup {
-    pub(crate) fn read(&self, service: &Service) -> crate::storage::Result<Value> {
+    pub(crate) fn execute(
+        &self,
+        service: &mut Service,
+        task: i64,
+        attempt: i64,
+        token: &str,
+    ) -> crate::storage::Result<Value> {
+        service.require_knowledge_worker(task, attempt, token)?;
         match self {
             Self::Search { query, limit } => Ok(json!({
                 "project": service.project_name,
                 "entries": service.search_knowledge(query, *limit, false)?,
             })),
             Self::Get { id } => Ok(json!(service.get_knowledge(id, false)?)),
+            Self::ProposeDiscussion { advice, source } => {
+                let id = service.propose_worker_knowledge(
+                    task,
+                    attempt,
+                    token,
+                    advice.clone(),
+                    source,
+                )?;
+                Ok(json!({"id":id, "scope":"project"}))
+            }
         }
     }
 }
@@ -43,6 +61,54 @@ pub(super) fn worker_lookup(action: &KnowledgeAction) -> Option<Lookup> {
         KnowledgeAction::Get { id, all: false } => Some(Lookup::Get { id: id.clone() }),
         _ => None,
     }
+}
+
+pub(super) fn worker_action(action: &KnowledgeAction) -> Option<Lookup> {
+    if let Some(lookup) = worker_lookup(action) {
+        return Some(lookup);
+    }
+    let KnowledgeAction::Propose {
+        source_kind: KnowledgeSource::Discussion,
+        source,
+        ..
+    } = action
+    else {
+        return None;
+    };
+    Some(Lookup::ProposeDiscussion {
+        advice: proposal(action)?,
+        source: source.clone(),
+    })
+}
+
+fn proposal(action: &KnowledgeAction) -> Option<Advice> {
+    let KnowledgeAction::Propose {
+        kind,
+        topic,
+        title,
+        applicability,
+        version_scope,
+        environment_scope,
+        guidance,
+        reusable_because,
+        ..
+    } = action
+    else {
+        return None;
+    };
+    Some(Advice {
+        kind: match kind {
+            KnowledgeKind::Decision => EntryKind::Decision,
+            KnowledgeKind::Fix => EntryKind::Fix,
+        },
+        topic: topic.clone(),
+        title: title.clone(),
+        applicability: applicability.clone(),
+        version_scope: version_scope.clone(),
+        environment_scope: environment_scope.clone(),
+        guidance: guidance.clone(),
+        reusable_because: reusable_because.clone(),
+    })
 }
 
 pub(super) fn lookup_reply(data: Value) -> Result<Reply> {
@@ -71,37 +137,17 @@ pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result
         })),
         Get { id, all } => lookup_reply(json!(service.get_knowledge(id, *all)?)),
         Propose {
-            kind,
-            topic,
-            title,
-            applicability,
-            version_scope,
-            environment_scope,
-            guidance,
-            reusable_because,
             source_kind,
             source,
+            ..
         } => {
-            let kind = match kind {
-                KnowledgeKind::Decision => EntryKind::Decision,
-                KnowledgeKind::Fix => EntryKind::Fix,
-            };
             let source_kind = match source_kind {
                 KnowledgeSource::File => Kind::File,
                 KnowledgeSource::Commit => Kind::Commit,
                 KnowledgeSource::Discussion => Kind::Discussion,
             };
             let id = service.propose_knowledge(
-                Advice {
-                    kind,
-                    topic: topic.clone(),
-                    title: title.clone(),
-                    applicability: applicability.clone(),
-                    version_scope: version_scope.clone(),
-                    environment_scope: environment_scope.clone(),
-                    guidance: guidance.clone(),
-                    reusable_because: reusable_because.clone(),
-                },
+                proposal(action).expect("proposal action"),
                 source_kind,
                 source.clone(),
             )?;
@@ -110,6 +156,39 @@ pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result
         Approve { id, reason } | Archive { id, reason } => lookup_reply(json!(
             service.decide_knowledge(id, matches!(action, Approve { .. }), reason)?
         )),
+        Save {
+            id,
+            scope,
+            title,
+            guidance,
+            applicability,
+            reusable_because,
+            role,
+            category,
+            keywords,
+            except_project,
+            clear_exceptions,
+            reason,
+            apply,
+        } => {
+            let change = SaveRequest {
+                share: matches!(scope, KnowledgeScope::Instance),
+                title: title.clone(),
+                guidance: guidance.clone(),
+                applicability: applicability.clone(),
+                reusable_because: reusable_because.clone(),
+                role: *role,
+                category: category.clone(),
+                keywords: keywords.clone(),
+                exceptions: (*clear_exceptions || !except_project.is_empty())
+                    .then(|| except_project.clone()),
+                reason: reason.clone(),
+            };
+            match apply {
+                Some(token) => lookup_reply(json!(service.save_knowledge(id, &change, token)?)),
+                None => reply(json!(service.preview_knowledge_save(id, &change)?)),
+            }
+        }
         Export { file, ids } => {
             let bundle = service.export_knowledge(ids)?;
             let data = bundle.encode()?;

@@ -380,8 +380,8 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
             output: None,
         }),
         Request::Knowledge { token, lookup } => {
-            service.require_knowledge_worker(capability.task, capability.attempt, &token)?;
-            let result = lookup.read(&service)?;
+            let result =
+                lookup.execute(&mut service, capability.task, capability.attempt, &token)?;
             let stdout = serde_json::to_vec(&result).map_err(std::io::Error::other)?;
             Ok(Response {
                 id: None,

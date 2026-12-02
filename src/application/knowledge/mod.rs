@@ -1,6 +1,7 @@
 //! Project guidance and its sources. Admissions, conflicts and decisions share a
 //! transaction, so an interruption never publishes only half a decision.
 mod review;
+mod sharing;
 pub(crate) mod source;
 mod transfer;
 
@@ -13,6 +14,7 @@ use source::{Kind, Observation, Source, Verification};
 use std::path::PathBuf;
 
 pub(crate) use review::{Batch, Decision};
+pub(crate) use sharing::{Audience, Preview, Save, Scope, add_to_prompt, used_ids};
 pub(crate) use transfer::Bundle;
 
 const DEFAULT_INTERVAL_MS: i64 = 7 * 86_400_000;
@@ -119,17 +121,20 @@ pub(super) struct Entry {
 
 #[derive(Debug, Serialize)]
 pub(crate) struct Summary {
-    id: String,
+    pub(crate) id: String,
     kind: EntryKind,
     topic: String,
-    title: String,
+    pub(crate) title: String,
     applicability: String,
     version_scope: String,
     environment_scope: String,
-    status: Status,
+    pub(crate) status: Status,
     verification: Verification,
     author: String,
     author_kind: String,
+    pub(crate) scope: Scope,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    audience: Option<sharing::PublishedAudience>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -141,6 +146,11 @@ pub(crate) struct Detail {
     conflicts: Vec<Conflict>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     history: Vec<History>,
+    scope: sharing::Scope,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    publication: Option<sharing::Publication>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    audience: Option<sharing::PublishedAudience>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -210,7 +220,7 @@ impl Entry {
         })
     }
 
-    fn summary(self, verification: Verification) -> Summary {
+    fn summary(self, verification: Verification, target: Option<sharing::Target>) -> Summary {
         Summary {
             id: self.id,
             kind: self.advice.kind,
@@ -223,6 +233,12 @@ impl Entry {
             verification,
             author: self.provenance.author,
             author_kind: self.provenance.author_kind,
+            scope: if target.is_some() {
+                Scope::Instance
+            } else {
+                Scope::Project
+            },
+            audience: target.as_ref().map(sharing::Target::audience),
         }
     }
 }
@@ -441,6 +457,11 @@ impl Audit<'_> {
         )? != 0
         {
             self.record(id, status.as_str(), reason, related)?;
+            match status {
+                Status::Archived => sharing::withdraw(self, id, reason)?,
+                Status::Conflicted => sharing::flag(self, id, reason)?,
+                _ => {}
+            }
         }
         Ok(())
     }
@@ -551,7 +572,19 @@ fn detail(db: &Connection, catalog: &Catalog, entry: Entry, all: bool) -> Result
             })?
             .collect::<rusqlite::Result<_>>()?;
     }
+    let target = sharing::active_target(db, catalog.project, &entry)?;
     Ok(Some(Detail {
+        scope: if target.is_some() {
+            Scope::Instance
+        } else {
+            Scope::Project
+        },
+        audience: target.as_ref().map(sharing::Target::audience),
+        publication: if all {
+            sharing::publication(db, catalog.project, &entry.id)?
+        } else {
+            None
+        },
         entry,
         verification,
         sources,
@@ -681,6 +714,23 @@ pub(super) fn propose_from_discussion(
 ) -> Result<String> {
     let now = now_ms();
     let catalog = ensure_catalog(db, project, now)?;
+    let locator = format!("{task}/{message}");
+    let mut stmt = db.prepare(
+        "SELECT entry_id FROM knowledge_sources WHERE project_id=?1 AND origin=?2
+         AND kind='discussion' AND locator=?3 ORDER BY rowid",
+    )?;
+    for candidate in stmt.query_map(params![project, catalog.origin, locator], |r| {
+        r.get::<_, String>(0)
+    })? {
+        let id = candidate?;
+        let existing = required_entry(db, project, &id)?;
+        if existing.advice == advice
+            && existing.provenance.author == actor.name
+            && existing.provenance.author_kind == actor.kind.as_str()
+        {
+            return Ok(id);
+        }
+    }
     propose(
         &Audit {
             db,
@@ -691,7 +741,7 @@ pub(super) fn propose_from_discussion(
         &catalog,
         advice,
         Kind::Discussion,
-        format!("{task}/{message}"),
+        locator,
     )
 }
 
@@ -730,13 +780,34 @@ impl Service {
         attempt: i64,
         token: &str,
     ) -> Result<()> {
-        let live = self.db.connection().prepare(
-            "SELECT 1 FROM attempts a JOIN current_tasks t ON t.project_id=a.project_id AND t.id=a.task_id
-             WHERE a.project_id=?1 AND a.task_id=?2 AND a.id=?3 AND a.execution_token=?4 AND a.state='running'
-             AND EXISTS (SELECT 1 FROM attempt_steps s WHERE s.attempt_id=a.id
-                 AND s.role IN ('execution','remediation') AND s.state='running')",
-        )?.exists(params![self.project_id,task,attempt,token])?;
-        require(live, "Knowledge lookup requires the current live worker")
+        require_live_worker(self.db.connection(), self.project_id, task, attempt, token)
+    }
+
+    pub(crate) fn propose_worker_knowledge(
+        &mut self,
+        task: i64,
+        attempt: i64,
+        token: &str,
+        advice: Advice,
+        locator: &str,
+    ) -> Result<String> {
+        let Some((source_task, message)) = source::discussion_locator(locator) else {
+            return Err(Error::Conflict(
+                "Use task/message for discussion evidence".into(),
+            ));
+        };
+        require(
+            matches!(self.actor.kind, ActorKind::Ai) && source_task == task,
+            "A worker proposal requires a source in this task's discussion",
+        )?;
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        require_live_worker(&tx, self.project_id, task, attempt, token)?;
+        let id = propose_from_discussion(&tx, self.project_id, &self.actor, advice, task, message)?;
+        tx.commit()?;
+        Ok(id)
     }
 
     pub(crate) fn propose_knowledge(
@@ -815,12 +886,17 @@ impl Service {
     pub(crate) fn get_knowledge(&self, id: &str, all: bool) -> Result<Option<Detail>> {
         validate_id(id)?;
         let tx = self.db.connection().unchecked_transaction()?;
-        let value = match (
+        let local = match (
             catalog(&tx, self.project_id)?,
             entry(&tx, self.project_id, id)?,
         ) {
             (Some(catalog), Some(entry)) => detail(&tx, &catalog, entry, all)?,
             _ => None,
+        };
+        let value = if local.is_some() {
+            local
+        } else {
+            sharing::get(&tx, self.project_id, id)?
         };
         tx.commit()?;
         Ok(value)
@@ -837,28 +913,55 @@ impl Service {
             "Search limit must be 1–20",
         )?;
         require(query.chars().count() <= 240, "Search query is too long")?;
-        let words: Vec<_> = query
-            .split(|c: char| !c.is_alphanumeric())
-            .filter(|word| !word.is_empty())
-            .map(str::to_lowercase)
-            .take(16)
-            .collect();
+        let words: Vec<_> = sharing::words(query).take(16).collect();
         let tx = self.db.connection().unchecked_transaction()?;
-        let Some(catalog) = catalog(&tx, self.project_id)? else {
-            return Ok(Vec::new());
-        };
-        let results = search(&tx, &catalog, &words, limit as usize, all)?;
+        let results = search(&tx, self.project_id, &words, limit as usize, all, true)?;
         tx.commit()?;
         Ok(results)
     }
+
+    pub(crate) fn project_knowledge_cards(&self) -> Result<Vec<Summary>> {
+        let tx = self.db.connection().unchecked_transaction()?;
+        let results = search(&tx, self.project_id, &[], MAX_SEARCH as usize, true, false)?;
+        tx.commit()?;
+        Ok(results)
+    }
+
+    pub(crate) fn editable_knowledge(&self, id: &str) -> Result<(Advice, Scope, Audience, String)> {
+        let tx = self.db.connection().unchecked_transaction()?;
+        let item = required_entry(&tx, self.project_id, id)?;
+        let scope = sharing::scope(&tx, self.project_id, &item)?;
+        let (role, category) = sharing::publication(&tx, self.project_id, id)?
+            .map(|item| (item.target.role, item.target.category))
+            .unwrap_or((Audience::Any, String::new()));
+        tx.commit()?;
+        Ok((item.advice, scope, role, category))
+    }
+}
+
+fn require_live_worker(
+    db: &Connection,
+    project: i64,
+    task: i64,
+    attempt: i64,
+    token: &str,
+) -> Result<()> {
+    let live = db.prepare(
+        "SELECT 1 FROM attempts a JOIN current_tasks t ON t.project_id=a.project_id AND t.id=a.task_id
+         WHERE a.project_id=?1 AND a.task_id=?2 AND a.id=?3 AND a.execution_token=?4 AND a.state='running'
+         AND EXISTS (SELECT 1 FROM attempt_steps s WHERE s.attempt_id=a.id
+             AND s.role IN ('execution','remediation') AND s.state='running')",
+    )?.exists(params![project,task,attempt,token])?;
+    require(live, "Knowledge access requires the current live worker")
 }
 
 fn search(
     db: &Connection,
-    catalog: &Catalog,
+    project: i64,
     words: &[String],
     limit: usize,
     all: bool,
+    include_shared: bool,
 ) -> Result<Vec<Summary>> {
     use std::cmp::Reverse;
     let mut stmt = db.prepare(&format!(
@@ -866,35 +969,61 @@ fn search(
          WHERE project_id=?1 AND (?2 OR status='active')"
     ))?;
     let mut ranked = Vec::new();
-    for row in stmt.query_map(params![catalog.project, all], Entry::read)? {
+    for row in stmt.query_map(params![project, all], Entry::read)? {
         let entry = row?;
         let score = relevance(&entry.advice, words);
         if words.is_empty() || score > 0 {
-            ranked.push((score, entry));
+            ranked.push((score, entry, project));
         }
     }
-    ranked.sort_unstable_by(|(score_a, a), (score_b, b)| {
+    if include_shared {
+        for (origin, id) in sharing::visible_keys(db, project, false)? {
+            if all && entry(db, project, &id)?.is_some() {
+                continue;
+            }
+            let entry = required_entry(db, origin, &id)?;
+            let score = relevance(&entry.advice, words);
+            if words.is_empty() || score > 0 {
+                ranked.push((score, entry, origin));
+            }
+        }
+    }
+    ranked.sort_unstable_by(|(score_a, a, origin_a), (score_b, b, origin_b)| {
         (
             Reverse(score_a),
             a.status != Status::Conflicted,
+            *origin_a != project,
             Reverse(a.created_at_ms),
             &a.id,
         )
             .cmp(&(
                 Reverse(score_b),
                 b.status != Status::Conflicted,
+                *origin_b != project,
                 Reverse(b.created_at_ms),
                 &b.id,
             ))
     });
     let mut matches = Vec::new();
-    for (_, entry) in ranked {
-        let verified = verification(
-            &observations(db, catalog, &entry.id, false)?,
-            entry.status == Status::Active,
-        );
+    for (_, entry, origin) in ranked {
+        let verified = if origin == project {
+            let catalog = catalog(db, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
+            verification(
+                &observations(db, &catalog, &entry.id, false)?,
+                entry.status == Status::Active,
+            )
+        } else {
+            if !sharing::eligible(db, project, origin, &entry)? {
+                continue;
+            }
+            Verification::Verified
+        };
+        if matches.iter().any(|item: &Summary| item.id == entry.id) {
+            continue;
+        }
         if all || verified == Verification::Verified {
-            matches.push(entry.summary(verified));
+            let target = sharing::active_target(db, origin, &entry)?;
+            matches.push(entry.summary(verified, target));
             if matches.len() == limit {
                 break;
             }

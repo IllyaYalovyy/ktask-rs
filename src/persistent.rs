@@ -959,6 +959,7 @@ impl StoredWorkspace {
             | DialogKind::BreakdownReview { .. }
             | DialogKind::Discussion { .. }
             | DialogKind::DiscussionEdit { .. }
+            | DialogKind::Knowledge(_)
             | DialogKind::ProjectModels(_)
             | DialogKind::UserDefaults(_)
             | DialogKind::ApplyDefaults(_)
@@ -1239,6 +1240,11 @@ impl Backend for StoredWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
+        if matches!(dialog.kind, DialogKind::Knowledge(_)) {
+            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
+            crate::knowledge_ui::apply(&mut self.service, &paths, dialog)?;
+            return Ok(false);
+        }
         if matches!(
             dialog.kind,
             DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }

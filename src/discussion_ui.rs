@@ -28,7 +28,7 @@ pub(crate) fn open(service: &Service, task: i64, selected: Option<i64>) -> Resul
     let topics = service.discussion(task).map_err(|e| e.to_string())?;
     let selected_topic = topics.iter().find(|topic| Some(topic.id) == selected);
     let (operations, primary): (&[&str], _) = if topics.is_empty() {
-        (&["New topic"], "New topic")
+        (&["New topic", "Knowledge"], "New topic")
     } else if selected_topic.is_some() {
         (
             &[
@@ -39,11 +39,15 @@ pub(crate) fn open(service: &Service, task: i64, selected: Option<i64>) -> Resul
                 "All topics",
                 "New topic",
                 "Open topic",
+                "Knowledge",
             ],
             "Reply",
         )
     } else {
-        (&["Open topic", "New topic", "Promote"], "Open topic")
+        (
+            &["Open topic", "New topic", "Promote", "Knowledge"],
+            "Open topic",
+        )
     };
     let options: Vec<_> = topics.iter().map(topic_label).collect();
     let mut fields = vec![Field::choice(ACTION, operations, primary)];
@@ -108,7 +112,7 @@ pub(crate) fn apply(
     dialog: &mut Dialog,
 ) -> Result<(), String> {
     let (task, version, edit) = match dialog.kind {
-        DialogKind::Discussion { task, .. } => {
+        DialogKind::Discussion { task, topic } => {
             let action = dialog.get(ACTION);
             let edit = match action {
                 "All topics" => {
@@ -120,6 +124,10 @@ pub(crate) fn apply(
                     return Ok(());
                 }
                 "New topic" => Edit::New,
+                "Knowledge" => {
+                    *dialog = crate::knowledge_ui::open(service, task, topic, "")?;
+                    return Ok(());
+                }
                 "Reply" => Edit::Reply(chosen_topic(dialog)?),
                 "Ask planner" => Edit::Plan(chosen_topic(dialog)?, PlanningMode::Discuss),
                 "Challenge" => Edit::Plan(chosen_topic(dialog)?, PlanningMode::Challenge),

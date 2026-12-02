@@ -929,7 +929,7 @@ pub enum Command {
 
 #[derive(Subcommand)]
 pub enum KnowledgeAction {
-    /// Search concise summaries of verified project guidance.
+    /// Search verified project and instance-shared guidance.
     Search {
         /// Words to match against guidance, titles and applicability. Omit to browse.
         #[arg(default_value = "")]
@@ -998,6 +998,48 @@ pub enum KnowledgeAction {
         #[arg(long)]
         reason: String,
     },
+    /// Preview or save an entry in place. Choose "This project" (default) or
+    /// "All my projects on this instance". Saving as project-only withdraws its publication.
+    Save {
+        /// Stable ID of a project entry, including a proposal from a task discussion.
+        id: String,
+        /// project = This project, instance = All my projects on this instance.
+        #[arg(long, value_enum, default_value = "project")]
+        scope: KnowledgeScope,
+        /// Replacement title shown in search results.
+        #[arg(long)]
+        title: Option<String>,
+        /// Exact replacement wording to preview and save.
+        #[arg(long)]
+        guidance: Option<String>,
+        /// Where the revised guidance applies.
+        #[arg(long)]
+        applicability: Option<String>,
+        /// Replacement rationale for reusing this guidance.
+        #[arg(long)]
+        reusable_because: Option<String>,
+        /// Agent role for automatic inclusion. Omit to keep the current setting.
+        #[arg(long, value_enum)]
+        role: Option<crate::application::knowledge::Audience>,
+        /// Exact work category for automatic inclusion. Set to empty to clear it.
+        #[arg(long)]
+        category: Option<String>,
+        /// Task words for automatic inclusion. Omit to use the topic of a new entry.
+        #[arg(long)]
+        keywords: Option<String>,
+        /// Registered project name to exclude. Repeat to replace the exception list.
+        #[arg(long, conflicts_with = "clear_exceptions")]
+        except_project: Vec<String>,
+        /// Clear the entry's project exceptions.
+        #[arg(long)]
+        clear_exceptions: bool,
+        /// Why the evidence supports this wording, scope, or withdrawal.
+        #[arg(long)]
+        reason: String,
+        /// Apply the exact preview with this token. Omit for a read-only preview.
+        #[arg(long, value_name = "TOKEN")]
+        apply: Option<String>,
+    },
     /// Write a versioned JSON file containing only selected IDs.
     Export {
         /// Destination for the versioned JSON file.
@@ -1023,6 +1065,12 @@ pub enum KnowledgeAction {
         #[arg(long, value_parser = clap::value_parser!(i64).range(0..=8760))]
         hours: Option<i64>,
     },
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+pub enum KnowledgeScope {
+    Project,
+    Instance,
 }
 
 #[derive(Clone, Copy, ValueEnum)]

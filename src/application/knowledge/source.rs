@@ -149,7 +149,7 @@ impl Source {
     }
 }
 
-fn discussion_locator(locator: &str) -> Option<(i64, i64)> {
+pub(super) fn discussion_locator(locator: &str) -> Option<(i64, i64)> {
     let (task, message) = locator.split_once('/')?;
     let task = task.parse().ok()?;
     let message = message.parse().ok()?;

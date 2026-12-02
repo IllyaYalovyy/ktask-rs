@@ -339,6 +339,9 @@ erDiagram
     knowledge_entries ||--o{ knowledge_history : "project_id, entry_id"
     knowledge_catalogs ||--o{ knowledge_imports : "project_id"
     knowledge_entries ||--o{ knowledge_imports : "project_id, entry_id"
+    knowledge_entries ||--o{ knowledge_publications : "project_id, entry_id"
+    knowledge_publications ||--o{ knowledge_publication_exceptions : "entry_id"
+    projects ||--o{ knowledge_publication_exceptions : "project_id"
 ```
 
 ### Evidence
@@ -1379,6 +1382,36 @@ Idempotency receipts for applying portable entries to a particular project.
 
 - PK `(project_id, entry_digest)`.
 - FK `(project_id)` → `knowledge_catalogs(project_id)` ON DELETE CASCADE.
+- FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
+
+### knowledge_publication_exceptions
+
+Projects explicitly excluded by the owner. Both lookup and automatic selection honor these exceptions.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `entry_id` | TEXT | no | Instance publication. |
+| `project_id` | INTEGER | no | Excluded project. |
+
+- PK `(entry_id, project_id)`.
+- FK `(entry_id)` → `knowledge_publications(entry_id)` ON DELETE CASCADE.
+- FK `(project_id)` → `projects(id)` ON DELETE CASCADE.
+
+### knowledge_publications
+
+Owner-controlled visibility for an originating knowledge entry. The entry stores its wording and sources. A publication can be restricted independently so locally valid guidance remains available. Maintenance checks publications with their owning catalog and can narrow, flag or withdraw sharing.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Project holding the entry and evidence. |
+| `entry_id` | TEXT | no | Stable entry ID exposed by shared lookups. |
+| `status` | TEXT | no | Active, conflicted or withdrawn. |
+| `role` | TEXT | no | Agent role for automatic selection, or any. |
+| `category` | TEXT | no | Exact work category, or empty. |
+| `keywords` | TEXT | no | Task keyword selector, or empty. |
+| `reason` | TEXT | no | Private rationale for the publication status. |
+
+- PK `(entry_id)`.
 - FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.
 
 ### knowledge_sources

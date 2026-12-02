@@ -15,6 +15,7 @@ use crate::{
         Deferred, ModelConfig, ROLES, Service,
         execution::{Run, Step},
         has_golden_screens,
+        knowledge::Audience,
     },
     instance::Paths,
     storage::Result,
@@ -319,6 +320,12 @@ fn answered_turn(
     };
     let mut stream = provider::Stream::new(turn.provider);
     let mut prompt = prompt;
+    let audience = Audience::parse(configured).expect("configured task role");
+    if let Some(notice) = super::knowledge::task_guidance(service, run, audience, &mut prompt)?
+        && let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)?
+    {
+        return Ok(outcome);
+    }
     if configured == "execution" {
         prompt.push_str(&service.discussion_brief(run)?);
         let restored = service.restore_discussion(run, step)?;

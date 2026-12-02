@@ -422,6 +422,25 @@ CREATE TABLE knowledge_entries (
 );
 CREATE INDEX ix_knowledge_topic ON knowledge_entries(project_id,topic,status);
 
+-- Only an explicit owner decision creates a publication. Its wording, evidence
+-- and provenance stay on the originating entry.
+CREATE TABLE knowledge_publications (
+    project_id INTEGER NOT NULL,
+    entry_id TEXT NOT NULL PRIMARY KEY,
+    status TEXT NOT NULL CHECK (status IN ('active','conflicted','withdrawn')),
+    role TEXT NOT NULL CHECK (role IN ('any','execution','review','validation','remediation','planning')),
+    category TEXT NOT NULL,
+    keywords TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE
+);
+
+CREATE TABLE knowledge_publication_exceptions (
+    entry_id TEXT NOT NULL REFERENCES knowledge_publications(entry_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    PRIMARY KEY (entry_id,project_id)
+);
+
 CREATE TABLE knowledge_sources (
     project_id INTEGER NOT NULL,
     entry_id TEXT NOT NULL,

@@ -178,7 +178,7 @@ fn remediation_turn(
     run: &Run,
     ctx: &mut Context<'_>,
     (scope, label): (&str, &str),
-    (prompt, schema): (String, serde_json::Value),
+    (mut prompt, schema): (String, serde_json::Value),
     access: Access,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
     let model = role_model(run, "remediation").expect("preflight models");
@@ -206,6 +206,15 @@ fn remediation_turn(
         }
     );
     if let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)? {
+        return Ok((step, stream, Some(outcome)));
+    }
+    if let Some(notice) = super::knowledge::task_guidance(
+        service,
+        run,
+        crate::application::knowledge::Audience::Remediation,
+        &mut prompt,
+    )? && let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)?
+    {
         return Ok((step, stream, Some(outcome)));
     }
     let launch = provider.launch(

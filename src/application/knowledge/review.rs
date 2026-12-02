@@ -14,6 +14,8 @@ struct Candidate {
     sources: Vec<Observation>,
     conflicts: Vec<(String, String)>,
     sources_truncated: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    publication: Option<sharing::Publication>,
 }
 
 #[derive(Debug, Serialize)]
@@ -49,10 +51,14 @@ pub(crate) struct Decision {
 #[serde(rename_all = "snake_case")]
 enum Action {
     Keep,
+    KeepShared,
     Activate,
     Archive,
     Merge,
     Conflict,
+    NarrowShared,
+    WithdrawShared,
+    ConflictShared,
 }
 
 impl Service {
@@ -298,6 +304,7 @@ fn read_candidate(db: &Connection, catalog: &Catalog, id: &str) -> Result<Candid
         sources,
         conflicts: links.into_iter().take(REVIEW_LIMIT).collect(),
         sources_truncated,
+        publication: sharing::publication(db, catalog.project, id)?,
     })
 }
 
@@ -455,6 +462,11 @@ fn validate_decisions<'a>(
     }
     // Check every source included in the decision input again before any writes.
     for candidate in &batch.candidates {
+        require(
+            sharing::publication(db, catalog.project, &candidate.entry.id)?
+                == candidate.publication,
+            "Publication changed during knowledge review",
+        )?;
         let (current, _) = review_sources(db, catalog, &candidate.entry.id, false)?;
         require(
             current
@@ -475,7 +487,10 @@ fn validate_decisions<'a>(
                 v.related.is_some_and(|r| {
                     result.iter().all(|d| {
                         d.subject.entry.id != r.entry.id
-                            || matches!(d.decision.action, Action::Keep | Action::Activate)
+                            || matches!(
+                                d.decision.action,
+                                Action::Keep | Action::KeepShared | Action::Activate
+                            )
                     })
                 })
             }),
@@ -508,6 +523,16 @@ fn citation<'a>(
             related.is_none() && cited.is_some(),
             "Verification requires its own current source",
         )?,
+        Action::KeepShared => require(
+            related.is_none()
+                && cited.is_some()
+                && subject.entry.status == Status::Active
+                && subject
+                    .publication
+                    .as_ref()
+                    .is_some_and(sharing::Publication::active),
+            "Keeping shared guidance requires current evidence and an active publication",
+        )?,
         Action::Merge => require(
             cited.is_some_and(|s| s.verification == Verification::Verified)
                 && related.is_some_and(|r| {
@@ -533,6 +558,15 @@ fn citation<'a>(
                 )?;
             }
         }
+        Action::NarrowShared | Action::WithdrawShared | Action::ConflictShared => require(
+            subject
+                .publication
+                .as_ref()
+                .is_some_and(sharing::Publication::under_review)
+                && related.is_none()
+                && cited.is_some(),
+            "Restricting shared guidance requires a publication and its own current evidence",
+        )?,
     }
     Ok(cited)
 }
@@ -562,16 +596,25 @@ fn apply_decisions(audit: &Audit<'_>, catalog: &Catalog, decisions: &[Verified<'
             audit.conflict(&item.subject.entry.id, &related.id, &review_reason(item))?;
         }
     }
+    for item in decisions {
+        let id = &item.subject.entry.id;
+        let reason = review_reason(item);
+        match item.decision.action {
+            Action::NarrowShared => sharing::narrow(audit, id, &reason)?,
+            Action::WithdrawShared => sharing::withdraw(audit, id, &reason)?,
+            Action::ConflictShared => sharing::flag(audit, id, &reason)?,
+            _ => {}
+        }
+    }
     let mut merged = BTreeMap::new();
     for item in decisions {
         let entry = &item.subject.entry;
         let reason = review_reason(item);
         match item.decision.action {
             Action::Merge => {
-                let into = &item
-                    .related
-                    .expect("review merge has a surviving entry")
-                    .entry;
+                let destination = item.related.expect("review merge has a surviving entry");
+                narrow_if_reconfirming(audit, catalog, destination, &reason)?;
+                let into = &destination.entry;
                 let conflict_ids = conflicts(audit.db, audit.project, &entry.id)?;
                 for (other, reason) in conflict_ids {
                     if other != into.id {
@@ -583,7 +626,10 @@ fn apply_decisions(audit: &Audit<'_>, catalog: &Catalog, decisions: &[Verified<'
                 audit.confirm_source(&into.id, &witness.source, &reason)?;
                 merged.insert(&into.id, reason);
             }
-            Action::Keep | Action::Activate => {
+            Action::Keep | Action::KeepShared | Action::Activate => {
+                if item.decision.action != Action::KeepShared {
+                    narrow_if_reconfirming(audit, catalog, item.subject, &reason)?;
+                }
                 let cited = item.cited.expect("verification cites evidence");
                 let mut source = cited.source.clone();
                 if cited.verification == Verification::Changed {
@@ -609,12 +655,35 @@ fn apply_decisions(audit: &Audit<'_>, catalog: &Catalog, decisions: &[Verified<'
         }
     }
     for item in decisions {
-        if matches!(item.decision.action, Action::Keep | Action::Activate) {
+        if matches!(
+            item.decision.action,
+            Action::Keep | Action::KeepShared | Action::Activate
+        ) {
             let entry = required_entry(audit.db, audit.project, &item.subject.entry.id)?;
             if item.decision.action == Action::Activate || entry.status == Status::Active {
                 admit(audit, catalog, &entry, &review_reason(item))?;
             }
         }
+    }
+    Ok(())
+}
+
+fn narrow_if_reconfirming(
+    audit: &Audit<'_>,
+    catalog: &Catalog,
+    candidate: &Candidate,
+    reason: &str,
+) -> Result<()> {
+    if candidate
+        .publication
+        .as_ref()
+        .is_some_and(sharing::Publication::active)
+        && verification(
+            &observations(audit.db, catalog, &candidate.entry.id, false)?,
+            true,
+        ) != Verification::Verified
+    {
+        sharing::narrow(audit, &candidate.entry.id, reason)?;
     }
     Ok(())
 }
@@ -716,6 +785,74 @@ mod tests {
         let rows = service.search_knowledge("", 20, false)?;
         let active: BTreeSet<_> = rows.iter().map(|summary| summary.id.as_str()).collect();
         assert_eq!(active, BTreeSet::from(expected));
+        Ok(())
+    }
+
+    #[test]
+    fn interrupted_sharing_review_cannot_override_a_new_owner_decision() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        let second = temp.path().join("second");
+        fs::create_dir(&root)?;
+        fs::create_dir(&second)?;
+        write_review_sources(&root)?;
+        let mut source = open(&state, &root)?;
+        let reader = Service::open(Database::open_in(&state)?, &second, Some("second"))?;
+        let id = record(&mut source, "atomic", "Use atomic rename", "safe", "")?;
+        source.set_knowledge_schedule(1000, 10_000)?;
+        let publish = Save {
+            share: true,
+            title: None,
+            guidance: None,
+            applicability: None,
+            reusable_because: None,
+            role: None,
+            category: None,
+            keywords: None,
+            exceptions: None,
+            reason: "Checkpoint guidance also applies to the instance".into(),
+        };
+        let token = source.preview_knowledge_save(&id, &publish)?.token;
+        source.save_knowledge(&id, &publish, &token)?;
+        assert!(reader.get_knowledge(&id, false)?.is_some());
+        let abandoned = source
+            .prepare_knowledge_review(11_000)?
+            .expect("review due");
+        drop(source);
+
+        let mut source = open(&state, &root)?;
+        let edit = Save {
+            guidance: Some("Rename a completed checkpoint atomically".into()),
+            ..publish.clone()
+        };
+        let token = source.preview_knowledge_save(&id, &edit)?.token;
+        source.save_knowledge(&id, &edit, &token)?;
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "planning".into(),
+            effort: None,
+        };
+        let decision =
+            || review_decision(&id, Action::ConflictShared, None, "The scope is unresolved");
+        assert!(!source.finish_knowledge_review(&abandoned, &model, vec![decision()], 11_000)?);
+        assert_eq!(
+            reader
+                .get_knowledge(&id, false)?
+                .unwrap()
+                .entry
+                .advice
+                .guidance,
+            "Rename a completed checkpoint atomically"
+        );
+
+        let fresh = source
+            .prepare_knowledge_review(11_000)?
+            .expect("fresh review due");
+        assert!(source.finish_knowledge_review(&fresh, &model, vec![decision()], 11_000)?);
+        assert!(reader.get_knowledge(&id, true)?.is_none());
+        assert!(source.get_knowledge(&id, false)?.is_some());
+        assert!(!source.finish_knowledge_review(&fresh, &model, vec![decision()], 11_000)?);
         Ok(())
     }
 

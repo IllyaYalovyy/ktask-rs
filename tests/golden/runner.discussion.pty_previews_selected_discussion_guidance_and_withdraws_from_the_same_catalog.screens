@@ -1,0 +1,525 @@
+@@ knowledge catalog · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → ╭ Project knowledge ─────────────────────────────────────────────────────────╮h         │
+│Ready · r │No entries in this project.                                                 │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│Action                                                                      │          │
+╰──────────│< Edit entry >   click / Space to change                                    │──────────╯
+╭ Activity │Entry ID or source message #                                                │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ draft selected message · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan th╭ Draft reusable knowledge ──────────────────────────────────────────────────╮
+ Ready · r │Choose the wording supported by the selected message.                       │
+╭ Workflow │Topic key                                                                   │──────────╮
+│Setup · Ne│▏                                                                           │          │
+│○ Setup → │Title                                                                       │h         │
+│Ready · r │Code review guidance                                                        │          │
+│Can run · │Applicability                                                               │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│Guidance                                                                    │──────────╯
+╭ Activity │Cover retry in review. Private customer detail.                             │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │                                                                            │          │
+│          │Why reusable                                                                │          │
+│          │                                                                            │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Create proposal] [Cancel] [Up] [Down]                               │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ scope defaults to this project · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects╭ Edit guidance ─────────────────────────────────────────────────────────────╮
+ Current #1│Code review guidance                                                        │
+ Queue · la│Scope choices · This project or All my projects on this instance            │
+ #1 Plan th│Scope                                                                       │
+ Ready · r │< This project >   click / Space to change                                  │
+╭ Workflow │Guidance                                                                    │──────────╮
+│Setup · Ne│Cover retry in review. Private customer detail.                             │          │
+│○ Setup → │                                                                            │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Applicability                                                               │          │
+│Budget 0 o│Recovery code                                                               │          │
+╰──────────│Decision reason                                                             │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│Agent role                                                                  │ified     │
+│          │< any >   click / Space to change                                           │          │
+│          │Work category (optional)                                                    │          │
+│          │                                                                            │          │
+│          │Title                                                                       │          │
+│          │Code review guidance                                                        │          │
+│          │Why reusable                                                                │          │
+│          │Every recovery path can be interrupted                                      │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Preview] [Cancel] [Up] [Down]                                       │──────────╯
+#1 [r Run] │                                                                            │
+Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ exact publication preview · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects╭ Knowledge preview ─────────────────────────────────────────────────────────╮
+ Current #1│All my projects on this instance · Code review guidance                     │
+ Queue · la│Topic retry-review · decision                                               │
+ #1 Plan th│Scope                                                                       │
+ Ready · r │< All my projects on this instance >   click / Space to change              │
+╭ Workflow │Guidance                                                                    │──────────╮
+│Setup · Ne│Review recovery after interruption.                                         │          │
+│○ Setup → │                                                                            │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Applicability                                                               │          │
+│Budget 0 o│Recovery code                                                               │          │
+╰──────────│Decision reason                                                             │──────────╯
+╭ Activity │The retry rule applies to recovery code▏                                    │r Details]╮
+│• #1 creat│Agent role                                                                  │ified     │
+│          │< any >   click / Space to change                                           │          │
+│          │Work category (optional)                                                    │          │
+│          │                                                                            │          │
+│          │Title                                                                       │          │
+│          │Code review guidance                                                        │          │
+│          │Why reusable                                                                │          │
+│          │Every recovery path can be interrupted                                      │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Save] [Cancel] [Up] [Down]                                          │──────────╯
+#1 [r Run] │                                                                            │
+Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ shared entry saved · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Ne╭ Project knowledge ─────────────────────────────────────────────────────────╮          │
+│○ Setup → │Knowledge saved                                                             │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Code review guidance · active · All my projects on this instance            │          │
+│Budget 0 o│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+╰──────────│Action                                                                      │──────────╯
+╭ Activity │< Edit entry >   click / Space to change                                    │r Details]╮
+│• #1 creat│Entry ID or source message #                                                │ified     │
+│          │                                                                            │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ project-only preview · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects╭ Knowledge preview ─────────────────────────────────────────────────────────╮
+ Current #1│This project · Code review guidance                                         │
+ Queue · la│Topic retry-review · decision                                               │
+ #1 Plan th│Scope                                                                       │
+ Ready · r │< This project >   click / Space to change                                  │
+╭ Workflow │Guidance                                                                    │──────────╮
+│Setup · Ne│Review recovery after interruption.                                         │          │
+│○ Setup → │                                                                            │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Applicability                                                               │          │
+│Budget 0 o│Recovery code                                                               │          │
+╰──────────│Decision reason                                                             │──────────╯
+╭ Activity │Keep this rule local▏                                                       │r Details]╮
+│• #1 creat│Agent role                                                                  │ified     │
+│          │< any >   click / Space to change                                           │          │
+│          │Work category (optional)                                                    │          │
+│          │                                                                            │          │
+│          │Title                                                                       │          │
+│          │Code review guidance                                                        │          │
+│          │Why reusable                                                                │          │
+│          │Every recovery path can be interrupted                                      │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+╰──────────│[Copy] [Save] [Cancel] [Up] [Down]                                          │──────────╯
+#1 [r Run] │                                                                            │
+Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ local entry saved · 100x28 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Ne╭ Project knowledge ─────────────────────────────────────────────────────────╮          │
+│○ Setup → │Knowledge saved                                                             │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Code review guidance · active · This project                                │          │
+│Budget 0 o│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+╰──────────│Action                                                                      │──────────╯
+╭ Activity │< Edit entry >   click / Space to change                                    │r Details]╮
+│• #1 creat│Entry ID or source message #                                                │ified     │
+│          │                                                                            │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ knowledge catalog · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
+│                              │No entries in this project.                                                 │                              │
+│                              │                                                                            │                              │
+│                              │Action                                                                      │                              │
+│                              │< Edit entry >   click / Space to change                                    │                              │
+│                              │Entry ID or source message #                                                │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ draft selected message · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Draft reusable knowledge ──────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Choose the wording supported by the selected message.                       │ified                         │
+│                              │Topic key                                                                   │                              │
+│                              │▏                                                                           │                              │
+│                              │Title                                                                       │                              │
+│                              │Code review guidance                                                        │                              │
+│                              │Applicability                                                               │                              │
+│                              │                                                                            │                              │
+│                              │Guidance                                                                    │                              │
+│                              │Cover retry in review. Private customer detail.                             │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Why reusable                                                                │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Create proposal] [Cancel] [Up] [Down]                               │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ scope defaults to this project · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repa╭ Edit guidance ─────────────────────────────────────────────────────────────╮                              │
+│Can run · u Readiness         │Code review guidance                                                        │                              │
+│Budget 0 of 3 used            │Scope choices · This project or All my projects on this instance            │                              │
+╰──────────────────────────────│Scope                                                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│< This project >   click / Space to change                                  │───────────────[Enter Details]╮
+│• #1 created: Plan the result │Guidance                                                                    │ified                         │
+│                              │Cover retry in review. Private customer detail.                             │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Applicability                                                               │                              │
+│                              │Recovery code                                                               │                              │
+│                              │Decision reason                                                             │                              │
+│                              │                                                                            │                              │
+│                              │Agent role                                                                  │                              │
+│                              │< any >   click / Space to change                                           │                              │
+│                              │Work category (optional)                                                    │                              │
+│                              │                                                                            │                              │
+│                              │Title                                                                       │                              │
+│                              │Code review guidance                                                        │                              │
+│                              │Why reusable                                                                │                              │
+│                              │Every recovery path can be interrupted                                      │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Preview] [Cancel] [Up] [Down]                                       │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ exact publication preview · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repa╭ Knowledge preview ─────────────────────────────────────────────────────────╮                              │
+│Can run · u Readiness         │All my projects on this instance · Code review guidance                     │                              │
+│Budget 0 of 3 used            │Topic retry-review · decision                                               │                              │
+╰──────────────────────────────│Scope                                                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│< All my projects on this instance >   click / Space to change              │───────────────[Enter Details]╮
+│• #1 created: Plan the result │Guidance                                                                    │ified                         │
+│                              │Review recovery after interruption.                                         │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Applicability                                                               │                              │
+│                              │Recovery code                                                               │                              │
+│                              │Decision reason                                                             │                              │
+│                              │The retry rule applies to recovery code▏                                    │                              │
+│                              │Agent role                                                                  │                              │
+│                              │< any >   click / Space to change                                           │                              │
+│                              │Work category (optional)                                                    │                              │
+│                              │                                                                            │                              │
+│                              │Title                                                                       │                              │
+│                              │Code review guidance                                                        │                              │
+│                              │Why reusable                                                                │                              │
+│                              │Every recovery path can be interrupted                                      │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ shared entry saved · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
+│                              │Knowledge saved                                                             │                              │
+│                              │                                                                            │                              │
+│                              │Code review guidance · active · All my projects on this instance            │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Action                                                                      │                              │
+│                              │< Edit entry >   click / Space to change                                    │                              │
+│                              │Entry ID or source message #                                                │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ project-only preview · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repa╭ Knowledge preview ─────────────────────────────────────────────────────────╮                              │
+│Can run · u Readiness         │This project · Code review guidance                                         │                              │
+│Budget 0 of 3 used            │Topic retry-review · decision                                               │                              │
+╰──────────────────────────────│Scope                                                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│< This project >   click / Space to change                                  │───────────────[Enter Details]╮
+│• #1 created: Plan the result │Guidance                                                                    │ified                         │
+│                              │Review recovery after interruption.                                         │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Applicability                                                               │                              │
+│                              │Recovery code                                                               │                              │
+│                              │Decision reason                                                             │                              │
+│                              │Keep this rule local▏                                                       │                              │
+│                              │Agent role                                                                  │                              │
+│                              │< any >   click / Space to change                                           │                              │
+│                              │Work category (optional)                                                    │                              │
+│                              │                                                                            │                              │
+│                              │Title                                                                       │                              │
+│                              │Code review guidance                                                        │                              │
+│                              │Why reusable                                                                │                              │
+│                              │Every recovery path can be interrupted                                      │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ local entry saved · 140x45 · keyboard+mouse
+ project   Projects: 0 need you · 0 running
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task
+ #1 Plan the result
+ Ready · r Run; checks and repair run automatically
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
+│                              │Knowledge saved                                                             │                              │
+│                              │                                                                            │                              │
+│                              │Code review guidance · active · This project                                │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Action                                                                      │                              │
+│                              │< Edit entry >   click / Space to change                                    │                              │
+│                              │Entry ID or source message #                                                │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Run] [F8 More actions]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
