@@ -46,25 +46,45 @@ pub(crate) struct StoredWorkspace {
     pub(crate) service: Service,
     /// The stored tasks the screen's projection came from, by id.
     pub(crate) stored: BTreeMap<usize, domain::Task>,
-    proposal_job: Option<ProposalJob>,
+    proposal_job:
+        Option<Job<VersionedTask, Result<crate::runner::agent::BreakdownProposal, String>>>,
     queue_review: Option<queue_review::Job>,
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
-    pr_check: Option<PrCheck>,
+    pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
     pub(crate) review_required: bool,
 }
 
-struct PrCheck {
-    task: usize,
-    url: String,
+struct Job<T, R> {
+    target: T,
     cancelled: Arc<AtomicBool>,
-    handle: Option<JoinHandle<crate::storage::Result<domain::delivery::PrObservation>>>,
+    handle: Option<JoinHandle<R>>,
 }
 
-impl Drop for PrCheck {
+impl<T, R: Send + 'static> Job<T, R> {
+    fn spawn(target: T, run: impl FnOnce(&AtomicBool) -> R + Send + 'static) -> Self {
+        let cancelled = Arc::new(AtomicBool::new(false));
+        let stop = cancelled.clone();
+        Self {
+            target,
+            cancelled,
+            handle: Some(std::thread::spawn(move || run(&stop))),
+        }
+    }
+
+    fn is_finished(&self) -> bool {
+        self.handle.as_ref().is_some_and(JoinHandle::is_finished)
+    }
+
+    fn join(&mut self) -> std::thread::Result<R> {
+        self.handle.take().expect("job handle").join()
+    }
+}
+
+impl<T, R> Drop for Job<T, R> {
     fn drop(&mut self) {
         self.cancelled.store(true, Ordering::Relaxed);
         if let Some(handle) = self.handle.take() {
@@ -73,29 +93,12 @@ impl Drop for PrCheck {
     }
 }
 
-struct ProposalJob {
-    target: VersionedTask,
-    cancelled: std::sync::Arc<std::sync::atomic::AtomicBool>,
-    handle:
-        Option<std::thread::JoinHandle<Result<crate::runner::agent::BreakdownProposal, String>>>,
-}
-
 /// Stop or Mark done on a running task: the worker was asked to pause, and the control
 /// completes once its runner has exited, without blocking the screen.
 struct PendingControl {
     action: Action,
     id: usize,
 }
-impl Drop for ProposalJob {
-    fn drop(&mut self) {
-        self.cancelled
-            .store(true, std::sync::atomic::Ordering::Relaxed);
-        if let Some(handle) = self.handle.take() {
-            let _ = handle.join();
-        }
-    }
-}
-
 impl StoredWorkspace {
     pub fn open(screen: &mut Screen, service: Service) -> Result<Self, String> {
         let mut workspace = Self {
@@ -304,24 +307,18 @@ impl StoredWorkspace {
         let paths = screen.instance.paths().map_err(|e| e.to_string())?;
         let cwd = self.service.project_root().map_err(|e| e.to_string())?;
         let target = self.target(id)?;
-        let cancelled = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-        let stop = cancelled.clone();
-        self.proposal_job = Some(ProposalJob {
-            target,
-            cancelled,
-            handle: Some(std::thread::spawn(move || {
-                crate::runner::agent::propose_breakdown(
-                    &stop,
-                    &model,
-                    &definition.title,
-                    &definition.goal,
-                    &definition.criteria,
-                    &paths,
-                    &cwd,
-                )
-                .map_err(|e| e.to_string())
-            })),
-        });
+        self.proposal_job = Some(Job::spawn(target, move |stop| {
+            crate::runner::agent::propose_breakdown(
+                stop,
+                &model,
+                &definition.title,
+                &definition.goal,
+                &definition.criteria,
+                &paths,
+                &cwd,
+            )
+            .map_err(|e| e.to_string())
+        }));
         Ok(Dialog::new(
             DialogKind::BreakdownPending,
             "Requesting breakdown proposal",
@@ -341,14 +338,11 @@ impl StoredWorkspace {
             self.proposal_job.take();
             return true;
         }
-        if !job.handle.as_ref().unwrap().is_finished() {
+        if !job.is_finished() {
             return false;
         }
         let mut job = self.proposal_job.take().unwrap();
         let result = job
-            .handle
-            .take()
-            .unwrap()
             .join()
             .unwrap_or_else(|_| Err("Breakdown worker panicked".into()));
         screen.dialog = None;
@@ -1122,8 +1116,13 @@ impl StoredWorkspace {
         let DialogKind::Inspect { id, .. } = dialog.kind else {
             return;
         };
-        let Some(receipt) = self.service.history_delivery(id as i64).ok().flatten() else {
-            return;
+        let receipt = match self.service.history_delivery(id as i64) {
+            Ok(Some(receipt)) => receipt,
+            Ok(None) => return,
+            Err(error) => {
+                dialog.error = format!("Could not read the local PR receipt: {error}");
+                return;
+            }
         };
         let (Some(url), Some(destination)) = (receipt.pr_url, receipt.destination) else {
             return;
@@ -1135,57 +1134,50 @@ impl StoredWorkspace {
                 return;
             }
         };
-        let cancelled = Arc::new(AtomicBool::new(false));
-        let stop = cancelled.clone();
         let recorded_url = url.clone();
-        self.pr_check = Some(PrCheck {
-            task: id,
-            url,
-            cancelled,
-            handle: Some(std::thread::spawn(move || {
-                crate::runner::delivery::observe_pr(&paths, &destination, &recorded_url, &stop)
-            })),
-        });
-        dialog.error = "Checking PR status…".into();
+        self.pr_check = Some(Job::spawn((id, url), move |stop| {
+            crate::runner::delivery::observe_pr(&paths, &destination, &recorded_url, stop)
+        }));
+        dialog.error.clear();
     }
 
     fn poll_history_pr(&mut self, screen: &mut Screen) -> bool {
-        if !self
-            .pr_check
-            .as_ref()
-            .and_then(|check| check.handle.as_ref())
-            .is_some_and(JoinHandle::is_finished)
-        {
+        if !self.pr_check.as_ref().is_some_and(Job::is_finished) {
             return false;
         }
         let mut check = self.pr_check.take().expect("finished PR check");
-        let result = check
-            .handle
-            .take()
-            .expect("PR check handle")
-            .join()
-            .ok()
-            .and_then(Result::ok)
-            .is_some_and(|observation| {
-                self.service
-                    .observe_history_pr(&check.url, observation)
-                    .is_ok()
-            });
+        let remote = check.join();
+        let (task, url) = &check.target;
+        let result = match remote {
+            Ok(Ok(observation)) => self
+                .service
+                .observe_history_pr(url, observation)
+                .map_err(|error| format!("Could not save PR status locally: {error}")),
+            Ok(Err(error)) => Err(error.to_string()),
+            Err(_) => Err("PR check worker panicked".into()),
+        };
         let Some(dialog) = screen.dialog.as_ref().filter(|dialog| {
             matches!(
-                dialog.kind, DialogKind::Inspect { id, section: 6, .. } if id == check.task
+                dialog.kind, DialogKind::Inspect { id, section, .. }
+                    if id == *task && section == EvidenceSection::Overview.index()
             )
         }) else {
+            screen.message(match result {
+                Ok(()) => format!("#{task} PR status checked"),
+                Err(error) => format!("#{task} PR check failed: {error}"),
+            });
             return true;
         };
         let body = self.inspect_body(screen, dialog);
         if let Some(dialog) = &mut screen.dialog {
             dialog.body = body;
-            dialog.error = if result {
-                String::new()
-            } else {
-                "PR status unavailable from the remote".into()
-            };
+            match result {
+                Ok(()) => {
+                    dialog.scroll = 0;
+                    dialog.error.clear();
+                }
+                Err(error) => dialog.error = error,
+            }
         }
         true
     }
@@ -1534,6 +1526,10 @@ impl Backend for StoredWorkspace {
                 .is_some_and(|r| r.pr_url.is_some())
     }
 
+    fn history_pr_checking(&self) -> Option<usize> {
+        self.pr_check.as_ref().map(|check| check.target.0)
+    }
+
     fn has_history_evidence(
         &self,
         _screen: &Screen,
@@ -1550,13 +1546,10 @@ impl Backend for StoredWorkspace {
         match section {
             EvidenceSection::Overview => true,
             EvidenceSection::Summary | EvidenceSection::Results => !record.steps.is_empty(),
-            EvidenceSection::Reviews => record.steps.iter().any(|step| step.role == "review"),
-            EvidenceSection::Failures => record.steps.iter().any(|step| {
-                matches!(
-                    step.state.as_str(),
-                    "failed" | "interrupted" | "changes_requested"
-                ) || step.counts.is_some_and(|counts| counts.failed > 0)
-            }),
+            EvidenceSection::Reviews | EvidenceSection::Failures => self
+                .service
+                .step_group_count(record.id, section == EvidenceSection::Reviews)
+                .is_ok_and(|count| count > 0),
             EvidenceSection::Transcripts => !record.artifacts.is_empty(),
             EvidenceSection::Output => self.service.has_output_evidence(record.id).unwrap_or(false),
         }

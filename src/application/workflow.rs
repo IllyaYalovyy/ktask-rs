@@ -7,20 +7,19 @@ use super::{
     *,
 };
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) enum Delivery {
-    #[default]
-    Local,
-    Direct,
-    Pr,
+stored_names! {
+    #[derive(Default)]
+    pub enum Delivery {
+        #[default]
+        Local => "local",
+        Direct => "direct",
+        Pr => "pr",
+    }
 }
+
 impl Delivery {
     fn of(mode: &str) -> Self {
-        match mode {
-            "direct" => Self::Direct,
-            "pr" => Self::Pr,
-            _ => Self::Local,
-        }
+        Self::parse(mode).unwrap_or_default()
     }
 }
 

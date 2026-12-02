@@ -8175,7 +8175,12 @@ case "$*" in
   pr\ edit*) :;;
   pr\ view\ https://github.com/owner/repo/pull/1\ --repo=github.com/owner/repo\ --json\ url,state)
     state=$(cat "$HOME/pr-state") || exit 1
-    [ "$state" != offline ] || exit 2
+    case "$state" in
+      hold-*)
+        while [ ! -f "$HOME/release-pr-check" ]; do sleep 0.05; done
+        state=${state#hold-};;
+    esac
+    if [ "$state" = offline ]; then echo "Run gh auth login" >&2; exit 2; fi
     url=https://github.com/owner/repo/pull/1
     if [ "$state" = wrong ]; then url=https://github.com/owner/repo/pull/2; state=MERGED; fi
     printf '{"url":"%s","state":"%s"}\n' "$url" "$state";;
@@ -8217,6 +8222,11 @@ esac
     initial.screen("details closed", |s| !s.contains("Task details / attempts"))?;
     initial.send("q")?;
     initial.finish()?;
+    // publish moves a resumed delivery back to checkpointed while retaining its PR.
+    f.db()?.connection().execute(
+        "UPDATE attempt_delivery SET stage='checkpointed' WHERE attempt_id=(SELECT max(id) FROM attempts)",
+        [],
+    )?;
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
             let db = f.db()?;
@@ -8243,6 +8253,12 @@ esac
                 ("OPEN", "Open", "PR REOPENED"),
                 ("MERGED", "Merged", "PR MERGED"),
             ] {
+                if remote == "CLOSED" {
+                    terminal.send("\x1b[F")?;
+                    terminal.screen("overview scrolled away from PR status", |s| {
+                        !s.contains("PR status:") && s.contains("[Check PR]")
+                    })?;
+                }
                 fs::write(&state, remote)?;
                 press(&mut terminal, mouse, "Check PR", "u")?;
                 let details = terminal.screen("dated PR status", |s| {
@@ -8262,7 +8278,8 @@ esac
             })?;
             press(&mut terminal, mouse, "Check PR", "u")?;
             let offline = terminal.screen("offline keeps dated merge", |s| {
-                s.contains("PR status unavailable from the remote")
+                s.contains("gh pr view exited with code 2")
+                    && s.contains("Run gh auth login")
                     && s.contains("PR status: Merged (last observed ")
             })?;
             support::record("PR MERGED OFFLINE", mouse, &offline);
@@ -8270,8 +8287,91 @@ esac
             terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
             terminal.send("q")?;
             terminal.finish()?;
+
+            let release = f.scratch.path().join("release-pr-check");
+            fs::write(&state, "hold-offline")?;
+            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            terminal.screen("PR details before delayed check", |s| {
+                s.contains("[Check PR]")
+            })?;
+            press(&mut terminal, mouse, "Check PR", "u")?;
+            terminal.screen("PR check started", |s| s.contains("Checking PR status…"))?;
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("details closed while checking", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+            press(&mut terminal, mouse, "Enter Details", "\r")?;
+            let reopened = terminal.screen("PR check visible after reopening", |s| {
+                s.contains("Checking PR status…") && s.contains("PR status: Merged")
+            })?;
+            assert!(
+                !reopened.contains("[Check PR]") && reopened.contains("Esc close"),
+                "{reopened}"
+            );
+            support::record("PR CHECK PENDING AFTER REOPEN", mouse, &reopened);
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("closed before PR response", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+            fs::write(&release, "")?;
+            let failed = terminal.screen("closed overview reports PR failure", |s| {
+                s.contains("PR check failed")
+            })?;
+            support::record("PR FAILURE WITH DETAILS CLOSED", mouse, &failed);
+            fs::remove_file(release)?;
+            terminal.send("q")?;
+            terminal.finish()?;
         }
     }
+
+    let mut terminal = open_delivery_history(&f, 70, 22, false)?;
+    terminal.screen("dated merge before local write failure", |s| {
+        s.contains("PR status: Merged")
+    })?;
+    let db = f.db()?;
+    db.connection().execute_batch(
+        "CREATE TRIGGER refuse_test_observation BEFORE INSERT ON pull_request_observations
+         BEGIN SELECT RAISE(ABORT,'fixture refuses observation'); END;",
+    )?;
+    fs::write(&state, "OPEN")?;
+    terminal.send("u")?;
+    terminal.screen("local failure preserves the last observation", |s| {
+        s.contains("Could not save PR status locally") && s.contains("PR status: Merged")
+    })?;
+    db.connection()
+        .execute_batch("DROP TRIGGER refuse_test_observation;")?;
+    fs::write(&state, "hold-OPEN")?;
+    terminal.send("u")?;
+    terminal.screen("remote timeout reported", |s| s.contains("timed out"))?;
+    terminal.send("\x1b")?;
+    terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+    terminal.send("q")?;
+    terminal.finish()?;
+
+    let missing_gh = f.scratch.path().join("no-gh-bin");
+    fs::create_dir(&missing_gh)?;
+    std::os::unix::fs::symlink("/usr/bin/git", missing_gh.join("git"))?;
+    let mut terminal = Terminal::open_project_with_env(
+        BIN,
+        f.scratch.path(),
+        &f.root,
+        70,
+        22,
+        &[("PATH", missing_gh.to_str().unwrap())],
+    )?;
+    terminal.screen("started with gh missing", |s| s.contains("3 History"))?;
+    terminal.send("3")?;
+    terminal.screen("history with gh missing", |s| s.contains("History ·"))?;
+    terminal.send("\r")?;
+    terminal.screen("PR details with gh missing", |s| s.contains("[Check PR]"))?;
+    terminal.send("u")?;
+    terminal.screen("missing executable reported", |s| {
+        s.contains("gh executable not found on PATH")
+    })?;
+    terminal.send("\x1b")?;
+    terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+    terminal.send("q")?;
+    terminal.finish()?;
     Ok(())
 }
 

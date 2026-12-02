@@ -8,15 +8,15 @@
 ╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
 │› #1   Done     Chan│                                                                            │                    │
 │                    │Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       │cess · AI · finished│
-│                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
+│                    │Recorded steps (select Reviews for findings)                                │                    │
 │                    │Step 1 · execution · succeeded · codex/execution                            │                    │
 │                    │Worker claim (unverified): Verified result                                  │txt containing      │
 │                    │Step 2 · check · succeeded                                                  │                    │
 │                    │Supervisor check build · succeeded: Check exited 0                          │                    │
 │                    │Step 3 · review · succeeded · codex/review                                  │ntains verified     │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │                    │
+│                    │review verdict · succeeded (open Reviews for findings)                      │                    │
 │                    │Step 4 · validation · succeeded · codex/validation                          │w tokens            │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │                    │
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │cution / none       │
 │                    │Artifacts (open text in Transcripts; ,/. selects file)                      │ / none             │
@@ -27,7 +27,7 @@
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 30 · 210 new   │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Close] [Copy]        │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -66,7 +66,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
 │                    │Find transcript                                                             │                    │
 │                    │▏                                                                           │                    │
-│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │←/→ section · ,/. check · / find · PgUp/PgDn · Esc close                    │                    │
 │                    │[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #1 [Enter Details] [C│                                                                            │ussion] [F8 More]
@@ -81,17 +81,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [│rounds                                                                      │
 ╭│                                                                            │╮
 ││Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       ││
-││Recorded steps (select Reviews or Failures for findings)                    ││
+││Recorded steps (select Reviews for findings)                                ││
 ││Step 1 · execution · succeeded · codex/execution                            ││
 ││Worker claim (unverified): Verified result                                  ││
 ││Step 2 · check · succeeded                                                  ││
 ││Supervisor check build · succeeded: Check exited 0                          ││
 ││Step 3 · review · succeeded · codex/review                                  ││
-││review verdict · succeeded (open Reviews or Results for findings)           ││
+││review verdict · succeeded (open Reviews for findings)                      ││
 ││Step 4 · validation · succeeded · codex/validation                          ││
-││validation verdict · succeeded (open Reviews or Results for findings)       ││
+││validation verdict · succeeded (open Results for findings)                  ││
 ││Accepted: validation passed                                                 ││
-││←/→ section · PgUp/PgDn scroll · Esc close                                  ││
+││←/→ section · PgUp/PgDn · Esc close                                         ││
 ││[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] ││
 ╰│                                                                            │╯
 #│                                                                            │]
@@ -116,7 +116,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Revision 1 · Change a screen                                                ││
 ││Find transcript                                                             ││
 ││▏                                                                           ││
-││←/→ section · / find · PgUp/PgDn scroll · Esc close                         ││
+││←/→ section · ,/. check · / find · PgUp/PgDn · Esc close                    ││
 ││[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   ││
 ╰│[Close] [Copy]                                                              │╯
 #│                                                                            │]

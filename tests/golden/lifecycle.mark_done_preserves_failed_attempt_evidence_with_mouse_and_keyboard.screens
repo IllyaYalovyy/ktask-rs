@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │PASS  queue fixture 02                                              │
 │PASS  queue fixture 03                                              │
 │PASS  queue fixture 04                                              │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Overview] [Summary] [Failures] [Results] [Down] [Close] [Copy]     │
 │                                                                    │
 │                                                                    │
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Validation: capable / high                                          │
 │Remediation: capable / high                                         │
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Overview] [Summary] [Failures] [Results] [Up] [Close] [Copy]       │
 │                                                                    │
 │                                                                    │

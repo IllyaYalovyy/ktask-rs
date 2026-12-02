@@ -551,7 +551,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │remediation: codex/fixture-model / none                                     │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-│               │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │               │
+│               │←/→ section · / find · PgUp/PgDn · Esc close                                │               │
 │               │[Overview] [Find] [Down] [Close] [Copy]                                     │               │
 ╰───────────────│                                                                            │───────────────╯
 #2 [Enter Detail│                                                                            │ [F8 More]

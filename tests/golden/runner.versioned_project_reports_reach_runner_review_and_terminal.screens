@@ -28,7 +28,7 @@
 │                    │request timed out                                                           │                    │
 │                    │Find results                                                                │                    │
 │                    │▏                                                                           │                    │
-│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │tats] [F8 More]
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Evidence: artifact:probe.txt                                                │                    │
 │                    │Find results                                                                │                    │
 │                    │▏                                                                           │                    │
-│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │tats] [F8 More]
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
 │                    │Find results                                                                │                    │
 │                    │▏                                                                           │                    │
-│                    │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │                    │
+│                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │tats] [F8 More]
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │record                                                              │
 │Find results                                                        │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · / find · PgUp/PgDn · Esc close                        │
 │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
 │[Find] [Down] [Close] [Copy]                                        │
 │                                                                    │
@@ -146,7 +146,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Evidence: artifact:probe.txt                                        │
 │Find results                                                        │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · / find · PgUp/PgDn · Esc close                        │
 │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
 │[Find] [Up] [Down] [Close] [Copy]                                   │
 │                                                                    │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Command: sh shell-check                                             │
 │Find results                                                        │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · / find · PgUp/PgDn · Esc close                        │
 │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts]    │
 │[Find] [Up] [Down] [Close] [Copy]                                   │
 │                                                                    │

@@ -341,12 +341,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Use --paths to inspe│Details: s summary, v reviews, f failures, g results, o output, t           │                    │
 │                    │transcripts                                                                 │                    │
 │                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
+│                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │
 │                    │S: project statistics; l: events; a: add; ?: help; q: quit                  │                    │
 │                    │Forms: Tab/Shift-Tab focus · Space cycles choices                           │                    │
 │                    │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │                    │
 │                    │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │                    │
 │                    │Ctrl-A clears the whole field · Enter applies outside multiline editors     │                    │
-│                    │Esc cancels dialogs/search; Ctrl-C copies selection or quits                │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯

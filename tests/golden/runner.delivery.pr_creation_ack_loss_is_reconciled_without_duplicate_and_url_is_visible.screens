@@ -29,7 +29,7 @@
 │                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │
 │                              │  Outcome: Checks, independent review and validation passed after 0 repair  │                              │
 │                              │rounds; pull request https://github.com/Owner/Repo/pull/1                   │                              │
-│                              │←/→ section · u check PR · PgUp/PgDn scroll · Esc close                     │                              │
+│                              │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                              │
 │                              │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                              │
 ╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯
 #1 [Enter Details] [C Copy to q│                                                                            │ Events] [? Help] [q Quit]

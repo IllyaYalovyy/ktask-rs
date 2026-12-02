@@ -159,15 +159,22 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     // Errors wrap in full: their end often names the file or value to fix.
     let history_inspect =
         app.view == View::History && matches!(dialog.kind, DialogKind::Inspect { .. });
-    let help = if history_inspect && dialog.error.is_empty() {
-        Cow::Owned(history_hint(app, &dialog))
+    let history_controls = history_inspect.then(|| inspect_controls(app, &dialog));
+    let help = if let Some(controls) = &history_controls {
+        let help = history_hint(controls);
+        Cow::Owned(match app.backend.history_pr_checking() {
+            Some(task) => format!("Checking PR status… (#{task})\n{help}"),
+            None if !dialog.error.is_empty() => format!("{help}\n{}", dialog.error),
+            None => help,
+        })
     } else {
         hint(&dialog, position.is_some())
     };
     let hint = wrapped(help.trim_end(), width);
     let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RevisionDecision { .. }));
-    let hint_rows = if matches!(dialog.kind, DialogKind::Inspect { .. }) && dialog.error.is_empty()
-    {
+    let hint_rows = if history_inspect {
+        hint.len().max(1)
+    } else if matches!(dialog.kind, DialogKind::Inspect { .. }) && dialog.error.is_empty() {
         1
     } else {
         (hint.len() + overflow_rows).max(2)
@@ -278,8 +285,13 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             ("Down", Action::Scroll(8)),
             ("Copy", Action::Copy),
         ]
-    } else if history_inspect {
-        history_controls(app, &dialog)
+    } else if let Some(mut controls) = history_controls {
+        controls.retain(|&(_, action)| match action {
+            Action::Scroll(-8) => dialog.scroll > 0,
+            Action::Scroll(8) => dialog.scroll < dialog.max_scroll,
+            _ => true,
+        });
+        controls
     } else {
         controls(app, &dialog, position.is_some(), fields_overflow)
     };
@@ -293,47 +305,8 @@ fn controls(
     has_position: bool,
     fields_overflow: bool,
 ) -> Vec<(&'static str, Action)> {
-    if let DialogKind::Inspect { section, .. } = dialog.kind {
-        let mut controls = vec![
-            ("Summary", Action::EvidenceOpen(3)),
-            ("Reviews", Action::EvidenceOpen(4)),
-            ("Failures", Action::EvidenceOpen(5)),
-            ("Results", Action::EvidenceOpen(1)),
-            ("Output", Action::EvidenceOpen(0)),
-            ("Transcripts", Action::EvidenceOpen(2)),
-            ("Prev attempt", Action::PreviousAttempt),
-            ("Next attempt", Action::NextAttempt),
-        ];
-        match section {
-            0 => controls.extend([
-                ("Older", Action::EvidencePage(1)),
-                ("Newer", Action::EvidencePage(-1)),
-                ("Chunk -", Action::EvidenceChunk(-1)),
-                ("Chunk +", Action::EvidenceChunk(1)),
-                ("Find", Action::FindEvidence),
-                ("Refresh", Action::RefreshEvidence),
-            ]),
-            2 => controls.extend([
-                ("Check -", Action::EvidenceArtifact(-1)),
-                ("Check +", Action::EvidenceArtifact(1)),
-                ("Older", Action::EvidencePage(1)),
-                ("Newer", Action::EvidencePage(-1)),
-                ("Find", Action::FindEvidence),
-            ]),
-            4 | 5 => controls.extend([
-                ("Prev step", Action::EvidenceStep(-1)),
-                ("Next step", Action::EvidenceStep(1)),
-            ]),
-            1 => controls.push(("Find", Action::FindEvidence)),
-            _ => {}
-        }
-        controls.extend([
-            ("Up", Action::Scroll(-8)),
-            ("Down", Action::Scroll(8)),
-            ("Close", Action::Cancel),
-            ("Copy", Action::Copy),
-        ]);
-        return controls;
+    if matches!(dialog.kind, DialogKind::Inspect { .. }) {
+        return inspect_controls(app, dialog);
     }
     if matches!(dialog.kind, DialogKind::Readiness) {
         return readiness_controls(app);
@@ -433,36 +406,92 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
     vec![(submit, Submit), ("Cancel", Cancel)]
 }
 
-fn history_hint(app: &App, dialog: &Dialog) -> String {
-    let DialogKind::Inspect {
-        id,
-        attempt,
-        section,
-        ..
-    } = dialog.kind
-    else {
-        return String::new();
-    };
+fn history_hint(controls: &[(&str, Action)]) -> String {
     let mut keys = Vec::new();
-    if EvidenceSection::HISTORY.into_iter().any(|candidate| {
-        candidate.index() != section && app.history_section_available(id, attempt, candidate)
-    }) {
+    let offered = |matches: fn(Action) -> bool| controls.iter().any(|&(_, action)| matches(action));
+    if offered(|action| matches!(action, Action::EvidenceOpen(_))) {
         keys.push("←/→ section");
     }
-    if app.task(id).is_some_and(|task| task.attempts.len() > 1) {
+    if offered(|action| matches!(action, Action::NextAttempt | Action::PreviousAttempt)) {
         keys.push("[ ] attempt");
     }
-    if !dialog.fields.is_empty() {
+    if offered(|action| matches!(action, Action::EvidenceStep(_))) {
+        keys.push("n/p step");
+    }
+    if offered(|action| matches!(action, Action::EvidencePage(_))) {
+        keys.push("</> page");
+    }
+    if offered(|action| matches!(action, Action::EvidenceChunk(_))) {
+        keys.push("{/} chunk");
+    }
+    if offered(|action| matches!(action, Action::EvidenceArtifact(_))) {
+        keys.push(",/. check");
+    }
+    if offered(|action| action == Action::FindEvidence) {
         keys.push("/ find");
     }
-    if section == EvidenceSection::Overview.index() && app.backend.history_pr_available(id) {
+    if offered(|action| action == Action::CheckHistoryPr) {
         keys.push("u check PR");
     }
-    keys.extend(["PgUp/PgDn scroll", "Esc close"]);
+    keys.extend(["PgUp/PgDn", "Esc close"]);
     keys.join(" · ")
 }
 
-fn history_controls(app: &App, dialog: &Dialog) -> Vec<(&'static str, Action)> {
+fn inspect_controls(app: &App, dialog: &Dialog) -> Vec<(&'static str, Action)> {
+    let DialogKind::Inspect { section, .. } = dialog.kind else {
+        unreachable!("inspect controls require an Inspect dialog");
+    };
+    let current = EvidenceSection::from_index(section);
+    let mut controls = EvidenceSection::HISTORY
+        .into_iter()
+        .map(|section| (section.label(), Action::EvidenceOpen(section.index())))
+        .collect::<Vec<_>>();
+    controls.extend([
+        ("Check PR", Action::CheckHistoryPr),
+        ("Prev attempt", Action::PreviousAttempt),
+        ("Next attempt", Action::NextAttempt),
+    ]);
+    match current {
+        EvidenceSection::Output => controls.extend([
+            ("Older", Action::EvidencePage(1)),
+            ("Newer", Action::EvidencePage(-1)),
+            ("Chunk -", Action::EvidenceChunk(-1)),
+            ("Chunk +", Action::EvidenceChunk(1)),
+            ("Find", Action::FindEvidence),
+            ("Refresh", Action::RefreshEvidence),
+        ]),
+        EvidenceSection::Transcripts => controls.extend([
+            ("Check -", Action::EvidenceArtifact(-1)),
+            ("Check +", Action::EvidenceArtifact(1)),
+            ("Older", Action::EvidencePage(1)),
+            ("Newer", Action::EvidencePage(-1)),
+            ("Find", Action::FindEvidence),
+        ]),
+        EvidenceSection::Reviews | EvidenceSection::Failures => controls.extend([
+            ("Prev step", Action::EvidenceStep(-1)),
+            ("Next step", Action::EvidenceStep(1)),
+        ]),
+        EvidenceSection::Results => controls.push(("Find", Action::FindEvidence)),
+        _ => {}
+    }
+    controls.extend([
+        ("Up", Action::Scroll(-8)),
+        ("Down", Action::Scroll(8)),
+        ("Close", Action::Cancel),
+        ("Copy", Action::Copy),
+    ]);
+    if app.view == View::History {
+        filter_history_controls(app, dialog, &mut controls);
+    } else {
+        controls.retain(|&(_, action)| {
+            action != Action::EvidenceOpen(EvidenceSection::Overview.index())
+                && action != Action::CheckHistoryPr
+        });
+    }
+    controls
+}
+
+fn filter_history_controls(app: &App, dialog: &Dialog, controls: &mut Vec<(&str, Action)>) {
     let DialogKind::Inspect {
         id,
         attempt,
@@ -475,103 +504,56 @@ fn history_controls(app: &App, dialog: &Dialog) -> Vec<(&'static str, Action)> {
         ..
     } = dialog.kind
     else {
-        return Vec::new();
+        unreachable!("History controls require an Inspect dialog");
     };
-    let current = EvidenceSection::from_index(section);
-    let labels = [
-        "Overview",
-        "Summary",
-        "Reviews",
-        "Failures",
-        "Results",
-        "Output",
-        "Transcripts",
-    ];
-    let mut controls = labels
-        .into_iter()
-        .zip(EvidenceSection::HISTORY)
-        .filter(|&(_, candidate)| {
-            candidate != current && app.history_section_available(id, attempt, candidate)
-        })
-        .map(|(label, candidate)| (label, Action::EvidenceOpen(candidate.index())))
-        .collect::<Vec<_>>();
-    if current == EvidenceSection::Overview && app.backend.history_pr_available(id) {
-        controls.push(("Check PR", Action::CheckHistoryPr));
-    }
-    if let Some(task) = app.task(id)
-        && let Some(record) = task.attempts.get(attempt)
-    {
-        if attempt > 0 {
-            controls.push(("Prev attempt", Action::PreviousAttempt));
-        }
-        if attempt + 1 < task.attempts.len() {
-            controls.push(("Next attempt", Action::NextAttempt));
-        }
-        let at = EvidenceAt {
+    let task = app.task(id);
+    let at = task
+        .and_then(|task| task.attempts.get(attempt))
+        .map(|record| EvidenceAt {
             task: id,
             index: attempt,
             attempt: record.id.unwrap_or(attempt as i64),
             watermark,
-        };
-        let backend = &app.backend;
-        let screen = &app.screen;
-        if matches!(
-            current,
-            EvidenceSection::Output | EvidenceSection::Transcripts
-        ) {
-            let count = backend
-                .page_count(screen, at, current, artifact)
-                .unwrap_or_default();
-            if page + 1 < count {
-                controls.push(("Older", Action::EvidencePage(1)));
-            }
-            if page > 0 {
-                controls.push(("Newer", Action::EvidencePage(-1)));
-            }
+        });
+    let current = EvidenceSection::from_index(section);
+    let backend = &app.backend;
+    let screen = &app.screen;
+    controls.retain(|&(_, action)| match action {
+        Action::EvidenceOpen(index) => {
+            index != section
+                && app.history_section_available(id, attempt, EvidenceSection::from_index(index))
         }
-        if current == EvidenceSection::Output {
-            if chunk > 0 {
-                controls.push(("Chunk -", Action::EvidenceChunk(-1)));
-            }
-            if chunk + 1 < backend.chunk_count(at, page).unwrap_or_default() {
-                controls.push(("Chunk +", Action::EvidenceChunk(1)));
-            }
+        Action::CheckHistoryPr => {
+            current == EvidenceSection::Overview && backend.history_pr_available(id)
         }
-        if current == EvidenceSection::Transcripts {
-            if artifact > 0 {
-                controls.push(("Check -", Action::EvidenceArtifact(-1)));
-            }
-            if artifact + 1 < backend.artifact_count(at.attempt).unwrap_or_default() {
-                controls.push(("Check +", Action::EvidenceArtifact(1)));
-            }
+        Action::PreviousAttempt => at.is_some() && attempt > 0,
+        Action::NextAttempt => task.is_some_and(|task| attempt + 1 < task.attempts.len()),
+        Action::EvidencePage(-1) => page > 0,
+        Action::EvidencePage(1) => at.is_some_and(|at| {
+            page + 1
+                < backend
+                    .page_count(screen, at, current, artifact)
+                    .unwrap_or_default()
+        }),
+        Action::EvidenceChunk(-1) => chunk > 0,
+        Action::EvidenceChunk(1) => {
+            at.is_some_and(|at| chunk + 1 < backend.chunk_count(at, page).unwrap_or_default())
         }
-        if matches!(
-            current,
-            EvidenceSection::Reviews | EvidenceSection::Failures
-        ) {
-            if step > 0 {
-                controls.push(("Prev step", Action::EvidenceStep(-1)));
-            }
-            if step + 1
+        Action::EvidenceArtifact(-1) => artifact > 0,
+        Action::EvidenceArtifact(1) => at.is_some_and(|at| {
+            artifact + 1 < backend.artifact_count(at.attempt).unwrap_or_default()
+        }),
+        Action::EvidenceStep(-1) => step > 0,
+        Action::EvidenceStep(1) => at.is_some_and(|at| {
+            step + 1
                 < backend
                     .step_count(screen, at, current == EvidenceSection::Reviews)
                     .unwrap_or_default()
-            {
-                controls.push(("Next step", Action::EvidenceStep(1)));
-            }
-        }
-    }
-    if !dialog.fields.is_empty() {
-        controls.push(("Find", Action::FindEvidence));
-    }
-    if dialog.scroll > 0 {
-        controls.push(("Up", Action::Scroll(-8)));
-    }
-    if dialog.scroll < dialog.max_scroll {
-        controls.push(("Down", Action::Scroll(8)));
-    }
-    controls.extend([("Close", Action::Cancel), ("Copy", Action::Copy)]);
-    controls
+        }),
+        Action::FindEvidence => !dialog.fields.is_empty(),
+        Action::RefreshEvidence => false,
+        _ => true,
+    });
 }
 
 fn position_dialog(dialog: &mut Dialog, text: &str, lines: &[String], height: usize, width: usize) {

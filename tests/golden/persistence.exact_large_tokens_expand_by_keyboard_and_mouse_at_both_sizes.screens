@@ -820,7 +820,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
 │[Copy]                                                              │
 │                                                                    │
@@ -843,7 +843,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -866,7 +866,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -889,7 +889,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -912,7 +912,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │123,456,789,012 · cache read 98,765,432,109 · cache write           │
 │87,654,321,098 · output 76,543,210,987 · cost $0.000100 · provider  │
 │time <t>                                                            │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -935,7 +935,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -958,7 +958,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -981,7 +981,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -1004,7 +1004,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Usage: 2 calls · uncached 246,913,578,024 · cache read            │
 │197,530,864,218 · cache write 175,308,642,196 · output              │
 │153,086,421,974 · cost $0.000200                                    │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Up] [Down]       │
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -1093,7 +1093,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
 │          │Resolution: human: owner · Reviewed                                         │          │
 │          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -1139,7 +1139,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
 │          │Resolution: human: owner · Reviewed                                         │          │
 │          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -1185,7 +1185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
 │          │Resolution: human: owner · Reviewed                                         │          │
 │          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -1231,7 +1231,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
 │          │Resolution: human: owner · Reviewed                                         │          │
 │          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -1277,7 +1277,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │output 76,543,210,987 · cost $0.000100 · provider time <t>                  │          │
 │          │Resolution: human: owner · Reviewed                                         │          │
 │          │Resolution: succeeded_override · human: owner · Reviewed · <epoch>          │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │

@@ -3,7 +3,7 @@ use super::{
     ACCENT, BG, MUTED, PANEL, TEXT, current, panel, run_label, stop_after_label, text::width,
 };
 use crate::{
-    app::{Action, App, View as ScreenView},
+    app::{Action, App, EvidenceSection as Section, View as ScreenView},
     application::situation::Situation,
     presentation::Status,
 };
@@ -137,8 +137,8 @@ fn available(app: &App) -> Vec<Control> {
         ScreenView::History => vec![
             ("Enter Details", Inspect),
             ("C Copy to queue", CopyToQueue),
-            ("V Reviews", InspectSection(4)),
-            ("F Failures", InspectSection(5)),
+            ("V Reviews", InspectSection(Section::Reviews.index())),
+            ("F Failures", InspectSection(Section::Failures.index())),
             ("/ Search", Search),
             ("f Filter", Filter),
             ("Esc Clear", Clear),

@@ -1326,7 +1326,8 @@ pub(crate) fn observe_pr(
         return Err(unavailable());
     }
     // This read owns no checkout and may run alongside another window or the runner.
-    let request = crate::scratch::Scratch::new(&paths.state.join("pr-checks"))?;
+    let workers = paths.cache.join("workers");
+    let request = crate::scratch::Scratch::new(&workers)?;
     let mut command = Invocation::new(
         super::executable("gh")?,
         vec![
@@ -1338,20 +1339,26 @@ pub(crate) fn observe_pr(
             "url,state".into(),
         ],
         paths.state.clone(),
-        paths.cache.join("workers"),
+        workers,
         request.path().join("worker.lock"),
     );
     command.env.push(("GH_PROMPT_DISABLED".into(), "1".into()));
     let observed_at_ms = crate::application::now_ms();
-    let (code, output, _) = super::process::capture_readonly(
+    let (code, output, stderr) = super::process::capture_readonly(
         &paths.executable,
         &command,
         cancelled,
         Duration::from_secs(8),
-    )
-    .map_err(|_| unavailable())?;
+    )?;
     if code != 0 {
-        return Err(unavailable());
+        let stderr = String::from_utf8_lossy(&stderr);
+        let stderr = stderr.trim();
+        let exit = format!("gh pr view exited with code {code}");
+        return Err(Error::Conflict(if stderr.is_empty() {
+            exit
+        } else {
+            format!("{exit}: {stderr}")
+        }));
     }
     let result: serde_json::Value = serde_json::from_slice(&output).map_err(|_| unavailable())?;
     if !result["url"]

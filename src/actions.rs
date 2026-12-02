@@ -167,6 +167,13 @@ impl App {
             Action::Approve | Action::Reject => TaskAction::Approve,
             Action::Models | Action::Edit => TaskAction::Edit,
             Action::Move => TaskAction::Move,
+            Action::InspectSection(section) => {
+                let label = EvidenceSection::from_index(section).label().to_lowercase();
+                return match self.selected_task() {
+                    Some(task) => format!("#{} has no recorded {label} · Enter Details", task.id),
+                    None => "Select a History task to inspect its evidence".into(),
+                };
+            }
             Action::RegisterProject if self.view == View::Projects => {
                 return "This folder is already a project".into();
             }
@@ -372,9 +379,10 @@ impl App {
             Action::CheckHistoryPr => {
                 if self.view == View::History
                     && let Some(Dialog {
-                        kind: DialogKind::Inspect { id, section: 6, .. },
+                        kind: DialogKind::Inspect { id, section, .. },
                         ..
                     }) = &self.dialog
+                    && *section == EvidenceSection::Overview.index()
                     && self.backend.history_pr_available(*id)
                 {
                     self.backend.act(&mut self.screen, action);
@@ -738,7 +746,11 @@ impl App {
         };
         if index != at.index {
             let section = self.dialog.as_ref().and_then(|dialog| match dialog.kind {
-                DialogKind::Inspect { section: 6, .. } => Some(EvidenceSection::Overview),
+                DialogKind::Inspect { section, .. }
+                    if section == EvidenceSection::Overview.index() =>
+                {
+                    Some(EvidenceSection::Overview)
+                }
                 _ => None,
             });
             self.save_evidence_position();

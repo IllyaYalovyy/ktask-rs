@@ -495,7 +495,7 @@ pub(crate) fn history_details(
     selected_attempt: usize,
     delivery: crate::storage::Result<Option<domain::delivery::HistoryDelivery>>,
 ) -> String {
-    use domain::delivery::PrState;
+    use domain::{delivery::PrState, workflow::Delivery};
 
     let mut text = format!(
         "#{} {}\nOutcome: {}\n",
@@ -505,8 +505,8 @@ pub(crate) fn history_details(
     );
     match delivery {
         Ok(Some(receipt)) => {
-            match receipt.mode.as_deref() {
-                Some("local") => text.push_str("Delivery: Local only\n"),
+            match receipt.mode {
+                Some(Delivery::Local) => text.push_str("Delivery: Local only\n"),
                 Some(mode) => {
                     let label = if receipt.pushed.is_some() {
                         "Delivery"
@@ -515,7 +515,7 @@ pub(crate) fn history_details(
                     };
                     let remote = receipt.remote.as_deref().unwrap_or("unknown remote");
                     let base = receipt.base.as_deref().unwrap_or("unknown branch");
-                    if mode == "pr" {
+                    if mode == Delivery::Pr {
                         let branch = receipt.branch.as_deref().unwrap_or("unknown branch");
                         let _ = writeln!(text, "{label}: {remote}/{branch} → {base}");
                     } else {
@@ -528,20 +528,13 @@ pub(crate) fn history_details(
                 None => text.push_str("Delivery: No receipt recorded\n"),
             }
             if let Some(commit) = &receipt.commit {
-                let _ = writeln!(text, "Commit: {commit}");
-            }
-            if matches!(receipt.mode.as_deref(), Some("direct" | "pr")) {
-                match &receipt.pushed {
-                    Some(head) if Some(head) != receipt.commit.as_ref() => {
-                        let _ = writeln!(text, "Push confirmed for {head}");
-                    }
-                    Some(_) => text.push_str("Push confirmed\n"),
-                    None if receipt.push_pending => {
-                        text.push_str("Push confirmation unavailable\n")
-                    }
-                    None => text.push_str("Not pushed\n"),
+                if receipt.no_new_commit {
+                    let _ = writeln!(text, "No new commit\nVerified revision: {commit}");
+                } else {
+                    let _ = writeln!(text, "Commit: {commit}");
                 }
             }
+            write_push_receipt(&mut text, &receipt);
             if let Some(url) = receipt.pr_url {
                 let _ = writeln!(text, "PR: {url}");
                 if let Some(observation) = receipt.pr_observation {
@@ -603,6 +596,35 @@ pub(crate) fn history_details(
         task_text::task(task, Detail::Overview, str::to_owned).trim_end()
     );
     text
+}
+
+fn write_push_receipt(text: &mut String, receipt: &domain::delivery::HistoryDelivery) {
+    use domain::workflow::Delivery;
+
+    if matches!(receipt.mode, Some(Delivery::Direct | Delivery::Pr)) {
+        match &receipt.pushed {
+            Some(head) if Some(head) != receipt.commit.as_ref() => {
+                let _ = writeln!(text, "Push confirmed for {head}");
+            }
+            Some(_) => text.push_str("Push confirmed\n"),
+            None if receipt.pending_head.is_none() => text.push_str("Not pushed\n"),
+            None => {}
+        }
+        if let Some(head) = &receipt.pending_head
+            && receipt.pushed.as_ref() != Some(head)
+        {
+            if receipt.commit.as_ref() == Some(head) {
+                text.push_str("Push confirmation unavailable for this commit\n");
+            } else {
+                let _ = writeln!(text, "Push confirmation unavailable for {head}");
+            }
+        }
+    }
+    if receipt.pushed.is_none()
+        && let Some((attempt, head)) = &receipt.earlier_push
+    {
+        let _ = writeln!(text, "Attempt #{attempt}: Push confirmed for {head}");
+    }
 }
 
 /// Git transport credentials can be included in a pinned remote URL.

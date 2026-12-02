@@ -441,7 +441,14 @@ impl Service {
     pub fn browse_step_outline(&self, attempt: i64) -> Result<String> {
         let db = self.db.connection();
         let mut text = self.review_artifact_outline(attempt)?;
-        text.push_str("Recorded steps (select Reviews or Failures for findings)\n");
+        let has_reviews = self.step_group_count(attempt, true)? > 0;
+        let has_failures = self.step_group_count(attempt, false)? > 0;
+        text.push_str(match (has_reviews, has_failures) {
+            (true, true) => "Recorded steps (select Reviews or Failures for findings)\n",
+            (true, false) => "Recorded steps (select Reviews for findings)\n",
+            (false, true) => "Recorded steps (select Failures for findings)\n",
+            (false, false) => "Recorded steps\n",
+        });
         let mut stmt = db.prepare(
             "SELECT s.ordinal,s.role,s.state,coalesce(s.failed_count,0),s.report,s.provider,s.model,
                     s.check_name,l.lens,s.reused_from_step_id,source.attempt_id
@@ -504,8 +511,13 @@ impl Service {
                     }
                 }
                 "review" | "validation" => {
+                    let section = if role == "review" {
+                        "Reviews"
+                    } else {
+                        "Results"
+                    };
                     text.push_str(&format!(
-                        "{role} verdict · {state} (open Reviews or Results for findings)\n"
+                        "{role} verdict · {state} (open {section} for findings)\n"
                     ));
                 }
                 _ => {}
@@ -531,7 +543,11 @@ impl Service {
                 r.get::<_, bool>(6)?,
             ))
         })?;
-        text.push_str("\nArtifacts (open text in Transcripts; ,/. selects file)\n");
+        text.push_str(match self.artifact_count(attempt)? {
+            0 => "\nArtifacts\n",
+            1 => "\nArtifacts (open text in Transcripts)\n",
+            _ => "\nArtifacts (open text in Transcripts; ,/. selects file)\n",
+        });
         let mut any = false;
         for row in rows {
             let (id, name, media, size, checksum, tree, pruned) = row?;
@@ -553,11 +569,7 @@ impl Service {
     }
 
     pub fn step_group_count(&self, attempt: i64, reviews: bool) -> Result<usize> {
-        let filter = if reviews {
-            "role='review'"
-        } else {
-            "(state IN ('failed','interrupted','changes_requested') OR coalesce(failed_count,0)>0)"
-        };
+        let filter = step_group_filter(reviews);
         let sql = format!("SELECT count(*) FROM attempt_steps WHERE attempt_id=?1 AND {filter}");
         let count: i64 = self
             .db
@@ -568,11 +580,7 @@ impl Service {
 
     pub fn browse_step_group(&self, attempt: i64, reviews: bool, index: usize) -> Result<String> {
         let db = self.db.connection();
-        let filter = if reviews {
-            "role='review'"
-        } else {
-            "(state IN ('failed','interrupted','changes_requested') OR coalesce(failed_count,0)>0)"
-        };
+        let filter = step_group_filter(reviews);
         let sql = format!(
             "SELECT id,ordinal,role || coalesce(' (' || (SELECT lens FROM lens_reviews WHERE step_id=attempt_steps.id) || ' lens)',''),state,coalesce(report,''),coalesce(command,''),exit_code,coalesce(failed_count,0) FROM attempt_steps WHERE attempt_id=?1 AND {filter} ORDER BY ordinal"
         );
@@ -982,6 +990,14 @@ pub(super) fn latest_launch_issue(
         params![project, task], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
     ).optional()?;
     Ok(event.and_then(|(level, message)| (level == "error").then_some(message)))
+}
+
+fn step_group_filter(reviews: bool) -> &'static str {
+    if reviews {
+        "role='review'"
+    } else {
+        "(state IN ('failed','interrupted','changes_requested') OR coalesce(failed_count,0)>0)"
+    }
 }
 
 /// Move a nominal byte boundary backward to the start of a UTF-8 codepoint.

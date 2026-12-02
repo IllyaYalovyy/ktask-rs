@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · n/p step · PgUp/PgDn · Esc close        │
 │[Overview] [Summary] [Failures] [Results] [Prev attempt] [Next step]│
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
@@ -53,14 +53,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Recorded steps (select Reviews or Failures for findings)            │
 │Step 1 · review · failed · codex/fixture-judge                      │
-│review verdict · failed (open Reviews or Results for findings)      │
+│review verdict · failed (open Reviews for findings)                 │
 │Step 2 · review · failed · codex/fixture-judge                      │
-│review verdict · failed (open Reviews or Results for findings)      │
+│review verdict · failed (open Reviews for findings)                 │
 │                                                                    │
-│Artifacts (open text in Transcripts; ,/. selects file)              │
+│Artifacts                                                           │
 │No artifacts recorded.                                              │
 │                                                                    │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · PgUp/PgDn · Esc close                   │
 │[Overview] [Reviews] [Failures] [Results] [Prev attempt] [Close]    │
 │[Copy]                                                              │
 │                                                                    │
@@ -84,7 +84,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · n/p step · PgUp/PgDn · Esc close        │
 │[Overview] [Summary] [Failures] [Results] [Prev attempt] [Next step]│
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Second review finding                                               │
 │                                                                    │
 │Other steps: 1 review failed · *2 review failed                     │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · n/p step · PgUp/PgDn · Esc close        │
 │[Overview] [Summary] [Failures] [Results] [Prev attempt] [Prev step]│
 │[Close] [Copy]                                                      │
 │                                                                    │
@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review detail                                                       │
 │review detail                                                       │
 │review detail                                                       │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · n/p step · PgUp/PgDn · Esc close        │
 │[Overview] [Summary] [Reviews] [Results] [Prev attempt] [Next step] │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
@@ -151,7 +151,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Criterion 1 · needs_work: review criterion evidence                 │
 │                                                                    │
 │Other steps: *1 review failed                                       │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · PgUp/PgDn · Esc close                   │
 │[Overview] [Summary] [Failures] [Results] [Output] [Next attempt]   │
 │[Close] [Copy]                                                      │
 │                                                                    │

@@ -311,28 +311,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 110x30 · keyboard
  alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #2 · Pe│S: project statistics; l: events; a: add; ?: help; q: quit                  │
- Queue · last ta│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
- Projects · 2 re│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
- Click a project│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │
-╭ Projects · 1 /│Ctrl-A clears the whole field · Enter applies outside multiline editors     │───────────────╮
-│› * alpha-app M│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │               │
-│    beta-lib  I│Search: Enter applies; Esc restores previous query                          │--------------/│
-│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │f4/alpha-app   │
-│               │Changes save immediately. r runs the current task in a background           │               │
-│               │supervisor; p pauses it.                                                    │le models      │
-│               │r on a paused task resumes the same attempt; on a failed task it retries,   │               │
-│               │keeping the code and restarting the limits.                                 │Pending        │
-│               │s Stop returns any live task to Pending and stashes its uncommitted         │ry: 1 finished │
-│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
-│               │current HEAD.                                                               │r returns to   │
+ Current #2 · Pe│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
+ Queue · last ta│S: project statistics; l: events; a: add; ?: help; q: quit                  │
+ Projects · 2 re│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
+ Click a project│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
+╭ Projects · 1 /│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │───────────────╮
+│› * alpha-app M│Ctrl-A clears the whole field · Enter applies outside multiline editors     │               │
+│    beta-lib  I│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │--------------/│
+│               │Search: Enter applies; Esc restores previous query                          │f4/alpha-app   │
+│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │               │
+│               │Changes save immediately. r runs the current task in a background           │le models      │
+│               │supervisor; p pauses it.                                                    │               │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │Pending        │
+│               │keeping the code and restarting the limits.                                 │ry: 1 finished │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │               │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │r returns to   │
+│               │current HEAD.                                                               │               │
 │               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
 │               │superseded (R); History offers C Copy to queue.                             │               │
 │               │Checks gate every result; review and validation judge it once the checks    │               │
 │               │pass.                                                                       │               │
 │               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
 │               │keeps its own queue and background runner. There m points a project at      │               │
-│               │another folder and D deletes one permanently.                               │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
@@ -373,28 +373,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 110x30 · mouse
  alpha-app   Projects: 1 need you · 0 running
  0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #2 · Pe│S: project statistics; l: events; a: add; ?: help; q: quit                  │
- Queue · last ta│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
- Projects · 2 re│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
- Click a project│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │
-╭ Projects · 1 /│Ctrl-A clears the whole field · Enter applies outside multiline editors     │───────────────╮
-│› * alpha-app M│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │               │
-│    beta-lib  I│Search: Enter applies; Esc restores previous query                          │--------------/│
-│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │a7/alpha-app   │
-│               │Changes save immediately. r runs the current task in a background           │               │
-│               │supervisor; p pauses it.                                                    │le models      │
-│               │r on a paused task resumes the same attempt; on a failed task it retries,   │               │
-│               │keeping the code and restarting the limits.                                 │Pending        │
-│               │s Stop returns any live task to Pending and stashes its uncommitted         │ry: 1 finished │
-│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
-│               │current HEAD.                                                               │r returns to   │
+ Current #2 · Pe│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
+ Queue · last ta│S: project statistics; l: events; a: add; ?: help; q: quit                  │
+ Projects · 2 re│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
+ Click a project│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
+╭ Projects · 1 /│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │───────────────╮
+│› * alpha-app M│Ctrl-A clears the whole field · Enter applies outside multiline editors     │               │
+│    beta-lib  I│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │--------------/│
+│               │Search: Enter applies; Esc restores previous query                          │a7/alpha-app   │
+│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │               │
+│               │Changes save immediately. r runs the current task in a background           │le models      │
+│               │supervisor; p pauses it.                                                    │               │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │Pending        │
+│               │keeping the code and restarting the limits.                                 │ry: 1 finished │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │               │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │r returns to   │
+│               │current HEAD.                                                               │               │
 │               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
 │               │superseded (R); History offers C Copy to queue.                             │               │
 │               │Checks gate every result; review and validation judge it once the checks    │               │
 │               │pass.                                                                       │               │
 │               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
 │               │keeps its own queue and background runner. There m points a project at      │               │
-│               │another folder and D deletes one permanently.                               │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
@@ -637,6 +637,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Details: s summary, v reviews, f failures, g results, o output, t   │
 │transcripts                                                         │
 │Details: n/p step, Left/Right section, < / > evidence page          │
+│History Details: h overview, u check PR, { / } chunk, , / .         │
+│transcript                                                          │
 │S: project statistics; l: events; a: add; ?: help; q: quit          │
 │Forms: Tab/Shift-Tab focus · Space cycles choices                   │
 │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves       │
@@ -646,8 +648,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Esc cancels dialogs/search; Ctrl-C copies selection or quits        │
 │Search: Enter applies; Esc restores previous query                  │
 │Current/Projects: i agent report; in it s stop, [ ] older/newer     │
-│Changes save immediately. r runs the current task in a background   │
-│supervisor; p pauses it.                                            │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

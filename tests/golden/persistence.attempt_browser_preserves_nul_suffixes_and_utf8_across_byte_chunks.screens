@@ -291,7 +291,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
@@ -314,7 +314,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Down] [Close] [Copy]                              │
 │                                                                    │
@@ -337,7 +337,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Down] [Close] [Copy]                              │
 │                                                                    │
@@ -360,7 +360,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Down] [Close] [Copy]                              │
 │                                                                    │
@@ -383,7 +383,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │▏                                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Down] [Close] [Copy]                              │
 │                                                                    │
@@ -406,7 +406,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
 │                                                                    │
@@ -429,7 +429,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
 │                                                                    │
@@ -452,7 +452,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
 │                                                                    │
@@ -475,7 +475,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │AFTER_NUL_COPY▏                                                     │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
 │                                                                    │
@@ -498,7 +498,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │éàAFTER_NUL_COPY▏                                                   │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
 │[Up] [Down] [Close] [Copy]                                          │
 │                                                                    │
@@ -521,7 +521,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq│
 │Find output                                                         │
 │界éSCAN_END▏                                                        │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk -]       │
 │[Chunk +] [Find] [Up] [Down] [Close] [Copy]                         │
 │                                                                    │
@@ -544,7 +544,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp│
 │Find output                                                         │
 │é界CROSS_RECORD_AFTER▏                                              │
-│←/→ section · / find · PgUp/PgDn scroll · Esc close                 │
+│←/→ section · {/} chunk · / find · PgUp/PgDn · Esc close            │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Chunk +] [Find]│
 │[Up] [Down] [Close] [Copy]                                          │
 │                                                                    │

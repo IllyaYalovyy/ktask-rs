@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: unconfigured                                             │
-│PgUp/PgDn scroll · Esc close                                        │
+│PgUp/PgDn · Esc close                                               │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
 │                                                                    │

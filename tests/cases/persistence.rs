@@ -2043,6 +2043,7 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     })?;
     key(&mut history, ".", "SECOND CHECK TRANSCRIPT")?;
     let history_deep = key(&mut history, ">>>", "Chunk 4 / ")?;
+    assert!(history_deep.contains("</> page") && history_deep.contains(",/. check"));
     let history_scrolled = scroll_transcript(&mut history, &history_deep, 8, true)?;
     crate::support::record(
         "HISTORY TRANSCRIPT MOUSE SCROLL EIGHT ROWS",
@@ -2138,6 +2139,7 @@ fn history_opens_each_attempt_review_and_failure_without_log_scrolling() -> Resu
     })?;
     crate::support::record("HISTORY FIRST REVIEW", true, &first);
     assert!(first.contains("Reviews · 1 / 2"));
+    assert!(first.contains("n/p step") && first.contains("Esc close"));
     assert!(!first.contains("Second review finding"));
     t.send("\x1b[F")?;
     t.screen("first review scrolled", |s| {
@@ -2349,6 +2351,9 @@ fn exercise_nul_browser(t: &mut Terminal, view: &str) -> Result {
         &first,
     );
     assert!(!evidence_visible(&first, "AFTER_NUL_COPY"));
+    if view == "HISTORY" {
+        assert!(first.contains("{/} chunk") && first.contains("Esc close"));
+    }
     let keyboard_page = key(t, "}", "àAFTER_NUL_COPY")?;
     crate::support::record(
         &format!("{view} KEYBOARD BROWSE AFTER NUL"),
@@ -6830,33 +6835,42 @@ fn history_distinguishes_an_interrupted_push_from_never_pushed() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
     let mut writer = service(root)?;
-    let id = writer.create(&[runnable("Interrupted publication")], None, true)?[0];
     let base = "1".repeat(40);
-    let head = "2".repeat(40);
-    let version = target(&mut writer, id)?;
-    let run = writer.begin_run(version, "fixture-pr-push", &base, false)?;
+    let older_head = "2".repeat(40);
+    let head = "3".repeat(40);
     let config = DeliveryConfig {
         mode: "pr".into(),
         ..DeliveryConfig::default()
     };
-    writer.ensure_attempt_delivery(
-        &run,
-        &config,
-        Some("ktask/topic"),
-        "https://github.com/owner/repo.git",
-    )?;
-    writer.finish_delivery_prepare(&run, &base)?;
-    writer.delivery_stage(&run, Stage::Checkpointed, Some(&head), Some(&base))?;
-    writer.delivery_push_intent(&run, &head, "")?;
-    writer.finish_run(
-        &run,
-        "interrupted",
-        Some("interrupted"),
-        "Interrupted before push acknowledgement",
-        None,
-    )?;
-    let version = target(&mut writer, id)?;
-    writer.mark_done(version, "Owner closed the task")?;
+    let destination = "https://github.com/owner/repo.git";
+    for prior_push in [false, true] {
+        let title = if prior_push {
+            "Interrupted second push"
+        } else {
+            "Interrupted publication"
+        };
+        let id = writer.create(&[runnable(title)], None, true)?[0];
+        let version = target(&mut writer, id)?;
+        let run = writer.begin_run(version, &format!("fixture-pr-push-{id}"), &base, false)?;
+        writer.ensure_attempt_delivery(&run, &config, Some("ktask/topic"), destination)?;
+        writer.finish_delivery_prepare(&run, &base)?;
+        if prior_push {
+            writer.delivery_branch(&config)?;
+            writer.delivery_stage(&run, Stage::Checkpointed, Some(&older_head), Some(&base))?;
+            writer.record_delivery_tip(&run, None, &older_head)?;
+        }
+        writer.delivery_stage(&run, Stage::Checkpointed, Some(&head), Some(&base))?;
+        writer.delivery_push_intent(&run, &head, if prior_push { &older_head } else { "" })?;
+        writer.finish_run(
+            &run,
+            "interrupted",
+            Some("interrupted"),
+            "Interrupted before push acknowledgement",
+            None,
+        )?;
+        let version = target(&mut writer, id)?;
+        writer.mark_done(version, "Owner closed the task")?;
+    }
     drop(writer);
 
     for (cols, rows) in [(70, 22), (120, 34)] {
@@ -6865,24 +6879,219 @@ fn history_distinguishes_an_interrupted_push_from_never_pushed() -> Result {
             t.screen("started", |s| s.contains("3 History"))?;
             tab(&mut t, mouse, "3 History")?;
             t.screen("history", on_history)?;
+            for prior_push in [true, false] {
+                if !prior_push {
+                    if mouse {
+                        t.click("Interrupted publication")?;
+                    } else {
+                        t.send("j")?;
+                    }
+                    t.screen("first push task selected", |s| s.contains("› #1 "))?;
+                }
+                if mouse {
+                    t.click_action("Enter Details")?;
+                } else {
+                    t.send("\r")?;
+                }
+                let details = t.screen("push intent without a confirmation", |s| {
+                    s.contains("Outcome: Marked done")
+                        && s.contains("Push confirmation unavailable")
+                })?;
+                let destination = if prior_push {
+                    "Delivery"
+                } else {
+                    "Intended destination"
+                };
+                assert!(
+                    details.contains(&format!("{destination}: origin/ktask/topic → main")),
+                    "{details}"
+                );
+                assert!(details.contains(&format!("Commit: {head}")), "{details}");
+                assert!(!details.contains("Not pushed"), "{details}");
+                let frame = if prior_push {
+                    assert!(
+                        details.contains(&format!("Push confirmed for {older_head}")),
+                        "{details}"
+                    );
+                    "OLDER PUSH CONFIRMED"
+                } else {
+                    assert!(!details.contains("Push confirmed"), "{details}");
+                    "PUSH ACKNOWLEDGEMENT MISSING"
+                };
+                support::record(frame, mouse, &details);
+                close_details(&mut t, on_history)?;
+            }
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn history_keeps_earlier_pushes_and_labels_unchanged_verified_revisions() -> Result {
+    use ktask_rs_mk3::application::{configuration::DeliveryConfig, delivery::Stage};
+
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let mut writer = service(root)?;
+    let base = "1".repeat(40);
+    let pushed = "2".repeat(40);
+    let remote = "https://github.com/owner/repo.git";
+    let config = DeliveryConfig {
+        mode: "direct".into(),
+        ..DeliveryConfig::default()
+    };
+    let mut retries = Vec::new();
+    for fresh_receipt in [false, true] {
+        let title = if fresh_receipt {
+            "Destination changed"
+        } else {
+            "Remote removed"
+        };
+        let id = writer.create(&[runnable(title)], None, true)?[0];
+        let version = target(&mut writer, id)?;
+        let first = writer.begin_run(version, &format!("confirmed-push-{id}"), &base, false)?;
+        writer.ensure_attempt_delivery(&first, &config, None, remote)?;
+        writer.finish_delivery_prepare(&first, &base)?;
+        writer.delivery_stage(&first, Stage::Pushed, Some(&pushed), Some(&base))?;
+        writer.finish_run(
+            &first,
+            "failed",
+            Some("transport"),
+            "Interrupted after confirmed push",
+            None,
+        )?;
+        // The durable receipt of the completed push survives both kinds of retry.
+        let db = Database::open_in(&root.join("state/ktask-dev"))?;
+        db.connection().execute(
+            "UPDATE attempt_delivery SET pushed_head=?2 WHERE attempt_id=?1",
+            rusqlite::params![first.attempt, pushed],
+        )?;
+        let version = target(&mut writer, id)?;
+        let retry = writer.begin_run(version, &format!("retry-push-{id}"), &base, false)?;
+        if fresh_receipt {
+            writer.ensure_attempt_delivery(
+                &retry,
+                &config,
+                None,
+                "https://github.com/owner/other.git",
+            )?;
+        }
+        writer.finish_run(
+            &retry,
+            "failed",
+            Some("transport"),
+            "Retry stopped before push",
+            None,
+        )?;
+        let version = target(&mut writer, id)?;
+        writer.mark_done(version, "Owner closed the task")?;
+        retries.push((id, title, first.attempt, fresh_receipt));
+    }
+
+    let id = writer.create(&[runnable("Unchanged verified revision")], None, true)?[0];
+    let version = target(&mut writer, id)?;
+    let run = writer.begin_run(version, "verified-existing-head", &base, false)?;
+    writer.ensure_attempt_delivery(&run, &DeliveryConfig::default(), None, "")?;
+    let model = ModelConfig {
+        provider: "codex".into(),
+        model: "fixture-judge".into(),
+        effort: None,
+    };
+    let validation = writer.start_ai_step(&run, "validation", &model, "fixture", false)?;
+    writer.finish_step(&validation, true, "Verified existing HEAD")?;
+    writer.finish_run(
+        &run,
+        "succeeded",
+        None,
+        "Verified without edits",
+        Some(&base),
+    )?;
+    drop(writer);
+
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("started", |s| s.contains("3 History"))?;
+            tab(&mut t, mouse, "3 History")?;
+            t.screen("history", on_history)?;
+            if !mouse {
+                for (key, label) in [("V", "reviews"), ("F", "failures")] {
+                    t.send(key)?;
+                    let message = format!("#{id} has no recorded {label} · Enter Details");
+                    t.screen("unavailable evidence", |s| s.contains(&message))?;
+                }
+            }
             if mouse {
                 t.click_action("Enter Details")?;
             } else {
                 t.send("\r")?;
             }
-            let details = t.screen("push intent without a confirmation", |s| {
-                s.contains("Outcome: Marked done") && s.contains("Push confirmation unavailable")
+            let details = t.screen("unchanged delivery", |s| {
+                s.contains(&format!("Verified revision: {base}")) && s.contains("No new commit")
+            })?;
+            assert!(!details.contains("Commit:"), "{details}");
+            support::record("VERIFIED REVISION", mouse, &details);
+            if mouse {
+                t.click_action("Summary")?;
+            } else {
+                t.send("s")?;
+            }
+            let summary = t.screen("summary for an attempt with validation only", |s| {
+                s.contains("Recorded steps")
             })?;
             assert!(
-                details.contains("Intended destination: origin/ktask/topic → main"),
-                "{details}"
+                summary.contains("Artifacts") && summary.contains("No artifacts recorded."),
+                "{summary}"
             );
-            assert!(details.contains(&format!("Commit: {head}")), "{details}");
             assert!(
-                !details.contains("Not pushed") && !details.contains("Push confirmed"),
-                "{details}"
+                !summary.contains("Reviews")
+                    && !summary.contains("Failures")
+                    && !summary.contains("Transcripts"),
+                "{summary}"
             );
-            support::record("PUSH ACKNOWLEDGEMENT MISSING", mouse, &details);
+            support::record("VALIDATION ONLY SUMMARY", mouse, &summary);
+            if mouse {
+                t.click_action("Overview")?;
+            } else {
+                t.send("h")?;
+            }
+            t.screen("back to overview", |s| s.contains("Verified revision:"))?;
+            close_details(&mut t, on_history)?;
+
+            for &(id, title, attempt, fresh) in retries.iter().rev() {
+                if mouse {
+                    t.click(title)?;
+                } else {
+                    t.send("j")?;
+                }
+                t.screen("retry selected", |s| s.contains(&format!("› #{id} ")))?;
+                if mouse {
+                    t.click_action("Enter Details")?;
+                } else {
+                    t.send("\r")?;
+                }
+                let details = t.screen("earlier attempt credited", |s| {
+                    s.contains(&format!("Attempt #{attempt}: Push confirmed for"))
+                        && s.contains(&pushed)
+                })?;
+                let expected = if fresh {
+                    "Not pushed"
+                } else {
+                    "Delivery: No receipt recorded"
+                };
+                assert!(details.contains(expected), "{details}");
+                support::record(
+                    if fresh {
+                        "FRESH RETRY RECEIPT"
+                    } else {
+                        "NO RETRY RECEIPT"
+                    },
+                    mouse,
+                    &details,
+                );
+                close_details(&mut t, on_history)?;
+            }
             quit(&mut t)?;
         }
     }

@@ -15,7 +15,7 @@
 │Deliver verified work                                               │
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Deliver verified work                          │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] │
 │[Copy]                                                              │
 │                                                                    │
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │tput 30 · 210 new   │
 │                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
 │                    │rounds; published xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main   │                    │
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │ussion] [F8 More]

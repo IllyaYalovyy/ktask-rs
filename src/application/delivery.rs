@@ -1,5 +1,7 @@
 //! Durable delivery intent. The runner reconciles remote refs before repeating side effects.
-use super::{configuration::DeliveryConfig, execution::Run, progress::Phase, *};
+use super::{
+    configuration::DeliveryConfig, execution::Run, progress::Phase, workflow::Delivery, *,
+};
 
 stored_names! {
     /// How far an attempt's Git delivery has come (`attempt_delivery.stage`).
@@ -56,13 +58,15 @@ pub(crate) struct PrObservation {
 
 pub(crate) struct HistoryDelivery {
     pub commit: Option<String>,
-    pub mode: Option<String>,
+    pub no_new_commit: bool,
+    pub mode: Option<Delivery>,
     pub remote: Option<String>,
     pub destination: Option<String>,
     pub base: Option<String>,
     pub branch: Option<String>,
     pub pushed: Option<String>,
-    pub push_pending: bool,
+    pub pending_head: Option<String>,
+    pub earlier_push: Option<(i64, String)>,
     pub pr_url: Option<String>,
     pub pr_observation: Option<PrObservation>,
 }
@@ -96,40 +100,65 @@ pub struct CheckpointIntent {
 }
 
 impl Service {
-    /// Only the latest attempt's receipt belongs beside the task's closing outcome.
+    /// Show the closing attempt's receipt and preserve earlier confirmed publication evidence.
     pub(crate) fn history_delivery(&self, task: i64) -> Result<Option<HistoryDelivery>> {
-        Ok(self.db.connection().query_row(
-            "SELECT coalesce(CASE WHEN a.state='succeeded' THEN a.head_commit END,
-                       CASE WHEN d.stage IN ('checkpointed','integrating','verified','pushed','pr_ready')
+        Ok(self
+            .db
+            .connection()
+            .query_row(
+                "SELECT coalesce(CASE WHEN a.state='succeeded' THEN a.head_commit END,
+                       CASE WHEN d.stage IN (?3,?4,?5,?6,?7)
                             THEN d.checkpoint_head END, d.pushed_head),
+                    coalesce(a.state='succeeded' AND a.head_commit=a.base_commit,0),
                     d.mode,d.remote,d.destination_url,d.base_branch,d.branch,
-                    coalesce(d.pushed_head,CASE WHEN d.mode='direct' AND d.stage='pushed'
+                    coalesce(d.pushed_head,CASE WHEN d.mode=?8 AND d.stage=?6
                                               THEN d.checkpoint_head END),
-                    d.pending_head IS NOT NULL,
-                    CASE WHEN d.stage='pr_ready' THEN d.pr_url END,
-                    o.state,o.observed_at_ms
+                    d.pending_head,d.pr_url,o.state,o.observed_at_ms,older.id,previous.pushed_head
              FROM attempts a
              LEFT JOIN attempt_delivery d ON d.attempt_id=a.id
              LEFT JOIN pull_request_observations o ON o.project_id=a.project_id
-                  AND o.url=lower(d.pr_url) AND d.stage='pr_ready'
+                  AND o.url=lower(d.pr_url)
+             LEFT JOIN attempts older ON older.id=(
+                 SELECT b.id FROM attempts b JOIN attempt_delivery p ON p.attempt_id=b.id
+                 WHERE b.project_id=a.project_id AND b.task_id=a.task_id AND b.number<a.number
+                       AND p.pushed_head IS NOT NULL ORDER BY b.number DESC LIMIT 1
+             )
+             LEFT JOIN attempt_delivery previous ON previous.attempt_id=older.id
              WHERE a.project_id=?1 AND a.task_id=?2 ORDER BY a.number DESC LIMIT 1",
-            params![self.project_id,task],
-            |r| Ok(HistoryDelivery {
-                commit: r.get(0)?,
-                mode: r.get(1)?,
-                remote: r.get(2)?,
-                destination: r.get(3)?,
-                base: r.get(4)?,
-                branch: r.get(5)?,
-                pushed: r.get(6)?,
-                push_pending: r.get(7)?,
-                pr_url: r.get(8)?,
-                pr_observation: match r.get::<_, Option<PrState>>(9)? {
-                    Some(state) => Some(PrObservation { state, observed_at_ms: r.get(10)? }),
-                    None => None,
+                params![
+                    self.project_id,
+                    task,
+                    Stage::Checkpointed,
+                    Stage::Integrating,
+                    Stage::Verified,
+                    Stage::Pushed,
+                    Stage::PrReady,
+                    Delivery::Direct
+                ],
+                |r| {
+                    Ok(HistoryDelivery {
+                        commit: r.get(0)?,
+                        no_new_commit: r.get(1)?,
+                        mode: r.get(2)?,
+                        remote: r.get(3)?,
+                        destination: r.get(4)?,
+                        base: r.get(5)?,
+                        branch: r.get(6)?,
+                        pushed: r.get(7)?,
+                        pending_head: r.get(8)?,
+                        pr_url: r.get(9)?,
+                        pr_observation: match r.get::<_, Option<PrState>>(10)? {
+                            Some(state) => Some(PrObservation {
+                                state,
+                                observed_at_ms: r.get(11)?,
+                            }),
+                            None => None,
+                        },
+                        earlier_push: r.get::<_, Option<i64>>(12)?.zip(r.get(13)?),
+                    })
                 },
-            }),
-        ).optional()?)
+            )
+            .optional()?)
     }
 
     pub(crate) fn observe_history_pr(
@@ -143,7 +172,7 @@ impl Service {
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         require(tx.query_row(
             "SELECT EXISTS(SELECT 1 FROM attempt_delivery d JOIN attempts a ON a.id=d.attempt_id
-             WHERE a.project_id=?1 AND lower(d.pr_url)=lower(?2) AND d.stage='pr_ready')",
+             WHERE a.project_id=?1 AND lower(d.pr_url)=lower(?2))",
             params![self.project_id,url], |r| r.get(0),
         )?, "The recorded pull request is no longer available")?;
         write_pr_observation(&tx, self.project_id, url, observation)?;

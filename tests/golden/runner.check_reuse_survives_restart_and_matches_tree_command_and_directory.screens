@@ -101,7 +101,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  History · 2 shown / │Outcome: Checks, independent review and validation passed after 0 repair    │
 [f Filter: All] [/ Se│rounds                                                                      │
 ╭ History · 1 / 2 · F│                                                                            │────────────────────╮
-│› #2   Done     Reus│Recorded steps (select Reviews or Failures for findings)                    │                    │
+│› #2   Done     Reus│Recorded steps (select Reviews for findings)                                │                    │
 │  #1   Done     Firs│Step 1 · check · succeeded                                                  │cess · AI · finished│
 │                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
 │                    │Step 2 · check · succeeded                                                  │                    │
@@ -113,9 +113,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Step 5 · check · succeeded                                                  │w tokens            │
 │                    │Supervisor check verify · succeeded: Check exited 0                         │                    │
 │                    │Step 6 · review · succeeded · codex/review                                  │                    │
-│                    │review verdict · succeeded (open Reviews or Results for findings)           │cution / none       │
+│                    │review verdict · succeeded (open Reviews for findings)                      │cution / none       │
 │                    │Step 7 · validation · succeeded · codex/validation                          │ / none             │
-│                    │validation verdict · succeeded (open Reviews or Results for findings)       │lidation / none     │
+│                    │validation verdict · succeeded (open Results for findings)                  │lidation / none     │
 │                    │Accepted: validation passed                                                 │emediation / none   │
 │                    │                                                                            │ctive <t>           │
 │                    │Artifacts (open text in Transcripts; ,/. selects file)                      │80 · cache read 120 │
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │#4 fresh · text/plain · 0 bytes                                             │                    │
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ussion] [F8 More]
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Outcome: Checks, independent review and validation passed after 0   │
 │repair rounds                                                       │
 │                                                                    │
-│Recorded steps (select Reviews or Failures for findings)            │
+│Recorded steps (select Reviews for findings)                        │
 │Step 1 · check · succeeded                                          │
 │Supervisor check fresh · succeeded: Check exited 0                  │
 │Step 2 · check · succeeded                                          │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Worker claim (unverified): Verified result                          │
 │Step 4 · check · succeeded                                          │
 │Supervisor check fresh · succeeded: Check exited 0                  │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close]│
 │[Copy]                                                              │
 │                                                                    │

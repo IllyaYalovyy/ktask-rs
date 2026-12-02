@@ -309,7 +309,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │passed after 0 repair rounds                                                │tion / none  │
 │            │Resolution: succeeded · system: runner · Checks, independent review and     │ none        │
 │            │validation passed after 0 repair rounds · <epoch>                           │dation / none│
-│            │←/→ section · PgUp/PgDn scroll · Esc close                                  │ediation /   │
+│            │←/→ section · PgUp/PgDn · Esc close                                         │ediation /   │
 │            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │             │
 ╰────────────│                                                                            │─────────────╯
 #1 [Enter Det│                                                                            │ [F8 More]

@@ -3,11 +3,11 @@
 /// A closed set of names stored as TEXT: `as_str` is the stored and displayed name, the
 /// one spelling Rust code and SQL parameters share, and reading any other name fails.
 macro_rules! stored_names {
-    ($(#[$meta:meta])* pub enum $name:ident { $($variant:ident => $text:literal,)+ }) => {
+    ($(#[$meta:meta])* pub enum $name:ident { $($(#[$variant_meta:meta])* $variant:ident => $text:literal,)+ }) => {
         $(#[$meta])*
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
         pub enum $name {
-            $($variant,)+
+            $($(#[$variant_meta])* $variant,)+
         }
 
         impl $name {

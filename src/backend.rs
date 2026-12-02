@@ -60,6 +60,9 @@ pub(crate) trait Backend {
     fn history_pr_available(&self, _task: usize) -> bool {
         false
     }
+    fn history_pr_checking(&self) -> Option<usize> {
+        None
+    }
     /// The label of the search field a section offers, if any.
     fn find_label(&self, _section: EvidenceSection) -> Option<&'static str> {
         None

@@ -222,7 +222,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │output 7 (+1 call(s) unreported) · cost $0.000100 + 1 call(s)       │
 │without cost                                                        │
 │  review: codex/fixture-model / none · 1 calls · uncached 10 ·      │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
 │[Copy]                                                              │
 │                                                                    │
@@ -314,7 +314,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │· cache write 0 · output 3 · cost $0.000100 · provider time <t>             │          │
 │          │  validation: codex/fixture-model / none · 1 calls · uncached unknown ·     │          │
 │          │cache read 10 · cache write unknown · output 4 · 4 new tokens + 1 call(s)   │          │
-│          │←/→ section · PgUp/PgDn scroll · Esc close                                  │          │
+│          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │          │
 ╰──────────│                                                                            │──────────╯
 #1 [Enter D│                                                                            │ore]

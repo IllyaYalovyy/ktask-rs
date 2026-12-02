@@ -121,7 +121,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │#56 [stdout] row                                                            │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
-│               │←/→ section · / find · PgUp/PgDn scroll · Esc close                         │               │
+│               │←/→ section · / find · PgUp/PgDn · Esc close                                │               │
 │               │[Overview] [Summary] [Reviews] [Failures] [Results] [Transcripts] [Find]    │               │
 ╰───────────────│[Down] [Close] [Copy]                                                       │───────────────╯
 #1 [Enter Detail│                                                                            │ [F8 More]

@@ -39,14 +39,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │h]─[o Report]╮
 │Repair · Nex│value at line 1 column 0                                                    │             │
 │✓ Setup <t> │                                                                            │ → ○ Commit  │
-│→ – Push    │Recorded steps (select Reviews or Failures for findings)                    │             │
+│→ – Push    │Recorded steps (select Failures for findings)                               │             │
 │command conf│Step 1 · remediation · succeeded · codex/remediation                        │             │
 │↶ Repair → R│Step 2 · execution · failed · codex/execution                               │at line 1 co…│
 │Budget 0 of │Step 3 · execution · failed · codex/execution                               │             │
 ╰────────────│Step 4 · execution · failed · codex/execution                               │─────────────╯
 ┏ ■ EXECUTION│Step 5 · remediation · succeeded · codex/remediation                        │━━━━━━━━━━━━━┓
 ┃Reason: comm│                                                                            │lumn 0       ┃
-┃Not resolved│Artifacts (open text in Transcripts; ,/. selects file)                      │r retry would┃
+┃Not resolved│Artifacts (open text in Transcripts)                                        │r retry would┃
 ┃fail the sam│#3 capture.txt · text/plain · 24 bytes                                      │             ┃
 ┃Next: Fix th│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │             ┃
 ┗━━━━━━━━━━━━│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │━━━━━━━━━━━━━┛
@@ -119,14 +119,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │───────────────────────╯
 ┏ ■ EXECUTION STOPPED ━│value at line 1 column 0                                                    │━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: command confli│                                                                            │                       ┃
-┃Not resolved automatic│Recorded steps (select Reviews or Failures for findings)                    │uld fail the same way. ┃
+┃Not resolved automatic│Recorded steps (select Failures for findings)                               │uld fail the same way. ┃
 ┃Next: Fix the cause ab│Step 1 · remediation · succeeded · codex/remediation                        │                       ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━│Step 2 · execution · failed · codex/execution                               │━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Activity · #1 ───────│Step 3 · execution · failed · codex/execution                               │────────[Enter Details]╮
 │• command conflict: In│Step 4 · execution · failed · codex/execution                               │rified                 │
 │  parsing a value at l│Step 5 · remediation · succeeded · codex/remediation                        │                       │
 │• Workflow · Fix · rep│                                                                            │                       │
-│  Why: command conflic│Artifacts (open text in Transcripts; ,/. selects file)                      │                       │
+│  Why: command conflic│Artifacts (open text in Transcripts)                                        │                       │
 │• Workflow · Remediate│#3 capture.txt · text/plain · 24 bytes                                      │                       │
 │  Why: command conflic│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                       │
 │• Current task attempt│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                       │

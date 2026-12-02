@@ -320,7 +320,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │remediation: codex/remediation / none                                       │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
-│                              │←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close                    │                              │
+│                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
 #1 [Enter Details] [C Copy to q│                                                                            │ Stats] [l Events] [F8 More]
@@ -484,7 +484,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │remediation: codex/remediation / none                                       │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
-│                              │←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close                    │                              │
+│                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
 #1 [Enter Details] [C Copy to q│                                                                            │ Stats] [l Events] [F8 More]

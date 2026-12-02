@@ -20,7 +20,7 @@
 │  #233 Done     Work│Validation: capable / high                                                  │gh                  │
 │  #234 Done     Inst│Remediation: capable / high                                                 │/ high              │
 │  #235 Done     Queu│Attempt limit: 3 · task limit: Off · stage limit: Off                       │ / high             │
-│  #236 Done     Keyb│←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│  #236 Done     Keyb│←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │  #237 Done     Sear│[Summary] [Reviews] [Results] [Output] [Close] [Copy]                       │                    │
 │  #238 Done     Fail│                                                                            │                    │
 │  #239 Done     Work│                                                                            │                    │

@@ -201,14 +201,7 @@ pub(crate) fn launch_tui(
     };
     let scratch = scratch::Scratch::new_in_background(&paths.cache.join("scratch"))?;
     let workers = paths.cache.join("workers");
-    let pr_checks = paths.state.join("pr-checks");
-    let worker_reclaim = std::thread::spawn(move || {
-        scratch::Scratch::reclaim(&workers)?;
-        if !demo {
-            scratch::Scratch::reclaim(&pr_checks)?;
-        }
-        Ok(())
-    });
+    let worker_reclaim = std::thread::spawn(move || scratch::Scratch::reclaim(&workers));
     let result = terminal_session(app, &session);
     let worker_cleanup = worker_reclaim
         .join()

@@ -15,7 +15,7 @@
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
-│PgUp/PgDn scroll · Esc close                                        │
+│PgUp/PgDn · Esc close                                               │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
 │                                                                    │
@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
-│PgUp/PgDn scroll · Esc close                                        │
+│PgUp/PgDn · Esc close                                               │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
 │                                                                    │
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: unconfigured                                             │
-│PgUp/PgDn scroll · Esc close                                        │
+│PgUp/PgDn · Esc close                                               │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
 │                                                                    │
@@ -84,7 +84,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│←/→ section · PgUp/PgDn scroll · Esc close                          │
+│←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
 │[Copy]                                                              │
 │                                                                    │
@@ -117,7 +117,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Resolution: human: owner · Superseded by #5: Requirements changed           │                    │
 │                    │Resolution: superseded · human: owner · Superseded by #5: Requirements      │                    │
 │                    │changed · <epoch>                                                           │                    │
-│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │PgUp/PgDn · Esc close                                                       │                    │
 │                    │[Close] [Copy]                                                              │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -151,7 +151,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Task usage: none yet                                                        │                    │
 │                    │Resolution: human: owner · Request withdrawn                                │                    │
 │                    │Resolution: cancelled · human: owner · Request withdrawn · <epoch>          │                    │
-│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │PgUp/PgDn · Esc close                                                       │                    │
 │                    │[Close] [Copy]                                                              │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -187,7 +187,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Resolution: human: owner · Owner delivered the work                         │                    │
 │                    │Resolution: succeeded · human: owner · Owner delivered the work ·           │                    │
 │                    │<epoch>                                                                     │                    │
-│                    │PgUp/PgDn scroll · Esc close                                                │                    │
+│                    │PgUp/PgDn · Esc close                                                       │                    │
 │                    │[Close] [Copy]                                                              │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -224,7 +224,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │  Outcome: Failed check with review finding                                 │e unknown · output  │
 │                    │  Usage: 2 calls · uncached unknown · cache read unknown · cache write      │ns                  │
 │                    │unknown · output unknown · ? new tokens                                     │                    │
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │tats] [F8 More]

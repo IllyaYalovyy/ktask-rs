@@ -1,0 +1,395 @@
+@@ VERIFIED REVISION · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#3 Unchanged verified revision                                      │
+│Outcome: Verified AI success                                        │
+│Delivery: Local only                                                │
+│No new commit                                                       │
+│Verified revision: 1111111111111111111111111111111111111111         │
+│Last attempt #5: succeeded · Verified without edits                 │
+│                                                                    │
+│#3 v3 · Done · ai                                                   │
+│Unchanged verified revision                                         │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Unchanged verified revision                    │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Persist a real task                                           │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Summary] [Results] [Down] [Close] [Copy]                           │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATION ONLY SUMMARY · 70x22 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#3 Unchanged verified revision                                      │
+│Attempt 1 / 1 · #5 · revision 1 · succeeded                         │
+│Outcome: Verified without edits                                     │
+│                                                                    │
+│Recorded steps                                                      │
+│Step 1 · validation · succeeded · codex/fixture-judge               │
+│validation verdict · succeeded (open Results for findings)          │
+│Accepted: validation passed                                         │
+│                                                                    │
+│Artifacts                                                           │
+│No artifacts recorded.                                              │
+│                                                                    │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Overview] [Results] [Close] [Copy]                                 │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#3 has no recorded failures · Enter Details
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FRESH RETRY RECEIPT · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#2 Destination changed                                              │
+│Outcome: Marked done                                                │
+│Intended destination: origin/main                                   │
+│Remote: https://github.com/owner/other.git                          │
+│Not pushed                                                          │
+│Attempt #3: Push confirmed for                                      │
+│2222222222222222222222222222222222222222                            │
+│Reason: Owner closed the task                                       │
+│Resolved by: human: owner                                           │
+│Last attempt #4: failed · Retry stopped before push                 │
+│Evidence: Attempt 2 / 2 · failed                                    │
+│                                                                    │
+│#2 v6 · Done · ai                                                   │
+│Destination changed                                                 │
+│[ ] attempt · PgUp/PgDn · Esc close                                 │
+│[Prev attempt] [Down] [Close] [Copy]                                │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ NO RETRY RECEIPT · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Remote removed                                                   │
+│Outcome: Marked done                                                │
+│Delivery: No receipt recorded                                       │
+│Attempt #1: Push confirmed for                                      │
+│2222222222222222222222222222222222222222                            │
+│Reason: Owner closed the task                                       │
+│Resolved by: human: owner                                           │
+│Last attempt #2: failed · Retry stopped before push                 │
+│Evidence: Attempt 2 / 2 · failed                                    │
+│                                                                    │
+│#1 v6 · Done · ai                                                   │
+│Remote removed                                                      │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Remote removed                                 │
+│[ ] attempt · PgUp/PgDn · Esc close                                 │
+│[Prev attempt] [Down] [Close] [Copy]                                │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATION ONLY SUMMARY · 70x22 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#3 Unchanged verified revision                                      │
+│Attempt 1 / 1 · #5 · revision 1 · succeeded                         │
+│Outcome: Verified without edits                                     │
+│                                                                    │
+│Recorded steps                                                      │
+│Step 1 · validation · succeeded · codex/fixture-judge               │
+│validation verdict · succeeded (open Results for findings)          │
+│Accepted: validation passed                                         │
+│                                                                    │
+│Artifacts                                                           │
+│No artifacts recorded.                                              │
+│                                                                    │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Overview] [Results] [Close] [Copy]                                 │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VERIFIED REVISION · 120x34 · keyboard
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#3 Unchanged verified revision                                              │
+ Queue · no queued wo│Outcome: Verified AI success                                                │
+ History · 3 shown / │Delivery: Local only                                                        │
+[f Filter: All] [/ Se│No new commit                                                               │
+╭ History · 1 / 3 · F│Verified revision: 1111111111111111111111111111111111111111                 │────────────────────╮
+│› #3   Done     Unch│Last attempt #5: succeeded · Verified without edits                         │evision             │
+│  #2   Done     Dest│                                                                            │cess · AI · finished│
+│  #1   Done     Remo│#3 v3 · Done · ai                                                           │                    │
+│                    │Unchanged verified revision                                                 │                    │
+│                    │Actions: Copy to queue                                                      │ task               │
+│                    │Current Revision 1 · Unchanged verified revision                            │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │art                 │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │tokens              │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │review: codex/fixture-judge-1 / none                                        │                    │
+│                    │validation: codex/fixture-judge-2 / none                                    │ture-model / none   │
+│                    │remediation: codex/fixture-judge-3 / none                                   │e-judge-1 / none    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │xture-judge-2 / none│
+│                    │Task usage: ? new tokens                                                    │ixture-judge-3 /    │
+│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Verified without edits                                           │ctive <t>           │
+│                    │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │nknown · cache read │
+│                    │unknown · output unknown · ? new tokens                                     │e unknown · output  │
+│                    │  validation: codex/fixture-judge / none · 1 calls · uncached unknown ·     │ns                  │
+│                    │cache read unknown · cache write unknown · output unknown · ? new tokens ·  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
+│                    │[Summary] [Results] [Down] [Close] [Copy]                                   │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#3 [Enter Details] [C│                                                                            │vents] [F8 More]
+#3 has no recorded fa╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATION ONLY SUMMARY · 120x34 · keyboard
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 3
+ Queue · no queued work
+ History · 3 shown / 3 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #3   Done     Unchanged verified revision <date> 1 <t> ? tkn              ││Unchanged verified revision             │
+│  #2   Done     Dest╭ Task details / attempts ───────────────────────────────────────────────────╮cess · AI · finished│
+│  #1   Done     Remo│#3 Unchanged verified revision                                              │                    │
+│                    │Attempt 1 / 1 · #5 · revision 1 · succeeded                                 │                    │
+│                    │Outcome: Verified without edits                                             │ task               │
+│                    │                                                                            │                    │
+│                    │Recorded steps                                                              │art                 │
+│                    │Step 1 · validation · succeeded · codex/fixture-judge                       │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │tokens              │
+│                    │Accepted: validation passed                                                 │                    │
+│                    │                                                                            │                    │
+│                    │Artifacts                                                                   │ture-model / none   │
+│                    │No artifacts recorded.                                                      │e-judge-1 / none    │
+│                    │                                                                            │xture-judge-2 / none│
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │ixture-judge-3 /    │
+│                    │[Overview] [Results] [Close] [Copy]                                         │                    │
+│                    │                                                                            │ctive <t>           │
+│                    │                                                                            │nknown · cache read │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯e unknown · output  │
+│                                                                            ││unknown · ? new tokens                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#3 has no recorded failures · Enter Details
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FRESH RETRY RECEIPT · 120x34 · keyboard
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Destination changed                                                      │
+ Queue · no queued wo│Outcome: Marked done                                                        │
+ History · 3 shown / │Intended destination: origin/main                                           │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/other.git                                  │
+╭ History · 2 / 3 · F│Not pushed                                                                  │────────────────────╮
+│  #3   Done     Unch│Attempt #3: Push confirmed for 2222222222222222222222222222222222222222     │                    │
+│› #2   Done     Dest│Reason: Owner closed the task                                               │I · finished <date> │
+│  #1   Done     Remo│Resolved by: human: owner                                                   │                    │
+│                    │Last attempt #4: failed · Retry stopped before push                         │                    │
+│                    │Evidence: Attempt 2 / 2 · failed                                            │ task               │
+│                    │                                                                            │                    │
+│                    │#2 v6 · Done · ai                                                           │art                 │
+│                    │Destination changed                                                         │                    │
+│                    │Actions: Copy to queue                                                      │et                  │
+│                    │Current Revision 1 · Destination changed                                    │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
+│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
+│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
+│                    │validation: codex/fixture-judge-2 / none                                    │                    │
+│                    │remediation: codex/fixture-judge-3 / none                                   │ Active <t>         │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
+│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Attempt 1 · #3: failed · revision 1 · active <t> · waiting <t>              │                    │
+│                    │  Outcome: Interrupted after confirmed push                                 │ Active <t>         │
+│                    │[ ] attempt · PgUp/PgDn · Esc close                                         │nknown · cache read │
+│                    │[Prev attempt] [Down] [Close] [Copy]                                        │e unknown · output  │
+╰────────────────────│                                                                            │────────────────────╯
+#2 [Enter Details] [C│                                                                            │vents] [F8 More]
+#3 has no recorded fa╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ NO RETRY RECEIPT · 120x34 · keyboard
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#1 Remote removed                                                           │
+ Queue · no queued wo│Outcome: Marked done                                                        │
+ History · 3 shown / │Delivery: No receipt recorded                                               │
+[f Filter: All] [/ Se│Attempt #1: Push confirmed for 2222222222222222222222222222222222222222     │
+╭ History · 3 / 3 · F│Reason: Owner closed the task                                               │────────────────────╮
+│  #3   Done     Unch│Resolved by: human: owner                                                   │                    │
+│  #2   Done     Dest│Last attempt #2: failed · Retry stopped before push                         │I · finished <date> │
+│› #1   Done     Remo│Evidence: Attempt 2 / 2 · failed                                            │                    │
+│                    │                                                                            │                    │
+│                    │#1 v6 · Done · ai                                                           │ task               │
+│                    │Remote removed                                                              │                    │
+│                    │Actions: Copy to queue                                                      │art                 │
+│                    │Current Revision 1 · Remote removed                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │et                  │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: codex/fixture-model / none                                       │ture-model / none   │
+│                    │review: codex/fixture-judge-1 / none                                        │e-judge-1 / none    │
+│                    │validation: codex/fixture-judge-2 / none                                    │xture-judge-2 / none│
+│                    │remediation: codex/fixture-judge-3 / none                                   │ixture-judge-3 /    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: none yet                                                        │ Active <t>         │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │nknown · cache read │
+│                    │  Outcome: Interrupted after confirmed push                                 │e unknown · output  │
+│                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
+│                    │unknown · output unknown · none yet                                         │ Active <t>         │
+│                    │[ ] attempt · PgUp/PgDn · Esc close                                         │nknown · cache read │
+│                    │[Prev attempt] [Down] [Close] [Copy]                                        │e unknown · output  │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C│                                                                            │vents] [F8 More]
+#3 has no recorded fa╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VERIFIED REVISION · 120x34 · mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#3 Unchanged verified revision                                              │
+ Queue · no queued wo│Outcome: Verified AI success                                                │
+ History · 3 shown / │Delivery: Local only                                                        │
+[f Filter: All] [/ Se│No new commit                                                               │
+╭ History · 1 / 3 · F│Verified revision: 1111111111111111111111111111111111111111                 │────────────────────╮
+│› #3   Done     Unch│Last attempt #5: succeeded · Verified without edits                         │evision             │
+│  #2   Done     Dest│                                                                            │cess · AI · finished│
+│  #1   Done     Remo│#3 v3 · Done · ai                                                           │                    │
+│                    │Unchanged verified revision                                                 │                    │
+│                    │Actions: Copy to queue                                                      │ task               │
+│                    │Current Revision 1 · Unchanged verified revision                            │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │art                 │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │tokens              │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │review: codex/fixture-judge-1 / none                                        │                    │
+│                    │validation: codex/fixture-judge-2 / none                                    │ture-model / none   │
+│                    │remediation: codex/fixture-judge-3 / none                                   │e-judge-1 / none    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │xture-judge-2 / none│
+│                    │Task usage: ? new tokens                                                    │ixture-judge-3 /    │
+│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Verified without edits                                           │ctive <t>           │
+│                    │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │nknown · cache read │
+│                    │unknown · output unknown · ? new tokens                                     │e unknown · output  │
+│                    │  validation: codex/fixture-judge / none · 1 calls · uncached unknown ·     │ns                  │
+│                    │cache read unknown · cache write unknown · output unknown · ? new tokens ·  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
+│                    │[Summary] [Results] [Down] [Close] [Copy]                                   │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#3 [Enter Details] [C│                                                                            │vents] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATION ONLY SUMMARY · 120x34 · mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ No current task   |   Queue 0 · History 3
+ Queue · no queued work
+ History · 3 shown / 3 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 3 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #3   Done     Unchanged verified revision <date> 1 <t> ? tkn              ││Unchanged verified revision             │
+│  #2   Done     Dest╭ Task details / attempts ───────────────────────────────────────────────────╮cess · AI · finished│
+│  #1   Done     Remo│#3 Unchanged verified revision                                              │                    │
+│                    │Attempt 1 / 1 · #5 · revision 1 · succeeded                                 │                    │
+│                    │Outcome: Verified without edits                                             │ task               │
+│                    │                                                                            │                    │
+│                    │Recorded steps                                                              │art                 │
+│                    │Step 1 · validation · succeeded · codex/fixture-judge                       │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │tokens              │
+│                    │Accepted: validation passed                                                 │                    │
+│                    │                                                                            │                    │
+│                    │Artifacts                                                                   │ture-model / none   │
+│                    │No artifacts recorded.                                                      │e-judge-1 / none    │
+│                    │                                                                            │xture-judge-2 / none│
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │ixture-judge-3 /    │
+│                    │[Overview] [Results] [Close] [Copy]                                         │                    │
+│                    │                                                                            │ctive <t>           │
+│                    │                                                                            │nknown · cache read │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯e unknown · output  │
+│                                                                            ││unknown · ? new tokens                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ FRESH RETRY RECEIPT · 120x34 · mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#2 Destination changed                                                      │
+ Queue · no queued wo│Outcome: Marked done                                                        │
+ History · 3 shown / │Intended destination: origin/main                                           │
+[f Filter: All] [/ Se│Remote: https://github.com/owner/other.git                                  │
+╭ History · 2 / 3 · F│Not pushed                                                                  │────────────────────╮
+│  #3   Done     Unch│Attempt #3: Push confirmed for 2222222222222222222222222222222222222222     │                    │
+│› #2   Done     Dest│Reason: Owner closed the task                                               │I · finished <date> │
+│  #1   Done     Remo│Resolved by: human: owner                                                   │                    │
+│                    │Last attempt #4: failed · Retry stopped before push                         │                    │
+│                    │Evidence: Attempt 2 / 2 · failed                                            │ task               │
+│                    │                                                                            │                    │
+│                    │#2 v6 · Done · ai                                                           │art                 │
+│                    │Destination changed                                                         │                    │
+│                    │Actions: Copy to queue                                                      │et                  │
+│                    │Current Revision 1 · Destination changed                                    │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
+│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
+│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
+│                    │validation: codex/fixture-judge-2 / none                                    │                    │
+│                    │remediation: codex/fixture-judge-3 / none                                   │ Active <t>         │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
+│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Attempt 1 · #3: failed · revision 1 · active <t> · waiting <t>              │                    │
+│                    │  Outcome: Interrupted after confirmed push                                 │ Active <t>         │
+│                    │[ ] attempt · PgUp/PgDn · Esc close                                         │nknown · cache read │
+│                    │[Prev attempt] [Down] [Close] [Copy]                                        │e unknown · output  │
+╰────────────────────│                                                                            │────────────────────╯
+#2 [Enter Details] [C│                                                                            │vents] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ NO RETRY RECEIPT · 120x34 · mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#1 Remote removed                                                           │
+ Queue · no queued wo│Outcome: Marked done                                                        │
+ History · 3 shown / │Delivery: No receipt recorded                                               │
+[f Filter: All] [/ Se│Attempt #1: Push confirmed for 2222222222222222222222222222222222222222     │
+╭ History · 3 / 3 · F│Reason: Owner closed the task                                               │────────────────────╮
+│  #3   Done     Unch│Resolved by: human: owner                                                   │                    │
+│  #2   Done     Dest│Last attempt #2: failed · Retry stopped before push                         │I · finished <date> │
+│› #1   Done     Remo│Evidence: Attempt 2 / 2 · failed                                            │                    │
+│                    │                                                                            │                    │
+│                    │#1 v6 · Done · ai                                                           │ task               │
+│                    │Remote removed                                                              │                    │
+│                    │Actions: Copy to queue                                                      │art                 │
+│                    │Current Revision 1 · Remote removed                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │et                  │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: codex/fixture-model / none                                       │ture-model / none   │
+│                    │review: codex/fixture-judge-1 / none                                        │e-judge-1 / none    │
+│                    │validation: codex/fixture-judge-2 / none                                    │xture-judge-2 / none│
+│                    │remediation: codex/fixture-judge-3 / none                                   │ixture-judge-3 /    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: none yet                                                        │ Active <t>         │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │nknown · cache read │
+│                    │  Outcome: Interrupted after confirmed push                                 │e unknown · output  │
+│                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
+│                    │unknown · output unknown · none yet                                         │ Active <t>         │
+│                    │[ ] attempt · PgUp/PgDn · Esc close                                         │nknown · cache read │
+│                    │[Prev attempt] [Down] [Close] [Copy]                                        │e unknown · output  │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C│                                                                            │vents] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

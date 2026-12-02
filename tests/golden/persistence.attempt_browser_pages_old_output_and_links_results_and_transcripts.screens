@@ -705,7 +705,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
-│←/→ section · [ ] attempt · PgUp/PgDn scroll · Esc close            │
+│←/→ section · [ ] attempt · PgUp/PgDn · Esc close                   │
 │[Output] [Prev attempt] [Down] [Close] [Copy]                       │
 │                                                                    │
 │                                                                    │
@@ -725,12 +725,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000010 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000011 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000012 retained evidence                     │
-│SECOND TRANSCRIPT LINE 000013 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│←/→ section · [ ] attempt · / find · PgUp/PgDn scroll · Esc close   │
+│←/→ section · [ ] attempt · </> page · ,/. check · / find ·         │
+│PgUp/PgDn · Esc close                                               │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
-│[Next attempt] [Older] [Newer] [Check -] [Check +] [Find] [Up]      │
+│[Next attempt] [Check -] [Check +] [Older] [Newer] [Find] [Up]      │
 │[Down] [Close] [Copy]                                               │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -748,12 +748,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000010 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000011 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000012 retained evidence                     │
-│SECOND TRANSCRIPT LINE 000013 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│←/→ section · [ ] attempt · / find · PgUp/PgDn scroll · Esc close   │
+│←/→ section · [ ] attempt · </> page · ,/. check · / find ·         │
+│PgUp/PgDn · Esc close                                               │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
-│[Next attempt] [Older] [Newer] [Check -] [Check +] [Find] [Up]      │
+│[Next attempt] [Check -] [Check +] [Older] [Newer] [Find] [Up]      │
 │[Down] [Close] [Copy]                                               │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

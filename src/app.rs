@@ -216,6 +216,18 @@ impl EvidenceSection {
             Self::Overview => 6,
         }
     }
+
+    pub(crate) fn label(self) -> &'static str {
+        match self {
+            Self::Output => "Output",
+            Self::Results => "Results",
+            Self::Transcripts => "Transcripts",
+            Self::Summary => "Summary",
+            Self::Reviews => "Reviews",
+            Self::Failures => "Failures",
+            Self::Overview => "Overview",
+        }
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct EvidenceAttemptKey {
@@ -766,8 +778,12 @@ impl App {
             },
             View::History if code == KeyCode::Char('C') => Some(Action::CopyToQueue),
             View::History if code == KeyCode::Char('g') => Some(Action::Workflow),
-            View::History if code == KeyCode::Char('V') => Some(Action::InspectSection(4)),
-            View::History if code == KeyCode::Char('F') => Some(Action::InspectSection(5)),
+            View::History if code == KeyCode::Char('V') => {
+                Some(Action::InspectSection(EvidenceSection::Reviews.index()))
+            }
+            View::History if code == KeyCode::Char('F') => {
+                Some(Action::InspectSection(EvidenceSection::Failures.index()))
+            }
             View::Queue | View::History => match code {
                 KeyCode::Char('r') if self.view == View::Queue => Some(Action::Run),
                 KeyCode::Char('u') if self.view == View::Queue => Some(Action::Readiness),
@@ -994,14 +1010,16 @@ impl App {
             KeyCode::Char(',') => Some(Action::EvidenceArtifact(-1)),
             KeyCode::Char('n') => Some(Action::EvidenceStep(1)),
             KeyCode::Char('p') => Some(Action::EvidenceStep(-1)),
-            KeyCode::Char('s') => Some(Action::EvidenceOpen(3)),
-            KeyCode::Char('v') => Some(Action::EvidenceOpen(4)),
-            KeyCode::Char('f') => Some(Action::EvidenceOpen(5)),
-            KeyCode::Char('g') => Some(Action::EvidenceOpen(1)),
-            KeyCode::Char('o') => Some(Action::EvidenceOpen(0)),
-            KeyCode::Char('t') => Some(Action::EvidenceOpen(2)),
+            KeyCode::Char('s') => Some(Action::EvidenceOpen(EvidenceSection::Summary.index())),
+            KeyCode::Char('v') => Some(Action::EvidenceOpen(EvidenceSection::Reviews.index())),
+            KeyCode::Char('f') => Some(Action::EvidenceOpen(EvidenceSection::Failures.index())),
+            KeyCode::Char('g') => Some(Action::EvidenceOpen(EvidenceSection::Results.index())),
+            KeyCode::Char('o') => Some(Action::EvidenceOpen(EvidenceSection::Output.index())),
+            KeyCode::Char('t') => Some(Action::EvidenceOpen(EvidenceSection::Transcripts.index())),
             KeyCode::Char('r') => Some(Action::RefreshEvidence),
-            KeyCode::Char('h') if self.view == View::History => Some(Action::EvidenceOpen(6)),
+            KeyCode::Char('h') if self.view == View::History => {
+                Some(Action::EvidenceOpen(EvidenceSection::Overview.index()))
+            }
             KeyCode::Char('u') if self.view == View::History => Some(Action::CheckHistoryPr),
             KeyCode::Char('/') => {
                 if let Some(dialog) = &mut self.dialog

@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  History · 1 shown / │Outcome: Remediation did not finish the task after 3 remediator turns. Work │
 [f Filter: All] [/ Se│and evidence are retained.                                                  │
 ╭ History · 1 / 1 · F│                                                                            │────────────────────╮
-│› #1   Done     Show│Recorded steps (select Reviews or Failures for findings)                    │y                   │
+│› #1   Done     Show│Recorded steps (select Failures for findings)                               │y                   │
 │                    │Step 1 · execution · succeeded · codex/execution                            │I · finished <date> │
 │                    │Worker claim (unverified): all checks pass                                  │                    │
 │                    │Step 2 · check · failed                                                     │                    │
@@ -197,7 +197,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Supervisor check build · failed: Check build failed (exit 1)                │                    │
 │                    │Step 13 · execution · succeeded · codex/execution                           │                    │
 │                    │Worker claim (unverified): all checks pass                                  │                    │
-│                    │←/→ section · PgUp/PgDn scroll · Esc close                                  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Overview] [Failures] [Results] [Output] [Transcripts] [Down] [Close] [Copy]│                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │cussion] [F8 More]
