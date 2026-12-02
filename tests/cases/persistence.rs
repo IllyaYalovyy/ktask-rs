@@ -5550,7 +5550,10 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     crate::support::record("MOUSE MODEL SAVED", true, &saved);
     t.send("iInserted model task\tGoal\tCriterion\t\t1\x14codex/insert\tmax\x13")?;
     let inserted = t.screen("keyboard insert committed", |s| {
-        s.contains("Saved") && !s.contains("╭ Task settings") && s.contains("Inserted model task")
+        on_queue(s)
+            && !s.contains("╭ Insert task")
+            && !s.contains("╭ Task settings")
+            && row_shows(s, "Inserted model task", "Pending")
     })?;
     crate::support::record("INSERTED MODEL SAVED", true, &inserted);
     t.click_action("i Insert")?;
@@ -5574,8 +5577,10 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     type_field(&mut t, "medium")?;
     t.click("Apply")?;
     let inserted = t.screen("mouse inserted model saved", |s| {
-        !s.contains("╭ Task settings")
-            && s.contains("Mouse inserted task")
+        on_queue(s)
+            && !s.contains("╭ Insert task")
+            && !s.contains("╭ Task settings")
+            && row_shows(s, "Mouse inserted task", "Pending")
             && s.contains("codex/mouse-insert")
     })?;
     crate::support::record("MOUSE INSERTED MODEL SAVED", true, &inserted);
