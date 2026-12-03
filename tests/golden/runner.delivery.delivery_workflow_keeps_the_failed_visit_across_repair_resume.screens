@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Commit REPAIR PATH · 120x35 · keyboard+mouse
@@ -113,7 +113,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Commit RETAINED FAILURE · 70x22 · keyboard+mouse
@@ -195,7 +195,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Push REPAIR RAIL · 70x22 · keyboard+mouse
@@ -277,7 +277,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Push REPAIR PATH · 120x35 · keyboard+mouse
@@ -313,7 +313,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Push RETAINED FAILURE · 70x22 · keyboard+mouse
@@ -395,7 +395,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯tats] [F8 More]
+#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯[E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR REPAIR RAIL · 70x22 · keyboard+mouse
@@ -477,7 +477,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR REPAIR PATH · 120x35 · keyboard+mouse
@@ -513,7 +513,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR RETAINED FAILURE · 70x22 · keyboard+mouse
@@ -595,6 +595,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#4 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Cancelled · 120x34 · keyboard+mouse
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Owner completed · 120x34 · keyboard+mouse
@@ -192,7 +192,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Marked done · 120x34 · keyboard+mouse
@@ -227,6 +227,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

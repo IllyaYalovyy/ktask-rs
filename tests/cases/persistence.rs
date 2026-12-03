@@ -685,6 +685,43 @@ fn task_details_show_each_revision_once_with_accurate_position() -> Result {
     Ok(())
 }
 
+fn inspect_current_draft_actions(
+    t: &mut Terminal,
+    cols: u16,
+    rows: u16,
+    mouse: bool,
+    current: &str,
+) -> Result {
+    let bar = current.lines().nth(usize::from(rows - 3)).unwrap();
+    assert!(
+        bar.starts_with("#1 [v Approve] [n Reject] [Enter Details]"),
+        "{current}"
+    );
+    if cols == 120 {
+        assert!(bar.contains("[e Edit] [d Discussion]"), "{current}");
+    }
+    support::record("Current draft actions", mouse, current);
+    if bar.contains("[d Discussion]") {
+        action_line_command(t, mouse, current, rows, "d Discussion", "d")?;
+    } else {
+        action_line_command(t, mouse, current, rows, "F8 More", "\x1b[19~")?;
+        let menu = t.screen("Current draft overflow", |s| s.contains("╭ More actions "))?;
+        assert!(
+            support::dialog_text(&menu, "More actions", None).contains("Discussion"),
+            "{menu}"
+        );
+        control(t, mouse, "d Discussion")?;
+    }
+    t.screen("Current discussion opens", |s| {
+        s.contains("Task #1 · Discussion")
+    })?;
+    t.send("\x1b")?;
+    t.screen("Current discussion closes", |s| {
+        !s.contains("Task #1 · Discussion")
+    })?;
+    Ok(())
+}
+
 #[test]
 fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readiness() -> Result {
     for (cols, rows) in [(70, 22), (120, 34)] {
@@ -722,7 +759,10 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
                 writer.revise(old, &draft, false)?;
 
                 let mut t = terminal_at(root, cols, rows)?;
-                t.screen("current loaded", on_current)?;
+                let current = t.screen("current loaded", on_current)?;
+                if entry == "Current" {
+                    inspect_current_draft_actions(&mut t, cols, rows, mouse, &current)?;
+                }
                 if entry == "Queue" {
                     tab(&mut t, mouse, "2 Queue")?;
                     t.screen("queue loaded", on_queue)?;
@@ -7636,10 +7676,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                     (
                         3,
                         "Draft third",
-                        "#3 [v Approve] [n Reject] [e Edit] [Enter Details]",
-                        "v Approve",
-                        "v",
-                        "Approve revision",
+                        "#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move]",
+                        "m Move",
+                        "m",
+                        "Move pending task",
                     ),
                 ] {
                     if id > 1 {
@@ -7656,10 +7696,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                     })?;
                     let actions = bar(&selected);
                     assert_eq!(actions.matches(&format!("#{id} ")).count(), 1, "{selected}");
-                    assert!(
-                        actions.contains("[a Add]") && !actions.contains("[p Pause]"),
-                        "{selected}"
-                    );
+                    if id != 3 || cols == 100 {
+                        assert!(actions.contains("[a Add]"), "{selected}");
+                    }
+                    assert!(!actions.contains("[p Pause]"), "{selected}");
                     if cols == 100 {
                         assert_eq!(actions.contains("[r Resume]"), !running, "{selected}");
                     }
@@ -7711,10 +7751,24 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
             })?;
 
             tab(&mut t, mouse, "3 History")?;
-            let history = t.screen("History action line", |s| {
-                bar(s).starts_with("#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter]")
-            })?;
+            let history = t.screen("History action line", on_history)?;
+            let prefix = "#4 [Enter Details] [C Copy to queue] [d Discussion]";
+            assert!(bar(&history).starts_with(prefix), "{history}");
+            if cols == 100 {
+                assert!(
+                    bar(&history).starts_with(&format!("{prefix} [/ Search]")),
+                    "{history}"
+                );
+            }
             support::record("HISTORY ACTIONS", mouse, &history);
+            action_line_command(&mut t, mouse, &history, rows, "d Discussion", "d")?;
+            t.screen("History discussion opens", |s| {
+                s.contains("Task #4 · Discussion")
+            })?;
+            t.send("\x1b")?;
+            t.screen("History discussion closes", |s| {
+                !s.contains("Task #4 · Discussion")
+            })?;
             action_line_command(&mut t, mouse, &history, rows, "C Copy to queue", "C")?;
             t.screen("copy opens", |s| s.contains("Copy to queue #4"))?;
             t.send("\x1b")?;

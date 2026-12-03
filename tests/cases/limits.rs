@@ -271,20 +271,65 @@ fn read_transcript(f: &Fixture, path: &Path) -> Result<String> {
 
 #[test]
 fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
-    let f = paused_producer_fixture("Resume from the terminal")?;
-    let run = f.process().args(["run", "--one"]).output()?;
-    assert!(run.status.success(), "{run:?}");
-    f.state("paused")?;
-    f.ok(&["limits", "scratch_bytes", "--value", "4194304"])?;
-    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-    t.screen("paused task", |s| s.contains("[r Resume]"))?;
-    t.send("r")?;
-    f.state("succeeded")?;
-    assert_eq!(check_runs(&f), "xx");
-    f.supervisor_stopped()?;
-    t.send("q")?;
-    t.finish()?;
-    f.no_scratch()?;
+    for (cols, rows) in SIZES {
+        for mouse in [false, true] {
+            let f = paused_producer_fixture("Resume from the terminal")?;
+            f.ok(&["run", "--one"])?;
+            f.state("paused")?;
+            f.supervisor_stopped()?;
+            let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+            f.ok(&[
+                "limits",
+                "scratch_bytes",
+                "--value",
+                "4194304",
+                "--ceiling",
+                "8388608",
+            ])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            let resumed_bar = "#1 [r Resume] [+ Raise and resume] [Enter Details]";
+            let raised = t.screen("Resume leads after an external increase", |s| {
+                s.contains("+ Raise to 8388608")
+                    && s.lines()
+                        .nth(usize::from(rows - 3))
+                        .is_some_and(|line| line.starts_with(resumed_bar))
+            })?;
+            crate::support::record("RESUME AND OPTIONAL RAISE", mouse, &raised);
+            press(&mut t, mouse, "+ Raise and resume", "+")?;
+            t.screen("Optional raise opens", |s| s.contains("╭ Raise and resume"))?;
+            t.send("\x1b")?;
+            t.screen("Optional raise closes", |s| {
+                !s.contains("╭ Raise and resume")
+            })?;
+
+            f.ok(&["limits", "scratch_bytes", "--ceiling", "4194304"])?;
+            let capped = t.screen("Raise still offers its explanation at the ceiling", |s| {
+                s.contains("Cannot raise · + explains")
+                    && s.lines()
+                        .nth(usize::from(rows - 3))
+                        .is_some_and(|line| line.starts_with(resumed_bar))
+            })?;
+            crate::support::record("RESUME AND RAISE EXPLANATION", mouse, &capped);
+            press(&mut t, mouse, "+ Raise and resume", "+")?;
+            t.screen("Ceiling explanation opens", |s| {
+                s.contains("╭ Raise and resume") && s.contains("ceiling")
+            })?;
+            t.send("\x1b")?;
+            t.screen("Ceiling explanation closes", |s| {
+                !s.contains("╭ Raise and resume")
+            })?;
+            press(&mut t, mouse, "r Resume", "r")?;
+            f.state("succeeded")?;
+            assert_eq!(check_runs(&f), "xx");
+            let finished = f.ok(&["show", "1"])?;
+            assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
+            assert_eq!(finished["attempts"][0]["id"], attempt);
+            f.supervisor_stopped()?;
+            t.send("q")?;
+            t.finish()?;
+            f.no_scratch()?;
+        }
+    }
     Ok(())
 }
 

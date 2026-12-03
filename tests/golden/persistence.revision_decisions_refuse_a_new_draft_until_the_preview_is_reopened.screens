@@ -214,7 +214,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 120x34 · keyboard
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Reject DECISION REFUSED · 120x34 · keyboard
@@ -284,7 +284,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Reject DECISION · 120x34 · keyboard
@@ -319,7 +319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Approve DECISION REFUSED · 120x34 · mouse
@@ -354,7 +354,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Approve DECISION · 120x34 · mouse
@@ -389,7 +389,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE DECISION REFUSED · 120x34 · mouse
@@ -424,7 +424,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 120x34 · mouse
@@ -459,6 +459,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

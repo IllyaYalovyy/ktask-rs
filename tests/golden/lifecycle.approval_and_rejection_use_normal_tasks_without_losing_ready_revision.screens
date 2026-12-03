@@ -18,7 +18,7 @@
 │• Mock workspace reset           ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECT REVISION · 70x22 · mouse

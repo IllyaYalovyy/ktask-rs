@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE Paused · Active first · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT PAUSED · 70x22 · keyboard+mouse
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [F8 More]
+#4 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIGURATION ACTIONS · 70x22 · keyboard+mouse
@@ -418,7 +418,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [B Stop after] [a Add] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE Paused · Active first · 100x30 · keyboard+mouse
@@ -511,7 +511,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [a Add] #1 [r Resume] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] #1 [r Resume] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT PAUSED · 100x30 · keyboard+mouse
@@ -604,7 +604,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││Remediation:                     │
 │                                                               ││codex/fixture-judge-3 / none     │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#4 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
+#4 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIGURATION ACTIONS · 100x30 · keyboard+mouse

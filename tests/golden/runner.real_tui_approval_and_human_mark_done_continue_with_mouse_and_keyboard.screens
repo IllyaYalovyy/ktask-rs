@@ -18,7 +18,7 @@
 │  unchanged: command conflict:…  ││Proof: Direction confirmed       │
 │• Preparing 1 draft with the     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [p Pause] [Enter Details] [v Approve] [n Reject] [e Edit] [F8 More]
+#2 [v Approve] [n Reject] [Enter Details] [p Pause] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=false · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
@@ -110,6 +110,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

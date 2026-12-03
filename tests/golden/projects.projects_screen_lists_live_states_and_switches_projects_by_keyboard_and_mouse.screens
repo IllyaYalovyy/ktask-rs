@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#221 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+#221 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING FOLDER · 110x30 · keyboard+mouse

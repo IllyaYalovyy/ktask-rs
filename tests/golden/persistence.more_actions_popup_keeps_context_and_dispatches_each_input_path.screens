@@ -12,8 +12,8 @@
 │Failed check with review finding                  │  T  Restart     │
 │Budget 1 of 3 used                                │  c  Models      │
 ╰──────────────────────────────────────────────────│  e  Edit        │
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ───│  u  Readiness   │
-│• Failed check with review       ││Goal: Persist a│  d  Discussion  │
+╭ Activity · #2 ────────[l Events]╮╭ Task brief ───│  d  Discussion  │
+│• Failed check with review       ││Goal: Persist a│  u  Readiness   │
 │  finding                        ││Proof: Survives│ Current         │
 │• Current task attempt recorded  ││               │  a  Add         │
 │• #2 created: Failed current     ││               │  i  Investigate │
@@ -175,8 +175,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────────────────│› T  Restart     │
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ──────────────────│  c  Models      │
 │• Failed check with review finding              ││Goal: Persist a real task     │  e  Edit        │
-│• Current task attempt recorded                 ││Proof: Survives restart       │  u  Readiness   │
-│• #2 created: Failed current                    ││                              │  d  Discussion  │
+│• Current task attempt recorded                 ││Proof: Survives restart       │  d  Discussion  │
+│• #2 created: Failed current                    ││                              │  u  Readiness   │
 │                                                ││                              │ Current         │
 │                                                ││                              │  a  Add         │
 │                                                ││                              │  i  Investigate │
@@ -237,19 +237,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 │                                                               ││Check: Survives restart          │
 │                                                               ││                                 │
+│                                                               ││Attempts: 1 · ? new tokens       │
 │                                                               │╰─────────────────────────────────╯
-│                                                               │                 ╭ More actions ──╮
-│                                                               │                 │ Task #1        │
-│                                                               │                 │› d  Discussion │
-│                                                               │                 │ History        │
-│                                                               │                 │  E  Export     │
-│                                                               │                 │ ktask          │
-│                                                               │                 │  S  Stats      │
-│                                                               │                 │  l  Events     │
-│                                                               │                 │  ?  Help       │
-│                                                               │                 │  q  Quit       │
-╰───────────────────────────────────────────────────────────────╯                 ╰────────────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [F8 More]
+│                                                               │                   ╭ More actions ╮
+│                                                               │                   │ History      │
+│                                                               │                   │› f  Filter   │
+│                                                               │                   │  E  Export   │
+│                                                               │                   │ ktask        │
+│                                                               │                   │  S  Stats    │
+│                                                               │                   │  l  Events   │
+│                                                               │                   │  ?  Help     │
+│                                                               │                   │  q  Quit     │
+╰───────────────────────────────────────────────────────────────╯                   ╰──────────────╯
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG MORE ACTIONS · 100x30 · keyboard+mouse

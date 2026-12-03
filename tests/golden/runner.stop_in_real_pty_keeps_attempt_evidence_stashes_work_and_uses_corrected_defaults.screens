@@ -36,7 +36,7 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PAUSED · 140x40 · keyboard+mouse
@@ -282,7 +282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · keyboard
@@ -323,7 +323,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
-#1 [Enter Details] [C Copy to q│                                                                            │ Stats] [l Events] [F8 More]
+#1 [Enter Details] [C Copy to q│                                                                            │] [E Export] [? Help] [F8 More]
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
@@ -487,6 +487,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
-#1 [Enter Details] [C Copy to q│                                                                            │ Stats] [l Events] [F8 More]
+#1 [Enter Details] [C Copy to q│                                                                            │] [E Export] [? Help] [F8 More]
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

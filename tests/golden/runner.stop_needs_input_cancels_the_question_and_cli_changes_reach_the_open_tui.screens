@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK COPIED · 140x40 · keyboard
@@ -200,7 +200,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#2 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+#2 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED COPY SUPERSEDED HISTORY · 140x40 · keyboard
@@ -241,7 +241,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
 ╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
-#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [? Help] [q Quit]
+#2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP WAITING NOW PENDING · 140x40 · mouse
@@ -323,7 +323,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK COPIED · 140x40 · mouse
@@ -364,7 +364,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#2 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+#2 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED COPY SUPERSEDED HISTORY · 140x40 · mouse
@@ -405,6 +405,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                         ││                                               │
 │                                                                                         ││                                               │
 ╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
-#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [? Help] [q Quit]
+#2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -44,6 +44,6 @@
 │                              │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                              │
 │                              │[Refresh] [Up] [Down] [Close] [Copy]                                        │                              │
 ╰──────────────────────────────╰────────────────────────────────────────────────────────────────────────────╯──────────────────────────────╯
-#1 [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [a Add] [i Investigate] [F8 More]
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

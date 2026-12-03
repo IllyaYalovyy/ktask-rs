@@ -24,7 +24,7 @@
 │                                                                                        │
 │                                                                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED HISTORY · 90x28 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                         ││Review: codex/review / none  │
 │                                                         ││Validation: codex/validation │
 ╰─────────────────────────────────────────────────────────╯╰─────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [S Stats] [F8 More]
+#3 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED QUEUE · 110x32 · keyboard+mouse
@@ -86,7 +86,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED HISTORY · 110x32 · keyboard+mouse
@@ -119,6 +119,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││120 · cache write 0 · output 30 ·   │
 │                                                                      ││210 new tokens                      │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [? Help] [F8 More]
+#3 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -188,7 +188,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#3 [p Pause] [Enter Details] [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [F8 More]
+#3 [v Approve] [n Reject] [Enter Details] [p Pause] [D Mark done] [B Stop after] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP QUEUE KEYBOARD · 105x30 · keyboard
@@ -219,7 +219,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                        ││/ none                       │
 │                                                                        ││Remediation:                 │
 ╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [B Stop after] [a Add] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP DETAIL KEYBOARD · 105x30 · keyboard
@@ -250,7 +250,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │             │
 │            │[Refresh] [Up] [Down] [Close] [Copy]                                        │             │
 ╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [B Stop after] [a Add] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP HISTORY MOUSE · 105x30 · mouse
@@ -281,7 +281,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                  ││Remediation: codex/remediation /   │
 │                                                                  ││none                               │
 ╰──────────────────────────────────────────────────────────────────╯╰───────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP SOURCE DETAIL MOUSE · 105x30 · mouse
@@ -312,6 +312,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │←/→ section · PgUp/PgDn · Esc close                                         │ediation /   │
 │            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │             │
 ╰────────────│                                                                            │─────────────╯
-#1 [Enter Det│                                                                            │ [F8 More]
+#1 [Enter Det│                                                                            │ats] [F8 More]
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

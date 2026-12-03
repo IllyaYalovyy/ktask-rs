@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse

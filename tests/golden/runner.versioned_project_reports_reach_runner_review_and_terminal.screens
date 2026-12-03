@@ -31,7 +31,7 @@
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED SUITE DIAGNOSTICS · 120x35 · keyboard
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED SUITE DIAGNOSTICS · 120x35 · mouse
@@ -103,7 +103,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find] [Up]│                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INCOMPLETE PROJECT REPORT · 70x22 · keyboard+mouse

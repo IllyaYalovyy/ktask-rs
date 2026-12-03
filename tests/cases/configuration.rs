@@ -658,7 +658,18 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
 
         // Agent network and the check before each task are project preferences.
         t.send("\x1b")?;
-        t.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
+        let ready = t.screen("ready to add work", |s| {
+            s.contains("Add or import work to begin") && !s.contains("Execution readiness")
+        })?;
+        crate::support::record("READY TO ADD WORK", mouse, &ready);
+        assert!(
+            ready
+                .lines()
+                .nth(41)
+                .unwrap()
+                .starts_with("[a Add] [u Readiness]"),
+            "{ready}"
+        );
         open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
         assert!(at(&project)?.check_before_task()?, "on by default");

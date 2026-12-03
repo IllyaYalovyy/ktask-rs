@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                    ││cache write 0 · output 30 · 210 new tokens  │
 │                                                                                    ││                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PUSH PAUSED BY OWNER · 70x22 · keyboard+mouse

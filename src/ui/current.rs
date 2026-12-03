@@ -1,6 +1,8 @@
 //! Current Task: the first unfinished task, its status, activity, and output or report.
 use super::{
-    ACCENT, BAD, MUTED, TEXT, WARN, content, panel, panel_button, run_label,
+    ACCENT, BAD, MUTED, TEXT, WARN,
+    actions::{run_controls, shows_readiness},
+    content, panel, panel_button,
     text::{shortened, width, wrapped},
 };
 use crate::{
@@ -19,46 +21,72 @@ use ratatui::{
     widgets::{Block, BorderType, Paragraph, Wrap},
 };
 
-/// Current Task commands in their default order. The bar can promote an intervention.
+/// Current Task commands, with the task's next step first.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
+    use Action::*;
+    let (run, alternate) = run_controls(app);
+    let raise_leads = run.1 == RaiseResume;
     let manual = app
         .current()
         .is_some_and(|task| !task.definition().kind.runs_ai());
-    let done = ("D Mark done", Action::MarkDone);
-    let pause = ("p Pause", Action::Pause);
-    let has_forward = app.enabled(Action::Run) || app.enabled(Action::Answer);
-    let mut controls = vec![(run_label(app), Action::Run), ("w Answer", Action::Answer)];
-    controls.extend((!has_forward).then_some(pause));
+    let done = ("D Mark done", MarkDone);
+    let pause = (!raise_leads || alternate.is_some()).then_some(("p Pause", Pause));
+    let has_forward = [Run, Answer, Approve]
+        .into_iter()
+        .any(|action| app.enabled(action));
+    let mut controls = vec![run];
+    if !raise_leads {
+        controls.extend(alternate);
+    }
+    controls.extend([
+        ("w Answer", Answer),
+        ("v Approve", Approve),
+        ("n Reject", Reject),
+    ]);
+    if !has_forward {
+        controls.extend(pause);
+    }
     controls.extend(manual.then_some(done));
     controls.extend([
-        ("Enter Details", Action::Inspect),
-        (output_label(app), Action::Output),
-        ("End Follow", Action::Follow),
-        ("g Path", Action::Workflow),
+        ("Enter Details", Inspect),
+        (output_label(app), Output),
+        ("End Follow", Follow),
+        ("g Path", Workflow),
     ]);
     // A queue waiting for the owner can still be paused, but its next action leads.
-    controls.extend(has_forward.then_some(pause));
-    controls.extend([
-        ("X Decline", Action::DeclineDependency),
-        ("v Approve", Action::Approve),
-        ("n Reject", Action::Reject),
-        ("s Stop", Action::Stop),
-    ]);
+    if has_forward {
+        controls.extend(pause);
+    }
+    controls.extend([("X Decline", DeclineDependency), ("s Stop", Stop)]);
     controls.extend((!manual).then_some(done));
     controls.extend([
-        (super::stop_after_label(app), Action::SetStopAfter),
-        ("T Restart", Action::Restart),
-        ("x Cancel", Action::CancelTask),
-        ("R Supersede", Action::Supersede),
-        ("c Models", Action::Models),
-        ("e Edit", Action::Edit),
-        ("b Break down", Action::Breakdown),
-        ("u Readiness", Action::Readiness),
-        ("a Add", Action::Add),
-        ("i Investigate", Action::Investigate),
-        ("f Fix", Action::Fix),
-        ("S Stats", Action::Stats),
+        (super::stop_after_label(app), SetStopAfter),
+        ("T Restart", Restart),
+        ("x Cancel", CancelTask),
+        ("R Supersede", Supersede),
+        ("c Models", Models),
+        ("e Edit", Edit),
+        ("b Break down", Breakdown),
+        ("d Discussion", Discussion),
     ]);
+    let readiness = ("u Readiness", Readiness);
+    let add = ("a Add", Add);
+    if !raise_leads && shows_readiness(app) {
+        controls.insert(0, readiness);
+        controls.push(add);
+    } else if app.current().is_none() {
+        controls.extend([add, readiness]);
+    } else {
+        controls.extend([readiness, add]);
+    }
+    controls.extend([
+        ("i Investigate", Investigate),
+        ("f Fix", Fix),
+        ("S Stats", Stats),
+    ]);
+    if raise_leads {
+        controls.extend(alternate);
+    }
     controls
 }
 

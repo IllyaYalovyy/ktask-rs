@@ -20,7 +20,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [F8 More]
+#3 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY STATISTICS · 100x24 · keyboard+mouse
@@ -45,6 +45,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││Execution: unconfigured / none   │
 │                                                               ││Review: unconfigured / none      │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
+#3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

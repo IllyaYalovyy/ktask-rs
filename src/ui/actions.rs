@@ -21,15 +21,16 @@ struct Control {
 }
 
 impl Control {
-    fn button(self) -> String {
-        format!("[{}]", self.label)
+    fn drawn_label(self, new_task: Option<usize>) -> String {
+        let button = format!("[{}]", self.label);
+        match new_task {
+            Some(id) => format!("#{id} {button}"),
+            None => button,
+        }
     }
 
-    fn text(self) -> String {
-        match self.task {
-            Some(id) => format!("#{id} {}", self.button()),
-            None => self.button(),
-        }
+    fn new_task(self, shown: &[usize]) -> Option<usize> {
+        self.task.filter(|id| !shown.contains(id))
     }
 }
 
@@ -68,7 +69,13 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
     let stop = ("s Stop", Stop);
     let selected = app.selected_task();
     let mut commands = if offered(app, Approve) {
-        vec![("v Approve", Approve), ("n Reject", Reject), edit, details]
+        vec![
+            ("v Approve", Approve),
+            ("n Reject", Reject),
+            edit,
+            details,
+            ("m Move", Move),
+        ]
     } else if selected.is_some_and(|task| task.status() == Status::Running) {
         vec![details, stop]
     } else {
@@ -81,14 +88,9 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
         ]
     };
     commands.push(("a Add", Add));
-    if raise_is_preferred(app) {
-        commands.push(("+ Raise and resume", RaiseResume));
-        if app.launch_storage_pause.is_some() {
-            commands.push((run_label(app), Run));
-        }
-    } else {
-        commands.push((run_label(app), Run));
-    }
+    let (run, alternate) = run_controls(app);
+    commands.push(run);
+    commands.extend(alternate);
     if shows_readiness(app) {
         commands.push(("u Readiness", Readiness));
     }
@@ -107,6 +109,7 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
         ("E Export", Export),
         ("S Stats", Stats),
         ("w Review queue", QueueReview),
+        ("d Discussion", Discussion),
     ]);
     commands
 }
@@ -114,29 +117,14 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
 fn available(app: &App) -> Vec<Control> {
     use Action::*;
     let mut commands = match app.view {
-        ScreenView::Current => {
-            let mut commands = current::controls(app);
-            if raise_is_preferred(app) {
-                let launch_wait = app.launch_storage_pause.is_some();
-                commands.retain(|&(_, action)| action != Run && (launch_wait || action != Pause));
-                commands.insert(0, ("+ Raise and resume", RaiseResume));
-                // Launch storage can become available from ordinary cleanup or an external
-                // limit change. Run rechecks that capacity without raising the limit.
-                if launch_wait {
-                    commands.push((run_label(app), Run));
-                }
-            } else if shows_readiness(app) {
-                commands.retain(|&(_, action)| action != Readiness);
-                commands.insert(0, ("u Readiness", Readiness));
-            }
-            commands
-        }
+        ScreenView::Current => current::controls(app),
         ScreenView::Queue => queue_controls(app),
         ScreenView::History => vec![
             ("Enter Details", Inspect),
             ("C Copy to queue", CopyToQueue),
             ("V Reviews", InspectSection(Section::Reviews.index())),
             ("F Failures", InspectSection(Section::Failures.index())),
+            ("d Discussion", Discussion),
             ("/ Search", Search),
             ("f Filter", Filter),
             ("Esc Clear", Clear),
@@ -153,7 +141,6 @@ fn available(app: &App) -> Vec<Control> {
         ScreenView::About => vec![("Esc Back", Back)],
         ScreenView::Projects => app.project_controls(),
     };
-    commands.push(("d Discussion", Discussion));
     if app.view != ScreenView::Projects {
         commands.push(("l Events", Events));
     }
@@ -179,26 +166,36 @@ fn available(app: &App) -> Vec<Control> {
         .collect()
 }
 
-/// A repeat or a launch reserve can be resolved by raising the limit.
-fn raise_is_preferred(app: &App) -> bool {
-    app.enabled(Action::RaiseResume)
-        && app.current().is_some_and(|task| {
-            match app
-                .launch_storage_pause
-                .as_ref()
-                .filter(|pause| pause.task == task.id as i64)
-            {
-                Some(pause) => pause.can_raise(),
-                None => task
-                    .attempts
-                    .last()
-                    .and_then(|attempt| attempt.resource.as_ref())
-                    .is_some_and(|pause| pause.repeats() && pause.proposal.is_some()),
-            }
-        })
+type Command = (&'static str, Action);
+
+/// The first control leads. The alternate is offered when both can act on the wait.
+pub(super) fn run_controls(app: &App) -> (Command, Option<Command>) {
+    let run = (run_label(app), Action::Run);
+    let raise = ("+ Raise and resume", Action::RaiseResume);
+    let Some(task) = app.current().filter(|_| app.enabled(Action::RaiseResume)) else {
+        return (run, None);
+    };
+    if app
+        .launch_storage_pause
+        .as_ref()
+        .is_some_and(|pause| pause.task == task.id as i64)
+    {
+        // Ordinary cleanup or an external limit change can clear a launch reserve.
+        return (raise, Some(run));
+    }
+    if task
+        .attempts
+        .last()
+        .and_then(|attempt| attempt.resource.as_ref())
+        .is_some_and(|pause| pause.repeats() && pause.proposal.is_some())
+    {
+        (raise, None)
+    } else {
+        (run, Some(raise))
+    }
 }
 
-fn shows_readiness(app: &App) -> bool {
+pub(super) fn shows_readiness(app: &App) -> bool {
     app.needs_initial_setup()
         || matches!(app.current_situation, Some(Situation::Setup(_)))
         || app.current().is_some()
@@ -236,16 +233,22 @@ struct Bar {
     overflow: Vec<Control>,
 }
 
-impl Control {
-    fn new_task(self, shown: &[usize]) -> Option<usize> {
-        self.task.filter(|id| !shown.contains(id))
+fn fit(commands: &[Control], mut remaining: usize) -> Bar {
+    let mut tasks = Vec::new();
+    let mut visible = Vec::new();
+    let mut overflow = Vec::new();
+    for &control in commands {
+        let task = control.new_task(&tasks);
+        let cells = width(&control.drawn_label(task)) + 1;
+        if cells <= remaining {
+            visible.push(control);
+            tasks.extend(task);
+            remaining -= cells;
+        } else {
+            overflow.push(control);
+        }
     }
-
-    fn cells(self, new_task: Option<usize>) -> usize {
-        let prefix = new_task.map_or(0, |id| format!("#{id} ").len());
-        // Include one space after each button. The caller budgets one extra cell for the last one.
-        prefix + width(self.label) + 3
-    }
+    Bar { visible, overflow }
 }
 
 fn bar(app: &App, columns: u16) -> Bar {
@@ -254,36 +257,20 @@ fn bar(app: &App, columns: u16) -> Bar {
     if app.dialog.is_none() && app.selection.text().is_some() {
         pinned.push(COPY);
     }
-    let mut tasks = Vec::new();
-    let pinned_width: usize = pinned.iter().map(|c| c.cells(None)).sum();
-    let all_width: usize = commands
-        .iter()
-        .map(|&control| {
-            let task = control.new_task(&tasks);
-            tasks.extend(task);
-            control.cells(task)
-        })
-        .sum();
-    let mut remaining = usize::from(columns) + 1;
-    let mut overflow = Vec::new();
-    let mut visible = Vec::new();
-    if all_width + pinned_width <= remaining {
-        visible = commands;
-    } else {
-        tasks.clear();
-        remaining = remaining.saturating_sub(pinned_width + MORE.cells(None));
-        for control in commands {
-            let task = control.new_task(&tasks);
-            let cells = control.cells(task);
-            if cells <= remaining {
-                visible.push(control);
-                tasks.extend(task);
-                remaining -= cells;
-            } else {
-                overflow.push(control);
-            }
-        }
+    let pinned_width: usize = pinned.iter().map(|c| width(&c.drawn_label(None)) + 1).sum();
+    // Each control budgets its trailing space, so allow one extra cell for the last one.
+    let remaining = (usize::from(columns) + 1).saturating_sub(pinned_width);
+    let mut partition = fit(&commands, remaining);
+    if !partition.overflow.is_empty() {
+        partition = fit(
+            &commands,
+            remaining.saturating_sub(width(&MORE.drawn_label(None)) + 1),
+        );
     }
+    let Bar {
+        mut visible,
+        overflow,
+    } = partition;
 
     if app.view == ScreenView::Queue {
         // Keep the chosen row commands together. Add and the current task's
@@ -309,12 +296,12 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
     for control in bar(app, area.width).visible {
         let task = control.new_task(&tasks);
         tasks.extend(task);
-        let cells = control.cells(task) as u16 - 1;
-        let button_width = (control.cells(None) - 1) as u16;
-        let label = if task.is_some() {
-            control.text()
+        let label = control.drawn_label(task);
+        let cells = width(&label) as u16;
+        let button_width = if task.is_some() {
+            width(&control.drawn_label(None)) as u16
         } else {
-            control.button()
+            cells
         };
         let rect = Rect::new(x, area.y, cells, 1);
         debug_assert!(rect.right() <= area.right());

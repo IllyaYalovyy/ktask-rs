@@ -214,7 +214,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR OPEN · 120x34 · keyboard+mouse
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR CLOSED · 120x34 · keyboard+mouse
@@ -284,7 +284,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR REOPENED · 120x34 · keyboard+mouse
@@ -319,7 +319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED · 120x34 · keyboard+mouse
@@ -354,7 +354,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED OFFLINE · 120x34 · keyboard+mouse
@@ -389,7 +389,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │command conflict: gh pr view exited with code 2: Run gh auth login          │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR CHECK PENDING AFTER REOPEN · 120x34 · keyboard+mouse
@@ -424,7 +424,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#2 [Enter Details] [C│                                                                            │ussion] [F8 More]
+#2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR FAILURE WITH DETAILS CLOSED · 120x34 · keyboard+mouse
@@ -459,6 +459,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#2 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [F8 More]
+#2 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
 #2 PR check failed: command conflict: gh pr view exited with code 2: Run gh auth login
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

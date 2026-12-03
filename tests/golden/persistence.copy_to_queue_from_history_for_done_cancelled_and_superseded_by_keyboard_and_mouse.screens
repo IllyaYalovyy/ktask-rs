@@ -30,7 +30,7 @@
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Done · 120x34 · keyboard
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · keyboard
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · keyboard
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#2 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · mouse
@@ -345,7 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#3 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [d Discussion] [l Events] [F8 More]
+#3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · mouse

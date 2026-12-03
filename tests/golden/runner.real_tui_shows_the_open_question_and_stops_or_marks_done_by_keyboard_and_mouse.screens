@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE IN HISTORY · 100x30 · mouse
@@ -150,6 +150,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││none                             │
 │                                                               ││Remediation: codex/remediation / │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
+#1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

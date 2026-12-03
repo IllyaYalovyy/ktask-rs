@@ -1,0 +1,124 @@
+@@ RESUME AND OPTIONAL RAISE · 120x36 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
+ #1 Resume from the terminal
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit scratch_bytes                                                                                                   │
+│Now 4194304 · needed 3002368                                                                                          │
+│+ Raise to 8388608 and resume                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Resource limit scratch_bytes (project) set to 4194304   ││Goal: Create result.txt containing verified               │
+│  with ceiling 8388608 by human owner                     ││Proof: result.txt contains verified                       │
+│• Supervisor yielded this attempt for resume              ││                                                          │
+│• Resource limit: managed scratch exceeded 1048576 bytes  ││                                                          │
+│  or 200000 entries; the guardian stopped the worker and… ││                                                          │
+│• Resource limit scratch_bytes: measured 3002368 against  ││                                                          │
+│  1048576; decision escalate: The use is not something a… ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Resume from the terminal                    ││                                                          │
+│• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
+│  with ceiling inherited by human owner                   ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Resume] [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME AND RAISE EXPLANATION · 120x36 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
+ #1 Resume from the terminal
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                                                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
+│Budget 0 of 3 used                                                                                                    │
+│Limit scratch_bytes                                                                                                   │
+│Now 4194304 · needed 3002368                                                                                          │
+│Cannot raise · + explains                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Resource limit scratch_bytes (project) set to 4194304   ││Goal: Create result.txt containing verified               │
+│  with ceiling 4194304 by human owner                     ││Proof: result.txt contains verified                       │
+│• Resource limit scratch_bytes (project) set to 4194304   ││                                                          │
+│  with ceiling 8388608 by human owner                     ││                                                          │
+│• Supervisor yielded this attempt for resume              ││                                                          │
+│• Resource limit: managed scratch exceeded 1048576 bytes  ││                                                          │
+│  or 200000 entries; the guardian stopped the worker and… ││                                                          │
+│• Resource limit scratch_bytes: measured 3002368 against  ││                                                          │
+│  1048576; decision escalate: The use is not something a… ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Check · repair round 0/10                    ││                                                          │
+│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Resume from the terminal                    ││                                                          │
+│• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
+│  with ceiling inherited by human owner                   ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [r Resume] [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME AND OPTIONAL RAISE · 80x24 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
+ #1 Resume from the terminal
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                              │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
+│→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
+│Budget 0 of 3 used                                                            │
+│Limit scratch_bytes                                                           │
+│Now 4194304 · needed 3002368                                                  │
+│+ Raise to 8388608 and resume                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Resource limit scratch_bytes        ││Goal: Create result.txt containing ve…│
+│  (project) set to 4194304 with…      ││Proof: result.txt contains verified   │
+│• Supervisor yielded this attempt for ││                                      │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Resume] [+ Raise and resume] [Enter Details] [o Log] [g Path] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME AND RAISE EXPLANATION · 80x24 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
+ Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
+ #1 Resume from the terminal
+ Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                              │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
+│→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
+│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
+│Budget 0 of 3 used                                                            │
+│Limit scratch_bytes                                                           │
+│Now 4194304 · needed 3002368                                                  │
+│Cannot raise · + explains                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Resource limit scratch_bytes        ││Goal: Create result.txt containing ve…│
+│  (project) set to 4194304 with…      ││Proof: result.txt contains verified   │
+│• Resource limit scratch_bytes        ││                                      │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
+#1 [r Resume] [+ Raise and resume] [Enter Details] [o Log] [g Path] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

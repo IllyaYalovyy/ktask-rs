@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #111 Done     [Human] Durable task 111 <date> 0 <t> -             │
 │  #110 Done     [Human] Durable task 110 <date> 0 <t> -             │
 ╰────────────────────────────────────────────────────────────────────╯
-#120 [Enter Details] [C Copy to queue] [/ Search] [f Filter] [F8 More]
+#120 [Enter Details] [C Copy to queue] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY DETAILS · 70x22 · keyboard

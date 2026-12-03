@@ -2303,6 +2303,28 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
             .ok_or("missing capacity measurement or configured maximum")?;
         assert!(measured.parse::<u64>()? > 1_048_576, "{waiting}");
         crate::support::record("CAPACITY WAIT", mouse, &waiting);
+        if !waiting
+            .lines()
+            .nth(usize::from(rows - 3))
+            .unwrap()
+            .contains("[r Run]")
+        {
+            press(&mut terminal, mouse, "F8 More", "\x1b[19~")?;
+            let menu = terminal.screen("capacity controls in More actions", |s| {
+                s.contains("╭ More actions ")
+            })?;
+            let entries = crate::support::dialog_text(&menu, "More actions", None);
+            assert!(
+                entries
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .windows(2)
+                    .any(|entry| entry == ["r", "Run"]),
+                "{menu}"
+            );
+            terminal.send("\x1b")?;
+            terminal.screen("capacity menu closed", |s| !s.contains("╭ More actions "))?;
+        }
         assert_eq!(f.ok(&["show", "1"])?["status"], "ready");
         if mouse {
             terminal.click_action("+ Raise and resume")?;
@@ -15332,19 +15354,25 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
             } else {
                 t.send("r")?;
             }
-            crate::support::record(
-                &format!("OWNER GATE human={human}"),
-                mouse,
-                &t.screen("owner gate", |s| {
-                    s.contains(if human {
-                        "needs Mark done"
-                    } else {
-                        "needs approval"
-                    }) && s.contains("Current #2")
-                        && s.contains("Owner gate")
-                        && (human || s.contains("Queue review left drafts"))
-                })?,
-            );
+            let gate = t.screen("owner gate", |s| {
+                s.contains(if human {
+                    "needs Mark done"
+                } else {
+                    "needs approval"
+                }) && s.contains("Current #2")
+                    && s.contains("Owner gate")
+                    && (human || s.contains("Queue review left drafts"))
+            })?;
+            if !human {
+                assert!(
+                    gate.lines()
+                        .nth(19)
+                        .unwrap()
+                        .starts_with("#2 [v Approve] [n Reject] [Enter Details] [p Pause]"),
+                    "{gate}"
+                );
+            }
+            crate::support::record(&format!("OWNER GATE human={human}"), mouse, &gate);
             if human {
                 mark_done(&mut t, mouse, "#2 Owner gate")?;
             } else if mouse {

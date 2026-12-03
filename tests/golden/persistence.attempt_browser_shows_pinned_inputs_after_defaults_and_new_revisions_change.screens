@@ -34,7 +34,7 @@
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#1 [Enter Detail│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 1 · 110x38 · keyboard
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#1 [Enter Detail│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 2 · 110x38 · keyboard
@@ -112,7 +112,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#1 [Enter Detail│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 3 · 110x38 · keyboard
@@ -151,6 +151,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-#1 [Enter Detail│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
+#1 [v Approve] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │Edit] [F8 More]
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

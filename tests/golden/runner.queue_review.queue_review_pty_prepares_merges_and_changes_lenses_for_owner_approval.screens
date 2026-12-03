@@ -257,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │────────────────────╯
-#2 [v Approve] [n Rej│                                                                            │[i Insert] [F8 More]
+#2 [v Approve] [n Rej│                                                                            │ [r Run] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS AI DRAFT REVISION · 120x30 · keyboard+mouse
@@ -288,7 +288,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯[i Insert] [F8 More]
+#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯ [r Run] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS PLANNER CHOSEN LENSES · 120x30 · keyboard+mouse
@@ -319,6 +319,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯[i Insert] [F8 More]
+#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯ [r Run] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

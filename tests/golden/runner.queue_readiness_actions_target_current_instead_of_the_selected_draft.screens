@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 70x22 · keyboard+mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [v Approve] [n Reject] [e Edit] [Enter Details] [D Mark done] [a Add] #1 [r Run] [u Readiness] [i Insert] [F8 More]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 120x30 · keyboard+mouse

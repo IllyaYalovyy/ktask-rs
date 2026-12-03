@@ -30,7 +30,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [F8 More]
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS REVIEW PAUSED · 120x34 · keyboard+mouse
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││unreported                              │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
+#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS RESULTS · 120x34 · keyboard+mouse
@@ -135,7 +135,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
-#1 [Enter Details] [C│                                                                            │tats] [F8 More]
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS SUMMARY · 120x34 · keyboard+mouse
@@ -170,6 +170,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Overview] [Reviews] [Failures] [Results] [Output] [Transcripts] [Close]    │                    │
 │                    │[Copy]                                                                      │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯tats] [F8 More]
+#1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯[E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
