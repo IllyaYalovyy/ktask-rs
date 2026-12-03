@@ -387,7 +387,6 @@ fn run_one(
             };
         }
     };
-    let counts = check_report.as_ref().and_then(CheckReport::counts);
     let (passed, report) = match &outcome {
         Outcome::Passed(report) => (true, report),
         Outcome::Failed(_, report) => (false, report),
@@ -399,7 +398,7 @@ fn run_one(
             passed,
             report,
             exit,
-            counts,
+            counts: None,
             check_report: check_report.as_ref(),
         },
         (&relative, &transcript_tree),
@@ -415,7 +414,7 @@ fn run_one(
             Err(error) => return Err(error),
         }
     };
-    if let Some(counts) = counts {
+    if let Some(counts) = check_report.as_ref().and_then(CheckReport::counts) {
         service.note(
             run,
             &format!(
@@ -455,10 +454,7 @@ fn judge_output(
         return Ok(Outcome::Passed("Check exited 0".into()));
     };
 
-    let mut details = report
-        .details()
-        .skip(usize::from(code == 0 && !report.errors.is_empty()))
-        .collect::<Vec<_>>();
+    let mut details = report.details_after(name, &headline).collect::<Vec<_>>();
     if code != 0
         && !report
             .suites
@@ -851,7 +847,6 @@ mod tests {
             }
             let text = chunks.concat();
             let check_report = CheckReport::parse("build", false, &text, "");
-            let counts = check_report.counts();
             let outcome = judge_output("build", code, &check_report, || Ok(text.clone()))?;
             let (passed, report) = match &outcome {
                 Outcome::Passed(report) => (true, report),
@@ -865,7 +860,8 @@ mod tests {
                     passed,
                     report,
                     exit: Some(code),
-                    counts,
+                    // Persisted counts must come from the structured report.
+                    counts: counts(99, 99, 99),
                     check_report: Some(&check_report),
                 },
                 (&relative, TREE),
@@ -877,6 +873,53 @@ mod tests {
             )?;
             Ok((run, step.id, relative))
         }
+    }
+
+    #[test]
+    fn both_output_readers_reject_a_retained_range_with_a_gap() -> Result<()> {
+        let mut f = Fixture::new()?;
+        let (run, _, _) = f.record(0, &["before\n"], true)?;
+        let start = f.service.output_cursor(&run)?;
+        f.service.output_rows(
+            &run,
+            &[
+                ("stdout".into(), "unit\n".into()),
+                ("stderr".into(), "échec\n".into()),
+                ("system".into(), "system\n".into()),
+            ],
+        )?;
+        let range = (start, f.service.output_cursor(&run)?);
+        f.service.output(&run, "stdout", "after\n")?;
+
+        let captured = f.service.check_output(&run, range)?;
+        assert_eq!(captured.stdout, "unit\n");
+        assert_eq!(captured.stderr, "échec\n");
+        let expected = "unit\néchec\nsystem\n";
+        assert_eq!(captured.bytes, expected.len() as i64);
+        let mut transcript = Vec::new();
+        f.service
+            .write_output_range(run.attempt, range, &mut transcript)?;
+        assert_eq!(transcript, expected.as_bytes());
+
+        Database::open_in(&f.paths.state)?.connection().execute(
+            "DELETE FROM attempt_output WHERE attempt_id=?1 AND sequence=?2",
+            rusqlite::params![run.attempt, start + 2],
+        )?;
+        let incomplete = |error| {
+            matches!(error, Error::Conflict(message) if
+                message == "The captured check output range is no longer retained in full"
+            )
+        };
+        assert!(f.service.check_output(&run, range).is_err_and(incomplete));
+        assert!(
+            f.service
+                .write_output_range(run.attempt, range, &mut Vec::new())
+                .is_err_and(incomplete)
+        );
+        let mut remaining = Vec::new();
+        f.service.write_output_since(&run, start, &mut remaining)?;
+        assert_eq!(remaining, b"unit\nsystem\nafter\n");
+        Ok(())
     }
 
     #[test]
@@ -1077,6 +1120,23 @@ mod tests {
         assert!(!f.paths.state.join(&relative).exists());
         assert!(!f.paths.state.join(format!("{relative}.pending")).exists());
         let db = Database::open_in(&f.paths.state)?;
+        let stored_counts = || {
+            db.connection().query_row(
+                "SELECT passed_count,failed_count,ignored_count FROM attempt_steps WHERE id=?1",
+                [step],
+                |row| {
+                    Ok((
+                        row.get::<_, i64>(0)?,
+                        row.get::<_, i64>(1)?,
+                        row.get::<_, i64>(2)?,
+                    ))
+                },
+            )
+        };
+        assert_eq!(
+            stored_counts()?,
+            (i64::from(code == 0), i64::from(code != 0), 0)
+        );
         let reservations = || {
             db.connection()
                 .query_row("SELECT count(*) FROM artifact_reservations", [], |row| {
@@ -1108,6 +1168,10 @@ mod tests {
             || false,
         )?;
         assert_eq!(reservations()?, 0);
+        assert_eq!(
+            stored_counts()?,
+            (i64::from(code == 0), i64::from(code != 0), 0)
+        );
         let archived: i64 = db.connection().query_row(
             "SELECT count(*) FROM artifacts WHERE attempt_id=?1",
             [run.attempt],

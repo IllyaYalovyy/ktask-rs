@@ -213,6 +213,7 @@ pub(crate) struct CheckResult<'a> {
     pub passed: bool,
     pub report: &'a str,
     pub exit: Option<i32>,
+    /// Used only when no structured report is available.
     pub counts: Option<CheckCounts>,
     pub check_report: Option<&'a CheckReport>,
 }
@@ -230,6 +231,10 @@ fn save_check_result(
         counts,
         check_report,
     } = result;
+    let counts = match check_report {
+        Some(report) => report.counts(),
+        None => counts,
+    };
     let encoded = check_report
         .map(serde_json::to_string)
         .transpose()
@@ -1045,46 +1050,51 @@ impl Service {
     pub(crate) fn write_output_range(
         &self,
         attempt: i64,
-        (start, end): (i64, i64),
+        range: (i64, i64),
         writer: &mut impl std::io::Write,
     ) -> Result<()> {
-        let mut query = self.db.connection().prepare(
-            "SELECT content FROM attempt_output WHERE attempt_id=?1 AND sequence>?2 AND sequence<=?3 ORDER BY sequence",
-        )?;
-        let mut rows = query.query(params![attempt, start, end])?;
-        let mut written = 0;
-        while let Some(row) = rows.next()? {
-            writer.write_all(row.get::<_, String>(0)?.as_bytes())?;
-            written += 1;
-        }
-        require(
-            end == i64::MAX || written == end - start,
-            "The captured check output range is no longer retained in full",
-        )
+        self.visit_output_range(attempt, range, |_, content| {
+            writer.write_all(content.as_bytes())?;
+            Ok(())
+        })
     }
+
     /// Keep report streams separate so stderr cannot split a stdout record.
-    pub(crate) fn check_output(&self, run: &Run, (start, end): (i64, i64)) -> Result<CheckOutput> {
-        let mut query = self.db.connection().prepare(
-            "SELECT stream,content FROM attempt_output WHERE attempt_id=?1 AND sequence>?2 AND sequence<=?3 ORDER BY sequence",
-        )?;
-        let mut rows = query.query(params![run.attempt, start, end])?;
+    pub(crate) fn check_output(&self, run: &Run, range: (i64, i64)) -> Result<CheckOutput> {
         let mut output = CheckOutput::default();
-        let mut read = 0;
-        while let Some(row) = rows.next()? {
-            let content = row.get_ref(1)?.as_str().map_err(std::io::Error::other)?;
+        self.visit_output_range(run.attempt, range, |stream, content| {
             output.bytes += content.len() as i64;
-            match row.get_ref(0)?.as_str().map_err(std::io::Error::other)? {
+            match stream {
                 "stdout" => output.stdout.push_str(content),
                 "stderr" => output.stderr.push_str(content),
                 _ => {}
             }
+            Ok(())
+        })?;
+        Ok(output)
+    }
+
+    fn visit_output_range(
+        &self,
+        attempt: i64,
+        (start, end): (i64, i64),
+        mut visit: impl FnMut(&str, &str) -> Result<()>,
+    ) -> Result<()> {
+        let mut query = self.db.connection().prepare(
+            "SELECT stream,content FROM attempt_output WHERE attempt_id=?1 AND sequence>?2 AND sequence<=?3 ORDER BY sequence",
+        )?;
+        let mut rows = query.query(params![attempt, start, end])?;
+        let mut read = 0;
+        while let Some(row) = rows.next()? {
+            let stream = row.get_ref(0)?.as_str().map_err(std::io::Error::other)?;
+            let content = row.get_ref(1)?.as_str().map_err(std::io::Error::other)?;
+            visit(stream, content)?;
             read += 1;
         }
         require(
-            read == end - start,
+            end == i64::MAX || read == end - start,
             "The captured check output range is no longer retained in full",
-        )?;
-        Ok(output)
+        )
     }
 
     /// The last `cap` bytes at most of the captured output range, cut on a

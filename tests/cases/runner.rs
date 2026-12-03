@@ -11738,6 +11738,7 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
 #[test]
 fn versioned_project_reports_reach_runner_review_and_terminal() -> Result {
     let f = Fixture::new()?;
+    f.provider("hold-repair")?;
     fs::write(
         f.root.join("shell-check"),
         r#"printf 'native shell output\n' >&2
@@ -11798,7 +11799,23 @@ END {
         "required",
     ])?;
     f.add("Protocol check results")?;
-    f.ok(&["run", "--one"])?;
+    let mut runner = Running(
+        f.process()
+            .args(["run", "--one"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    support::eventually("repair starts after the incomplete report", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .exists()
+            .then_some(()))
+    })?;
+    let current = record_current_protocol_error(&f);
+    fs::write(f.scratch.path().join("repair-released"), "")?;
+    assert!(runner.0.wait()?.success());
+    current?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded");
     let attempt = &task["attempts"][0];
@@ -11814,6 +11831,10 @@ END {
     assert_eq!(
         checks[0]["check_report"]["errors"][0],
         "Missing check completion record"
+    );
+    assert_eq!(
+        checks[0]["report"],
+        "Check build: Missing check completion record\nSuite unit · passed"
     );
     assert_eq!(checks[1]["state"], "failed");
     assert_eq!(checks[1]["check_report"]["suites"][0]["status"], "passed");
@@ -11863,6 +11884,43 @@ END {
 
     record_versioned_check_results(&f)?;
     f.no_scratch()?;
+    Ok(())
+}
+
+fn record_current_protocol_error(f: &Fixture) -> Result {
+    for (cols, rows) in [(120, 35), (70, 22)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("repair on Current", |s| s.contains("Repair · Next: Worker"))?;
+            press(&mut t, mouse, "o Log", "o")?;
+            t.screen("check output on Current", |s| s.contains("Log ·"))?;
+            press(&mut t, mouse, "o Report", "o")?;
+            let initial = t.screen("check report on Current", |s| {
+                s.contains("Report · attempt 1")
+            })?;
+            if rows == 22 {
+                if mouse {
+                    let (_, top) = support::location(&initial, "╭ Report · attempt 1")?;
+                    t.wheel(true, 2, (top + 2) as u16)?;
+                    t.wheel(true, 2, (top + 2) as u16)?;
+                } else {
+                    t.send(&"\x1b[B".repeat(6))?;
+                }
+            }
+            let screen = t.screen("protocol error and suite on Current", |s| {
+                s.contains("Report · attempt 1")
+                    && s.contains("│Check build: Missing check completion record")
+                    && s.contains("│Suite unit · passed")
+            })?;
+            assert!(
+                !screen.contains("│Missing check completion record"),
+                "{screen}"
+            );
+            crate::support::record("CURRENT INCOMPLETE PROJECT REPORT", mouse, &screen);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     Ok(())
 }
 

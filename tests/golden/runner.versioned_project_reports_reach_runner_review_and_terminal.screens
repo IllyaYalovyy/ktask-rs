@@ -1,3 +1,62 @@
+@@ CURRENT INCOMPLETE PROJECT REPORT · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
+ Session: Run one · running · Workflow · Fix · repair round 1/10 · Run requested
+ #1 Protocol check results
+ Round 1/10 · ktask is fixing · Check build: Missing check completion record · Suite unit · passed · l Events
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                                                                     │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│↶ Verify → Repair · Check build: Missing check completion record · Suite unit · passed                                │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Outcome: running                                                                                                      │
+│                                                                                                                      │
+│Worker claim (unverified):                                                                                            │
+│Verified result                                                                                                       │
+│                                                                                                                      │
+│Supervisor check build · failed                                                                                       │
+│Check build: test counts unavailable                                                                                  │
+│Check build: Missing check completion record                                                                          │
+│Suite unit · passed                                                                                                   │
+│                                                                                                                      │
+│Workflow · Fix · repair round 1/10                                                                                    │
+│Why: Check build: Missing check completion record · Suite unit · passed                                               │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT INCOMPLETE PROJECT REPORT · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
+ Session: Run one · running · Workflow · Fix · repair round 1/10 · Ru…
+ #1 Protocol check results
+ Round 1/10 · ktask is fixing · Check build: Missing check… · l Events
+╭ Workflow ──────────────────────────────[Esc Close]─[g Path]─[o Log]╮
+│Repair · Next: Worker · Attempt 1                                   │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
+│→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│↶ Verify → Repair · Check build: Missing check completion record · …│
+│Budget 0 of 3 used                                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Report · attempt 1 ─────────────────────────────────[Enter Details]╮
+│Check build: test counts unavailable                                │
+│Check build: Missing check completion record                        │
+│Suite unit · passed                                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [p Pause] [Enter Details] [o Log] [End Follow] [g Path] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not…
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INCOMPLETE PROJECT REPORT · 120x35 · keyboard+mouse
  project
  0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮

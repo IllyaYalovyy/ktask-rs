@@ -260,27 +260,22 @@ impl Report {
     }
 
     fn totals(&self) -> Result<Option<CheckCounts>, ()> {
-        if self.suites.iter().any(|suite| {
-            suite.passed.is_none() || suite.failed.is_none() || suite.skipped.is_none()
-        }) {
-            return Ok(None);
-        }
-        let mut total = CheckCounts {
-            passed: 0,
-            failed: 0,
-            ignored: 0,
-        };
+        let (mut total_passed, mut total_failed, mut total_ignored) = (0_i128, 0_i128, 0_i128);
         for suite in &self.suites {
             let (Some(passed), Some(failed), Some(skipped)) =
                 (suite.passed, suite.failed, suite.skipped)
             else {
                 return Ok(None);
             };
-            total.passed = total.passed.checked_add(passed).ok_or(())?;
-            total.failed = total.failed.checked_add(failed).ok_or(())?;
-            total.ignored = total.ignored.checked_add(skipped).ok_or(())?;
+            total_passed += i128::from(passed);
+            total_failed += i128::from(failed);
+            total_ignored += i128::from(skipped);
         }
-        Ok(Some(total))
+        Ok(Some(CheckCounts {
+            passed: total_passed.try_into().map_err(|_| ())?,
+            failed: total_failed.try_into().map_err(|_| ())?,
+            ignored: total_ignored.try_into().map_err(|_| ())?,
+        }))
     }
 
     pub(crate) fn counts(&self) -> Option<CheckCounts> {
@@ -324,9 +319,24 @@ impl Report {
         })
     }
 
-    pub(crate) fn details(&self) -> impl Iterator<Item = String> + '_ {
+    /// Details after the headline and any detail lines already displayed with it.
+    pub(crate) fn details_after<'a>(
+        &'a self,
+        check: &str,
+        shown: &'a str,
+    ) -> impl Iterator<Item = String> + 'a {
+        let check_message = shown
+            .strip_prefix("Check ")
+            .and_then(|message| message.strip_prefix(check));
+        let mut shown = check_message.unwrap_or(shown).lines();
+        let headline = shown.next();
+        let error_shown = check_message.is_some()
+            && self.errors.first().is_some_and(|error| {
+                headline.and_then(|line| line.strip_prefix(": ")) == Some(error.as_str())
+            });
         self.errors
             .iter()
+            .skip(usize::from(error_shown))
             .cloned()
             .chain(self.suites.iter().flat_map(|suite| {
                 std::iter::once(format!(
@@ -347,6 +357,7 @@ impl Report {
                         .map(|reference| format!("Evidence: {}", reference.escape_debug())),
                 )
             }))
+            .skip_while(move |detail| shown.next() == Some(detail.as_str()))
     }
 }
 
@@ -404,6 +415,21 @@ mod tests {
         );
         let report = Report::parse("verify", true, &overflow, "");
         assert!(report.blocks() && report.counts().is_none(), "{report:?}");
+    }
+
+    #[test]
+    fn uncounted_suite_suppresses_totals_even_after_large_counts() {
+        let large = SUITE
+            .replace("unit", "large")
+            .replace("5,", "9223372036854775807,");
+        let uncounted = r#"KTASK_CHECK_RESULT {"version":1,"check":"verify","name":"uncounted","status":"passed"}"#;
+        let end = END.replace(r#""unit"]"#, r#""unit","large","uncounted"]"#);
+        for suites in [[SUITE, &large, uncounted], [uncounted, SUITE, &large]] {
+            let text = format!("{}\n{end}", suites.join("\n"));
+            let report = Report::parse("verify", true, &text, "");
+            assert!(report.complete && !report.blocks(), "{report:?}");
+            assert!(report.counts().is_none());
+        }
     }
 
     #[test]

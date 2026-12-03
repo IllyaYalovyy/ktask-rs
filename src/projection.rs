@@ -98,36 +98,29 @@ fn report_text(attempt: &domain::Attempt) -> String {
             if !text.is_empty() {
                 text.push_str("\n\n");
             }
-            text.push_str(&format!(
-                "Supervisor check {} · {}",
-                step.check_name.as_deref().unwrap_or("unknown"),
-                step.state
-            ));
+            let check = step.check_name.as_deref().unwrap_or("unknown");
+            text.push_str(&format!("Supervisor check {check} · {}", step.state));
             if let Some(counts) = step.counts {
                 text.push_str(&format!(
-                    "\nCheck {}: {} passed, {} failed, {} ignored",
-                    step.check_name.as_deref().unwrap_or("unknown"),
-                    counts.passed,
-                    counts.failed,
-                    counts.ignored
+                    "\nCheck {check}: {} passed, {} failed, {} ignored",
+                    counts.passed, counts.failed, counts.ignored
                 ));
             } else {
-                text.push_str(&format!(
-                    "\nCheck {}: test counts unavailable",
-                    step.check_name.as_deref().unwrap_or("unknown")
-                ));
+                text.push_str(&format!("\nCheck {check}: test counts unavailable"));
             }
-            if let Some(report) = step
+            let headline = step
                 .report
                 .as_deref()
                 .filter(|report| !report.trim().is_empty())
-            {
-                text.push_str(&format!("\n{}", report.lines().next().unwrap_or_default()));
+                .and_then(|report| report.lines().next())
+                .unwrap_or_default();
+            if !headline.is_empty() {
+                text.push_str(&format!("\n{headline}"));
             }
             if let Some(report) = &step.check_report
                 && report.check.is_some()
             {
-                for detail in report.details() {
+                for detail in report.details_after(check, headline) {
                     text.push('\n');
                     text.push_str(&detail);
                 }

@@ -400,10 +400,8 @@ impl Service {
                 };
                 text.push_str(&format!("{label}: {report}\n"));
             }
-            if state == "succeeded"
-                && let Some(report) = check_report
-            {
-                for detail in report.details() {
+            if let Some(check_report) = check_report {
+                for detail in check_report.details_after(&check, &report) {
                     text.push_str(&detail);
                     text.push('\n');
                 }
