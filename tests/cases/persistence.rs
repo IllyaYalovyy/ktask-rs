@@ -2818,6 +2818,14 @@ fn submit(t: &mut Terminal, keys: &str, form: &str, text: &str) -> Result<String
     t.send(keys)?;
     t.screen(text, |s| !s.contains(form) && s.contains(text))
 }
+/// Saves a new task whose keys visit both panels of its form: it is saved when neither
+/// is open. The title is on screen, in the form, long before that.
+fn submit_new_task(t: &mut Terminal, keys: &str, title: &str) -> Result<String> {
+    t.send(keys)?;
+    t.screen(title, |s| {
+        !s.contains("╭ Task settings") && !s.contains("╭ Add task") && s.contains(title)
+    })
+}
 /// Types into the focused field and waits for its value before the cursor.
 fn type_field(t: &mut Terminal, text: &str) -> Result<String> {
     key(t, text, &format!("{text}▏"))
@@ -5520,10 +5528,9 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
 
     let form = key(&mut t, "a\x14", "╭ Task settings")?;
     crate::support::record("KEYBOARD NEW TASK FORM", false, &form);
-    let saved = submit(
+    let saved = submit_new_task(
         &mut t,
         "\x14Keyboard model task\tGoal\tCriterion\x14codex/worker\thigh\x13",
-        "╭ Task settings",
         "Keyboard model task",
     )?;
     crate::support::record("KEYBOARD MODEL SAVED", false, &saved);
@@ -5647,10 +5654,9 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
     )?;
     let form = key(&mut t, "a\x14", "Default execution: codex/default")?;
     crate::support::record("WHITESPACE DEFAULT FORM", false, &form);
-    let saved = submit(
+    let saved = submit_new_task(
         &mut t,
         "\x14Default whitespace task\tGoal\tCriterion\x14  \t  \x13",
-        "╭ Task settings",
         "Default whitespace task",
     )?;
     crate::support::record("WHITESPACE DEFAULT SAVED", false, &saved);
@@ -5667,10 +5673,9 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
     )?;
     let form = key(&mut t, "a\x14", "Default execution: codex/default")?;
     crate::support::record("WHITESPACE EFFORT FORM", false, &form);
-    let saved = submit(
+    let saved = submit_new_task(
         &mut t,
         "\x14Trimmed effort task\tGoal\tCriterion\x14  \t  high  \x13",
-        "╭ Task settings",
         "Trimmed effort task",
     )?;
     crate::support::record("TRIMMED EFFORT SAVED", false, &saved);

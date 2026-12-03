@@ -29,7 +29,7 @@
 [Enter Open] [m Move] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit]
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ ADD THIS FOLDER · 110x30 · keyboard
+@@ ADD THIS FOLDER · 110x30 · keyboard+mouse
  alpha-app
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  Current #1 · Pending   |   Queue 1 · History 0
@@ -39,7 +39,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Projects · 1 / 1 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app Missing check and role models   1 queued · #1 Onl…││alpha-app · open                          │
 │               ╭ Add this folder as a project ──────────────────────────────────────────────╮--------------/│
-│               │Folder:                                                                     │c2/alpha-app   │
+│               │Folder:                                                                     │00/alpha-app   │
 │               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fres│               │
 │               │h-folder                                                                    │le models      │
 │               │The project starts with your user defaults and its own empty queue.         │               │
@@ -90,35 +90,4 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
 Opened fresh-folder · 0 Projects lists every project; runs continue in the background
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ ADD THIS FOLDER · 110x30 · mouse
- alpha-app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- Projects · 1 registered · 0 running · 1 need you
- /tmp/ktask-screens---------------------… is not a project · n adds it
-╭ Projects · 1 / 1 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│› * alpha-app Missing check and role models   1 queued · #1 Onl…││alpha-app · open                          │
-│               ╭ Add this folder as a project ──────────────────────────────────────────────╮--------------/│
-│               │Folder:                                                                     │75/alpha-app   │
-│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fres│               │
-│               │h-folder                                                                    │le models      │
-│               │The project starts with your user defaults and its own empty queue.         │               │
-│               │Nothing in the folder changes.                                              │ · Pending     │
-│               │Project name                                                                │ry: 0 finished │
-│               │fresh-folder▏                                                               │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │r returns to   │
-│               │                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
-│               │                                                                            │               │
-│               ╰────────────────────────────────────────────────────────────────────────────╯               │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-│                                                                ││                                          │
-╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit]
-This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

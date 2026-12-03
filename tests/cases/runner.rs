@@ -6879,7 +6879,18 @@ fn pause_supervisor_in_backoff(f: &Fixture, retry: usize) -> Result<PausedSuperv
         )?;
         Ok((announced > 0).then_some(()))
     })?;
-    pause_supervisor_when_db_idle(f)
+    let held = pause_supervisor_when_db_idle(f)?;
+    // A host that stalls for the whole backoff lets the next launch fail first. That is
+    // named here, where it happened, and not left to show as a screen that differs.
+    let later: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM attempt_output WHERE stream='system' AND content LIKE ?1",
+        [format!("%automatic retry {}/2%", retry + 1)],
+        |r| r.get(0),
+    )?;
+    if later > 0 {
+        return Err(format!("backoff {retry} ended before the supervisor could be held").into());
+    }
+    Ok(held)
 }
 
 /// Asks the TUI to pause a held supervisor and lets it go once the request is recorded.
@@ -9360,8 +9371,8 @@ case '{mode}' in
   if [ "$model" = execution ] && [ ! -f "$HOME/check-launch-armed" ]; then
    touch "$HOME/check-launch-armed"
    chmod 600 "$HOME/check-launch-ktask-dev"
-   # Spend active time only on the first attempt. Its two failed launches and
-   # 1 s + 2 s backoffs then exhaust the configured limit; Retry has fresh time.
+   # Spend active time only on the first attempt, so that a Retry is seen to start
+   # with fresh time.
    sleep 7
   fi;;
  minor-required|validation-critical)
@@ -10023,9 +10034,12 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
     crate::support::record(
         "FOLLOW-UP SOURCE DETAIL MOUSE",
         true,
+        // End has been handled when the details offer no way further down.
         &t.screen("source detail", |s| {
             s.contains("Task details / attempts")
                 && s.contains("Follow-up #3: Discovered follow-up")
+                && s.contains("[Up]")
+                && !s.contains("[Down]")
         })?,
     );
     t.send("\x1b")?;
@@ -17553,9 +17567,6 @@ fn review_converges_after_nine_repairs_with_a_single_attempt_budget() -> Result 
 enum LastLaunch {
     Passes,
     Fails,
-    /// The task's time limit is running out: it can end a backoff, or the launch it
-    /// catches, which then records the limit instead of the launch error.
-    MayExpire,
 }
 
 /// Read persisted failures and their independently retained supervisor transcripts.
@@ -17586,11 +17597,7 @@ fn assert_check_launch_records(
         if index < failed {
             assert_eq!(state, "failed");
             assert_eq!(*code, None, "failed launch never executes the check");
-            let expired = last == LastLaunch::MayExpire
-                && index > 0
-                && index + 1 == failed
-                && report.starts_with("Active time limit reached");
-            assert!(expired || report.contains("Permission denied"), "{report}");
+            assert!(report.contains("Permission denied"), "{report}");
         } else {
             assert_eq!(state, "succeeded");
             assert_eq!(*code, Some(0));
@@ -17885,9 +17892,9 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let binary = f.fail_check_launch()?;
-        // The first execution spends 7 s; its two failed launches add 1 s + 2 s
-        // of backoff. Retry skips that fixture delay and gets the full limit.
-        let limit = 10_000;
+        // As patient as every wait of this suite: a loaded host cannot use the limit up
+        // before the first launch has failed, nor Retry its fresh one.
+        let limit = i64::try_from(support::PATIENCE.as_millis())?;
         let limit_arg = limit.to_string();
         f.ok(&[
             "edit",
@@ -17908,6 +17915,9 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
         press(&mut t, mouse, "o Log", "o")?;
         let held = pause_supervisor_in_backoff(&f, 1)?;
+        // The supervisor counts active time from before it announced the retry, and the
+        // time it is held for is active time like any other.
+        let limit_passed = Instant::now() + Duration::from_millis(limit.unsigned_abs());
         crate::support::record(
             "CHECK LAUNCH DEADLINE BACKOFF",
             mouse,
@@ -17915,6 +17925,9 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
                 s.contains("Check infrastructure failed")
             })?,
         );
+        // Held until the limit has passed, it is the limit that ends the backoff, however
+        // long the screen took to draw: no second launch can come first.
+        thread::sleep(limit_passed.saturating_duration_since(Instant::now()));
         drop(held);
         let expired = t
             .screen("configured deadline expired", |s| {
@@ -17935,7 +17948,7 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
             failed["attempts_used"], 1,
             "task deadline is an agent failure"
         );
-        let launches = assert_check_launch_records(&f, 1..=2, LastLaunch::MayExpire)?;
+        let launches = assert_check_launch_records(&f, 1..=1, LastLaunch::Fails)?;
         assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,

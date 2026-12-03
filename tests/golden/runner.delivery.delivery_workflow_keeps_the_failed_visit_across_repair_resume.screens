@@ -89,7 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Workflow · Complete · repair round 1/10 · p Pause · s Stop
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                                     │
-│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮it  0s              │
+│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮it <t>              │
 │→ ▶ Repair×2 <t> → ○│#1 Deliver the approved release                                             │                    │
 │↶ Commit → Repair · │                                                                            │                    │
 │Budget 0 of 3 used  │Attempt 1 · Running                                                         │                    │
@@ -289,7 +289,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Workflow · Complete · repair round 1/10 · p Pause · s Stop
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worke╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
-│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it  0s → ✗ Push <t> │
+│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it <t> → ✗ Push <t> │
 │→ ▶ Repair×2 <t>    │                                                                            │                    │
 │↶ Push → Repair · Th│Attempt 1 · Running                                                         │                    │
 │Budget 0 of 3 used  │✓ Setup · passed · <t>                                                      │                    │
@@ -489,7 +489,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Workflow · Complete · repair round 1/10 · p Pause · s Stop
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worke╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
-│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it  0s → ✓ Push <t> │
+│✓ Setup <t> → – Base│#1 Deliver the approved release                                             │it <t> → ✓ Push <t> │
 │→ ✗ PR <t> → ▶ Repai│                                                                            │                    │
 │↶ PR → Repair · The │Attempt 1 · Running                                                         │                    │
 │Budget 0 of 3 used  │✓ Setup · passed · <t>                                                      │                    │

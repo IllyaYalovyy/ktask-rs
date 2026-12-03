@@ -100,9 +100,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │History: 120                                                        │
 │Completed: 120                                                      │
 │Failed attempts: 1                                                  │
-│Execution steps: 726                                                │
+│Execution steps: <n>                                                │
 │Elapsed execution: <t> (simulated)                                  │
-│Total cost: $3.68 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Cancelled: 0 · Superseded: 0                                        │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
@@ -144,7 +144,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Goal: Include every task on the final queue page.                   │
 │Acceptance check: All 240 tasks are reachable.                      │
-│Total cost: $0.08 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Answer: None                                                        │
 │                                                                    │
 │Attempt 1 / 1                                                       │

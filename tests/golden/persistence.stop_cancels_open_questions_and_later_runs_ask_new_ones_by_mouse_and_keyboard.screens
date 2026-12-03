@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Remediation: codex/fixture-judge-3│
 │                                                                                  ││/ none                            │
 │                                                                                  ││Attempt 1 · Needs input · Active  │
-│                                                                                  ││0s · waited <t>                   │
+│                                                                                  ││<t> · waited <t>                  │
 │                                                                                  ││0 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · none yet       │

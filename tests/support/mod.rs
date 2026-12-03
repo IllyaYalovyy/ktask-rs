@@ -108,6 +108,25 @@ pub fn start_time(pid: u32) -> Result<Option<u64>> {
     Ok(Some(started.parse()?))
 }
 
+/// Whether the scrolling dialog on `screen` shows the end of its text, which leaves the
+/// line above its scrolling hint empty. A wait for text near the end is met before the
+/// last scroll step is handled; a wait for that text at the end is met by the last alone.
+pub fn scrolled_to_end(screen: &str) -> bool {
+    let lines: Vec<&str> = screen.lines().collect();
+    let hint = lines.iter().enumerate().find_map(|(row, line)| {
+        let byte = line.find("Wheel / PgUp / PgDn: scroll")?;
+        Some((row, line[..byte].chars().count()))
+    });
+    hint.is_some_and(|(row, column)| {
+        row > 0
+            && lines[row - 1]
+                .chars()
+                .skip(column)
+                .take_while(|&c| c != '│')
+                .all(|c| c == ' ')
+    })
+}
+
 /// Polls `probe` until it yields a value, failing with `what` after PATIENCE.
 pub fn eventually<T>(what: &str, mut probe: impl FnMut() -> Result<Option<T>>) -> Result<T> {
     let deadline = Instant::now() + PATIENCE;

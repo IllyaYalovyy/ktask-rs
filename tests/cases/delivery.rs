@@ -1655,7 +1655,10 @@ exec /usr/bin/git "$@"
                 } else {
                     t.send("\x1b[4~")?;
                 }
-                t.screen("completed push and pull request", complete)?
+                // Both lines are in view before the last wheel step reaches the end.
+                t.screen("completed push and pull request", |s| {
+                    complete(s) && support::scrolled_to_end(s)
+                })?
             };
             support::record("FINISHED PR PATH", mouse, &path);
             t.send("\x1b")?;
@@ -2445,7 +2448,10 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
                     } else {
                         t.send("\x1b[4~")?;
                     }
-                    t.screen("successful retry in the same path", |s| s.contains(&passed))?
+                    // The retry is in view before the last wheel step reaches the end.
+                    t.screen("successful retry in the same path", |s| {
+                        support::scrolled_to_end(s) && s.contains(&passed)
+                    })?
                 };
                 let retry = path.lines().rfind(|line| line.contains(&passed)).unwrap();
                 assert!(!retry.contains("time unknown"), "{path}");

@@ -592,16 +592,31 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
             let help = t.screen("help names the screens", |s| s.contains("Keyboard help"))?;
             crate::support::record("HELP", mouse, &help);
             assert!(help.contains("0 Projects  1 Current  2 Queue  3 History  4 Config  5 About"));
-            if mouse {
-                for _ in 0..3 {
+            // One page at a time. The lines looked for come into view a page before the
+            // last one, so each page is seen to have moved before the next is asked for.
+            let top = |screen: &str| {
+                let mut help = screen
+                    .lines()
+                    .skip_while(|line| !line.contains("╭ Keyboard help"));
+                help.nth(1).map(str::to_owned)
+            };
+            let mut form_help = help;
+            for page in 1..=3 {
+                if mouse {
                     t.click("Down")?;
+                } else {
+                    t.send("\x1b[6~")?;
                 }
-            } else {
-                t.send(&"\x1b[6~".repeat(3))?;
+                let before = top(&form_help);
+                form_help = t.screen(&format!("help scrolled to page {page}"), |s| {
+                    top(s).is_some_and(|line| Some(line) != before)
+                })?;
             }
-            let form_help = t.screen("help names task form shortcuts", |s| {
-                s.contains("Ctrl-T switches task text/settings") && s.contains("Enter adds a line")
-            })?;
+            assert!(
+                form_help.contains("Ctrl-T switches task text/settings")
+                    && form_help.contains("Enter adds a line"),
+                "{form_help}"
+            );
             crate::support::record("TASK FORM HELP", mouse, &form_help);
             if mouse {
                 t.click("Close")?;

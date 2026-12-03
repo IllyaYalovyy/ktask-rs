@@ -9,7 +9,7 @@
 │Verify · Next: Owner · Attempt 1                                                                  │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push │
 │Failed: final row omitted                                                                         │
-│Simulation · step 6/6                                                                             │
+│Simulation · step <n>/6                                                                           │
 │Budget 1 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask)
 │Verify · Next: Owner · Attempt 1                                                                  │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push │
 │Failed: final row omitted                                                                         │
-│Simulation · step 6/6                                                                             │
+│Simulation · step <n>/6                                                                           │
 │Budget 1 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮

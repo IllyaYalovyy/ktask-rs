@@ -29,7 +29,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Goal: Include every task on the final queue page.                   │
 │Acceptance check: All 240 tasks are reachable.                      │
-│Total cost: $0.08 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Answer: None                                                        │
 │                                                                    │
 │Attempt 1 / 1                                                       │

@@ -10,7 +10,7 @@
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Failed: final row omitted                                           │
-│Simulation · step 6/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
@@ -33,7 +33,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Failed: final row omitted                                           │
-│Simulation · step 6/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
@@ -52,7 +52,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Goal: Include every task on the final queue page.                   │
 │Acceptance check: All 240 tasks are reachable.                      │
-│Total cost: $0.08 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Answer: None                                                        │
 │                                                                    │
 │Attempt 1 / 1                                                       │
@@ -101,7 +101,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
-│Simulation · step 6/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
@@ -132,7 +132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
-│Simulation · step 6/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  #1 Recover a failed │                                                                            │
  Failed · r Retry kee│Goal: Include every task on the final queue page.                           │
 ╭ Workflow ──────────│Acceptance check: All 240 tasks are reachable.                              │────[g Path]─[o Log]╮
-│Verify · Next: Owner│Total cost: $0.08 (simulated)                                               │                    │
+│Verify · Next: Owner│Total cost: <cost> (simulated)                                              │                    │
 │○ Setup → – Baseline│Answer: None                                                                │                    │
 │Failed: final row om│                                                                            │                    │
 │Simulation · step 6/│Attempt 1 / 1                                                               │                    │

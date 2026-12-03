@@ -1034,13 +1034,16 @@ fn verify_quick_check(t: &mut Terminal, mouse: bool, service: &Service) -> Resul
     } else {
         t.send("version-bump\ttrue\t\t\t\t \t ")?;
     }
-    let quick = t.screen("quick check preset", |s| {
+    // The report choice is the last input: the class is Quick a keystroke before it.
+    let preset = |s: &str| {
         dfield(s, "Check class").contains("< Quick >")
-    })?;
+            && dfield(s, "Result report").contains("< Required >")
+    };
+    let quick = t.screen("quick check preset", preset)?;
     crate::support::record("QUICK CHECK PRESET", mouse, &quick);
     t.resize(80, 24)?;
     let compact = t.screen("compact quick check preset", |s| {
-        s.contains("Edit project check") && dfield(s, "Check class").contains("< Quick >")
+        s.contains("Edit project check") && preset(s)
     })?;
     crate::support::record("QUICK CHECK PRESET", mouse, &compact);
     apply(t, mouse)?;

@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Git delivery · checkpointing · p Pause · s Stop
 ╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h]─[o Log]╮
 │Commit · N│Topic #2 · Late discussion                                                  │          │
-│✓ Setup  0│                                                                            │e×2  0s   │
+│✓ Setup  0│                                                                            │e×2 <t>   │
 │→ ▶ Commit│#5 · v1 · human owner · comment · planner replied · next attempt only       │          │
 │Git delive│After the final boundary                                                    │          │
 │Verify reu│                                                                            │          │

@@ -10,7 +10,7 @@
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │Provider limit until <date> · resumes by itself · p Pause · s…      │
-│Simulation · step 2/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
@@ -31,9 +31,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │History: 0                                                          │
 │Completed: 0                                                        │
 │Failed attempts: 0                                                  │
-│Execution steps: 2                                                  │
+│Execution steps: <n>                                                │
 │Elapsed execution: <t> (simulated)                                  │
-│Total cost: $0.02 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Cancelled: 0 · Superseded: 0                                        │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │

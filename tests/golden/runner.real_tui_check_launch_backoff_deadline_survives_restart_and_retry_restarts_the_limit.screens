@@ -53,9 +53,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
 │Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
 │Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
-│Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
-│Check infrastructure failed · automatic retry 2/2 after 2s · transcript retained; Pause cancels                       │
 │Attempt failed (agent); evaluating automatic recovery                                                                 │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -83,7 +83,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit  ┃
-┃Not resolved automatically: The task time limit (10 s) is used up; the supervisor never extends it by itself.         ┃
+┃Not resolved automatically: The task time limit (1 min) is used up; the supervisor never extends it by itself.        ┃
 ┃Next: r Retry restarts the time limit; c Models raises or switches it off                                             ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮

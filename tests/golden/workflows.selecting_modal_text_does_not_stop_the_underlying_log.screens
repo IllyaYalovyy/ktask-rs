@@ -33,7 +33,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 0/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -56,7 +56,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 0/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Implement · Next: Worker · Attempt 2                                                                                  │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
 │Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step 0/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
@@ -140,7 +140,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Implement · Next: Worker · Attempt 2                                                                                  │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
 │Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step 0/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮

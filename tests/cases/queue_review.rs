@@ -709,8 +709,11 @@ fn queue_review_pty_cancels_retries_shows_stale_reports_and_posts_questions() ->
             } else {
                 terminal.send("\x1b[F")?;
             }
+            // The question is in view a wheel step or two before the end of the report is.
             let lower = terminal.screen("report contains order and question", |s| {
-                s.contains("Proposed order") && s.contains("Which report behavior should change?")
+                support::scrolled_to_end(s)
+                    && s.contains("Proposed order")
+                    && s.contains("Which report behavior should change?")
             })?;
             support::record("QUEUE REVIEW PROPOSED ORDER AND QUESTION", mouse, &lower);
             assert!(lower.contains("#2 → #1 → #3 → #4") && lower.contains("supplies the schema"));

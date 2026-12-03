@@ -452,6 +452,66 @@ fn two_runs_of_one_screen_normalise_to_the_same_bytes() {
     }
 }
 
+/// A project folder in a sandbox, wrapped by a pane `width` wide of which a dialog covers
+/// the first `covered` columns and a scrolled pane hides the first `scrolled` lines.
+fn wrapped_path(path: &str, width: usize, covered: usize, scrolled: usize) -> String {
+    let path: Vec<char> = format!("{path}/alpha-app").chars().collect();
+    path.chunks(width)
+        .skip(scrolled)
+        .map(|line| {
+            let line: String = line.iter().collect();
+            let shown: String = format!("{line:<width$}").chars().skip(covered).collect();
+            format!("│dialog│{shown}│\n")
+        })
+        .collect()
+}
+
+#[test]
+fn a_wrapped_path_with_its_beginning_out_of_sight_reads_the_same_in_any_temporary_directory() {
+    let fixed = format!(
+        "{:-<width$}/ktask-test-scratch/run-000000",
+        "/tmp/ktask-screens",
+        width = normalise::TEMPORARY
+    );
+    // Every length a temporary directory can have, and names whose end equals a character
+    // of the padding, of the fixed text or of what follows the path.
+    let temporaries = (2..=normalise::TEMPORARY).map(|length| {
+        "/var/folders/zz/y3x_w5v7u9/T/k1/j2/h4/g6/f8"[..length]
+            .trim_end_matches('/')
+            .to_owned()
+    });
+    for temporary in temporaries.chain(["/home/etf/.cache/ktask/workers/run-AbCdEf".to_owned()]) {
+        for name in [
+            "run-bcc8a7",
+            "run-bcc6f4",
+            "run-abedec",
+            "run-Zy98Xw",
+            "run-kkkkkk",
+        ] {
+            let sandbox = format!("{temporary}/{}/{name}", normalise::sandboxes(&temporary));
+            let volatile = Volatile {
+                paths: &normalise::sandbox_paths(&sandbox),
+                checkout: "/nowhere/to/be/seen",
+                version: "9.9.9",
+            };
+            // The Projects pane under the help dialog, a narrow pane under a dialog, and
+            // panes that scrolled the first line or two of the path away.
+            for (width, covered, scrolled) in
+                [(42, 27, 0), (20, 5, 0), (20, 0, 1), (42, 0, 1), (24, 0, 2)]
+            {
+                assert_eq!(
+                    normalise::normalise(
+                        &wrapped_path(&sandbox, width, covered, scrolled),
+                        &volatile
+                    ),
+                    wrapped_path(&fixed, width, covered, scrolled),
+                    "{sandbox} in {width} columns, {covered} covered, {scrolled} scrolled"
+                );
+            }
+        }
+    }
+}
+
 #[test]
 fn only_the_demo_timer_progress_is_read_as_progress() {
     let none = Volatile {
@@ -459,11 +519,24 @@ fn only_the_demo_timer_progress_is_read_as_progress() {
         checkout: "/nowhere/to/be/seen",
         version: "9.9.9",
     };
-    let screen = "│Attempt 2 · step 1/6      │\n│Cost $0.09 (mock)         │\n";
+    let demo = |lines: &str| format!(" demo workspace   DEMO · MOCK DATA\n{lines}");
+    let running = demo("│Simulation · step 1/6     │\n");
     assert_eq!(
-        normalise::normalise(screen, &none),
-        "│Attempt 2 · step <n>/6    │\n│Cost <cost> (mock)        │\n"
+        normalise::normalise(&running, &none),
+        demo("│Simulation · step <n>/6   │\n")
     );
+    let statistics = demo(
+        "│Execution steps: 18       │\n│Total cost: $0.20 (simulated)  │\n│#1 Done · $0.08  │\n",
+    );
+    assert_eq!(
+        normalise::normalise(&statistics, &none),
+        demo(
+            "│Execution steps: <n>      │\n│Total cost: <cost> (simulated) │\n│#1 Done · $0.08  │\n"
+        )
+    );
+    // A real project's screen has no timer of this kind: the same words are compared.
+    let real = "│Simulation · step 1/6     │\n│Execution steps: 18       │\n";
+    assert_eq!(normalise::normalise(real, &none), real);
 }
 
 #[test]
@@ -486,6 +559,24 @@ fn a_duration_wrapped_by_its_width_reads_like_a_short_one() {
         normalise::normalise(long, &none),
         normalise::normalise(short, &none)
     );
+    // "Active" ends its line and the duration begins the next, whatever its length.
+    let wrapped = |active: &str| {
+        normalise::normalise(
+            &format!(
+                "││Attempt 1 · Needs input · Active  │\n││{active} · waited 3s{:<1$}│\n",
+                "",
+                21 - active.len()
+            ),
+            &none,
+        )
+    };
+    assert_eq!(wrapped("0s"), wrapped("7s"));
+    assert_eq!(wrapped("0s"), wrapped("12s"));
+    assert!(
+        wrapped("0s").contains("││<t> · waited <t>"),
+        "{}",
+        wrapped("0s")
+    );
     let clipped = "│dialog │e 1s · waited 2s│\n";
     assert_eq!(
         normalise::normalise(clipped, &none),
@@ -504,6 +595,29 @@ fn a_rail_time_cut_by_a_dialog_reads_as_a_zero_time() {
     assert_eq!(cut("✓ Setup  1"), "│✓ Setup  0│found → install│\n");
     assert_eq!(cut("✓ Setup 12"), cut("✓ Setup  0"));
     assert_eq!(cut("✗ Repair!×2 4"), cut("✗ Repair!×2  "));
+    // A dialog over the beginning of the stage leaves the end of its name, or its time alone.
+    let covered = |rail: &str| normalise::normalise(&format!("│#1 Deliver│{rail}│\n"), &none);
+    for (shown, read) in [
+        ("it  0s → ✗ Push", "it <t> → ✗ Push"),
+        ("it 12s → ✗ Push", "it <t> → ✗ Push"),
+        ("Commit  3s      ", "Commit <t>      "),
+        ("r!×2  4s → ○ Review", "r!×2 <t> → ○ Review"),
+        (" 59s → ○ Review", " <t> → ○ Review"),
+        ("12s → ○ Review", "<t> → ○ Review"),
+        ("2s → ○ Review", "0s → ○ Review"),
+        ("s → ○ Review", "s → ○ Review"),
+        ("m → ○ Review", "s → ○ Review"),
+    ] {
+        assert_eq!(covered(shown), format!("│#1 Deliver│{read}│\n"), "{shown}");
+    }
+    // Text after a border that only looks like one is compared.
+    for kept in [
+        "retry after  2s → next",
+        "limit 30s      ",
+        "wait 5s → retry",
+    ] {
+        assert_eq!(covered(kept), format!("│#1 Deliver│{kept}│\n"));
+    }
     // A whole time is a duration, and a stage or repeat count that ends the pane is no time.
     assert_eq!(cut("✓ Setup  1s"), "│✓ Setup <t>│found → install│\n");
     for whole in ["✓ Repair×2", "✓ Setup ", "○ Verify", "✓ Setup   ?"] {
@@ -602,6 +716,72 @@ fn a_git_rebase_error_identifies_digit_only_and_letter_only_commits() {
             )
         );
     }
+}
+
+#[test]
+fn a_hash_its_pane_wraps_reads_as_one_hash_whatever_its_rest_is() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    let key = "3f9a6c1e0b7d4825a1c3e5f70294b6d8ac0e1f3357799bbd";
+    // The rest alone is digits only, letters only, mixed, or a single character.
+    for rest in [
+        "70823400",
+        "38305277",
+        "deadbeef",
+        "0",
+        "f",
+        "7a",
+        "1234567890abcdef",
+    ] {
+        let wide = format!("│• {key}││Goal    │\n│  {rest:<48}││Proof 12 │\n");
+        assert_eq!(
+            normalise::normalise(&wide, &none),
+            format!(
+                "│• {}││Goal    │\n│  {:<48}││Proof 12 │\n",
+                "x".repeat(key.len()),
+                "x".repeat(rest.len())
+            ),
+            "{rest}"
+        );
+        // Under a dialog, which leaves the beginning of the key and all of its rest.
+        let covered = format!("│• {}│✓ Verify │\n│  {rest:<18}│✓ Review │\n", &key[..18]);
+        assert_eq!(
+            normalise::normalise(&covered, &none),
+            format!(
+                "│• {}│✓ Verify │\n│  {:<18}│✓ Review │\n",
+                "x".repeat(18),
+                "x".repeat(rest.len())
+            ),
+            "{rest}"
+        );
+    }
+    // Three lines of one hash, the middle one digits only.
+    let three = "│tree 0a1b2c3d4e5f6a7b│\n│12345678901234567890│\n│00112233            │\n";
+    assert_eq!(
+        normalise::normalise(three, &none),
+        "│tree xxxxxxxxxxxxxxxx│\n│xxxxxxxxxxxxxxxxxxxx│\n│xxxxxxxx            │\n"
+    );
+    // What the pane wrapped is long enough to be a hash although it has only digits.
+    let digits = "│• 123456789012345678│✓ Verify │\n│  70823400          │✓ Review │\n";
+    assert_eq!(
+        normalise::normalise(digits, &none),
+        "│• xxxxxxxxxxxxxxxxxx│✓ Verify │\n│  xxxxxxxx          │✓ Review │\n"
+    );
+    // A fixture's commit of one repeated digit is compared when its pane does not wrap it.
+    let fixture = "│Push confirmed for 2222222222222222222222222222222222222222  │\n";
+    assert_eq!(normalise::normalise(fixture, &none), fixture);
+    // A number that ends its pane is no hash, and neither is the number below it.
+    let numbers = "│Defaults 17179869184│\n│1048576 bytes       │\n";
+    assert_eq!(normalise::normalise(numbers, &none), numbers);
+    // A hash that does not reach the end of its pane has no rest below.
+    let ended = "│tree 0a1b2c3d4e5f6a7b │\n│1048576 bytes         │\n";
+    assert_eq!(
+        normalise::normalise(ended, &none),
+        "│tree xxxxxxxxxxxxxxxx │\n│1048576 bytes         │\n"
+    );
 }
 
 #[test]

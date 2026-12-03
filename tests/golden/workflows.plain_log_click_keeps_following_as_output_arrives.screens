@@ -10,7 +10,7 @@
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 3/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -33,7 +33,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 3/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -56,7 +56,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ▶ Review   ?│
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 4/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -78,7 +78,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify · Next: Supervisor · Attempt 2                                                                                 │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step 3/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify · Next: Supervisor · Attempt 2                                                                                 │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step 3/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
@@ -140,7 +140,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review · Next: Reviewer · Attempt 2                                                                                   │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ▶ Review   ? → ○ Validate → – Commit → – Push                 │
 │Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step 4/6                                                                                                 │
+│Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮

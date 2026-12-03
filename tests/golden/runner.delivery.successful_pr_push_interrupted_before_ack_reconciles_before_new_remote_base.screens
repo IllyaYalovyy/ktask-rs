@@ -89,7 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Paused · r Resume continues this attempt · s Stop returns it to Pending
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Push · Next: Owner · Attempt 1                                                                                        │
-│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮it  0s → ‖ Push <t> │
+│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮it <t> → ‖ Push <t> │
 │→ ○ PR              │#1 Reconcile pushed checkpoint                                              │                    │
 │Paused · r Resume co│                                                                            │                    │
 │Budget 0 of 3 used  │Attempt 1 · Paused                                                          │                    │

@@ -10,7 +10,7 @@
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │Running (simulated) · p Pause · s Stop                              │
-│Simulation · step 0/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -33,7 +33,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │Paused · r Resume continues this attempt · s Stop returns it to Pen…│
-│Simulation · step 0/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 │The worker needs your answer · r Answer · s Stop returns it to Pend…│
-│Simulation · step 2/6                                               │
+│Simulation · step <n>/6                                             │
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Question from the work[w Answer]╮
@@ -123,9 +123,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │History: 3                                                          │
 │Completed: 3                                                        │
 │Failed attempts: 2                                                  │
-│Execution steps: 18                                                 │
+│Execution steps: <n>                                                │
 │Elapsed execution: <t> (simulated)                                  │
-│Total cost: $0.20 (simulated)                                       │
+│Total cost: <cost> (simulated)                                      │
 │Cancelled: 0 · Superseded: 0                                        │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │

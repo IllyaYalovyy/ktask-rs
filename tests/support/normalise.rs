@@ -9,13 +9,14 @@
 //! - **checkout path**: the folder this project is built in reads as `<checkout>`.
 //! - **version**: this build's version reads as `<ver>`.
 //! - **times**: dates with clock times read as `<date>`, epoch milliseconds as `<epoch>`.
-//! - **simulated progress**: on the demo workspace's screens, the step and mock cost its
-//!   timer advances read as `<n>` and `<cost>`.
+//! - **simulated progress**: on the demo workspace's screens, the step its timer has
+//!   reached reads as `<n>`, and so do the steps and the cost totalled from it, as `<n>`
+//!   and `<cost>`. The cost beside a task in a list is compared.
 //! - **durations**: elapsed, active, waiting and countdown times read as `<t>`.
 //!   Configured values, such as a time limit or a retry delay, are compared. A duration so
 //!   long that it wrapped onto its own line, which a dialog may hide, is put back where a
 //!   short one fits. What a dialog leaves of a Workflow rail time reads as the same columns
-//!   of ` 0s`.
+//!   of ` 0s`, and a rail time whose stage name a dialog covers reads as `<t>` like any other.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
 //!   a capacity stop vary as SQLite and the observer run. A live capacity pause's projected
@@ -25,6 +26,8 @@
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
+//!   A hash its pane wraps is one hash, so the rest on the next line reads as `x` whatever
+//!   characters it happens to have.
 //!   Git's rebase error identifies the commit even when its abbreviation has only digits
 //!   or only letters. The timestamp and process ID in ktask's PR branch read as `<branch-id>`.
 use regex::{Captures, Regex};
@@ -122,17 +125,27 @@ struct Part {
 }
 
 /// The rest of a path cut at the end of a pane continues in the same pane below.
+///
+/// A line continues the path only when it shows it up to the end of the pane or of the
+/// path: a character that merely equals the next one of the path is ordinary text.
+///
+/// A first part that is not the beginning of the path has that beginning out of sight.
+/// Either the lines before it are (the pane scrolled or wrapped them away) and the next
+/// line simply goes on, or a dialog covers the first columns of the pane, and then of the
+/// lines below too, so each of them shows the path from as far in.
 fn follow(lines: &[Vec<Cell>], path: &[char], parts: &mut Vec<Part>) {
     let Some(&Part {
         mut row,
         start: column,
-        offset,
+        offset: covered,
         length,
     }) = parts.first()
     else {
         return;
     };
-    let mut done = offset + length;
+    let mut done = covered + length;
+    // How many columns of every line are out of sight: settled by the first line below.
+    let mut hidden = None;
     while done < path.len() {
         row += 1;
         let Some(line) = lines.get(row).filter(|line| line.len() > column) else {
@@ -145,17 +158,28 @@ fn follow(lines: &[Vec<Cell>], path: &[char], parts: &mut Vec<Part>) {
         while line.get(start).is_some_and(|cell| cell.shown == ' ') {
             start += 1;
         }
-        let length = matching(&line[start.min(line.len())..], &path[done..]);
-        if length == 0 {
+        let rest = &line[start.min(line.len())..];
+        let shown = |skipped: usize| {
+            let offset = done + skipped;
+            let length = matching(rest, path.get(offset..)?);
+            let whole = offset + length == path.len() || ends_pane(&rest[length..]);
+            (length > 0 && whole).then_some((skipped, offset, length))
+        };
+        let found = match hidden {
+            Some(skipped) => shown(skipped),
+            None => shown(0).or_else(|| shown(covered)),
+        };
+        let Some((skipped, offset, length)) = found else {
             return;
-        }
+        };
+        hidden = Some(skipped);
         parts.push(Part {
             row,
             start,
-            offset: done,
+            offset,
             length,
         });
-        done += length;
+        done = offset + length;
     }
 }
 
@@ -282,6 +306,28 @@ const RUNTIME: &str = "(?i:\\b(?:active|ctive|tive|waiting|waited|provider time|
 const RAIL_STAGE: &str =
     r"[▶✓✗‖×] (?:Setup|Baseline|Implement|Repair|Sync|Verify|Review|Validate|Commit|Push|PR)";
 
+/// What a dialog over the beginning of a rail stage can leave of its name: any end of it.
+fn rail_stage_end() -> String {
+    let stages = [
+        "Setup",
+        "Baseline",
+        "Implement",
+        "Repair",
+        "Sync",
+        "Verify",
+        "Review",
+        "Validate",
+        "Commit",
+        "Push",
+        "PR",
+    ];
+    let ends: Vec<&str> = stages
+        .iter()
+        .flat_map(|stage| (0..stage.len()).map(move |from| &stage[from..]))
+        .collect();
+    format!("(?:{})", ends.join("|"))
+}
+
 const DURATION: &str =
     r"(?:\d+d \d+h|\d+h \d\dm(?: \d\ds)?|\d+m \d\ds|\d+(?:\.\d+)?(?:ms|s|m|h|d))";
 const MONTH: &str = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
@@ -300,6 +346,8 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(r"(?P<v>\b1[6-9]\d{11}\b)", "<epoch>"),
         // durations, named by what comes before them
         rule(&format!(r"{RUNTIME} +(?P<v>{DURATION})\b"), "<t>"),
+        // "Active" ends a pane line, and its duration begins the next.
+        rule(&format!(r"[│]\s*(?P<v>{DURATION}) · waited\b"), "<t>"),
         // A dialog border can leave only the end of "Active" before the duration.
         rule(&format!(r"│(?:ve|e) (?P<v>{DURATION}) · waited\b"), "<t>"),
         // Workflow rail times occupy three columns. Keep their footprint and leave unknown,
@@ -308,6 +356,16 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
             &format!(r"{RAIL_STAGE}[!×\d]* (?P<v>[ \d]\d[smh]|99h\+)"),
             "<t>",
         ),
+        // A dialog covers the beginning of the stage: the end of its name is left, or
+        // only its time before the arrow to the next stage.
+        rule(
+            &format!(
+                r"[│╭╮╰╯]{}[!×\d]* (?P<v>[ \d]\d[smh]|99h\+)(?: →| *[│]| *$)",
+                rail_stage_end()
+            ),
+            "<t>",
+        ),
+        rule(r"[│╭╮╰╯] ?(?P<v>[ \d]\d[smh]|99h\+) →", "<t>"),
         rule(
             &format!(
                 r"{RAIL_STAGE} · (?:active|passed|failed|waiting|interrupted) · (?P<v>{DURATION})\b"
@@ -346,8 +404,9 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
 /// The demo workspace's progress, which only its timer advances.
 static SIMULATED: LazyLock<Vec<Rule>> = LazyLock::new(|| {
     vec![
-        rule(r"Attempt \d+ · step (?P<v>\d+)/\d+", "<n>"),
-        rule(r"Cost (?P<v>\$\d+\.\d\d) \(mock\)", "<cost>"),
+        rule(r"Simulation · step (?P<v>\d+)/\d+", "<n>"),
+        rule(r"Execution steps: (?P<v>\d+)", "<n>"),
+        rule(r"Total cost: (?P<v>\$\d+\.\d\d) \(simulated\)", "<cost>"),
     ]
 });
 
@@ -369,6 +428,10 @@ static CUT_RAIL_TIME: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .expect("cut rail times")
 });
+/// A Workflow rail time a dialog covers the beginning of: its last column or two are left.
+static COVERED_RAIL_TIME: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?P<border>[│╭╮╰╯])(?P<v>\d?[smh])(?P<end> →)").expect("covered rail times")
+});
 /// What a storage budget pause needed and proposes: it grows with the bytes the run wrote,
 /// timings included. Seven digits or more, or the digits left where the line is cut.
 static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
@@ -386,6 +449,70 @@ static REBASE_COMMIT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?P<prefix>\berror: could not apply )(?P<commit>[0-9a-f]{7,64})(?P<suffix>\.\.\.)")
         .expect("Git rebase commit")
 });
+
+/// Whether hexadecimal digits are a hash. Decimal numbers and words are not: a hash has
+/// both digits and letters.
+fn hash(hex: &str) -> bool {
+    hex.bytes().any(|b| b.is_ascii_digit()) && hex.bytes().any(|b| b > b'9')
+}
+
+/// The fewest hexadecimal digits that, wrapped by their pane, are a hash whatever they are.
+const WRAPPED_HASH: usize = 16;
+
+fn hexadecimal(c: char) -> bool {
+    matches!(c, '0'..='9' | 'a'..='f')
+}
+
+/// A hash its pane wrapped: a hash up to the end of the pane, and more hexadecimal digits
+/// where the pane's next line begins. They are the rest of that hash, and read as `x` even
+/// when they are only digits or only letters. What ends the pane is a hash when it has
+/// digits and letters, or [`WRAPPED_HASH`] characters or more: no number is that long, so
+/// a shorter number that ends its pane begins no hash.
+fn wrapped_hashes(lines: &mut [String]) {
+    let mut cells: Vec<Vec<char>> = lines.iter().map(|line| line.chars().collect()).collect();
+    for row in 1..cells.len() {
+        let (above, below) = cells.split_at_mut(row);
+        let (above, line) = (&mut above[row - 1], &mut below[0]);
+        let mut end = 0;
+        while end < above.len() {
+            // A run of hexadecimal digits, or of the `x` an earlier line's rest already reads as.
+            let start = end;
+            while end < above.len() && (hexadecimal(above[end]) || above[end] == 'x') {
+                end += 1;
+            }
+            if end == start {
+                end += 1;
+                continue;
+            }
+            let whole = (start == 0 || !above[start - 1].is_alphanumeric())
+                && above.get(end).is_none_or(|&c| border(c));
+            if !whole || start >= line.len() {
+                continue;
+            }
+            // Where the same pane begins on the line below, past its indentation.
+            let mut from = line[..=start]
+                .iter()
+                .rposition(|&c| border(c))
+                .map_or(0, |at| at + 1);
+            while from < start && line[from] == ' ' {
+                from += 1;
+            }
+            let rest = line[from..].iter().take_while(|&&c| hexadecimal(c)).count();
+            let ends = line.get(from + rest).is_none_or(|c| !c.is_alphanumeric());
+            if rest == 0 || !ends || end - start + rest > 64 {
+                continue;
+            }
+            let begun: String = above[start..end].iter().collect();
+            if begun.contains('x') || hash(&begun) || begun.len() >= WRAPPED_HASH {
+                above[start..end].fill('x');
+                line[from..from + rest].fill('x');
+            }
+        }
+    }
+    for (line, cells) in lines.iter_mut().zip(cells) {
+        *line = cells.into_iter().collect();
+    }
+}
 
 /// A scratch name wrapped inside its pane: part ends one line, the rest starts the next.
 fn wrapped_scratch(lines: &mut [Vec<char>]) {
@@ -616,6 +743,12 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
                 format!("{}{shown}{}", &found["stage"], &found["end"])
             })
             .into_owned();
+        line = COVERED_RAIL_TIME
+            .replace_all(&line, |found: &Captures<'_>| {
+                let shown = &" 0s"[3 - found["v"].len()..];
+                format!("{}{shown}{}", &found["border"], &found["end"])
+            })
+            .into_owned();
         if screen.contains("storage_max_bytes") {
             line = MEASURED_STORAGE
                 .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
@@ -624,18 +757,20 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         if line.contains("(projected ") {
             line = normalise_storage_projection(&line);
         }
-        line = HEX
-            .replace_all(&line, |found: &Captures<'_>| {
+        replaced.push(line);
+    }
+    wrapped_hashes(&mut replaced);
+    for line in &mut replaced {
+        *line = HEX
+            .replace_all(line, |found: &Captures<'_>| {
                 let hex = &found[0];
-                // Decimal numbers and words are not hashes.
-                if hex.bytes().any(|b| b.is_ascii_digit()) && hex.bytes().any(|b| b > b'9') {
+                if hash(hex) {
                     "x".repeat(hex.len())
                 } else {
                     hex.to_owned()
                 }
             })
             .into_owned();
-        replaced.push(line);
     }
     rejoin_durations(&mut replaced);
     let mut out = String::new();
