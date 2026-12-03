@@ -278,6 +278,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace   DEMO · MOCK DATA
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
+│Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
@@ -291,10 +292,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Before task ID                                                      │
 │                                                                    │
 │Enter / Ctrl-S: save · Ctrl-T: settings                             │
-│Tab: field · Ctrl-A: clear                                          │
-│Alt-Up/Down: position · Esc: cancel                                 │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier]       │
-│[Later]                                                             │
+│Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel    │
+│[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]           │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Import · in-memory · 70x22 · mouse

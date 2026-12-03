@@ -551,9 +551,7 @@ impl Dialog {
         } else {
             KeyCode::PageUp
         };
-        if let Some(cursor) = editor.navigate(field.cursor, key) {
-            field.cursor = cursor;
-        }
+        field.key(KeyEvent::new(key, KeyModifiers::NONE));
     }
 
     pub fn scroll_by(&mut self, delta: i32) {

@@ -42,7 +42,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
             "Enter / Ctrl-S: save"
         };
         let position = if has_position {
-            "\nAlt-Up/Down: position · Esc: cancel"
+            " · Alt-Up/Down: position · Esc: cancel"
         } else {
             ""
         };

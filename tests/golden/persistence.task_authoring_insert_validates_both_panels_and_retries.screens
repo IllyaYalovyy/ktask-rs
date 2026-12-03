@@ -2,6 +2,7 @@
  project
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
+│Needs review saves a draft.                                         │
 │Title                                                               │
 │▏                                                                   │
 │Goal                                                                │
@@ -15,16 +16,16 @@
 │Before task ID                                                      │
 │                                                                    │
 │Enter / Ctrl-S: save · Ctrl-T: settings                             │
-│Tab: field · Ctrl-A: clear                                          │
-│Alt-Up/Down: position · Esc: cancel                                 │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Fields -]      │
-│[Fields +] [Earlier] [Later]                                        │
+│Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel    │
+│[Task settings] [Copy] [Apply] [Cancel] [Fields -] [Fields +]       │
+│[Earlier] [Later]                                                   │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT APPROVAL · 70x22 · keyboard+mouse
  project
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
+│Needs review saves a draft.                                         │
 │Goal                                                                │
 │                                                                    │
 │                                                                    │
@@ -38,10 +39,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Approval                                                            │
 │< Ready >   click / Space to change                                 │
 │Enter / Ctrl-S: save · Ctrl-T: settings                             │
-│Tab: field · Ctrl-A: clear                                          │
-│Alt-Up/Down: position · Esc: cancel                                 │
-│[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Fields -]      │
-│[Fields +] [Earlier] [Later]                                        │
+│Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel    │
+│[Task settings] [Copy] [Apply] [Cancel] [Fields -] [Fields +]       │
+│[Earlier] [Later]                                                   │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 70x22 · keyboard+mouse
@@ -116,28 +116,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT FORM · 120x30 · keyboard+mouse
  project
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · last task   │Position: after #1 / before end                                             │
- Queue · 1 shown / 1 │Needs review saves a draft.                                                 │
-[f Filter: All] [/ Se│Title                                                                       │
-╭ Queue · 1 / 1 · Mod│▏                                                                           │────────────────────╮
-│› #1   Pending  Exis│Goal                                                                        │                    │
-│                    │                                                                            │heck and role models│
+ Current #1 · Pending   |   Queue 1 · History 0
+ Queue · last task   ╭ Insert task ───────────────────────────────────────────────────────────────╮
+ Queue · 1 shown / 1 │Position: after #1 / before end                                             │
+[f Filter: All] [/ Se│Needs review saves a draft.                                                 │
+╭ Queue · 1 / 1 · Mod│Title                                                                       │────────────────────╮
+│› #1   Pending  Exis│▏                                                                           │                    │
+│                    │Goal                                                                        │heck and role models│
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-│                    │Acceptance criteria (one per line) · 0                                      │a real task         │
-│                    │                                                                            │                    │
+│                    │                                                                            │a real task         │
+│                    │Acceptance criteria (one per line) · 0                                      │                    │
 │                    │                                                                            │s restart           │
 │                    │                                                                            │                    │
-│                    │Kind                                                                        │none yet            │
+│                    │                                                                            │none yet            │
+│                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
-│                    │Before task ID                                                              │                    │
-│                    │                                                                            │onfigured / none    │
-│                    │Approval                                                                    │igured / none       │
-│                    │< Ready >   click / Space to change                                         │configured / none   │
-│                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │nconfigured / none  │
-│                    │Tab: field · Ctrl-A: clear                                                  │                    │
-│                    │Alt-Up/Down: position · Esc: cancel                                         │                    │
+│                    │Before task ID                                                              │onfigured / none    │
+│                    │                                                                            │igured / none       │
+│                    │Approval                                                                    │configured / none   │
+│                    │< Ready >   click / Space to change                                         │nconfigured / none  │
+│                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │                    │
+│                    │Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel            │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]                   │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯

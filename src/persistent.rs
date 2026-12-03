@@ -790,6 +790,9 @@ impl StoredWorkspace {
         definition.kind = project_view::kind(dialog.get(forms::KIND));
         let category = dialog.get(forms::CATEGORY);
         definition.category = (category != forms::DEFAULT_CATEGORY).then(|| category.to_owned());
+        if definition.kind == domain::Kind::Human && definition.category.is_some() {
+            return Err("Task settings · Human tasks have no work category".into());
+        }
         definition.lenses =
             lens_ui::selection(dialog).map_err(|error| format!("Task settings · {error}"))?;
         let ready = dialog.get(APPROVAL) == "Ready";

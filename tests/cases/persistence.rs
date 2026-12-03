@@ -5491,6 +5491,7 @@ fn task_authoring_insert_validates_both_panels_and_retries() -> Result {
             let insert = t.screen("real Insert opens", |s| {
                 s.contains("╭ Insert task") && s.contains("Before task ID")
             })?;
+            assert!(insert.contains("Needs review saves a draft."), "{insert}");
             assert_eq!(insert.contains("Approval"), rows != 22, "{insert}");
             support::record("INSERT FORM", mouse, &insert);
             if rows == 22 {
@@ -5501,6 +5502,10 @@ fn task_authoring_insert_validates_both_panels_and_retries() -> Result {
                 }
                 let approval =
                     t.screen("Insert Approval is reachable", |s| s.contains("Approval"))?;
+                assert!(
+                    approval.contains("Needs review saves a draft."),
+                    "{approval}"
+                );
                 support::record("INSERT APPROVAL", mouse, &approval);
             }
             key(&mut t, "\x14", "╭ Task settings")?;
@@ -5548,6 +5553,66 @@ fn task_authoring_insert_validates_both_panels_and_retries() -> Result {
             assert_eq!(saved.definition.criteria, ["Criterion"]);
             assert_eq!(saved.lenses.len(), 1);
             assert_eq!(&saved.lenses[0].name, lens);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn task_authoring_human_category_refusal_names_settings_and_retries() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let mut reader = service(root)?;
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("empty project", |s| s.contains("No current task."))?;
+            if mouse {
+                t.click_action("a Add")?;
+            } else {
+                t.send("a")?;
+            }
+            t.screen("Add task opens", |s| s.contains("╭ Add task"))?;
+            key(
+                &mut t,
+                "Write a report\tExplain the result\tCheck the figures",
+                "Check the figures▏",
+            )?;
+            if mouse {
+                t.click("[Task settings]")?;
+                t.screen("Task settings opens", |s| s.contains("╭ Task settings"))?;
+                t.click("Work category")?;
+            } else {
+                t.send("\x14\t\t ")?;
+            }
+            t.screen("explicit code category", |s| s.contains("< code >"))?;
+            if mouse {
+                t.click("[Back]")?;
+                t.screen("back to task text", |s| s.contains("╭ Add task"))?;
+                t.click_after("╭ Add task", "Kind")?;
+                t.screen("Human kind selected", |s| s.contains("< Human >"))?;
+                t.click("[Apply]")?;
+            } else {
+                t.send("\x14\t \x13")?;
+            }
+            let refusal = t.screen("category refusal points to the hidden panel", |s| {
+                s.contains("╭ Add task")
+                    && s.contains("Task settings · Human tasks have no work category")
+                    && s.contains("Ctrl-T: settings")
+            })?;
+            support::record("HUMAN CATEGORY REFUSAL", mouse, &refusal);
+            assert!(reader.snapshot()?.queue.is_empty());
+
+            key(&mut t, "\x14\t\t   ", "< Default >")?;
+            submit_new_task(&mut t, "\x13", "Write a report")?;
+            quit(&mut t)?;
+            let snapshot = reader.snapshot()?;
+            assert_eq!(snapshot.queue.len(), 1);
+            let saved = &snapshot.queue[0].definition().definition;
+            assert_eq!(saved.kind, Kind::Human);
+            assert_eq!(saved.category, None);
+            assert_eq!(saved.goal, "Explain the result");
+            assert_eq!(saved.criteria, ["Check the figures"]);
         }
     }
     Ok(())

@@ -1035,7 +1035,9 @@ fn resize_modal_unicode_editing_and_quit_paths() -> Result {
     ready(&t)?;
     let form = key(&mut t, "2i", "Insert task")?;
     assert!(
-        form.contains("Before task ID") && form.contains("Cancel"),
+        form.contains("Before task ID")
+            && form.contains("Cancel")
+            && form.contains("Title, goal, and acceptance criteria are required."),
         "{form}"
     );
     crate::support::record("MINIMUM INSERT FORM", false, &form);
