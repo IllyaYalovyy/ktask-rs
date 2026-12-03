@@ -315,6 +315,31 @@ impl Stages {
         }
     }
 
+    fn fail_delivery_for_repair(
+        &mut self,
+        db: &Connection,
+        attempt: i64,
+        reserve_id: i64,
+        reserved_at: i64,
+    ) -> Result<()> {
+        if let Some(start) = self.delivery_start {
+            // Diagnosis has its own Repair visit. Use the first turn within this
+            // delivery visit, including when the diagnosis itself had to retry.
+            let diagnosis_start: Option<i64> = db.query_row(
+                "SELECT min(s.started_at_ms)
+                 FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+                 WHERE s.attempt_id=?1 AND s.role='remediation'
+                   AND ai.provider_scope LIKE '%#supervisor-diagnosis'
+                   AND s.started_at_ms BETWEEN ?2 AND ?3
+                   AND (s.workflow_event_id IS NULL OR s.workflow_event_id<?4)",
+                params![attempt, start, reserved_at, reserve_id],
+                |row| row.get(0),
+            )?;
+            self.close_delivery(State::Failed, Some(diagnosis_start.unwrap_or(reserved_at)));
+        }
+        Ok(())
+    }
+
     fn enter(&mut self, stage: Stage, at: i64) {
         self.close_delivery(State::Interrupted, Some(at));
         self.last = Some(stage);
@@ -426,7 +451,7 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
                     if event.phase == Phase::Complete {
                         // Supervisor repair reserves its round without changing the saved
                         // phase. The next delivery intent starts a new visit.
-                        stages.close_delivery(State::Failed, Some(at));
+                        stages.fail_delivery_for_repair(db, attempt, id, at)?;
                         stages.enter(Stage::Repair, at);
                     }
                 }

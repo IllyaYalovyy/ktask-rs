@@ -1,6 +1,6 @@
 [package]
 name = "ktask-rs-mk3"
-version = "0.84.18"
+version = "0.84.19"
 edition = "2024"
 rust-version = "1.97"
 publish = false

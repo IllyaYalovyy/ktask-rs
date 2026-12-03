@@ -522,7 +522,7 @@ impl Service {
     }
     pub(crate) fn begin_checkpoint(&self, run: &Run, head: &str) -> Result<()> {
         let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
-        // The transition trigger records a new intent. A retry can already be
+        // The workflow_delivery_transition trigger records a new intent. A retry can already be
         // Checkpointing, so record that start in the same transaction here.
         tx.execute(
             "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)

@@ -2407,16 +2407,21 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         }
         let codex = scratch.join("bin/codex");
         let script = fs::read_to_string(&codex)?;
+        // Path rounds to seconds, so counting the diagnosis must change the displayed time.
+        let diagnosis = r#"case "$prompt" in *"Can the supervisor reasonably resolve this issue and resume?"*)"#;
         let repair_write = "printf 'ready\\n' > release-manifest";
+        assert!(script.contains(diagnosis));
         assert!(script.contains(repair_write));
         support::write_executable(
             &codex,
-            script.replace(
-                repair_write,
-                &format!(
-                    "touch \"$HOME/delivery-repair-started\"; while [ ! -f \"$HOME/resume-repair\" ]; do sleep .02; done\n {repair_write}"
+            script
+                .replace(diagnosis, &format!("{diagnosis}\n sleep 1.1"))
+                .replace(
+                    repair_write,
+                    &format!(
+                        "touch \"$HOME/delivery-repair-started\"; while [ ! -f \"$HOME/resume-repair\" ]; do sleep .02; done\n {repair_write}"
+                    ),
                 ),
-            ),
         )?;
         let start = || {
             f.process()
@@ -2432,10 +2437,33 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
                 .is_file()
                 .then_some(()))
         })?;
-        let failed = format!("✗ {stage} · failed · ");
+        let (intent_kind, intent_message) = match stage {
+            "Commit" => ("workflow.delivery", "checkpointing"),
+            "Push" => ("workflow.publish", "Publishing verified checkpoint"),
+            _ => ("workflow.delivery", "pushed"),
+        };
+        let db = f.db()?;
+        let (delivery_ms, diagnosis_ms): (i64, i64) = db.connection().query_row(
+            "SELECT s.started_at_ms-e.occurred_at_ms, s.finished_at_ms-s.started_at_ms
+             FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+             JOIN events e ON e.attempt_id=s.attempt_id
+             WHERE ai.provider_scope LIKE '%#supervisor-diagnosis'
+               AND e.kind=?1 AND e.message=?2 AND e.occurred_at_ms<=s.started_at_ms
+             ORDER BY e.id LIMIT 1",
+            [intent_kind, intent_message],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )?;
+        drop(db);
+        assert!(
+            diagnosis_ms >= 1000,
+            "{stage} diagnosis took {diagnosis_ms} ms"
+        );
+        let elapsed = ktask_rs_mk3::application::limits::elapsed;
+        let failed_visit = format!("✗ {stage} · failed · ");
+        let failed = format!("{failed_visit}{}", elapsed(delivery_ms));
+        let diagnosed = format!("✓ Repair · passed · {}", elapsed(diagnosis_ms));
         let passed = format!("✓ {stage} · passed · ");
         let turn = format!("↶ {stage} → Repair · The checked release manifest is missing");
-        let mut failed_row = None;
         for (cols, rows) in [(70, 22), (120, 35)] {
             for mouse in [false, true] {
                 let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
@@ -2449,19 +2477,10 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
                 support::record(&format!("{stage} REPAIR RAIL"), mouse, &rail);
                 press(&mut t, mouse, "g Path", "g")?;
                 let path = t.screen("failed visit has its own time", |s| {
-                    s.contains("Attempt workflow") && s.contains(&failed) && s.contains(&turn)
+                    s.contains("Attempt workflow") && s.contains(&failed_visit) && s.contains(&turn)
                 })?;
-                let row = path.lines().find(|line| line.contains(&failed)).unwrap();
-                assert!(!row.contains("time unknown"), "{path}");
-                let time = row
-                    .split_once(&failed)
-                    .unwrap()
-                    .1
-                    .split('│')
-                    .next()
-                    .unwrap()
-                    .trim();
-                assert_eq!(*failed_row.get_or_insert_with(|| time.to_owned()), time);
+                assert!(path.contains(&failed), "expected {failed}\n{path}");
+                assert!(path.contains(&diagnosed), "expected {diagnosed}\n{path}");
                 support::record(&format!("{stage} REPAIR PATH"), mouse, &path);
                 t.send("\x1b")?;
                 t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
@@ -2481,7 +2500,6 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
             Some(f.git(&["rev-parse", "HEAD"])?.trim().into()),
         );
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-        let failed = format!("{failed}{}", failed_row.as_deref().unwrap());
         let recheck = "↶ Repair → Verify · Worktree changed since verification";
         for (cols, rows) in [(70, 22), (120, 35)] {
             for mouse in [false, true] {

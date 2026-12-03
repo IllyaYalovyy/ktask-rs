@@ -1402,6 +1402,7 @@ CREATE INDEX ix_events_task ON events(task_id, id);
 CREATE INDEX ix_events_attempt ON events(attempt_id, id);
 
 -- The stage and its timestamp commit together, including during checkpoint recovery.
+-- Keep the event shape in sync with Service::begin_checkpoint in src/application/delivery.rs.
 CREATE TRIGGER workflow_delivery_transition AFTER UPDATE OF stage ON attempt_delivery
 WHEN old.stage <> new.stage
 BEGIN
