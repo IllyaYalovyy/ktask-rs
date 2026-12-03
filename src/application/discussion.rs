@@ -1,6 +1,7 @@
 //! Task-owned discussion, revision-scoped planner input, and attempt-scoped delivery receipts.
 use super::{
     execution::{Run, Step},
+    knowledge::{Audience, used_notice},
     *,
 };
 use serde::Deserialize;
@@ -343,6 +344,7 @@ impl Service {
         Ok(())
     }
 
+    /// Loads the effective category name, including the kind's default for unpinned revisions.
     pub(crate) fn discussion_definition(&self, task: i64, revision: i64) -> Result<Definition> {
         queries::revisions(self.db.connection(), task)?
             .into_iter()
@@ -406,17 +408,14 @@ impl Service {
             kind: ActorKind::Ai,
             name: format!("planner {}/{}", model.provider, model.model),
         };
-        if !shared_ids.is_empty() {
+        if let Some(notice) = used_notice(Audience::Planning, shared_ids) {
             event(
                 &tx,
                 self.project_id,
                 request.task,
                 now_ms(),
                 "discussion.knowledge",
-                &format!(
-                    "Shared knowledge used (planning): {}",
-                    shared_ids.join(", ")
-                ),
+                &notice,
             )?;
         }
         for message in &reply.messages {

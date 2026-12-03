@@ -14,7 +14,9 @@ use source::{Kind, Observation, Source, Verification};
 use std::path::PathBuf;
 
 pub(crate) use review::{Batch, Decision};
-pub(crate) use sharing::{Audience, Preview, Save, Scope, add_to_prompt, used_ids};
+pub(crate) use sharing::{
+    Audience, Preview, PublicationStatus, Save, Scope, add_to_prompt, used_ids, used_notice,
+};
 pub(crate) use transfer::Bundle;
 
 const DEFAULT_INTERVAL_MS: i64 = 7 * 86_400_000;
@@ -185,6 +187,19 @@ pub(crate) struct Summary {
     audience: Option<sharing::PublishedAudience>,
 }
 
+pub(crate) struct CatalogCard {
+    pub entry: Summary,
+    pub publication_status: Option<PublicationStatus>,
+}
+
+pub(crate) struct Editable {
+    pub advice: Advice,
+    pub scope: Scope,
+    pub role: Audience,
+    pub category: String,
+    pub publication_status: Option<PublicationStatus>,
+}
+
 #[derive(Debug, PartialEq, Serialize)]
 pub(crate) struct Detail {
     #[serde(flatten)]
@@ -219,6 +234,9 @@ struct History {
     action: String,
     reason: String,
     related_id: Option<String>,
+    /// SHA-256 of the previous advice serialized as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    previous_wording_digest: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -283,11 +301,7 @@ impl Entry {
             verification,
             author: self.provenance.author,
             author_kind: self.provenance.author_kind,
-            scope: if target.is_some() {
-                Scope::Instance
-            } else {
-                Scope::Project
-            },
+            scope: Scope::of(target.is_some()),
             audience: target.as_ref().map(sharing::Target::audience),
         }
     }
@@ -564,10 +578,23 @@ struct Audit<'a> {
 
 impl Audit<'_> {
     fn record(&self, id: &str, action: &str, reason: &str, related: Option<&str>) -> Result<()> {
+        self.record_with_previous_wording(id, action, reason, related, None)
+    }
+
+    fn record_with_previous_wording(
+        &self,
+        id: &str,
+        action: &str,
+        reason: &str,
+        related: Option<&str>,
+        previous_wording_digest: Option<&str>,
+    ) -> Result<()> {
         self.db.execute(
-            "INSERT INTO knowledge_history(project_id,entry_id,occurred_at_ms,actor_kind,actor,action,reason,related_id)
-             VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
-            params![self.project,id,self.now,self.actor.kind.as_str(),self.actor.name,action,reason,related],
+            "INSERT INTO knowledge_history(project_id,entry_id,occurred_at_ms,actor_kind,actor,action,
+                 reason,related_id,previous_wording_digest)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+            params![self.project,id,self.now,self.actor.kind.as_str(),self.actor.name,action,reason,
+                related,previous_wording_digest],
         )?;
         Ok(())
     }
@@ -704,7 +731,8 @@ fn detail(
             });
         }
         let mut stmt = db.prepare(
-            "SELECT occurred_at_ms,actor_kind,actor,action,reason,related_id FROM knowledge_history
+            "SELECT occurred_at_ms,actor_kind,actor,action,reason,related_id,previous_wording_digest
+             FROM knowledge_history
              WHERE project_id=?1 AND entry_id=?2 ORDER BY seq",
         )?;
         history = stmt
@@ -716,17 +744,14 @@ fn detail(
                     action: r.get(3)?,
                     reason: r.get(4)?,
                     related_id: r.get(5)?,
+                    previous_wording_digest: r.get(6)?,
                 })
             })?
             .collect::<rusqlite::Result<_>>()?;
     }
     let target = sharing::active_target(db, catalog.project, &entry)?;
     Ok(Some(Detail {
-        scope: if target.is_some() {
-            Scope::Instance
-        } else {
-            Scope::Project
-        },
+        scope: Scope::of(target.is_some()),
         audience: target.as_ref().map(sharing::Target::audience),
         publication: if all {
             sharing::publication(db, catalog.project, &entry.id)?
@@ -894,6 +919,21 @@ pub(super) fn propose_from_discussion(
     )
 }
 
+fn confirm_and_admit(
+    audit: &Audit<'_>,
+    catalog: &Catalog,
+    candidate: &Entry,
+    witnesses: Vec<Observation>,
+    reason: &str,
+) -> Result<()> {
+    for witness in witnesses {
+        if witness.verification == Verification::Verified {
+            audit.confirm_source(&candidate.id, &witness.source, reason)?;
+        }
+    }
+    admit(audit, catalog, candidate, reason)
+}
+
 fn admit(audit: &Audit<'_>, catalog: &Catalog, candidate: &Entry, reason: &str) -> Result<()> {
     require(
         candidate.status != Status::Archived,
@@ -1013,12 +1053,8 @@ impl Service {
             now,
         };
         if activate {
-            for witness in observations(&tx, &catalog, id, false)? {
-                if witness.verification == Verification::Verified {
-                    audit.confirm_source(id, &witness.source, reason)?;
-                }
-            }
-            admit(&audit, &catalog, &candidate, reason)?;
+            let witnesses = observations(&tx, &catalog, id, false)?;
+            confirm_and_admit(&audit, &catalog, &candidate, witnesses, reason)?;
         } else if candidate.status != Status::Archived {
             audit.status(id, Status::Archived, reason, None)?;
         }
@@ -1077,7 +1113,7 @@ impl Service {
         Ok(results)
     }
 
-    pub(crate) fn project_knowledge_cards(&self) -> Result<Vec<Summary>> {
+    pub(crate) fn project_knowledge_cards(&self) -> Result<(Vec<CatalogCard>, bool)> {
         let tx = self.db.connection().unchecked_transaction()?;
         let mut checks = SourceChecks::default();
         let results = search(
@@ -1089,20 +1125,45 @@ impl Service {
             false,
             &mut checks,
         )?;
+        let truncated = results.len() == MAX_SEARCH as usize
+            && tx
+                .prepare("SELECT 1 FROM knowledge_entries WHERE project_id=?1 LIMIT 1 OFFSET ?2")?
+                .exists(params![self.project_id, MAX_SEARCH])?;
+        let cards = results
+            .into_iter()
+            .map(|entry| {
+                Ok(CatalogCard {
+                    publication_status: sharing::publication_status(
+                        &tx,
+                        self.project_id,
+                        &entry.id,
+                    )?,
+                    entry,
+                })
+            })
+            .collect::<Result<_>>()?;
         tx.commit()?;
         checks.persist(self.db.connection())?;
-        Ok(results)
+        Ok((cards, truncated))
     }
 
-    pub(crate) fn editable_knowledge(&self, id: &str) -> Result<(Advice, Scope, Audience, String)> {
+    pub(crate) fn editable_knowledge(&self, id: &str) -> Result<Editable> {
         let tx = self.db.connection().unchecked_transaction()?;
         let item = required_entry(&tx, self.project_id, id)?;
-        let scope = sharing::scope(&tx, self.project_id, &item)?;
-        let (role, category) = sharing::publication(&tx, self.project_id, id)?
+        let scope = Scope::of(sharing::active_target(&tx, self.project_id, &item)?.is_some());
+        let publication = sharing::publication(&tx, self.project_id, id)?;
+        let publication_status = publication.as_ref().map(|item| item.status);
+        let (role, category) = publication
             .map(|item| (item.target.role, item.target.category))
             .unwrap_or((Audience::Any, String::new()));
         tx.commit()?;
-        Ok((item.advice, scope, role, category))
+        Ok(Editable {
+            advice: item.advice,
+            scope,
+            role,
+            category,
+            publication_status,
+        })
     }
 }
 

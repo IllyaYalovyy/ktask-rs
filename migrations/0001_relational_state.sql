@@ -499,6 +499,7 @@ CREATE TABLE knowledge_history (
     action TEXT NOT NULL,
     reason TEXT NOT NULL,
     related_id TEXT,
+    previous_wording_digest TEXT,
     FOREIGN KEY (project_id,entry_id) REFERENCES knowledge_entries(project_id,id) ON DELETE CASCADE
 ) STRICT;
 CREATE INDEX ix_knowledge_history_entry ON knowledge_history(project_id,entry_id,seq);

@@ -956,6 +956,8 @@ mod tests {
         let token = source.preview_knowledge_save(&id, &publish)?.token;
         source.save_knowledge(&id, &publish, &token)?;
         assert!(reader.get_knowledge(&id, false)?.is_some());
+        let before = source.get_knowledge(&id, true)?.unwrap().entry.advice;
+        let previous_digest = digest(&serde_json::to_vec(&before).map_err(std::io::Error::other)?);
         let abandoned = source
             .prepare_knowledge_review(11_000)?
             .expect("review due");
@@ -968,6 +970,22 @@ mod tests {
         };
         let token = source.preview_knowledge_save(&id, &edit)?.token;
         source.save_knowledge(&id, &edit, &token)?;
+        drop(source);
+        let mut source = open(&state, &root)?;
+        assert!(source.save_knowledge(&id, &edit, &token).is_err());
+        let local = source.get_knowledge(&id, true)?.unwrap();
+        let edits: Vec<_> = local
+            .history
+            .iter()
+            .filter(|row| row.action == "edited")
+            .collect();
+        assert_eq!(edits.len(), 1);
+        assert_eq!(
+            edits[0].previous_wording_digest.as_deref(),
+            Some(previous_digest.as_str())
+        );
+        assert_eq!(edits[0].reason, edit.reason);
+        assert!(reader.get_knowledge(&id, true)?.unwrap().history.is_empty());
         let model = ModelConfig {
             provider: "codex".into(),
             model: "planning".into(),

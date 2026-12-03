@@ -10,7 +10,11 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
     process::Stdio,
-    sync::{Arc, Mutex, mpsc},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicUsize, Ordering},
+        mpsc,
+    },
     thread,
     time::{Duration, Instant},
 };
@@ -24,6 +28,8 @@ pub type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 /// the suite runs tests in parallel, and the machine's load varies.
 pub const PATIENCE: Duration = Duration::from_secs(60);
 const FRAME_END: &[u8] = b"\x1b[?2026l";
+/// Erases the whole screen. The TUI sends it only in the frame it draws for a new terminal size.
+const ERASE: &[u8] = b"\x1b[2J";
 
 /// A private Git baseline for storage fixtures; generated fixture/state files stay ignored.
 pub fn empty_repository(root: &Path) -> Result {
@@ -325,6 +331,8 @@ pub struct Terminal {
     parser: Arc<Mutex<vt100::Parser>>,
     output: Arc<Mutex<Vec<u8>>>,
     frames: mpsc::Receiver<String>,
+    /// How many complete frames erased the whole screen first.
+    erased: Arc<AtomicUsize>,
     exit: mpsc::Receiver<std::io::Result<portable_pty::ExitStatus>>,
     reader: Option<thread::JoinHandle<()>>,
     exited: bool,
@@ -429,9 +437,12 @@ impl Terminal {
         let output = Arc::new(Mutex::new(Vec::new()));
         let read_output = Arc::clone(&output);
         let (send_frame, frames) = mpsc::channel();
+        let erased = Arc::new(AtomicUsize::new(0));
+        let read_erased = Arc::clone(&erased);
         let reader = thread::spawn(move || {
             let mut bytes = [0; 4096];
             let mut marker = Vec::new();
+            let mut erasing = false;
             while let Ok(count) = stream.read(&mut bytes) {
                 if count == 0 {
                     break;
@@ -444,7 +455,11 @@ impl Terminal {
                 for byte in &bytes[..count] {
                     parser.process(&[*byte]);
                     marker.push(*byte);
+                    erasing |= marker.ends_with(ERASE);
                     if marker.ends_with(FRAME_END) {
+                        if std::mem::take(&mut erasing) {
+                            read_erased.fetch_add(1, Ordering::SeqCst);
+                        }
                         let _ = send_frame.send(parser.screen().contents());
                     }
                     if marker.len() > FRAME_END.len() {
@@ -464,6 +479,7 @@ impl Terminal {
             parser,
             output,
             frames,
+            erased,
             exit,
             reader: Some(reader),
             exited: false,
@@ -722,10 +738,14 @@ impl Terminal {
             .unwrap()
             .screen_mut()
             .set_size(rows, cols);
+        let erased = self.erased.load(Ordering::SeqCst);
         self.master.resize(size(cols, rows))?;
-        // Resizing the parser only crops its old contents. Wait for a real redraw
-        // before a caller can match that stale screen or click during its replacement.
-        self.frames.recv_timeout(PATIENCE)?;
+        // Resizing the parser only crops its old contents, and a frame drawn before the
+        // resize may still arrive. Wait for the redraw at the new size, the frame that erases
+        // the screen, before a caller can match a stale screen or click during its replacement.
+        while self.erased.load(Ordering::SeqCst) == erased {
+            self.frames.recv_timeout(PATIENCE)?;
+        }
         Ok(())
     }
 

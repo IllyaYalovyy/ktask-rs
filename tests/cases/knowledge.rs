@@ -47,7 +47,7 @@ fn missing(f: &Fixture, root: &Path, id: &str) -> Result {
     Ok(())
 }
 
-fn save(f: &Fixture, root: &Path, id: &str, options: &[&str]) -> Result<Value> {
+pub(super) fn save(f: &Fixture, root: &Path, id: &str, options: &[&str]) -> Result<Value> {
     let mut args = vec![
         "knowledge",
         "save",

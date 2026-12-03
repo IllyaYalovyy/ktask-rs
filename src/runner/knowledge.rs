@@ -5,7 +5,7 @@ use crate::{
     application::{
         Service,
         execution::Run,
-        knowledge::{Audience, Batch, Decision, add_to_prompt, used_ids},
+        knowledge::{Audience, Batch, Decision, add_to_prompt, used_ids, used_notice},
         now_ms,
     },
     instance::Paths,
@@ -30,12 +30,7 @@ pub(super) fn task_guidance(
             .chain(&definition.criteria),
     )?;
     add_to_prompt(prompt, &entries)?;
-    Ok((!entries.is_empty()).then(|| {
-        format!(
-            "Shared knowledge used ({role}): {}",
-            used_ids(&entries).join(", ")
-        )
-    }))
+    Ok(used_notice(role, &used_ids(&entries)))
 }
 
 pub(super) fn review_next(service: &mut Service, paths: &Paths, stop: &AtomicBool) -> Result<()> {

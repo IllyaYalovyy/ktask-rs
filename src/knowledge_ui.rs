@@ -1,7 +1,9 @@
 use crate::{
     application::{
         Service,
-        knowledge::{Advice, Audience, EntryKind, Preview, Save, Scope, source},
+        knowledge::{
+            Advice, Audience, Editable, EntryKind, Preview, PublicationStatus, Save, Scope, source,
+        },
     },
     dialog::{Dialog, DialogKind, Field},
     instance::Paths,
@@ -74,27 +76,42 @@ pub(crate) fn open(
     topic: Option<i64>,
     notice: &str,
 ) -> Result<Dialog, String> {
-    let cards = service
+    let (cards, truncated) = service
         .project_knowledge_cards()
         .map_err(|error| error.to_string())?;
+    let cards_shown = cards.len();
     let entries = if cards.is_empty() {
         "No entries in this project.".into()
     } else {
         cards
             .into_iter()
-            .map(|entry| {
+            .map(|card| {
+                let entry = card.entry;
+                let publication = card
+                    .publication_status
+                    .map(|status| format!("sharing {status}"));
                 format!(
                     "{} · {} · {}\n{}",
                     entry.title,
                     entry.status,
-                    entry.scope.label(),
+                    publication
+                        .as_deref()
+                        .unwrap_or_else(|| entry.scope.label()),
                     entry.id
                 )
             })
             .collect::<Vec<_>>()
             .join("\n")
     };
-    let body = [notice, &entries]
+    let truncation = if truncated {
+        format!(
+            "Showing {} entries. Find other IDs with ktask knowledge search QUERY --all.",
+            cards_shown
+        )
+    } else {
+        String::new()
+    };
+    let body = [notice, &truncation, &entries]
         .into_iter()
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
@@ -203,7 +220,7 @@ pub(crate) fn apply(
             let preview = service
                 .preview_knowledge_save(id, &change)
                 .map_err(|error| error.to_string())?;
-            dialog.body = preview_body(&preview, &change);
+            dialog.body = preview_body(&preview);
             dialog.title = if preview.overlapping_publications.is_empty() {
                 "Knowledge preview"
             } else {
@@ -256,22 +273,33 @@ fn draft(service: &Service, session: &Session, number: i64) -> Result<Dialog, St
 }
 
 fn edit(service: &Service, session: &Session, id: &str) -> Result<Dialog, String> {
-    let (advice, scope, role, category) = service
+    let Editable {
+        advice,
+        scope,
+        role,
+        category,
+        publication_status,
+    } = service
         .editable_knowledge(id)
         .map_err(|error| error.to_string())?;
     let roles: Vec<_> = Audience::ALL.iter().map(|role| role.as_str()).collect();
+    let mut body = String::new();
+    if let Some(status) = publication_status {
+        body.push_str(&format!("Publication · {status}\n"));
+    }
+    body.push_str(&format!(
+        "{}\nScope choices · {} or {}",
+        advice.title,
+        Scope::Project.label(),
+        Scope::Instance.label()
+    ));
     Ok(session.dialog(
         Page::Edit {
             id: id.into(),
             pending: None,
         },
         "Edit guidance",
-        &format!(
-            "{}\nScope choices · {} or {}",
-            advice.title,
-            Scope::Project.label(),
-            Scope::Instance.label()
-        ),
+        &body,
         vec![
             Field::choice(SCOPE, &Scope::LABELS, scope.label()),
             Field::multiline(GUIDANCE, &advice.guidance),
@@ -285,19 +313,18 @@ fn edit(service: &Service, session: &Session, id: &str) -> Result<Dialog, String
     ))
 }
 
-fn preview_body(preview: &Preview, change: &Save) -> String {
-    let scope = if change.share {
-        Scope::Instance
+fn preview_body(preview: &Preview) -> String {
+    let scope = preview.scope_label;
+    let title = &preview.advice.title;
+    let topic = format!("Topic {} · {}", preview.advice.topic, preview.advice.kind);
+    let mut body = if let Some(status @ (PublicationStatus::Active | PublicationStatus::Conflicted)) =
+        preview.current_publication_status
+        && preview.scope == Scope::Project
+    {
+        format!("{scope} · Saving will withdraw the {status} publication.\n{topic}\n{title}")
     } else {
-        Scope::Project
+        format!("{scope} · {title}\n{topic}")
     };
-    let mut body = format!(
-        "{} · {}\nTopic {} · {}",
-        scope.label(),
-        preview.advice.title,
-        preview.advice.topic,
-        preview.advice.kind,
-    );
     if !preview.advice.version_scope.is_empty() || !preview.advice.environment_scope.is_empty() {
         body.push_str(&format!(
             "\nVersion · {}   Environment · {}",

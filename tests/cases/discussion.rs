@@ -239,6 +239,56 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
     Ok(())
 }
 
+#[test]
+fn planner_receives_category_targeted_guidance_for_an_unpinned_revision() -> Result {
+    let f = setup()?;
+    let other = f.second_project("another")?;
+    let guidance = "Write recovery checkpoints atomically.";
+    let id = propose_file_rule(&f, &other, "checkpoint-rule", "Checkpoint rule", guidance)?;
+    super::knowledge::save(
+        &f,
+        &other,
+        &id,
+        &[
+            "--scope",
+            "instance",
+            "--role",
+            "planning",
+            "--category",
+            "code",
+        ],
+    )?;
+
+    // Recreate a revision stored without a category snapshot.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "DELETE FROM revision_categories WHERE task_id=1 AND revision=1",
+            [],
+        )?,
+        1
+    );
+    f.ok(&[
+        "discussion",
+        "1",
+        "topic",
+        "Encoding",
+        "Which encoding?",
+        "--kind",
+        "question",
+    ])?;
+    status(&f, 0, "planning", "ready")?;
+    let prompt = fs::read_to_string(file(&f, "discussion-prompt-planning"))?;
+    assert!(prompt.contains(&id) && prompt.contains(guidance));
+    f.ok(&["shutdown"])?;
+    let events: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM events WHERE task_id=1 AND kind='discussion.knowledge' AND message=?1",
+        [format!("Shared knowledge used (planning): {id}")],
+        |row| row.get(0),
+    )?;
+    assert_eq!(events, 1);
+    Ok(())
+}
+
 fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.still("task controls", |s| {
         s.contains("Current #1") && s.contains("[F8 More]")
@@ -269,6 +319,65 @@ fn choose(terminal: &mut Terminal, mouse: bool, field: &str, current: &str) -> R
     }
 }
 
+fn open_knowledge(terminal: &mut Terminal, mouse: bool) -> Result<String> {
+    open(terminal, mouse)?;
+    for (current, next) in [
+        ("Open topic", "New topic"),
+        ("New topic", "Promote"),
+        ("Promote", "Knowledge"),
+    ] {
+        choose(terminal, mouse, "Action", current)?;
+        terminal.screen(next, |s| s.contains(&format!("< {next} >")))?;
+    }
+    submit(terminal, mouse, "Open")?;
+    terminal.screen("knowledge catalog", |s| {
+        s.contains("Project knowledge") && s.contains("Edit entry")
+    })
+}
+
+fn propose_file_rule(
+    f: &Fixture,
+    root: &Path,
+    topic: &str,
+    title: &str,
+    guidance: &str,
+) -> Result<String> {
+    let entry = f.ok_in(
+        root,
+        &[
+            "knowledge",
+            "propose",
+            "--kind",
+            "decision",
+            "--topic",
+            topic,
+            "--title",
+            title,
+            "--applicability",
+            "Recovery code",
+            "--guidance",
+            guidance,
+            "--reusable-because",
+            "Every recovery path can be interrupted",
+            "--source-kind",
+            "file",
+            "--source",
+            "README.md",
+        ],
+    )?;
+    Ok(entry["id"].as_str().unwrap().to_owned())
+}
+
+fn open_knowledge_editor(t: &mut Terminal, mouse: bool, id: &str) -> Result {
+    if mouse {
+        t.click("Entry ID or source message #")?;
+        t.send(id)?;
+    } else {
+        t.send(&format!("\t{id}"))?;
+    }
+    submit(t, mouse, "Open")
+}
+
 #[test]
 fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
@@ -285,20 +394,17 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
                 "decision",
             ])?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
-            open(&mut t, mouse)?;
-            for (current, next) in [
-                ("Open topic", "New topic"),
-                ("New topic", "Promote"),
-                ("Promote", "Knowledge"),
-            ] {
-                choose(&mut t, mouse, "Action", current)?;
-                t.screen(next, |s| s.contains(&format!("< {next} >")))?;
-            }
-            submit(&mut t, mouse, "Open")?;
-            let catalog = t.screen("knowledge catalog", |s| {
-                s.contains("Project knowledge") && s.contains("Edit entry")
-            })?;
+            let catalog = open_knowledge(&mut t, mouse)?;
             support::record("knowledge catalog", mouse, &catalog);
+            for number in 1..20 {
+                propose_file_rule(
+                    &f,
+                    &f.root,
+                    &format!("other-rule-{number}"),
+                    &format!("Other rule {number}"),
+                    "Document the expected recovery sequence.",
+                )?;
+            }
             choose(&mut t, mouse, "Action", "Edit entry")?;
             t.screen("draft action selected", |s| {
                 s.contains("< Draft from message >")
@@ -359,8 +465,9 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             );
             submit(&mut t, mouse, "Save")?;
             let saved = t.screen("shared entry saved", |s| {
-                s.contains("Knowledge saved") && s.contains("All my projects on this instance")
+                s.contains("Knowledge saved") && s.contains("sharing active")
             })?;
+            assert!(!saved.contains("Showing 20 entries"));
             support::record("shared entry saved", mouse, &saved);
             let remote = f.ok_in(&other, &["knowledge", "get", id])?;
             assert_eq!(
@@ -369,18 +476,48 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             );
             assert_eq!(remote["sources"], serde_json::json!([]));
 
-            if mouse {
-                t.click("Entry ID or source message #")?;
-                t.send(id)?;
-            } else {
-                t.send(&format!("\t{id}"))?;
-            }
-            submit(&mut t, mouse, "Open")?;
-            t.screen("edit instance entry", |s| {
-                s.contains("Edit guidance") && s.contains("< All my projects on this instance >")
+            open_knowledge_editor(&mut t, mouse, id)?;
+            let active_editor = t.screen("edit actively shared entry", |s| {
+                s.contains("Edit guidance")
+                    && s.contains("< All my projects on this instance >")
+                    && s.contains("Publication · active")
             })?;
-            choose(&mut t, mouse, "Scope", "All my projects on this instance")?;
-            t.screen("project scope selected", |s| s.contains("< This project >"))?;
+            support::record("edit actively shared entry", mouse, &active_editor);
+            press(&mut t, mouse, "Cancel", "\x1b")?;
+            t.screen("active editor closed", |s| !s.contains("Edit guidance"))?;
+
+            let peer = propose_file_rule(
+                &f,
+                &other,
+                "retry-review",
+                "Retry during review",
+                "Leave interruption testing to the maintenance team.",
+            )?;
+            let conflict = super::knowledge::save(&f, &other, &peer, &["--scope", "instance"])?;
+            assert_eq!(conflict["publication"]["status"], "conflicted");
+            propose_file_rule(
+                &f,
+                &f.root,
+                "latest-rule",
+                "Latest rule",
+                "Record the outcome.",
+            )?;
+            let catalog = open_knowledge(&mut t, mouse)?;
+            assert!(catalog.contains("Showing 20 entries"));
+            assert!(catalog.contains("sharing conflicted"));
+            support::record(
+                "catalog shows truncation and conflicted publication",
+                mouse,
+                &catalog,
+            );
+
+            open_knowledge_editor(&mut t, mouse, id)?;
+            let editor = t.screen("edit conflicted publication", |s| {
+                s.contains("Edit guidance")
+                    && s.contains("< This project >")
+                    && s.contains("Publication · conflicted")
+            })?;
+            support::record("edit conflicted publication", mouse, &editor);
             if mouse {
                 t.click("Decision reason")?;
                 t.send("Keep this rule local")?;
@@ -389,19 +526,23 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             }
             submit(&mut t, mouse, "Preview")?;
             let withdrawal = t.screen("project-only preview", |s| {
-                s.contains("Knowledge preview") && s.contains("This project ·")
+                s.contains("Knowledge preview")
+                    && s.contains("This project ·")
+                    && s.contains("Saving will withdraw the conflicted publication.")
+                    && s.contains("Topic retry-review · decision")
             })?;
             support::record("project-only preview", mouse, &withdrawal);
             submit(&mut t, mouse, "Save")?;
             let local = t.screen("local entry saved", |s| {
-                s.contains("Knowledge saved") && s.contains("active · This project")
+                s.contains("Knowledge saved") && s.contains("sharing withdrawn")
             })?;
             support::record("local entry saved", mouse, &local);
-            assert_eq!(
-                f.ok_in(&other, &["knowledge", "search", "retry"])?["entries"],
-                serde_json::json!([])
-            );
-            assert_eq!(f.ok(&["knowledge", "get", id])?["status"], "active");
+            let visible = f.ok_in(&other, &["knowledge", "search", "retry"])?;
+            assert_eq!(visible["entries"].as_array().unwrap().len(), 1);
+            assert_eq!(visible["entries"][0]["id"], peer);
+            let retained = f.ok(&["knowledge", "get", id, "--all"])?;
+            assert_eq!(retained["status"], "active");
+            assert_eq!(retained["publication"]["status"], "withdrawn");
             press(&mut t, mouse, "Cancel", "\x1b")?;
             t.screen("knowledge closed", |s| !s.contains("Project knowledge"))?;
             t.send("q")?;

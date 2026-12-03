@@ -220,7 +220,8 @@ fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Resul
         .replace(
             "    source_withheld INTEGER NOT NULL DEFAULT 0 CHECK (source_withheld IN (0,1)),\n",
             "",
-        );
+        )
+        .replace("    previous_wording_digest TEXT,\n", "");
     let legacy = format!("{}{legacy_tables}{}", &current[..start], &current[end..]);
     let previous = [Migration {
         name: ALL[0].name,
@@ -289,11 +290,11 @@ fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Resul
     );
     assert_eq!(
         db.query_row(
-            "SELECT reason FROM knowledge_history WHERE seq=19",
+            "SELECT reason,previous_wording_digest FROM knowledge_history WHERE seq=19",
             [],
-            |row| row.get::<_, String>(0)
+            |row| Ok((row.get::<_, String>(0)?, row.get::<_, Option<String>>(1)?))
         )?,
-        "Reviewed"
+        ("Reviewed".into(), None)
     );
     Ok(())
 }

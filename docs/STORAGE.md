@@ -1399,6 +1399,7 @@ Attribution, rationale and linked entries for decisions, merges and source updat
 | `action` | TEXT | no | Change recorded. |
 | `reason` | TEXT | no | Reason and any cited evidence. |
 | `related_id` | TEXT | yes | ID of a merged or conflicting claim. |
+| `previous_wording_digest` | TEXT | yes | SHA-256 digest of the previous advice serialized as JSON. Recorded on edits that change wording. |
 
 - PK `(seq)`.
 - FK `(project_id, entry_id)` → `knowledge_entries(project_id, id)` ON DELETE CASCADE.

@@ -16,6 +16,14 @@ pub(crate) enum Scope {
 impl Scope {
     pub(crate) const LABELS: [&str; 2] = ["This project", "All my projects on this instance"];
 
+    pub(crate) fn of(shared: bool) -> Self {
+        if shared {
+            Self::Instance
+        } else {
+            Self::Project
+        }
+    }
+
     pub(crate) fn label(self) -> &'static str {
         Self::LABELS[usize::from(self == Self::Instance)]
     }
@@ -46,7 +54,7 @@ stored_names! {
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub(super) struct Publication {
-    status: PublicationStatus,
+    pub(super) status: PublicationStatus,
     #[serde(flatten)]
     pub(super) target: Target,
     reason: String,
@@ -127,12 +135,14 @@ impl Save {
 #[derive(Serialize)]
 pub(crate) struct Preview {
     id: String,
-    scope: Scope,
-    scope_label: &'static str,
+    pub(crate) scope: Scope,
+    pub(crate) scope_label: &'static str,
     scope_choices: [&'static str; 2],
     pub(crate) advice: Advice,
     provenance: Provenance,
     publication: Option<Publication>,
+    #[serde(skip)]
+    pub(crate) current_publication_status: Option<PublicationStatus>,
     pub(crate) overlapping_publications: Vec<String>,
     pub(crate) token: String,
 }
@@ -169,12 +179,17 @@ pub(super) fn publication(db: &Connection, project: i64, id: &str) -> Result<Opt
     Ok(Some(publication))
 }
 
-pub(super) fn scope(db: &Connection, project: i64, entry: &Entry) -> Result<Scope> {
-    Ok(if active_target(db, project, entry)?.is_some() {
-        Scope::Instance
-    } else {
-        Scope::Project
-    })
+pub(super) fn publication_status(
+    db: &Connection,
+    project: i64,
+    id: &str,
+) -> Result<Option<PublicationStatus>> {
+    Ok(db
+        .prepare_cached(
+            "SELECT status FROM knowledge_publications WHERE project_id=?1 AND entry_id=?2",
+        )?
+        .query_row(params![project, id], |row| row.get(0))
+        .optional()?)
 }
 
 pub(super) fn active_target(
@@ -292,11 +307,10 @@ pub(super) fn get(
 
 fn proposed_publication(
     db: &Connection,
-    project: i64,
-    id: &str,
+    current: Option<Publication>,
     change: &Save,
 ) -> Result<Publication> {
-    let mut target = publication(db, project, id)?.unwrap_or(Publication {
+    let mut target = current.unwrap_or(Publication {
         status: PublicationStatus::Active,
         target: Target {
             role: Audience::Any,
@@ -391,6 +405,8 @@ fn overlapping(
 
 struct PreparedSave {
     preview: Preview,
+    candidate: Entry,
+    previous_wording_digest: Option<String>,
     peers: Vec<Peer>,
     witnesses: Vec<Observation>,
 }
@@ -423,9 +439,11 @@ fn prepare(db: &Connection, catalog: &Catalog, id: &str, change: &Save) -> Resul
             "A current project source must be verified before saving guidance",
         )?;
     }
+    let current = publication(db, catalog.project, id)?;
+    let current_publication_status = current.as_ref().map(|publication| publication.status);
     let target = change
         .share
-        .then(|| proposed_publication(db, catalog.project, id, change))
+        .then(|| proposed_publication(db, current, change))
         .transpose()?;
     let peers = target
         .as_ref()
@@ -438,19 +456,16 @@ fn prepare(db: &Connection, catalog: &Catalog, id: &str, change: &Save) -> Resul
             peer.id
         )));
     }
-    let scope = if change.share {
-        Scope::Instance
-    } else {
-        Scope::Project
-    };
+    let scope = Scope::of(change.share);
     let mut preview = Preview {
         id: id.into(),
         scope,
         scope_label: scope.label(),
         scope_choices: Scope::LABELS,
-        advice: entry.advice,
-        provenance: entry.provenance,
+        advice: entry.advice.clone(),
+        provenance: entry.provenance.clone(),
         publication: target,
+        current_publication_status,
         overlapping_publications: peers.iter().map(|peer| peer.id.clone()).collect(),
         token: String::new(),
     };
@@ -471,6 +486,11 @@ fn prepare(db: &Connection, catalog: &Catalog, id: &str, change: &Save) -> Resul
     );
     Ok(PreparedSave {
         preview,
+        candidate: entry,
+        previous_wording_digest: edit
+            .then(|| serde_json::to_vec(&original).map(|bytes| digest(&bytes)))
+            .transpose()
+            .map_err(std::io::Error::other)?,
         peers,
         witnesses,
     })
@@ -509,6 +529,8 @@ impl Service {
             .ok_or_else(|| Error::Conflict("Knowledge base is empty".into()))?;
         let PreparedSave {
             preview,
+            candidate,
+            previous_wording_digest,
             peers,
             witnesses,
         } = prepare(&tx, &catalog, id, change)?;
@@ -522,31 +544,30 @@ impl Service {
             actor: &self.actor,
             now: now_ms(),
         };
-        let current = required_entry(&tx, project, id)?;
-        let edited = current.advice != preview.advice;
-        if edited {
+        if let Some(previous) = &previous_wording_digest {
+            let advice = &candidate.advice;
             tx.execute(
                 "UPDATE knowledge_entries SET guidance=?3,applicability=?4,title=?5,reusable_because=?6
                  WHERE project_id=?1 AND id=?2",
-                params![project,id,preview.advice.guidance,preview.advice.applicability,
-                    preview.advice.title,preview.advice.reusable_because],
+                params![project,id,advice.guidance,advice.applicability,advice.title,advice.reusable_because],
             )?;
-            audit.record(id, "edited", &change.reason, None)?;
-        }
-        if change.share || edited || current.status == Status::Proposed {
-            for witness in witnesses {
-                if witness.verification == Verification::Verified {
-                    audit.confirm_source(id, &witness.source, &change.reason)?;
-                }
-            }
-            admit(
-                &audit,
-                &catalog,
-                &required_entry(&tx, project, id)?,
+            audit.record_with_previous_wording(
+                id,
+                "edited",
                 &change.reason,
+                None,
+                Some(previous),
             )?;
         }
-        let entry = required_entry(&tx, project, id)?;
+        let entry = if change.share
+            || previous_wording_digest.is_some()
+            || candidate.status == Status::Proposed
+        {
+            confirm_and_admit(&audit, &catalog, &candidate, witnesses, &change.reason)?;
+            required_entry(&tx, project, id)?
+        } else {
+            candidate
+        };
         if let Some(target) = preview.publication {
             require(
                 entry.status == Status::Active,
@@ -801,6 +822,10 @@ pub(crate) fn add_to_prompt(prompt: &mut String, entries: &[TurnGuidance]) -> Re
 
 pub(crate) fn used_ids(entries: &[TurnGuidance]) -> Vec<&str> {
     entries.iter().map(|entry| entry.id.as_str()).collect()
+}
+
+pub(crate) fn used_notice(role: Audience, ids: &[impl std::borrow::Borrow<str>]) -> Option<String> {
+    (!ids.is_empty()).then(|| format!("Shared knowledge used ({role}): {}", ids.join(", ")))
 }
 
 #[cfg(test)]
