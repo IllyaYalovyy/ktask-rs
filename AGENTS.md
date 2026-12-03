@@ -20,12 +20,16 @@
   gives every finding one verdict: a blocker goes back to the worker, and a reachable defect in
   code the task added or changed is one whether or not a criterion names it; a real finding
   outside the task's scope (pre-existing, untouched code, a case nothing can reach) is
-  deferred; the minor findings of the accepting verdict are filed together as one draft. A
+  deferred; each minor finding of the accepting verdict is filed as its own draft. A
   blocker of the same kind as the previous round's makes the judge list every violating case
   at once. Only an in-scope blocker costs a round. Never let a review pull a task beyond its
   goal. Every fix round shows a one-line why.
-- A deferred finding becomes a draft at the end of the queue, always a draft for the owner to
-  approve. The final judge sees the queue and never files what an open task already covers;
+- A filed finding becomes a draft at the end of the queue, always a draft for the owner to
+  approve, and always one task for one problem: never a list. Its title is `[finding #N]`
+  (the task it was found in) and the problem in one actionable line; its description says
+  where the problem is, the impact of leaving it, and the options to fix it, in plain short
+  sentences. A finding that cannot be stated in one such line is not filed. The final judge
+  sees the queue and never files what an open task already covers;
   the same finding is filed once. Keep the queue free of duplicate, overlapping or conflicting
   tasks.
 - The remediator takes over whenever the normal loop does not finish: blockers after ten

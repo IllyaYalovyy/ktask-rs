@@ -144,8 +144,8 @@ fn remediate_once(
     };
     let mut summary = describe(&judgment);
     for finding in &reply.deferred {
-        let filed = super::turn::defer(service, run, "remediator", finding)?;
-        summary.push_str(&format!("\nDeferred: {finding} ({filed})"));
+        let filed = super::turn::file(service, run, "remediator", Some(finding), &finding.title)?;
+        summary.push_str(&format!("\nDeferred: {} ({filed})", finding.title.trim()));
     }
     Ok(match judgment {
         agent::Judgment::Ask { question, .. } => {

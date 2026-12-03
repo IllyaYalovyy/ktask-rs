@@ -9329,7 +9329,7 @@ case "$prompt" in *"You are the remediator"*)
  if [ -f "$HOME/remediator-fixes" ]; then
   cat "$HOME/remediator-fixes" > result.txt
   if [ -f "$HOME/remediator-defers" ]; then
-   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}},\"deferred\":[\"The export timing test is flaky. It fails under load in tests/export.rs.\"]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}},\"deferred\":[{{\"title\":\"The export timing test is flaky.\",\"where\":\"tests/export.rs, export_finishes_in_time\",\"impact\":\"A sound change fails its check under load.\",\"options\":[\"Wait for the export to finish instead of sleeping.\",\"Remove the test.\"]}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"fixed\",\"summary\":\"Wrote the verified result\",\"reason\":\"The worker never wrote result.txt\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
  fi
@@ -9350,10 +9350,10 @@ if [ "$model" = validation ] && [ '{mode}' != minor-required ]; then
  case "$prompt" in *"final judge decides which block"*)
   printf '%s' "$prompt" > "$HOME/prompt-final-judge"
   if [ -f "$HOME/final-judge-minors" ]; then
-   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Accepted with two small findings\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1 has no trailing context line; add one.\"}},{{\"severity\":\"minor\",\"description\":\"The check name is repeated in two places; name it once.\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Accepted with small findings\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1 has no trailing context line; add one.\",\"task\":{{\"title\":\"result.txt ends without a context line\",\"where\":\"result.txt:1\",\"impact\":\"A reader cannot tell which run wrote the result.\",\"options\":[\"Add a trailing context line.\"]}}}},{{\"severity\":\"minor\",\"description\":\"The check name is repeated in two places; name it once.\",\"task\":{{\"title\":\"The check name is written in two places\",\"where\":\"the check settings and result.txt\",\"impact\":\"Renaming the check in one place leaves the other wrong.\",\"options\":[\"Name it once and read it from there.\",\"Keep both and test that they agree.\"]}}}},{{\"severity\":\"minor\",\"description\":\"Something about the result reads oddly.\",\"task\":null}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
   if [ -f "$HOME/final-judge-defers" ]; then
-   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The finding is real but out of scope\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"deferred\",\"description\":\"Legacy export ignores the boundary case. It predates this task; handle the boundary in export.txt and prove it with a test.\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The finding is real but out of scope\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"deferred\",\"description\":\"Legacy export ignores the boundary case. It predates this task; handle the boundary in export.txt and prove it with a test.\",\"task\":{{\"title\":\"Legacy export ignores the boundary case\",\"where\":\"export.txt\",\"impact\":\"A boundary value is exported wrong.\",\"options\":[\"Handle the boundary in export.txt and prove it with a test.\"]}}}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
   if [ -f "$HOME/final-judge-dismisses" ]; then
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The reviewers finding is a nitpick\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1: naming nitpick, not addressed\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
@@ -19004,7 +19004,7 @@ fn red_start_the_remediator_fixes_lets_the_worker_implement_the_task() -> Result
 }
 
 #[test]
-fn accepted_minor_findings_are_filed_together_as_one_draft() -> Result {
+fn each_accepted_minor_finding_is_its_own_draft_and_one_without_a_task_is_not_filed() -> Result {
     let f = Fixture::new()?;
     f.fail_reviews(1)?;
     fs::write(f.scratch.path().join("final-judge-minors"), "")?;
@@ -19013,26 +19013,45 @@ fn accepted_minor_findings_are_filed_together_as_one_draft() -> Result {
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(repair_rounds(&f)?, 0);
-    assert!(
-        task.to_string()
-            .contains("Minor findings filed together as draft #2 at the end of the queue"),
-        "{task}"
-    );
+    let record = task.to_string();
+    for expected in [
+        "Finding filed as draft #2 at the end of the queue: result.txt ends without a context line",
+        "Finding filed as draft #3 at the end of the queue: The check name is written in two places",
+        "Finding not filed: no task was written for it: Something about the result reads oddly.",
+        "Minor: Something about the result reads oddly. (not filed: no task was written for it)",
+    ] {
+        assert!(record.contains(expected), "{expected}: {task}");
+    }
+    // One task per finding: the title states the problem and names the task it was found
+    // in; the description says where, the impact and the options, and nothing else.
     let draft = f.ok(&["show", "2"])?;
     assert_eq!(draft["lifecycle"], "new", "{draft}");
     assert_eq!(
         draft["definition"]["title"],
-        "Minor findings from task #1: Task with small findings"
+        "[finding #1] result.txt ends without a context line"
     );
-    let goal = draft["definition"]["goal"].as_str().unwrap();
-    for expected in [
-        "The final judge accepted task #1 (Task with small findings)",
-        "1. result.txt:1 has no trailing context line; add one.",
-        "2. The check name is repeated in two places; name it once.",
-    ] {
-        assert!(goal.contains(expected), "{expected}: {goal}");
-    }
+    assert_eq!(
+        draft["definition"]["goal"],
+        "Where: result.txt:1\nImpact: A reader cannot tell which run wrote the result.\nOptions:\n1. Add a trailing context line."
+    );
     assert_eq!(draft["origin_task_id"], 1);
+    let second = f.ok(&["show", "3"])?;
+    assert_eq!(second["lifecycle"], "new", "{second}");
+    assert_eq!(
+        second["definition"]["title"],
+        "[finding #1] The check name is written in two places"
+    );
+    assert_eq!(
+        second["definition"]["goal"],
+        "Where: the check settings and result.txt\nImpact: Renaming the check in one place leaves the other wrong.\nOptions:\n1. Name it once and read it from there.\n2. Keep both and test that they agree."
+    );
+    assert_eq!(second["origin_task_id"], 1);
+    assert_eq!(
+        f.db()?
+            .connection()
+            .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?,
+        3
+    );
     f.no_scratch()?;
     Ok(())
 }
@@ -19138,14 +19157,11 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     assert_eq!(draft["lifecycle"], "new", "{draft}");
     assert_eq!(
         draft["definition"]["title"],
-        "The export timing test is flaky"
+        "[finding #1] The export timing test is flaky"
     );
-    assert!(
-        draft["definition"]["goal"]
-            .as_str()
-            .unwrap()
-            .contains("Deferred by the remediator while working on task #1"),
-        "{draft}"
+    assert_eq!(
+        draft["definition"]["goal"],
+        "Where: tests/export.rs, export_finishes_in_time\nImpact: A sound change fails its check under load.\nOptions:\n1. Wait for the export to finish instead of sleeping.\n2. Remove the test."
     );
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
     assert!(prompt.contains("Queued tasks: none."), "{prompt}");
@@ -19198,7 +19214,7 @@ fn final_judge_overrules_a_reviewers_finding_without_a_fix_round() -> Result {
 
 #[test]
 fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_queue() -> Result {
-    const TITLE: &str = "Legacy export ignores the boundary case";
+    const TITLE: &str = "[finding #1] Legacy export ignores the boundary case";
     let f = Fixture::new()?;
     // The reviewers of both tasks raise the same finding, and the final judge defers both.
     f.fail_reviews(2)?;
@@ -19213,7 +19229,7 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
     assert!(
         first
             .to_string()
-            .contains("Out-of-scope finding deferred: filed as draft #3 at the end of the queue"),
+            .contains("Finding filed as draft #3 at the end of the queue: Legacy export ignores the boundary case"),
         "{first}"
     );
     assert_eq!(first["follow_ups"][0]["id"], 3);
@@ -19235,11 +19251,9 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
     let draft = f.ok(&["show", "3"])?;
     assert_eq!(draft["lifecycle"], "new");
     assert_eq!(draft["definition"]["title"], TITLE);
-    assert!(
-        draft["definition"]["goal"].as_str().unwrap().contains(
-            "Deferred by the final judge while working on task #1 (First task): out of scope there."
-        ),
-        "{draft}"
+    assert_eq!(
+        draft["definition"]["goal"],
+        "Where: export.txt\nImpact: A boundary value is exported wrong.\nOptions:\n1. Handle the boundary in export.txt and prove it with a test."
     );
     assert_eq!(draft["origin_task_id"], 1);
     assert_eq!(draft["origin_attempt_id"], first["attempts"][0]["id"]);
@@ -19257,7 +19271,7 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
     assert!(
         second
             .to_string()
-            .contains("Out-of-scope finding deferred: already queued as #3"),
+            .contains("Finding already queued as #3: Legacy export ignores the boundary case"),
         "{second}"
     );
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
@@ -19409,8 +19423,9 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         let queue = t.screen("deferred draft in Queue", |s| {
             s.contains("Queue · 1 shown / 1 total")
                 && s.contains("#2   Needs approval")
-                && s.contains("Deferred by the final judge")
-                && s.contains("while working on task #1")
+                && s.contains("[finding #1] Legacy export")
+                && s.contains("Goal: Where: export.txt")
+                && s.contains("Impact: A boundary value")
         })?;
         crate::support::record("DEFERRED DRAFT IN QUEUE", mouse, &queue);
         let draft = f.ok(&["show", "2"])?;

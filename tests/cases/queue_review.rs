@@ -923,14 +923,14 @@ fn queue_review_runner_prepares_new_drafts_before_the_next_task_starts() -> Resu
     let (_, snapshot) = snapshot_prompt(&f)?;
     assert_eq!(snapshot["tasks"][0]["id"], 2);
     assert_eq!(snapshot["tasks"][1]["prepare_revision"], 1);
-    for (id, origin) in [("3", "the remediator"), ("4", "the final judge")] {
+    for (id, origin) in [("3", "ai: remediator"), ("4", "ai: final judge")] {
         let draft = f.ok(&["show", id])?;
         assert_eq!(draft["origin_task_id"], 1);
         assert!(
-            draft["definition"]["goal"]
+            draft["revisions"][0]["actor"]
                 .as_str()
                 .unwrap()
-                .contains(origin),
+                .starts_with(origin),
             "{draft}"
         );
     }

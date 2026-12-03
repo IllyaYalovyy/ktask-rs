@@ -68,25 +68,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│› #2   Needs approval Legacy export ignores the boundary case       ││Legacy export ignores the   │
-│                                                                    ││boundary case               │
+│› #2   Needs approval [finding #1] Legacy export ignores the bounda…││[finding #1] Legacy export  │
+│                                                                    ││ignores the boundary case   │
 │                                                                    ││#2 · Needs approval · AI    │
 │                                                                    ││                            │
-│                                                                    ││Goal: Legacy export ignores │
-│                                                                    ││the boundary case. It       │
-│                                                                    ││predates this task; handle  │
-│                                                                    ││the boundary in export.txt  │
-│                                                                    ││and prove it with a test.   │
+│                                                                    ││Goal: Where: export.txt     │
+│                                                                    ││Impact: A boundary value is │
+│                                                                    ││exported wrong.             │
+│                                                                    ││Options:                    │
+│                                                                    ││1. Handle the boundary in   │
+│                                                                    ││export.txt and prove it with│
+│                                                                    ││a test.                     │
 │                                                                    ││                            │
-│                                                                    ││Deferred by the final judge │
-│                                                                    ││while working on task #1    │
-│                                                                    ││(Remediated task): out of   │
-│                                                                    ││scope there.                │
+│                                                                    ││Check: The problem is fixed,│
+│                                                                    ││or shown with evidence not  │
+│                                                                    ││to apply.                   │
 │                                                                    ││                            │
-│                                                                    ││Check: The finding is       │
-│                                                                    ││resolved, or shown with     │
-│                                                                    ││evidence not to apply.      │
-│                                                                    ││                            │
+│                                                                    ││Attempts: 0 · none yet      │
+│                                                                    ││Follow-up from task #1,     │
+│                                                                    ││attempt #1                  │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution

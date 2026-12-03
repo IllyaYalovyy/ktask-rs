@@ -122,8 +122,12 @@ the case, a regression it caused, or an unmet mandatory criterion) and goes back
 as a fix round. **Deferred** is real but out of scope (pre-existing, untouched code, protection
 against a case nothing can reach today, a wider refactor): it is filed
 once as a draft at the end of the queue for you to approve, or names the open task that already
-covers it, and never blocks the task. **Minor** is real but too small to block: the minor findings of the verdict that accepts a task
-are filed together as one draft. From round 3 on, a new problem in behaviour already examined
+covers it, and never blocks the task. **Minor** is real but too small to block: each minor
+finding of the verdict that accepts a task is filed as a draft of its own. Every filed finding
+is one task for one problem. Its title is `[finding #N] ` and the problem in one line, where N
+is the task it was found in; its description says where the problem is, what happens if it
+stays, and the options to fix it. A finding the judge cannot state in one such line is kept in
+the task's record and not filed. From round 3 on, a new problem in behaviour already examined
 blocks only when a check fails, a mandatory criterion is concretely unmet, or the defect is
 reachable and does real harm. When a blocker repeats the kind of the previous round's, the
 final judge lists every case that violates the criterion, so one round fixes them all.

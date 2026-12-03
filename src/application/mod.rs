@@ -63,7 +63,7 @@ mod output_text;
 pub(crate) mod resource_breach;
 pub mod resource_limits;
 mod review_bundle;
-pub use commands::Deferred;
+pub use commands::{Filing, FollowUp};
 pub use evidence::{EvidenceCursor, EvidenceMatch, EvidenceSearch};
 pub(crate) use output_text::visible_controls;
 pub mod categories;

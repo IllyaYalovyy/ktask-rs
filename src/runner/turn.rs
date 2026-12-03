@@ -12,7 +12,7 @@ use super::{
 };
 use crate::{
     application::{
-        Deferred, ModelConfig, ROLES, Service,
+        Filing, FollowUp, ModelConfig, ROLES, Service,
         execution::{Run, Step},
         knowledge::Audience,
     },
@@ -455,18 +455,27 @@ impl Turn<'_> {
     }
 }
 
-/// Files an out-of-scope finding as a draft for the owner and says where it went.
-pub(super) fn defer(
+/// Files one finding as its own draft for the owner and says where it went. A finding
+/// its author could not state as a task stays in this task's record and is not filed.
+pub(super) fn file(
     service: &mut Service,
     run: &Run,
     by: &str,
-    description: &str,
+    finding: Option<&FollowUp>,
+    named: &str,
 ) -> Result<String> {
-    let filed = match service.file_deferred(run, by, description)? {
-        Deferred::Filed(id) => format!("filed as draft #{id} at the end of the queue"),
-        Deferred::Queued(id) => format!("already queued as #{id}"),
+    let filed = match finding.map(|finding| service.file_finding(run, by, finding)) {
+        None => "not filed: no task was written for it".to_owned(),
+        Some(filing) => match filing? {
+            Filing::Filed(id) => format!("filed as draft #{id} at the end of the queue"),
+            Filing::Queued(id) => format!("already queued as #{id}"),
+            Filing::Unstated => {
+                "not filed: no one-line problem with its place, impact and options".to_owned()
+            }
+        },
     };
-    service.note(run, &format!("Out-of-scope finding deferred: {filed}"))?;
+    let named = named.trim().lines().next().unwrap_or_default();
+    service.note(run, &format!("Finding {filed}: {named}"))?;
     Ok(filed)
 }
 
@@ -505,31 +514,28 @@ fn record_assessment(
         None => assessment.summary.clone(),
     };
     let accepted = role == "validation" && !needs_work;
-    let mut minors = Vec::new();
     for finding in &assessment.findings {
-        if accepted && finding.severity == agent::Severity::Minor {
-            minors.push(finding.description.as_str());
-        }
         let severity = match finding.severity {
             agent::Severity::Critical => "Critical",
             agent::Severity::Minor => "Minor",
             agent::Severity::Deferred => "Deferred",
         };
         summary.push_str(&format!("\n{severity}: {}", finding.description));
-        // Only the final judge defers: its out-of-scope finding becomes a draft for the owner.
-        if role == "validation" && finding.severity == agent::Severity::Deferred {
-            let filed = defer(service, run, "final judge", &finding.description)?;
+        // Only the final judge files, and each finding is a draft of its own for the owner:
+        // an out-of-scope finding of any round, a minor one of the verdict that accepts.
+        let files = match finding.severity {
+            agent::Severity::Critical => false,
+            agent::Severity::Minor => accepted,
+            agent::Severity::Deferred => role == "validation",
+        };
+        if files {
+            let named = finding
+                .task
+                .as_ref()
+                .map_or(finding.description.as_str(), |task| task.title.as_str());
+            let filed = file(service, run, "final judge", finding.task.as_ref(), named)?;
             summary.push_str(&format!(" ({filed})"));
         }
-    }
-    // The minor findings of the accepting verdict go to the owner together, as one draft.
-    if !minors.is_empty() {
-        let filed = match service.file_minors(run, &minors)? {
-            Deferred::Filed(id) => format!("filed together as draft #{id} at the end of the queue"),
-            Deferred::Queued(id) => format!("already queued as #{id}"),
-        };
-        service.note(run, &format!("Minor findings {filed}"))?;
-        summary.push_str(&format!("\nMinor findings {filed}."));
     }
     // A worker can refer an unrelated repair failure or an impossible decline constraint.
     let not_caused = assessment.outcome == agent::NOT_CAUSED

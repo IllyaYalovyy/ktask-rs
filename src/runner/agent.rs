@@ -1,7 +1,7 @@
 use super::provider::{Access, Provider, Stream};
 use crate::{
     application::{
-        ModelConfig, Service,
+        FollowUp, ModelConfig, Service,
         categories::Category,
         execution::Run,
         lenses::Lens,
@@ -38,6 +38,9 @@ pub struct Assessment {
 pub struct Finding {
     pub severity: Severity,
     pub description: String,
+    /// The finding as a task of its own, when the final judge files it.
+    #[serde(default)]
+    pub task: Option<FollowUp>,
 }
 #[derive(Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -138,11 +141,16 @@ pub enum Judgment {
 }
 
 /// What a remediator turn returned: its decision, and the out-of-scope problems it met on
-/// the way, each to be filed once as a draft for the owner.
+/// the way, each to be filed once as its own draft for the owner.
 #[derive(Clone, Debug)]
 pub struct Remediation {
     pub judgment: Judgment,
-    pub deferred: Vec<String>,
+    pub deferred: Vec<FollowUp>,
+}
+
+/// The form of a finding that becomes a task: see `FollowUp`.
+fn follow_up_schema() -> Value {
+    json!({"type":"object","additionalProperties":false,"required":["title","where","impact","options"],"properties":{"title":{"type":"string"},"where":{"type":"string"},"impact":{"type":"string"},"options":{"type":"array","minItems":1,"items":{"type":"string"}}}})
 }
 
 pub(super) fn owner_question_schema() -> Value {
@@ -153,7 +161,7 @@ pub fn judge_schema() -> Value {
     let task = json!({"type":"object","additionalProperties":false,"required":["title","goal","criteria"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}}}});
     let model = json!({"type":"object","additionalProperties":false,"required":["provider","model","effort"],"properties":{"provider":{"type":"string"},"model":{"type":"string"},"effort":{"type":["string","null"]}}});
     let models = json!({"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["execution","review","validation","remediation"],"properties":{"execution":{"anyOf":[model,{"type":"null"}]},"review":{"anyOf":[model,{"type":"null"}]},"validation":{"anyOf":[model,{"type":"null"}]},"remediation":{"anyOf":[model,{"type":"null"}]}}}]});
-    json!({"type":"object","additionalProperties":false,"required":["judgment","deferred"],"properties":{"deferred":{"type":"array","items":{"type":"string"}},"judgment":{"anyOf":[
+    json!({"type":"object","additionalProperties":false,"required":["judgment","deferred"],"properties":{"deferred":{"type":"array","items":follow_up_schema()},"judgment":{"anyOf":[
         {"type":"object","additionalProperties":false,"required":["action","reason"],"properties":{"action":{"type":"string","enum":["accept"]},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","summary","reason"],"properties":{"action":{"type":"string","enum":["fixed"]},"summary":{"type":"string"},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","plan","reason"],"properties":{"action":{"type":"string","enum":["repair"]},"plan":{"type":"string"},"reason":{"type":"string"}}},
@@ -192,7 +200,7 @@ pub fn parse_remediation(text: &str) -> Result<Remediation> {
     struct Response {
         judgment: Judgment,
         #[serde(default)]
-        deferred: Vec<String>,
+        deferred: Vec<FollowUp>,
     }
     let response: Response = serde_json::from_str(text)
         .map_err(|e| Error::Conflict(format!("Invalid remediator judgment: {e}")))?;
@@ -234,7 +242,7 @@ pub fn parse_remediation(text: &str) -> Result<Remediation> {
     let deferred = response
         .deferred
         .into_iter()
-        .filter(|finding| !blank(finding))
+        .filter(|finding| !blank(&finding.title))
         .collect();
     Ok(Remediation { judgment, deferred })
 }
@@ -400,7 +408,7 @@ pub fn schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["outcome","summary","question","criteria","findings"],"properties":{
         "outcome":{"type":"string","enum":["complete","changes_requested","blocked","not_caused"]},
         "summary":{"type":"string"},"question":{"type":["string","null"]},
-        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"}}}},
+        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description","task"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"},"task":{"anyOf":[{"type":"null"},follow_up_schema()]}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
     }})
 }
@@ -624,11 +632,31 @@ mod tests {
         );
         let escalate = json!({"judgment":{"action":"escalate","model":{"provider":"codex","model":"any","effort":null},"reason":"Model"}});
         assert!(parse_judgment(&escalate.to_string()).is_err());
-        // Out-of-scope problems ride along with any decision; blank ones are dropped.
-        let accepted = json!({"judgment":{"action":"accept","reason":"Goal met"},"deferred":["A flaky test", "  "]});
+        // Out-of-scope problems ride along with any decision, each as a task of its own;
+        // one without a title is dropped.
+        let problem = |title: &str| json!({"title":title,"where":"tests/export.rs","impact":"A sound change fails its check.","options":["Wait for the export instead of sleeping."]});
+        let accepted = json!({"judgment":{"action":"accept","reason":"Goal met"},"deferred":[problem("The export timing test is flaky"), problem("  ")]});
         let reply = parse_remediation(&accepted.to_string()).unwrap();
         assert!(matches!(reply.judgment, Judgment::Accept { .. }));
-        assert_eq!(reply.deferred, ["A flaky test"]);
+        assert_eq!(reply.deferred.len(), 1);
+        assert_eq!(reply.deferred[0].title, "The export timing test is flaky");
+        assert_eq!(reply.deferred[0].location, "tests/export.rs");
+        let listed =
+            json!({"judgment":{"action":"accept","reason":"Goal met"},"deferred":["A flaky test"]});
+        assert!(parse_remediation(&listed.to_string()).is_err());
+        let finding = &super::schema()["properties"]["findings"]["items"];
+        assert_eq!(
+            finding["required"],
+            json!(["severity", "description", "task"])
+        );
+        assert_eq!(
+            finding["properties"]["task"]["anyOf"][1],
+            follow_up_schema()
+        );
+        assert_eq!(
+            judge_schema()["properties"]["deferred"]["items"],
+            follow_up_schema()
+        );
         let prompt = judge_prompt_for(
             &crate::application::categories::builtin::named("code").unwrap(),
             &crate::application::Definition {

@@ -205,6 +205,7 @@ mod tests {
                         agent::Severity::Deferred => agent::Severity::Deferred,
                     },
                     description: (*text).into(),
+                    task: None,
                 })
                 .collect(),
         }

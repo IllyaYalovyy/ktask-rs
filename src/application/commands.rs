@@ -78,31 +78,75 @@ pub(super) fn write_revision(
     Ok(())
 }
 
-/// What became of a finding the final judge deferred.
+/// What became of a finding that was to be filed as a task.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Deferred {
+pub enum Filing {
     /// Filed as this new draft.
     Filed(i64),
-    /// This open task already has the same title.
+    /// This open task already states the same problem.
     Queued(i64),
+    /// Not filed: it states no one-line problem with its place, impact and options.
+    Unstated,
 }
 
-/// A task title for a deferred finding: its first sentence, kept short.
-fn deferred_title(description: &str) -> String {
-    const LIMIT: usize = 100;
-    let line = description.trim().lines().next().unwrap_or_default().trim();
-    let sentence = line.split_once(". ").map_or(line, |(first, _)| first);
-    let sentence = sentence.trim_end_matches('.');
-    if sentence.chars().count() <= LIMIT {
-        return sentence.to_owned();
+/// One finding stated as a task of its own: the problem in one line, where it is, what
+/// leaving it costs and the ways to fix it.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct FollowUp {
+    pub title: String,
+    #[serde(rename = "where")]
+    pub location: String,
+    pub impact: String,
+    pub options: Vec<String>,
+}
+
+impl FollowUp {
+    /// The longest problem a title states.
+    pub const LINE: usize = 100;
+
+    /// The problem in one line, when the finding states one and says where it is, what it
+    /// costs and how to fix it. A finding that does not is not worth the owner's review.
+    fn line(&self) -> Option<&str> {
+        let line = self.title.trim().trim_end_matches('.');
+        let stated = !line.is_empty()
+            && !line.contains('\n')
+            && line.chars().count() <= Self::LINE
+            && !self.location.trim().is_empty()
+            && !self.impact.trim().is_empty()
+            && self.options().next().is_some();
+        stated.then_some(line)
     }
-    let cut: String = sentence.chars().take(LIMIT).collect();
-    // Break at a word, unless one long word (a test path, say) would leave almost nothing.
-    let cut = match cut.rsplit_once(' ') {
-        Some((head, _)) if head.chars().count() >= LIMIT / 2 => head,
-        _ => cut.as_str(),
-    };
-    format!("{cut}…")
+
+    fn options(&self) -> impl Iterator<Item = &str> {
+        self.options
+            .iter()
+            .map(|option| option.trim())
+            .filter(|option| !option.is_empty())
+    }
+
+    /// The task's description: where, impact and options, and nothing else.
+    fn goal(&self) -> String {
+        let options: String = self
+            .options()
+            .enumerate()
+            .map(|(index, option)| format!("\n{}. {option}", index + 1))
+            .collect();
+        format!(
+            "Where: {}\nImpact: {}\nOptions:{options}",
+            self.location.trim(),
+            self.impact.trim()
+        )
+    }
+}
+
+/// The problem a finding's title states, without the tag that names its source task.
+fn stated_problem(title: &str) -> &str {
+    title
+        .strip_prefix("[finding #")
+        .and_then(|rest| rest.split_once("] "))
+        .filter(|(task, _)| !task.is_empty() && task.bytes().all(|b| b.is_ascii_digit()))
+        .map_or(title, |(_, problem)| problem)
 }
 
 /// Appends a draft to the end of the queue as follow-up work of `origin` (task, attempt).
@@ -212,84 +256,41 @@ impl Service {
         })
     }
 
-    /// Files the minor findings of the verdict that accepted `run`'s task as one draft at the
-    /// end of the queue, for the owner to approve. A task is accepted once, so its draft is
-    /// filed once.
-    pub fn file_minors(&mut self, run: &execution::Run, findings: &[&str]) -> Result<Deferred> {
-        let list = findings
-            .iter()
-            .enumerate()
-            .map(|(index, finding)| format!("{}. {}", index + 1, finding.trim()))
-            .collect::<Vec<_>>()
-            .join("\n");
-        self.file_draft(
-            run,
-            deferred_title(&format!(
-                "Minor findings from task #{}: {}",
-                run.task, run.definition.title
-            )),
-            format!(
-                "The final judge accepted task #{} ({}) and recorded these minor findings. Each is real but too small to block that task.\n\n{list}",
-                run.task, run.definition.title
-            ),
-            "Each listed finding is fixed, or shown with evidence not to apply.",
-            "final judge",
-        )
-    }
-
-    /// Files a finding that `by` (the final judge or the remediator) deferred as a draft at
-    /// the end of the queue, for the owner to approve. An open task with the same title is
-    /// the same finding: it is named instead, so a finding raised in every round is filed once.
-    pub fn file_deferred(
+    /// Files one finding of `by` (the final judge or the remediator) as its own draft at the
+    /// end of the queue, for the owner to approve. Its title names the task it was found in
+    /// and states the problem; its description says where, the impact and the options. An
+    /// open task that states the same problem is the same finding: it is named instead, so a
+    /// finding raised in every round is filed once. A finding without a one-line problem is
+    /// not filed.
+    pub fn file_finding(
         &mut self,
         run: &execution::Run,
         by: &str,
-        description: &str,
-    ) -> Result<Deferred> {
-        self.file_draft(
-            run,
-            deferred_title(description),
-            format!(
-                "{}\n\nDeferred by the {by} while working on task #{} ({}): out of scope there.",
-                description.trim(),
-                run.task,
-                run.definition.title
-            ),
-            "The finding is resolved, or shown with evidence not to apply.",
-            by,
-        )
-    }
-
-    /// Appends a draft that follows from `run` to the end of the queue, unless an open task
-    /// already has its title.
-    fn file_draft(
-        &mut self,
-        run: &execution::Run,
-        title: String,
-        goal: String,
-        criterion: &str,
-        by: &str,
-    ) -> Result<Deferred> {
-        let existing: Option<i64> = self
+        finding: &FollowUp,
+    ) -> Result<Filing> {
+        let Some(problem) = finding.line() else {
+            return Ok(Filing::Unstated);
+        };
+        let open: Vec<(i64, String)> = self
             .db
             .connection()
-            .query_row(
-                "SELECT id FROM task_details WHERE project_id=?1 AND lifecycle IN ('new','ready','blocked')
-                 AND lower(title)=lower(?2) ORDER BY id LIMIT 1",
-                params![self.project_id, title],
-                |r| r.get(0),
-            )
-            .optional()?;
-        if let Some(id) = existing {
-            return Ok(Deferred::Queued(id));
+            .prepare(
+                "SELECT id, title FROM task_details WHERE project_id=?1
+                 AND lifecycle IN ('new','ready','blocked') ORDER BY id",
+            )?
+            .query_map(params![self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<rusqlite::Result<_>>()?;
+        let same = |title: &str| stated_problem(title).to_lowercase() == problem.to_lowercase();
+        if let Some((id, _)) = open.iter().find(|(_, title)| same(title)) {
+            return Ok(Filing::Queued(*id));
         }
         let definition = Definition {
-            title,
-            goal,
+            title: format!("[finding #{}] {problem}", run.task),
+            goal: finding.goal(),
             kind: run.definition.kind,
             category: run.definition.category.clone(),
             lenses: run.definition.lenses.clone(),
-            criteria: vec![criterion.into()],
+            criteria: vec!["The problem is fixed, or shown with evidence not to apply.".into()],
             models: self.defaults()?,
             attempt_limit: Some(3),
             timeout_ms: run.definition.timeout_ms,
@@ -308,7 +309,7 @@ impl Service {
             &format!("{by}, attempt #{}", run.attempt),
         )?;
         tx.commit()?;
-        Ok(Deferred::Filed(id))
+        Ok(Filing::Filed(id))
     }
 
     /// Automatic judge handoffs share one durable budget, including inserted prerequisites.
@@ -1013,24 +1014,60 @@ pub(super) fn lifecycle_event(
 }
 
 #[cfg(test)]
-mod title_tests {
-    use super::deferred_title;
+mod finding_tests {
+    use super::{FollowUp, stated_problem};
+
+    fn finding(title: &str) -> FollowUp {
+        FollowUp {
+            title: title.into(),
+            location: " src/export.rs, write_rows ".into(),
+            impact: "The last row is lost.".into(),
+            options: vec![" Write the row before closing. ".into(), "  ".into()],
+        }
+    }
 
     #[test]
-    fn a_title_is_the_first_sentence_cut_at_a_word_but_never_down_to_one_word() {
+    fn a_finding_is_a_task_only_with_a_one_line_problem_its_place_impact_and_an_option() {
+        let stated = finding(" Export drops the last row. ");
+        assert_eq!(stated.line(), Some("Export drops the last row"));
         assert_eq!(
-            deferred_title("Legacy export ignores the boundary. It predates this task."),
-            "Legacy export ignores the boundary"
+            stated.goal(),
+            "Where: src/export.rs, write_rows\nImpact: The last row is lost.\nOptions:\n1. Write the row before closing."
         );
-        let wordy = format!("Handle {} in the export", "every boundary case ".repeat(8));
-        let title = deferred_title(&wordy);
-        assert!(title.ends_with('…') && !title.ends_with(" …"), "{title}");
-        assert!(title.chars().count() <= 101, "{title}");
-        let path = "Re-enable `runner::protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_budget_in_any_provider` now";
-        let title = deferred_title(path);
-        assert!(
-            title.starts_with("Re-enable `runner::protocol_errors"),
-            "{title}"
+        assert_eq!(finding("  ").line(), None);
+        assert_eq!(finding("Export drops rows\nand more").line(), None);
+        let limit = "x".repeat(FollowUp::LINE);
+        assert_eq!(finding(&limit).line(), Some(limit.as_str()));
+        assert_eq!(finding(&format!("{limit}x")).line(), None);
+        for blank in [
+            FollowUp {
+                location: " ".into(),
+                ..finding("Export drops the last row")
+            },
+            FollowUp {
+                impact: String::new(),
+                ..finding("Export drops the last row")
+            },
+            FollowUp {
+                options: vec![" ".into()],
+                ..finding("Export drops the last row")
+            },
+        ] {
+            assert_eq!(blank.line(), None, "{blank:?}");
+        }
+    }
+
+    #[test]
+    fn the_same_problem_is_recognised_whatever_task_its_title_names() {
+        assert_eq!(
+            stated_problem("[finding #12] Export drops the last row"),
+            "Export drops the last row"
         );
+        assert_eq!(
+            stated_problem("Export drops the last row"),
+            "Export drops the last row"
+        );
+        assert_eq!(stated_problem("[finding #x] Export"), "[finding #x] Export");
+        assert_eq!(stated_problem("[finding #] Export"), "[finding #] Export");
     }
 }
