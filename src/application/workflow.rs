@@ -3,7 +3,7 @@
 use super::{
     delivery,
     execution::{ORPHANED_PAUSE, Run, legacy_orphan_report},
-    progress::{Decision, Phase},
+    progress::{Decision, Phase, Progress},
     *,
 };
 
@@ -168,15 +168,10 @@ pub(crate) struct Current {
     pub state: State,
 }
 
-pub(crate) struct Recheck<'a>(pub Phase, pub &'a str);
+struct Recheck<'a>(Stage, &'a str);
 impl Decision for Recheck<'_> {
     fn record(&self, tx: &Transaction<'_>, run: &Run) -> Result<()> {
-        record_recheck(
-            tx,
-            run,
-            Stage::phase(self.0).unwrap_or(Stage::Validate),
-            self.1,
-        )
+        record_recheck(tx, run, self.0, self.1)
     }
 }
 
@@ -190,6 +185,28 @@ pub(super) fn record_recheck(db: &Connection, run: &Run, from: Stage, reason: &s
 }
 
 impl Service {
+    pub(crate) fn recheck_workflow(
+        &mut self,
+        run: &Run,
+        progress: &Progress,
+        previous: Phase,
+        reason: &str,
+    ) -> Result<()> {
+        let from = match Stage::phase(previous) {
+            Some(stage) => stage,
+            None => {
+                // Complete leaves the phase unchanged during delivery and supervisor repair.
+                // Read the recorded stage before saving the transition to Check.
+                let mode = Delivery::of(&self.attempt_delivery(run)?.mode);
+                events(self.db.connection(), run.attempt, Some(mode))?
+                    .stages
+                    .last
+                    .unwrap_or(Stage::Validate)
+            }
+        };
+        self.save_decision(run, progress, &Recheck(from, reason))
+    }
+
     pub(crate) fn record_publish(&self, run: &Run) -> Result<()> {
         self.db.connection().execute(
             "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)

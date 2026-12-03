@@ -2042,6 +2042,15 @@ fn step_states(f: &Fixture, role: &str) -> Result<Vec<String>> {
         .query_map([role], |r| r.get::<_, String>(0))?
         .collect::<rusqlite::Result<_>>()?)
 }
+
+fn recheck_sources(f: &Fixture) -> Result<Vec<String>> {
+    Ok(f.db()?
+        .connection()
+        .prepare("SELECT workflow_key FROM events WHERE kind='workflow.recheck' ORDER BY id")?
+        .query_map([], |r| r.get::<_, String>(0))?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
 #[test]
 fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
     for mode in ["local", "direct", "pr"] {
@@ -2075,6 +2084,7 @@ fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
                 "{case}: {task}"
             );
             one_attempt(&f)?;
+            assert_eq!(recheck_sources(&f)?, ["commit"], "{case}");
             let checks = step_states(&f, "check")?;
             let reviews = step_states(&f, "review")?;
             let validations = step_states(&f, "validation")?;
@@ -2166,6 +2176,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
         "{task}"
     );
     one_attempt(&f)?;
+    assert_eq!(recheck_sources(&f)?, ["commit"]);
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, committed);
     assert_eq!(step_states(&f, "check")?, ["succeeded", "succeeded"]);
     assert_eq!(
@@ -2301,6 +2312,56 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     one_attempt(&f)
 }
 
+#[test]
+fn delivery_retry_rechecks_from_the_stage_that_changed_the_worktree() -> Result {
+    for (mode, source) in [("direct", "push"), ("pr", "pr")] {
+        let f = Fixture::new()?;
+        let bare = remote(&f)?;
+        f.ok(&["delivery", "--mode", mode])?;
+        let mutate_once = r#"if [ ! -f "$HOME/delivery-tree-changed" ]; then
+            touch "$HOME/delivery-tree-changed"
+            printf 'delivery edit\n' > delivery.txt
+            echo 'retry after editing the worktree' >&2
+            exit 1
+        fi"#;
+        if mode == "direct" {
+            let hooks = f.scratch.path().join("hooks");
+            fs::create_dir_all(&hooks)?;
+            support::write_executable(
+                &hooks.join("pre-push"),
+                format!("#!/bin/sh\n{mutate_once}\n"),
+            )?;
+            f.git(&["config", "core.hooksPath", hooks.to_str().unwrap()])?;
+        } else {
+            mock_pr_destination(&f, "origin")?;
+            gh(&f, false)?;
+            let gh = f.scratch.path().join("bin/gh");
+            let script = fs::read_to_string(&gh)?;
+            support::write_executable(
+                &gh,
+                script.replace("pr\\ create*) ", &format!("pr\\ create*)\n{mutate_once}\n")),
+            )?;
+        }
+        f.add("Verify worktree changes before retrying delivery")?;
+        f.ok(&["run", "--one"])?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded", "{mode}");
+        assert_eq!(recheck_sources(&f)?, [source], "{mode}");
+        assert_eq!(
+            step_states(&f, "check")?,
+            ["succeeded", "succeeded"],
+            "{mode}"
+        );
+        assert_eq!(f.git(&["show", "HEAD:delivery.txt"])?, "delivery edit\n");
+        let branch = f.git(&["branch", "--show-current"])?;
+        assert_eq!(
+            remote_ref(&bare, &format!("refs/heads/{}", branch.trim()))?,
+            Some(f.git(&["rev-parse", "HEAD"])?.trim().into()),
+        );
+        one_attempt(&f)?;
+    }
+    Ok(())
+}
+
 fn delivery_repair_fixture(f: &Fixture) -> Result<PathBuf> {
     let bare = remote(f)?;
     fs::write(f.scratch.path().join("repair-delivery-fixture"), "")?;
@@ -2421,6 +2482,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         );
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         let failed = format!("{failed}{}", failed_row.as_deref().unwrap());
+        let recheck = "↶ Repair → Verify · Worktree changed since verification";
         for (cols, rows) in [(70, 22), (120, 35)] {
             for mouse in [false, true] {
                 let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
@@ -2455,6 +2517,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
                 };
                 let retry = path.lines().rfind(|line| line.contains(&passed)).unwrap();
                 assert!(!retry.contains("time unknown"), "{path}");
+                assert!(path.contains(recheck), "{path}");
                 support::record(&format!("{stage} RETRIED PATH"), mouse, &path);
                 t.send("\x1b")?;
                 t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
@@ -2501,6 +2564,16 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     )?;
     assert_eq!(recorded, ("succeeded".into(), true));
     drop(db);
+    assert_eq!(recheck_sources(&f)?, ["repair"]);
+    for (cols, rows) in [(70, 22), (120, 35)] {
+        let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
+        t.screen("rail shows verification after supervisor repair", |s| {
+            s.contains("▶ Verify")
+                && s.contains("↶ Repair → Verify · Worktree changed since verification")
+        })?;
+        t.send("q")?;
+        t.finish()?;
+    }
     supervisor.0.kill()?;
     supervisor.0.wait()?;
     support::eventually("orphan repair check guardian reaped", || {
@@ -2523,6 +2596,7 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
         remote_ref(&bare, "refs/heads/main")?,
         Some(f.git(&["rev-parse", "HEAD"])?.trim().into())
     );
+    assert_eq!(recheck_sources(&f)?, ["repair"]);
     one_attempt(&f)
 }
 

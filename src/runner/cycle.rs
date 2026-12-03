@@ -439,11 +439,7 @@ fn refresh_verified_proof(
     progress.evidence = format!("{}\n{change}", progress.context);
     progress.verified_tree.clear();
     service.note(run, &change)?;
-    service.save_decision(
-        run,
-        progress,
-        &crate::application::workflow::Recheck(previous, &change),
-    )
+    service.recheck_workflow(run, progress, previous, &change)
 }
 
 /// What the reviewers examine: the attempt's change from its baseline to the verified tree.

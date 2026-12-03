@@ -132,7 +132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↶ Commit → Repair · The checked release manifest is missing         │
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
-│↶ Validate → Verify · Worktree changed since verification ·         │
+│↶ Repair → Verify · Worktree changed since verification · expected  │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -145,9 +145,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↶ Commit → Repair · The checked release manifest is missing         │
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
-│↶ Validate → Verify · Worktree changed since verification ·         │
-│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
-│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│↶ Repair → Verify · Worktree changed since verification · expected  │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree        │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A        │
 │release-manifest · rerunning checks, review and validation; repair  │
 │count retained                                                      │
 │✓ Verify · passed · <t> · build · executed                          │
@@ -179,7 +179,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │↶ Commit → Repair · The checked release manifest is missing                 │                    │
 │                    │× Repair · interrupted · <t>                                                │ntains verified     │
 │                    │✓ Repair · passed · <t>                                                     │                    │
-│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │w tokens + 2 call(s)│
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │w tokens + 2 call(s)│
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
 │                    │release-manifest · rerunning checks, review and validation; repair count    │                    │
@@ -345,9 +345,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↶ Push → Repair · The checked release manifest is missing           │
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
-│↶ Validate → Verify · Worktree changed since verification ·         │
-│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
-│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│↶ Repair → Verify · Worktree changed since verification · expected  │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree        │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A        │
 │release-manifest · rerunning checks, review and validation; repair  │
 │count retained                                                      │
 │✓ Verify · passed · <t> · build · executed                          │
@@ -380,7 +380,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │↶ Push → Repair · The checked release manifest is missing                   │ntains verified     │
 │                    │× Repair · interrupted · <t>                                                │                    │
 │                    │✓ Repair · passed · <t>                                                     │w tokens + 2 call(s)│
-│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │                    │
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
 │                    │release-manifest · rerunning checks, review and validation; repair count    │cution / none       │
@@ -544,9 +544,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Attempt workflow ──────────────────────────────────────────────────╮
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
-│↶ Validate → Verify · Worktree changed since verification ·         │
-│expected tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed    │
-│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A   │
+│↶ Repair → Verify · Worktree changed since verification · expected  │
+│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree        │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A        │
 │release-manifest · rerunning checks, review and validation; repair  │
 │count retained                                                      │
 │✓ Verify · passed · <t> · build · executed                          │
@@ -580,7 +580,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │↶ PR → Repair · The checked release manifest is missing                     │ntains verified     │
 │                    │× Repair · interrupted · <t>                                                │                    │
 │                    │✓ Repair · passed · <t>                                                     │w tokens + 2 call(s)│
-│                    │↶ Validate → Verify · Worktree changed since verification · expected tree   │                    │
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
 │                    │release-manifest · rerunning checks, review and validation; repair count    │cution / none       │
