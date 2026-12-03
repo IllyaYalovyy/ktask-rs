@@ -121,7 +121,7 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
             let report = match report {
                 Ok(report) => report,
                 Err(_) => {
-                    press(&mut t, mouse, "Check +", ".")?;
+                    press(&mut t, mouse, "Transcript +", ".")?;
                     t.screen("report text", |s| s.contains("hello from the new screen"))?
                 }
             };

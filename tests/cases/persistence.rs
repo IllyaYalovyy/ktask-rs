@@ -2020,7 +2020,7 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     assert_ne!(first_body, second_body);
     let first_restored = restore_transcript(&mut t, &first_body, |t| t.send(","))?;
     crate::support::record("FIRST TRANSCRIPT POSITION RESTORED", true, &first_restored);
-    let second_restored = restore_transcript(&mut t, &second_body, |t| t.click("Check +"))?;
+    let second_restored = restore_transcript(&mut t, &second_body, |t| t.click("Transcript +"))?;
     crate::support::record(
         "SECOND TRANSCRIPT POSITION RESTORED",
         true,
@@ -2053,11 +2053,11 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     t.screen("keyboard previous artifact", |s| {
         s.contains("FIRST ATTEMPT CHECK TRANSCRIPT")
     })?;
-    restore_transcript(&mut t, &second_body, |t| t.click("Check +"))?;
-    t.click("Check +")?;
+    restore_transcript(&mut t, &second_body, |t| t.click("Transcript +"))?;
+    t.click("Transcript +")?;
     let pruned = t.screen("pruned transcript marker", |s| s.contains("PRUNED:"))?;
     crate::support::record("PRUNED EVIDENCE", true, &pruned);
-    t.click("Check +")?;
+    t.click("Transcript +")?;
     let missing = t.screen("missing transcript marker", |s| s.contains("MISSING:"))?;
     crate::support::record("MISSING EVIDENCE", true, &missing);
     switch_away_and_back(&mut t)?;
@@ -2089,7 +2089,7 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     })?;
     key(&mut history, ".", "SECOND CHECK TRANSCRIPT")?;
     let history_deep = key(&mut history, ">>>", "Chunk 4 / ")?;
-    assert!(history_deep.contains("</> page") && history_deep.contains(",/. check"));
+    assert!(history_deep.contains("</> page") && history_deep.contains(",/. transcript"));
     let history_scrolled = scroll_transcript(&mut history, &history_deep, 8, true)?;
     crate::support::record(
         "HISTORY TRANSCRIPT MOUSE SCROLL EIGHT ROWS",
@@ -7211,6 +7211,104 @@ fn history_keeps_earlier_pushes_and_labels_unchanged_verified_revisions() -> Res
                     mouse,
                     &details,
                 );
+                close_details(&mut t, on_history)?;
+            }
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn history_attributes_an_advanced_base_to_the_remote_after_delivery_resumes() -> Result {
+    use ktask_rs_mk3::application::{configuration::DeliveryConfig, delivery::Stage};
+
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let mut writer = service(root)?;
+    let original = "1".repeat(40);
+    let advanced = "2".repeat(40);
+    let mut tasks = Vec::new();
+    for (mode, title, branch) in [
+        ("direct", "Direct without edits", None),
+        ("pr", "PR without edits", Some("ktask/project")),
+    ] {
+        let task = writer.create(&[runnable(title)], None, true)?[0];
+        let version = target(&mut writer, task)?;
+        let run = writer.begin_run(version, mode, &original, false)?;
+        let config = DeliveryConfig {
+            mode: mode.into(),
+            ..DeliveryConfig::default()
+        };
+        writer.ensure_attempt_delivery(
+            &run,
+            &config,
+            branch,
+            "https://github.com/owner/repo.git",
+        )?;
+        writer.finish_delivery_prepare(&run, &original)?;
+        writer.delivery_stage(&run, Stage::Checkpointed, Some(&original), None)?;
+        assert!(writer.begin_delivery_integration(&run, &advanced)?);
+        writer.finish_run(&run, "paused", None, "Paused during integration", None)?;
+        drop(writer);
+
+        writer = service(root)?;
+        let version = target(&mut writer, task)?;
+        let resumed = writer.begin_run(version, "resume", &advanced, false)?;
+        assert_eq!(resumed.attempt, run.attempt);
+        assert_eq!(
+            writer.attempt_base(task)?.as_deref(),
+            Some(original.as_str())
+        );
+        assert_eq!(
+            writer.attempt_delivery(&resumed)?.fetched_base.as_deref(),
+            Some(advanced.as_str())
+        );
+        writer.delivery_stage(&resumed, Stage::Pushed, Some(&advanced), None)?;
+        Database::open_in(&root.join("state/ktask-dev"))?
+            .connection()
+            .execute(
+                "UPDATE attempt_delivery SET pushed_head=?2 WHERE attempt_id=?1",
+                rusqlite::params![resumed.attempt, advanced],
+            )?;
+        writer.finish_run(
+            &resumed,
+            "succeeded",
+            None,
+            "Verified without edits after remote advance",
+            Some(&advanced),
+        )?;
+        tasks.push((task, title));
+    }
+    drop(writer);
+
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("started", |s| s.contains("3 History"))?;
+            tab(&mut t, mouse, "3 History")?;
+            t.screen("history", on_history)?;
+            for (index, &(task, title)) in tasks.iter().rev().enumerate() {
+                if index > 0 {
+                    if mouse {
+                        t.click(title)?;
+                    } else {
+                        t.send("j")?;
+                    }
+                    t.screen("delivery selected", |s| s.contains(&format!("› #{task} ")))?;
+                }
+                if mouse {
+                    t.click_action("Enter Details")?;
+                } else {
+                    t.send("\r")?;
+                }
+                let verified = format!("Verified revision: {advanced}");
+                let details = t.screen(title, |s| s.contains(&verified))?;
+                assert!(
+                    details.contains("No new commit") && !details.contains("Commit:"),
+                    "{details}"
+                );
+                support::record(title, mouse, &details);
                 close_details(&mut t, on_history)?;
             }
             quit(&mut t)?;

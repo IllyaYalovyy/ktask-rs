@@ -6,7 +6,7 @@ use crate::{
         settings::{PreferenceValues, Report, SettingsFile, compare},
     },
     backend::{Backend, Column, EvidenceAt},
-    dialog::{Dialog, DialogKind, Field},
+    dialog::{Dialog, DialogKind, Field, InspectBody},
     forms, mock,
     presentation::{
         Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, duration, money,
@@ -1135,7 +1135,7 @@ impl Backend for DemoWorkspace {
         self.simulate(screen)
     }
 
-    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String {
+    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> InspectBody {
         let DialogKind::Inspect {
             id,
             attempt,
@@ -1144,10 +1144,10 @@ impl Backend for DemoWorkspace {
             ..
         } = dialog.kind
         else {
-            return String::new();
+            return InspectBody::default();
         };
         let Some(task) = screen.task(id) else {
-            return String::new();
+            return InspectBody::default();
         };
         let selected = task.attempts.get(attempt);
         let section = EvidenceSection::from_index(section);
@@ -1171,7 +1171,8 @@ impl Backend for DemoWorkspace {
                 task.definition().goal,
                 task.definition().check,
                 task.definition().summary()
-            );
+            )
+            .into();
         }
         if matches!(
             section,
@@ -1180,7 +1181,7 @@ impl Backend for DemoWorkspace {
                 | EvidenceSection::Reviews
                 | EvidenceSection::Failures
         ) {
-            return evidence_body(task, attempt, section, step);
+            return evidence_body(task, attempt, section, step).into();
         }
         let body = format!(
             "#{} {}\n{} · {}\n\nGoal: {}\nAcceptance check: {}\nTotal cost: {} (simulated)\nAnswer: {}\n\nAttempt {} / {}\n{}\n{}",
@@ -1221,6 +1222,7 @@ impl Backend for DemoWorkspace {
             task.definition().summary(),
             task.resolution_reason
         )
+        .into()
     }
 
     fn step_count(&self, screen: &Screen, at: EvidenceAt, reviews: bool) -> Result<usize, String> {

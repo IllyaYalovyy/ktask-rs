@@ -1,0 +1,58 @@
+@@ RECONCILED DIRECT PUSH · 70x22 · keyboard+mouse
+ project
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Keep credit for the delivered commit                             │
+│Outcome: Verified AI success                                        │
+│Delivery: origin/main                                               │
+│Remote:                                                             │
+│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
+│000/remote.git                                                      │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Push confirmed                                                      │
+│Last attempt #1: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; published                  │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main             │
+│                                                                    │
+│#1 v5 · Done · ai                                                   │
+│Keep credit for the delivered commit                                │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] │
+│[Copy]                                                              │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RECONCILED DIRECT PUSH · 120x34 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
+ No current task   | │#1 Keep credit for the delivered commit                                     │
+ Session: Run one · c│Outcome: Verified AI success                                                │ter 0 repair rounds;…
+ History · 1 shown / │Delivery: origin/main                                                       │
+[f Filter: All] [/ Se│Remote:                                                                     │
+╭ History · 1 / 1 · F│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/remo│────────────────────╮
+│› #1   Done     Keep│te.git                                                                      │delivered commit    │
+│                    │Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │cess · AI · finished│
+│                    │Push confirmed                                                              │                    │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; published                                     │txt containing      │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main                     │                    │
+│                    │                                                                            │                    │
+│                    │#1 v5 · Done · ai                                                           │ntains verified     │
+│                    │Keep credit for the delivered commit                                        │                    │
+│                    │Actions: Copy to queue                                                      │w tokens            │
+│                    │Current Revision 1 · Keep credit for the delivered commit                   │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t> · waited <t>│
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C│                                                                            │ Stats] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

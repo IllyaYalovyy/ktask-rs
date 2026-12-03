@@ -1078,7 +1078,10 @@ pub(super) fn publish(
             }
         }
     }
-    service.delivery_stage(run, Stage::Checkpointed, None, Some(&base))?;
+    // A push or fast-forward merge can put our checkpoint on the remote before a retry.
+    // Keep the prior base so the task's checkpoint is still credited to the task.
+    let fetched_base = (base != head).then_some(base.as_str());
+    service.delivery_stage(run, Stage::Checkpointed, None, fetched_base)?;
     let current = ctx.workspace.head()?;
     if current != head {
         return Err(Error::Conflict(

@@ -8422,6 +8422,12 @@ esac
         "UPDATE attempt_delivery SET stage='checkpointed' WHERE attempt_id=(SELECT max(id) FROM attempts)",
         [],
     )?;
+    let pr_views = || -> Result<usize> {
+        Ok(fs::read_to_string(f.scratch.path().join("gh-calls"))?
+            .lines()
+            .filter(|line| line.starts_with("pr view "))
+            .count())
+    };
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
             let db = f.db()?;
@@ -8436,6 +8442,18 @@ esac
                     && s.contains("https://github.com/owner/repo/pull/1")
             })?;
             support::record("OLDER PR RECEIPT", mouse, &unknown);
+            let before = pr_views()?;
+            press(&mut terminal, mouse, "Summary", "s")?;
+            let summary = terminal.screen("PR check is absent in Summary", |s| {
+                s.contains("Recorded steps")
+            })?;
+            assert!(!summary.contains("[Check PR]") && !summary.contains("u check PR"));
+            terminal.send("u")?;
+            press(&mut terminal, mouse, "Overview", "h")?;
+            terminal.screen("PR check returns in Overview", |s| {
+                s.contains("[Check PR]") && s.contains("u check PR")
+            })?;
+            assert_eq!(pr_views()?, before);
             fs::write(&state, "wrong")?;
             press(&mut terminal, mouse, "Check PR", "u")?;
             terminal.screen("unrelated PR response ignored", |s| {
@@ -8477,6 +8495,7 @@ esac
                     && s.contains("Run gh auth login")
                     && s.contains("PR status: Merged (last observed ")
             })?;
+            assert!(!offline.contains("command conflict:"), "{offline}");
             support::record("PR MERGED OFFLINE", mouse, &offline);
             terminal.send("\x1b")?;
             terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
@@ -8489,6 +8508,7 @@ esac
             terminal.screen("PR details before delayed check", |s| {
                 s.contains("[Check PR]")
             })?;
+            let before = pr_views()?;
             press(&mut terminal, mouse, "Check PR", "u")?;
             terminal.screen("PR check started", |s| s.contains("Checking PR status…"))?;
             press(&mut terminal, mouse, "Close", "\x1b")?;
@@ -8504,15 +8524,32 @@ esac
                 "{reopened}"
             );
             support::record("PR CHECK PENDING AFTER REOPEN", mouse, &reopened);
+            terminal.send("u")?;
             press(&mut terminal, mouse, "Close", "\x1b")?;
             terminal.screen("closed before PR response", |s| {
                 !s.contains("Task details / attempts")
             })?;
             fs::write(&release, "")?;
             let failed = terminal.screen("closed overview reports PR failure", |s| {
-                s.contains("PR check failed")
+                s.contains("PR check failed: gh pr view exited with code 2: Run gh auth login")
             })?;
             support::record("PR FAILURE WITH DETAILS CLOSED", mouse, &failed);
+            assert_eq!(pr_views()?, before + 1);
+            fs::remove_file(&release)?;
+            fs::write(&state, "hold-MERGED")?;
+            press(&mut terminal, mouse, "Enter Details", "\r")?;
+            terminal.screen("PR check can be retried", |s| s.contains("[Check PR]"))?;
+            press(&mut terminal, mouse, "Check PR", "u")?;
+            terminal.screen("PR retry started", |s| s.contains("Checking PR status…"))?;
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("closed before PR retry response", |s| {
+                !s.contains("Task details / attempts")
+            })?;
+            fs::write(&release, "")?;
+            terminal.screen("retry succeeds after closing Details", |s| {
+                !s.contains("Task details / attempts") && s.contains("PR status checked")
+            })?;
+            assert_eq!(pr_views()?, before + 2);
             fs::remove_file(release)?;
             terminal.send("q")?;
             terminal.finish()?;

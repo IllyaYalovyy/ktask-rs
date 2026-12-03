@@ -109,7 +109,7 @@ impl Service {
                 "SELECT coalesce(CASE WHEN a.state='succeeded' THEN a.head_commit END,
                        CASE WHEN d.stage IN (?3,?4,?5,?6,?7)
                             THEN d.checkpoint_head END, d.pushed_head),
-                    coalesce(a.state='succeeded' AND a.head_commit=a.base_commit,0),
+                    coalesce(a.state='succeeded' AND a.head_commit IN (a.base_commit,d.fetched_base),0),
                     d.mode,d.remote,d.destination_url,d.base_branch,d.branch,
                     coalesce(d.pushed_head,CASE WHEN d.mode=?8 AND d.stage=?6
                                               THEN d.checkpoint_head END),

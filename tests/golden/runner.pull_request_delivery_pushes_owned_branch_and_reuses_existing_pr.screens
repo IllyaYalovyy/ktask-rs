@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │#2 v3 · Done · ai                                                   │
 │←/→ section · u check PR · PgUp/PgDn · Esc close                    │
-│command conflict: gh pr view exited with code 2: Run gh auth login  │
+│gh pr view exited with code 2: Run gh auth login                    │
 │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR]     │
 │[Down] [Close] [Copy]                                               │
 │                                                                    │
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
-#2 PR check failed: command conflict: gh pr view exited with code 2: …
+#2 PR check failed: gh pr view exited with code 2: Run gh auth login
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER PR RECEIPT · 120x34 · keyboard+mouse
  project
@@ -386,7 +386,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
 │                    │Task usage: 210 new tokens                                                  │                    │
 │                    │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                    │
-│                    │command conflict: gh pr view exited with code 2: Run gh auth login          │                    │
+│                    │gh pr view exited with code 2: Run gh auth login                            │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
@@ -460,5 +460,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
-#2 PR check failed: command conflict: gh pr view exited with code 2: Run gh auth login
+#2 PR check failed: gh pr view exited with code 2: Run gh auth login
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

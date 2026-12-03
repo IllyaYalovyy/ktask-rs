@@ -454,11 +454,28 @@ pub struct TaskSettings {
     initial_category: Option<(String, String)>,
 }
 
+#[derive(Default)]
+pub(crate) struct InspectBody {
+    pub text: String,
+    pub has_recorded_pr: bool,
+}
+
+impl From<String> for InspectBody {
+    fn from(text: String) -> Self {
+        Self {
+            text,
+            has_recorded_pr: false,
+        }
+    }
+}
+
 pub struct Dialog {
     pub expected: Option<crate::application::VersionedTask>,
     pub kind: DialogKind,
     pub title: String,
     pub body: String,
+    /// Whether the receipt shown in the History Overview includes a PR URL.
+    pub(crate) has_recorded_pr: bool,
     pub fields: Vec<Field>,
     pub focus: usize,
     pub error: String,
@@ -478,6 +495,7 @@ impl Dialog {
             kind,
             title: title.into(),
             body: body.into(),
+            has_recorded_pr: false,
             fields,
             focus: 0,
             error: String::new(),
@@ -488,6 +506,11 @@ impl Dialog {
             field_limit: None,
             task_settings: None,
         }
+    }
+
+    pub(crate) fn set_inspect_body(&mut self, body: InspectBody) {
+        self.body = body.text;
+        self.has_recorded_pr = body.has_recorded_pr;
     }
 
     pub fn task_settings(&mut self, body: String, fields: Vec<Field>) {

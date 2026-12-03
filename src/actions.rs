@@ -12,6 +12,16 @@ use crate::{
 };
 
 impl App {
+    pub(crate) fn history_pr_offered(&self, dialog: &Dialog) -> bool {
+        self.view == View::History
+            && matches!(
+                dialog.kind,
+                DialogKind::Inspect { section, .. } if section == EvidenceSection::Overview.index()
+            )
+            && dialog.has_recorded_pr
+            && self.backend.history_pr_checking().is_none()
+    }
+
     pub fn enabled(&self, action: Action) -> bool {
         if action == Action::Run
             && self
@@ -377,13 +387,10 @@ impl App {
             Action::FindEvidence => self.find_evidence(),
             Action::RefreshEvidence => self.refresh_evidence(),
             Action::CheckHistoryPr => {
-                if self.view == View::History
-                    && let Some(Dialog {
-                        kind: DialogKind::Inspect { id, section, .. },
-                        ..
-                    }) = &self.dialog
-                    && *section == EvidenceSection::Overview.index()
-                    && self.backend.history_pr_available(*id)
+                if self
+                    .dialog
+                    .as_ref()
+                    .is_some_and(|dialog| self.history_pr_offered(dialog))
                 {
                     self.backend.act(&mut self.screen, action);
                 }
@@ -590,7 +597,7 @@ impl App {
                 .find_label(state.section)
                 .map_or_else(Vec::new, |label| vec![Field::text(label, &position.query)]),
         );
-        dialog.body = self.backend.inspect_body(&self.screen, &dialog);
+        dialog.set_inspect_body(self.backend.inspect_body(&self.screen, &dialog));
         dialog.scroll = position.scroll;
         self.dialog = Some(dialog);
     }
@@ -607,7 +614,7 @@ impl App {
             _ => return,
         };
         if let Some(dialog) = &mut self.dialog {
-            dialog.body = body;
+            dialog.set_inspect_body(body);
         }
     }
 

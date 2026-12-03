@@ -4,7 +4,7 @@
 use crate::{
     app::{Action, EvidenceSection, Screen},
     application::{EvidenceCursor, EvidenceSearch},
-    dialog::Dialog,
+    dialog::{Dialog, InspectBody},
     presentation::{self as model, Task, attempt_time},
 };
 
@@ -51,16 +51,13 @@ pub(crate) trait Backend {
     // Task details: the body of an Inspect dialog and the evidence it pages through. The
     // defaults describe a workspace without stored evidence pages.
 
-    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String;
+    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> InspectBody;
     fn has_history_evidence(
         &self,
         screen: &Screen,
         at: EvidenceAt,
         section: EvidenceSection,
     ) -> bool;
-    fn history_pr_available(&self, _task: usize) -> bool {
-        false
-    }
     fn history_pr_checking(&self) -> Option<usize> {
         None
     }

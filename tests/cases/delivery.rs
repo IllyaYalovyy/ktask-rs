@@ -1588,6 +1588,71 @@ fn peer_commit(f: &Fixture, branch: &str, filename: &str) -> Result {
     Ok(())
 }
 #[test]
+fn history_credits_a_direct_push_that_landed_before_acknowledgement() -> Result {
+    let f = Fixture::new()?;
+    let bare = remote(&f)?;
+    let base = f.git_in(&bare, &["rev-parse", "main"])?.trim().to_owned();
+    f.ok(&["delivery", "--mode", "direct"])?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        r#"#!/bin/sh
+case " $* " in
+ *" push "*) if [ ! -f "$HOME/push-done" ]; then
+   /usr/bin/git "$@" || exit $?
+   touch "$HOME/push-done"
+   sleep 30
+   exit 0
+ fi;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    f.add("Keep credit for the delivered commit")?;
+    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    support::eventually("direct push landed before acknowledgement", || {
+        Ok(f.scratch.path().join("push-done").exists().then_some(()))
+    })?;
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
+    let head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
+    assert_ne!(head, base);
+    assert_eq!(f.git_in(&bare, &["rev-parse", "main"])?.trim(), head);
+    let receipt = || -> Result<(String, Option<String>, Option<String>)> {
+        Ok(f.db()?.connection().query_row(
+            "SELECT fetched_base,pending_head,pushed_head FROM attempt_delivery",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )?)
+    };
+    assert_eq!(receipt()?, (base.clone(), Some(head.clone()), None));
+
+    f.ok(&["run", "--one"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    one_attempt(&f)?;
+    let commit = format!("Commit: {head}");
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = open_delivery_history(&f, cols, rows, mouse)?;
+            let details = t.screen("reconciled direct push receipt", |s| {
+                s.contains("Task details / attempts") && s.contains("Push confirmed")
+            })?;
+            assert!(
+                details.contains(&commit) && !details.contains("No new commit"),
+                "{details}"
+            );
+            support::record("RECONCILED DIRECT PUSH", mouse, &details);
+            press(&mut t, mouse, "Close", "\x1b")?;
+            t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    assert_eq!(receipt()?, (base, None, Some(head)));
+    Ok(())
+}
+
+#[test]
 fn successful_pr_push_interrupted_before_ack_reconciles_before_new_remote_base() -> Result {
     let f = pr_fixture()?;
     support::write_executable(

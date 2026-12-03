@@ -66,9 +66,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
 │                    │Find transcript                                                             │                    │
 │                    │▏                                                                           │                    │
-│                    │←/→ section · ,/. check · / find · PgUp/PgDn · Esc close                    │                    │
-│                    │[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   │                    │
-╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+│                    │←/→ section · ,/. transcript · / find · PgUp/PgDn · Esc close               │                    │
+│                    │[Overview] [Summary] [Reviews] [Results] [Output] [Transcript +] [Find]     │                    │
+╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │ Stats] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -116,9 +116,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││Revision 1 · Change a screen                                                ││
 ││Find transcript                                                             ││
 ││▏                                                                           ││
-││←/→ section · ,/. check · / find · PgUp/PgDn · Esc close                    ││
-││[Overview] [Summary] [Reviews] [Results] [Output] [Check +] [Find] [Down]   ││
-╰│[Close] [Copy]                                                              │╯
+││←/→ section · ,/. transcript · / find · PgUp/PgDn · Esc close               ││
+││[Overview] [Summary] [Reviews] [Results] [Output] [Transcript +] [Find]     ││
+╰│[Down] [Close] [Copy]                                                       │╯
 #│                                                                            │
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

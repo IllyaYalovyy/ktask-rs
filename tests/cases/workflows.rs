@@ -483,6 +483,7 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     })?;
     assert!(!form_help.contains("1 Current  2 Queue"));
     assert!(form_help.contains("h overview, u check PR"), "{form_help}");
+    assert!(form_help.contains(", / . transcript"), "{form_help}");
     crate::support::record("TASK FORM HELP", true, &form_help);
     click(&mut t, "Up", "1 Current  2 Queue")?;
     t.click("Close")?;

@@ -75,12 +75,7 @@ impl From<storage::Error> for Failure {
             storage::Error::Sql(_) => (1, "database"),
         };
         // The code already names a conflict; its message is the reason alone.
-        let message = match error {
-            storage::Error::Conflict(message) => message,
-            storage::Error::Breach(breach) => breach.reason,
-            storage::Error::Capacity(refusal) => refusal.reason,
-            other => other.to_string(),
-        };
+        let message = error.into_message();
         Self {
             status,
             code,

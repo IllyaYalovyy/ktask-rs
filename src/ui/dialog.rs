@@ -425,7 +425,7 @@ fn history_hint(controls: &[(&str, Action)]) -> String {
         keys.push("{/} chunk");
     }
     if offered(|action| matches!(action, Action::EvidenceArtifact(_))) {
-        keys.push(",/. check");
+        keys.push(",/. transcript");
     }
     if offered(|action| action == Action::FindEvidence) {
         keys.push("/ find");
@@ -461,8 +461,8 @@ fn inspect_controls(app: &App, dialog: &Dialog) -> Vec<(&'static str, Action)> {
             ("Refresh", Action::RefreshEvidence),
         ]),
         EvidenceSection::Transcripts => controls.extend([
-            ("Check -", Action::EvidenceArtifact(-1)),
-            ("Check +", Action::EvidenceArtifact(1)),
+            ("Transcript -", Action::EvidenceArtifact(-1)),
+            ("Transcript +", Action::EvidenceArtifact(1)),
             ("Older", Action::EvidencePage(1)),
             ("Newer", Action::EvidencePage(-1)),
             ("Find", Action::FindEvidence),
@@ -523,9 +523,7 @@ fn filter_history_controls(app: &App, dialog: &Dialog, controls: &mut Vec<(&str,
             index != section
                 && app.history_section_available(id, attempt, EvidenceSection::from_index(index))
         }
-        Action::CheckHistoryPr => {
-            current == EvidenceSection::Overview && backend.history_pr_available(id)
-        }
+        Action::CheckHistoryPr => app.history_pr_offered(dialog),
         Action::PreviousAttempt => at.is_some() && attempt > 0,
         Action::NextAttempt => task.is_some_and(|task| attempt + 1 < task.attempts.len()),
         Action::EvidencePage(-1) => page > 0,

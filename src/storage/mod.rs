@@ -32,6 +32,17 @@ pub enum Error {
     Capacity(Box<crate::resource::StorageRefusal>),
 }
 
+impl Error {
+    pub(crate) fn into_message(self) -> String {
+        match self {
+            Self::Conflict(message) => message,
+            Self::Breach(breach) => breach.reason,
+            Self::Capacity(refusal) => refusal.reason,
+            other => other.to_string(),
+        }
+    }
+}
+
 impl fmt::Display for Error {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {

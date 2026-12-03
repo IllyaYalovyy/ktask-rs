@@ -385,8 +385,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UNICODE CHECK CHUNK · 70x22 · mouse
@@ -408,8 +408,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRANSCRIPT ONLY SEARCH ACROSS UTF8 CHUNK · 70x22 · mouse
@@ -431,8 +431,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │éCHECK_END▏                                                         │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT DEEP POSITION · 70x22 · mouse
@@ -454,8 +454,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │éCHECK_END▏                                                         │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT KEYBOARD SCROLL SIX ROWS · 70x22 · mouse
@@ -477,8 +477,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │éCHECK_END▏                                                         │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT DEEP POSITION · 70x22 · mouse
@@ -500,8 +500,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT MOUSE SCROLL EIGHT ROWS · 70x22 · mouse
@@ -523,8 +523,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT POSITION RESTORED · 70x22 · mouse
@@ -546,8 +546,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │éCHECK_END▏                                                         │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT POSITION RESTORED · 70x22 · mouse
@@ -569,8 +569,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRANSCRIPT SCROLL AND ARTIFACT RESTORED AFTER ATTEMPT CHANGE · 70x22 · mouse
@@ -592,8 +592,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT TRANSCRIPT SCROLL AND ARTIFACT RESTORED AFTER REOPEN · 70x22 · mouse
@@ -615,8 +615,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PRUNED EVIDENCE · 70x22 · mouse
@@ -638,8 +638,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING EVIDENCE · 70x22 · mouse
@@ -661,8 +661,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EARLIER ATTEMPT RESTORED AFTER SCREEN SWITCH · 70x22 · mouse
@@ -684,8 +684,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
-│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer]   │
-│[Find] [Up] [Down] [Close] [Copy]                                   │
+│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] │
+│[Newer] [Find] [Up] [Down] [Close] [Copy]                           │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY BROWSER · 70x22 · keyboard
@@ -727,11 +727,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000012 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│←/→ section · [ ] attempt · </> page · ,/. check · / find ·         │
+│←/→ section · [ ] attempt · </> page · ,/. transcript · / find ·    │
 │PgUp/PgDn · Esc close                                               │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
-│[Next attempt] [Check -] [Check +] [Older] [Newer] [Find] [Up]      │
-│[Down] [Close] [Copy]                                               │
+│[Next attempt] [Transcript -] [Transcript +] [Older] [Newer] [Find] │
+│[Up] [Down] [Close] [Copy]                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER ATTEMPT ARTIFACT AND SCROLL RESTORED AFTER SCREEN SWITCH · 70x22 · mouse
@@ -750,10 +750,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │SECOND TRANSCRIPT LINE 000012 retained evidence                     │
 │Find transcript                                                     │
 │▏                                                                   │
-│←/→ section · [ ] attempt · </> page · ,/. check · / find ·         │
+│←/→ section · [ ] attempt · </> page · ,/. transcript · / find ·    │
 │PgUp/PgDn · Esc close                                               │
 │[Overview] [Summary] [Reviews] [Failures] [Results] [Output]        │
-│[Next attempt] [Check -] [Check +] [Older] [Newer] [Find] [Up]      │
-│[Down] [Close] [Copy]                                               │
+│[Next attempt] [Transcript -] [Transcript +] [Older] [Newer] [Find] │
+│[Up] [Down] [Close] [Copy]                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

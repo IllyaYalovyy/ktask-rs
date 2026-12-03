@@ -25,8 +25,8 @@
 │• Workflow ·│▏                                                                           │             │
 │  Why: comma│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │• Workflow ·│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-╰────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │─────────────╯
-#1 [r Retry] │[Up] [Down] [Close] [Copy]                                                  │dit] [F8 More]
+╰────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │─────────────╯
+#1 [r Retry] │[Find] [Up] [Down] [Close] [Copy]                                           │dit] [F8 More]
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
@@ -99,8 +99,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow · Implement│▏                                                                           │                       │
 │• Current task attempt│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
 │• #1 revision 2 saved │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
-╰──────────────────────│[Prev attempt] [Next attempt] [Check -] [Check +] [Older] [Newer] [Find]    │───────────────────────╯
-#1 [r Retry] [Enter Det│[Up] [Down] [Close] [Copy]                                                  │ Models] [F8 More]
+╰──────────────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │───────────────────────╯
+#1 [r Retry] [Enter Det│[Find] [Up] [Down] [Close] [Copy]                                           │ Models] [F8 More]
 Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse

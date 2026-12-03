@@ -12,7 +12,7 @@ use crate::{
         transfer,
     },
     backend::{Backend, EvidenceAt},
-    dialog::{Dialog, DialogKind, Field},
+    dialog::{Dialog, DialogKind, Field, InspectBody},
     forms, lens_ui,
     presentation::{self as model, ROLES, Status, Task},
     project_view::{
@@ -1157,7 +1157,7 @@ impl StoredWorkspace {
                 .service
                 .observe_history_pr(url, observation)
                 .map_err(|error| format!("Could not save PR status locally: {error}")),
-            Ok(Err(error)) => Err(error.to_string()),
+            Ok(Err(error)) => Err(error.into_message()),
             Err(_) => Err("PR check worker panicked".into()),
         };
         let Some(dialog) = screen.dialog.as_ref().filter(|dialog| {
@@ -1174,7 +1174,7 @@ impl StoredWorkspace {
         };
         let body = self.inspect_body(screen, dialog);
         if let Some(dialog) = &mut screen.dialog {
-            dialog.body = body;
+            dialog.set_inspect_body(body);
             match result {
                 Ok(()) => {
                     dialog.scroll = 0;
@@ -1500,7 +1500,7 @@ impl Backend for StoredWorkspace {
         self.pending_control.is_some() || self.pr_check.is_some()
     }
 
-    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> String {
+    fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> InspectBody {
         let DialogKind::Inspect {
             id,
             attempt,
@@ -1508,32 +1508,25 @@ impl Backend for StoredWorkspace {
             ..
         } = dialog.kind
         else {
-            return String::new();
+            return InspectBody::default();
         };
         let Some(task) = self.stored.get(&id) else {
-            return String::new();
+            return InspectBody::default();
         };
         if section == EvidenceSection::Overview.index() {
-            return project_view::history_details(
-                task,
-                attempt,
-                self.service.history_delivery(id as i64),
-            );
+            let delivery = self.service.history_delivery(id as i64);
+            let has_recorded_pr =
+                matches!(&delivery, Ok(Some(receipt)) if receipt.pr_url.is_some());
+            return InspectBody {
+                text: project_view::history_details(task, attempt, delivery),
+                has_recorded_pr,
+            };
         }
         match task.attempts.get(attempt) {
             Some(record) => self.inspect_attempt(screen, dialog, task, record),
             None => project_view::inspect_overview(task),
         }
-    }
-
-    fn history_pr_available(&self, task: usize) -> bool {
-        self.pr_check.is_none()
-            && self
-                .service
-                .history_delivery(task as i64)
-                .ok()
-                .flatten()
-                .is_some_and(|r| r.pr_url.is_some())
+        .into()
     }
 
     fn history_pr_checking(&self) -> Option<usize> {
