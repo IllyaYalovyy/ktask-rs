@@ -5,13 +5,12 @@ mod gate;
 #[allow(dead_code)]
 #[path = "../tests/support/golden.rs"]
 mod golden;
+#[path = "support/screen_check.rs"]
+mod screen_check;
 
+use screen_check::ScreenCheck;
 use serde_json::{Value, json};
-use std::{
-    env, fs, io,
-    path::{Path, PathBuf},
-    process::ExitCode,
-};
+use std::{env, ffi::OsString, fs, io, path::Path, process::ExitCode};
 
 const SCREENS: &str = "golden-screens";
 const SCREEN_REVIEW: &str = "Review instructions: The check verifies every recorded terminal screen against the approved golden set. Review only the new and changed frames in the changed-screens report, and verify that removed frames have a reason. When the suite declares no separate evidence, no frames changed.";
@@ -109,9 +108,13 @@ fn screen_record(check: &str, result: Option<Result<gate::Verification, String>>
     (record, status == "passed")
 }
 
-fn run() -> io::Result<bool> {
-    let check = env::var("KTASK_CHECK_NAME").map_err(io::Error::other)?;
-    let mut args = env::args_os().skip(1);
+fn run(
+    mut args: impl Iterator<Item = OsString>,
+    check: &str,
+    project: &Path,
+    screens: &ScreenCheck,
+    mut output: impl io::Write,
+) -> io::Result<bool> {
     let (Some(path), Some(recording), Some(status)) = (args.next(), args.next(), args.next())
     else {
         return Err(io::Error::other(
@@ -122,22 +125,29 @@ fn run() -> io::Result<bool> {
     let transcript = String::from_utf8_lossy(&bytes);
     let cargo_suites = suites(&transcript);
     let cargo_reported = !cargo_suites.is_empty();
-    let reports =
-        env::var_os("KTASK_ARTIFACT_DIR").map_or_else(|| PathBuf::from("target"), PathBuf::from);
-    let base = env::var("KTASK_BASE_COMMIT").unwrap_or_else(|_| "HEAD".into());
     let (screen, verified) = screen_record(
-        &check,
-        (status == "0")
-            .then(|| gate::check(Path::new("."), Path::new(&recording), &reports, &base)),
+        check,
+        (status == "0").then(|| screens.verify(project, Path::new(&recording))),
     );
-    for record in records(&check, cargo_suites, screen) {
-        println!("KTASK_CHECK_RESULT {record}");
+    for record in records(check, cargo_suites, screen) {
+        writeln!(output, "KTASK_CHECK_RESULT {record}")?;
     }
     Ok(verified && cargo_reported)
 }
 
 fn main() -> ExitCode {
-    match run() {
+    let result = env::var("KTASK_CHECK_NAME")
+        .map_err(io::Error::other)
+        .and_then(|check| {
+            run(
+                env::args_os().skip(1),
+                &check,
+                Path::new("."),
+                &ScreenCheck::from_env(),
+                io::stdout().lock(),
+            )
+        });
+    match result {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,
         Err(error) => {
@@ -150,6 +160,8 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ktask_rs_mk3::scratch::Scratch;
+    use std::process::Command;
 
     #[test]
     fn translates_cargo_suites_including_a_failure_and_an_incomplete_harness() {
@@ -201,5 +213,131 @@ test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
         assert_eq!(record["status"], "failed");
         assert_eq!(record["diagnostics"][1], "Screen differs");
         assert!(record.get("evidence").is_none());
+    }
+
+    #[test]
+    fn supervised_report_tracks_screen_changes_and_cargo_failures() {
+        let sandbox = Scratch::new(&env::temp_dir().join("ktask-screen-check-tests")).unwrap();
+        let project = sandbox.path();
+        let golden = project.join("tests/golden/ui.screens");
+        let recording = project.join("recorded screens");
+        let recorded = recording.join("ui.screens");
+        let reports = project.join("check artifacts");
+        let report = reports.join("changed-screens.txt");
+        let transcript = project.join("cargo transcript");
+        fs::create_dir_all(golden.parent().unwrap()).unwrap();
+        fs::create_dir(&recording).unwrap();
+
+        let git = |args: &[&str]| {
+            let name = "Illya Yalovyy";
+            let email = "1623643+IllyaYalovyy@users.noreply.github.com";
+            let output = Command::new("git")
+                .current_dir(project)
+                .env("GIT_AUTHOR_NAME", name)
+                .env("GIT_AUTHOR_EMAIL", email)
+                .env("GIT_COMMITTER_NAME", name)
+                .env("GIT_COMMITTER_EMAIL", email)
+                .args(args)
+                .output()
+                .unwrap();
+            assert!(
+                output.status.success(),
+                "{args:?}: {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        };
+        git(&["init", "-q"]);
+        for text in ["before", "after"] {
+            fs::write(&golden, format!("@@ opened · 80x24 · keyboard\n{text}\n")).unwrap();
+            git(&["add", "-f", "tests/golden/ui.screens"]);
+            git(&["commit", "-qm", text]);
+        }
+        fs::copy(&golden, &recorded).unwrap();
+
+        let harness = "     Running tests/tui.rs (target/debug/deps/tui)";
+        let success = format!("{harness}\ntest result: ok. 1 passed; 0 failed; 0 ignored;\n");
+        let failure = format!("{harness}\ntest result: FAILED. 0 passed; 1 failed; 0 ignored;\n");
+        let report_for = |base: &str, status: &str, cargo_output: &str| {
+            fs::write(&transcript, cargo_output).unwrap();
+            let args = [
+                transcript.as_os_str(),
+                recording.as_os_str(),
+                status.as_ref(),
+            ];
+            let mut output = Vec::new();
+            let passed = run(
+                args.into_iter().map(OsString::from),
+                "fixture check",
+                project,
+                &ScreenCheck {
+                    reports: reports.clone(),
+                    base: base.into(),
+                },
+                &mut output,
+            )
+            .unwrap();
+            let [cargo, screens, completion]: [Value; 3] = String::from_utf8(output)
+                .unwrap()
+                .lines()
+                .map(|line| {
+                    serde_json::from_str(line.strip_prefix("KTASK_CHECK_RESULT ").unwrap()).unwrap()
+                })
+                .collect::<Vec<_>>()
+                .try_into()
+                .unwrap();
+            assert_eq!(
+                completion,
+                json!({"version":1,"check":"fixture check",
+                "suites":["tests/tui.rs","golden-screens"]})
+            );
+            assert_eq!(cargo["name"], "tests/tui.rs");
+            assert_eq!(screens["name"], "golden-screens");
+            assert_eq!(screens["version"], 1);
+            assert_eq!(screens["check"], "fixture check");
+            assert_eq!(screens["diagnostics"][0], SCREEN_REVIEW);
+            (passed, cargo, screens)
+        };
+
+        let (passed, cargo, screens) = report_for("HEAD^", "0", &success);
+        assert!(passed);
+        assert_eq!(cargo["status"], "passed");
+        assert_eq!(screens["status"], "passed");
+        assert_eq!(screens["evidence"], "artifact:changed-screens.txt");
+        let changed = fs::read_to_string(&report).unwrap();
+        assert!(changed.contains("--- before\nbefore\n"), "{changed}");
+        assert!(changed.contains("+++ after\nafter\n"), "{changed}");
+
+        // A retry with no changes removes the earlier artifact.
+        let (passed, _, screens) = report_for("HEAD", "0", &success);
+        assert!(passed);
+        assert_eq!(screens["status"], "passed");
+        assert_eq!(screens["evidence"], "none");
+        assert!(!report.exists());
+
+        let (passed, cargo, screens) = report_for("HEAD^", "101", &failure);
+        assert!(!passed);
+        assert_eq!(cargo["status"], "failed");
+        assert_eq!(screens["status"], "incomplete");
+        assert!(screens.get("evidence").is_none());
+        assert!(
+            screens["diagnostics"][1]
+                .as_str()
+                .unwrap()
+                .contains("comparison did not run")
+        );
+        assert!(!report.exists());
+
+        fs::write(&recorded, "@@ opened · 80x24 · keyboard\ndifferent\n").unwrap();
+        let (passed, cargo, screens) = report_for("HEAD", "0", &success);
+        assert!(!passed);
+        assert_eq!(cargo["status"], "passed");
+        assert_eq!(screens["status"], "failed");
+        assert!(screens.get("evidence").is_none());
+        assert!(
+            screens["diagnostics"][1]
+                .as_str()
+                .unwrap()
+                .contains("differs from its golden")
+        );
     }
 }
