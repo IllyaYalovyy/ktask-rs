@@ -58,7 +58,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     let stop = process::stopped()?;
     reclaim_scratch(paths);
     let raising_storage = options.storage_resume.is_some();
-    require_changed_cause(service, paths, &workspace, &stop, raising_storage)?;
+    require_resume_ready(service, paths, &workspace, &stop, options)?;
     if raising_storage {
         if let ControlFlow::Break(halt) = reconcile_before_resume(service, &stop)? {
             return Ok(halt);
@@ -136,18 +136,20 @@ fn reclaim_scratch(paths: &Paths) {
     }
 }
 
-/// Resume of a paused attempt that would only repeat a resource pause is refused before a
-/// session starts. An edited task starts a new attempt, which is a change.
-fn require_changed_cause(
+/// Refuse an explicit Resume that needs an owner decision before replacing the paused session.
+fn require_resume_ready(
     service: &mut Service,
     paths: &Paths,
     workspace: &Workspace,
     stop: &AtomicBool,
-    raising_storage: bool,
+    options: &Options,
 ) -> Result<()> {
     let Some(task) = service.current_task()? else {
         return Ok(());
     };
+    if !options.continue_session && task.state() == State::Paused {
+        require_revision_adoption(&task)?;
+    }
     let Some(attempt) = task.attempts.last() else {
         return Ok(());
     };
@@ -163,7 +165,7 @@ fn require_changed_cause(
     }
     // Room is judged after the safe-point cleanup: reclaimed capacity resumes by itself.
     if matches!(pause.limit, PauseLimit::Storage(_)) {
-        if raising_storage {
+        if options.storage_resume.is_some() {
             // The storage transaction checks this claim against the candidate budgets.
             return Ok(());
         }
@@ -601,6 +603,7 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
     if state == State::NeedsApproval || notified && task.definition().lifecycle != "ready" {
         return Ok(Some(format!("Stopped: task #{} needs approval", task.id)));
     }
+    require_revision_adoption(task)?;
     require(
         service.current_can_launch(task.id)?,
         &format!(
@@ -610,6 +613,15 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
         ),
     )?;
     Ok(None)
+}
+
+fn require_revision_adoption(task: &Task) -> Result<()> {
+    match task.revision_adoption_blocker() {
+        Some(blocker) => Err(Error::Conflict(format!(
+            "{blocker}. Stop to decide it first."
+        ))),
+        None => Ok(()),
+    }
 }
 
 /// A task edited while paused or waiting for an answer continues in a new attempt that uses

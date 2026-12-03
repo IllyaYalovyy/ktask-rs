@@ -15111,52 +15111,17 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
             "Proposed for the next attempt",
         ])?;
 
-        let paused = f.ok(&["show", "1"])?;
-        assert_eq!(paused["selected_revision"], 1);
-        assert_eq!(paused["pending_revision"], 2);
-        for (args, refusal) in [
-            (
-                &["approve", "1"][..],
-                "Approve is not available for a paused task",
-            ),
-            (
-                &["reject", "1", "--reason", "Keep ready"][..],
-                "Reject is not available for a paused task",
-            ),
-        ] {
-            let result = f.process().args(args).output()?;
-            assert_eq!(result.status.code(), Some(4), "{result:?}");
-            assert!(String::from_utf8(result.stderr)?.contains(refusal));
-        }
-        assert_eq!(f.ok(&["show", "1"])?["version"], paused["version"]);
+        assert_paused_revision_decisions_refused(&f)?;
 
-        let show_readiness = |t: &mut Terminal, message: &str, step: &str| -> Result {
-            press(t, mouse, "u Readiness", "u")?;
-            let screen = t.screen(step, |s| {
-                support::dialog_text(s, "Execution readiness", None).contains(message)
-            })?;
-            assert!(!screen.contains("[v Approve]"), "{screen}");
-            assert!(!screen.contains("[n Reject]"), "{screen}");
-            assert!(screen.contains("[r Resume]"), "{screen}");
-            assert!(
-                !screen.contains("Resume continues the same attempt"),
-                "{screen}"
-            );
-            crate::support::record(step, mouse, &screen);
-            Ok(())
-        };
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         t.screen("paused current", |s| s.contains("Current #1 · Paused"))?;
-        show_readiness(
+        resume_from_paused_readiness(
             &mut t,
+            mouse,
+            "Can run · 0 blocker(s)",
             "Attempt continues on revision 1. Use s Stop to decide revision 2.",
             "PAUSED READINESS WITH A NEWER DRAFT",
         )?;
-        if mouse {
-            click_readiness_forward(&mut t)?;
-        } else {
-            t.send("r")?;
-        }
         f.dirty_worker()?;
         t.screen("resumed attempt offers Pause", |s| {
             s.contains("Current #1 · Running") && s.contains("[p Pause]")
@@ -15189,13 +15154,42 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         t.screen("new draft above the new ready revision", |s| {
             s.contains("Pending revision 4")
         })?;
-        show_readiness(
+        let before_resume = f.ok(&["show", "1"])?;
+        assert_eq!(before_resume["selected_revision"], 3);
+        assert_eq!(before_resume["pending_revision"], 4);
+        let paused_session = service.execution_session()?.unwrap();
+        assert_eq!(paused_session.state, "paused");
+        resume_from_paused_readiness(
             &mut t,
-            "Continuing ends the attempt on revision 1. Revision 3 is ready. Revision 4 then needs approval. Use s Stop to decide it first.",
+            mouse,
+            "Run blocked · 1 blocker(s)",
+            "Execution state: Revision 4 needs approval → s Stop to decide the draft",
             "PAUSED READINESS WITH A NEWER READY REVISION",
         )?;
-        press(&mut t, mouse, "Close", "\x1b")?;
-        t.screen("readiness closed", |s| !s.contains("╭ Execution readiness"))?;
+        let refusal = "Revision 4 needs approval. Stop to decide it first.";
+        let refused = t.screen("Resume refuses without interrupting the attempt", |s| {
+            s.contains("Current #1 · Paused")
+                && s.contains("Session: Queue · paused · s Stop to decide the draft")
+                && s.contains(refusal)
+        })?;
+        crate::support::record("RESUME BLOCKED BY THE NEWER DRAFT", mouse, &refused);
+
+        // A fresh CLI invocation must reach the same decision and leave the same attempt.
+        let retry = f.bounded_output(f.process().args(["run", "--one"]), "blocked Resume retry")?;
+        assert_eq!(retry.status.code(), Some(4), "{retry:?}");
+        assert!(String::from_utf8(retry.stderr)?.contains(refusal));
+        let after_resume = f.ok(&["show", "1"])?;
+        assert_eq!(after_resume["version"], before_resume["version"]);
+        assert_eq!(after_resume["state"], "paused");
+        let attempts = after_resume["attempts"].as_array().unwrap();
+        assert_eq!(attempts.len(), 1);
+        assert_eq!(attempts[0]["id"], run.attempt);
+        assert_eq!(attempts[0]["revision"], 1);
+        assert_eq!(attempts[0]["state"], "paused");
+        let session = service.execution_session()?.unwrap();
+        assert_eq!(session.generation, paused_session.generation);
+        assert_eq!(session.state, "paused");
+        assert_eq!(fs::read_to_string(f.root.join("partial.txt"))?, "partial");
 
         press(&mut t, mouse, "s Stop", "s")?;
         t.screen("stop confirmation", |s| {
@@ -15212,6 +15206,55 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         f.no_scratch()?;
     }
     Ok(())
+}
+
+fn assert_paused_revision_decisions_refused(f: &Fixture) -> Result {
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(paused["selected_revision"], 1);
+    assert_eq!(paused["pending_revision"], 2);
+    for (args, refusal) in [
+        (
+            &["approve", "1"][..],
+            "Approve is not available for a paused task",
+        ),
+        (
+            &["reject", "1", "--reason", "Keep ready"][..],
+            "Reject is not available for a paused task",
+        ),
+    ] {
+        let result = f.process().args(args).output()?;
+        assert_eq!(result.status.code(), Some(4), "{result:?}");
+        assert!(String::from_utf8(result.stderr)?.contains(refusal));
+    }
+    assert_eq!(f.ok(&["show", "1"])?["version"], paused["version"]);
+    Ok(())
+}
+
+fn resume_from_paused_readiness(
+    t: &mut Terminal,
+    mouse: bool,
+    heading: &str,
+    message: &str,
+    step: &str,
+) -> Result {
+    press(t, mouse, "u Readiness", "u")?;
+    let screen = t.screen(step, |s| {
+        let dialog = support::dialog_text(s, "Execution readiness", None);
+        dialog.contains(heading) && dialog.contains(message)
+    })?;
+    assert!(!screen.contains("[v Approve]"), "{screen}");
+    assert!(!screen.contains("[n Reject]"), "{screen}");
+    assert!(screen.contains("[r Resume]"), "{screen}");
+    assert!(
+        !screen.contains("Resume continues the same attempt"),
+        "{screen}"
+    );
+    crate::support::record(step, mouse, &screen);
+    if mouse {
+        click_readiness_forward(t)
+    } else {
+        t.send("r")
+    }
 }
 
 #[test]

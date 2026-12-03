@@ -33,7 +33,7 @@ pub(crate) struct Readiness {
     missing_check: bool,
     missing_models: bool,
     pub live: bool,
-    pub replaces_attempt: bool,
+    pub revision_adoption_blocked: bool,
 }
 
 impl Readiness {
@@ -77,6 +77,25 @@ impl Readiness {
                     .push(format!("BLOCK · {name}: {reason} → {action}"));
             }
         }
+    }
+
+    fn check_execution_state(&mut self, task: &Task) {
+        if let Some(blocker) = task.revision_adoption_blocker() {
+            self.revision_adoption_blocked = true;
+            self.check(
+                "Execution state",
+                Err(blocker),
+                "s Stop to decide the draft",
+            );
+            return;
+        }
+        let state = task.state();
+        let result = match state.forward() {
+            Some(TaskAction::Approve) => Err("Approve a revision before Run".into()),
+            Some(_) => Ok(()),
+            None => Err(state.refusal(TaskAction::Run)),
+        };
+        self.check("Execution state", result, "v Approve / w Answer / r Run");
     }
 }
 
@@ -262,15 +281,7 @@ pub(crate) fn inspect(
         Err(error) => return Readiness::refresh_error(&error.to_string()),
     }
     let root = service.project_root();
-    report.check(
-        "Execution state",
-        match state.forward() {
-            Some(TaskAction::Approve) => Err("Approve a revision before Run".into()),
-            Some(_) => Ok(()),
-            None => Err(state.refusal(TaskAction::Run)),
-        },
-        "v Approve / w Answer / r Run",
-    );
+    report.check_execution_state(task);
     report.check(
         "Project checks",
         if !definition.runs_checks() {
@@ -298,10 +309,9 @@ pub(crate) fn inspect(
         }
         (Some(ready), Some(draft)) => {
             let line = if let Some(attempt) = task.attempt_to_replace() {
-                report.replaces_attempt = true;
                 format!(
-                    "Continuing ends the attempt on revision {}. Revision {} is ready. Revision {} then needs approval. Use s Stop to decide it first.",
-                    attempt.revision, ready.number, draft.number
+                    "Attempt remains on revision {}. Revision {} is ready.",
+                    attempt.revision, ready.number
                 )
             } else {
                 let effective = task

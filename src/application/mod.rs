@@ -460,6 +460,13 @@ impl Task {
         })
     }
 
+    /// An open attempt masks the approval state that would take effect when it ends.
+    pub(crate) fn revision_adoption_blocker(&self) -> Option<String> {
+        self.attempt_to_replace()?;
+        self.pending_revision()
+            .map(|draft| format!("Revision {} needs approval", draft.number))
+    }
+
     pub(crate) fn pending_revision(&self) -> Option<&Revision> {
         self.pending_revisions().next()
     }

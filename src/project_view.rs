@@ -166,7 +166,7 @@ pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> D
         && session.state != "completed"
     {
         body.push_str(&format!("\n\nQueue: {}", session.state));
-        if session.state != "paused" || !report.replaces_attempt {
+        if session.state != "paused" || !report.revision_adoption_blocked {
             body.push_str(&format!(" · {}", session.reason));
         }
     }

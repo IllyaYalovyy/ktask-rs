@@ -278,6 +278,13 @@ fn queue_progress(app: &App, width: u16) -> String {
             "Supervisor absent; the next refresh pauses current, then r Resume"
         } else if session.reason.starts_with("Waiting for answer:") {
             "Awaiting answer to current task"
+        } else if session.state == "paused"
+            && app
+                .readiness
+                .as_ref()
+                .is_some_and(|r| r.revision_adoption_blocked)
+        {
+            "s Stop to decide the draft"
         } else {
             stop_error(&session.reason).unwrap_or(&session.reason)
         };
