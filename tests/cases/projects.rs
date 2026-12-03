@@ -2,7 +2,7 @@
 //! projects, starting outside a project, and `ktask projects`.
 use crate::support::{self, Result, Terminal};
 use ktask_rs_mk3::{
-    application::{Definition, Kind, Service, VersionedTask, overview},
+    application::{Definition, Kind, ModelConfig, Service, VersionedTask, overview},
     storage::Database,
 };
 use std::{
@@ -138,6 +138,83 @@ exec /usr/bin/git "$@"
     );
     t.send("q")?;
     t.finish()?;
+    Ok(())
+}
+
+#[test]
+fn projects_keeps_the_last_readiness_while_agent_network_is_rechecked() -> Result {
+    for (cols, rows) in [(70, 22), (110, 30)] {
+        for mouse in [false, true] {
+            let sandbox = support::sandbox()?;
+            let root = sandbox.path();
+            project(root, "alpha")?;
+            let mut beta = project(root, "beta")?;
+            support::empty_repository(&root.join("beta"))?;
+            beta.set_check("build", "true", 1000)?;
+            beta.set_agent_network(false)?;
+            let mut task = definition("Pending work");
+            task.models = std::array::from_fn(|_| {
+                Some(ModelConfig {
+                    provider: "claude".into(),
+                    model: "sonnet".into(),
+                    effort: None,
+                })
+            });
+            beta.create(&[task], None, true)?;
+            fs::create_dir(root.join("bin"))?;
+            for tool in ["claude", "bwrap"] {
+                support::write_executable(&root.join("bin").join(tool), "#!/bin/sh\nexit 0\n")?;
+            }
+            support::write_executable(
+                &root.join("bin/git"),
+                r#"#!/bin/sh
+case "$*" in
+  *'/beta config --get user.name')
+    if [ -f "$HOME/hold" ]; then
+      touch "$HOME/held"
+      until [ -f "$HOME/release" ]; do
+        kill -0 "$PPID" 2>/dev/null || exit 1
+        sleep 0.02
+      done
+    fi
+    ;;
+esac
+exec /usr/bin/git "$@"
+"#,
+            )?;
+
+            let mut t = Terminal::open_project(DEV, root, &root.join("alpha"), cols, rows)?;
+            t.screen("the initial inspection found that beta needs setup", |s| {
+                s.contains("Projects: 1 need you")
+            })?;
+            if mouse {
+                t.click("0 Projects")?;
+            } else {
+                t.send("0")?;
+            }
+            t.screen("beta needs setup in Projects", |s| {
+                row(s, "beta").contains("Writable")
+            })?;
+
+            fs::write(root.join("hold"), "")?;
+            beta.set_agent_network(true)?;
+            support::eventually("the replacement inspection is held in Git", || {
+                Ok(root.join("held").exists().then_some(()))
+            })?;
+            let held = t.screen(
+                "beta's last result and the header count stay visible",
+                |s| s.contains("Projects: 1 need you") && row(s, "beta").contains("Writable"),
+            );
+            fs::write(root.join("release"), "")?;
+            support::record("READINESS WHILE INSPECTION RUNS", mouse, &held?);
+            let ready = t.screen("beta is ready after the inspection finishes", |s| {
+                s.contains("Projects: 0 need you") && row(s, "beta").contains("Ready")
+            })?;
+            support::record("UPDATED READINESS", mouse, &ready);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     Ok(())
 }
 

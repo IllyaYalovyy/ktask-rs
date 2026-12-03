@@ -13,12 +13,26 @@ use std::{ffi::OsString, os::unix::ffi::OsStringExt, path::PathBuf};
 pub struct CurrentTask {
     pub id: i64,
     pub title: String,
-    pub(crate) version: i64,
-    pub(crate) has_enabled_check: bool,
+    pub(crate) readiness: ReadinessInputs,
     pub(crate) facts: TaskFacts,
     pub(crate) session_paused: bool,
     observer_enabled: bool,
     pub(crate) launch_capacity: bool,
+}
+
+/// Stored launch inspection inputs, projected together with the current task.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ReadinessInputs {
+    // The revision pins the model configuration and check policy. Model validation
+    // is structural, so it has no separate stored state.
+    task_version: i64,
+    has_enabled_check: bool,
+    agent_network: bool,
+    delivery_version: Option<i64>,
+    delivery_handoff: Option<i64>,
+    attempt_base: Option<String>,
+    replanned: bool,
+    requirements: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -159,8 +173,23 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                 (SELECT provider FROM attempt_steps WHERE attempt_id=t.latest_attempt_id AND provider IS NOT NULL
                   ORDER BY ordinal DESC LIMIT 1),
                 t.row_version,
-                EXISTS(SELECT 1 FROM project_checks WHERE project_id=t.project_id AND enabled=1)
-         FROM task_details t LEFT JOIN execution_sessions s ON s.project_id=t.project_id
+                EXISTS(SELECT 1 FROM project_checks WHERE project_id=t.project_id AND enabled=1),
+                p.agent_network,
+                (SELECT row_version FROM project_delivery WHERE project_id=t.project_id),
+                (SELECT max(CASE WHEN a.task_id=t.id THEN 1 ELSE 2 END)
+                   FROM attempts a JOIN attempt_delivery d ON d.attempt_id=a.id
+                   WHERE a.project_id=t.project_id AND d.handoff_target=t.id
+                     AND d.handoff_claimed_by IS NULL),
+                (SELECT base_commit FROM attempts WHERE id=t.latest_attempt_id),
+                EXISTS(SELECT 1 FROM attempt_progress
+                       WHERE attempt_id=t.latest_attempt_id AND phase='replanned'),
+                (SELECT json_group_array(json_array(q.id,q.kind,q.item,q.required_version,
+                            q.stage,q.reproduction,q.state,q.observed,q.requested_by_kind,
+                            q.attempt_id,q.necessity,a.state) ORDER BY q.id)
+                   FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
+                   WHERE q.task_id=t.id AND q.project_id=t.project_id)
+         FROM task_details t JOIN projects p ON p.id=t.project_id
+         LEFT JOIN execution_sessions s ON s.project_id=t.project_id
          WHERE t.id=?1",
     )?;
     let mut projects = Vec::new();
@@ -181,8 +210,16 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                     Ok(CurrentTask {
                         id,
                         title: row.get::<_, Option<String>>(0)?.unwrap_or_default(),
-                        version: row.get(13)?,
-                        has_enabled_check: row.get(14)?,
+                        readiness: ReadinessInputs {
+                            task_version: row.get(13)?,
+                            has_enabled_check: row.get(14)?,
+                            agent_network: row.get(15)?,
+                            delivery_version: row.get(16)?,
+                            delivery_handoff: row.get(17)?,
+                            attempt_base: row.get(18)?,
+                            replanned: row.get(19)?,
+                            requirements: row.get(20)?,
+                        },
                         facts: TaskFacts {
                             kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
                             phase: State::of(&status, wait),

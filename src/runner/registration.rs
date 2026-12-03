@@ -114,13 +114,15 @@ impl ListedProject {
     }
 }
 
-/// Projects and CLI use the same liveness and read-only launch inspection as Current.
+/// The CLI listing runs the read-only launch inspection inline.
 pub(crate) fn listed(paths: &Paths, db: &crate::storage::Database) -> Result<Vec<ListedProject>> {
     listed_with(paths, db, |project, current| {
         pending_readiness(paths, project.id, &project.name, current.id).unwrap_or_default()
     })
 }
 
+/// Projects and CLI use the same liveness and read-only launch inspection as Current.
+/// Projects supplies readiness from its background cache.
 pub(crate) fn listed_with(
     paths: &Paths,
     db: &crate::storage::Database,
