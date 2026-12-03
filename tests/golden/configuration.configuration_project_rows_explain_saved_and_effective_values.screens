@@ -190,8 +190,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Validation model: unconfigured [unset]                            │
-│  Remediation model: unconfigured [unset]                           │
 │  Operator model: unconfigured [unset]                              │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 0 user · 2 built-in   │
@@ -199,13 +197,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Build cache                                                         │
 │printf '%s' keep build cache keep build cache keep build cache keep │
 │build cache keep build cache keep build cache keep build cache keep │
-│build cache keep build cache keep build cache keep build cache      │
-│cache-command-tail                                                  │
+│build cache keep build cache keep build cache keep build cache keep │
+│build cache keep build cache keep build cache keep build cache keep │
+│build cache keep build cache keep build cache keep build cache keep │
+│build cache keep build cache keep build cache keep build cache keep…│
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved project lens concurrency; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Report and fix limits · 70x22 · keyboard
+@@ Report and fix limits · 70x22 · keyboard+mouse
  run-000000   Projects: 0 need you · 0 running
  0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
  No current task   |   Queue 0 · History 0
@@ -213,14 +213,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Validation model: unconfigured [unset]                            │
-│  Remediation model: unconfigured [unset]                           │
 │  Operator model: unconfigured [unset]                              │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 0 user · 2 built-in   │
 │  Build cache: printf '%s' keep build cache keep build cache keep b…│
 │› Report and fix limits: Report 0.50 min · fix 1.50 min             │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 200000 entries [built-in]                        │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
 │Report and fix limits                                               │
 │Report 0.50 min · fix 1.50 min                                      │
 │                                                                    │
@@ -247,29 +247,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │claude/profile-review / high [profile Preset]                       │
 │                                                                    │
 │The profile supplies this value. The form edits the user fallback.  │
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Saved project lens concurrency; only tasks defined afterwards use it
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Report and fix limits · 70x22 · mouse
- run-000000   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · This project ─────────────────────────────────────────────╮
-│  Remediation model: unconfigured [unset]                           │
-│  Operator model: unconfigured [unset]                              │
-│  Work categories: 1 project override · 0 user · 2 built-in         │
-│  Review lens overrides: 1 project override · 0 user · 2 built-in   │
-│  Build cache: printf '%s' keep build cache keep build cache keep b…│
-│› Report and fix limits: Report 0.50 min · fix 1.50 min             │
-│  scratch_bytes: 4294967296 bytes [built-in]                        │
-│  scratch_entries: 200000 entries [built-in]                        │
-│Report and fix limits                                               │
-│Report 0.50 min · fix 1.50 min                                      │
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved project lens concurrency; only tasks defined afterwards use it

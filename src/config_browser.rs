@@ -101,11 +101,15 @@ impl Browser {
     }
 }
 
+fn unavailable(error: impl std::fmt::Display) -> String {
+    format!("Unavailable · {error}")
+}
+
 fn describe<T, E: std::fmt::Display>(
     value: std::result::Result<T, E>,
     format: impl FnOnce(T) -> String,
 ) -> String {
-    value.map_or_else(|error| format!("Unavailable · {error}"), format)
+    value.map_or_else(unavailable, format)
 }
 
 fn enabled(on: bool) -> String {
@@ -124,7 +128,7 @@ fn approval(value: PlannerApproval) -> String {
 fn models(values: Result<Vec<Effective>>, action: Action) -> Vec<Setting> {
     let (values, error) = match values {
         Ok(values) => (values, String::new()),
-        Err(error) => (Vec::new(), format!("Unavailable · {error}")),
+        Err(error) => (Vec::new(), unavailable(error)),
     };
     crate::application::configuration::MODEL_ROLES
         .iter()
@@ -341,9 +345,7 @@ impl StoredWorkspace {
         let service = &self.service;
         let defaults = service.user_defaults();
         let value = |format: fn(&crate::application::user_defaults::UserDefaults) -> String| {
-            defaults
-                .as_ref()
-                .map_or_else(|error| format!("Unavailable · {error}"), format)
+            describe(defaults.as_ref(), format)
         };
         let mut rows = vec![
             Setting::new(
@@ -424,23 +426,20 @@ fn limit_settings(scope: LimitScope, limits: Vec<(Limit, Result<LimitSetting>)>)
             let setting = match setting {
                 Ok(setting) => setting,
                 Err(error) => {
-                    return Setting::new(limit.name(), format!("Unavailable · {error}"), action);
+                    return Setting::new(limit.name(), unavailable(error), action);
                 }
             };
             let effective = effective_limit(&setting, scope);
             let value = limit.show(effective.value);
             let ceiling = limit.show(effective.ceiling);
             let source = limit_source(effective.source);
-            let ceiling_override = if limit.env_ceiling().is_some() {
-                " [environment]"
-            } else {
-                ""
-            };
+            let env_ceiling = limit.env_ceiling().is_some();
+            let ceiling_override = if env_ceiling { " [environment]" } else { "" };
             let mut row = Setting::new(limit.name(), format!("{value} [{source}]"), action);
             row.detail = Some(format!(
                 "Value: {value} [{source}] · Ceiling: {ceiling}{ceiling_override}"
             ));
-            if limit.env_ceiling().is_some() && effective.source != "env" {
+            if env_ceiling && effective.source != "env" {
                 row.value.push_str(" · ceiling from environment");
             }
             if scope == LimitScope::Project {

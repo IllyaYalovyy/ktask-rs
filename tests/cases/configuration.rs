@@ -1781,9 +1781,10 @@ fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
             models[2] = claude("profile-review");
             saved.create_profile("Preset", &models)?;
             saved.set_default_profile(Some("Preset"))?;
+            let repetitions = if cols == 70 { 32 } else { 11 };
             let cache = format!(
                 "printf '%s' {} cache-command-tail",
-                "keep build cache ".repeat(11)
+                "keep build cache ".repeat(repetitions)
             );
             db.connection().execute(
                 "UPDATE projects SET cache_maintenance_command=?1 WHERE id=?2",
@@ -1859,14 +1860,30 @@ fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
                 other.lens("concurrency")?.unwrap().lens.scope,
                 Scope::BuiltIn
             );
-            for (name, text) in [
-                ("Build cache", "cache-command-tail"),
-                ("Report and fix limits", "Report 0.50 min · fix 1.50 min"),
-            ] {
-                let selected = select_setting(&mut t, mouse, name)?;
-                assert!(selected.contains(text), "{selected}");
-                support::record(name, mouse, &selected);
+            let cache = select_setting(&mut t, mouse, "Build cache")?;
+            if cols == 70 {
+                let last_detail_line = cache
+                    .lines()
+                    .skip_while(|line| !line.starts_with("│Build cache "))
+                    .skip(1)
+                    .take_while(|line| line.starts_with('│'))
+                    .last();
+                assert!(
+                    last_detail_line
+                        .is_some_and(|line| line.trim_end_matches('│').trim_end().ends_with('…'))
+                        && !cache.contains("cache-command-tail"),
+                    "{cache}"
+                );
+            } else {
+                assert!(cache.contains("cache-command-tail"), "{cache}");
             }
+            support::record("Build cache", mouse, &cache);
+            let limits = select_setting(&mut t, mouse, "Report and fix limits")?;
+            assert!(
+                limits.contains("Report 0.50 min · fix 1.50 min"),
+                "{limits}"
+            );
+            support::record("Report and fix limits", mouse, &limits);
 
             activate(&mut t, mouse, "\x1b[C", "Defaults for new projects")?;
             t.screen("new project defaults scope", |s| {
