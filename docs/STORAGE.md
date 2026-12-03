@@ -157,8 +157,10 @@ without another AI turn or a provisional baseline repair charge. Stop leaves the
 unverified for the next Run and retains its necessity decision.
 CLI `show` exposes `waiting_ms` on each attempt and `provider_elapsed_ms` on each role usage
 record. Open wait and provider intervals advance on fresh reads; completed intervals stay fixed.
-Recovery caps an open interval at the attempt's recorded finish time. Current Task refreshes
-live timing, while an open details or statistics dialog shows the snapshot taken when opened.
+An open wait interval ends at the attempt's recorded finish time if the attempt has ended.
+A provider call interrupted by orphan settlement contributes no elapsed time because its end
+is unknown. Current Task refreshes live timing, while an open details or statistics dialog
+shows the snapshot taken when opened.
 A rate limit waits until the provider's named reset time plus one minute; without one it backs
 off 1, 2, 4, then every 8 minutes. Limits never fail the task. Provider transport errors before
 the next completed turn count as the same outage; a completed turn resets the streak.
@@ -599,7 +601,7 @@ The most managed scratch any one worker of an attempt used, as its guardian meas
 
 ### attempt_steps
 
-Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require finish time. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
+Ordered phases inside an attempt. A completed assessment requesting fixes has state changes_requested; its provider call succeeded. Unmet criterion evidence uses needs_work, not a failed task. AI phases record session/provider/model and optional effort; tool checks record command context. Terminal steps require a finish time except when orphan settlement interrupts a step after the supervisor dies. The two composite parent keys enforce exact revision/project references in criterion_results and model_calls; attempt_id/ordinal enforces phase order.
 
 Check counts come from complete project-owned reports in [the reporting contract](REPORTING.md). An exit-only check or a report without complete counts stores NULL for all three counts. Historical tallies remain visible. Within a project, reuse requires the verified Git tree, command, working directory, and report requirement to match. A versioned report also requires the same check identity. The latest completed run for the source, command and directory must have passed, exited zero, recorded a protocol-aware result, and have its transcript retained. A reused check step copies the report, counts and exit code and records the original run in `reused_from_step_id`. Review and validation see the current report and counts and the protocol-aware counts from the checkpoint matching the attempt's base commit. Drops, increases in skipped tests, or missing counts after a counted checkpoint are advisories.
 
@@ -635,7 +637,7 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `failed_count` | INTEGER | yes | Nonnegative failed test count, stored with passed and ignored counts. |
 | `ignored_count` | INTEGER | yes | Nonnegative ignored test count, stored with passed and failed counts. |
 | `started_at_ms` | INTEGER | no | Start time. |
-| `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
+| `finished_at_ms` | INTEGER | yes | Finish time. NULL while running or when orphan settlement interrupts the step after the supervisor dies and the end time is unknown. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
 | `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
 | `discussion_context` | TEXT | yes | An executor step has offered or received guidance previously delivered in another session of the same attempt. The original delivery receipts stay with their steps. |
@@ -880,7 +882,7 @@ Append-only command/runner audit and activity feed. Task and attempt are optiona
 | `kind` | TEXT | no | Namespaced event type, e.g. task.override. |
 | `level` | TEXT | no | info, warning, error. |
 | `message` | TEXT | no | Nonblank readable event detail. |
-| `workflow_key` | TEXT | yes | Stable phase for a workflow progress event, source stage for a recheck, or the maintenance command recorded before execution by `cache_maintenance.started`. Worktree verification stays pending for the task until `cache_maintenance.checked` records that the worktree is clean. |
+| `workflow_key` | TEXT | yes | Stable phase for a workflow progress event, source stage for a recheck, or the maintenance command recorded before execution by `cache_maintenance.started`. Orphan settlement records `orphaned` on `attempt.paused` and `attempt.waiting` events. Worktree verification stays pending for the task until `cache_maintenance.checked` records that the worktree is clean. |
 
 - PK `(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
@@ -1506,7 +1508,7 @@ One finished specialist review of one source state in one repair round: the lens
 
 ### model_calls
 
-Billable provider requests, including project planning before a task exists. Input is always UNCACHED input; cache-read and cache-write are disjoint buckets. Running calls have no finish/error; failed/interrupted calls require both.
+Billable provider requests, including project planning before a task exists. Input is always UNCACHED input; cache-read and cache-write are disjoint buckets. Running calls have no finish time or error. Failed and interrupted calls require an error. They also require a finish time except when orphan settlement interrupts a call linked to an attempt step after the supervisor dies. In that case the end time is unknown and the finish time is NULL.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -1523,7 +1525,7 @@ Billable provider requests, including project planning before a task exists. Inp
 | `request_key` | TEXT | no | Unique idempotency/correlation key. |
 | `state` | TEXT | no | running, succeeded, failed, interrupted. |
 | `started_at_ms` | INTEGER | no | Start time. |
-| `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
+| `finished_at_ms` | INTEGER | yes | Finish time. NULL while running or when orphan settlement interrupts the call after the supervisor dies and the end time is unknown. |
 | `input_tokens` | INTEGER | yes | Uncached input tokens for every provider; NULL means unreported. |
 | `cache_read_tokens` | INTEGER | yes | Tokens read from cache, disjoint from uncached input and cache writes. |
 | `cache_write_tokens` | INTEGER | yes | Tokens written to cache, disjoint from uncached input and cache reads. |
