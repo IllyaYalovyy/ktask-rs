@@ -1836,6 +1836,7 @@ Registered checkout. Names and canonical native root paths are independently uni
 | `check_before_task` | INTEGER | no | 1 (default) runs the project checks on a task's clean starting commit before its first agent turn; a red start enters bounded automatic repair with the original task goal. 0 skips that run. |
 | `agent_network` | INTEGER | no | 1 (default) enables network for writable agent turns. |
 | `cache_maintenance_command` | TEXT | yes | Owner-selected shell command for this checkout. NULL (default) disables maintenance. Moving the registration to another folder clears the command. |
+| `cache_maintenance_timeout_ms` | INTEGER | no | Positive per-project maintenance timeout in milliseconds. Defaults to 10000. The runner caps it at the task's remaining active time. Disabling maintenance or moving the project preserves the saved timeout. |
 | `cache_maintenance_version` | INTEGER | no | Nonnegative version for guarding concurrent edits. Defaults to 0 and advances on edits and folder moves. |
 | `initial_continuation` | TEXT | no | Earlier run preference. Retained for V1 reconciliation and ignored. |
 | `initial_planner_approval` | TEXT | no | Planner approval (automatic or review_required) the project started with; applies until it saves its own preferences. |

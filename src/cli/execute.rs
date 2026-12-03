@@ -1237,12 +1237,17 @@ pub(super) fn cache_maintenance(
         "The project moved; select its registered folder again",
     )?;
     let saved = if let Some(action) = action {
-        let (command, version) = match action {
+        let (command, timeout_ms, version) = match action {
             CacheAction::Set {
                 command,
+                timeout_ms,
                 if_version,
-            } => (Some(command.as_str()), *if_version),
-            CacheAction::Disable { if_version } => (None, *if_version),
+            } => (
+                command.as_deref().or(current.command.as_deref()),
+                timeout_ms.unwrap_or(current.timeout_ms),
+                *if_version,
+            ),
+            CacheAction::Disable { if_version } => (None, current.timeout_ms, *if_version),
         };
         if version.is_some_and(|version| version != current.version) {
             return Err(crate::storage::Error::Conflict(
@@ -1250,7 +1255,7 @@ pub(super) fn cache_maintenance(
             )
             .into());
         }
-        service.save_cache_maintenance(paths, &current, command)?
+        service.save_cache_maintenance(paths, &current, command, timeout_ms)?
     } else {
         current
     };
@@ -1260,16 +1265,18 @@ pub(super) fn cache_maintenance(
         .map_or_else(|| "Off".into(), |command| format!("Command: {command}"));
     Ok(Reply {
         text: format!(
-            "Build cache maintenance for {} ({}) · v{}\n{}\n",
+            "Build cache maintenance for {} ({}) · v{}\n{}\nTimeout: {} ms\n",
             output::safe(&saved.project),
             output::safe(&saved.root.display().to_string()),
             saved.version,
             setting,
+            saved.timeout_ms,
         ),
         data: json!({"maintenance": {
             "project": saved.project,
             "root": saved.root.to_string_lossy(),
             "command": saved.command,
+            "timeout_ms": saved.timeout_ms,
             "version": saved.version,
         }}),
     })

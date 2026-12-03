@@ -31,6 +31,7 @@ CREATE TABLE projects (
     agent_network INTEGER NOT NULL DEFAULT 1 CHECK (agent_network IN (0, 1)),
     -- An explicit local opt-in for a project-owned shell command. NULL leaves caches alone.
     cache_maintenance_command TEXT CHECK (length(trim(cache_maintenance_command)) > 0),
+    cache_maintenance_timeout_ms INTEGER NOT NULL DEFAULT 10000 CHECK (cache_maintenance_timeout_ms > 0),
     cache_maintenance_version INTEGER NOT NULL DEFAULT 0 CHECK (cache_maintenance_version >= 0),
     -- Retained for V1 reconciliation; ignored by execution.
     initial_continuation TEXT NOT NULL DEFAULT 'queue' CHECK (initial_continuation IN ('single', 'queue')),

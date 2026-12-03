@@ -374,12 +374,61 @@ fn v1_registers_no_maintenance_authorization_for_existing_projects() -> Result {
         let db = Database::open_in(scratch.path())?;
         assert_eq!(
             db.connection().query_row(
-                "SELECT name, transcript_recovery_cursor, cache_maintenance_command, cache_maintenance_version FROM projects",
+                "SELECT name, transcript_recovery_cursor, cache_maintenance_command,
+                        cache_maintenance_version, cache_maintenance_timeout_ms FROM projects",
                 [],
-                |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?,
-                         r.get::<_, Option<String>>(2)?, r.get::<_, i64>(3)?)),
+                |r| Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, i64>(1)?,
+                    r.get::<_, Option<String>>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, i64>(4)?
+                )),
             )?,
-            ("kept".into(), 17, None, 0),
+            ("kept".into(), 17, None, 0, 10_000),
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn v1_adds_cache_timeout_to_existing_opt_in_across_reopens() -> Result {
+    let scratch = sandbox()?;
+    let prior = ALL[0]
+        .sql
+        .lines()
+        .filter(|line| {
+            !line
+                .trim_start()
+                .starts_with("cache_maintenance_timeout_ms")
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let mut db = Connection::open(scratch.path().join("ktask.sqlite3"))?;
+    apply(
+        &mut db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: Box::leak(prior.into_boxed_str()),
+        }],
+    )?;
+    db.execute(
+        "INSERT INTO projects(name, root_path, created_at_ms, cache_maintenance_command, cache_maintenance_version)
+         VALUES ('kept', x'2f776f726b', 1, 'make sweep', 7)",
+        [],
+    )?;
+    drop(db);
+
+    for _ in 0..2 {
+        let db = Database::open_in(scratch.path())?;
+        assert_eq!(
+            db.connection().query_row(
+                "SELECT cache_maintenance_command, cache_maintenance_version, cache_maintenance_timeout_ms
+                 FROM projects WHERE name = 'kept'",
+                [],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?, r.get::<_, i64>(2)?)),
+            )?,
+            ("make sweep".into(), 7, 10_000),
         );
     }
     Ok(())

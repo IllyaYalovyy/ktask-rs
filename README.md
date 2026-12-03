@@ -936,9 +936,10 @@ cargo run --locked -- approve 1 --if-version 1
 - Storage: `storage` previews logical output and artifact bytes; `storage --apply` removes
   eligible content. `retention DAYS [--if-version N]` sets the age policy (default 30 days;
   0 allows immediate cleanup of closed work). Both commands support `--json`.
-- Build caches: `cache` shows maintenance for the selected registered project.
-  `cache set --command COMMAND [--if-version N]` enables a project-owned command, and
-  `cache disable [--if-version N]` turns it off. All support `--json`.
+- Build caches: `cache` shows the maintenance command and timeout for the selected project.
+  Use `cache set --command COMMAND` to enable maintenance, `cache set --timeout-ms MS` to
+  change its time limit, and `cache disable` to turn maintenance off. Set and disable
+  support `--if-version N`. All support `--json`.
 - Kinds: `add`/`edit --kind ai|human|docs`; `list --kind docs` filters; text `list` prints
   `ID, version, state, kind, title`, and JSON carries `"kind"` and `"category"`.
 - Categories: `category list|show|save|delete|preview|placeholders`, and `add`/`edit --category NAME`

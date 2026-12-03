@@ -36,6 +36,7 @@ fn opted_out_runs_leave_missing_empty_and_populated_ignored_targets_alone() -> R
     let target = f.root.join("target");
     let default = f.ok(&["cache"])?;
     assert_eq!(default["maintenance"]["command"], serde_json::Value::Null);
+    assert_eq!(default["maintenance"]["timeout_ms"], 10_000);
     assert_eq!(default["maintenance"]["root"], f.root.to_str().unwrap());
 
     let cache = f.scratch.path().join("cache/ktask-dev");
@@ -222,20 +223,28 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
 
 #[test]
 fn maintenance_timeout_leaves_the_active_budget_for_the_task() -> Result {
-    maintenance_timeout("4000", 4000)
+    maintenance_timeout("4000", 4000, Some("20000"))
 }
 
 #[test]
 fn maintenance_is_bounded_without_a_task_time_limit() -> Result {
-    maintenance_timeout("unlimited", 10_000)
+    maintenance_timeout("unlimited", 10_000, None)
 }
 
-fn maintenance_timeout(task_timeout: &str, maintenance_ms: i64) -> Result {
+fn maintenance_timeout(
+    task_timeout: &str,
+    maintenance_ms: i64,
+    configured_ms: Option<&str>,
+) -> Result {
     let f = Fixture::new()?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
     let command = "sleep 60 & child=$!; printf '%s\\n' \"$child\" > target/child; wait \"$child\"";
-    f.ok(&["cache", "set", "--command", command])?;
+    let mut settings = vec!["cache", "set", "--command", command];
+    if let Some(ms) = configured_ms {
+        settings.extend(["--timeout-ms", ms]);
+    }
+    f.ok(&settings)?;
     f.ok(&[
         "add",
         "--title",
@@ -285,6 +294,50 @@ fn maintenance_timeout(task_timeout: &str, maintenance_ms: i64) -> Result {
         .trim()
         .parse::<u32>()?;
     assert!(support::start_time(pid)?.is_none());
+    f.no_scratch()
+}
+
+#[test]
+fn raised_timeout_lets_maintenance_run_past_ten_seconds() -> Result {
+    let f = Fixture::new()?;
+    ignore_targets(&f.root)?;
+    fs::create_dir(f.root.join("target"))?;
+    let command = "sleep 11 && touch target/maintenance-finished";
+    f.ok(&["cache", "set", "--command", command])?;
+    f.ok(&["cache", "set", "--timeout-ms", "20000", "--if-version", "1"])?;
+    let saved = f.ok(&["cache"])?;
+    assert_eq!(saved["maintenance"]["command"], command);
+    assert_eq!(saved["maintenance"]["timeout_ms"], 20_000);
+    f.add("Task after long maintenance")?;
+    let output = f.bounded_output(f.process().args(["run", "--one"]), "long maintenance")?;
+    assert!(output.status.success(), "{output:?}");
+    assert!(f.root.join("target/maintenance-finished").is_file());
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    let events = f.ok(&["events", "--after", "0"])?;
+    let notes = events["events"].as_array().unwrap();
+    let started = notes
+        .iter()
+        .find(|event| event["kind"] == "cache_maintenance.started")
+        .expect("maintenance start");
+    let checked = notes
+        .iter()
+        .find(|event| event["kind"] == "cache_maintenance.checked")
+        .expect("maintenance completed");
+    assert!(
+        started["message"]
+            .as_str()
+            .unwrap()
+            .contains("limit 20000 ms")
+    );
+    assert!(
+        checked["occurred_at_ms"].as_i64().unwrap() - started["occurred_at_ms"].as_i64().unwrap()
+            > 10_000
+    );
+    assert!(!notes.iter().any(|event| matches!(
+        event["kind"].as_str(),
+        Some("cache_maintenance.timed_out" | "cache_maintenance.failed")
+    )));
     f.no_scratch()
 }
 
@@ -396,7 +449,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
     assert!(!f.root.join("result.txt").exists());
     assert_eq!(
         f.process()
-            .args(["cache", "disable"])
+            .args(["cache", "set", "--timeout-ms", "30000"])
             .output()?
             .status
             .code(),
@@ -422,6 +475,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
     f.guardian_finished()?;
     assert!(support::start_time(pid)?.is_none());
     assert!(!Path::new(scratch).exists());
+    f.ok(&["cache", "set", "--timeout-ms", "30000"])?;
     if kill {
         let report = f.ok(&["run", "--one"])?;
         assert!(report.to_string().contains("recovery-stray"), "{report}");
@@ -449,19 +503,29 @@ fn interrupt_maintenance(kill: bool) -> Result {
 fn settings_require_a_fresh_owner_opt_in_after_relocation() -> Result {
     let f = Fixture::new()?;
     let command = "touch target/maintenance";
-    let opt_in = &["cache", "set", "--command", command, "--if-version", "0"];
+    let opt_in = &[
+        "cache",
+        "set",
+        "--command",
+        command,
+        "--timeout-ms",
+        "16000",
+        "--if-version",
+        "0",
+    ];
     let ai = f
         .process()
         .args(["--actor-kind", "ai", "--actor", "worker"])
         .args(opt_in)
         .output()?;
     assert_eq!(ai.status.code(), Some(4));
-    f.ok(opt_in)?;
+    let enabled = f.ok(opt_in)?;
     let stale = f
         .process()
-        .args(["cache", "disable", "--if-version", "0"])
+        .args(["cache", "set", "--timeout-ms", "22000", "--if-version", "0"])
         .output()?;
     assert_eq!(stale.status.code(), Some(4));
+    assert_eq!(f.ok(&["cache"])?, enabled);
     let destination = f.scratch.path().join("relocated");
     fs::rename(&f.root, &destination)?;
     f.ok_in(
@@ -470,6 +534,7 @@ fn settings_require_a_fresh_owner_opt_in_after_relocation() -> Result {
     )?;
     let moved = f.ok_in(&destination, &["cache"])?;
     assert_eq!(moved["maintenance"]["command"], serde_json::Value::Null);
+    assert_eq!(moved["maintenance"]["timeout_ms"], 16_000);
     assert_eq!(moved["maintenance"]["version"], 2);
     assert_eq!(moved["maintenance"]["root"], destination.to_str().unwrap());
     Ok(())

@@ -809,6 +809,7 @@ impl Dialog {
 pub struct BuildCachePlan {
     pub expected: crate::application::configuration::CacheMaintenance,
     pub command: Option<String>,
+    pub timeout_ms: i64,
 }
 
 #[cfg(test)]

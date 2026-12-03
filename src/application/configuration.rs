@@ -10,6 +10,7 @@ pub struct CacheMaintenance {
     pub project: String,
     pub root: PathBuf,
     pub command: Option<String>,
+    pub timeout_ms: i64,
     pub version: i64,
 }
 
@@ -414,14 +415,18 @@ impl Service {
 
     pub fn cache_maintenance(&self) -> Result<CacheMaintenance> {
         Ok(self.db.connection().query_row(
-            "SELECT name,root_path,cache_maintenance_command,cache_maintenance_version FROM projects WHERE id=?1",
+            "SELECT name,root_path,cache_maintenance_command,cache_maintenance_timeout_ms,
+                    cache_maintenance_version FROM projects WHERE id=?1",
             [self.project_id],
-            |r| Ok(CacheMaintenance {
-                project: r.get(0)?,
-                root: std::ffi::OsString::from_vec(r.get(1)?).into(),
-                command: r.get(2)?,
-                version: r.get(3)?,
-            }),
+            |r| {
+                Ok(CacheMaintenance {
+                    project: r.get(0)?,
+                    root: std::ffi::OsString::from_vec(r.get(1)?).into(),
+                    command: r.get(2)?,
+                    timeout_ms: r.get(3)?,
+                    version: r.get(4)?,
+                })
+            },
         )?)
     }
 
@@ -467,6 +472,7 @@ impl Service {
         paths: &Paths,
         expected: &CacheMaintenance,
         command: Option<&str>,
+        timeout_ms: i64,
     ) -> Result<CacheMaintenance> {
         require(
             matches!(self.actor.kind, ActorKind::Human),
@@ -478,6 +484,7 @@ impl Service {
                 "Enter a nonempty shell command on one line",
             )?;
         }
+        require(timeout_ms > 0, "Enter a positive timeout in milliseconds")?;
         let _idle =
             crate::runner::registration::claim(paths, self.project_id)?.ok_or_else(|| {
                 Error::Conflict(
@@ -485,9 +492,16 @@ impl Service {
                 )
             })?;
         let updated = self.db.connection().execute(
-            "UPDATE projects SET cache_maintenance_command=?2, cache_maintenance_version=cache_maintenance_version+1
-             WHERE id=?1 AND cache_maintenance_version=?3 AND root_path=?4",
-            params![self.project_id, command, expected.version, expected.root.as_os_str().as_encoded_bytes()],
+            "UPDATE projects SET cache_maintenance_command=?2, cache_maintenance_timeout_ms=?3,
+             cache_maintenance_version=cache_maintenance_version+1
+             WHERE id=?1 AND cache_maintenance_version=?4 AND root_path=?5",
+            params![
+                self.project_id,
+                command,
+                timeout_ms,
+                expected.version,
+                expected.root.as_os_str().as_encoded_bytes()
+            ],
         )?;
         require(
             updated == 1,

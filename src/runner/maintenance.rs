@@ -10,8 +10,6 @@ use crate::{
 };
 use std::time::Duration;
 
-const MAX_COMMAND_MS: i64 = 10_000;
-
 pub(super) fn run(
     service: &Service,
     run: &Run,
@@ -35,8 +33,9 @@ pub(super) fn run(
     }
     let limit_ms = ctx
         .remaining_task_ms(run)
-        .unwrap_or(MAX_COMMAND_MS)
-        .min(MAX_COMMAND_MS);
+        .map_or(saved.timeout_ms, |remaining| {
+            remaining.min(saved.timeout_ms)
+        });
     if limit_ms <= 0 {
         return Ok(None);
     }

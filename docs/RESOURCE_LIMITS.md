@@ -103,16 +103,19 @@ project command, use Configuration → Build cache (`b`) or run:
 
 ```sh
 ktask --project /path/to/project cache set --command 'make cache-maintenance'
+ktask --project /path/to/project cache set --timeout-ms 30000
 ktask --project /path/to/project cache
 ktask --project /path/to/project cache disable
 ```
 
-The form, CLI and runner log show the command and project folder. The runner uses `/bin/sh -c`
+The form and CLI show the command, project folder and saved timeout. Set the timeout in
+milliseconds (default 10000, or 10 seconds). Disabling maintenance keeps the saved timeout.
+The runner log shows the command, folder and effective timeout. The runner uses `/bin/sh -c`
 in the registered root after admitting the first attempt of a fresh task, before checks or
 agent work and while holding the project's workspace lease. Maintenance is skipped when
 continuing, retrying or taking over another task's in-progress delivery. The guardian uses
-ktask-owned scratch, applies the task's scratch limits and stops the command after 10 seconds
-or the remaining task-wide active time, whichever is shorter. Maintenance time is excluded
+ktask-owned scratch, applies the task's scratch limits and stops the command after the saved
+timeout or the remaining task-wide active time, whichever is shorter. Maintenance time is excluded
 from the task's active clock. The guardian stops and reaps the command and its descendants
 on timeout, Pause, Stop or loss of the runner.
 
@@ -127,8 +130,8 @@ The project command must preserve current outputs, limit its writes to the proje
 and coordinate with external builds or any other project that can use the same cache. Use
 the toolchain's own cleanup and locking semantics or a lock shared by the project's build and
 maintenance commands. Make maintenance safe to interrupt and run again on a later fresh task.
-Moving the project to a new folder requires a fresh opt-in. The opt-in stays local to its
-registered checkout.
+Moving the project to a new folder keeps the timeout and requires a fresh command opt-in.
+The opt-in stays local to its registered checkout.
 
 ### Transition from managed Cargo targets
 

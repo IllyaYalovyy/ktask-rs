@@ -50,11 +50,14 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum CacheAction {
-    /// Enable a project-owned shell command before fresh tasks in this project.
+    /// Set the command or timeout for maintenance before fresh tasks in this project.
     Set {
         /// The exact shell command to run from the registered project root.
-        #[arg(long, value_parser = nonempty)]
-        command: String,
+        #[arg(long, value_parser = nonempty, required_unless_present = "timeout_ms")]
+        command: Option<String>,
+        /// The positive time limit in milliseconds. Keeps the saved limit if omitted.
+        #[arg(long, value_parser = positive)]
+        timeout_ms: Option<i64>,
         /// Reject if the setting changed since this version.
         #[arg(long)]
         if_version: Option<i64>,
@@ -433,7 +436,7 @@ pub enum Command {
         #[arg(long)]
         apply: bool,
     },
-    /// Show or configure the selected registered project's build cache maintenance command.
+    /// Show or configure the selected project's build cache maintenance command and timeout.
     Cache {
         #[command(subcommand)]
         action: Option<CacheAction>,

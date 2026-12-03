@@ -224,7 +224,8 @@ OUTPUT CONTRACT
   when protected allocation leaves no capacity. storage previews physical SQLite,
   WAL, artifact, directory and runner log allocation before manual --apply.
   cache shows maintenance for the selected project. cache set --command COMMAND enables
-  its project-owned command before fresh tasks, and cache disable turns it off.
+  maintenance before fresh tasks, cache set --timeout-ms MS changes the time limit,
+  and cache disable turns maintenance off.
 
   Without --json, output is human text and may change. With --json, stdout carries one
   line:  {"schema_version":1,"ok":true,"data":...}

@@ -6,6 +6,7 @@ use crate::{
 };
 
 const COMMAND: &str = "Project command (blank turns it off)";
+const TIMEOUT: &str = "Timeout (ms)";
 
 impl StoredWorkspace {
     pub(crate) fn open_build_cache(&self) -> Result<Dialog, String> {
@@ -19,7 +20,10 @@ impl StoredWorkspace {
             saved.root.display(),
             if saved.command.is_some() { "On" } else { "Off" },
         );
-        let fields = vec![Field::text(COMMAND, saved.command.as_deref().unwrap_or(""))];
+        let fields = vec![
+            Field::text(COMMAND, saved.command.as_deref().unwrap_or("")),
+            Field::text(TIMEOUT, &saved.timeout_ms.to_string()),
+        ];
         Ok(Dialog::new(
             DialogKind::BuildCache(saved),
             "Build cache",
@@ -37,19 +41,32 @@ impl StoredWorkspace {
             DialogKind::BuildCache(expected) => {
                 let input = dialog.get(COMMAND);
                 let command = (!input.trim().is_empty()).then(|| input.to_owned());
-                if command == expected.command {
+                let timeout_ms = dialog
+                    .get(TIMEOUT)
+                    .trim()
+                    .parse::<i64>()
+                    .ok()
+                    .filter(|&timeout| timeout > 0)
+                    .ok_or("Enter a positive timeout in milliseconds")?;
+                if command == expected.command && timeout_ms == expected.timeout_ms {
                     return Ok(true);
                 }
                 let project = format!("Project {}\n{}", expected.project, expected.root.display());
-                let (title, body) = match &command {
+                let (title, detail) = match command.as_deref() {
+                    _ if command == expected.command => (
+                        "Change build cache timeout?",
+                        format!("Timeout: {} ms → {timeout_ms} ms", expected.timeout_ms),
+                    ),
                     Some(command) => (
                         "Enable build cache maintenance?",
-                        format!("{project}\nRun before fresh tasks from this folder\n\n{command}"),
+                        format!(
+                            "Run before fresh tasks from this folder\nTimeout: {timeout_ms} ms\n\n{command}"
+                        ),
                     ),
                     None => (
                         "Disable build cache maintenance?",
                         format!(
-                            "{project}\nStop running this command\n\n{}",
+                            "Stop running this command\nSaved timeout: {timeout_ms} ms\n\n{}",
                             expected.command.as_deref().unwrap_or("")
                         ),
                     ),
@@ -58,9 +75,10 @@ impl StoredWorkspace {
                     DialogKind::BuildCacheConfirm(BuildCachePlan {
                         expected: expected.clone(),
                         command,
+                        timeout_ms,
                     }),
                     title,
-                    &body,
+                    &format!("{project}\n{detail}"),
                     vec![],
                 );
                 Ok(false)
@@ -68,9 +86,16 @@ impl StoredWorkspace {
             DialogKind::BuildCacheConfirm(plan) => {
                 let paths = screen.instance.paths().map_err(|e| e.to_string())?;
                 self.service
-                    .save_cache_maintenance(&paths, &plan.expected, plan.command.as_deref())
+                    .save_cache_maintenance(
+                        &paths,
+                        &plan.expected,
+                        plan.command.as_deref(),
+                        plan.timeout_ms,
+                    )
                     .map_err(|e| e.to_string())?;
-                screen.message(if plan.command.is_some() {
+                screen.message(if plan.command == plan.expected.command {
+                    "Build cache timeout saved"
+                } else if plan.command.is_some() {
                     "Build cache maintenance enabled"
                 } else {
                     "Build cache maintenance disabled"
