@@ -171,7 +171,7 @@ pub(super) fn stop_after_completion(
 }
 
 /// Once the allowed task leaves current, retire the stop at the admission boundary.
-/// Pause keeps its receipt pending until the runner and workspace leases are released.
+/// A pending Pause keeps its receipt until the runner and workspace leases are released.
 fn settle_completion_stop(
     tx: &Transaction<'_>,
     project: i64,
@@ -181,9 +181,10 @@ fn settle_completion_stop(
 ) -> Result<()> {
     let changed = tx.execute(
         "UPDATE execution_sessions
-         SET reason=CASE WHEN state='paused' THEN reason
+         SET reason=CASE WHEN state='paused' AND reason LIKE 'Pause requested;%' THEN reason
                     ELSE printf('Stopped after task #%d completed', stopped_after_task) END,
-             state=CASE WHEN state='paused' THEN state ELSE 'stopped' END,
+             state=CASE WHEN state='paused' AND reason LIKE 'Pause requested;%' THEN state
+                    ELSE 'stopped' END,
              completion_continuation_task=NULL, updated_at_ms=?4
          WHERE project_id=?1 AND stopped_after_task IS NOT NULL
            AND (completion_continuation_task IS NOT NULL OR ?3)
@@ -1140,6 +1141,51 @@ mod tests {
         assert!(!paused.pause_pending());
         assert_eq!(paused.state, "paused");
         assert_eq!(paused.stopped_after_task, Some(first));
+        owner.start_execution_session(true)?;
+        owner.begin_run(next, "owner Run", "base", true)?;
+        Ok(())
+    }
+
+    #[test]
+    fn marking_the_current_task_done_after_a_settled_pause_stops_the_queue() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let root = scratch.path().join("project");
+        let state = scratch.path().join("state");
+        std::fs::create_dir(&root)?;
+        let open = || Service::open(Database::open_in(&state)?, &root, None);
+        let mut runner = open()?;
+        let ids = runner.create(&[queue_stop_task(), queue_stop_task()], None, true)?;
+        let first = ids[0];
+        runner.start_execution_session(true)?;
+        let run = runner.begin_run(target(&runner, first)?, "first", "base", true)?;
+        let mut owner = open()?;
+        owner.request_current_pause()?;
+        runner.finish_run(&run, "paused", None, "worker stopped", None)?;
+        drop(runner);
+
+        let generation = owner.execution_session()?.unwrap().generation;
+        assert!(owner.pause_settled(generation, false)?);
+        assert_eq!(
+            owner.execution_session()?.unwrap().reason,
+            "Paused; worker stopped, Resume continues the same attempt"
+        );
+        owner.set_stop_after(target(&owner, first)?, true)?;
+        owner.mark_done(target(&owner, first)?, "already complete")?;
+        drop(owner);
+
+        let mut owner = open()?;
+        assert!(!owner.pause_settled(generation, false)?);
+        let session = owner.execution_session()?.unwrap();
+        assert_eq!(session.state, "stopped");
+        assert_eq!(
+            session.reason,
+            format!("Stopped after task #{first} completed")
+        );
+        assert_eq!(session.stopped_after_task, Some(first));
+        assert_eq!(owner.task(first)?.unwrap().attempts[0].state, "interrupted");
+        let next = target(&owner, ids[1])?;
+        assert!(owner.begin_run(next, "stale runner", "base", true).is_err());
         owner.start_execution_session(true)?;
         owner.begin_run(next, "owner Run", "base", true)?;
         Ok(())
