@@ -12325,7 +12325,6 @@ fn permission_style_questions_are_nudged_away_without_asking_the_owner() -> Resu
     Ok(())
 }
 #[test]
-#[ignore = "Flaky: scratch is sometimes still being removed when the test looks (\"Only .sweep.lock may remain\"); a queued task makes it reliable"]
 fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> Result {
     let f = Fixture::new()?;
     f.provider("review-asks")?;
@@ -12354,6 +12353,12 @@ fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> R
     );
     let stopped = String::from_utf8_lossy(&output.stderr);
     assert!(stopped.contains("failed 3 attempts in a row"), "{stopped}");
+    let handoff: String = f.db()?.connection().query_row(
+        "SELECT observer_handoff FROM attempts ORDER BY id DESC LIMIT 1",
+        [],
+        |r| r.get(0),
+    )?;
+    assert_eq!(handoff, "retained", "the infrastructure stop is definitive");
     assert_eq!(
         f.db()?
             .connection()
@@ -13044,7 +13049,6 @@ fn live_codex_executes_reviews_and_validates_an_isolated_project() -> Result {
 }
 
 #[test]
-#[ignore = "Flaky: scratch is sometimes still being removed when the test looks (\"Only .sweep.lock may remain\"); a queued task makes it reliable"]
 fn protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_budget() -> Result {
     for mode in ["malformed", "fail", "slow"] {
         let f = Fixture::new()?;
@@ -13073,6 +13077,14 @@ fn protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_bud
             }),
             "{stopped}"
         );
+        if mode != "slow" {
+            let handoff: String = f.db()?.connection().query_row(
+                "SELECT observer_handoff FROM attempts ORDER BY id DESC LIMIT 1",
+                [],
+                |r| r.get(0),
+            )?;
+            assert_eq!(handoff, "retained", "{mode}: the remediator escalated");
+        }
         f.no_scratch()?;
     }
     Ok(())

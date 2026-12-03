@@ -172,6 +172,10 @@ pub(super) fn run(
         )?;
         match result {
             Outcome::Diagnosis(diagnosis::Judgment::Escalate { reason: why }) => {
+                // An explicit escalation settles exhausted provider failures. A diagnosis
+                // that could not run can still hand the blocker to the observer below.
+                let reconsider = repair_available
+                    && !matches!(outcome, Outcome::Failed("protocol" | "transport", _));
                 service.note(run, &format!("Remediator cannot resolve this issue: {why}"))?;
                 let stop = match outcome {
                     Outcome::Failed(category, _) => {
@@ -186,7 +190,7 @@ pub(super) fn run(
                         service,
                         run,
                         network_can_recover,
-                        repair_available,
+                        reconsider,
                         before_workflow,
                     )?,
                     blocker,
@@ -250,12 +254,12 @@ fn observer_handoff(
     service: &Service,
     run: &Run,
     network: bool,
-    repair_available: bool,
+    reconsider: bool,
     before_workflow: bool,
 ) -> Result<ObserverHandoff> {
     Ok(if network {
         ObserverHandoff::RetryTransport
-    } else if !repair_available
+    } else if !reconsider
         || service.pending_supervisor_repair(run)?.is_some()
         || service.pending_check_timeout(run)?.is_some()
         || service.pending_breach(run)?.is_some()

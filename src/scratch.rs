@@ -294,13 +294,13 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Flaky: failed once in a full parallel run and passed alone; a queued task makes it reliable"]
     fn reclaim_removes_abandoned_runs_with_locked_directories() -> io::Result<()> {
         let root = tempfile::tempdir()?;
-        let mut abandoned = Scratch::new(root.path())?;
-        let run = abandoned.dir.take().expect("open scratch directory").keep();
-        drop(abandoned);
+        // Model a reaped owner on disk. A concurrent fork can inherit a locked file
+        // descriptor until exec, even though this test closes its own copy.
+        let run = root.path().join("run-abandoned");
         locked_tree(&run)?;
+        drop(open_lock(&run.join(LEASE_NAME))?);
         // A link to a locked directory outside the run must leave it untouched.
         let outside = tempfile::tempdir()?;
         let kept = outside.path().join("kept");
@@ -315,6 +315,7 @@ mod tests {
         assert_eq!(mode, 0o000);
         assert!(entries(root.path(), "run-")?.is_empty());
         assert!(entries(root.path(), RECLAIMED)?.is_empty());
+        assert_eq!(Scratch::reclaim(root.path())?, 0);
         Ok(())
     }
 }

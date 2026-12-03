@@ -1844,11 +1844,17 @@ struct CleanupLockProbe {
     synchronous_normal: bool,
     commits: usize,
     synchronous_commits: usize,
-    statement_started: Option<Duration>,
-    transaction_started: Option<Duration>,
+    statement_started: Option<(Duration, i32)>,
+    write: Option<CleanupWrite>,
     implicit_commit: bool,
-    longest_transaction: Duration,
+    most_write_steps: i64,
+    longest_write_cpu: Duration,
     probe_error: Option<rusqlite::Error>,
+}
+
+struct CleanupWrite {
+    started: Duration,
+    steps: i64,
 }
 
 impl CleanupLockProbe {
@@ -1861,22 +1867,26 @@ impl CleanupLockProbe {
         }
     }
 
-    fn sample_write_lock(&mut self) {
-        let statement_started = self.statement_started.take();
+    fn sample_write_lock(&mut self, statement: &rusqlite::trace::StmtRef<'_>) {
         let now = cleanup_thread_cpu();
+        let (started, preceding_steps) = self.statement_started.take().unwrap_or((now, 0));
+        let steps = i64::from(statement.get_status(rusqlite::StatementStatus::VmStep))
+            - i64::from(preceding_steps);
         match self.writer_available() {
             Ok(false) => {
-                self.transaction_started
-                    .get_or_insert_with(|| statement_started.unwrap_or(now));
+                self.write
+                    .get_or_insert(CleanupWrite { started, steps: 0 })
+                    .steps += steps;
             }
             Ok(true) => {
                 // An implicit transaction can acquire and release the lock in one statement.
-                let started = self
-                    .transaction_started
-                    .take()
-                    .or(statement_started.filter(|_| self.implicit_commit));
-                if let Some(started) = started {
-                    self.longest_transaction = self.longest_transaction.max(now - started);
+                let write = self.write.take().or_else(|| {
+                    self.implicit_commit
+                        .then_some(CleanupWrite { started, steps: 0 })
+                });
+                if let Some(write) = write {
+                    self.most_write_steps = self.most_write_steps.max(write.steps + steps);
+                    self.longest_write_cpu = self.longest_write_cpu.max(now - write.started);
                 }
             }
             Err(error) => {
@@ -1921,10 +1931,15 @@ fn profile_cleanup_statement(event: rusqlite::trace::TraceEvent<'_>) {
             return;
         };
         match event {
-            TraceEvent::Stmt(..) if probe.transaction_started.is_none() => {
-                probe
-                    .statement_started
-                    .get_or_insert_with(cleanup_thread_cpu);
+            TraceEvent::Stmt(statement, _) => {
+                // SQLite also traces trigger subprograms. Keep the parent statement's
+                // opening counter and read the total once, at its profile callback.
+                probe.statement_started.get_or_insert_with(|| {
+                    (
+                        cleanup_thread_cpu(),
+                        statement.get_status(rusqlite::StatementStatus::VmStep),
+                    )
+                });
             }
             TraceEvent::Profile(statement, _) => {
                 match statement.sql().as_ref() {
@@ -1936,7 +1951,7 @@ fn profile_cleanup_statement(event: rusqlite::trace::TraceEvent<'_>) {
                 }
                 // Use the real writer lock after each statement, including the first
                 // write that turns a deferred transaction into a write transaction.
-                probe.sample_write_lock();
+                probe.sample_write_lock(&statement);
             }
             _ => {}
         }
@@ -1944,7 +1959,6 @@ fn profile_cleanup_statement(event: rusqlite::trace::TraceEvent<'_>) {
 }
 
 #[test]
-#[ignore = "Flaky: its 50 ms CPU bound was exceeded twice (55.8 ms, 100.5 ms) in supervised checks while about 40 other runs measured 16-26 ms; a queued task makes it reliable"]
 fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
     let (sandbox, mut service, task) = closed_service()?;
     let state = sandbox.path().join("state");
@@ -1992,9 +2006,10 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
         commits: 0,
         synchronous_commits: 0,
         statement_started: None,
-        transaction_started: None,
+        write: None,
         implicit_commit: false,
-        longest_transaction: Duration::ZERO,
+        most_write_steps: 0,
+        longest_write_cpu: Duration::ZERO,
         probe_error: None,
     }));
     service.db.connection_mut().trace_v2(
@@ -2009,7 +2024,7 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
             if let Some(probe) = probe {
                 probe.commits += 1;
                 probe.synchronous_commits += usize::from(!probe.synchronous_normal);
-                probe.implicit_commit = probe.transaction_started.is_none();
+                probe.implicit_commit = probe.write.is_none();
             }
         });
         false
@@ -2032,10 +2047,7 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
     if let Some(error) = probe.probe_error {
         return Err(error.into());
     }
-    assert!(
-        probe.transaction_started.is_none(),
-        "cleanup left the write lock held"
-    );
+    assert!(probe.write.is_none(), "cleanup left the write lock held");
     let (files, rows): (i64, i64) = service.db.connection().query_row(
         "SELECT (SELECT count(*) FROM artifacts WHERE pruned_at_ms IS NULL),(SELECT count(*) FROM attempt_output)",
         [],
@@ -2066,19 +2078,23 @@ fn cleanup_holds_the_write_lock_only_briefly() -> Result<()> {
             "cleanup did not {operation}"
         );
     }
-    assert!(probe.commits > 0 && probe.longest_transaction > Duration::ZERO);
+    assert!(probe.commits > 0 && probe.most_write_steps > 0);
     assert_eq!(
         probe.synchronous_commits, 0,
         "cleanup committed outside NORMAL sync mode"
     );
-    assert!(
-        probe.longest_transaction < Duration::from_millis(50),
-        "cleanup used {:?} of CPU time in a write transaction",
-        probe.longest_transaction
-    );
     println!(
-        "CLEANUP WRITE LOCK files=160 output_rows=160 batches={batches} commits={} longest_transaction_cpu={:?}",
-        probe.commits, probe.longest_transaction,
+        "CLEANUP WRITE LOCK files=160 output_rows=160 batches={batches} commits={} most_write_vm_steps={} longest_transaction_cpu={:?}",
+        probe.commits, probe.most_write_steps, probe.longest_write_cpu,
+    );
+    // The lock protects one bounded batch, even when the preview contains many.
+    // This budget allows headroom for the 64-item batch and detects a 128-item batch.
+    // VM steps include trigger work. Report CPU time separately since it includes
+    // the competing connection's probes and varies by host.
+    assert!(
+        probe.most_write_steps <= 12_000,
+        "cleanup ran {} SQLite VM steps in a single write transaction",
+        probe.most_write_steps,
     );
     Ok(())
 }
