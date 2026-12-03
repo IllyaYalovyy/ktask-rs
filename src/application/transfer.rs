@@ -6,7 +6,9 @@ use std::{
     path::Path,
 };
 
-const HEADER: &str = "ktask-tasks-v4";
+const HEADER: &str = "ktask-tasks-v5";
+/// v4 rows have no repeat check count; their single-run policy is preserved.
+const HEADER_V4: &str = "ktask-tasks-v4";
 /// v3 rows have no review lens column (the project's defaults apply); they still import.
 const HEADER_V3: &str = "ktask-tasks-v3";
 /// v2 rows have no category column (the category is the kind's default); they still import.
@@ -16,7 +18,8 @@ const HEADER_V1: &str = "ktask-tasks-v1";
 pub(crate) const MAX_BYTES: u64 = 4 * 1024 * 1024;
 
 pub fn encode(definitions: &[Definition]) -> Result<String> {
-    let mut lines = vec![HEADER.to_owned()];
+    let with_check_runs = definitions.iter().any(|d| d.check_runs != 1);
+    let mut lines = vec![if with_check_runs { HEADER } else { HEADER_V4 }.to_owned()];
     for d in definitions {
         d.validate()?;
         let mut fields = vec![
@@ -29,6 +32,9 @@ pub fn encode(definitions: &[Definition]) -> Result<String> {
             d.timeout_ms.map_or(String::new(), |n| n.to_string()),
             d.stage_timeout_ms.map_or(String::new(), |n| n.to_string()),
         ];
+        if with_check_runs {
+            fields.push(d.check_runs.to_string());
+        }
         for model in &d.models {
             if let Some(m) = model {
                 fields.extend([
@@ -69,14 +75,15 @@ fn lens_names(field: &str) -> Option<Vec<String>> {
 }
 pub fn decode(text: &str) -> Result<Vec<Definition>> {
     let mut lines = text.lines();
-    let (stage, with_category, with_lenses) = match lines.next() {
-        Some(HEADER) => (1, true, true),
-        Some(HEADER_V3) => (1, true, false),
-        Some(HEADER_V2) => (1, false, false),
-        Some(HEADER_V1) => (0, false, false),
+    let (stage, with_category, with_lenses, with_check_runs) = match lines.next() {
+        Some(HEADER) => (1, true, true, true),
+        Some(HEADER_V4) => (1, true, true, false),
+        Some(HEADER_V3) => (1, true, false, false),
+        Some(HEADER_V2) => (1, false, false, false),
+        Some(HEADER_V1) => (0, false, false, false),
         _ => {
             return Err(Error::Conflict(
-                "Expected a ktask-tasks-v4 TSV export".into(),
+                "Expected a ktask-tasks TSV export (v1 through v5)".into(),
             ));
         }
     };
@@ -94,11 +101,15 @@ pub fn decode(text: &str) -> Result<Vec<Definition>> {
         } else {
             None
         };
-        require(f.len() >= 18 + stage, "Incomplete task definition")?;
+        let settings_columns = stage + usize::from(with_check_runs);
+        require(
+            f.len() >= 18 + settings_columns,
+            "Incomplete task definition",
+        )?;
         let kind = Kind::parse(&f[0]).ok_or_else(|| Error::Conflict("Unknown task kind".into()))?;
         let mut models = std::array::from_fn(|_| None);
         for (i, model) in models.iter_mut().enumerate() {
-            let offset = 5 + stage + i * 3;
+            let offset = 5 + settings_columns + i * 3;
             if f[offset..offset + 3].iter().any(|s| !s.is_empty()) {
                 *model = Some(ModelConfig {
                     provider: f[offset].clone(),
@@ -113,11 +124,17 @@ pub fn decode(text: &str) -> Result<Vec<Definition>> {
             kind,
             category,
             lenses,
-            criteria: f[17 + stage..].to_vec(),
+            criteria: f[17 + settings_columns..].to_vec(),
             models,
             attempt_limit: number(&f[3])?,
             timeout_ms: number(&f[4])?,
             stage_timeout_ms: if stage == 1 { number(&f[5])? } else { None },
+            check_runs: if with_check_runs {
+                f[6].parse()
+                    .map_err(|_| Error::Conflict("Invalid check run count".into()))?
+            } else {
+                1
+            },
         };
         d.validate()?;
         result.push(d);

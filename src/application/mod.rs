@@ -60,6 +60,7 @@ mod evidence_path;
 pub mod evidence_pin;
 mod model_validation;
 mod output_text;
+pub(crate) mod repeat_checks;
 pub(crate) mod resource_breach;
 pub mod resource_limits;
 mod review_bundle;
@@ -248,6 +249,8 @@ pub struct Definition {
     pub timeout_ms: Option<i64>,
     /// Stage limit: one agent turn; restarts with every result.
     pub stage_timeout_ms: Option<i64>,
+    /// Consecutive full check runs required to verify the task's work.
+    pub check_runs: i64,
 }
 impl Definition {
     pub(crate) fn validate_text(&self) -> std::result::Result<(), &'static str> {
@@ -263,6 +266,7 @@ impl Definition {
     pub fn validate(&self) -> Result<()> {
         self.validate_text()
             .map_err(|message| Error::Conflict(message.into()))?;
+        require(self.check_runs > 0, "Check runs must be positive")?;
         require(
             self.attempt_limit.is_none_or(|n| n > 0)
                 && self.timeout_ms.is_none_or(|n| n > 0)

@@ -83,6 +83,7 @@ fn definition(title: &str, kind: Kind, category: Option<&str>) -> Definition {
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     }
 }
 

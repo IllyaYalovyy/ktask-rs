@@ -10,6 +10,7 @@ use crate::{
         artifacts::Publication,
         check_report::Report as CheckReport,
         execution::{Check, CheckResult, Run},
+        repeat_checks::{RecordedRepeatCheck, RepeatCheck},
         require,
     },
     storage::{Error, Result},
@@ -51,13 +52,7 @@ pub(super) fn run(
                 ),
             });
         }
-        let mut check = check.clone();
-        if let Some(extended) = service.check_extension_for(run, check.id)? {
-            check.timeout_ms = extended;
-        } else if let Some((extended, source)) = service.verified_check_extension(&check)? {
-            service.note(run, &format!("Check {} uses the {extended} ms timeout verified by project attempt #{source} (configured {} ms)", check.name, check.timeout_ms))?;
-            check.timeout_ms = extended;
-        }
+        let check = effective_check(service, run, check)?;
         match recorded_result(service, run, ctx, &check, (tree, base))? {
             Some(Outcome::Passed(recorded)) => {
                 evidence.push_str(&recorded);
@@ -89,26 +84,181 @@ pub(super) fn run(
             ));
             continue;
         }
-        if service.reconsider_check_timeout(run, &check, tree)? {
-            return Ok(Outcome::CheckTimedOut);
-        }
-        match backoff::bounded(
-            service,
-            run,
-            ctx,
-            Notice {
-                failed: "Check infrastructure failed",
-                retained: "transcript retained",
-            },
-            |outcome| matches!(outcome, Outcome::Failed("environment", _)),
-            |service, ctx| run_recorded(service, run, ctx, &check, (tree, base)),
-        )? {
+        match launch(service, run, ctx, &check, (tree, base), None)? {
             Outcome::Passed(recorded) => evidence.push_str(&recorded),
             other => return Ok(other),
         }
     }
     evidence.push_str(&service.artifact_manifest(run.attempt, &ctx.paths.state)?);
     Ok(Outcome::Passed(evidence))
+}
+
+/// Repeat the entire ordered suite on the same source and plan, independent of the
+/// passing receipts the project could reuse for ordinary single-run verification.
+pub(super) fn repeat(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    checks: &[Check],
+    (tree, base): (&str, &str),
+) -> Result<Outcome> {
+    let checks = checks
+        .iter()
+        .map(|check| effective_check(service, run, check))
+        .collect::<Result<Vec<_>>>()?;
+    let (after_step, recorded) = service.repeat_check_progress(run, &checks, (tree, base))?;
+    let mut recorded = recorded.into_iter();
+    let total = run.definition.check_runs;
+    let mut evidence = format!(
+        "\nRequired consecutive fresh full-suite runs: {total}. Verification series starts after step #{after_step}. See repeat_check_run and repeat_check_after_step in steps.jsonl."
+    );
+    for run_number in 1..=total {
+        evidence.push_str(&format!("\nFresh full-suite run {run_number} of {total}"));
+        for check in &checks {
+            if ctx.interrupted(service, run)? {
+                return Ok(Outcome::Paused);
+            }
+            let outcome = match recorded.next() {
+                Some(record) => {
+                    record.matches_position(check, run_number, base)?;
+                    recorded_repeat(service, run, ctx, check, tree, &record)?
+                }
+                None => launch(
+                    service,
+                    run,
+                    ctx,
+                    check,
+                    (tree, base),
+                    Some(RepeatCheck {
+                        after_step,
+                        run_number,
+                    }),
+                )?,
+            };
+            match outcome {
+                Outcome::Passed(report) => evidence.push_str(&report),
+                other => return Ok(other),
+            }
+        }
+    }
+    evidence.push_str(&service.artifact_manifest(run.attempt, &ctx.paths.state)?);
+    Ok(Outcome::Passed(evidence))
+}
+
+fn unstable_repeat_tree(
+    ctx: &Context<'_>,
+    check: &Check,
+    tree: &str,
+    observed: &str,
+) -> Result<Outcome> {
+    let paths = ctx.workspace.tree_difference(tree, observed)?;
+    Ok(Outcome::Changes {
+        report: format!(
+            "Worktree changed during repeat verification with check {}. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
+            check.name
+        ),
+    })
+}
+
+fn effective_check(service: &Service, run: &Run, check: &Check) -> Result<Check> {
+    let mut check = check.clone();
+    if let Some(extended) = service.check_extension_for(run, check.id)? {
+        check.timeout_ms = extended;
+    } else if let Some((extended, source)) = service.verified_check_extension(&check)? {
+        service.note(run, &format!("Check {} uses the {extended} ms timeout verified by project attempt #{source} (configured {} ms)", check.name, check.timeout_ms))?;
+        check.timeout_ms = extended;
+    }
+    Ok(check)
+}
+
+fn launch(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    check: &Check,
+    source: (&str, &str),
+    repeat: Option<RepeatCheck>,
+) -> Result<Outcome> {
+    if service.reconsider_check_timeout(run, check, source.0)? {
+        return Ok(Outcome::CheckTimedOut);
+    }
+    backoff::bounded(
+        service,
+        run,
+        ctx,
+        Notice {
+            failed: "Check infrastructure failed",
+            retained: "transcript retained",
+        },
+        |outcome| matches!(outcome, Outcome::Failed("environment", _)),
+        |service, ctx| {
+            if repeat.is_some() {
+                let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+                if observed != source.0 {
+                    return unstable_repeat_tree(ctx, check, source.0, &observed);
+                }
+            }
+            run_recorded(service, run, ctx, check, source, repeat)
+        },
+    )
+}
+
+fn recorded_repeat(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    check: &Check,
+    tree: &str,
+    record: &RecordedRepeatCheck,
+) -> Result<Outcome> {
+    if record.tree.as_deref() != Some(tree) {
+        return Ok(Outcome::Changes {
+            report: format!(
+                "Check {} (step #{}) changed the worktree during repeat verification.",
+                check.name, record.step
+            ),
+        });
+    }
+    let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, record.step);
+    let log = if let Some(path) = service
+        .retained_check_transcript(run.attempt, &ctx.paths.state, &relative)?
+        .filter(|path| path.is_file())
+    {
+        if record.pending.is_some() {
+            service.settle_transcript(record.step)?;
+        }
+        CheckLog::Archived(path)
+    } else if let Some(pending) = &record.pending {
+        archive_recorded(
+            service,
+            run,
+            ctx,
+            record.step,
+            Transcript {
+                relative: &relative,
+                name: &check.name,
+                tree,
+                output: pending.output,
+                bytes: pending.bytes,
+            },
+        )?
+    } else {
+        CheckLog::Unarchived
+    };
+    let outcome = if record.passed {
+        Outcome::Passed(record.report.clone())
+    } else {
+        Outcome::Failed("check", record.report.clone())
+    };
+    report_with_log(
+        service,
+        run,
+        ctx,
+        check,
+        outcome,
+        &log,
+        Some(&record.check_report),
+    )
 }
 
 /// A check this attempt already ran on this source, whose transcript could not be archived
@@ -193,8 +343,9 @@ fn run_recorded(
     ctx: &mut Context<'_>,
     check: &Check,
     source: (&str, &str),
+    repeat: Option<RepeatCheck>,
 ) -> Result<Outcome> {
-    let (outcome, log, report) = run_one(service, run, ctx, check, source)?;
+    let (outcome, log, report) = run_one(service, run, ctx, check, source, repeat)?;
     report_with_log(service, run, ctx, check, outcome, &log, report.as_ref())
 }
 
@@ -285,8 +436,9 @@ fn run_one(
     ctx: &mut Context<'_>,
     check: &Check,
     (tree, base): (&str, &str),
+    repeat: Option<RepeatCheck>,
 ) -> Result<(Outcome, CheckLog, Option<CheckReport>)> {
-    let step = service.start_check(run, check)?;
+    let step = service.start_check_at(run, check, repeat)?;
     let cwd = ctx.workspace.root.join(&check.directory).canonicalize()?;
     require(
         cwd.starts_with(&ctx.workspace.root),
@@ -422,6 +574,13 @@ fn run_one(
                 check.name, counts.passed, counts.failed, counts.ignored
             ),
         )?;
+    }
+    if repeat.is_some() && transcript_tree != tree && matches!(outcome, Outcome::Passed(_)) {
+        return Ok((
+            unstable_repeat_tree(ctx, check, tree, &transcript_tree)?,
+            log,
+            check_report,
+        ));
     }
     Ok((outcome, log, check_report))
 }
@@ -830,6 +989,7 @@ mod tests {
                 attempt_limit: Some(1),
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             };
             let service = &mut self.service;
             let id = service.create(&[definition], None, true)?[0];

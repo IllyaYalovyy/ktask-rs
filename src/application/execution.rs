@@ -1499,14 +1499,23 @@ impl Service {
         Ok(())
     }
     pub fn start_check(&self, run: &Run, check: &Check) -> Result<Step> {
+        self.start_check_at(run, check, None)
+    }
+    pub(crate) fn start_check_at(
+        &self,
+        run: &Run,
+        check: &Check,
+        repeat: Option<super::repeat_checks::RepeatCheck>,
+    ) -> Result<Step> {
         self.db.connection().execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
                 project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms,report_required,
-                workflow_phase,workflow_event_id)
+                workflow_phase,workflow_event_id,repeat_check_after_step,repeat_check_run)
              SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10,?11,
                 (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
                 (SELECT id FROM events WHERE attempt_id=?1
-                    AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
+                    AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1),
+                ?12,?13
              FROM attempt_steps WHERE attempt_id=?1",
             params![
                 run.attempt,
@@ -1520,6 +1529,8 @@ impl Service {
                 check.timeout_ms,
                 now_ms(),
                 check.report_required,
+                repeat.map(|position| position.after_step),
+                repeat.map(|position| position.run_number),
             ],
         )?;
         Ok(Step {

@@ -246,6 +246,7 @@ mod tests {
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             },
             category: None,
             lenses: Vec::new(),

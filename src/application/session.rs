@@ -930,6 +930,7 @@ mod tests {
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }
     }
 
@@ -1214,6 +1215,7 @@ mod tests {
                 attempt_limit: Some(1),
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             }],
             None,
             true,

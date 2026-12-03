@@ -193,10 +193,12 @@ impl Service {
         include_project_review: bool,
     ) -> Result<String> {
         let db = self.db.connection();
-        let (task, revision): (i64, i64) = db.query_row(
-            "SELECT task_id,revision FROM attempts WHERE id=?1 AND project_id=?2",
+        let (task, revision, check_runs): (i64, i64, i64) = db.query_row(
+            "SELECT a.task_id,a.revision,r.check_runs FROM attempts a
+             JOIN task_revisions r ON r.task_id=a.task_id AND r.revision=a.revision
+             WHERE a.id=?1 AND a.project_id=?2",
             params![attempt, self.project_id],
-            |r| Ok((r.get(0)?, r.get(1)?)),
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
         )?;
         std::fs::create_dir_all(folder)?;
         std::fs::write(folder.join("workflow.txt"), context)?;
@@ -260,7 +262,7 @@ impl Service {
                 format!("{} The list is manifest.jsonl.\n", evidence.fact())
             });
         let mut steps = BufWriter::new(File::create(folder.join("steps.jsonl"))?);
-        let mut statement = db.prepare("SELECT s.id,s.attempt_id,s.role,s.state,s.check_name,s.command,s.exit_code,s.source_tree,s.reused_from_step_id,s.report,s.passed_count,s.failed_count,s.ignored_count,p.output_start,p.output_end,p.reason,s.check_report,s.report_required,s.working_directory,s.timeout_ms
+        let mut statement = db.prepare("SELECT s.id,s.attempt_id,s.role,s.state,s.check_name,s.command,s.exit_code,s.source_tree,s.reused_from_step_id,s.report,s.passed_count,s.failed_count,s.ignored_count,p.output_start,p.output_end,p.reason,s.check_report,s.report_required,s.working_directory,s.timeout_ms,s.repeat_check_after_step,s.repeat_check_run
              FROM attempt_steps s JOIN attempts a ON a.id=s.attempt_id LEFT JOIN pending_transcripts p ON p.step_id=s.id AND s.state IN ('succeeded','failed')
              WHERE a.project_id=?1 AND a.task_id=?2 ORDER BY s.id")?;
         let mut latest = BTreeMap::new();
@@ -289,6 +291,8 @@ impl Service {
                 r.get::<_, bool>(17)?,
                 r.get::<_, Option<String>>(18)?,
                 r.get::<_, Option<i64>>(19)?,
+                r.get::<_, Option<i64>>(20)?
+                    .zip(r.get::<_, Option<i64>>(21)?),
             ))
         })? {
             let (
@@ -311,6 +315,7 @@ impl Service {
                 report_required,
                 directory,
                 timeout,
+                repeat,
             ) = row?;
             let path = folder.join(format!("step-{id}.txt"));
             if let Some(report) = &report {
@@ -326,6 +331,14 @@ impl Service {
                 item["report_required"] = json!(report_required);
                 item["working_directory"] = json!(directory);
                 item["timeout_ms"] = json!(timeout);
+            }
+            if let Some((after_step, run_number)) = repeat {
+                item["repeat_check_after_step"] = json!(after_step);
+                item["repeat_check_run"] = json!(run_number);
+                if exit.is_some() {
+                    item["transcript_artifact"] =
+                        json!(format!("evidence/attempt-{origin}/step-{id}.log"));
+                }
             }
             if let Some(output) = pending {
                 item["pending_transcript"] =
@@ -385,8 +398,15 @@ impl Service {
             }
         }
         latest_file.flush()?;
+        let repeat = if check_runs > 1 {
+            format!(
+                "This revision requires {check_runs} consecutive fresh full-suite runs. Find each execution and its transcript reference in steps.jsonl by repeat_check_after_step and repeat_check_run, and verify availability in artifacts.jsonl.\n"
+            )
+        } else {
+            String::new()
+        };
         Ok(format!(
-            "Evidence packet: task #{task}, attempt #{attempt}, revision {revision}, current source tree {tree}.\nRead-only index directory: {}\n{criterion_count} criteria in criteria.jsonl; {} latest role/check records in latest.jsonl ({shown} shown below); {step_count} historical steps in steps.jsonl; {artifact_count} artifacts in artifacts.jsonl ({matching} available with matching tree).\nStart with criteria.jsonl and latest.jsonl. Inspect every criterion's proof and every unresolved critical finding; reports are complete files, not summaries. Earlier findings are hypotheses until checked against the current diff. A missing, pruned, stale or unverified source is NOT proof. Matching tree alone does not prove the check definition matches: retain the supervisor's reuse guards.\nFull review scope, owner answers, the reviewers' findings and authorized repair scope: workflow.txt. Search that file for 'Review scope', 'Recorded answers', 'Reviewers' findings' and 'Repair plan'; do not replay it wholesale. The task criteria and mandatory review bar are unchanged.\nUse the supervisor's evidence command to page/search these files; open required image paths with your image viewer. Do not concatenate archives into context. Actual inspection is mandatory for visual criteria: images in your viewer, recorded terminal screens as text.\n{project_review}{truncated}Latest results (not a substitute for source inspection):\n{preview}",
+            "Evidence packet: task #{task}, attempt #{attempt}, revision {revision}, current source tree {tree}.\nRead-only index directory: {}\n{criterion_count} criteria in criteria.jsonl; {} latest role/check records in latest.jsonl ({shown} shown below); {step_count} historical steps in steps.jsonl; {artifact_count} artifacts in artifacts.jsonl ({matching} available with matching tree).\nStart with criteria.jsonl and latest.jsonl. Inspect every criterion's proof and every unresolved critical finding; reports are complete files, not summaries. Earlier findings are hypotheses until checked against the current diff. A missing, pruned, stale or unverified source is NOT proof. Matching tree alone does not prove the check definition matches: retain the supervisor's reuse guards.\nFull review scope, owner answers, the reviewers' findings and authorized repair scope: workflow.txt. Search that file for 'Review scope', 'Recorded answers', 'Reviewers' findings' and 'Repair plan'; do not replay it wholesale. The task criteria and mandatory review bar are unchanged.\nUse the supervisor's evidence command to page/search these files; open required image paths with your image viewer. Do not concatenate archives into context. Actual inspection is mandatory for visual criteria: images in your viewer, recorded terminal screens as text.\n{repeat}{project_review}{truncated}Latest results (not a substitute for source inspection):\n{preview}",
             folder.display(),
             latest.len()
         ))

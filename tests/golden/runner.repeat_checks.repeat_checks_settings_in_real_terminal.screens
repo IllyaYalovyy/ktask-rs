@@ -1,0 +1,118 @@
+@@ REPEAT CHECK COUNT · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Curre╭ Task models and limits ────────────────────────────────────────────────────╮
+ Current #1 · Pending│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
+ Queue · last task   │means unconfigured.                                                         │
+ #1 Repeat verificati│Apply current project defaults replaces all four role settings on Save.     │
+ Ready · r Run; check│Effective defaults preview:                                                 │
+╭ Workflow ──────────│Execution: codex/execution / none                                           │────────────────────╮
+│Setup · Next: Owner │Review: codex/review / none                                                 │                    │
+│○ Setup → – Baseline│Validation: codex/validation / none                                         │                    │
+│Ready · r Run; check│Remediation: codex/remediation / none                                       │                    │
+│Can run · u Readines│Save approves a new revision.                                               │                    │
+│Budget 0 of 3 used  │                                                                            │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Repeat│                                                                            │ified               │
+│                    │Remediation provider/model                                                  │                    │
+│                    │codex/remediation                                                           │                    │
+│                    │Remediation effort (blank = none)                                           │                    │
+│                    │                                                                            │                    │
+│                    │Attempt limit (blank = unlimited)                                           │                    │
+│                    │3                                                                           │                    │
+│                    │Task time limit (all attempts)                                              │                    │
+│                    │< Off >   click / Space to change                                           │                    │
+│                    │Stage time limit (one agent turn)                                           │                    │
+│                    │< Off >   click / Space to change                                           │                    │
+│                    │Project defaults                                                            │                    │
+│                    │< Keep task settings >   click / Space to change                            │                    │
+│                    │Full-suite check runs                                                       │                    │
+│                    │3▏                                                                          │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
+#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROPOSED CHECK COUNT · 120x35 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs approval   |   Queue 1 · History 0
+ Queue · last task
+ #1 Repeat verification
+ Pending revision 3 · needs approval · v Approve / n Reject
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮                    │
+│Pending revision 3 ·│Proposed revision 3 · Repeat verification                                   │                    │
+│Run blocked (1) · u │Goal: Create result.txt containing verified                                 │                    │
+│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
+╰────────────────────│1. result.txt contains verified                                             │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 revision 3 save│Effective ready revision 2 · Repeat verification                            │ified               │
+│• #1 revision 2 save│Goal: Create result.txt containing verified                                 │                    │
+│• #1 created: Repeat│Acceptance criteria                                                         │                    │
+│                    │1. result.txt contains verified                                             │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │Full-suite check runs: 3 → 1                                                │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Approve revision 3] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REPEAT CHECK COUNT · 70x22 · keyboard+mouse
+ project
+╭ Task models and limits ────────────────────────────────────────────╮
+│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
+│blank means unconfigured.                                           │
+│Remediation effort (blank = none)                                   │
+│                                                                    │
+│Attempt limit (blank = unlimited)                                   │
+│3                                                                   │
+│Task time limit (all attempts)                                      │
+│< Off >   click / Space to change                                   │
+│Stage time limit (one agent turn)                                   │
+│< Off >   click / Space to change                                   │
+│Project defaults                                                    │
+│< Keep task settings >   click / Space to change                    │
+│Full-suite check runs                                               │
+│3▏                                                                  │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROPOSED CHECK COUNT · 70x22 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
+│Proposed revision 3 · Repeat verification                           │
+│Goal: Create result.txt containing verified                         │
+│Acceptance criteria                                                 │
+│1. result.txt contains verified                                     │
+│                                                                    │
+│Effective ready revision 2 · Repeat verification                    │
+│Goal: Create result.txt containing verified                         │
+│Acceptance criteria                                                 │
+│1. result.txt contains verified                                     │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│Full-suite check runs: 3 → 1                                        │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│                                                                    │
+│[Approve revision 3] [Cancel] [Up] [Down] [Copy]                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+Saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

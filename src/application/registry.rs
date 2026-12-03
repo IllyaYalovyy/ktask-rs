@@ -409,6 +409,7 @@ mod tests {
             attempt_limit: Some(2),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         };
         let ids = service.create(&[definition("First"), definition("Second")], None, true)?;
         let version = service.current_task()?.unwrap().version;

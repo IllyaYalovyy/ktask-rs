@@ -48,9 +48,14 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
     let limits = execution_limits(definition)
         .map(|(name, value)| format!("{name}: {value}"))
         .join(" · ");
+    let repeat_checks = if definition.check_runs > 1 {
+        format!(" · Full-suite check runs: {}", definition.check_runs)
+    } else {
+        String::new()
+    };
     let preparation = preparation_text(revision, escape);
     format!(
-        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\n{preparation}Goal: {}\nAcceptance: {}\n{models}\n{limits}",
+        "Revision {} · {}\nApproval: {} · {}{category}{lenses}\n{preparation}Goal: {}\nAcceptance: {}\n{models}\n{limits}{repeat_checks}",
         revision.number,
         escape(&definition.title),
         revision.lifecycle,
@@ -129,7 +134,7 @@ fn execution_limits(definition: &Definition) -> [(&'static str, String); 3] {
     ]
 }
 
-fn execution_settings(revision: &Revision) -> Vec<(&'static str, String)> {
+fn execution_settings(revision: &Revision, show_check_runs: bool) -> Vec<(&'static str, String)> {
     let definition = &revision.definition;
     let category = revision.category.as_ref().map_or_else(
         || "none".into(),
@@ -154,6 +159,9 @@ fn execution_settings(revision: &Revision) -> Vec<(&'static str, String)> {
             .map(|(&role, model)| (role, model_setting(model.as_ref()))),
     );
     settings.extend(execution_limits(definition));
+    if show_check_runs {
+        settings.push(("Full-suite check runs", definition.check_runs.to_string()));
+    }
     settings
 }
 
@@ -172,13 +180,16 @@ pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> S
     if let Some((heading, _)) = text.split_once('\n') {
         text.insert_str(heading.len() + 1, &preparation_text(draft, str::to_owned));
     }
-    let proposed_settings = execution_settings(draft);
+    let show_check_runs =
+        draft.definition.check_runs > 1 || ready.is_some_and(|r| r.definition.check_runs > 1);
+    let proposed_settings = execution_settings(draft, show_check_runs);
     if let Some(ready) = ready {
         let _ = write!(text, "\n{}", section("Effective ready", ready));
         text.push_str("\nExecution setting changes (ready → proposed)\n");
         let start = text.len();
-        for ((setting, proposed), (_, effective)) in
-            proposed_settings.into_iter().zip(execution_settings(ready))
+        for ((setting, proposed), (_, effective)) in proposed_settings
+            .into_iter()
+            .zip(execution_settings(ready, show_check_runs))
         {
             if proposed != effective {
                 let _ = writeln!(text, "{setting}: {effective} → {proposed}");
@@ -456,6 +467,7 @@ mod tests {
                 attempt_limit: Some(3),
                 timeout_ms: Some(123_000),
                 stage_timeout_ms: None,
+                check_runs: 1,
             },
         }
     }

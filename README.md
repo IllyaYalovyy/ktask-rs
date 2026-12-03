@@ -233,8 +233,10 @@ In `--demo`, task/settings changes last only for the session. Import/export uses
 files**, not disk: `/demo/import.tsv` is valid and `/demo/invalid.tsv` exercises errors.
 An exported `/demo/*.tsv` file includes model/effort settings and limits and can be imported
 again during the same session. These are definition exports, not history backups.
-Normal import/export reads and writes **real files**. The `ktask-tasks-v4` escaped TSV format (v3, v2 and v1 still import)
-preserves all acceptance criteria, work category, review lenses, provider/model/effort, and limits. Imports preview and commit
+Normal import/export reads and writes **real files**. Escaped TSV preserves acceptance criteria,
+work category, review lenses, provider/model/effort, and limits. Exports that include repeat checks
+use `ktask-tasks-v5`. Single-run definitions still export as v4. Versions v1 through v5 import.
+Imports preview and commit
 as one batch; exports replace files atomically after confirmation. These are definition exports,
 not history backups. Relative file paths use the invocation working directory. Files are limited to 4 MiB
 on import. Demo files are not interchangeable with this format.
@@ -386,6 +388,14 @@ clears it). Limits are `--attempt-limit N|unlimited` (default 3), `--task-limit 
 `--stage-limit off|on|DURATION`. Other per-task options are `--kind ai|human|docs`,
 `--category NAME` and `--lens NAME`. An edit adds a new revision; a running or finished task cannot
 be edited, and `ktask show 7` prints the effective settings. TUI: **e** Edit the task, then **Models**.
+
+Set `--check-runs N` on `ktask add` or `ktask edit`, or set **Full-suite check runs** in
+the task's **Models** dialog. For a category with project checks enabled, a value above 1
+requires that many consecutive fresh passes of all enabled checks after work. Each execution
+has its own result and transcript in the attempt evidence. A failed check ends the series.
+Pause preserves finished checks in the current series while the tree, review base and check
+configuration match. The default of 1 allows normal receipt reuse. Starting-state checks
+follow the project policy.
 
 ### Which value wins
 

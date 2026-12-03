@@ -493,6 +493,7 @@ fn automatic_housekeeping_drains_large_closed_history_and_empty_directories() ->
         attempt_limit: Some(1),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let mut tasks = vec![first];
     tasks.extend(service.create(&vec![definition; 204], None, true)?);
@@ -640,6 +641,7 @@ fn paused_and_waiting_attempts_keep_output_while_closed_history_is_cleaned() -> 
             attempt_limit: Some(2),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         };
         let task = service.create(&[definition], None, true)?[0];
         let version = service.current_task()?.unwrap().version;
@@ -988,6 +990,7 @@ fn closed_service() -> Result<(crate::scratch::Scratch, Service, i64)> {
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         None,
         true,
@@ -1049,6 +1052,7 @@ fn sweep_fixture() -> Result<SweepFixture> {
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         None,
         true,
@@ -1409,6 +1413,7 @@ fn sweep_receipt_requests_wrap_for_earlier_newly_closed_attempt() -> Result<()> 
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         None,
         true,
@@ -1680,6 +1685,7 @@ fn directory_phase_rechecks_protection_acquired_after_file_phase() -> Result<()>
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         None,
         true,

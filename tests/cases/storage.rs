@@ -179,6 +179,7 @@ fn stop_cancels_failed_attempt_question_and_terminal_lifecycle_wins() -> Result 
             attempt_limit: None,
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         "Break down stopped work",
         true,
@@ -245,6 +246,7 @@ fn stopped_successor_starts_fresh_and_rechecks_handed_off_delivery() -> Result {
             attempt_limit: None,
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         },
         category: None,
         lenses: Vec::new(),
@@ -695,7 +697,15 @@ fn task_override_and_new_revision_do_not_rewrite_attempt_failure() -> Result {
     let p = project(db, "retry")?;
     let id = task(db, p, "5")?;
     db.execute("INSERT INTO attempts(project_id, task_id, revision, number, state, execution_token, started_at_ms, finished_at_ms, outcome, failure_category) VALUES (?1, ?2, 1, 1, 'failed', 'failed-attempt', 100, 110, 'Tests failed', 'check')", params![p, id])?;
-    db.execute("INSERT INTO task_revisions SELECT task_id, 2, 'ready', kind, title, goal, 'Increase execution effort', 'ai', 'remediator', NULL, NULL, NULL, 120, 120, 'ai', 'remediator' FROM task_revisions WHERE task_id = ?1", [id])?;
+    db.execute(
+        "INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, change_reason,
+            created_by_kind, created_by, attempt_limit, attempt_timeout_ms, stage_timeout_ms,
+            check_runs, created_at_ms, decided_at_ms, decided_by_kind, decided_by)
+         SELECT task_id, 2, 'ready', kind, title, goal, 'Increase execution effort',
+            'ai', 'remediator', NULL, NULL, NULL, check_runs, 120, 120, 'ai', 'remediator'
+         FROM task_revisions WHERE task_id = ?1",
+        [id],
+    )?;
     db.execute("INSERT INTO revision_models SELECT task_id, 2, role, provider, 'other-model', 'high' FROM revision_models WHERE task_id = ?1 AND revision = 1", [id])?;
     assert_eq!(scalar(db, "SELECT revision FROM current_tasks")?, 2);
     assert_eq!(scalar(db, "SELECT revision FROM attempts")?, 1);

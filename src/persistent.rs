@@ -37,6 +37,7 @@ pub const REFRESH_INTERVAL: Duration = Duration::from_millis(500);
 
 const PROJECT_DEFAULTS: &str = "Project defaults";
 const APPLY_DEFAULTS: &str = "Apply current project defaults";
+const CHECK_RUNS: &str = "Full-suite check runs";
 const SUPERVISOR_STARTED: &str = "Supervisor started · close TUI safely · Pause stops execution";
 const QUEUE_CONTINUATION_PENDING: &str = "Queue continuation pending";
 const DEPENDENCY: &str = "Dependency";
@@ -573,6 +574,12 @@ impl StoredWorkspace {
             &["Keep task settings", APPLY_DEFAULTS],
             "Keep task settings",
         ));
+        if revision.runs_checks() {
+            fields.push(Field::text(
+                CHECK_RUNS,
+                &revision.definition.check_runs.to_string(),
+            ));
+        }
         let defaults = self
             .service
             .defaults()
@@ -779,6 +786,7 @@ impl StoredWorkspace {
                 attempt_limit: Some(3),
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             }
         };
         definition.title = dialog.get(forms::TITLE).into();
@@ -858,6 +866,13 @@ impl StoredWorkspace {
         definition.attempt_limit = limit(dialog.get(forms::ATTEMPT_LIMIT))?;
         definition.timeout_ms = domain::limits::parse(dialog.get(forms::TASK_TIME))?;
         definition.stage_timeout_ms = domain::limits::parse(dialog.get(forms::STAGE_TIME))?;
+        if models_revision(task).runs_checks() {
+            definition.check_runs = dialog
+                .get(CHECK_RUNS)
+                .trim()
+                .parse()
+                .map_err(|_| "Check runs must be positive")?;
+        }
         if apply_defaults {
             let defaults = self.service.defaults().map_err(|e| e.to_string())?;
             if !dialog.body.contains(&defaults_preview(&defaults)) {
@@ -1303,7 +1318,7 @@ impl Backend for StoredWorkspace {
             Action::Import => Some(Dialog::new(
                 DialogKind::Import,
                 "Import task definitions · disk",
-                "Read a ktask-tasks-v4 (or v3, v2, v1) TSV export. Preview before committing.\nImports create new tasks, not copied attempt/history records.",
+                "Read a ktask-tasks TSV export (v1 through v5). Preview before committing.\nImports create new tasks, not copied attempt/history records.",
                 vec![Field::text(forms::SOURCE, "tasks.tsv")],
             )),
             Action::Export => Some(Dialog::new(

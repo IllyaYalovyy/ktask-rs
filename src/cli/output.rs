@@ -78,7 +78,7 @@ pub fn definition(d: &Definition) -> Value {
         .zip(&d.models)
         .map(|(role, model)| ((*role).into(), json!(model)))
         .collect();
-    json!({"title":d.title, "goal":d.goal, "kind":d.kind, "category":d.category, "lenses":d.lenses, "criteria":d.criteria, "models":models, "attempt_limit":d.attempt_limit, "timeout_ms":d.timeout_ms, "stage_timeout_ms":d.stage_timeout_ms})
+    json!({"title":d.title, "goal":d.goal, "kind":d.kind, "category":d.category, "lenses":d.lenses, "criteria":d.criteria, "models":models, "attempt_limit":d.attempt_limit, "timeout_ms":d.timeout_ms, "stage_timeout_ms":d.stage_timeout_ms, "check_runs":d.check_runs})
 }
 pub fn summary(task: &Task) -> Value {
     let selected = task.definition();

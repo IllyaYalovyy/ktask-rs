@@ -274,6 +274,7 @@ pub fn breakdown_definitions(
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         })
         .collect()
 }
@@ -670,6 +671,7 @@ mod tests {
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             },
             "evidence",
         )

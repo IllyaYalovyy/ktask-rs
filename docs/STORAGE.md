@@ -581,6 +581,8 @@ Durable phase within one attempt. Initial implementation is round zero; at most 
 | `verified_tree` | TEXT | no | Git tree fingerprint binding the retained proof to source content. |
 | `verified_environment` | TEXT | no | Retained, no longer used: always empty on new rows. |
 | `reset_fresh` | INTEGER | no | Unused; always 0. Kept because V1 reconciliation cannot drop columns. |
+| `repeat_check_plan` | TEXT | yes | Active series inputs, including the source tree, review base, required run count and ordered check definitions with effective timeouts. NULL when no series is active. |
+| `repeat_check_after_step` | INTEGER | no | Step ID immediately preceding the series within the attempt, or 0 if there was no preceding step. Used with the active plan to resume interrupted verification. |
 | `why` | TEXT | no | A short explanation for the current repair round or a temporary check timeout extension. |
 
 - PK `(attempt_id)`.
@@ -630,6 +632,8 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `reused_from_step_id` | INTEGER | yes | Source check step whose passing result was reused; NULL for actual runs and AI phases. |
 | `workflow_phase` | TEXT | yes | Workflow phase captured when the step is recorded. A supervisor repair records `fix`. NULL when no phase was recorded. |
 | `workflow_event_id` | INTEGER | yes | Progress or recheck event in this attempt in effect when the step started. NULL when unavailable. |
+| `repeat_check_after_step` | INTEGER | yes | Series boundary copied from attempt progress on launch. Together with the attempt ID it identifies the series. NULL for steps outside a repeat series. |
+| `repeat_check_run` | INTEGER | yes | One-based number of the full-suite run within the series. Both series fields are present only for fresh check executions. |
 | `exit_code` | INTEGER | yes | Tool exit status; NULL if no exit was observed. |
 | `report_required` | INTEGER | no | Whether this invocation requires a complete version 1 project report. |
 | `check_report` | TEXT | yes | Structured project report and protocol errors. NULL for historical, interrupted or unlaunched checks. |
@@ -649,6 +653,7 @@ Check counts come from complete project-owned reports in [the reporting contract
 - FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
 - Index `ix_steps_check`: `INDEX ix_steps_check ON attempt_steps(project_check_id)`.
 - Index `ix_steps_check_source`: `INDEX ix_steps_check_source ON attempt_steps(project_id, source_tree, command, working_directory, id DESC) WHERE role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed')`.
+- Index `ix_steps_repeat_check`: `INDEX ix_steps_repeat_check ON attempt_steps(attempt_id, repeat_check_after_step, id) WHERE repeat_check_run IS NOT NULL`.
 - Index `ix_steps_session`: `INDEX ix_steps_session ON attempt_steps(session_id)`.
 - UQ `(id, task_id, revision)`.
 - UQ `(id, project_id, task_id, revision)`.
@@ -2129,6 +2134,7 @@ Versioned definition, limits, and approval decision. Select the newest ready rev
 | `attempt_limit` | INTEGER | yes | Maximum charged attempts for the task across revisions; positive, NULL = unlimited. |
 | `attempt_timeout_ms` | INTEGER | yes | Task limit: cumulative active time across all attempts in milliseconds; positive, NULL = unlimited. Waiting/paused time is excluded. |
 | `stage_timeout_ms` | INTEGER | yes | Stage limit: longest one agent turn (execution, review, validation, remediator or repair) may run without a result, in milliseconds; restarts with every turn; positive, NULL = unlimited. A stalled turn fails as a timeout without spending budget and is repaired automatically. |
+| `check_runs` | INTEGER | no | Positive full-suite run count for verification. The default of 1 permits ordinary reuse. Higher values require consecutive fresh passes in one series. |
 | `created_at_ms` | INTEGER | no | Creation time. |
 | `decided_at_ms` | INTEGER | yes | Decision time, not before creation. |
 | `decided_by_kind` | TEXT | yes | human, ai, system; NULL for draft. |

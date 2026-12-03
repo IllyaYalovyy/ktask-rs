@@ -153,8 +153,9 @@ impl Service {
     pub fn at_starting_state(&self, run: &Run) -> Result<bool> {
         Ok(self.db.connection().query_row(
             "SELECT NOT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role='execution')
-               AND coalesce((SELECT role FROM attempt_steps WHERE attempt_id=?1 ORDER BY id LIMIT 1),'')='check'",
-            [run.attempt],
+               AND coalesce((SELECT role='check' AND (?2=1 OR workflow_phase='baseline')
+                   FROM attempt_steps WHERE attempt_id=?1 ORDER BY id LIMIT 1),0)",
+            params![run.attempt, run.definition.check_runs],
             |r| r.get(0),
         )?)
     }
@@ -269,6 +270,7 @@ impl Service {
             "INSERT INTO attempt_progress(attempt_id,repair_round,phase,context,evidence,verified_tree,why)
              VALUES (?1,?2,?3,?4,?5,?6,?7)
              ON CONFLICT(attempt_id) DO UPDATE SET repair_round=excluded.repair_round,
+                 repeat_check_plan=CASE WHEN phase=excluded.phase THEN repeat_check_plan END,
                  phase=excluded.phase,context=excluded.context,evidence=excluded.evidence,
                  verified_tree=excluded.verified_tree,why=excluded.why",
             params![

@@ -357,6 +357,7 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
                 attempt_limit: Some(3),
                 timeout_ms: None,
                 stage_timeout_ms: None,
+                check_runs: 1,
             };
             Ok(Response {
                 id: Some(service.file_follow_up(

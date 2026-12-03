@@ -78,6 +78,7 @@ mod tests {
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         };
         let mut changes = std::collections::BTreeMap::new();
         changes.insert("execution".into(), None);
@@ -123,6 +124,7 @@ mod tests {
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         };
         let original = definition.models.clone();
         let changes = ModelOverrides(Some(std::collections::BTreeMap::from([

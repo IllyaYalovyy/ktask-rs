@@ -92,6 +92,7 @@ fn any_model_name_saves_and_only_structure_is_rejected_atomically() -> Result {
         attempt_limit: Some(2),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let id = service.create(&[definition.clone()], None, true)?[0];
     for (index, role) in ROLES.iter().enumerate() {
@@ -457,6 +458,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let id = a.create(std::slice::from_ref(&d), None, true)?[0];
     let mut updated = configured.clone();
@@ -847,6 +849,7 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let id = own.create(std::slice::from_ref(&definition), None, true)?[0];
     let mut own_models = own.project_overrides()?;
@@ -1143,6 +1146,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
         attempt_limit: None,
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let id = own.create(std::slice::from_ref(&definition), None, true)?[0];
     let task = own.task(id)?.unwrap();
@@ -1191,6 +1195,7 @@ fn stale_user_defaults_never_overwrite_newer_models_from_any_writer() -> Result 
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let id = form.create(std::slice::from_ref(&definition), None, true)?[0];
 

@@ -235,6 +235,7 @@ impl Settings {
             && self.effort.is_empty()
             && self.clear_model.is_empty()
             && self.attempt_limit.is_none()
+            && self.check_runs.is_none()
             && self.timeout_ms.is_none()
             && self.task_limit.is_none()
             && self.stage_limit.is_none()
@@ -280,6 +281,9 @@ impl Settings {
         }
         if let Some(limit) = self.attempt_limit {
             d.attempt_limit = limit.0;
+        }
+        if let Some(runs) = self.check_runs {
+            d.check_runs = runs;
         }
         if let Some(limit) = self.timeout_ms.or(self.task_limit) {
             d.timeout_ms = limit.0;
@@ -370,6 +374,7 @@ pub(super) fn add(service: &mut Service, add: &Add) -> Result<Reply> {
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     add.settings.apply(&mut definition)?;
     Ok(created(service.create(

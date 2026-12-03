@@ -210,6 +210,7 @@ fn definition(title: &str) -> Definition {
         attempt_limit: Some(3),
         timeout_ms: Some(600_000),
         stage_timeout_ms: None,
+        check_runs: 1,
     }
 }
 /// The project lives beside, not around, the instance's state and the fixtures' records, as

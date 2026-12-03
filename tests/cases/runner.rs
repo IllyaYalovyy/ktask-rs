@@ -28,6 +28,8 @@ mod knowledge;
 mod limits;
 #[path = "queue_review.rs"]
 mod queue_review;
+#[path = "repeat_checks.rs"]
+mod repeat_checks;
 
 #[test]
 fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> Result {
@@ -2100,6 +2102,7 @@ fn protected_closed_attempt_directories_settle_after_bounded_sweep() -> Result {
         attempt_limit: Some(1),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let tasks = service.create(&vec![definition; 130], None, true)?;
     let mut last_evidence = PathBuf::new();
@@ -3166,6 +3169,7 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
+            check_runs: 1,
         }],
         None,
         true,
@@ -3272,6 +3276,7 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
         attempt_limit: Some(1),
         timeout_ms: None,
         stage_timeout_ms: None,
+        check_runs: 1,
     };
     let tasks = service.create(&vec![definition; 900], None, true)?;
     for task in tasks {
@@ -8246,7 +8251,16 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
     // An edit while paused is what the next Resume runs: readiness checks it, and the
     // work continues in a new attempt on that revision.
     let db = f.db()?;
-    db.connection().execute("INSERT INTO task_revisions SELECT task_id,2,lifecycle,kind,title,goal,change_reason,created_by_kind,created_by,attempt_limit,attempt_timeout_ms,stage_timeout_ms,created_at_ms,decided_at_ms,decided_by_kind,decided_by FROM task_revisions WHERE task_id=1 AND revision=1", [])?;
+    db.connection().execute(
+        "INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, change_reason,
+            created_by_kind, created_by, attempt_limit, attempt_timeout_ms, stage_timeout_ms,
+            check_runs, created_at_ms, decided_at_ms, decided_by_kind, decided_by)
+         SELECT task_id, 2, lifecycle, kind, title, goal, change_reason,
+            created_by_kind, created_by, attempt_limit, attempt_timeout_ms, stage_timeout_ms,
+            check_runs, created_at_ms, decided_at_ms, decided_by_kind, decided_by
+         FROM task_revisions WHERE task_id=1 AND revision=1",
+        [],
+    )?;
     db.connection().execute("INSERT INTO revision_models SELECT task_id,2,role,provider,model,effort FROM revision_models WHERE task_id=1 AND revision=1", [])?;
     db.connection().execute(
         "UPDATE revision_models SET effort='high' WHERE task_id=1 AND revision=2 AND role='review'",

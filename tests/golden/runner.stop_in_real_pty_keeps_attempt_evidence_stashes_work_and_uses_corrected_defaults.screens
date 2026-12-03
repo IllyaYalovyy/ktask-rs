@@ -429,20 +429,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│                                                                            │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Review · repair r│Validation effort (blank = none)                                            │                              │
-│• Workflow · Check · repair ro│                                                                            │                              │
-│• Workflow · Implement · repai│Remediation provider/model                                                  │                              │
-│• Supervisor started          │codex/remediation                                                           │                              │
-│• Current task attempt recorde│Remediation effort (blank = none)                                           │                              │
-│• #1 created: Stop invalid eff│                                                                            │                              │
-│                              │Attempt limit (blank = unlimited)                                           │                              │
-│                              │3                                                                           │                              │
+│• Workflow · Review · repair r│Remediation provider/model                                                  │                              │
+│• Workflow · Check · repair ro│codex/remediation                                                           │                              │
+│• Workflow · Implement · repai│Remediation effort (blank = none)                                           │                              │
+│• Supervisor started          │                                                                            │                              │
+│• Current task attempt recorde│Attempt limit (blank = unlimited)                                           │                              │
+│• #1 created: Stop invalid eff│3                                                                           │                              │
 │                              │Task time limit (all attempts)                                              │                              │
 │                              │< Off >   click / Space to change                                           │                              │
 │                              │Stage time limit (one agent turn)                                           │                              │
 │                              │< Off >   click / Space to change                                           │                              │
 │                              │Project defaults                                                            │                              │
 │                              │< Apply current project defaults >   click / Space to change                │                              │
+│                              │Full-suite check runs                                                       │                              │
+│                              │1                                                                           │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯

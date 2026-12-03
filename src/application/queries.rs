@@ -1049,7 +1049,7 @@ fn read_revisions(
     filter: &str,
     parameters: impl rusqlite::Params,
 ) -> Result<Vec<Revision>> {
-    let mut stmt = db.prepare_cached(&format!("SELECT revision, lifecycle, title, goal, kind, attempt_limit, attempt_timeout_ms, coalesce(decided_by_kind, created_by_kind) || ': ' || coalesce(decided_by, created_by), stage_timeout_ms FROM task_revisions WHERE task_id = ?1{filter} ORDER BY revision"))?;
+    let mut stmt = db.prepare_cached(&format!("SELECT revision, lifecycle, title, goal, kind, attempt_limit, attempt_timeout_ms, coalesce(decided_by_kind, created_by_kind) || ': ' || coalesce(decided_by, created_by), stage_timeout_ms, check_runs FROM task_revisions WHERE task_id = ?1{filter} ORDER BY revision"))?;
     let mut revisions = stmt
         .query_map(parameters, |r| {
             Ok(Revision {
@@ -1068,6 +1068,7 @@ fn read_revisions(
                     attempt_limit: r.get(5)?,
                     timeout_ms: r.get(6)?,
                     stage_timeout_ms: r.get(8)?,
+                    check_runs: r.get(9)?,
                     criteria: Vec::new(),
                     models: std::array::from_fn(|_| None),
                 },

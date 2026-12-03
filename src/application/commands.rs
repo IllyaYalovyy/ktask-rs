@@ -59,10 +59,14 @@ pub(super) fn write_revision(
     (category, lenses): (Option<&categories::Category>, &[lenses::Lens]),
 ) -> Result<()> {
     definition.validate()?;
-    tx.execute("INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, created_by_kind, created_by, attempt_limit, attempt_timeout_ms, created_at_ms, decided_at_ms, decided_by_kind, decided_by, stage_timeout_ms)
-        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
+    require(
+        definition.check_runs == 1 || category.is_some_and(|category| category.checks),
+        "Repeat checks require a work category with project checks enabled",
+    )?;
+    tx.execute("INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, created_by_kind, created_by, attempt_limit, attempt_timeout_ms, created_at_ms, decided_at_ms, decided_by_kind, decided_by, stage_timeout_ms, check_runs)
+        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",
         params![task, number, if ready { "ready" } else { "draft" }, definition.kind.as_str(), definition.title, definition.goal, actor.kind.as_str(), actor.name, definition.attempt_limit, definition.timeout_ms, now,
-            ready.then_some(now), ready.then_some(actor.kind.as_str()), ready.then_some(&actor.name), definition.stage_timeout_ms])?;
+            ready.then_some(now), ready.then_some(actor.kind.as_str()), ready.then_some(&actor.name), definition.stage_timeout_ms, definition.check_runs])?;
     if let Some(category) = category {
         categories::write_pin(tx, task, number, category)?;
     }
@@ -295,6 +299,7 @@ impl Service {
             attempt_limit: Some(3),
             timeout_ms: run.definition.timeout_ms,
             stage_timeout_ms: run.definition.stage_timeout_ms,
+            check_runs: 1,
         };
         self.validate_definition_models(&definition)?;
         let tx = self

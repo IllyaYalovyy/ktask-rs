@@ -190,31 +190,7 @@ fn phases(
                 checks::run(service, run, ctx, checks, (&tree, base.base()))?
             }
             Phase::Judge | Phase::FinalJudge => remediate(service, run, ctx)?,
-            Phase::Check | Phase::VerifyFix if !run.runs_checks() => {
-                let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
-                let scope = review_scope(service, run, ctx, &tree)?;
-                progress.verified_tree = tree;
-                Outcome::Passed(scope)
-            }
-            Phase::Check | Phase::VerifyFix => {
-                let workers = ctx.scratch_root();
-                let before = ctx.workspace.fingerprint(&workers)?;
-                let base = review_range(service, run, ctx, &before)?;
-                match checks::run(service, run, ctx, checks, (&before, base.base()))? {
-                    Outcome::Passed(evidence) => {
-                        let after = ctx.workspace.fingerprint(&workers)?;
-                        if before != after {
-                            let paths = ctx.workspace.tree_difference(&before, &after)?;
-                            Outcome::Changes { report: format!("Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source.") }
-                        } else {
-                            let scope = review_scope(service, run, ctx, &after)?;
-                            progress.verified_tree = after;
-                            Outcome::Passed(format!("{evidence}{scope}"))
-                        }
-                    }
-                    other => other,
-                }
-            }
+            Phase::Check | Phase::VerifyFix => verify_work(service, run, ctx, checks, progress)?,
             Phase::Review if run.lenses.is_empty() => {
                 ai(service, run, ctx, "review", &progress.evidence)?
             }
@@ -315,12 +291,14 @@ fn phases(
                     progress.evidence.push_str(&report);
                     // The live explanation kept the trigger. The verified decision is now
                     // the outcome, including when verification resumed in a new process.
-                    progress.why = service
-                        .remediator_report(run)?
-                        .as_deref()
-                        .and_then(|report| report.lines().next())
-                        .unwrap_or("Fixed by the remediator")
-                        .to_owned();
+                    if !progress.why.starts_with("Accepted by the remediator:") {
+                        progress.why = service
+                            .remediator_report(run)?
+                            .as_deref()
+                            .and_then(|report| report.lines().next())
+                            .unwrap_or("Fixed by the remediator")
+                            .to_owned();
+                    }
                     settle_by_remediator(service, run, progress)?;
                 }
                 Phase::Validate | Phase::Decide => {
@@ -404,6 +382,45 @@ fn phases(
         }
         service.save_progress(run, progress)?;
     }
+}
+
+fn verify_work(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    checks: &[Check],
+    progress: &mut Progress,
+) -> Result<Outcome> {
+    let workers = ctx.scratch_root();
+    let before = ctx.workspace.fingerprint(&workers)?;
+    if !run.runs_checks() {
+        let scope = review_scope(service, run, ctx, &before)?;
+        progress.verified_tree = before;
+        return Ok(Outcome::Passed(scope));
+    }
+
+    let base = review_range(service, run, ctx, &before)?;
+    let verify = if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
+        checks::repeat
+    } else {
+        checks::run
+    };
+    let evidence = match verify(service, run, ctx, checks, (&before, base.base()))? {
+        Outcome::Passed(evidence) => evidence,
+        other => return Ok(other),
+    };
+    let after = ctx.workspace.fingerprint(&workers)?;
+    if before != after {
+        let paths = ctx.workspace.tree_difference(&before, &after)?;
+        return Ok(Outcome::Changes {
+            report: format!(
+                "Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source."
+            ),
+        });
+    }
+    let scope = review_scope(service, run, ctx, &after)?;
+    progress.verified_tree = after;
+    Ok(Outcome::Passed(format!("{evidence}{scope}")))
 }
 
 /// Before using verified evidence, send changed work through verification again.
@@ -504,12 +521,17 @@ fn remediated(
     };
     match judgment {
         agent::Judgment::Accept { reason } => {
-            progress.verified_tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
             progress
                 .evidence
                 .push_str(&format!("\nremediator: accepted the work: {reason}"));
             progress.why = format!("Accepted by the remediator: {}", headline(&reason));
             service.note(run, &progress.why)?;
+            if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
+                progress.phase = Phase::VerifyFix;
+                progress.verified_tree.clear();
+                return Ok(());
+            }
+            progress.verified_tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
             settle_by_remediator(service, run, progress)
         }
         agent::Judgment::Fixed { summary, reason } => {

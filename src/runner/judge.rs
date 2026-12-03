@@ -369,6 +369,7 @@ pub(super) fn apply_judgment(
                     attempt_limit: Some(3),
                     timeout_ms: run.definition.timeout_ms,
                     stage_timeout_ms: run.definition.stage_timeout_ms,
+                    check_runs: 1,
                 })
                 .collect();
             if service.attempt_delivery(run)?.stage == Stage::Work {

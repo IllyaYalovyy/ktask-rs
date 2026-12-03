@@ -54,6 +54,7 @@ fn definition() -> Definition {
         attempt_limit: Some(5),
         timeout_ms: Some(600_000),
         stage_timeout_ms: None,
+        check_runs: 1,
     }
 }
 

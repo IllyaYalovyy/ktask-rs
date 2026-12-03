@@ -871,7 +871,7 @@ pub enum Command {
         #[arg(long)]
         apply: bool,
     },
-    /// Preview or atomically import a ktask-tasks-v4 (or v3, v2, v1) TSV file.
+    /// Preview or atomically import a ktask-tasks TSV file (v1 through v5).
     Import {
         /// TSV file written by export.
         file: PathBuf,
@@ -1301,6 +1301,9 @@ pub struct Settings {
     /// Positive count or unlimited. New tasks default to 3.
     #[arg(long, value_parser = limit)]
     pub attempt_limit: Option<Limit>,
+    /// Consecutive fresh full-suite runs required after work. Defaults to 1 (allows reuse).
+    #[arg(long, value_parser = clap::value_parser!(i64).range(1..))]
+    pub check_runs: Option<i64>,
     /// Positive task-wide active milliseconds or unlimited. New tasks default to unlimited.
     #[arg(long, value_parser = limit)]
     pub timeout_ms: Option<Limit>,

@@ -212,6 +212,7 @@ mod tests {
                 attempt_limit: Some(1),
                 timeout_ms: Some(600_000),
                 stage_timeout_ms: None,
+                check_runs: 1,
             }],
             None,
             true,

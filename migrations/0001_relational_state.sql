@@ -319,6 +319,7 @@ CREATE TABLE task_revisions (
     attempt_limit INTEGER CHECK (attempt_limit > 0),
     attempt_timeout_ms INTEGER CHECK (attempt_timeout_ms > 0),
     stage_timeout_ms INTEGER CHECK (stage_timeout_ms > 0),
+    check_runs INTEGER NOT NULL DEFAULT 1 CHECK (check_runs > 0),
     created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
     decided_at_ms INTEGER CHECK (decided_at_ms >= created_at_ms),
     decided_by_kind TEXT CHECK (decided_by_kind IN ('human', 'ai', 'system')),
@@ -708,6 +709,8 @@ CREATE TABLE attempt_progress (
     verified_tree TEXT NOT NULL DEFAULT '',
     verified_environment TEXT NOT NULL DEFAULT '',
     reset_fresh INTEGER NOT NULL DEFAULT 0 CHECK (reset_fresh IN (0,1)),
+    repeat_check_plan TEXT,
+    repeat_check_after_step INTEGER NOT NULL DEFAULT 0 CHECK (repeat_check_after_step >= 0),
     -- One readable line: why the current fix round runs (failing check or judge's reason).
     why TEXT NOT NULL DEFAULT ''
 ) STRICT;
@@ -783,6 +786,9 @@ CREATE TABLE attempt_steps (
     reused_from_step_id INTEGER REFERENCES attempt_steps(id),
     workflow_phase TEXT,
     workflow_event_id INTEGER,
+    repeat_check_after_step INTEGER CHECK (repeat_check_after_step >= 0),
+    repeat_check_run INTEGER CHECK (repeat_check_run IS NULL OR
+        (repeat_check_run > 0 AND role = 'check' AND reused_from_step_id IS NULL)),
     exit_code INTEGER,
     report_required INTEGER NOT NULL DEFAULT 0 CHECK (report_required = 0 OR (report_required = 1 AND role = 'check')),
     check_report TEXT CHECK (check_report IS NULL OR (role = 'check' AND exit_code IS NOT NULL AND json_valid(check_report))),
@@ -795,6 +801,7 @@ CREATE TABLE attempt_steps (
     final_question TEXT CHECK (final_question IS NULL OR (role='remediation' AND state='succeeded' AND length(trim(final_question))>0)),
     discussion_context TEXT CHECK (discussion_context IS NULL OR
         (role='execution' AND discussion_context IN ('offered','received'))),
+    CHECK ((repeat_check_after_step IS NULL) = (repeat_check_run IS NULL)),
     UNIQUE (attempt_id, ordinal),
     UNIQUE (id, project_id, task_id, revision),
     UNIQUE (id, task_id, revision),
@@ -1389,6 +1396,8 @@ CREATE INDEX ix_attempts_revision ON attempts(task_id, revision);
 CREATE INDEX ix_sessions_task ON ai_sessions(task_id, project_id);
 CREATE INDEX ix_steps_session ON attempt_steps(session_id);
 CREATE INDEX ix_steps_check ON attempt_steps(project_check_id);
+CREATE INDEX ix_steps_repeat_check ON attempt_steps(attempt_id, repeat_check_after_step, id)
+    WHERE repeat_check_run IS NOT NULL;
 CREATE INDEX ix_steps_check_source ON attempt_steps(project_id, source_tree, command, working_directory, id DESC)
     WHERE role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed');
 CREATE INDEX ix_criteria_results_definition ON criterion_results(task_id, revision, criterion_ordinal);
