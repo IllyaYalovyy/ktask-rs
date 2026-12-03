@@ -910,7 +910,7 @@ impl Service {
         let task = self
             .task(target.id)?
             .filter(|t| t.version == target.version)
-            .ok_or_else(|| Error::Conflict("Task changed elsewhere; refresh the task".into()))?;
+            .ok_or_else(|| Error::Conflict(REFRESH_TASK.into()))?;
         task.require(Action::CopyToQueue)?;
         let definition = task.definition().definition.clone();
         let ready = matches!(self.actor.kind, ActorKind::Human);

@@ -614,6 +614,7 @@ fn readiness_controls(app: &App) -> Vec<(&'static str, Action)> {
         ("v Approve", Action::Approve),
         ("n Reject", Action::Reject),
         ("p Pause", Action::Pause),
+        ("s Stop", Action::Stop),
         (run_label(app), Action::Run),
     ] {
         if app.enabled(action) {
@@ -639,7 +640,7 @@ fn draw_fields(
             remaining_draft: Some(revision),
             ..
         } => Cow::Owned(format!(
-            " · Keeps the ready revision. Draft {revision} needs approval."
+            " · Keeps the ready revision. Revision {revision} then needs approval."
         )),
         DialogKind::RevisionDecision {
             approve: false,

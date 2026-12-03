@@ -51,7 +51,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │configured for this project → git config user.name 'Your Name' && git       │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
-│          │[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
+│          │[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │          │
 ╰──────────│                                                                            │──────────╯
 #111 [r Rec│                                                                            │] [F8 More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯

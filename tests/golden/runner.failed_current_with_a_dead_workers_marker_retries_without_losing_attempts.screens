@@ -29,7 +29,7 @@
 │• command conflict: │no attempt.                                                                 │                    │
 │  parsing a value at│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │• Workflow · Fix · r│                                                                            │                    │
-│  Why: command confl│[c Checks] [m Models] [r Retry] [u Refresh] [Close]                         │                    │
+│  Why: command confl│[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
 │• Workflow · Remedia│                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [r Retry] [Enter D╰────────────────────────────────────────────────────────────────────────────╯[c Models] [F8 More]

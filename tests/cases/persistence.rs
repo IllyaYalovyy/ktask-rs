@@ -4,7 +4,7 @@ use ktask_rs_mk3::{
         Actor, ActorKind, Definition, EvidenceCursor, EvidenceSearch, Kind, ModelConfig, Service,
         VersionedTask, transfer,
     },
-    storage::Database,
+    storage::{Database, Error},
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -439,6 +439,10 @@ fn copy_keeps_spent_attempt_in_history_and_waits_after_running_current() -> Resu
         now_ms: now,
     })?;
     let usage_before = service.project_usage()?.label();
+    let stale = service.copy_to_queue(spent_target, None).unwrap_err();
+    assert!(matches!(stale, Error::Conflict(message)
+        if message == "Task changed elsewhere; refresh the task"));
+    assert_eq!(service.snapshot()?.queue.len(), 1);
     let closed_target = target(&mut service, spent_id)?;
     let copy = service.copy_to_queue(closed_target, None)?;
     let snapshot = service.snapshot()?;
@@ -928,7 +932,9 @@ fn revision_decisions_refuse_a_new_draft_until_the_preview_is_reopened() -> Resu
                 s.contains(&button)
                     && s.contains("Proposed revision 3 · Replacement draft")
                     && (approve
-                        || s.contains("Reason · Keeps the ready revision. Draft 2 needs approval."))
+                        || s.contains(
+                            "Reason · Keeps the ready revision. Revision 2 then needs approval.",
+                        ))
             })?;
             crate::support::record(&reopened_step, mouse, &reopened);
             if !approve {

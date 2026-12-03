@@ -15191,14 +15191,7 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         assert_eq!(session.state, "paused");
         assert_eq!(fs::read_to_string(f.root.join("partial.txt"))?, "partial");
 
-        press(&mut t, mouse, "s Stop", "s")?;
-        t.screen("stop confirmation", |s| {
-            s.contains("╭ Stop #1") && s.contains("[Apply]")
-        })?;
-        press(&mut t, mouse, "Apply", "\r")?;
-        t.screen("draft can now be decided", |s| {
-            s.contains("Current #1 · Needs approval") && s.contains("Pending revision 4")
-        })?;
+        stop_paused_attempt_from_readiness(&f, &mut t, mouse, &after_resume)?;
         f.ok(&["approve", "1"])?;
         assert_eq!(f.ok(&["show", "1"])?["selected_revision"], 4);
         t.send("q")?;
@@ -15206,6 +15199,48 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         f.no_scratch()?;
     }
     Ok(())
+}
+
+fn stop_paused_attempt_from_readiness(
+    f: &Fixture,
+    t: &mut Terminal,
+    mouse: bool,
+    paused: &Value,
+) -> Result {
+    open_stop_from_readiness(t, mouse)?;
+    press(t, mouse, "Cancel", "\x1b")?;
+    t.screen("still paused after cancelling Stop", |s| {
+        s.contains("Current #1 · Paused") && !s.contains("╭ Stop #1")
+    })?;
+    assert_eq!(f.ok(&["show", "1"])?["version"], paused["version"]);
+    assert_eq!(fs::read_to_string(f.root.join("partial.txt"))?, "partial");
+
+    let confirmation = open_stop_from_readiness(t, mouse)?;
+    crate::support::record("STOP CONFIRMATION FROM READINESS", mouse, &confirmation);
+    press(t, mouse, "Apply", "\r")?;
+    let stopped = t.screen("draft can now be decided", |s| {
+        s.contains("Current #1 · Needs approval") && s.contains("Pending revision 4")
+    })?;
+    crate::support::record("DRAFT CAN BE DECIDED AFTER STOP", mouse, &stopped);
+    let after_stop = f.ok(&["show", "1"])?;
+    let attempts = after_stop["attempts"].as_array().unwrap();
+    assert_eq!(attempts.len(), 1);
+    assert_eq!(attempts[0]["id"], paused["attempts"][0]["id"]);
+    assert_eq!(attempts[0]["state"], "interrupted");
+    assert_eq!(f.git(&["show", "stash@{0}^3:partial.txt"])?, "partial");
+    assert_eq!(f.git(&["status", "--porcelain"])?, "");
+    Ok(())
+}
+
+fn open_stop_from_readiness(t: &mut Terminal, mouse: bool) -> Result<String> {
+    press(t, mouse, "u Readiness", "u")?;
+    t.screen("paused readiness offers Stop", |s| {
+        support::dialog_text(s, "Execution readiness", None).contains("[s Stop]")
+    })?;
+    press(t, mouse, "s Stop", "s")?;
+    t.screen("stop confirmation", |s| {
+        s.contains("╭ Stop #1") && s.contains("[Apply]")
+    })
 }
 
 fn assert_paused_revision_decisions_refused(f: &Fixture) -> Result {
@@ -15240,7 +15275,7 @@ fn resume_from_paused_readiness(
     press(t, mouse, "u Readiness", "u")?;
     let screen = t.screen(step, |s| {
         let dialog = support::dialog_text(s, "Execution readiness", None);
-        dialog.contains(heading) && dialog.contains(message)
+        dialog.contains(heading) && dialog.contains(message) && dialog.contains("[s Stop]")
     })?;
     assert!(!screen.contains("[v Approve]"), "{screen}");
     assert!(!screen.contains("[n Reject]"), "{screen}");

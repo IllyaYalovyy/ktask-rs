@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
 │None                                                                │
-│Reason · Keeps the ready revision. Draft 2 needs approval.          │
+│Reason · Keeps the ready revision. Revision 2 then needs approval.  │
 │▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
@@ -174,7 +174,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
 │None                                                                │
-│Reason · Keeps the ready revision. Draft 2 needs approval.          │
+│Reason · Keeps the ready revision. Revision 2 then needs approval.  │
 │▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
@@ -308,7 +308,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │
-│                    │Reason · Keeps the ready revision. Draft 2 needs approval.                  │                    │
+│                    │Reason · Keeps the ready revision. Revision 2 then needs approval.          │                    │
 │                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
@@ -448,7 +448,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │
-│                    │Reason · Keeps the ready revision. Draft 2 needs approval.                  │                    │
+│                    │Reason · Keeps the ready revision. Revision 2 then needs approval.          │                    │
 │                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │

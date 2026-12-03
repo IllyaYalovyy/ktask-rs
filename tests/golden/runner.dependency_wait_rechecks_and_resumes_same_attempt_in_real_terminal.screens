@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  executio│OK · Commit identity: Project Author <project@example.com>                  │          │
 │• Workflow│Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │• Current │                                                                            │          │
-│• #1 creat│[c Checks] [r Recheck] [u Refresh] [Close]                                  │          │
+│• #1 creat│[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │          │
 ╰──────────│                                                                            │──────────╯
 #1 [r Reche│                                                                            │ More]
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯

@@ -26,7 +26,7 @@
 │• Current task │OK · Supervisor ownership                                                   │               │
 │• #1 created: U│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
-│               │[c Checks] [r Recheck] [u Refresh] [Close]                                  │               │
+│               │[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │               │
 ╰───────────────│                                                                            │───────────────╯
 #1 [r Recheck] [│                                                                            │after] [F8 More]
 Dependency not v╰────────────────────────────────────────────────────────────────────────────╯

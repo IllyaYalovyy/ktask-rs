@@ -898,6 +898,7 @@ impl App {
                 KeyCode::Char('n') => Some(Action::Reject),
                 KeyCode::Char('w') => Some(Action::Answer),
                 KeyCode::Char('p') => Some(Action::Pause),
+                KeyCode::Char('s') if self.enabled(Action::Stop) => Some(Action::Stop),
                 KeyCode::Char('r') => Some(Action::Run),
                 KeyCode::Char('u') => Some(Action::Readiness),
                 _ => None,
