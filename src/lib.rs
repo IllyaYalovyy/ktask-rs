@@ -122,23 +122,20 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
         .nth(1)
         .is_some_and(|a| a == "__dependency_probe")
     {
+        use application::dependency::{LocalProbe, probe_capability, probe_executable};
         let mut args = std::env::args().skip(2);
         let (Some(kind), Some(item)) = (args.next(), args.next()) else {
             return std::process::ExitCode::FAILURE;
         };
-        if kind == "executable" {
-            return application::dependency::probe_executable(&item);
-        }
-        if kind != "capability" {
-            return std::process::ExitCode::FAILURE;
-        }
-        use std::io::Write as _;
-        let _ = writeln!(
-            std::io::stdout(),
-            "{}",
-            application::dependency::probe_capability(&item)
-        );
-        return std::process::ExitCode::SUCCESS;
+        return match LocalProbe::for_kind(&kind) {
+            Some(LocalProbe::Executable) => probe_executable(&item),
+            Some(LocalProbe::Capability) => {
+                use std::io::Write as _;
+                let _ = writeln!(std::io::stdout(), "{}", probe_capability(&item));
+                std::process::ExitCode::SUCCESS
+            }
+            None => std::process::ExitCode::FAILURE,
+        };
     }
     if std::env::args_os()
         .nth(1)

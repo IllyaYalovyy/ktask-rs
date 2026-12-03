@@ -61,17 +61,13 @@ fn dependency_recheck(
     } else {
         "dependency recheck: not verified\n".to_owned()
     };
-    for dependency in &dependencies {
-        if let Some(reason) = dependency.requirement.unsupported_probe() {
-            text.push_str(&format!("{reason}\n"));
-        } else if dependency.probe_ready() && dependency.state != "satisfied" {
-            text.push_str(&format!(
-                "{} {}: {}\n",
-                dependency.requirement.kind,
-                dependency.requirement.item,
-                dependency.observed.as_deref().unwrap_or("not checked")
-            ));
-        }
+    for dependency in dependencies.iter().filter(|d| d.awaits_resolution(None)) {
+        text.push_str(&format!(
+            "{} {}: {}\n",
+            dependency.requirement.kind,
+            dependency.requirement.item,
+            dependency.observed.as_deref().unwrap_or("not checked")
+        ));
     }
     Ok(Reply {
         data: json!({"action":"dependency_rechecked","passed":passed,"dependencies":dependencies}),
@@ -135,6 +131,10 @@ fn task_with_dependencies(
     }
     reply.data["dependencies"] = json!(dependencies);
     for dependency in dependencies {
+        let state = match dependency.decline {
+            Some(decline) => format!("declined ({})", output::safe(&decline.reason)),
+            None => dependency.state,
+        };
         reply.text.push_str(&format!(
             "Dependency #{}: {} {}{} · {} · {} · {}\n",
             dependency.id,
@@ -145,7 +145,7 @@ fn task_with_dependencies(
                 .version
                 .as_ref()
                 .map_or(String::new(), |v| format!(" {v}")),
-            dependency.state,
+            state,
             dependency.observed.as_deref().unwrap_or("not checked"),
             dependency.requirement.reproduction
         ));

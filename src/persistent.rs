@@ -40,6 +40,7 @@ const APPLY_DEFAULTS: &str = "Apply current project defaults";
 const SUPERVISOR_STARTED: &str = "Supervisor started · close TUI safely · Pause stops execution";
 const QUEUE_CONTINUATION_PENDING: &str = "Queue continuation pending";
 const DEPENDENCY: &str = "Dependency";
+const DEPENDENCY_LABEL_PREFIX: &str = "Dependency #";
 const DECLINE_REASON: &str = "Reason";
 
 pub(crate) struct StoredWorkspace {
@@ -624,7 +625,7 @@ impl StoredWorkspace {
                 (
                     d.id,
                     format!(
-                        "#{} {} {}{}",
+                        "{DEPENDENCY_LABEL_PREFIX}{} {} {}{}",
                         d.id,
                         req.kind,
                         req.item,
@@ -977,9 +978,9 @@ impl StoredWorkspace {
                 .answer(target()?, dialog.get(forms::ANSWER))
                 .map_err(|e| e.to_string())?,
             DialogKind::DeclineDependency(requirement) => {
-                let id = requirement.or_else(|| dialog.get(DEPENDENCY).split_whitespace().next()
-                    .and_then(|label| label.strip_prefix('#'))
-                    .and_then(|id| id.parse().ok()))
+                let id = requirement.or_else(|| dialog.get(DEPENDENCY)
+                    .strip_prefix(DEPENDENCY_LABEL_PREFIX)?
+                    .split_whitespace().next()?.parse().ok())
                     .ok_or("Choose a dependency to decline")?;
                 self.service.decline_dependency(target()?, id, dialog.get(DECLINE_REASON))
                     .map_err(|e| e.to_string())?;

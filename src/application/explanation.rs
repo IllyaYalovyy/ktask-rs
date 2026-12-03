@@ -1,7 +1,7 @@
 //! Owner-facing messages from the current cause. The runner never calls this projection.
 use super::{
     Task,
-    dependency::Dependency,
+    dependency::{Dependency, LocalProbe},
     progress::{Phase, REPAIR_ROUNDS, Repair},
     situation::{Situation, Wait},
 };
@@ -159,7 +159,7 @@ impl Unmet {
     }
 
     fn action(&self) -> String {
-        if !matches!(self.kind.as_str(), "executable" | "capability") {
+        if LocalProbe::for_kind(&self.kind).is_none() {
             return format!(
                 "{} {} has no local probe",
                 self.kind,
@@ -244,9 +244,7 @@ struct Setup {
 }
 
 fn setup_for(dependency: &Unmet, instructions: &[Setup]) -> Option<String> {
-    if !matches!(dependency.kind.as_str(), "executable" | "capability") {
-        return None;
-    }
+    LocalProbe::for_kind(&dependency.kind)?;
     if dependency.observed.as_deref().is_some_and(|observed| {
         observed.starts_with("PROVIDER_DENIED|") || observed.starts_with("TRANSIENT:")
     }) {

@@ -502,9 +502,15 @@ fn sdk_dependency_decline_resumes_the_same_attempt_and_records_the_actor() -> Re
 }
 
 #[test]
-fn sdk_dependency_retry_after_interrupted_decline_routes_repeat_to_remediator() -> Result {
+fn changed_dependency_request_after_interrupted_decline_routes_repeat_to_remediator() -> Result {
     let f = Fixture::new()?;
-    let (attempt, id) = retro_work_dependency_wait(&f, "--one")?;
+    f.provider("dependency-request")?;
+    f.add("Continue without the missing runtime tool")?;
+    f.ok(&["run", "--one"])?;
+    let waiting = f.ok(&["current"])?;
+    assert_eq!(waiting["state"], "needs_dependency");
+    let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
+    let id = waiting["dependencies"][0]["id"].as_i64().unwrap();
     let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
     let current = service.current_task()?.unwrap();
     let target = VersionedTask {
@@ -512,12 +518,9 @@ fn sdk_dependency_retry_after_interrupted_decline_routes_repeat_to_remediator() 
         version: current.version,
     };
     // Interrupt between committing the owner's decision and launching the continuation.
-    service.decline_dependency(target, id.parse()?, RETRO_REASON)?;
-    assert!(
-        service
-            .decline_dependency(target, id.parse()?, RETRO_REASON)
-            .is_err()
-    );
+    let reason = "Use the runtime already available in the project.";
+    service.decline_dependency(target, id, reason)?;
+    assert!(service.decline_dependency(target, id, reason).is_err());
     assert_eq!(
         service.execution_session()?.unwrap().state,
         "resume_requested"
@@ -527,6 +530,12 @@ fn sdk_dependency_retry_after_interrupted_decline_routes_repeat_to_remediator() 
     f.provider("repeat-declined-dependency")?;
     f.ok(&["run", "--one"])?;
     let task = finished_declined_attempt(&f, attempt)?;
+    assert_eq!(task["dependencies"].as_array().unwrap().len(), 1);
+    assert_eq!(task["dependencies"][0]["id"], id);
+    assert_eq!(
+        task["dependencies"][0]["requirement"],
+        waiting["dependencies"][0]["requirement"]
+    );
     let history = task["dependency_history"].as_array().unwrap();
     assert_eq!(
         history
@@ -557,13 +566,13 @@ fn sdk_dependency_retry_after_interrupted_decline_routes_repeat_to_remediator() 
         prompt.contains("The worker requested a declined dependency"),
         "{prompt}"
     );
-    assert!(prompt.contains(&format!("{RETRO_REQUIREMENT} was declined: {RETRO_REASON}")));
+    assert!(prompt.contains(&format!(
+        "executable missing-runtime-tool was declined: {reason}"
+    )));
     Ok(())
 }
 
-#[test]
-fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
-    let f = Fixture::new()?;
+fn wait_for_two_declared_dependencies(f: &Fixture) -> Result {
     f.add("Continue without either optional tool")?;
     for item in ["fixture-tool-one", "fixture-tool-two"] {
         f.ok(&[
@@ -582,6 +591,13 @@ fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
         ])?;
     }
     f.ok(&["run", "--one"])?;
+    Ok(())
+}
+
+#[test]
+fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
+    let f = Fixture::new()?;
+    wait_for_two_declared_dependencies(&f)?;
     for (id, reason, state) in [
         ("1", "Use the existing command", "needs_dependency"),
         ("2", "Use the existing libraries", "pending"),
@@ -598,6 +614,19 @@ fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
         let current = f.ok(&["current"])?;
         assert_eq!(current["state"], state);
         assert!(current["attempts"].as_array().unwrap().is_empty());
+        for args in [&["current"][..], &["show", "1"]] {
+            let output = f.process().args(args).output()?;
+            assert!(output.status.success(), "{output:?}");
+            let stdout = String::from_utf8(output.stdout)?;
+            let line = stdout
+                .lines()
+                .find(|line| line.starts_with(&format!("Dependency #{id}:")))
+                .ok_or_else(|| format!("missing declined dependency in {stdout}"))?;
+            assert!(
+                line.contains(&format!("· declined ({reason}) · MISSING:")),
+                "{line}"
+            );
+        }
     }
     f.ok(&["run", "--one"])?;
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
@@ -635,16 +664,35 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
     }
     let f = Fixture::new()?;
     retro_work_dependency_wait(&f, "--one")?;
-    let recheck = f.ok(&["dependency-recheck", "1"])?;
-    assert_eq!(recheck["passed"], true);
-    assert_eq!(
-        recheck["dependencies"][0]["observed"],
-        format!("sdk_component {RETRO_REQUIREMENT}: no supported local probe")
-    );
+    let observation = format!("sdk_component {RETRO_REQUIREMENT}: no supported local probe");
+    let reason = format!("The Windows target was confirmed as necessary\n{observation}");
+    for _ in 0..2 {
+        let output = f.process().args(["dependency-recheck", "1"]).output()?;
+        assert!(output.status.success(), "{output:?}");
+        assert_eq!(
+            String::from_utf8(output.stdout)?,
+            "dependency recheck: ready to resume\n"
+        );
+        let task = f.ok(&["current"])?;
+        assert_eq!(task["dependencies"][0]["observed"], observation);
+        assert_eq!(task["dependencies"][0]["necessity"], "dismissed");
+        assert_eq!(task["dependencies"][0]["necessity_reason"], reason);
+        assert_eq!(
+            task["dependency_history"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|event| event["kind"] == "dependency.dismissed")
+                .count(),
+            1
+        );
+    }
     assert_eq!(f.ok(&["current"])?["state"], "paused");
     f.provider("normal")?;
     f.ok(&["run", "--one"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
+    assert!(prompt.contains(&reason), "{prompt}");
     Ok(())
 }
 
@@ -653,7 +701,7 @@ fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
             let f = Fixture::new()?;
-            let (attempt, _) = retro_work_dependency_wait(&f, "--queue")?;
+            let (attempt, id) = retro_work_dependency_wait(&f, "--queue")?;
             f.provider("normal")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             let waiting = t.screen("SDK wait shows the kind and Decline", |s| {
@@ -666,7 +714,9 @@ fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
             press(&mut t, mouse, "X Decline", "X")?;
             let form = t.screen("Decline dependency form", |s| {
                 s.contains("Decline dependency")
-                    && s.contains(RETRO_REQUIREMENT)
+                    && s.contains(&format!(
+                        "Dependency #{id} sdk_component {RETRO_REQUIREMENT}"
+                    ))
                     && s.contains("Reason")
                     && s.contains("[Apply]")
             })?;
@@ -684,6 +734,53 @@ fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
             support::record("Dependency declined and task complete", mouse, &completed);
             let task = finished_declined_attempt(&f, attempt)?;
             assert_eq!(task["dependencies"][0]["decline"]["reason"], RETRO_REASON);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn decline_form_selects_the_dependency_by_its_own_id() -> Result {
+    for (width, height) in [(100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            wait_for_two_declared_dependencies(&f)?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            t.screen("Task #1 waits for both dependencies", |s| {
+                s.contains("Needs dependency") && s.contains("[X Decline]")
+            })?;
+            press(&mut t, mouse, "X Decline", "X")?;
+            let form = t.screen("First dependency is selected", |s| {
+                s.contains("< Dependency #1 executable fixture-tool-one >")
+            })?;
+            support::record("Decline form with two dependencies", mouse, &form);
+            press(
+                &mut t,
+                mouse,
+                "Dependency #1 executable fixture-tool-one",
+                " ",
+            )?;
+            let second = t.screen("Dependency #2 is selected on task #1", |s| {
+                s.contains("< Dependency #2 executable fixture-tool-two >")
+            })?;
+            support::record("Second dependency selected for decline", mouse, &second);
+            press(&mut t, mouse, "Reason", "\t")?;
+            t.send("Use the existing libraries")?;
+            press(&mut t, mouse, "Apply", "\x13")?;
+            t.screen("Only the chosen dependency is declined", |s| {
+                s.contains("Dependency declined") && s.contains("Needs dependency")
+            })?;
+            let task = f.ok(&["current"])?;
+            assert_eq!(task["id"], 1);
+            assert_eq!(task["dependencies"][0]["state"], "waiting");
+            assert!(task["dependencies"][0]["decline"].is_null());
+            assert_eq!(task["dependencies"][1]["id"], 2);
+            assert_eq!(
+                task["dependencies"][1]["decline"]["reason"],
+                "Use the existing libraries"
+            );
             t.send("q")?;
             t.finish()?;
         }
@@ -9296,7 +9393,7 @@ case '{mode}' in
    touch "$HOME/component-requested"
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
    [ -n "$callback" ] || exit 31
-   eval "$callback --kind sdk_component --item 'rust-std for x86_64-pc-windows-gnu' --scope task --stage execution --reproduction 'Rust target standard library unavailable'" > "$HOME/component-receipt" 2>&1
+   eval "$callback --kind executable --item missing-runtime-tool --version 2.0 --scope host --stage check --reproduction 'Check cannot find the runtime tool'" > "$HOME/component-receipt" 2>&1
    sleep 10
   fi;;
  unsupported-dependency)

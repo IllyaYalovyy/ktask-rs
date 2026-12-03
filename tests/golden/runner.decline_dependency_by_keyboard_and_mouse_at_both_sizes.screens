@@ -37,7 +37,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup  0╭ Decline dependency ────────────────────────────────────────────────────────╮date      │
-│→ ○ Commit│#1 sdk_component rust-std for x86_64-pc-windows-gnu                         │          │
+│→ ○ Commit│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │          │
 │sdk_compon│                                                                            │iness     │
 │Budget 0 o│The worker will receive your reason and continue without this prerequisite. │          │
 ╰──────────│                                                                            │──────────╯
@@ -66,7 +66,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup  0╭ Decline dependency ────────────────────────────────────────────────────────╮date      │
-│→ ○ Commit│#1 sdk_component rust-std for x86_64-pc-windows-gnu                         │          │
+│→ ○ Commit│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │          │
 │sdk_compon│                                                                            │iness     │
 │Budget 0 o│The worker will receive your reason and continue without this prerequisite. │          │
 ╰──────────│                                                                            │──────────╯
@@ -178,7 +178,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││Proof: result.txt contains verified                                 │
 │  standard library unavailable                                      ││                                                                    │
 │• sdk_component rust-std for x╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
-│  target was confirmed as nece│#1 sdk_component rust-std for x86_64-pc-windows-gnu                         │                              │
+│  target was confirmed as nece│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
 │• sdk_component rust-std for x│                                                                            │                              │
 │  standard library unavailable│The worker will receive your reason and continue without this prerequisite. │                              │
 │• Workflow · Implement · repai│                                                                            │                              │
@@ -224,7 +224,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││Proof: result.txt contains verified                                 │
 │  standard library unavailable                                      ││                                                                    │
 │• sdk_component rust-std for x╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
-│  target was confirmed as nece│#1 sdk_component rust-std for x86_64-pc-windows-gnu                         │                              │
+│  target was confirmed as nece│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
 │• sdk_component rust-std for x│                                                                            │                              │
 │  standard library unavailable│The worker will receive your reason and continue without this prerequisite. │                              │
 │• Workflow · Implement · repai│                                                                            │                              │

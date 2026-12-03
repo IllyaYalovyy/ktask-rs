@@ -1,0 +1,150 @@
+@@ Decline form with two dependencies · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs dependency   |   Queue 1 · History 0
+
+ #1 Continue without either optional tool
+ Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ╭ Decline dependency ────────────────────────────────────────────────────────╮h         │
+│Make fixtu│The worker will receive your reason and continue without this prerequisite. │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│Dependency                                                                  │──────────╯
+╭ Activity │< Dependency #1 executable fixture-tool-one >   click / Space to change     │r Details]╮
+│• Prerequi│Reason                                                                      │ified     │
+│  fixture-│                                                                            │          │
+│• executab│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  executio│                                                                            │          │
+│• executab│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  executio│                                                                            │          │
+│• #1 creat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  tool                                          ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Second dependency selected for decline · 100x28 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs dependency   |   Queue 1 · History 0
+
+ #1 Continue without either optional tool
+ Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│‖ Setup → ╭ Decline dependency ────────────────────────────────────────────────────────╮h         │
+│Make fixtu│The worker will receive your reason and continue without this prerequisite. │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│Dependency                                                                  │──────────╯
+╭ Activity │< Dependency #2 executable fixture-tool-two >   click / Space to change     │r Details]╮
+│• Prerequi│Reason                                                                      │ified     │
+│  fixture-│                                                                            │          │
+│• executab│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  executio│                                                                            │          │
+│• executab│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  executio│                                                                            │          │
+│• #1 creat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  tool                                          ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [a Add] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Decline form with two dependencies · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs dependency   |   Queue 1 · History 0
+
+ #1 Continue without either optional tool
+ Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)                                                                   │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Prerequisite probe did not pass: executable fixture-tool-one:     ││Goal: Create result.txt containing verified                         │
+│  MISSING: fixture-tool-one is not executable on PATH; executable…  ││Proof: result.txt contains verified                                 │
+│• executable fixture-tool-two required for execution: Tool is       ││                                                                    │
+│  unavailable                 ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
+│• executable fixture-tool-one │The worker will receive your reason and continue without this prerequisite. │                              │
+│  unavailable                 │                                                                            │                              │
+│• #1 created: Continue without│Dependency                                                                  │                              │
+│                              │< Dependency #1 executable fixture-tool-one >   click / Space to change     │                              │
+│                              │Reason                                                                      │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Second dependency selected for decline · 140x45 · keyboard+mouse
+ project
+ 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ Current #1 · Needs dependency   |   Queue 1 · History 0
+
+ #1 Continue without either optional tool
+ Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Make fixture-tool-one executable on PATH · r Recheck · u Readiness (+1)                                                                   │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Prerequisite probe did not pass: executable fixture-tool-one:     ││Goal: Create result.txt containing verified                         │
+│  MISSING: fixture-tool-one is not executable on PATH; executable…  ││Proof: result.txt contains verified                                 │
+│• executable fixture-tool-two required for execution: Tool is       ││                                                                    │
+│  unavailable                 ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
+│• executable fixture-tool-one │The worker will receive your reason and continue without this prerequisite. │                              │
+│  unavailable                 │                                                                            │                              │
+│• #1 created: Continue without│Dependency                                                                  │                              │
+│                              │< Dependency #2 executable fixture-tool-two >   click / Space to change     │                              │
+│                              │Reason                                                                      │                              │
+│                              │                                                                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+Runs happen in a background supervisor; quitting this screen does not stop them
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

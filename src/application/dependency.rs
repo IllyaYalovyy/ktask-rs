@@ -121,9 +121,25 @@ enum ProbePurpose {
     ExplicitRecheck,
 }
 
+pub(crate) enum LocalProbe {
+    Executable,
+    Capability,
+}
+
+impl LocalProbe {
+    pub(crate) fn for_kind(kind: &str) -> Option<Self> {
+        match kind {
+            "executable" => Some(Self::Executable),
+            "capability" => Some(Self::Capability),
+            _ => None,
+        }
+    }
+}
+
 impl Requirement {
     pub(crate) fn unsupported_probe(&self) -> Option<String> {
-        (!matches!(self.kind.as_str(), "executable" | "capability"))
+        LocalProbe::for_kind(&self.kind)
+            .is_none()
             .then(|| format!("{} {}: no supported local probe", self.kind, self.item))
     }
 
@@ -263,14 +279,16 @@ impl Service {
         if let Some(token) = token {
             require(tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts a JOIN current_tasks c ON c.latest_attempt_id=a.id WHERE a.id=?1 AND a.task_id=?2 AND a.project_id=?3 AND a.execution_token=?4 AND a.state='running' AND c.id=?2)",params![attempt,task,self.project_id,token],|r|r.get::<_,bool>(0))?,"Worker requirement capability is stale")?;
         }
-        let existing: Option<(i64, Option<String>)> = tx.query_row(
-            "SELECT id,decline_reason FROM task_requirements
-             WHERE task_id=?1 AND kind=?2 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'')
-               AND scope=?5 AND stage=?6",
-            params![task,req.kind,req.item,req.version,req.scope,req.stage],
-            |r|Ok((r.get(0)?,r.get(1)?)),
-        ).optional()?;
-        if let Some((id, Some(reason))) = &existing {
+        let declined: Option<(i64, String)> = tx
+            .query_row(
+                "SELECT id,decline_reason FROM task_requirements
+             WHERE task_id=?1 AND kind=?2 AND item=?3 AND decline_reason IS NOT NULL
+             ORDER BY id LIMIT 1",
+                params![task, req.kind, req.item],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        if let Some((id, reason)) = declined {
             let message = format!("{} {} was declined: {reason}", req.kind, req.item);
             if let Some(attempt) = attempt {
                 tx.execute(
@@ -290,10 +308,14 @@ impl Service {
             [task],
             |r| r.get(0),
         )?;
-        require(
-            existing.is_some() || count < 16,
-            "Task already has 16 requirements",
-        )?;
+        if count >= 16 {
+            require(tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM task_requirements WHERE task_id=?1 AND kind=?2
+                 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6)",
+                params![task, req.kind, req.item, req.version, req.scope, req.stage],
+                |r| r.get::<_, bool>(0),
+            )?, "Task already has 16 requirements")?;
+        }
         let changed = tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'unverified',?13,?12) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,requested_by_kind=excluded.requested_by_kind,requested_by=excluded.requested_by,created_at_ms=excluded.created_at_ms,state='unverified',observed=excluded.observed,checked_at_ms=NULL,necessity=NULL,necessity_reason=NULL WHERE (excluded.attempt_id IS NULL OR (
             task_requirements.attempt_id IS NOT NULL AND
             ((task_requirements.necessity IS NULL OR
@@ -798,7 +820,8 @@ impl Service {
         for (id, attempt, reason) in refused {
             tx.execute(
                 "UPDATE task_requirements SET state='satisfied',necessity='dismissed',
-                    necessity_reason=?2,observed=?2,checked_at_ms=?3 WHERE id=?1",
+                    necessity_reason=coalesce(necessity_reason || char(10),'') || ?2,
+                    observed=?2,checked_at_ms=?3 WHERE id=?1",
                 params![id, reason, now],
             )?;
             tx.execute(
@@ -951,17 +974,20 @@ pub(super) fn confirmed_dependency_reason(
     tx: &Transaction<'_>,
     attempt: i64,
 ) -> Result<Option<String>> {
-    tx.query_row(
-        "SELECT kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || reproduction
+    let mut statement = tx.prepare_cached(
+        "SELECT kind, kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || reproduction
          FROM task_requirements WHERE attempt_id=?1 AND state<>'satisfied'
-           AND kind IN ('executable','capability')
            AND (requested_by_kind<>'ai' OR necessity IS 'confirmed')
-         ORDER BY id LIMIT 1",
-        [attempt],
-        |r| r.get(0),
-    )
-    .optional()
-    .map_err(Into::into)
+         ORDER BY id",
+    )?;
+    let mut rows = statement.query([attempt])?;
+    while let Some(row) = rows.next()? {
+        let kind: String = row.get(0)?;
+        if LocalProbe::for_kind(&kind).is_some() {
+            return Ok(Some(row.get(1)?));
+        }
+    }
+    Ok(None)
 }
 
 fn probe(
@@ -972,9 +998,6 @@ fn probe(
     // Some(network): run inside the worker's own restrictions.
     worker_network: Option<bool>,
 ) -> String {
-    if let Some(reason) = req.unsupported_probe() {
-        return reason;
-    }
     let mut args = vec![
         "__dependency_probe".into(),
         req.kind.clone(),
