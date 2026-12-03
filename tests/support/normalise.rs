@@ -19,7 +19,10 @@
 //!   of ` 0s`, and a rail time whose stage name a dialog covers reads as `<t>` like any other.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
-//!   a capacity stop vary as SQLite and the observer run. A live capacity pause's projected
+//!   a capacity stop vary as SQLite and the observer run. The launch wait banner and raise
+//!   dialog keep one zero per visible digit of their measured bytes, proposed budget and
+//!   minimum budget, including at a pane wrap or where a dialog cuts off the number.
+//!   A live capacity pause's projected
 //!   bytes in Session and Activity are shown in seven columns when the measurement crosses
 //!   one million, wherever the pane wraps the message and also where a dialog covers what
 //!   follows the number. The configured budgets and pane widths are compared.
@@ -438,6 +441,20 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?:needed |Raise to |storage_max_bytes to |│)(?P<v>\d{7,}|\d+…)")
         .expect("measured storage")
 });
+/// The fields derived from allocation in a launch storage wait. The configured
+/// bytes, file counts and any numbers in neighbouring panes are separate fields.
+static LAUNCH_STORAGE_BYTE_LABEL: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"[│┃] *(?:Storage capacity reserve reached\.|Storage reserve wait:",
+        r"|Raise storage_max_bytes from [0-9]+ bytes to",
+        r"|Another project's storage_max_bytes caps the shared budget at [0-9]+ bytes\. Raise it there to at least)"
+    ))
+    .expect("launch storage byte labels")
+});
+static LAUNCH_STORAGE_BYTE_VALUE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^ *(?P<v>[0-9]+)(?: of | bytes\b|…| *[│┃╭╮╰╯]| *$)")
+        .expect("launch storage byte value")
+});
 static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {
     rule(
         r"^(?: Session: .*Resource limit: shared storage capacity reserve reached |│  (?:reserve reached )?)\(projected (?P<v>[0-9]{6,7})(?: /| *│)",
@@ -673,6 +690,47 @@ fn zeroed(found: &Captures<'_>, group: &str) -> String {
     )
 }
 
+fn zero_launch_storage_bytes(line: &mut String, start: usize) -> bool {
+    let Some(value) = LAUNCH_STORAGE_BYTE_VALUE
+        .captures(&line[start..])
+        .and_then(|found| found.name("v"))
+    else {
+        return false;
+    };
+    line.replace_range(
+        start + value.start()..start + value.end(),
+        &"0".repeat(value.len()),
+    );
+    true
+}
+
+/// Follow a label at the end of a pane to the next row of that pane. A dialog
+/// may cut the visible digits short, so replace only the digits the frame shows.
+fn normalise_launch_storage_bytes(lines: &mut [String]) {
+    for row in 0..lines.len() {
+        let (through, below) = lines.split_at_mut(row + 1);
+        let line = &mut through[row];
+        let Some(label) = LAUNCH_STORAGE_BYTE_LABEL.find(line) else {
+            continue;
+        };
+        let end = label.end();
+        let left = label.as_str().chars().next().expect("pane border");
+        let column = line[..label.start()].chars().count();
+        if zero_launch_storage_bytes(line, end) {
+            continue;
+        }
+        if !line[end..].trim_start_matches(' ').starts_with(left) {
+            continue;
+        }
+        if let Some(next) = below.first_mut()
+            && let Some((start, c)) = next.char_indices().nth(column)
+            && c == left
+        {
+            zero_launch_storage_bytes(next, start + c.len_utf8());
+        }
+    }
+}
+
 /// Fit the canonical measurement inside the same visible Session width. The
 /// Activity pane already has padding after its wrapped text to absorb the digit.
 fn normalise_storage_projection(line: &str) -> String {
@@ -705,10 +763,16 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         .map(|line| line.into_iter().map(|cell| cell.shown).collect())
         .collect();
     wrapped_scratch(&mut lines);
+    let mut lines: Vec<String> = lines
+        .into_iter()
+        .map(|line| line.into_iter().collect())
+        .collect();
+    normalise_launch_storage_bytes(&mut lines);
     let simulated = screen.contains("(mock)") || screen.contains("demo workspace");
+    let work_storage_pause =
+        screen.contains("storage_max_bytes is ") || screen.contains("Limit storage_max_bytes");
     let mut replaced = Vec::new();
-    for line in lines {
-        let mut line: String = line.into_iter().collect();
+    for mut line in lines {
         line = SCRATCH
             .replace_all(&line, |found: &Captures<'_>| {
                 let end = found.name("end").map_or("", |end| end.as_str());
@@ -749,7 +813,7 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
                 format!("{}{shown}{}", &found["border"], &found["end"])
             })
             .into_owned();
-        if screen.contains("storage_max_bytes") {
+        if work_storage_pause {
             line = MEASURED_STORAGE
                 .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
                 .into_owned();

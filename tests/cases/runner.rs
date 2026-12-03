@@ -2281,6 +2281,28 @@ fn collide_with_observed_capacity_resume(
     Ok(pending)
 }
 
+fn launch_storage_minimum(f: &Fixture) -> Result<i64> {
+    let projected: i64 = f.db()?.connection().query_row(
+        "SELECT projected_bytes FROM instance_storage_admission WHERE id=1",
+        [],
+        |row| row.get(0),
+    )?;
+    // At these fixture sizes launch requires half the budget to be free.
+    Ok(2 * projected + 1)
+}
+
+fn assert_launch_storage_proposal(f: &Fixture, screen: &str) -> Result<i64> {
+    let expected = 2 * launch_storage_minimum(f)?;
+    let dialog = support::dialog_text(screen, "Raise and resume", None);
+    assert!(
+        dialog.contains(&format!(
+            "Raise storage_max_bytes from 1048576 bytes to {expected} bytes"
+        )),
+        "{dialog}"
+    );
+    Ok(expected)
+}
+
 #[test]
 fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
@@ -2335,6 +2357,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
             s.contains("Raise storage_max_bytes from 1048576 bytes to")
                 && s.contains("[Raise and resume]")
         })?;
+        let expected = assert_launch_storage_proposal(&f, &proposal)?;
         crate::support::record("CAPACITY RAISE PROPOSAL", mouse, &proposal);
         if mouse {
             terminal.click("[Raise and resume]")?;
@@ -2350,11 +2373,9 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
         terminal.send("q")?;
         terminal.finish()?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-        assert!(
-            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"]
-                .as_i64()
-                .unwrap()
-                > 1048576
+        assert_eq!(
+            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
+            expected
         );
         f.no_scratch()?;
     }
@@ -2490,6 +2511,7 @@ fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_c
             s.contains("Raise storage_max_bytes from 1048576 bytes to")
                 && s.contains("[Raise and resume]")
         })?;
+        let expected = assert_launch_storage_proposal(&f, &proposal)?;
         crate::support::record("RECOVERED STORAGE PROPOSAL", mouse, &proposal);
         terminal.send("\x1b")?;
         terminal.screen("storage proposal closed", |s| {
@@ -2505,6 +2527,10 @@ fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_c
         assert_eq!(current["storage_pause"]["generation"], 1);
         f.ok(&["run", "--raise"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        assert_eq!(
+            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
+            expected
+        );
         f.no_scratch()?;
     }
     Ok(())
@@ -2571,6 +2597,17 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
                 && s.contains("Projects: 1 need you")
         })?;
         assert!(!blocked.contains("[+ Raise and resume]"), "{blocked}");
+        let banner = blocked
+            .lines()
+            .filter_map(|line| line.strip_prefix('┃')?.strip_suffix('┃'))
+            .map(str::trim)
+            .collect::<Vec<_>>()
+            .join(" ");
+        let minimum = launch_storage_minimum(&f)?;
+        assert!(
+            banner.contains(&format!("Raise it there to at least {minimum} bytes.")),
+            "{banner}"
+        );
         crate::support::record("SHARED STORAGE CEILING", mouse, &blocked);
         terminal.send("q")?;
         terminal.finish()?;

@@ -654,6 +654,96 @@ fn only_what_a_storage_pause_measured_reads_as_zeros() {
 }
 
 #[test]
+fn launch_storage_waits_compare_only_the_stable_numbers_at_both_sizes() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    for cols in [120, 105] {
+        let frame = |used: &str, proposal: &str, minimum: &str, limit: &str| {
+            let full = |body: &str| format!("┃{body:<width$}┃\n", width = cols - 2);
+            let dialog = |body: &str| {
+                let margin = (cols - 78) / 2;
+                format!(
+                    "│{:<left$}│{body:<76}│{:>right$}│\n",
+                    "Budget 0 of",
+                    "Proof #12",
+                    left = margin - 1,
+                    right = cols - 79 - margin,
+                )
+            };
+            let mut screen = dialog(&format!(
+                "Storage capacity reserve reached. {used} of {limit} bytes and 9 of 100000"
+            ));
+            screen += &dialog(&format!(
+                "Raise storage_max_bytes from {limit} bytes to {proposal} bytes"
+            ));
+            screen += &full(&format!(
+                "Storage reserve wait: {used} of {limit} bytes and 17 of 100000 files/directories projected at the"
+            ));
+            let blocked = format!(
+                "Another project's storage_max_bytes caps the shared budget at {limit} bytes. Raise it there to at least"
+            );
+            let amount = format!("{minimum} bytes.");
+            if cols == 105 {
+                screen += &full(&blocked);
+                screen += &full(&amount);
+            } else {
+                screen += &full(&format!("{blocked} {amount}"));
+            }
+            screen += &format!(
+                "│{:<width$}│\n",
+                "3133440 bytes, 12533762 bytes, 6266881 bytes",
+                width = cols - 2,
+            );
+            screen
+        };
+        for limit in ["1048576", "2097152"] {
+            let expected = frame("0000000", "00000000", "0000000", limit);
+            for (used, proposal, minimum) in [
+                ("3133440", "12533762", "6266881"),
+                ("3264512", "13058050", "6529025"),
+            ] {
+                let read = normalise::normalise(&frame(used, proposal, minimum, limit), &none);
+                assert_eq!(read, expected, "{cols} columns");
+                assert!(read.lines().all(|line| line.chars().count() == cols));
+            }
+        }
+    }
+}
+
+#[test]
+fn a_dialog_can_cover_the_end_of_launch_storage_byte_counts() {
+    let none = Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    for cols in [120, 105] {
+        let frame = |used: &str, proposal: &str| {
+            let mut screen = String::new();
+            for left in [
+                format!("Storage reserve wait: {used}"),
+                format!("Raise storage_max_bytes from 1048576 bytes to {proposal}"),
+                "Raise storage_max_bytes from 1048576 bytes to".to_owned(),
+                proposal.to_owned(),
+            ] {
+                let right = cols - 52 - 3;
+                screen += &format!("│{left:>52}│{:>right$}│\n", "240 tasks");
+            }
+            screen
+        };
+        let expected = frame("000", "0000");
+        for (used, proposal) in [("313", "1253"), ("326", "1305")] {
+            let read = normalise::normalise(&frame(used, proposal), &none);
+            assert_eq!(read, expected, "{cols} columns");
+            assert!(read.lines().all(|line| line.chars().count() == cols));
+        }
+    }
+}
+
+#[test]
 fn storage_projection_keeps_the_configured_limit_and_visible_width() {
     let none = Volatile {
         paths: &[],
