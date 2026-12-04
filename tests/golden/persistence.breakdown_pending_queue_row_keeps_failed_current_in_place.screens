@@ -1,8 +1,6 @@
 @@ BREAKDOWN QUEUE SELECTED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Queue · Next #2: Pending after failure
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
@@ -17,13 +15,15 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN QUEUE PROPOSAL · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
 │• Plan the implementation                                           │
@@ -45,16 +45,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN QUEUE APPLIED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 3 · History 1
- Queue · Next #3: Plan the implementation
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
 │  #1   Failed   Failed current                                      │
 │› #3   Pending  Plan the implementation                             │
 │  #4   Pending  Verify the result                                   │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

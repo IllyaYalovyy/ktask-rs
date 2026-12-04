@@ -8,13 +8,13 @@ fn planner_subtasks_need_approval_only_by_policy() -> Result {
     let mut t = open()?;
     configure(&mut t, "\t\t\t ", "Planner approval: Review required")?;
     // Breakdown replaces pending work, so the failed current is stopped first.
-    key(&mut t, "s\r", "Current #1 · Pending")?;
-    key(&mut t, "b\r", "Current #241 · Needs approval")?;
+    key(&mut t, "s\r", " : ○ #1 ")?;
+    key(&mut t, "b\r", " : ! #241 ")?;
     key(&mut t, "v\r", "approved by Human")?;
     key(&mut t, "j", "› #242 ")?;
     key(&mut t, "nDiscard duplicate\r", "revision 1 rejected")?;
-    current(&mut t, "1", "Current #241 · Pending")?;
-    click(&mut t, "r Run", "Current #241 · Running")?;
+    current(&mut t, "1", " : ○ #241 ")?;
+    click(&mut t, "r Run", " : ▶ #241 ")?;
     quit(&mut t)
 }
 
@@ -24,22 +24,21 @@ fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
     // Waits: #1 succeeds after a provider wait, #2 is Human work, #3 asks a question.
     dataset(&mut t, "    ", "< Waits >")?;
     configure(&mut t, "\t\x01100", "Simulation step delay: 100 ms")?;
-    key(&mut t, "aFollow-up\tGoal\tCheck\x13", "Queue 4 · History 0")?;
-    current(&mut t, "1", "Current #1 · Pending")?;
-    key(&mut t, "r", "Current #1 · Running")?;
+    key(&mut t, "aFollow-up\tGoal\tCheck\x13", "saved")?;
+    current(&mut t, "1", " : ○ #1 ")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("human blocks automatic queue", |s| {
-        s.contains("Current #2 · Pending") && s.contains("History 1")
+        s.contains(" : ○ #2 ") && s.contains("Human task")
     })?;
     // Marking Human work done does not start the next task; Run does.
-    key(&mut t, "D\r", "Current #3 · Pending")?;
-    key(&mut t, "r", "Current #3 · Running")?;
-    t.screen("question blocks", |s| {
-        s.contains("Current #3 · Needs input")
-    })?;
+    key(&mut t, "D\r", " : ○ #3 ")?;
+    key(&mut t, "r", " : ▶ #3 ")?;
+    t.screen("question blocks", |s| s.contains(" : ! #3 "))?;
     key(&mut t, "wTSV\r", "Answer recorded")?;
     t.screen("queue continues after the answer", |s| {
-        s.contains("Queue complete.") && s.contains("History 4")
+        s.contains("Queue complete.")
     })?;
+    key(&mut t, "3", "History · 4 shown")?;
     quit(&mut t)
 }
 
@@ -60,9 +59,9 @@ fn current(t: &mut Terminal, keys: &str, header: &str) -> Result<String> {
 }
 /// Applies demo configuration fields, checks Config shows `applied`, and returns to Current.
 fn configure(t: &mut Terminal, fields: &str, applied: &str) -> Result {
-    t.send(&format!("4e{fields}\r"))?;
+    t.send(&format!("9e{fields}\r"))?;
     t.screen(applied, |s| s.contains(applied) && !s.contains("[Apply]"))?;
-    current(t, "1", "Current #1 · ")?;
+    current(t, "1", "#1 ")?;
     Ok(())
 }
 /// Whether the text field under `label` shows the cursor.
@@ -72,7 +71,7 @@ fn focused(s: &str, label: &str) -> bool {
 }
 fn open() -> Result<Terminal> {
     let t = Terminal::open(70, 22)?;
-    t.screen("startup", |s| s.contains("Current #1 · Failed"))?;
+    t.screen("startup", |s| s.contains(" : ✗ #1 "))?;
     Ok(t)
 }
 fn quit(t: &mut Terminal) -> Result {
@@ -80,14 +79,14 @@ fn quit(t: &mut Terminal) -> Result {
     t.finish()
 }
 fn dataset(t: &mut Terminal, spaces: &str, choice: &str) -> Result {
-    key(t, "4e\t\t", "Changing Demo dataset")?;
+    key(t, "9e\t\t", "Changing Demo dataset")?;
     key(t, spaces, choice)?;
     key(t, "\r", "Reset mock workspace?")?;
     t.send("\r")?;
     t.screen("dataset reset", |s| {
         !s.contains("Reset mock workspace?") && !s.contains("[Apply]")
     })?;
-    current(t, "1", "Current #1")?;
+    current(t, "1", "#1 ")?;
     Ok(())
 }
 
@@ -145,13 +144,13 @@ fn model_form_all_fields_mouse_keyboard_validation_and_attempt_snapshot() -> Res
 fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Result {
     let mut t = open()?;
     dataset(&mut t, "     ", "< Approvals >")?;
-    let new = t.screen("new current", |s| s.contains("Current #1 · Needs approval"))?;
+    let new = t.screen("new current", |s| s.contains(" : ! #1 "))?;
     crate::support::record("NEEDS APPROVAL", false, &new);
     key(&mut t, "r", "Approve a revision first")?;
     click(&mut t, "v Approve", "╭ Approve revision 1")?;
     click(&mut t, "Approve revision 1", "approved by Human")?;
-    key(&mut t, "r", "Current #1 · Running")?;
-    t.screen("failure", |s| s.contains("Current #1 · Failed"))?;
+    key(&mut t, "r", " : ▶ #1 ")?;
+    t.screen("failure", |s| s.contains(" : ✗ #1 "))?;
     quit(&mut t)?;
 
     // A newer draft over a ready revision: rejecting it keeps the ready inputs.
@@ -175,7 +174,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
     )?;
     let mut t = Terminal::open_real(DEV, root, 70, 22)?;
     t.screen("draft over ready", |s| {
-        s.contains("Current #1 · Needs approval") && s.contains("Ready inputs")
+        s.contains(" : ! #1 ") && s.contains("Ready inputs")
     })?;
     crate::support::record(
         "REJECT REVISION",
@@ -183,7 +182,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
         &click(&mut t, "n Reject", "╭ Reject revision 2")?,
     );
     key(&mut t, "\r", "A reason is required")?;
-    key(&mut t, "Keep the ready inputs\r", "Current #1 · Pending")?;
+    key(&mut t, "Keep the ready inputs\r", " : ○ #1 ")?;
     t.screen("ready inputs kept", |s| {
         s.contains("#1 Ready inputs") && !s.contains("First draft")
     })?;
@@ -198,11 +197,9 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
             "draft",
         ],
     )?;
-    t.screen("external draft", |s| {
-        s.contains("Current #1 · Needs approval")
-    })?;
+    t.screen("external draft", |s| s.contains(" : ! #1 "))?;
     key(&mut t, "v\r", "#1 Second draft")?;
-    t.screen("approved", |s| s.contains("Current #1 · Pending"))?;
+    t.screen("approved", |s| s.contains(" : ○ #1 "))?;
     quit(&mut t)?;
     let shown = ktask(root, &["show", "1"])?;
     let revisions: Vec<_> = shown["data"]["revisions"]
@@ -243,7 +240,7 @@ fn mark_done_preserves_failed_attempt_evidence_with_mouse_and_keyboard() -> Resu
                 "#1 done · Marked done: Accepted with evidence",
             )?;
         }
-        t.screen("next current", |s| s.contains("Current #2 · Pending"))?;
+        t.screen("next current", |s| s.contains(" : ○ #2 "))?;
         key(&mut t, "3/#1 \r", "› #1 ")?;
         let overview = key(&mut t, "\r", "Outcome: Done (simulated)")?;
         assert!(
@@ -277,29 +274,25 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
         "\t\x012000\t\t\t ",
         "Simulation step delay: 2000 ms",
     )?;
-    key(
-        &mut t,
-        "2iRepair first\tGoal\tCheck\t\t1\r",
-        "Current #241 · Pending",
-    )?;
+    key(&mut t, "2iRepair first\tGoal\tCheck\t\t1\r", " : ○ #241 ")?;
     key(&mut t, "1r", "Cleanup blocked")?;
     crate::support::record(
         "CLEANUP BLOCKED",
         false,
         &t.screen("blocked start", |s| s.contains("No attempts yet"))?,
     );
-    key(&mut t, "r", "Current #241 · Running")?;
+    key(&mut t, "r", " : ▶ #241 ")?;
     key(
         &mut t,
         "2iCannot precede\tGoal\tCheck\t\t241\r",
         "Cannot insert before running",
     )?;
     key(&mut t, "\x1b", "Queue · 121 shown")?;
-    key(&mut t, "1p", "Current #241 · Paused")?;
+    key(&mut t, "1p", " : ‖ #241 ")?;
     key(
         &mut t,
         "2iCan precede paused\tGoal\tCheck\t\t241\r",
-        "Current #242 · Pending",
+        " : ○ #242 ",
     )?;
     key(&mut t, "1l", "Project events")?;
     crate::support::record(
@@ -316,21 +309,19 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
 fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
     let mut t = open()?;
     dataset(&mut t, "    ", "< Waits >")?;
-    key(&mut t, "r", "Current #1 · Running")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
     // A provider wait stays Running: the supervisor resumes it by itself.
     crate::support::record(
         "RATE WAIT",
         false,
         &t.screen("rate wait", |s| {
-            s.contains("Current #1 · Running") && s.contains("resumes by itself")
+            s.contains(" : ◷ #1 ") && s.contains("resumes by itself")
         })?,
     );
     t.screen("same attempt resumes", |s| {
-        s.contains("Current #1 · Running")
-            && s.contains("Attempt 1")
-            && !s.contains("resumes by itself")
+        s.contains(" : ▶ #1 ") && s.contains("Attempt 1") && !s.contains("resumes by itself")
     })?;
-    key(&mut t, "p", "Current #1 · Paused")?;
+    key(&mut t, "p", " : ‖ #1 ")?;
     // Each simulated step adds 0.4 s of execution time; the 3 s wait must add none.
     let stats = key(&mut t, "S", "Elapsed execution")?;
     let value = |label: &str| -> Result<f64> {
@@ -369,7 +360,7 @@ fn demo_revision_decision_shows_numbered_criteria() -> Result {
         (120, 34, true),
     ] {
         let mut t = Terminal::open(cols, rows)?;
-        t.screen("demo startup", |s| s.contains("Current #1 · Failed"))?;
+        t.screen("demo startup", |s| s.contains(" : ✗ #1 "))?;
         dataset(&mut t, "     ", "< Approvals >")?;
         let screen = if mouse {
             click(&mut t, "v Approve", "1. All 240 tasks are reachable.")?
@@ -396,8 +387,8 @@ fn new_task_rejection_mouse_and_configuration_choice() -> Result {
     dataset(&mut t, "     ", "< Approvals >")?;
     click(&mut t, "n Reject", "╭ Reject revision 1")?;
     key(&mut t, "Not needed", "Not needed")?;
-    click(&mut t, "Reject revision 1", "Current #2 · Pending")?;
-    key(&mut t, "4e", "Planner approval")?;
+    click(&mut t, "Reject revision 1", " : ○ #2 ")?;
+    key(&mut t, "9e", "Planner approval")?;
     crate::support::record(
         "CONFIG BEFORE CHOICE",
         true,
@@ -422,8 +413,7 @@ fn review_all_views_at_minimum_size() -> Result {
     for (tab, marker) in [
         ("2 Queue", "Queue · 120 shown"),
         ("3 History", "History · 120 shown"),
-        ("4 Config", "Planner approval:"),
-        ("5 About", "A visual workspace"),
+        ("9 Config", "Planner approval:"),
         ("1 Current", "╭ Workflow "),
     ] {
         let screen = click(&mut t, tab, marker)?;
@@ -432,6 +422,11 @@ fn review_all_views_at_minimum_size() -> Result {
             "{screen}"
         );
         crate::support::record(&format!("VIEW {tab}"), true, &screen);
+        if tab == "9 Config" {
+            let about = click(&mut t, "h About", "A visual workspace")?;
+            crate::support::record("ABOUT FROM CONFIG", true, &about);
+            click(&mut t, "Close", marker)?;
+        }
     }
     quit(&mut t)
 }

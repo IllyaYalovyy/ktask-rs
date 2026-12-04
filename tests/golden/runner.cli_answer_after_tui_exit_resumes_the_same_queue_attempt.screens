@@ -1,16 +1,13 @@
 @@ QUESTION BEFORE EXIT · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Awaiting answer to current task
- #1 Question before exit
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Question before exit
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
 │The worker needs your answer · r Answer · s Stop returns it to Pending                            │
 │Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
 │• Supervisor yielded this attempt for resume    ││Which content?                                  │
@@ -25,20 +22,23 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER AFTER EXIT · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

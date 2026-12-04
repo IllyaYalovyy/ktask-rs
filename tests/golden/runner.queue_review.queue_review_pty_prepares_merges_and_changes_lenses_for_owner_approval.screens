@@ -1,9 +1,9 @@
 @@ DRAFT PREPARATION PENDING · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 5 · History 0
- Queue · Next #2: Duplicate export
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 5 shown / 5 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 5 · Ready ─────────────────────────────────────────────╮
 ╭ Reviewing queue ───────────────────────────────────────────────────╮
 │Preparing 3 drafts with the planning model.                         │
 │Cancel stops the request.                                           │
@@ -22,7 +22,7 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT PREPARATION RESULT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Snapshot                                                            │
 │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT PREPARATION ORDER AND REJECTION · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Pending drafts reviewed.                                            │
 │                                                                    │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS MERGED DRAFT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Reject revision 1 · task #2 ───────────────────────────────────────╮
 │Proposed revision 1 · Duplicate export                              │
 │Merged into task #1 · queue planner codex/queue-planner             │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS AI DRAFT REVISION · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Approve revision 2 · task #4 ──────────────────────────────────────╮
 │Proposed revision 2 · Clean up cancelled work                       │
 │Revised draft · queue planner codex/queue-planner                   │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS PLANNER CHOSEN LENSES · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Approve revision 2 · task #4 ──────────────────────────────────────╮
 │Proposed revision 2 · Clean up cancelled work                       │
 │Revised draft · queue planner codex/queue-planner                   │
@@ -137,30 +137,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT PREPARATION PENDING · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 5 · History 0
- Queue · Next #2: Duplicate export
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 5 shown / 5 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 5 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │› #1   Pending        Export CSV                                   codex/execution││Export CSV                        │
 │  #2   Needs approval Duplicate export                             codex/execution││#1 · Ready · AI                   │
-│  #3   Pending      ╭ Reviewing queue ───────────────────────────────────────────────────────────╮                    │
-│  #4   Needs approva│Preparing 3 drafts with the planning model.                                 │he report in CSV    │
-│  #5   Needs approva│Cancel stops the request.                                                   │                    │
-│                    │                                                                            │ludes all report    │
-│                    │                                                                            │                    │
+│  #3   Pending        Keep schema stable                           codex/execution││                                  │
+│  #4   Needs approval Fix cleanup                                  codex/execution││Goal: Export the report in CSV    │
+│  #5   Needs approva╭ Reviewing queue ───────────────────────────────────────────────────────────╮                    │
+│                    │Preparing 3 drafts with the planning model.                                 │ludes all report    │
+│                    │Cancel stops the request.                                                   │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │none yet            │
-│                    │Esc: cancel                                                                 │                    │
 │                    │                                                                            │                    │
-│                    │[Copy] [Cancel] [Up] [Down]                                                 │ex/execution / none │
+│                    │                                                                            │                    │
+│                    │Esc: cancel                                                                 │ex/execution / none │
 │                    │                                                                            │review / none       │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯dex/validation /    │
+│                    │[Copy] [Cancel] [Up] [Down]                                                 │dex/validation /    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯odex/remediation /  │
 │                                                                                  ││none                              │
-│                                                                                  ││Remediation: codex/remediation /  │
-│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
@@ -168,29 +168,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT PREPARATION RESULT · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 5 · History 0
- Queue · Next #4: Cle╭ Queue review ──────────────────────────────────────────────────────────────╮
- Queue · 5 shown / 5 │Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
-[f Filter: All] [/ Se│Planning model codex/queue-planner                                          │
-╭ Queue · 1 / 5 · Mod│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │────────────────────╮
-│› #1   Pending      │                                                                            │                    │
-│  #4   Needs approva│Pending drafts reviewed.                                                    │I                   │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 5 shown / 5 total · execution order
+[f Filter: All] [/ Se╭ Queue review ──────────────────────────────────────────────────────────────╮
+╭ Queue · 1 / 5 · Mod│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │────────────────────╮
+│› #1   Pending      │Planning model codex/queue-planner                                          │                    │
+│  #4   Needs approva│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
 │  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│#2 revision 1 · Merged into task #1                                         │he report in CSV    │
-│  #5   Needs approva│Task #1 already exports every report column.                                │                    │
-│                    │                                                                            │ludes all report    │
-│                    │#4 revision 2 · Revised draft                                               │                    │
-│                    │Cancellation leaves the worker scratch path.                                │                    │
-│                    │                                                                            │none yet            │
-│                    │#5 revision 1 · Proposed rejection                                          │                    │
-│                    │README.md:1 already identifies the project.                                 │                    │
-│                    │                                                                            │ex/execution / none │
-│                    │Draft order · #4 → #2 → #5                                                  │review / none       │
-│                    │Check cleanup first.                                                        │dex/validation /    │
+│  #2   Needs approva│Pending drafts reviewed.                                                    │he report in CSV    │
+│  #5   Needs approva│                                                                            │                    │
+│                    │#2 revision 1 · Merged into task #1                                         │ludes all report    │
+│                    │Task #1 already exports every report column.                                │                    │
 │                    │                                                                            │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │odex/remediation /  │
+│                    │#4 revision 2 · Revised draft                                               │none yet            │
+│                    │Cancellation leaves the worker scratch path.                                │                    │
+│                    │                                                                            │                    │
+│                    │#5 revision 1 · Proposed rejection                                          │ex/execution / none │
+│                    │README.md:1 already identifies the project.                                 │review / none       │
+│                    │                                                                            │dex/validation /    │
+│                    │Draft order · #4 → #2 → #5                                                  │                    │
+│                    │Check cleanup first.                                                        │odex/remediation /  │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │
@@ -199,29 +199,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT PREPARATION ORDER AND REJECTION · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 5 · History 0
- Queue · Next #4: Cle╭ Queue review ──────────────────────────────────────────────────────────────╮
- Queue · 5 shown / 5 │Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
-[f Filter: All] [/ Se│Planning model codex/queue-planner                                          │
-╭ Queue · 1 / 5 · Mod│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │────────────────────╮
-│› #1   Pending      │                                                                            │                    │
-│  #4   Needs approva│Pending drafts reviewed.                                                    │I                   │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 5 shown / 5 total · execution order
+[f Filter: All] [/ Se╭ Queue review ──────────────────────────────────────────────────────────────╮
+╭ Queue · 1 / 5 · Mod│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │────────────────────╮
+│› #1   Pending      │Planning model codex/queue-planner                                          │                    │
+│  #4   Needs approva│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
 │  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│#2 revision 1 · Merged into task #1                                         │he report in CSV    │
-│  #5   Needs approva│Task #1 already exports every report column.                                │                    │
-│                    │                                                                            │ludes all report    │
-│                    │#4 revision 2 · Revised draft                                               │                    │
-│                    │Cancellation leaves the worker scratch path.                                │                    │
-│                    │                                                                            │none yet            │
-│                    │#5 revision 1 · Proposed rejection                                          │                    │
-│                    │README.md:1 already identifies the project.                                 │                    │
-│                    │                                                                            │ex/execution / none │
-│                    │Draft order · #4 → #2 → #5                                                  │review / none       │
-│                    │Check cleanup first.                                                        │dex/validation /    │
+│  #2   Needs approva│Pending drafts reviewed.                                                    │he report in CSV    │
+│  #5   Needs approva│                                                                            │                    │
+│                    │#2 revision 1 · Merged into task #1                                         │ludes all report    │
+│                    │Task #1 already exports every report column.                                │                    │
 │                    │                                                                            │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │odex/remediation /  │
+│                    │#4 revision 2 · Revised draft                                               │none yet            │
+│                    │Cancellation leaves the worker scratch path.                                │                    │
+│                    │                                                                            │                    │
+│                    │#5 revision 1 · Proposed rejection                                          │ex/execution / none │
+│                    │README.md:1 already identifies the project.                                 │review / none       │
+│                    │                                                                            │dex/validation /    │
+│                    │Draft order · #4 → #2 → #5                                                  │                    │
+│                    │Check cleanup first.                                                        │odex/remediation /  │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │
@@ -230,29 +230,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS MERGED DRAFT · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Reject revision 1 · task #2 ───────────────────────────────────────────────╮
- Current #1 · Pending│Proposed revision 1 · Duplicate export                                      │
- Queue · Next #4: Cle│Merged into task #1 · queue planner codex/queue-planner                     │
- Queue · 5 shown / 5 │Task #1 already exports every report column.                                │
-[f Filter: All] [/ Se│Goal: Export the same report in CSV                                         │
-╭ Queue · 4 / 5 · Mod│Acceptance criteria                                                         │────────────────────╮
-│  #1   Pending      │1. Check the finding                                                        │rt                  │
-│  #4   Needs approva│                                                                            │roval · AI          │
-│  #3   Pending      │No ready revision                                                           │                    │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  ╭ Reject revision 1 · task #2 ───────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 5 shown / 5 │Proposed revision 1 · Duplicate export                                      │
+[f Filter: All] [/ Se│Merged into task #1 · queue planner codex/queue-planner                     │
+╭ Queue · 4 / 5 · Mod│Task #1 already exports every report column.                                │────────────────────╮
+│  #1   Pending      │Goal: Export the same report in CSV                                         │rt                  │
+│  #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
+│  #3   Pending      │1. Check the finding                                                        │                    │
 │› #2   Needs approva│                                                                            │he same report in   │
-│  #5   Needs approva│Proposed execution settings                                                 │                    │
+│  #5   Needs approva│No ready revision                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Proposed execution settings                                                 │he finding          │
 │                    │Kind: ai                                                                    │                    │
-│                    │Work category: code (built-in, checks apply)                                │he finding          │
+│                    │Work category: code (built-in, checks apply)                                │none yet            │
 │                    │Review lenses: security (built-in)                                          │                    │
-│                    │Execution: codex/execution / none                                           │none yet            │
-│                    │Review: codex/review / none                                                 │                    │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │ex/execution / none │
-│                    │Attempt limit: 3                                                            │review / none       │
-│                    │Task limit: Off                                                             │dex/validation /    │
+│                    │Execution: codex/execution / none                                           │                    │
+│                    │Review: codex/review / none                                                 │ex/execution / none │
+│                    │Validation: codex/validation / none                                         │review / none       │
+│                    │Remediation: codex/remediation / none                                       │dex/validation /    │
+│                    │Attempt limit: 3                                                            │                    │
+│                    │Task limit: Off                                                             │odex/remediation /  │
 │                    │Stage limit: Off                                                            │                    │
-│                    │Reason · Rejecting cancels the task and moves it to History.                │odex/remediation /  │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
 │                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
@@ -261,30 +261,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS AI DRAFT REVISION · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
- Queue · Next #4: Cle│Proposed revision 2 · Clean up cancelled work                               │
- Queue · 5 shown / 5 │Revised draft · queue planner codex/queue-planner                           │
-[f Filter: All] [/ Se│Cancellation leaves the worker scratch path.                                │
-╭ Queue · 2 / 5 · Mod│Goal: Remove worker scratch after cancellation                              │────────────────────╮
-│  #1   Pending      │Acceptance criteria                                                         │lled work           │
-│› #4   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │roval · AI          │
-│  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│No ready revision                                                           │orker scratch after │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 5 shown / 5 ╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
+[f Filter: All] [/ Se│Proposed revision 2 · Clean up cancelled work                               │
+╭ Queue · 2 / 5 · Mod│Revised draft · queue planner codex/queue-planner                           │────────────────────╮
+│  #1   Pending      │Cancellation leaves the worker scratch path.                                │lled work           │
+│› #4   Needs approva│Goal: Remove worker scratch after cancellation                              │roval · AI          │
+│  #3   Pending      │Acceptance criteria                                                         │                    │
+│  #2   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │orker scratch after │
 │  #5   Needs approva│                                                                            │                    │
-│                    │Proposed execution settings                                                 │                    │
-│                    │Kind: ai                                                                    │a worker and verify │
-│                    │Work category: code (built-in, checks apply)                                │th disappears       │
+│                    │No ready revision                                                           │                    │
+│                    │                                                                            │a worker and verify │
+│                    │Proposed execution settings                                                 │th disappears       │
+│                    │Kind: ai                                                                    │                    │
+│                    │Work category: code (built-in, checks apply)                                │none yet            │
 │                    │Review lenses: concurrency (built-in)                                       │                    │
-│                    │Execution: codex/execution / none                                           │none yet            │
-│                    │Review: codex/review / none                                                 │                    │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │ex/execution / none │
-│                    │Attempt limit: 3                                                            │review / none       │
-│                    │Task limit: Off                                                             │dex/validation /    │
+│                    │Execution: codex/execution / none                                           │                    │
+│                    │Review: codex/review / none                                                 │ex/execution / none │
+│                    │Validation: codex/validation / none                                         │review / none       │
+│                    │Remediation: codex/remediation / none                                       │dex/validation /    │
+│                    │Attempt limit: 3                                                            │                    │
+│                    │Task limit: Off                                                             │odex/remediation /  │
 │                    │Stage limit: Off                                                            │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │odex/remediation /  │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
 │                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -292,30 +292,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS PLANNER CHOSEN LENSES · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
- Queue · Next #4: Cle│Proposed revision 2 · Clean up cancelled work                               │
- Queue · 5 shown / 5 │Revised draft · queue planner codex/queue-planner                           │
-[f Filter: All] [/ Se│Cancellation leaves the worker scratch path.                                │
-╭ Queue · 2 / 5 · Mod│Goal: Remove worker scratch after cancellation                              │────────────────────╮
-│  #1   Pending      │Acceptance criteria                                                         │lled work           │
-│› #4   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │roval · AI          │
-│  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│No ready revision                                                           │orker scratch after │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 5 shown / 5 ╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
+[f Filter: All] [/ Se│Proposed revision 2 · Clean up cancelled work                               │
+╭ Queue · 2 / 5 · Mod│Revised draft · queue planner codex/queue-planner                           │────────────────────╮
+│  #1   Pending      │Cancellation leaves the worker scratch path.                                │lled work           │
+│› #4   Needs approva│Goal: Remove worker scratch after cancellation                              │roval · AI          │
+│  #3   Pending      │Acceptance criteria                                                         │                    │
+│  #2   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │orker scratch after │
 │  #5   Needs approva│                                                                            │                    │
-│                    │Proposed execution settings                                                 │                    │
-│                    │Kind: ai                                                                    │a worker and verify │
-│                    │Work category: code (built-in, checks apply)                                │th disappears       │
+│                    │No ready revision                                                           │                    │
+│                    │                                                                            │a worker and verify │
+│                    │Proposed execution settings                                                 │th disappears       │
+│                    │Kind: ai                                                                    │                    │
+│                    │Work category: code (built-in, checks apply)                                │none yet            │
 │                    │Review lenses: concurrency (built-in)                                       │                    │
-│                    │Execution: codex/execution / none                                           │none yet            │
-│                    │Review: codex/review / none                                                 │                    │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │ex/execution / none │
-│                    │Attempt limit: 3                                                            │review / none       │
-│                    │Task limit: Off                                                             │dex/validation /    │
+│                    │Execution: codex/execution / none                                           │                    │
+│                    │Review: codex/review / none                                                 │ex/execution / none │
+│                    │Validation: codex/validation / none                                         │review / none       │
+│                    │Remediation: codex/remediation / none                                       │dex/validation /    │
+│                    │Attempt limit: 3                                                            │                    │
+│                    │Task limit: Off                                                             │odex/remediation /  │
 │                    │Stage limit: Off                                                            │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │odex/remediation /  │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
 │                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯

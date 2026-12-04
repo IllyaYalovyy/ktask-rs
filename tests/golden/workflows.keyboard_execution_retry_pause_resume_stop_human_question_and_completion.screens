@@ -1,75 +1,75 @@
 @@ STOP · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · <t> |   Queue 3 · History 0
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ demo workspace : ‖ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 3                                                                                   │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
-│Paused · r Resume co╭ Stop #1 Recover a failed check ────────────────────────────────────────────╮                    │
-│Simulation · step 0/│The worker stops and this attempt ends. Its uncommitted changes are saved   │                    │
-│Budget 2 of 3 used  │as a git stash (git stash pop restores them).                               │                    │
-╰────────────────────│The task returns to Pending; Run starts it fresh with full limits.          │────────────────────╯
-╭ Activity ──────────│                                                                            │─────[Enter Details]╮
-│• Current paused · l│Reason (optional)                                                           │queue page.         │
-│• Current running · │▏                                                                           │                    │
-│• Workspace #1: reta│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
+│Simulation · step <n>/6                                                                                               │
+│Budget 2 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────╭ Stop #1 Recover a failed check ────────────────────────────────────────────╮─────[Enter Details]╮
+│• Current paused · l│The worker stops and this attempt ends. Its uncommitted changes are saved   │queue page.         │
+│• Current running · │as a git stash (git stash pop restores them).                               │                    │
+│• Workspace #1: reta│The task returns to Pending; Run starts it fresh with full limits.          │                    │
 │• Check failed · lat│                                                                            │                    │
-│• Current running · │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• Workspace #1: reta│                                                                            │                    │
-│• Current paused · l╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Current running · simulation only                       ││                                                          │
-│• Workspace #1: retained for same-task retry/resume (mock)││                                                          │
-│• Configuration applied · session only                    ││                                                          │
-│• Mock workspace reset                                    ││                                                          │
+│• Current running · │Reason (optional)                                                           │                    │
+│• Workspace #1: reta│▏                                                                           │                    │
+│• Current paused · l│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│• Current running · │                                                                            │                    │
+│• Workspace #1: reta│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│• Configuration appl│                                                                            │                    │
+│• Mock workspace res╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Needs input · <t> |   Queue 1 · History 2
- Queue · last task
- #3 Choose the export format
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ demo workspace : ! #3 Choose the export format
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                                   │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
-│The worker needs you╭ Answer AI question ────────────────────────────────────────────────────────╮                    │
-│Simulation · step 2/│Which export format should be used?                                         │                    │
-│Budget 0 of 3 used  │The answer is saved and the task continues.                                 │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│                                                                            │──────────[w Answer]╮
-│• Current task needs│Answer                                                                      │                    │
-│• Current running · │▏                                                                           │                    │
-│• Workspace #3: owne│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                                │
+│Simulation · step <n>/6                                                                                               │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────╭ Answer AI question ────────────────────────────────────────────────────────╮──────────[w Answer]╮
+│• Current task needs│Which export format should be used?                                         │                    │
+│• Current running · │The answer is saved and the task continues.                                 │                    │
+│• Workspace #3: owne│                                                                            │                    │
 │• Workspace #3: usef│                                                                            │                    │
-│  attempts retained │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• #2 done · Marked d│                                                                            │                    │
-│• #1 done · Marked d╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• Check failed · later tasks remain pending               ││                                                          │
+│  attempts retained │Answer                                                                      │                    │
+│• #2 done · Marked d│▏                                                                           │                    │
+│• #1 done · Marked d│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│• Check failed · lat│                                                                            │                    │
+│• Current running · │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│• Workspace #1: reta│                                                                            │                    │
+│• #1 stopped · chang╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  fresh                                                   ││                                                          │
+│• Current paused · later tasks will not start             ││                                                          │
 │• Current running · simulation only                       ││                                                          │
 │• Workspace #1: retained for same-task retry/resume (mock)││                                                          │
-│• #1 stopped · changes stashed (mock) · Run starts it     ││                                                          │
-│  fresh                                                   ││                                                          │
+│• Check failed · later tasks remain pending               ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #3 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE COMPLETE · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Queue · no queued work
- Current Task
-
+ demo workspace : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

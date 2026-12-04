@@ -1,9 +1,7 @@
 @@ demo CONFIG · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
 
 ╭ Config ────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                      │
@@ -17,16 +15,18 @@
 │Keyboard remains available with mouse disabled.                     │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo EXPORT · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
+╭ Config ────────────────────────────────────────────────────────────╮
 ╭ Export settings · in-memory demo files ────────────────────────────╮
 │Writes the session's settings to the virtual file shelf, NOT disk.  │
 │Use the destination in Import settings to read it back.             │
@@ -45,11 +45,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORT · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
+╭ Config ────────────────────────────────────────────────────────────╮
 ╭ Import settings · in-memory demo files ────────────────────────────╮
 │Available: /demo/settings.json (valid), /demo/settings-newer.json   │
 │A preview shows every setting before anything changes.              │
@@ -68,10 +68,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
 ╭ Import settings preview · simulated ───────────────────────────────╮
 │Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they │
 │are                                                                 │
@@ -91,11 +91,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORTED · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
 
 ╭ Config ────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                      │
@@ -109,16 +107,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Keyboard remains available with mouse disabled.                     │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH my-settings.json · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
+╭ Config ────────────────────────────────────────────────────────────╮
 ╭ Import settings · in-memory demo files ────────────────────────────╮
 │Available: /demo/settings.json (valid), /demo/settings-newer.json   │
 │A preview shows every setting before anything changes.              │
@@ -137,10 +137,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW BACK · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
 ╭ Import settings preview · simulated ───────────────────────────────╮
 │Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they │
 │are                                                                 │
@@ -160,11 +160,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo RESTORED · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
 
 ╭ Config ────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                      │
@@ -178,16 +176,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Keyboard remains available with mouse disabled.                     │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH settings-newer.json · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
+╭ Config ────────────────────────────────────────────────────────────╮
 ╭ Import settings · in-memory demo files ────────────────────────────╮
 │Available: /demo/settings.json (valid), /demo/settings-newer.json   │
 │A preview shows every setting before anything changes.              │
@@ -206,11 +206,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo NEWER · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
+
+╭ Config ────────────────────────────────────────────────────────────╮
 ╭ Import settings · in-memory demo files ────────────────────────────╮
 │Available: /demo/settings.json (valid), /demo/settings-newer.json   │
 │A preview shows every setting before anything changes.              │
@@ -229,11 +229,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo CONFIG · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -245,6 +243,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
 │Configure edits these session-only settings.                                                                          │
 │Keyboard remains available with mouse disabled.                                                                       │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -266,11 +266,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo EXPORT · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -278,10 +276,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Automatic                                                                                           │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Export settings · in-memory demo files ────────────────────────────────────╮                    │
-│Demo datasets: Large│Writes the session's settings to the virtual file shelf, NOT disk.          │                    │
-│Configure edits thes│Use the destination in Import settings to read it back.                     │                    │
-│Keyboard remains ava│                                                                            │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Export settings · in-memory demo files ────────────────────────────────────╮                    │
+│Keyboard remains ava│Writes the session's settings to the virtual file shelf, NOT disk.          │                    │
+│                    │Use the destination in Import settings to read it back.                     │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Destination                                                                 │                    │
 │                    │/demo/my-settings.json▏                                                     │                    │
@@ -303,11 +303,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORT · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -315,10 +313,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Automatic                                                                                           │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
-│Demo datasets: Large│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
-│Configure edits thes│A preview shows every setting before anything changes.                      │                    │
-│Keyboard remains ava│                                                                            │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
+│Keyboard remains ava│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
+│                    │A preview shows every setting before anything changes.                      │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Source                                                                      │                    │
 │                    │/demo/settings.json▏                                                        │                    │
@@ -340,11 +340,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -352,10 +350,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Automatic                                                                                           │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings preview · simulated ───────────────────────────────────────╮                    │
-│Demo datasets: Large│Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they are     │                    │
-│Configure edits thes│Folder: /demo/project                                                       │                    │
-│Keyboard remains ava│Project: demo (simulated)                                                   │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings preview · simulated ───────────────────────────────────────╮                    │
+│Keyboard remains ava│Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they are     │                    │
+│                    │Folder: /demo/project                                                       │                    │
+│                    │Project: demo (simulated)                                                   │                    │
 │                    │Settings (shared ones apply to every project of this instance):             │                    │
 │                    │- change preferences planner_approval: automatic -> review_required         │                    │
 │                    │- unchanged preferences mouse: true                                         │                    │
@@ -377,11 +377,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORTED · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -393,6 +391,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
 │Configure edits these session-only settings.                                                                          │
 │Keyboard remains available with mouse disabled.                                                                       │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -414,11 +414,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH my-settings.json · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -426,10 +424,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Review required                                                                                     │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
-│Demo datasets: Large│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
-│Configure edits thes│A preview shows every setting before anything changes.                      │                    │
-│Keyboard remains ava│                                                                            │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
+│Keyboard remains ava│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
+│                    │A preview shows every setting before anything changes.                      │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Source                                                                      │                    │
 │                    │/demo/my-settings.json▏                                                     │                    │
@@ -451,11 +451,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW BACK · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -463,10 +461,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Review required                                                                                     │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings preview · simulated ───────────────────────────────────────╮                    │
-│Demo datasets: Large│Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they are     │                    │
-│Configure edits thes│Folder: /demo/project                                                       │                    │
-│Keyboard remains ava│Project: demo (simulated)                                                   │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings preview · simulated ───────────────────────────────────────╮                    │
+│Keyboard remains ava│Preview, nothing applied yet: 0 to add, 1 to change, 1 left as they are     │                    │
+│                    │Folder: /demo/project                                                       │                    │
+│                    │Project: demo (simulated)                                                   │                    │
 │                    │Settings (shared ones apply to every project of this instance):             │                    │
 │                    │- change preferences planner_approval: review_required -> automatic         │                    │
 │                    │- unchanged preferences mouse: true                                         │                    │
@@ -488,11 +488,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo RESTORED · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -520,16 +518,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH settings-newer.json · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -537,10 +535,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Automatic                                                                                           │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
-│Demo datasets: Large│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
-│Configure edits thes│A preview shows every setting before anything changes.                      │                    │
-│Keyboard remains ava│                                                                            │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
+│Keyboard remains ava│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
+│                    │A preview shows every setting before anything changes.                      │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Source                                                                      │                    │
 │                    │/demo/settings-newer.json▏                                                  │                    │
@@ -562,11 +562,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo NEWER · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -574,10 +572,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Planner approval: Automatic                                                                                           │
 │Same-task retry: Keep useful work                                                                                     │
 │Cleanup: Success (mock)                                                                                               │
-│                    ╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
-│Demo datasets: Large│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
-│Configure edits thes│A preview shows every setting before anything changes.                      │                    │
-│Keyboard remains ava│                                                                            │                    │
+│                                                                                                                      │
+│Demo datasets: Large, Guided, Empty, Waits, Approvals.                                                                │
+│Configure edits thes╭ Import settings · in-memory demo files ────────────────────────────────────╮                    │
+│Keyboard remains ava│Available: /demo/settings.json (valid), /demo/settings-newer.json           │                    │
+│                    │A preview shows every setting before anything changes.                      │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Source                                                                      │                    │
 │                    │/demo/settings-newer.json▏                                                  │                    │

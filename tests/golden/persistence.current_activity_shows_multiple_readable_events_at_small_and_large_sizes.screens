@@ -1,10 +1,6 @@
 @@ CURRENT ACTIVITY · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Activity visibility
- Run blocked · Missing project check · u Readiness
+ project : ○ #1 Activity visibility
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,17 +13,17 @@
 │• Latest event detailed context  ││Goal: Persist a real task        │
 │  continues here                 ││Proof: Survives restart          │
 │• Event 8                        ││                                 │
+│• Event 7                        ││                                 │
+│• Event 6                        ││                                 │
+│• Event 5                        ││                                 │
+│• Event 4                        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT ACTIVITY · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Activity visibility
- Run blocked · Missing project check · u Readiness
+ project : ○ #1 Activity visibility
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
@@ -48,29 +44,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 created: Activity visibility               ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED CURRENT ACTIVITY · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Activity visibility
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ project : ✗ #1 Activity visibility
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Recorded failure                                                    │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
 │Budget 1 of 1 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Recorded failure                                            ┃
+┃Not resolved automatically: All 1 coding attempts are used.         ┃
+┃Next: r Retry restarts the attempt count; c Models raises the limit ┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Stop event visible             ││Goal: Persist a real task        │
+│• Recorded failure               ││Proof: Survives restart          │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…

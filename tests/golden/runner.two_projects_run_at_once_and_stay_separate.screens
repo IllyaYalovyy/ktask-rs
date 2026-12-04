@@ -1,15 +1,12 @@
 @@ first RUNNING · 110x32 · keyboard
- project   Projects: 0 need you · 2 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Alpha task
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Alpha task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                        │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                 │
 │Budget 0 of 3 used                                                                                          │
+│Queue run · running · Run requested                                                                         │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
@@ -27,22 +24,22 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ second RUNNING · 110x32 · mouse
- second   Projects: 0 need you · 2 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #2 Beta task
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ second : ▶ #2 Beta task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                        │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                 │
 │Budget 0 of 3 used                                                                                          │
+│Queue run · running · Run requested                                                                         │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
@@ -60,22 +57,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #2 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND PAUSED · 110x32 · mouse
- second   Projects: 0 need you · 1 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #2 Beta task
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ second : ‖ #2 Beta task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                     │
 │Budget 0 of 3 used                                                                                          │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume         ││Goal: Create result.txt containing verified          │
@@ -93,20 +90,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #2 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST COMPLETE · 110x32 · keyboard
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                             │
 │Inspect results in History, or add more work.                                                               │
+│Queue run · complete                                                                                        │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -131,15 +131,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND COMPLETE · 110x32 · mouse
- second   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ second : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                             │
 │Inspect results in History, or add more work.                                                               │
+│Queue run · complete                                                                                        │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

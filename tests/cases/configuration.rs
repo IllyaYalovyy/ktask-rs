@@ -143,7 +143,7 @@ fn real_git_delivery_form_supports_keyboard_and_mouse() -> Result {
         offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 80, 24)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
+        open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
         activate(&mut t, mouse, "g", "g Git delivery")?;
         let opened = t.screen("Git delivery form", |s| s.contains("╭ Git delivery"))?;
         crate::support::record("GIT DELIVERY FORM", mouse, &opened);
@@ -300,7 +300,7 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         offline_setup(root)?;
         let mut t = Terminal::open_real(BIN, root, 70, 22)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
+        open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
         model_defaults_accept_any_name_and_reject_bad_structure(&mut t, root, mouse)?;
         open(&mut t, mouse, "m", "m Defaults", "Project model defaults")?;
         for (i, role) in MODEL_ROLES.iter().enumerate() {
@@ -417,7 +417,7 @@ fn real_configuration_forms_mouse_keyboard_restart_and_validation() -> Result {
         quit(&mut t)?;
         let mut t = Terminal::open_real(BIN, root, 70, 22)?;
         screen(&t, mouse, "No current task")?;
-        t.send("4")?;
+        t.send("9")?;
         let restored = screen(&t, mouse, "Mouse: Disabled")?;
         assert!(restored.contains("Planner approval: Review required"));
         t.send("e")?; // Keyboard re-enables mouse.
@@ -545,7 +545,7 @@ fn real_configuration_rejects_stale_open_forms() -> Result {
     let root = scratch.path();
     let mut t = Terminal::open_real(BIN, root, 70, 22)?;
     screen(&t, false, "No current task")?;
-    t.send("4m")?;
+    t.send("9m")?;
     screen(&t, false, "Project model defaults")?;
     let mut other = service(root)?;
     other.set_default(
@@ -672,7 +672,7 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
                 .starts_with("[a Add] [u Readiness]"),
             "{ready}"
         );
-        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
+        open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
         open(&mut t, mouse, "e", "e Preferences", "Project preferences")?;
         assert!(at(&project)?.check_before_task()?, "on by default");
         if mouse {
@@ -904,7 +904,7 @@ fn real_user_defaults_form_saves_previews_and_applies_with_keyboard_and_mouse() 
         let config = root.join("config/ktask-dev");
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
+        open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
         activate(&mut t, mouse, "u", "u User defaults")?;
         let opened = screen(&t, mouse, "User defaults for new projects")?;
         assert!(opened.contains("Never inherited: the check command"));
@@ -1325,7 +1325,7 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
         other.save_new_project_setup(&start, &start, &models)?;
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
-        open(&mut t, mouse, "4", "4 Config", "Storage: task output")?;
+        open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
         open(
             &mut t,
             mouse,
@@ -1470,7 +1470,7 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 &[("KTASK_RUNNER_LOG_BYTES", "45000")],
             )?;
             t.screen("project open", |s| s.contains("No current task"))?;
-            activate(&mut t, mouse, "4", "4 Config")?;
+            activate(&mut t, mouse, "9", "9 Config")?;
             t.screen("scope tabs", |s| {
                 s.contains("This project")
                     && s.contains("Defaults for new projects")
@@ -1544,7 +1544,9 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 }
                 activate(&mut t, mouse, "\x1b", "Cancel")?;
                 t.screen("back in shared settings", |s| {
-                    s.contains("╭ Config · Shared instance") && !s.contains(&heading)
+                    s.contains("╭ Config · Shared instance")
+                        && !s.contains(&heading)
+                        && !s.contains("╭ Lens concurrency (built-in)")
                 })?;
             }
             edit_shared_limit_after_stale_save(&mut t, mouse, &mut saved)?;
@@ -1798,7 +1800,7 @@ fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
 
             let mut t = Terminal::open_real(BIN, root, cols, rows)?;
             t.screen("project open", |s| s.contains("No current task"))?;
-            activate(&mut t, mouse, "4", "4 Config")?;
+            activate(&mut t, mouse, "9", "9 Config")?;
             t.screen("saved project switches", |s| {
                 s.contains("Agent network: Off") && s.contains("Check before task: On")
             })?;

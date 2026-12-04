@@ -1,19 +1,19 @@
 @@ CONTINUATION ERROR AFTER REOPEN · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Session: Queue · supervisor absent · Continuation could not be confirmed: storage: Permission denied (os error 13)
- #3 Work after gate
- Supervisor preparing the next task · p Pause stops the queue
+ project : ▶ #3 Work after gate
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Supervisor · No attempts yet                                                                            │
 │▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Supervisor preparing the next task · p Pause stops the queue                                                          │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · supervisor absent · Continuation could not be confirmed: storage: Permission denied (os error 13)         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #3 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #3 created: Work after gate                             ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -30,15 +30,15 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTINUATION ERROR RECOVERED · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

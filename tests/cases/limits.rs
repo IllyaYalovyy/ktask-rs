@@ -403,7 +403,7 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             f.supervisor_stopped()?;
             press(&mut t, mouse, "1 Current", "1")?;
             let done = t.screen("queue complete", |s| {
-                s.contains("Queue complete") && s.contains("Session: Queue · complete")
+                s.contains("Queue complete") && s.contains("Queue run · complete")
             })?;
             crate::support::record("resource-resumed", mouse, &done);
             t.send("q")?;
@@ -433,9 +433,9 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("started", |s| s.contains("Queue complete"))?;
             if mouse {
-                t.click("4 Config")?;
+                t.click("9 Config")?;
             } else {
-                t.send("4")?;
+                t.send("9")?;
             }
             t.screen("configuration", |s| s.contains("╭ Config "))?;
             if mouse {
@@ -537,7 +537,7 @@ fn shared_limit_warning(f: &Fixture) -> Result {
                 }
             };
             t.screen("project opened", |s| s.contains("Queue complete"))?;
-            activate(&mut t, "4", "4 Config")?;
+            activate(&mut t, "9", "9 Config")?;
             t.screen("project configuration", |s| {
                 s.contains("╭ Config · This project")
             })?;
@@ -1202,7 +1202,7 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
                 t.send("r")?;
             }
             let paused = t.screen("storage pause", |s| {
-                s.contains("Session: Queue · paused")
+                s.contains("Queue run · paused")
                     && s.contains("Limit storage_max_bytes")
                     && s.contains("Now 1048576")
                     && s.contains("needed ")
@@ -1275,7 +1275,7 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             assert!(storage_budget(&f)? > 1_048_576);
             f.supervisor_stopped()?;
             let done = t.screen("queue complete", |s| {
-                s.contains("Queue complete") && s.contains("Session: Queue · complete")
+                s.contains("Queue complete") && s.contains("Queue run · complete")
             })?;
             crate::support::record("storage-resumed", mouse, &done);
             t.send("q")?;

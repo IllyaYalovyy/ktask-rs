@@ -29,27 +29,6 @@ fn color(attention: Attention) -> Color {
     }
 }
 
-/// The header's count across projects, shown once there is more than one.
-pub(super) fn summary(app: &App) -> Span<'static> {
-    if app.hub.rows.len() < 2 {
-        return Span::raw("");
-    }
-    let (running, waiting, needs) = app.hub.counts();
-    Span::styled(
-        format!(
-            "   Projects: {needs} need you · {running} running{}",
-            wait_count(waiting)
-        ),
-        Style::new().fg(if needs > 0 {
-            WARN
-        } else if running > 0 {
-            ACCENT
-        } else {
-            MUTED
-        }),
-    )
-}
-
 fn wait_count(waiting: usize) -> String {
     if waiting == 0 {
         String::new()

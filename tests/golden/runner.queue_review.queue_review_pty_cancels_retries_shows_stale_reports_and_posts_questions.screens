@@ -1,9 +1,9 @@
 @@ QUEUE REVIEW PENDING · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 4 · executable csvlint · check: Not checked · csvlint e╮
 ╭ Reviewing queue ───────────────────────────────────────────────────╮
 │The planning model is reviewing this project's execution order.     │
 │Cancel stops the request.                                           │
@@ -22,10 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CANCELLED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 4 · executable csvlint · check: Not checked · csvlint e╮
@@ -40,12 +38,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE PLANNING · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Snapshot                                                            │
 │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW RECOMMENDATIONS · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Snapshot                                                            │
 │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW PROPOSED ORDER AND QUESTION · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Recommendation · Name one report behavior to change and specify an  │
 │observable result the owner can verify.                             │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE OPEN · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Export CSV
 ╭ Queue review ──────────────────────────────────────────────────────╮
 │Recommendation · Name one report behavior to change and specify an  │
 │observable result the owner can verify.                             │
@@ -137,10 +137,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW QUESTION IN TASK DISCUSSION · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 4 shown / 4 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Task #3 · Discussion ──────────────────────────────────────────────╮
 │Topic #1 · Queue review                                             │
 │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx    │
@@ -160,41 +160,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW PENDING · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │› #1   Pending  Export CSV                                         codex/execution││Export CSV                        │
 │  #2   Pending  Define report schema                               codex/execution││#1 · executable csvlint · check:  │
-│  #3   Pending  Impr╭ Reviewing queue ───────────────────────────────────────────────────────────╮csvlint executable  │
-│  #4   Pending  Expo│The planning model is reviewing this project's execution order.             │                    │
-│                    │Cancel stops the request.                                                   │                    │
-│                    │                                                                            │he report using the │
-│                    │                                                                            │from task #2        │
+│  #3   Pending  Improve reports                                    codex/execution││Not checked · csvlint executable  │
+│  #4   Pending  Export as CSV                                      codex/execution││missing · AI                      │
+│                    ╭ Reviewing queue ───────────────────────────────────────────────────────────╮                    │
+│                    │The planning model is reviewing this project's execution order.             │he report using the │
+│                    │Cancel stops the request.                                                   │from task #2        │
 │                    │                                                                            │                    │
 │                    │                                                                            │orted CSV has every │
-│                    │Esc: cancel                                                                 │                    │
 │                    │                                                                            │                    │
-│                    │[Copy] [Cancel] [Up] [Down]                                                 │none yet            │
 │                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││Execution: codex/execution / none │
-│                                                                                  ││Review: codex/review / none       │
+│                    │Esc: cancel                                                                 │none yet            │
+│                    │                                                                            │                    │
+│                    │[Copy] [Cancel] [Up] [Down]                                                 │                    │
+│                    │                                                                            │ex/execution / none │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯review / none       │
 │                                                                                  ││Validation: codex/validation /    │
 │                                                                                  ││none                              │
 │                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CANCELLED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -217,158 +215,160 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Validation: codex/validation /    │
 │                                                                                  ││none                              │
 │                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE PLANNING · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Queue review ──────────────────────────────────────────────────────────────╮
- Current #1 · Pending│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
- Queue · Next #2: Def│Planning model codex/queue-planner                                          │
- Queue · 4 shown / 4 │Reviewed order · #1 v2 → #2 v1 → #3 v1 → #4 v1                              │
-[f Filter: All] [/ Se│                                                                            │
-╭ Queue · 1 / 4 · Mod│Three changes would make this queue executable.                             │────────────────────╮
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  ╭ Queue review ──────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 4 shown / 4 │Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
+[f Filter: All] [/ Se│Planning model codex/queue-planner                                          │
+╭ Queue · 1 / 4 · Mod│Reviewed order · #1 v2 → #2 v1 → #3 v1 → #4 v1                              │────────────────────╮
 │› #1   Pending  Expo│                                                                            │                    │
-│  #2   Pending  Defi│Queue changed since this snapshot. Review again before using the            │e csvlint · check:  │
-│  #3   Pending  Impr│recommendations.                                                            │csvlint executable  │
-│  #4   Pending  Expo│                                                                            │                    │
-│                    │#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │                    │
-│                    │also check the same schema columns.                                         │he report using the │
-│                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │from task #2        │
+│  #2   Pending  Defi│Three changes would make this queue executable.                             │e csvlint · check:  │
+│  #3   Pending  Impr│                                                                            │csvlint executable  │
+│  #4   Pending  Expo│Queue changed since this snapshot. Review again before using the            │                    │
+│                    │recommendations.                                                            │                    │
+│                    │                                                                            │he report using the │
+│                    │#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │from task #2        │
+│                    │also check the same schema columns.                                         │                    │
+│                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │orted CSV has every │
 │                    │distinct consumer before removing the duplicate.                            │                    │
-│                    │                                                                            │orted CSV has every │
-│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │                    │
-│                    │leave the intended change open.                                             │                    │
-│                    │Recommendation · Name one report behavior to change and specify an          │none yet            │
-│                    │observable result the owner can verify.                                     │                    │
 │                    │                                                                            │                    │
-│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │ex/execution / none │
-│                    │the source of its CSV columns.                                              │review / none       │
-│                    │Recommendation · Define the schema before the export so the column names    │dex/validation /    │
+│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │none yet            │
+│                    │leave the intended change open.                                             │                    │
+│                    │Recommendation · Name one report behavior to change and specify an          │                    │
+│                    │observable result the owner can verify.                                     │ex/execution / none │
+│                    │                                                                            │review / none       │
+│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │dex/validation /    │
+│                    │the source of its CSV columns.                                              │                    │
+│                    │Recommendation · Define the schema before the export so the column names    │odex/remediation /  │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-│                    │                                                                            │odex/remediation /  │
+│                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW RECOMMENDATIONS · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Queue review ──────────────────────────────────────────────────────────────╮
- Current #1 · Pending│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
- Queue · Next #2: Def│Planning model codex/queue-planner                                          │
- Queue · 4 shown / 4 │Reviewed order · #1 v2 → #2 v1 → #3 v1 → #4 v2                              │
-[f Filter: All] [/ Se│                                                                            │
-╭ Queue · 1 / 4 · Mod│Three changes would make this queue executable.                             │────────────────────╮
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  ╭ Queue review ──────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 4 shown / 4 │Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
+[f Filter: All] [/ Se│Planning model codex/queue-planner                                          │
+╭ Queue · 1 / 4 · Mod│Reviewed order · #1 v2 → #2 v1 → #3 v1 → #4 v2                              │────────────────────╮
 │› #1   Pending  Expo│                                                                            │                    │
-│  #2   Pending  Defi│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │e csvlint · check:  │
-│  #3   Pending  Impr│also check the same schema columns.                                         │csvlint executable  │
-│  #4   Pending  Expo│Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │                    │
-│                    │distinct consumer before removing the duplicate.                            │                    │
-│                    │                                                                            │he report using the │
-│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │from task #2        │
-│                    │leave the intended change open.                                             │                    │
-│                    │Recommendation · Name one report behavior to change and specify an          │orted CSV has every │
-│                    │observable result the owner can verify.                                     │                    │
+│  #2   Pending  Defi│Three changes would make this queue executable.                             │e csvlint · check:  │
+│  #3   Pending  Impr│                                                                            │csvlint executable  │
+│  #4   Pending  Expo│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │                    │
+│                    │also check the same schema columns.                                         │                    │
+│                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │he report using the │
+│                    │distinct consumer before removing the duplicate.                            │from task #2        │
 │                    │                                                                            │                    │
-│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │none yet            │
-│                    │the source of its CSV columns.                                              │                    │
-│                    │Recommendation · Define the schema before the export so the column names    │                    │
-│                    │and order are known when work begins.                                       │ex/execution / none │
-│                    │                                                                            │review / none       │
-│                    │Proposed order · #2 → #1 → #3 → #4                                          │dex/validation /    │
+│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │orted CSV has every │
+│                    │leave the intended change open.                                             │                    │
+│                    │Recommendation · Name one report behavior to change and specify an          │                    │
+│                    │observable result the owner can verify.                                     │none yet            │
+│                    │                                                                            │                    │
+│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │                    │
+│                    │the source of its CSV columns.                                              │ex/execution / none │
+│                    │Recommendation · Define the schema before the export so the column names    │review / none       │
+│                    │and order are known when work begins.                                       │dex/validation /    │
+│                    │                                                                            │                    │
+│                    │Proposed order · #2 → #1 → #3 → #4                                          │odex/remediation /  │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-│                    │                                                                            │odex/remediation /  │
+│                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW PROPOSED ORDER AND QUESTION · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Queue review ──────────────────────────────────────────────────────────────╮
- Current #1 · Pending│                                                                            │
- Queue · Next #2: Def│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │
- Queue · 4 shown / 4 │also check the same schema columns.                                         │
-[f Filter: All] [/ Se│Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │
-╭ Queue · 1 / 4 · Mod│distinct consumer before removing the duplicate.                            │────────────────────╮
-│› #1   Pending  Expo│                                                                            │                    │
-│  #2   Pending  Defi│#3 · Better reports is not measurable. The goal and its acceptance check    │e csvlint · check:  │
-│  #3   Pending  Impr│leave the intended change open.                                             │csvlint executable  │
-│  #4   Pending  Expo│Recommendation · Name one report behavior to change and specify an          │                    │
-│                    │observable result the owner can verify.                                     │                    │
-│                    │                                                                            │he report using the │
-│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │from task #2        │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  ╭ Queue review ──────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 4 shown / 4 │                                                                            │
+[f Filter: All] [/ Se│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │
+╭ Queue · 1 / 4 · Mod│also check the same schema columns.                                         │────────────────────╮
+│› #1   Pending  Expo│Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │                    │
+│  #2   Pending  Defi│distinct consumer before removing the duplicate.                            │e csvlint · check:  │
+│  #3   Pending  Impr│                                                                            │csvlint executable  │
+│  #4   Pending  Expo│#3 · Better reports is not measurable. The goal and its acceptance check    │                    │
+│                    │leave the intended change open.                                             │                    │
+│                    │Recommendation · Name one report behavior to change and specify an          │he report using the │
+│                    │observable result the owner can verify.                                     │from task #2        │
+│                    │                                                                            │                    │
+│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │orted CSV has every │
 │                    │the source of its CSV columns.                                              │                    │
-│                    │Recommendation · Define the schema before the export so the column names    │orted CSV has every │
-│                    │and order are known when work begins.                                       │                    │
+│                    │Recommendation · Define the schema before the export so the column names    │                    │
+│                    │and order are known when work begins.                                       │none yet            │
 │                    │                                                                            │                    │
-│                    │Proposed order · #2 → #1 → #3 → #4                                          │none yet            │
-│                    │Task #2 supplies the schema that task #1 needs.                             │                    │
-│                    │                                                                            │                    │
-│                    │Owner question · #3 revision 1 · Discussion topic #1                        │ex/execution / none │
-│                    │Which report behavior should change?                                        │review / none       │
-│                    │                                                                            │dex/validation /    │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │Proposed order · #2 → #1 → #3 → #4                                          │                    │
+│                    │Task #2 supplies the schema that task #1 needs.                             │ex/execution / none │
+│                    │                                                                            │review / none       │
+│                    │Owner question · #3 revision 1 · Discussion topic #1                        │dex/validation /    │
+│                    │Which report behavior should change?                                        │                    │
 │                    │                                                                            │odex/remediation /  │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE OPEN · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Queue review ──────────────────────────────────────────────────────────────╮
- Current #1 · Pending│                                                                            │
- Queue · Next #2: Def│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │
- Queue · 4 shown / 4 │also check the same schema columns.                                         │
-[f Filter: All] [/ Se│Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │
-╭ Queue · 1 / 4 · Mod│distinct consumer before removing the duplicate.                            │────────────────────╮
-│› #1   Pending  Expo│                                                                            │                    │
-│  #2   Pending  Defi│#3 · Better reports is not measurable. The goal and its acceptance check    │e csvlint · check:  │
-│  #3   Pending  Impr│leave the intended change open.                                             │csvlint executable  │
-│  #4   Pending  Expo│Recommendation · Name one report behavior to change and specify an          │                    │
-│                    │observable result the owner can verify.                                     │                    │
-│                    │                                                                            │he report using the │
-│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │from task #2        │
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  ╭ Queue review ──────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 4 shown / 4 │                                                                            │
+[f Filter: All] [/ Se│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │
+╭ Queue · 1 / 4 · Mod│also check the same schema columns.                                         │────────────────────╮
+│› #1   Pending  Expo│Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │                    │
+│  #2   Pending  Defi│distinct consumer before removing the duplicate.                            │e csvlint · check:  │
+│  #3   Pending  Impr│                                                                            │csvlint executable  │
+│  #4   Pending  Expo│#3 · Better reports is not measurable. The goal and its acceptance check    │                    │
+│                    │leave the intended change open.                                             │                    │
+│                    │Recommendation · Name one report behavior to change and specify an          │he report using the │
+│                    │observable result the owner can verify.                                     │from task #2        │
+│                    │                                                                            │                    │
+│                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │orted CSV has every │
 │                    │the source of its CSV columns.                                              │                    │
-│                    │Recommendation · Define the schema before the export so the column names    │orted CSV has every │
-│                    │and order are known when work begins.                                       │                    │
+│                    │Recommendation · Define the schema before the export so the column names    │                    │
+│                    │and order are known when work begins.                                       │none yet            │
 │                    │                                                                            │                    │
-│                    │Proposed order · #2 → #1 → #3 → #4                                          │none yet            │
-│                    │Task #2 supplies the schema that task #1 needs.                             │                    │
-│                    │                                                                            │                    │
-│                    │Owner question · #3 revision 1 · Discussion topic #1                        │ex/execution / none │
-│                    │Which report behavior should change?                                        │review / none       │
-│                    │                                                                            │dex/validation /    │
+│                    │Proposed order · #2 → #1 → #3 → #4                                          │                    │
+│                    │Task #2 supplies the schema that task #1 needs.                             │ex/execution / none │
+│                    │                                                                            │review / none       │
+│                    │Owner question · #3 revision 1 · Discussion topic #1                        │dex/validation /    │
+│                    │Which report behavior should change?                                        │                    │
+│                    │                                                                            │odex/remediation /  │
 │                    │Queue changed since this snapshot. Review again before using the            │                    │
-│                    │recommendations.                                                            │odex/remediation /  │
+│                    │recommendations.                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW QUESTION IN TASK DISCUSSION · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 4 · History 0
- Queue · Next #2: Define report schema
+ project : ○ #1 Export CSV
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │  #1   Pending  Export CSV                                         codex/execution││Improve reports                   │
-│  #2   Pending  Defi╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮AI                  │
-│› #3   Pending  Impr│Topic #1 · Queue review                                                     │                    │
-│  #4   Pending  Expo│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx            │reports             │
+│  #2   Pending  Define report schema                               codex/execution││#3 · Queued · AI                  │
+│› #3   Pending  Improve reports                                    codex/execution││                                  │
+│  #4   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮reports             │
+│                    │Topic #1 · Queue review                                                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx            │ are better         │
 │                    │                                                                            │                    │
-│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │ are better         │
+│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │none yet            │
 │                    │Which report behavior should change?                                        │                    │
-│                    │Action                                                                      │none yet            │
-│                    │< Reply >   click / Space to change                                         │                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│                    │                                                                            │ex/execution / none │
-│                    │[Copy] [Open] [Close] [Up] [Down]                                           │review / none       │
+│                    │Action                                                                      │                    │
+│                    │< Reply >   click / Space to change                                         │ex/execution / none │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │review / none       │
 │                    │                                                                            │dex/validation /    │
+│                    │[Copy] [Open] [Close] [Up] [Down]                                           │                    │
+│                    │                                                                            │odex/remediation /  │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││Remediation: codex/remediation /  │
-│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

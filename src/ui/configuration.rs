@@ -1,5 +1,5 @@
 use super::{
-    ACCENT, BG, MUTED, PANEL, TEXT, WARN, buttons, panel, shortened,
+    ACCENT, BG, MUTED, PANEL, TEXT, WARN, buttons, content, panel, shortened,
     text::{clip, wrapped},
 };
 use crate::{
@@ -10,7 +10,7 @@ use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
     style::Style,
-    widgets::{List, ListItem, Paragraph},
+    widgets::{List, ListItem, Paragraph, Wrap},
 };
 
 fn visible_text(mut lines: Vec<String>, rows: u16, width: usize) -> String {
@@ -24,15 +24,27 @@ fn visible_text(mut lines: Vec<String>, rows: u16, width: usize) -> String {
 }
 
 pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
+    let [scopes, about] =
+        Layout::horizontal([Constraint::Min(0), Constraint::Length(9)]).areas(Rect {
+            height: 1,
+            ..toolbar
+        });
+    buttons(frame, app, about, &[("h About", Action::About)], false);
     let Some(settings) = app.backend.settings(&app.screen, app.configuration.scope) else {
-        super::draw_information(frame, app, toolbar, area);
+        frame.render_widget(
+            Paragraph::new(app.backend.demo_configuration(&app.screen))
+                .wrap(Wrap { trim: false })
+                .block(panel(" Config ")),
+            area,
+        );
+        app.selection.zone(content(area));
         return;
     };
     app.configuration.rows = settings.rows;
     let scope = app.configuration.scope;
-    let mut x = toolbar.x;
+    let mut x = scopes.x;
     for (index, label) in SCOPES.into_iter().enumerate() {
-        let rect = Rect::new(x, toolbar.y, label.len() as u16 + 2, 1);
+        let rect = Rect::new(x, scopes.y, label.len() as u16 + 2, 1);
         let style = if index == scope {
             Style::new().fg(BG).bg(ACCENT).bold()
         } else {

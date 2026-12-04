@@ -1,16 +1,13 @@
 @@ PAUSED RESUMED A CONTROL action=stop issuer=keyboard · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 1
- Session: Queue · stopped · Stopped: Paused resumed A verdict
- #1 Original A
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Original A
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Ready · r Run; checks and repair run automatically                                                                                        │
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · stopped · Stopped: Paused resumed A verdict                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -29,6 +26,9 @@
 │• Supervisor started                                                ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• #1 created: Original A                                            ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -40,18 +40,15 @@
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=stop issuer=mouse · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 1
- Session: Queue · stopped · Stopped: Paused resumed A verdict
- #1 Original A
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Original A
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Ready · r Run; checks and repair run automatically                                                                                        │
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · stopped · Stopped: Paused resumed A verdict                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -76,20 +73,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=done issuer=keyboard · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work · Paused resumed A verdict
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete · Paused resumed A verdict                                                                                           │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -122,15 +122,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED RESUMED A CONTROL action=done issuer=mouse · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work · Paused resumed A verdict
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete · Paused resumed A verdict                                                                                           │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

@@ -1,10 +1,6 @@
 @@ RATE WAIT · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 3 · History 0
- Queue · Next #2: Approve the queue interaction
- #1 Resume after provider rate limit
- Provider limit until <date> · resumes by itself · p Pause · s S
+ demo workspace : ◷ #1 Resume after provider rate limit
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
@@ -17,14 +13,18 @@
 │• Provider rate limit ·          ││Goal: Include every task on the …│
 │  scheduled resume in 3 seconds… ││Proof: All 240 tasks are reachab…│
 │• Current running · simulation   ││                                 │
+│  only                           ││                                 │
+│• Workspace #1: retained for     ││                                 │
+│  same-task retry/resume (mock)  ││                                 │
+│• Configuration applied ·        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Provider rate limit · scheduled resume in 3 seconds (mock)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAIT NOT CHARGED · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · <t> |   Queue 3 · History 0
+ demo workspace : ‖ #1 Resume after provider rate limit
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 ╭ Project statistics · simulated ────────────────────────────────────╮
 │Tasks: 3                                                            │
 │Queue: 3                                                            │

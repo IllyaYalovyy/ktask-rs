@@ -1,19 +1,19 @@
 @@ READY HANDOFF · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Session: Queue · running · Run requested
- #2 Do not start across pause
- Supervisor preparing the next task · p Pause stops the queue
+ project : ▶ #2 Do not start across pause
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Supervisor · No attempts yet                                                        │
 │▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Supervisor preparing the next task · p Pause stops the queue                                      │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #2 created: Do not start across pause         ││Goal: Create result.txt containing verified     │
 │                                                ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -30,21 +30,21 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED AT HANDOFF · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Session: Queue · paused · Pause requested; no later task will start
- #2 Do not start across pause
- Queue paused before the next task
+ project : ‖ #2 Do not start across pause
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Queue paused before the next task                                                                 │
 │Budget 0 of 3 used                                                                                │
+│Queue run · paused · Pause requested; no later task will start                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Pause requested; no later task will start     ││Goal: Create result.txt containing verified     │
 │• #2 created: Do not start across pause         ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

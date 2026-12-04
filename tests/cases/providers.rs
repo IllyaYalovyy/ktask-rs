@@ -531,17 +531,17 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         let readiness = t.screen("offline writable readiness", |s| {
             s.contains("BLOCK · Writable workers")
                 && s.contains("Claude Code cannot enforce Agent network Off")
-                && s.contains("4 Config, e Preferences")
+                && s.contains("9 Config, e Preferences")
         })?;
         crate::support::record("OFFLINE READINESS", mouse, &readiness);
         t.send("\x1b")?;
         t.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
         if mouse {
-            t.click("4 Config")?;
+            t.click("9 Config")?;
             t.screen("configuration view", |s| s.contains("Storage: task output"))?;
             t.click_action("e Preferences")?;
         } else {
-            t.send("4")?;
+            t.send("9")?;
             t.send("e")?;
         }
         let config = t.screen("offline network configuration", |s| {

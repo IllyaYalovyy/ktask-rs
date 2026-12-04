@@ -1,5 +1,5 @@
 @@ STORED FAILURE · 70x22 · keyboard
- project
+ project : ✗ #1 Stored failure
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Recorded fixture failure                                   │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORED RESOLUTION · 70x22 · keyboard
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │review: codex/worker / medium                                       │
 │validation: codex/worker / medium                                   │

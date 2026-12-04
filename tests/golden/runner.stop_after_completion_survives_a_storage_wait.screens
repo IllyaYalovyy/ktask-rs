@@ -1,16 +1,13 @@
 @@ MARKER AFTER QUEUE STORAGE WAIT · 120x42 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files…
- #1 Wait for shared capacity
- Capacity limit · u Readiness · r Run after reclaiming space
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Capacity limit · u Readiness · r Run after reclaiming space                                                           │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories p…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 0000000 of 1048576 bytes and 10 of 100000 files/directories projected at the pause.             ┃
@@ -37,27 +34,30 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [p Pause] [D Mark done] [B Clear stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER STOPPED BEFORE SUCCESSOR · 120x42 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Stopped after task #1 completed
- #2 Successor stays ready
- Ready · r Run; checks and repair run automatically
+ project : ○ #2 Successor stays ready
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Stopped after task #1 completed                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #2 created: Successor stays ready                       ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -85,18 +85,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER AFTER QUEUE STORAGE WAIT · 105x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Storage capacity reserve reached: <used> of 1048576 bytes and 10 …
- #1 Wait for shared capacity
- Capacity limit · u Readiness · r Run after reclaiming space
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Capacity limit · u Readiness · r Run after reclaiming space                                            │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 file…│
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Storage reserve wait: 0000000 of 1048576 bytes and 10 of 100000 files/directories projected at the     ┃
@@ -113,27 +110,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [p Pause] [D Mark done] [B Clear stop after] [x Cancel] [c Models] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKER STOPPED BEFORE SUCCESSOR · 105x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Stopped after task #1 completed
- #2 Successor stays ready
- Ready · r Run; checks and repair run automatically
+ project : ○ #2 Successor stays ready
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Ready · r Run; checks and repair run automatically                                                     │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Stopped after task #1 completed                                                                        │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• #2 created: Successor stays ready                ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │

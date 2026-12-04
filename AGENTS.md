@@ -61,7 +61,7 @@
 - Follow the owner's `docs/USECASES.md`: Current Task opens at startup and shows the
   first unfinished task in execution order, retaining it while running. An unresolved failure
   blocks later work; remediation may be inserted before it when it is not running.
-  Queue, History, Configuration, About, and Projects are separate screens. Projects lists
+  Queue, History, Configuration, and Projects are separate screens. Projects lists
   every project of the instance and opens one at a time; queues, execution order and runners
   stay per project, and no screen merges tasks across projects. Starting the TUI outside a
   registered project never registers one by itself. Deleting a project removes its rows and
@@ -74,7 +74,8 @@
 - Support every user flow with both mouse and keyboard. Enable mouse support by default;
   allow disabling it in Configuration. Test both input paths in the real terminal.
 - Separate Queue (browse/manage work) and Current Task (execution, output, events).
-  Keep run status visible globally; preserve each view's selection and scroll independently.
+  The coloured glyph beside the task number in the two-line header is the global run status.
+  Preserve each view's selection and scroll independently.
   Validate with 200+ tasks across Queue and History; dialogs perform actions.
 - For every view and interaction, drive the real binary in a pseudo-terminal and inspect
   its rendered screen. Unit tests alone do not count. If you cannot inspect or test it, STOP

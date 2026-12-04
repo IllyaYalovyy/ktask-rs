@@ -1,10 +1,6 @@
 @@ CURRENT SETUP BLOCKER · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
- #1 Task missing launch setup
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,15 +13,17 @@
 │• #1 revision 2 saved            ││Goal: Create result.txt containi…│
 │• #1 created: Task missing       ││Proof: result.txt contains verif…│
 │  launch setup                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Missing check and role models ─────────────────────╮
@@ -40,15 +38,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
@@ -63,15 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ─────────────╮╭ Project ─────────────────╮
@@ -86,17 +84,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││Runner: not running       │
 │                                        ││Current: #1 Task missing  │
 │                                        ││launch setup · Pending    │
+│                                        ││Queue: 2 unfinished ·     │
+│                                        ││History: 0 finished       │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT SETUP BLOCKER · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
- #1 Task missing launch setup
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -123,15 +119,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -160,15 +158,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -197,15 +195,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later task readiness is unknown
+ project : ○ #1 Task missing launch setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
@@ -220,6 +218,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││Queue: 2 unfinished · History: 0 finished     │
 │                                                                      ││                                              │
 │                                                                      ││This project is open · Enter returns to it.   │
+│                                                                      ││                                              │
+│                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 │                                                                      ││                                              │

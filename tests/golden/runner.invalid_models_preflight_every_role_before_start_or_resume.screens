@@ -1,16 +1,13 @@
 @@ INVALID MODEL CURRENT role=execution resume=false · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
- #1 Invalid stored model
- Run blocked · execution model: command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medi
+ project : ○ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Run blocked · execution model: command conflict: execution effort "hight" is invalidaccepted values: minimal, low, m… │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, u… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel        ┃
@@ -22,6 +19,9 @@
 │• command conflict: execution effort "hight" is invalid   ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
 │• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -36,18 +36,15 @@
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=false · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
- #1 Invalid stored model
- Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, hi
+ project : ○ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium,… │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel           ┃
@@ -68,23 +65,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=false · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
- #1 Invalid stored model
- Run blocked · validation model: command conflict: validation effort "hight" is invalidaccepted values: minimal, low, me
+ project : ○ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Run blocked · validation model: command conflict: validation effort "hight" is invalidaccepted values: minimal, low,… │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, … │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel       ┃
@@ -105,23 +102,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=false · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
- #1 Invalid stored model
- Run blocked · remediation model: command conflict: remediation effort "hight" is invalidaccepted values: minimal, low,
+ project : ○ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Run blocked · remediation model: command conflict: remediation effort "hight" is invalidaccepted values: minimal, lo… │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel      ┃
@@ -142,22 +139,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 command conflict: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultra…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=execution resume=true · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, m…
- #1 Invalid stored model
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, u… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel        ┃
@@ -179,22 +176,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 command conflict: execution effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraMo…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=true · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,…
- #1 Invalid stored model
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel           ┃
@@ -216,22 +213,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=true · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, …
- #1 Invalid stored model
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, … │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel       ┃
@@ -253,22 +250,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 command conflict: validation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraM…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=true · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh,…
- #1 Invalid stored model
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Invalid stored model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max,… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: remediation effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultraModel      ┃
@@ -282,6 +279,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Fixture handoff                                         ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• #1 created: Invalid stored model                        ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

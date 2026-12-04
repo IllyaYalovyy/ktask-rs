@@ -1,8 +1,6 @@
 @@ LATER DRAFT SELECTED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later draft
+ project : ○ #1 Current needs an execution model
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
@@ -17,12 +15,14 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Current needs an execution model
 ╭ Execution readiness ───────────────────────────────────────────────╮
 │Run blocked · 1 blocker(s)                                          │
 │                                                                    │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MODEL REPAIRED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later draft
- #1 Current needs an execution model
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Current needs an execution model
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -63,15 +59,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 revision 3 saved            ││Goal: Create result.txt containi…│
 │• #1 revision 2 saved            ││Proof: result.txt contains verif…│
 │• #1 created: Current needs an   ││                                 │
+│  execution model                ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LATER DRAFT SELECTED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later draft
+ project : ○ #1 Current needs an execution model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -94,27 +92,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Execution readiness ───────────────────────────────────────────────────────╮
- Current #1 · Pending│Run blocked · 1 blocker(s)                                                  │
- Queue · Next #2: Lat│                                                                            │
- #1 Current needs an │OK · Execution state                                                        │
- Run blocked · Missin│OK · Project checks                                                         │
-╭ Workflow ──────────│OK · Approval                                                               │────────────────────╮
-│Setup · Next: Owner │OK · Task                                                                   │                    │
-│‖ Setup → – Baseline│BLOCK · execution model: No model selected → m Models                       │                    │
-│Run blocked · Missin│OK · review model                                                           │                    │
-│Run blocked (1) · u │OK · validation model                                                       │                    │
-│Budget 0 of 3 used  │OK · remediation model                                                      │                    │
-╰────────────────────│OK · Writable workers (execution and repair) · Agent network Off · provider │────────────────────╯
-╭ Activity · #1 ─────│unset                                                                       │─────[Enter Details]╮
-│• #1 revision 2 save│OK · Codex CLI                                                              │ified               │
-│• #1 created: Curren│OK · Read-only sandbox                                                      │                    │
+ project : ○ #1 Current needs an execution model
+ 1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │────────────────────╮
+│Setup · Next: Owner │                                                                            │                    │
+│‖ Setup → – Baseline│OK · Execution state                                                        │                    │
+│Run blocked · Missin│OK · Project checks                                                         │                    │
+│Run blocked (1) · u │OK · Approval                                                               │                    │
+│Budget 0 of 3 used  │OK · Task                                                                   │                    │
+╰────────────────────│BLOCK · execution model: No model selected → m Models                       │────────────────────╯
+╭ Activity · #1 ─────│OK · review model                                                           │─────[Enter Details]╮
+│• #1 revision 2 save│OK · validation model                                                       │ified               │
+│• #1 created: Curren│OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · provider │                    │
+│                    │unset                                                                       │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
@@ -130,12 +130,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MODEL REPAIRED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Later draft
- #1 Current needs an execution model
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Current needs an execution model
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -147,6 +143,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 revision 3 saved                                     ││Goal: Create result.txt containing verified               │
 │• #1 revision 2 saved                                     ││Proof: result.txt contains verified                       │
 │• #1 created: Current needs an execution model            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

@@ -1000,7 +1000,7 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             support::write_executable(&scratch.join("bin/claude"), "#!/bin/sh\nexit 0\n")?;
             let mut t = Terminal::open_project(BIN, scratch, &computer.clone, columns, rows)?;
             t.screen("startup", |s| s.contains("No current task"))?;
-            press(&mut t, mouse, "4", "4 Config")?;
+            press(&mut t, mouse, "9", "9 Config")?;
             shown(&t, case, "CONFIG", "╭ Config ")?;
 
             // The default destination is beside the project folder, not inside it.
@@ -1106,8 +1106,8 @@ fn demo_settings_move_through_memory_files_without_a_database() -> Result {
             let case = ("demo ", mouse);
             let sandbox = support::sandbox()?;
             let mut t = Terminal::open_at(BIN, sandbox.path(), columns, rows)?;
-            t.screen("demo", |s| s.contains("MOCK DATA"))?;
-            press(&mut t, mouse, "4", "4 Config")?;
+            t.screen("demo", |s| s.starts_with(" demo workspace : "))?;
+            press(&mut t, mouse, "9", "9 Config")?;
             shown(&t, case, "CONFIG", "╭ Config ")?;
 
             press(&mut t, mouse, "E", "E Export settings")?;

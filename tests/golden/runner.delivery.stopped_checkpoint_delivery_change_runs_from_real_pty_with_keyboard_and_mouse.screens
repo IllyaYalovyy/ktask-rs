@@ -1,13 +1,13 @@
 @@ RECONFIGURED DELIVERY · 120x35 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -35,11 +35,9 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ stopped delivery configuration after save · 120x35 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · Stopped: Change delivery settings
- This project   Defaults for new projects   Shared instance
+ project : ○ #1 Retain verified checkpoint
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -63,6 +61,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │

@@ -1,13 +1,13 @@
 @@ No current task · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -70,11 +70,9 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -104,6 +102,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -141,11 +141,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Model profiles · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -162,19 +160,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Build ca│project overrides, then a task's own models.                                │          │
-│  Report a│This project: no profile · new projects: no default profile                 │          │
-│  scratch_│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
+│  Operator model: claude/opus / high [project override]                                           │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Report a│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  scratch_│project overrides, then a task's own models.                                │          │
+│  scratch_│This project: no profile · new projects: no default profile                 │          │
+│  artifact│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
 │  artifact│planning: claude/opus / high [project override]                             │          │
-│  artifact│execution: claude/opus / high [project override]                            │          │
-│  artifact│review: claude/opus / high [project override]                               │          │
-│  output_b│validation: claude/opus / high [project override]                           │          │
-│  output_r│remediation: claude/opus / high [project override]                          │          │
-│  runner_l│operator: claude/opus / high [project override]                             │          │
+│  output_b│execution: claude/opus / high [project override]                            │          │
+│  output_r│review: claude/opus / high [project override]                               │          │
+│  runner_l│validation: claude/opus / high [project override]                           │          │
+│          │remediation: claude/opus / high [project override]                          │          │
+│          │operator: claude/opus / high [project override]                             │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │No profiles yet.                                                            │          │
@@ -212,11 +212,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile name · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -226,26 +224,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│  Default │Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│  Planning│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
-│  Executio│provider's own spellings.                                                   │          │
-│  Review m│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Validati│refused while a project or the new-project default selects it.              │          │
-│  Remediat│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Operator│pinned.                                                                     │          │
-│  Work cat│Profile name                                                                │          │
-│  Review l│▏                                                                           │          │
-│  Build ca│Action                                                                      │          │
-│  Report a│< Save >   click / Space to change                                          │          │
-│  scratch_│planning provider/model                                                     │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│  Executio│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
+│  Review m│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│  Validati│provider's own spellings.                                                   │          │
+│  Remediat│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Operator│refused while a project or the new-project default selects it.              │          │
+│  Work cat│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Review l│pinned.                                                                     │          │
+│  Build ca│Profile name                                                                │          │
+│  Report a│▏                                                                           │          │
+│  scratch_│Action                                                                      │          │
+│  scratch_│< Save >   click / Space to change                                          │          │
+│  artifact│planning provider/model                                                     │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│planning effort (optional)                                                  │          │
-│  artifact│high                                                                        │          │
-│  artifact│execution provider/model                                                    │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│execution effort (optional)                                                 │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│execution provider/model                                                    │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │execution effort (optional)                                                 │          │
+│          │high                                                                        │          │
 │          │review provider/model                                                       │          │
 │          │claude/opus                                                                 │          │
 │          │review effort (optional)                                                    │          │
@@ -283,11 +283,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved profile Anthropic; this project uses it · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -346,6 +344,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -354,40 +354,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Anthropic; this project uses it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent network: On                                                                               │
 │  Check before task: On                                                                           │
-│  Delivery╭ Project model defaults ────────────────────────────────────────────────────╮          │
-│  Storage:│Effective models for tasks defined now, and where each comes from (user     │          │
-│  Project │defaults, then the selected profile, then these overrides):                 │          │
-│  Project │planning: claude/opus / high [project override]                             │          │
-│  Default │execution: claude/opus / high [project override]                            │          │
-│  Planning│review: claude/opus / high [project override]                               │          │
-│  Executio│validation: claude/opus / high [project override]                           │          │
-│  Review m│remediation: claude/opus / high [project override]                          │          │
-│  Validati│operator: claude/opus / high [project override]                             │          │
-│  Remediat│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
-│  Operator│planning model.                                                             │          │
-│  Work cat│The fields below are this project's own overrides: blank inherits the       │          │
-│  Review l│profile or user default. "Start with these" also makes the models you set   │          │
-│  Build ca│the user defaults for every project.                                        │          │
-│  Report a│Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
-│  scratch_│opencode/anthropic/claude-sonnet-5-5.                                       │          │
-│  scratch_│planning provider/model                                                     │          │
+│  Delivery: Direct push · remote or base branch not set                                           │
+│  Storage: task output · 30 days retention                                                        │
+│  Project ╭ Project model defaults ────────────────────────────────────────────────────╮          │
+│  Project │Effective models for tasks defined now, and where each comes from (user     │          │
+│  Default │defaults, then the selected profile, then these overrides):                 │          │
+│  Planning│planning: claude/opus / high [project override]                             │          │
+│  Executio│execution: claude/opus / high [project override]                            │          │
+│  Review m│review: claude/opus / high [project override]                               │          │
+│  Validati│validation: claude/opus / high [project override]                           │          │
+│  Remediat│remediation: claude/opus / high [project override]                          │          │
+│  Operator│operator: claude/opus / high [project override]                             │          │
+│  Work cat│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
+│  Review l│planning model.                                                             │          │
+│  Build ca│The fields below are this project's own overrides: blank inherits the       │          │
+│  Report a│profile or user default. "Start with these" also makes the models you set   │          │
+│  scratch_│the user defaults for every project.                                        │          │
+│  scratch_│Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
+│  artifact│opencode/anthropic/claude-sonnet-5-5.                                       │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│claude/opus▏                                                                │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  artifact│high                                                                        │          │
-│  output_b│execution provider/model                                                    │          │
-│  output_r│claude/opus                                                                 │          │
-│  runner_l│execution effort (optional)                                                 │          │
+│  output_b│planning effort (optional)                                                  │          │
+│  output_r│high                                                                        │          │
+│  runner_l│execution provider/model                                                    │          │
+│          │claude/opus                                                                 │          │
+│          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
 │          │review provider/model                                                       │          │
 │          │claude/opus                                                                 │          │
@@ -425,11 +425,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Anthropic; this project uses it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Anthropic v1 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -445,20 +443,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
-│  Remediat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Operator│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Work cat│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Review l│project overrides, then a task's own models.                                │          │
-│  Build ca│This project: Anthropic · new projects: no default profile                  │          │
-│  Report a│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
-│  scratch_│planning: claude/opus / high [profile Anthropic]                            │          │
+│  Remediation model: claude/opus / high [profile Anthropic]                                       │
+│  Operator model: claude/opus / high [profile Anthropic]                                          │
+│  Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Review l│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Build ca│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  Report a│project overrides, then a task's own models.                                │          │
+│  scratch_│This project: Anthropic · new projects: no default profile                  │          │
+│  scratch_│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
+│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
 │  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
-│  artifact│review: claude/opus / high [profile Anthropic]                              │          │
-│  artifact│validation: claude/opus / high [profile Anthropic]                          │          │
-│  output_b│remediation: claude/opus / high [profile Anthropic]                         │          │
-│  output_r│operator: claude/opus / high [profile Anthropic]                            │          │
-│  runner_l│                                                                            │          │
+│  output_b│review: claude/opus / high [profile Anthropic]                              │          │
+│  output_r│validation: claude/opus / high [profile Anthropic]                          │          │
+│  runner_l│remediation: claude/opus / high [profile Anthropic]                         │          │
+│          │operator: claude/opus / high [profile Anthropic]                            │          │
+│          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
@@ -496,11 +496,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile name #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -510,26 +508,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│  Default │Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│  Planning│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
-│  Executio│provider's own spellings.                                                   │          │
-│  Review m│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Validati│refused while a project or the new-project default selects it.              │          │
-│  Remediat│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Operator│pinned.                                                                     │          │
-│  Work cat│Profile name                                                                │          │
-│  Review l│▏                                                                           │          │
-│  Build ca│Action                                                                      │          │
-│  Report a│< Save >   click / Space to change                                          │          │
-│  scratch_│planning provider/model                                                     │          │
-│  scratch_│                                                                            │          │
-│  artifact│planning effort (optional)                                                  │          │
+│  Project profile: Anthropic                                                                      │
+│  Default review lenses: None                                                                     │
+│  Planning╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│  Executio│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
+│  Review m│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│  Validati│provider's own spellings.                                                   │          │
+│  Remediat│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Operator│refused while a project or the new-project default selects it.              │          │
+│  Work cat│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Review l│pinned.                                                                     │          │
+│  Build ca│Profile name                                                                │          │
+│  Report a│▏                                                                           │          │
+│  scratch_│Action                                                                      │          │
+│  scratch_│< Save >   click / Space to change                                          │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│                                                                            │          │
-│  artifact│execution provider/model                                                    │          │
+│  artifact│planning effort (optional)                                                  │          │
 │  output_b│                                                                            │          │
-│  output_r│execution effort (optional)                                                 │          │
+│  output_r│execution provider/model                                                    │          │
 │  runner_l│                                                                            │          │
+│          │execution effort (optional)                                                 │          │
+│          │                                                                            │          │
 │          │review provider/model                                                       │          │
 │          │                                                                            │          │
 │          │review effort (optional)                                                    │          │
@@ -567,11 +567,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved profile Qwen · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -630,6 +628,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -638,11 +638,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -657,21 +655,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
-│  Validati╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Remediat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Operator│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Work cat│project overrides, then a task's own models.                                │          │
-│  Review l│This project: Anthropic · new projects: no default profile                  │          │
-│  Build ca│                                                                            │          │
-│  Report a│Effective models for tasks defined now:                                     │          │
-│  scratch_│planning: claude/opus / high [profile Anthropic]                            │          │
-│  scratch_│execution: claude/opus / high [profile Anthropic]                           │          │
+│  Validation model: claude/opus / high [profile Anthropic]                                        │
+│  Remediation model: claude/opus / high [profile Anthropic]                                       │
+│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  Build ca│project overrides, then a task's own models.                                │          │
+│  Report a│This project: Anthropic · new projects: no default profile                  │          │
+│  scratch_│                                                                            │          │
+│  scratch_│Effective models for tasks defined now:                                     │          │
+│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
+│  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
 │  artifact│review: claude/opus / high [profile Anthropic]                              │          │
-│  artifact│validation: claude/opus / high [profile Anthropic]                          │          │
-│  artifact│remediation: claude/opus / high [profile Anthropic]                         │          │
-│  output_b│operator: claude/opus / high [profile Anthropic]                            │          │
-│  output_r│                                                                            │          │
-│  runner_l│Profiles:                                                                   │          │
+│  output_b│validation: claude/opus / high [profile Anthropic]                          │          │
+│  output_r│remediation: claude/opus / high [profile Anthropic]                         │          │
+│  runner_l│operator: claude/opus / high [profile Anthropic]                            │          │
+│          │                                                                            │          │
+│          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
 │          │claude/opus / high, remediation claude/opus / high, operator claude/opus /  │          │
@@ -709,11 +709,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Anthropic · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -723,26 +721,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Default │This profile is used by project run-000000. Blank roles inherit the user    │          │
-│  Planning│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
-│  Executio│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Review m│spellings.                                                                  │          │
-│  Validati│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Remediat│refused while a project or the new-project default selects it.              │          │
-│  Operator│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Work cat│pinned.                                                                     │          │
-│  Review l│Profile name                                                                │          │
-│  Build ca│Anthropic▏                                                                  │          │
-│  Report a│Action                                                                      │          │
-│  scratch_│< Save >   click / Space to change                                          │          │
-│  scratch_│planning provider/model                                                     │          │
+│  Project profile: Anthropic                                                                      │
+│  Default review lenses: None                                                                     │
+│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Executio│This profile is used by project run-000000. Blank roles inherit the user    │          │
+│  Review m│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Remediat│spellings.                                                                  │          │
+│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Work cat│refused while a project or the new-project default selects it.              │          │
+│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Build ca│pinned.                                                                     │          │
+│  Report a│Profile name                                                                │          │
+│  scratch_│Anthropic▏                                                                  │          │
+│  scratch_│Action                                                                      │          │
+│  artifact│< Save >   click / Space to change                                          │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│claude/opus                                                                 │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  artifact│high                                                                        │          │
-│  output_b│execution provider/model                                                    │          │
-│  output_r│claude/opus                                                                 │          │
-│  runner_l│execution effort (optional)                                                 │          │
+│  output_b│planning effort (optional)                                                  │          │
+│  output_r│high                                                                        │          │
+│  runner_l│execution provider/model                                                    │          │
+│          │claude/opus                                                                 │          │
+│          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
 │          │review provider/model                                                       │          │
 │          │claude/opus                                                                 │          │
@@ -780,11 +780,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE REFUSED · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -794,26 +792,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Default │This profile is used by project run-000000. Blank roles inherit the user    │          │
-│  Planning│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
-│  Executio│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Review m│spellings.                                                                  │          │
-│  Validati│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Remediat│refused while a project or the new-project default selects it.              │          │
-│  Operator│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Work cat│pinned.                                                                     │          │
-│  Review l│Profile name                                                                │          │
-│  Build ca│Anthropic                                                                   │          │
-│  Report a│Action                                                                      │          │
-│  scratch_│< Delete profile >   click / Space to change                                │          │
-│  scratch_│planning provider/model                                                     │          │
+│  Project profile: Anthropic                                                                      │
+│  Default review lenses: None                                                                     │
+│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Executio│This profile is used by project run-000000. Blank roles inherit the user    │          │
+│  Review m│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Remediat│spellings.                                                                  │          │
+│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Work cat│refused while a project or the new-project default selects it.              │          │
+│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Build ca│pinned.                                                                     │          │
+│  Report a│Profile name                                                                │          │
+│  scratch_│Anthropic                                                                   │          │
+│  scratch_│Action                                                                      │          │
+│  artifact│< Delete profile >   click / Space to change                                │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│claude/opus                                                                 │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  artifact│high                                                                        │          │
-│  output_b│execution provider/model                                                    │          │
-│  output_r│claude/opus                                                                 │          │
-│  runner_l│execution effort (optional)                                                 │          │
+│  output_b│planning effort (optional)                                                  │          │
+│  output_r│high                                                                        │          │
+│  runner_l│execution provider/model                                                    │          │
+│          │claude/opus                                                                 │          │
+│          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
 │          │review provider/model                                                       │          │
 │          │claude/opus                                                                 │          │
@@ -851,11 +851,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -870,21 +868,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
-│  Validati╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Remediat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Operator│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Work cat│project overrides, then a task's own models.                                │          │
-│  Review l│This project: Anthropic · new projects: no default profile                  │          │
-│  Build ca│                                                                            │          │
-│  Report a│Effective models for tasks defined now:                                     │          │
-│  scratch_│planning: claude/opus / high [profile Anthropic]                            │          │
-│  scratch_│execution: claude/opus / high [profile Anthropic]                           │          │
+│  Validation model: claude/opus / high [profile Anthropic]                                        │
+│  Remediation model: claude/opus / high [profile Anthropic]                                       │
+│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  Build ca│project overrides, then a task's own models.                                │          │
+│  Report a│This project: Anthropic · new projects: no default profile                  │          │
+│  scratch_│                                                                            │          │
+│  scratch_│Effective models for tasks defined now:                                     │          │
+│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
+│  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
 │  artifact│review: claude/opus / high [profile Anthropic]                              │          │
-│  artifact│validation: claude/opus / high [profile Anthropic]                          │          │
-│  artifact│remediation: claude/opus / high [profile Anthropic]                         │          │
-│  output_b│operator: claude/opus / high [profile Anthropic]                            │          │
-│  output_r│                                                                            │          │
-│  runner_l│Profiles:                                                                   │          │
+│  output_b│validation: claude/opus / high [profile Anthropic]                          │          │
+│  output_r│remediation: claude/opus / high [profile Anthropic]                         │          │
+│  runner_l│operator: claude/opus / high [profile Anthropic]                            │          │
+│          │                                                                            │          │
+│          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
 │          │claude/opus / high, remediation claude/opus / high, operator claude/opus /  │          │
@@ -922,11 +922,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved profile Qwen
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project uses the user defaults without a profile · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -956,6 +954,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -993,11 +993,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Anthropic v1 #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1013,20 +1011,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
-│  Remediat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Operator│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Work cat│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Review l│project overrides, then a task's own models.                                │          │
-│  Build ca│This project: no profile · new projects: no default profile                 │          │
-│  Report a│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
-│  scratch_│planning: claude/opus / high [user defaults]                                │          │
+│  Remediation model: claude/fable / high [user defaults]                                          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Review l│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Build ca│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  Report a│project overrides, then a task's own models.                                │          │
+│  scratch_│This project: no profile · new projects: no default profile                 │          │
+│  scratch_│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
+│  artifact│planning: claude/opus / high [user defaults]                                │          │
 │  artifact│execution: claude/sonnet / high [user defaults]                             │          │
-│  artifact│review: claude/opus / high [user defaults]                                  │          │
-│  artifact│validation: claude/sonnet / high [user defaults]                            │          │
-│  output_b│remediation: claude/fable / high [user defaults]                            │          │
-│  output_r│operator: claude/fable / high [remediation model]                           │          │
-│  runner_l│                                                                            │          │
+│  output_b│review: claude/opus / high [user defaults]                                  │          │
+│  output_r│validation: claude/sonnet / high [user defaults]                            │          │
+│  runner_l│remediation: claude/fable / high [user defaults]                            │          │
+│          │operator: claude/fable / high [remediation model]                           │          │
+│          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · unused · planning claude/opus / high, execution claude/opus  │          │
 │          │/ high, review claude/opus / high, validation claude/opus / high,           │          │
@@ -1064,11 +1064,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Anthropic #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1078,26 +1076,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Default │This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│  Planning│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
-│  Executio│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Review m│spellings.                                                                  │          │
-│  Validati│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Remediat│refused while a project or the new-project default selects it.              │          │
-│  Operator│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Work cat│pinned.                                                                     │          │
-│  Review l│Profile name                                                                │          │
-│  Build ca│Anthropic▏                                                                  │          │
-│  Report a│Action                                                                      │          │
-│  scratch_│< Save >   click / Space to change                                          │          │
-│  scratch_│planning provider/model                                                     │          │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Executio│This profile is unused. Blank roles inherit the user defaults. Use          │          │
+│  Review m│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Remediat│spellings.                                                                  │          │
+│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Work cat│refused while a project or the new-project default selects it.              │          │
+│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Build ca│pinned.                                                                     │          │
+│  Report a│Profile name                                                                │          │
+│  scratch_│Anthropic▏                                                                  │          │
+│  scratch_│Action                                                                      │          │
+│  artifact│< Save >   click / Space to change                                          │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│claude/opus                                                                 │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  artifact│high                                                                        │          │
-│  output_b│execution provider/model                                                    │          │
-│  output_r│claude/opus                                                                 │          │
-│  runner_l│execution effort (optional)                                                 │          │
+│  output_b│planning effort (optional)                                                  │          │
+│  output_r│high                                                                        │          │
+│  runner_l│execution provider/model                                                    │          │
+│          │claude/opus                                                                 │          │
+│          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
 │          │review provider/model                                                       │          │
 │          │claude/opus                                                                 │          │
@@ -1135,11 +1135,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project uses the user defaults without a profile
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted profile Anthropic · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1169,6 +1167,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1206,11 +1206,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Qwen v1 #3 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1227,19 +1225,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Build ca│project overrides, then a task's own models.                                │          │
-│  Report a│This project: no profile · new projects: no default profile                 │          │
-│  scratch_│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
+│  Operator model: claude/fable / high [remediation model]                                         │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
+│  Report a│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  scratch_│project overrides, then a task's own models.                                │          │
+│  scratch_│This project: no profile · new projects: no default profile                 │          │
+│  artifact│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
 │  artifact│planning: claude/opus / high [user defaults]                                │          │
-│  artifact│execution: claude/sonnet / high [user defaults]                             │          │
-│  artifact│review: claude/opus / high [user defaults]                                  │          │
-│  output_b│validation: claude/sonnet / high [user defaults]                            │          │
-│  output_r│remediation: claude/fable / high [user defaults]                            │          │
-│  runner_l│operator: claude/fable / high [remediation model]                           │          │
+│  output_b│execution: claude/sonnet / high [user defaults]                             │          │
+│  output_r│review: claude/opus / high [user defaults]                                  │          │
+│  runner_l│validation: claude/sonnet / high [user defaults]                            │          │
+│          │remediation: claude/fable / high [user defaults]                            │          │
+│          │operator: claude/fable / high [remediation model]                           │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
@@ -1277,11 +1277,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Profile Qwen · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1291,26 +1289,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
-│  Project ╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
-│  Default │This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│  Planning│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
-│  Executio│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Review m│spellings.                                                                  │          │
-│  Validati│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Remediat│refused while a project or the new-project default selects it.              │          │
-│  Operator│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Work cat│pinned.                                                                     │          │
-│  Review l│Profile name                                                                │          │
-│  Build ca│Qwen▏                                                                       │          │
-│  Report a│Action                                                                      │          │
-│  scratch_│< Save >   click / Space to change                                          │          │
-│  scratch_│planning provider/model                                                     │          │
+│  Project profile: None                                                                           │
+│  Default review lenses: None                                                                     │
+│  Planning╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
+│  Executio│This profile is unused. Blank roles inherit the user defaults. Use          │          │
+│  Review m│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Remediat│spellings.                                                                  │          │
+│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Work cat│refused while a project or the new-project default selects it.              │          │
+│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  Build ca│pinned.                                                                     │          │
+│  Report a│Profile name                                                                │          │
+│  scratch_│Qwen▏                                                                       │          │
+│  scratch_│Action                                                                      │          │
+│  artifact│< Save >   click / Space to change                                          │          │
+│  artifact│planning provider/model                                                     │          │
 │  artifact│                                                                            │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  artifact│                                                                            │          │
-│  output_b│execution provider/model                                                    │          │
-│  output_r│opencode/vendor/qwen                                                        │          │
-│  runner_l│execution effort (optional)                                                 │          │
+│  output_b│planning effort (optional)                                                  │          │
+│  output_r│                                                                            │          │
+│  runner_l│execution provider/model                                                    │          │
+│          │opencode/vendor/qwen                                                        │          │
+│          │execution effort (optional)                                                 │          │
 │          │                                                                            │          │
 │          │review provider/model                                                       │          │
 │          │                                                                            │          │
@@ -1348,11 +1348,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Deleted profile Anthropic
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ new projects start with it · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1382,6 +1380,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

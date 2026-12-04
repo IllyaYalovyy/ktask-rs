@@ -1,13 +1,13 @@
 @@ No current task · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────╮
 │No current task.                                                              │
 │Set up this project first: u Readiness lists what is missing.                 │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
@@ -24,11 +24,9 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -41,6 +39,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
 │  Planning model: unconfigured [unset]                                        │
+│  Execution model: unconfigured [unset]                                       │
+│  Review model: unconfigured [unset]                                          │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │
@@ -49,13 +49,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY FORM · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- ╭ Git delivery ──────────────────────────────────────────────────────────────╮
-←│Local commits only. Direct pushes verified commits to the base branch. Pull │]
-╭│request uses a project branch and updates one PR. Registration detects the  │╮
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
+╭╭ Git delivery ──────────────────────────────────────────────────────────────╮╮
+││Local commits only. Direct pushes verified commits to the base branch. Pull ││
+││request uses a project branch and updates one PR. Registration detects the  ││
 ││remote and base branch from this repository.                                ││
 ││Mode                                                                        ││
 ││< Local >   click / Space to change                                         ││
@@ -74,11 +74,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Delivery: direct via upstream/trunk · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -91,6 +89,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
 │  Planning model: unconfigured [unset]                                        │
+│  Execution model: unconfigured [unset]                                       │
+│  Review model: unconfigured [unset]                                          │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │
@@ -99,11 +99,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GIT DELIVERY CONFIG · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -116,6 +114,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
 │  Planning model: unconfigured [unset]                                        │
+│  Execution model: unconfigured [unset]                                       │
+│  Review model: unconfigured [unset]                                          │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │

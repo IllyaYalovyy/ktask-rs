@@ -1,5 +1,5 @@
 @@ MINIMUM INSERT FORM · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
 │Title, goal, and acceptance criteria are required.                  │
@@ -25,7 +25,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Please resize to at least 70 x 22.
 q or Ctrl-C: quit
 @@ RESTORED FORM · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
 │Title, goal, and acceptance criteria are required.                  │

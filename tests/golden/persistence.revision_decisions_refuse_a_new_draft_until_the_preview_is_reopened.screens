@@ -1,5 +1,5 @@
 @@ STALE DECISION REFUSED · 70x22 · keyboard
- project
+ project : ! #1 Ready title
 ╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
 │Proposed revision 2 · Inspected draft                               │
 │Goal: Persist a real task                                           │
@@ -22,8 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
 │Proposed revision 3 · Replacement draft                             │
 │Goal: Persist a real task                                           │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Reject DECISION REFUSED · 70x22 · keyboard
- project
+ project : ! #1 Ready title
 ╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · Inspected draft                               │
 │Goal: Persist a real task                                           │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Reject DECISION · 70x22 · keyboard
- project
+ project : ! #1 Ready title
 ╭ Reject revision 3 · task #1 ───────────────────────────────────────╮
 │Proposed revision 3 · Replacement draft                             │
 │Goal: Persist a real task                                           │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Approve DECISION REFUSED · 70x22 · mouse
- project
+ project : ! #1 Ready title
 ╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
 │Proposed revision 2 · Inspected draft                               │
 │Goal: Persist a real task                                           │
@@ -114,8 +114,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Approve DECISION · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
 │Proposed revision 3 · Replacement draft                             │
 │Goal: Persist a real task                                           │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE DECISION REFUSED · 70x22 · mouse
- project
+ project : ! #1 Ready title
 ╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · Inspected draft                               │
 │Goal: Persist a real task                                           │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 70x22 · mouse
- project
+ project : ! #1 Ready title
 ╭ Reject revision 3 · task #1 ───────────────────────────────────────╮
 │Proposed revision 3 · Replacement draft                             │
 │Goal: Persist a real task                                           │
@@ -183,22 +183,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE DECISION REFUSED · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 2 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
-│‖ Setup → ○ Baseline╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮                    │
-│Pending revision 2 ·│Proposed revision 2 · Inspected draft                                       │                    │
-│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 2 save│Effective ready revision 1 · Ready title                                    │                    │
-│• #1 created: Ready │Goal: Persist a real task                                                   │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used                                                                                                    │
+╰────────────────────╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Proposed revision 2 · Inspected draft                                       │─────[Enter Details]╮
+│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
+│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
 │                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
@@ -218,23 +218,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 3 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
-│‖ Setup → ○ Baseline╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮                    │
-│Pending revision 3 ·│Proposed revision 3 · Replacement draft                                     │                    │
-│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 3 save│Effective ready revision 1 · Ready title                                    │                    │
-│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
-│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 3 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used                                                                                                    │
+╰────────────────────╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Proposed revision 3 · Replacement draft                                     │─────[Enter Details]╮
+│• #1 revision 3 save│Goal: Persist a real task                                                   │                    │
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Ready │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
@@ -253,22 +253,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Reject DECISION REFUSED · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 2 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
-│‖ Setup → ○ Baseline│Proposed revision 2 · Inspected draft                                       │                    │
-│Pending revision 2 ·│Goal: Persist a real task                                                   │                    │
-│Run blocked (10) · u│Acceptance criteria                                                         │                    │
-│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
-│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
-│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used  ╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Inspected draft                                       │────────────────────╯
+╭ Activity · #1 ─────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Ready │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
@@ -288,23 +288,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Reject DECISION · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 3 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮                    │
-│‖ Setup → ○ Baseline│Proposed revision 3 · Replacement draft                                     │                    │
-│Pending revision 3 ·│Goal: Persist a real task                                                   │                    │
-│Run blocked (10) · u│Acceptance criteria                                                         │                    │
-│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
-│• #1 revision 3 save│Goal: Persist a real task                                                   │                    │
-│• #1 revision 2 save│Acceptance criteria                                                         │                    │
-│• #1 created: Ready │1. Survives restart                                                         │                    │
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 3 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used  ╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 3 · Replacement draft                                     │────────────────────╯
+╭ Activity · #1 ─────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• #1 revision 3 save│Acceptance criteria                                                         │                    │
+│• #1 revision 2 save│1. Survives restart                                                         │                    │
+│• #1 created: Ready │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │
@@ -323,22 +323,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE Approve DECISION REFUSED · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 2 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
-│‖ Setup → ○ Baseline╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮                    │
-│Pending revision 2 ·│Proposed revision 2 · Inspected draft                                       │                    │
-│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 2 save│Effective ready revision 1 · Ready title                                    │                    │
-│• #1 created: Ready │Goal: Persist a real task                                                   │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used                                                                                                    │
+╰────────────────────╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Proposed revision 2 · Inspected draft                                       │─────[Enter Details]╮
+│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
+│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
 │                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
@@ -358,23 +358,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED Approve DECISION · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 3 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
-│‖ Setup → ○ Baseline╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮                    │
-│Pending revision 3 ·│Proposed revision 3 · Replacement draft                                     │                    │
-│Run blocked (10) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 3 save│Effective ready revision 1 · Ready title                                    │                    │
-│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
-│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 3 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used                                                                                                    │
+╰────────────────────╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Proposed revision 3 · Replacement draft                                     │─────[Enter Details]╮
+│• #1 revision 3 save│Goal: Persist a real task                                                   │                    │
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Ready │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
@@ -393,22 +393,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE DECISION REFUSED · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 2 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
-│‖ Setup → ○ Baseline│Proposed revision 2 · Inspected draft                                       │                    │
-│Pending revision 2 ·│Goal: Persist a real task                                                   │                    │
-│Run blocked (10) · u│Acceptance criteria                                                         │                    │
-│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
-│• #1 revision 2 save│Goal: Persist a real task                                                   │                    │
-│• #1 created: Ready │Acceptance criteria                                                         │                    │
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used  ╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Inspected draft                                       │────────────────────╯
+╭ Activity · #1 ─────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Ready │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
 │                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
@@ -428,23 +428,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED DECISION · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Ready title
- Pending revision 3 · needs approval · v Approve / n Reject
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮                    │
-│‖ Setup → ○ Baseline│Proposed revision 3 · Replacement draft                                     │                    │
-│Pending revision 3 ·│Goal: Persist a real task                                                   │                    │
-│Run blocked (10) · u│Acceptance criteria                                                         │                    │
-│Budget 0 of 3 used  │1. Survives restart                                                         │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│Effective ready revision 1 · Ready title                                    │─────[Enter Details]╮
-│• #1 revision 3 save│Goal: Persist a real task                                                   │                    │
-│• #1 revision 2 save│Acceptance criteria                                                         │                    │
-│• #1 created: Ready │1. Survives restart                                                         │                    │
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Pending revision 3 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (10) · u Readiness                                                                                        │
+│Budget 0 of 3 used  ╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 3 · Replacement draft                                     │────────────────────╯
+╭ Activity · #1 ─────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• #1 revision 3 save│Acceptance criteria                                                         │                    │
+│• #1 revision 2 save│1. Survives restart                                                         │                    │
+│• #1 created: Ready │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │None                                                                        │                    │

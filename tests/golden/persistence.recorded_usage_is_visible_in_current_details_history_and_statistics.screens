@@ -1,15 +1,12 @@
 @@ USAGE CURRENT · 100x45 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Failed current
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Validate · Next: Owner · Attempt 1                                                                │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
 │Failed check with review finding                                                                  │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
 │Budget 1 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
@@ -40,29 +37,32 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE DETAILS · 100x45 · keyboard
- project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #1│Attempt 1 / 1 · #1 · revision 1 · failed                                    │
- Queue · la│Outcome: Failed check with review finding                                   │
- #1 Failed │Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │
- Failed · r│                                                                            │
-╭ Workflow │#1 [stderr] Check failed: transcript evidence                               │[o Report]╮
-│Validate ·│                                                                            │          │
-│✓ Setup  0│Attempt inputs: revision 1 · session not recorded                           │mmit      │
-│→ ○ Push  │Revision 1 · Failed current                                                 │          │
-│Failed che│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│Budget 1 o│Goal: Persist a real task                                                   │          │
-╰──────────│Acceptance: 1: Survives restart                                             │──────────╯
-╭ Activity │execution: codex/fixture-model / high                                       │r Details]╮
-│• #1 revis│review: codex/fixture-judge-1 / high                                        │          │
-│• Failed c│validation: codex/fixture-judge-2 / high                                    │          │
-│• Current │remediation: codex/fixture-judge-3 / high                                   │          │
-│• #1 creat│Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
+ project : ✗ #1 Failed current
+ 1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
+│Validate ·│Outcome: Failed check with review finding                                   │          │
+│✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
+│→ ○ Push  │                                                                            │          │
+│Failed che│#1 [stderr] Check failed: transcript evidence                               │          │
+│Failed · r│                                                                            │          │
+│Budget 1 o│Attempt inputs: revision 1 · session not recorded                           │          │
+╰──────────│Revision 1 · Failed current                                                 │──────────╯
+╭ Activity │Approval: ready · human: owner · Category: code (built-in, checks apply)    │r Details]╮
+│• #1 revis│Goal: Persist a real task                                                   │          │
+│• Failed c│Acceptance: 1: Survives restart                                             │          │
+│• Current │execution: codex/fixture-model / high                                       │          │
+│• #1 creat│review: codex/fixture-judge-1 / high                                        │          │
+│          │validation: codex/fixture-judge-2 / high                                    │          │
+│          │remediation: codex/fixture-judge-3 / high                                   │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
 │          │Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 · output 7 (+1 │          │
 │          │call(s) unreported) · cost $0.000100 + 1 call(s) without cost               │          │
@@ -91,24 +91,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE STATS · 100x45 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Failed current
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Validate · Next: Owner · Attempt 1                                                                │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
 │Failed check with review finding                                                                  │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
 │Budget 1 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #1 revision 2 saved                           ││Goal: Persist a real task                       │
-│• Failed c╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│• Current │Queue: 1                                                                    │          │
-│• #1 creat│History: 0                                                                  │          │
+│• Failed check with review finding              ││Proof: Survives restart                         │
+│• Current task attempt recorded                 ││                                                │
+│• #1 created: Failed current                    ││                                                │
+│          ╭ Project statistics ────────────────────────────────────────────────────────╮          │
+│          │Queue: 1                                                                    │          │
+│          │History: 0                                                                  │          │
 │          │Attempts: 1 (1 failed/interrupted)                                          │          │
 │          │Active time: <t>                                                            │          │
 │          │Waiting time: <t>                                                           │          │
@@ -137,14 +137,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 70x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Done     Failed current <date> 1 <t> $0.00 +1 no$            │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 70x45 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Outcome: Marked done                                                │
@@ -229,10 +229,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 100x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
@@ -270,43 +268,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 │                                                               ││                                 │
 │                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 100x45 · keyboard+mouse
- project
- 0 Projects╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current│#1 Failed current                                                           │
- Queue · no│Outcome: Marked done                                                        │
- History · │Delivery: No receipt recorded                                               │
-[f Filter: │Reason: Reviewed                                                            │
-╭ History ·│Resolved by: human: owner                                                   │──────────╮
-│› #1   Don│Last attempt #1: failed · Failed check with review finding                  │          │
-│          │                                                                            │ finished │
-│          │#1 v5 · Done · ai                                                           │          │
+ project : No current task
+ 1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
+│          │Last attempt #1: failed · Failed check with review finding                  │          │
+│          │                                                                            │          │
+│          │#1 v5 · Done · ai                                                           │sk        │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │sk        │
+│          │Actions: Copy to queue                                                      │          │
 │          │Current Revision 2 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│          │Goal: Persist a real task                                                   │          │
-│          │Acceptance: 1: Survives restart                                             │ + 1      │
-│          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/new-review-model / high                                       │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │e-model / │
-│          │Attempt limit: 7 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000100 + 1 call(s) without cost                         │w-model / │
-│          │Earlier Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │re-judge-2│
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ + 1      │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
-│          │execution: codex/fixture-model / high                                       │ high     │
-│          │review: codex/fixture-judge-1 / high                                        │tive <t>  │
-│          │validation: codex/fixture-judge-2 / high                                    │ cache    │
-│          │remediation: codex/fixture-judge-3 / high                                   │ · output │
-│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │d) · cost │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │ithout    │
+│          │execution: codex/fixture-model / high                                       │          │
+│          │review: codex/new-review-model / high                                       │e-model / │
+│          │validation: codex/fixture-judge-2 / high                                    │          │
+│          │remediation: codex/fixture-judge-3 / high                                   │w-model / │
+│          │Attempt limit: 7 · Task limit: 10 min · Stage limit: Off                    │          │
+│          │Task usage: cost $0.000100 + 1 call(s) without cost                         │re-judge-2│
+│          │Earlier Revision 1 · Failed current                                         │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Goal: Persist a real task                                                   │ high     │
+│          │Acceptance: 1: Survives restart                                             │tive <t>  │
+│          │execution: codex/fixture-model / high                                       │ cache    │
+│          │review: codex/fixture-judge-1 / high                                        │ · output │
+│          │validation: codex/fixture-judge-2 / high                                    │d) · cost │
+│          │remediation: codex/fixture-judge-3 / high                                   │ithout    │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │  Outcome: Failed check with review finding                                 │          │
 │          │  Usage: 2 calls · uncached 10 · cache read 15 · cache write 0 · output 7   │          │
 │          │(+1 call(s) unreported) · cost $0.000100 + 1 call(s) without cost           │          │

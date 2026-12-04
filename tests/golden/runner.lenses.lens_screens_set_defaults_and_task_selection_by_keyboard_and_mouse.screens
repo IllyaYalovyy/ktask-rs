@@ -1,9 +1,7 @@
 @@ LENS CONFIG · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -36,6 +34,8 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -44,40 +44,40 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS LIST · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
-╭ Config · This proje╭ Review lenses ─────────────────────────────────────────────────────────────╮────────────────────╮
-│› Mouse: Enabled    │A review lens is a specialist review, such as concurrency, security or      │                    │
-│  Planner approval: │simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
-│  Agent network: Off│its own read-only session, instead of by the single ordinary review; one    │                    │
-│  Check before task:│repair is requested only after every lens has finished. Specialist reviews  │                    │
-│  Delivery: Local   │are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
-│  Storage: task outp│                                                                            │                    │
-│  Project checks: 1 │Default lenses of this project: none (ordinary single review)               │                    │
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: ╭ Review lenses ─────────────────────────────────────────────────────────────╮                    │
+│  Agent network: Off│A review lens is a specialist review, such as concurrency, security or      │                    │
+│  Check before task:│simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
+│  Delivery: Local   │its own read-only session, instead of by the single ordinary review; one    │                    │
+│  Storage: task outp│repair is requested only after every lens has finished. Specialist reviews  │                    │
+│  Project checks: 1 │are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
 │  Project profile: N│                                                                            │                    │
-│  Default review len│Lenses:                                                                     │                    │
-│  Planning model: cl│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│  Execution model: c│cleanup, each with a concrete interleaving.                                 │                    │
-│  Review model: code│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│  Validation model: │secrets, each with a reachable abuse.                                       │                    │
-│  Remediation model:│simplicity · built-in scope · Duplication, speculative generality and       │                    │
-│  Operator model: co│needless complexity, each with its maintenance cost.                        │                    │
-│  Work categories: 0│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│  Review lens overri│instructions it was defined with.                                           │                    │
-│  Build cache: Off  │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│  Report and fix lim│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  scratch_bytes: 429│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  scratch_entries: 2│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│  artifact_file_byte│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│  artifact_attempt_b│The supervisor's rules, evidence handling and response schema are added     │                    │
-│  artifact_attempt_f│around every lens and cannot be edited here.                                │                    │
-│  output_bytes: 6710│Lens                                                                        │                    │
-│  output_rows: 10000│< New lens >   click / Space to change                                      │                    │
-│  runner_log_bytes: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Default review len│Default lenses of this project: none (ordinary single review)               │                    │
+│  Planning model: cl│                                                                            │                    │
+│  Execution model: c│Lenses:                                                                     │                    │
+│  Review model: code│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│  Validation model: │cleanup, each with a concrete interleaving.                                 │                    │
+│  Remediation model:│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│  Operator model: co│secrets, each with a reachable abuse.                                       │                    │
+│  Work categories: 0│simplicity · built-in scope · Duplication, speculative generality and       │                    │
+│  Review lens overri│needless complexity, each with its maintenance cost.                        │                    │
+│  Build cache: Off  │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│  Report and fix lim│instructions it was defined with.                                           │                    │
+│  scratch_bytes: 429│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│  scratch_entries: 2│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  artifact_file_byte│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  artifact_attempt_b│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  artifact_attempt_f│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  output_bytes: 6710│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  output_rows: 10000│around every lens and cannot be edited here.                                │                    │
+│  runner_log_bytes: │Lens                                                                        │                    │
+│                    │< New lens >   click / Space to change                                      │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -89,11 +89,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS FORM · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -101,28 +99,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: Off                                                                                                  │
 │  Check before task: Off                                                                                              │
 │  Delivery: Local                                                                                                     │
-│  Storage: task outp╭ Project default lenses ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │The lenses new tasks of this project select, in review order. Choose None   │                    │
-│  Project profile: N│to keep the ordinary single review for new tasks. A task can always choose  │                    │
-│  Default review len│its own; existing tasks keep the lenses their revisions pinned.             │                    │
-│  Planning model: cl│Review lens 1                                                               │                    │
-│  Execution model: c│< None (ordinary review) >   click / Space to change                        │                    │
-│  Review model: code│Review lens 2                                                               │                    │
-│  Validation model: │< - >   click / Space to change                                             │                    │
-│  Remediation model:│Review lens 3                                                               │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Project default lenses ────────────────────────────────────────────────────╮                    │
+│  Default review len│The lenses new tasks of this project select, in review order. Choose None   │                    │
+│  Planning model: cl│to keep the ordinary single review for new tasks. A task can always choose  │                    │
+│  Execution model: c│its own; existing tasks keep the lenses their revisions pinned.             │                    │
+│  Review model: code│Review lens 1                                                               │                    │
+│  Validation model: │< None (ordinary review) >   click / Space to change                        │                    │
+│  Remediation model:│Review lens 2                                                               │                    │
 │  Operator model: co│< - >   click / Space to change                                             │                    │
-│  Work categories: 0│Review lens 4                                                               │                    │
+│  Work categories: 0│Review lens 3                                                               │                    │
 │  Review lens overri│< - >   click / Space to change                                             │                    │
-│  Build cache: Off  │Review lens 5                                                               │                    │
+│  Build cache: Off  │Review lens 4                                                               │                    │
 │  Report and fix lim│< - >   click / Space to change                                             │                    │
-│  scratch_bytes: 429│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  scratch_entries: 2│                                                                            │                    │
-│  artifact_file_byte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_bytes: 429│Review lens 5                                                               │                    │
+│  scratch_entries: 2│< - >   click / Space to change                                             │                    │
+│  artifact_file_byte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 100000 rows [built-in]                                                                                 │
+│  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -134,11 +134,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DEFAULTS SAVED · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -171,6 +169,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -179,14 +179,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 0 shown / 0 total · execution order
 [f Filter: All] [/ Search: type to find]
 ╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │No tasks here.                                                                    ││Nothing selected.                 │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                    ╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
 │                    │Default execution: codex/execution / none                                   │                    │
 │                    │Blank model uses the project default. Entered effort overrides any default. │                    │
@@ -224,14 +224,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM FILLED · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 0 shown / 0 total · execution order
 [f Filter: All] [/ Search: type to find]
 ╭ Queue · 0 / 0 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │No tasks here.                                                                    ││Nothing selected.                 │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                    ╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
 │                    │Default execution: codex/execution / none                                   │                    │
 │                    │Blank model uses the project default. Entered effort overrides any default. │                    │
@@ -269,30 +269,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Default review lenses: security, simplicity; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK DETAILS · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
+ project : ○ #1 Chosen lenses
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │› #1   Pending  Chosen lenses                                      codex/execution││Chosen lenses                     │
 │                                                                                  ││#1 · Ready · AI                   │
 │                                                                                  ││                                  │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮esult.txt containing│
-│                    │#1 v1 · Pending · ai                                                        │                    │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
+│                    │#1 v1 · Pending · ai                                                        │txt contains        │
 │                    │Chosen lenses                                                               │                    │
-│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │txt contains        │
-│                    │after completion                                                            │                    │
+│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │                    │
+│                    │after completion                                                            │none yet            │
 │                    │Current Revision 1 · Chosen lenses                                          │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │none yet            │
-│                    │Review lenses: concurrency, security                                        │                    │
-│                    │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance: 1: result.txt contains verified                                 │ex/execution / none │
-│                    │execution: codex/execution / none                                           │review / none       │
-│                    │review: codex/review / none                                                 │dex/validation /    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                    │
+│                    │Review lenses: concurrency, security                                        │ex/execution / none │
+│                    │Goal: Create result.txt containing verified                                 │review / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │dex/validation /    │
+│                    │execution: codex/execution / none                                           │                    │
+│                    │review: codex/review / none                                                 │odex/remediation /  │
 │                    │validation: codex/validation / none                                         │                    │
-│                    │remediation: codex/remediation / none                                       │odex/remediation /  │
+│                    │remediation: codex/remediation / none                                       │                    │
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │No attempt evidence recorded.                                               │                    │

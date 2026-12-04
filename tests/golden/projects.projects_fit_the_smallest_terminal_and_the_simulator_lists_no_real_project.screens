@@ -1,8 +1,6 @@
 @@ PROJECTS AT 70 x 22 · 70x22 · keyboard
- beta-lib   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #221 · Needs approval   |   Queue 1 · History 0
- Queue · last task
+ beta-lib : ! #221 Approve the beta plan
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 5 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 5 · * open ─────────────╮╭ Project ─────────────────╮
@@ -17,20 +15,22 @@
 │                                        ││Current: #221 Approve the │
 │                                        ││beta plan · Needs approval│
 │                                        ││Queue: 1 unfinished ·     │
+│                                        ││History: 0 finished       │
+│                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS IN THE SIMULATOR · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 0 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ──────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                               │
 │Start without --demo to list your projects.                         │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

@@ -1,8 +1,6 @@
 @@ READINESS QUEUE BEFORE ANSWER · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · waiting · Awaiting answer to current task
+ project : ! #1 Question while browsing
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -25,20 +23,22 @@
 │                                                                    ││Validation: codex/validation│
 │                                                                    ││/ none                      │
 │                                                                    ││Remediation:                │
+│                                                                    ││codex/remediation / none    │
+│                                                                    ││Attempt 1 · Needs input ·   │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Answer] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT AFTER QUEUE ANSWER · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed af…
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Single run · complete · Checks, independent review and validation passed after 0 repair rounds    │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

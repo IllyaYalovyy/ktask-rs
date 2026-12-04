@@ -1,5 +1,5 @@
 @@ PAUSED READINESS WITH A NEWER DRAFT · 70x22 · keyboard+mouse
- project
+ project : ‖ #1 Paused with a newer proposal
 ╭ Execution readiness ───────────────────────────────────────────────╮
 │Can run · 0 blocker(s)                                              │
 │                                                                    │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER READY REVISION · 70x22 · keyboard+mouse
- project
+ project : ‖ #1 Paused with a newer proposal
 ╭ Execution readiness ───────────────────────────────────────────────╮
 │Run blocked · 1 blocker(s)                                          │
 │                                                                    │
@@ -45,34 +45,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME BLOCKED BY THE NEWER DRAFT · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · s Stop to decide the draft
- #1 Paused with a newer proposal
- Pending revision 4 · needs approval · v Approve / n Reject
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                 │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Pending revision 4 · needs approval · v Approve / n Reject          │
 │Budget 0 of 3 used                                                  │
+│Queue run · paused · s Stop to decide the draft                     │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: Revision 4   ││Goal: Ready for the next attempt │
 │  needs approval. Stop to decide…││Proof: result.txt contains verif…│
 │• #1 revision 4 saved            ││                                 │
 │• #1 revision 3 saved            ││                                 │
+│• Supervisor yielded this        ││                                 │
+│  attempt for resume             ││                                 │
+│• Paused; useful work and        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP CONFIRMATION FROM READINESS · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · s Stop to decide the draft
- #1 Paused with a newer proposal
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Owner · Attempt 1                                 │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 ╭ Stop #1 Paused with a newer proposal ──────────────────────────────╮
 │The worker stops and this attempt ends. Its uncommitted changes are │
 │saved as a git stash (git stash pop restores them).                 │
@@ -85,18 +85,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• #1 revision 3 saved            ││                                 │
+│• Paused; useful work and        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped by owner
- #1 Paused with a newer proposal
- Pending revision 4 · needs approval · v Approve / n Reject
+ project : ! #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review    │
@@ -104,33 +100,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Pending revision 4 · needs approval · v Approve / n Reject          │
 │Run blocked (1) · u Readiness                                       │
 │Budget 0 of 3 used                                                  │
+│Queue run · stopped · Stopped by owner                              │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Back to Pending; the next Run  ││Goal: Ready for the next attempt │
 │  starts fresh                   ││Proof: result.txt contains verif…│
 │• Stopped by owner               ││                                 │
+│• Uncommitted changes saved as   ││                                 │
+│  git stash "ktask: task #1…     ││                                 │
+│• command conflict: Revision 4   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [v Approve] [n Reject] [Enter Details] [o Report] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 att…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER DRAFT · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Paused with a new│Can run · 0 blocker(s)                                                      │
- Pending revision 2 ·│                                                                            │
-╭ Workflow ──────────│OK · Execution state                                                        │────[g Path]─[o Log]╮
-│Setup · Next: Owner │OK · Project checks                                                         │                    │
-│‖ Setup   ? → – Base│Attempt continues on revision 1. Use s Stop to decide revision 2.           │                    │
-│Pending revision 2 ·│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 revision 2 save│OK · remediation model                                                      │ified               │
-│• Paused for review │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│• Current task attem│OK · Codex CLI                                                              │                    │
-│• #1 created: Paused│OK · Read-only sandbox                                                      │                    │
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│‖ Setup   ? → – Base│Can run · 0 blocker(s)                                                      │                    │
+│Pending revision 2 ·│                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity · #1 ─────│Attempt continues on revision 1. Use s Stop to decide revision 2.           │─────[Enter Details]╮
+│• #1 revision 2 save│OK · Task                                                                   │ified               │
+│• Paused for review │OK · execution model                                                        │                    │
+│• Current task attem│OK · review model                                                           │                    │
+│• #1 created: Paused│OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
@@ -149,31 +149,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER READY REVISION · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Session: Queue · pau│Run blocked · 1 blocker(s)                                                  │
- #1 Paused with a new│                                                                            │
- Pending revision 4 ·│BLOCK · Execution state: Revision 4 needs approval → s Stop to decide the   │
-╭ Workflow ──────────│draft                                                                       │────[g Path]─[o Log]╮
-│Implement · Next: Ow│OK · Project checks                                                         │                    │
-│✓ Setup <t> → – Base│Attempt remains on revision 1. Revision 3 is ready.                         │                    │
-│Pending revision 4 ·│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 revision 4 save│OK · remediation model                                                      │                    │
-│• #1 revision 3 save│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│• Supervisor yielded│OK · Codex CLI                                                              │                    │
-│• Paused; useful wor│OK · Read-only sandbox                                                      │                    │
-│• Pause requested; s│OK · Commit identity: Project Author <project@example.com>                  │                    │
-│• Workflow · Impleme│OK · Supervisor ownership                                                   │                    │
-│• Supervisor started│OK · Worker ownership                                                       │                    │
-│• Existing attempt r│OK · Workspace baseline                                                     │                    │
-│• #1 revision 2 save│                                                                            │                    │
-│• Paused for review │Queue: paused                                                               │                    │
-│• Current task attem│                                                                            │                    │
-│• #1 created: Paused│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮────[g Path]─[o Log]╮
+│Implement · Next: Ow│Run blocked · 1 blocker(s)                                                  │                    │
+│✓ Setup <t> → – Base│                                                                            │                    │
+│Pending revision 4 ·│BLOCK · Execution state: Revision 4 needs approval → s Stop to decide the   │                    │
+│Budget 0 of 3 used  │draft                                                                       │                    │
+│Queue run · paused ·│OK · Project checks                                                         │                    │
+╰────────────────────│Attempt remains on revision 1. Revision 3 is ready.                         │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
+│• #1 revision 4 save│OK · execution model                                                        │                    │
+│• #1 revision 3 save│OK · review model                                                           │                    │
+│• Supervisor yielded│OK · validation model                                                       │                    │
+│• Paused; useful wor│OK · remediation model                                                      │                    │
+│• Pause requested; s│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• Workflow · Impleme│OK · Codex CLI                                                              │                    │
+│• Supervisor started│OK · Read-only sandbox                                                      │                    │
+│• Existing attempt r│OK · Commit identity: Project Author <project@example.com>                  │                    │
+│• #1 revision 2 save│OK · Supervisor ownership                                                   │                    │
+│• Paused for review │OK · Worker ownership                                                       │                    │
+│• Current task attem│OK · Workspace baseline                                                     │                    │
+│• #1 created: Paused│                                                                            │                    │
+│                    │Queue: paused                                                               │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
@@ -184,17 +184,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME BLOCKED BY THE NEWER DRAFT · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · s Stop to decide the draft
- #1 Paused with a newer proposal
- Pending revision 4 · needs approval · v Approve / n Reject
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Pending revision 4 · needs approval · v Approve / n Reject                                                            │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · s Stop to decide the draft                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: Revision 4 needs approval. Stop to    ││Goal: Ready for the next attempt                          │
@@ -214,38 +211,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP CONFIRMATION FROM READINESS · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · s Stop to decide the draft
- #1 Paused with a newer proposal
- Pending revision 4 · needs approval · v Approve / n Reject
+ project : ‖ #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Pending revision 4 · needs approval · v Approve / n Reject                                                            │
 │Budget 0 of 3 used                                                                                                    │
-╰────────────────────╭ Stop #1 Paused with a newer proposal ──────────────────────────────────────╮────────────────────╯
-╭ Activity · #1 ─────│The worker stops and this attempt ends. Its uncommitted changes are saved   │─────[Enter Details]╮
-│• command conflict: │as a git stash (git stash pop restores them).                               │                    │
-│  decide it first.  │The task returns to Pending; Run starts it fresh with full limits.          │                    │
-│• #1 revision 4 save│                                                                            │                    │
-│• #1 revision 3 save│Reason (optional)                                                           │                    │
-│• Supervisor yielded│▏                                                                           │                    │
-│• Paused; useful wor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│• Pause requested; s│                                                                            │                    │
-│• Workflow · Impleme│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│• Supervisor started│                                                                            │                    │
-│• Existing attempt r╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• #1 revision 2 saved                                     ││                                                          │
-│• Paused for review                                       ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
+│Queue run · paused · s Stop to decide the draft                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: Revision 4 needs approval. Stop to    ││Goal: Ready for the next attempt                          │
+│  decide it first.  ╭ Stop #1 Paused with a newer proposal ──────────────────────────────────────╮                    │
+│• #1 revision 4 save│The worker stops and this attempt ends. Its uncommitted changes are saved   │                    │
+│• #1 revision 3 save│as a git stash (git stash pop restores them).                               │                    │
+│• Supervisor yielded│The task returns to Pending; Run starts it fresh with full limits.          │                    │
+│• Paused; useful wor│                                                                            │                    │
+│• Pause requested; s│Reason (optional)                                                           │                    │
+│• Workflow · Impleme│▏                                                                           │                    │
+│• Supervisor started│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│• Existing attempt r│                                                                            │                    │
+│• #1 revision 2 save│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│• Paused for review │                                                                            │                    │
+│• Current task attem╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• #1 created: Paused with a newer proposal                ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -254,18 +254,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped by owner
- #1 Paused with a newer proposal
- Pending revision 4 · needs approval · v Approve / n Reject
+ project : ! #1 Paused with a newer proposal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Pending revision 4 · needs approval · v Approve / n Reject                                                            │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · stopped · Stopped by owner                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh              ││Goal: Ready for the next attempt                          │
@@ -284,6 +281,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Existing attempt resumed                                ││                                                          │
 │• #1 revision 2 saved                                     ││                                                          │
 │• Paused for review                                       ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• #1 created: Paused with a newer proposal                ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [v Approve] [n Reject] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)

@@ -1,16 +1,14 @@
 @@ CURRENT CONFIGURATION FAILURE · 90x28 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Session: Run one · stopped · Task #1 stopped (configuration): execution effort rejected …
- #1 Reject bad settings
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Reject bad settings
+ 1 Current  2 Queue  3 History                                       9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                     │
 │✓ Setup <t> → – Baseline → ✗ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                        │
 │execution effort rejected by Codex for codex/execution (exit 2): {"error":{"message":"H…│
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done          │
 │Budget 0 of 3 used                                                                      │
+│Single run · stopped · Task #1 stopped (configuration): execution effort rejected by Co…│
 ╰────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: execution effort rejected by Codex for codex/execution (exit 2):                ┃
@@ -23,6 +21,8 @@
 ╭ Activity · #1 ──────────────────[l Events]╮╭ Task brief ────────────────[Enter Details]╮
 │• execution effort rejected by Codex for   ││Goal: Create result.txt containing verified│
 │  codex/execution (exit 2):…               ││Proof: result.txt contains verified        │
+│• Workflow · Implement · repair round 0/10 ││                                           │
+│• Current task attempt recorded            ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them

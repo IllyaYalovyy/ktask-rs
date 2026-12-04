@@ -1,9 +1,7 @@
 @@ CONFIG · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -14,6 +12,8 @@
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -22,10 +22,10 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
@@ -45,11 +45,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -60,6 +58,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -68,10 +68,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Export settings · disk ────────────────────────────────────────────╮
 │Writes every setting of this project, and the shared settings it    │
 │uses, to one file. Tasks have their own Export in Queue. Paths      │
@@ -91,11 +91,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Overwrite file? ───────────────────────────────────────────────────╮
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
 │000/home/gina/app-ktask-settings.json                               │
@@ -114,11 +114,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 70x22 · keyboard+mouse
- app
+ app : No current task
 ╭ Import settings preview ───────────────────────────────────────────╮
 │Preview, nothing applied yet: 0 to add, 2 to change, 27 left as     │
 │they are                                                            │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW END · 70x22 · keyboard+mouse
- app
+ app : No current task
 ╭ Import settings preview ───────────────────────────────────────────╮
 │- unchanged check before task: true                                 │
 │- unchanged preferences mouse: true                                 │
@@ -183,11 +183,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORTED · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -198,6 +196,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -206,11 +206,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -229,11 +229,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 70x22 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Import settings · disk ────────────────────────────────────────────╮
 │Reads a file written by Export settings. A preview shows every      │
 │setting before anything changes.                                    │
@@ -252,11 +252,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -281,6 +279,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -289,11 +289,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT FORM · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -301,23 +299,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │Writes every setting of this project, and the shared settings it uses, to   │                    │
-│  Project profile: N│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│  Default review len│are written relative to it; credentials stay here.                          │                    │
-│  Planning model: cl│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│  Execution model: c│Destination                                                                 │                    │
-│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│  Default review len│Writes every setting of this project, and the shared settings it uses, to   │                    │
+│  Planning model: cl│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
+│  Execution model: c│are written relative to it; credentials stay here.                          │                    │
+│  Review model: clau│Keep the file outside the project: an untracked file stops the next run.    │                    │
+│  Validation model: │Destination                                                                 │                    │
+│  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Operator model: cl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -326,11 +326,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORTED · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -355,6 +353,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -363,11 +363,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -375,23 +373,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │Writes every setting of this project, and the shared settings it uses, to   │                    │
-│  Project profile: N│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
-│  Default review len│are written relative to it; credentials stay here.                          │                    │
-│  Planning model: cl│Keep the file outside the project: an untracked file stops the next run.    │                    │
-│  Execution model: c│Destination                                                                 │                    │
-│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Export settings · disk ────────────────────────────────────────────────────╮                    │
+│  Default review len│Writes every setting of this project, and the shared settings it uses, to   │                    │
+│  Planning model: cl│one file. Tasks have their own Export in Queue. Paths inside the project    │                    │
+│  Execution model: c│are written relative to it; credentials stay here.                          │                    │
+│  Review model: clau│Keep the file outside the project: an untracked file stops the next run.    │                    │
+│  Validation model: │Destination                                                                 │                    │
+│  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Operator model: cl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -400,11 +400,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -412,23 +410,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│                    │
-│  Project profile: N│/gina/app-ktask-settings.json                                               │                    │
-│  Default review len│Confirm replaces this file. Cancel keeps its contents.                      │                    │
-│  Planning model: cl│                                                                            │                    │
-│  Execution model: c│                                                                            │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Overwrite file? ───────────────────────────────────────────────────────────╮                    │
+│  Default review len│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│                    │
+│  Planning model: cl│/gina/app-ktask-settings.json                                               │                    │
+│  Execution model: c│Confirm replaces this file. Cancel keeps its contents.                      │                    │
 │  Review model: clau│                                                                            │                    │
-│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Validation model: │                                                                            │                    │
 │  Remediation model:│                                                                            │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Operator model: cl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -437,11 +437,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -449,23 +447,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
-│  Project profile: N│before anything changes.                                                    │                    │
-│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│  Planning model: cl│history stay.                                                               │                    │
-│  Execution model: c│Source                                                                      │                    │
-│  Review model: clau│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Default review len│Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Planning model: cl│before anything changes.                                                    │                    │
+│  Execution model: c│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Review model: clau│history stay.                                                               │                    │
+│  Validation model: │Source                                                                      │                    │
+│  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
+│  Operator model: cl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -474,35 +474,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │Preview, nothing applied yet: 0 to add, 2 to change, 27 left as they are    │
- Queue · no queued wo│Folder:                                                                     │
- This project   Defau│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│
-← → Scope · ↑ ↓ Setti│/gina/app                                                                   │         [Enter Edit]
-╭ Config · This proje│Project: app                                                                │────────────────────╮
-│› Mouse: Enabled    │Settings (shared ones apply to every project of this instance):             │                    │
-│  Planner approval: │- change check build:                                                       │                    │
-│  Agent network: On │{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
-│  Check before task:│se,"report_required":false,"timeout_ms":360… -> {"command":"test -d         │                    │
-│  Delivery: Direct p│.","directory":".","enabled":true,"name":"build","quick":false,"report_requi│                    │
-│  Storage: task outp│red":false,"timeout_ms"…                                                    │                    │
-│  Project checks: 1 │- change resource limit output_rows:                                        │                    │
-│  Project profile: N│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
-│  Default review len│{"ceiling":3000,"extended":null,"value":1000}                               │                    │
-│  Planning model: cl│- unchanged shared model execution:                                         │                    │
-│  Execution model: c│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│  Review model: clau│- unchanged shared model planning:                                          │                    │
-│  Validation model: │{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│  Remediation model:│- unchanged shared model remediation:                                       │                    │
-│  Operator model: cl│{"effort":"high","model":"fable","provider":"claude"}                       │                    │
-│  Work categories: 0│- unchanged shared model review:                                            │                    │
-│  Review lens overri│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│  Build cache: Off  │- unchanged shared model validation:                                        │                    │
-│  Report and fix lim│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│  scratch_bytes: 429│- unchanged shared user default agent_network: true                         │                    │
-│  scratch_entries: 2│- unchanged shared user default check_before_task: true                     │                    │
-│  artifact_file_byte│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+ app : No current task
+ 1 Current  2 Queue  ╭ Import settings preview ───────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Preview, nothing applied yet: 0 to add, 2 to change, 27 left as they are    │            [h About]
+← → Scope · ↑ ↓ Setti│Folder:                                                                     │         [Enter Edit]
+╭ Config · This proje│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│────────────────────╮
+│› Mouse: Enabled    │/gina/app                                                                   │                    │
+│  Planner approval: │Project: app                                                                │                    │
+│  Agent network: On │Settings (shared ones apply to every project of this instance):             │                    │
+│  Check before task:│- change check build:                                                       │                    │
+│  Delivery: Direct p│{"command":"false","directory":".","enabled":true,"name":"build","quick":fal│                    │
+│  Storage: task outp│se,"report_required":false,"timeout_ms":360… -> {"command":"test -d         │                    │
+│  Project checks: 1 │.","directory":".","enabled":true,"name":"build","quick":false,"report_requi│                    │
+│  Project profile: N│red":false,"timeout_ms"…                                                    │                    │
+│  Default review len│- change resource limit output_rows:                                        │                    │
+│  Planning model: cl│{"ceiling":4000,"extended":null,"value":2000} ->                            │                    │
+│  Execution model: c│{"ceiling":3000,"extended":null,"value":1000}                               │                    │
+│  Review model: clau│- unchanged shared model execution:                                         │                    │
+│  Validation model: │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  Remediation model:│- unchanged shared model planning:                                          │                    │
+│  Operator model: cl│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  Work categories: 0│- unchanged shared model remediation:                                       │                    │
+│  Review lens overri│{"effort":"high","model":"fable","provider":"claude"}                       │                    │
+│  Build cache: Off  │- unchanged shared model review:                                            │                    │
+│  Report and fix lim│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  scratch_bytes: 429│- unchanged shared model validation:                                        │                    │
+│  scratch_entries: 2│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  artifact_file_byte│- unchanged shared user default agent_network: true                         │                    │
+│  artifact_attempt_b│- unchanged shared user default check_before_task: true                     │                    │
+│  artifact_attempt_f│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
 │Mouse               │- unchanged shared user default default_profile: none                       │                    │
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -511,35 +511,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW END · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Curre╭ Import settings preview ───────────────────────────────────────────────────╮
- No current task   | │- unchanged shared model remediation:                                       │
- Queue · no queued wo│{"effort":"high","model":"fable","provider":"claude"}                       │
- This project   Defau│- unchanged shared model review:                                            │
-← → Scope · ↑ ↓ Setti│{"effort":"high","model":"opus","provider":"claude"}                        │         [Enter Edit]
-╭ Config · This proje│- unchanged shared model validation:                                        │────────────────────╮
-│› Mouse: Enabled    │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│  Planner approval: │- unchanged shared user default agent_network: true                         │                    │
-│  Agent network: On │- unchanged shared user default check_before_task: true                     │                    │
-│  Check before task:│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
-│  Delivery: Direct p│- unchanged shared user default default_profile: none                       │                    │
-│  Storage: task outp│- unchanged shared user default delivery_mode: direct                       │                    │
-│  Project checks: 1 │- unchanged shared user default planner_approval: automatic                 │                    │
-│  Project profile: N│- unchanged selected profile: none                                          │                    │
-│  Default review len│- unchanged agent network: true                                             │                    │
-│  Planning model: cl│- unchanged check before task: true                                         │                    │
-│  Execution model: c│- unchanged preferences mouse: true                                         │                    │
-│  Review model: clau│- unchanged preferences planner_approval: automatic                         │                    │
-│  Validation model: │- unchanged default lenses: []                                              │                    │
-│  Remediation model:│- unchanged delivery base_branch: master                                    │                    │
-│  Operator model: cl│- unchanged delivery mode: direct                                           │                    │
-│  Work categories: 0│- unchanged delivery remote: origin                                         │                    │
-│  Review lens overri│- unchanged retention days: 30                                              │                    │
-│  Build cache: Off  │- unchanged retention max_bytes: 8589934592                                 │                    │
-│  Report and fix lim│- unchanged retention max_files: 100000                                     │                    │
-│  scratch_bytes: 429│- unchanged report limits cost_limit_microusd: 2000000                      │                    │
-│  scratch_entries: 2│- unchanged report limits time_limit_ms: 900000                             │                    │
-│  artifact_file_byte│- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
+ app : No current task
+ 1 Current  2 Queue  ╭ Import settings preview ───────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│- unchanged shared model remediation:                                       │            [h About]
+← → Scope · ↑ ↓ Setti│{"effort":"high","model":"fable","provider":"claude"}                       │         [Enter Edit]
+╭ Config · This proje│- unchanged shared model review:                                            │────────────────────╮
+│› Mouse: Enabled    │{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  Planner approval: │- unchanged shared model validation:                                        │                    │
+│  Agent network: On │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  Check before task:│- unchanged shared user default agent_network: true                         │                    │
+│  Delivery: Direct p│- unchanged shared user default check_before_task: true                     │                    │
+│  Storage: task outp│- unchanged shared user default check_timeout_ms: 3600000                   │                    │
+│  Project checks: 1 │- unchanged shared user default default_profile: none                       │                    │
+│  Project profile: N│- unchanged shared user default delivery_mode: direct                       │                    │
+│  Default review len│- unchanged shared user default planner_approval: automatic                 │                    │
+│  Planning model: cl│- unchanged selected profile: none                                          │                    │
+│  Execution model: c│- unchanged agent network: true                                             │                    │
+│  Review model: clau│- unchanged check before task: true                                         │                    │
+│  Validation model: │- unchanged preferences mouse: true                                         │                    │
+│  Remediation model:│- unchanged preferences planner_approval: automatic                         │                    │
+│  Operator model: cl│- unchanged default lenses: []                                              │                    │
+│  Work categories: 0│- unchanged delivery base_branch: master                                    │                    │
+│  Review lens overri│- unchanged delivery mode: direct                                           │                    │
+│  Build cache: Off  │- unchanged delivery remote: origin                                         │                    │
+│  Report and fix lim│- unchanged retention days: 30                                              │                    │
+│  scratch_bytes: 429│- unchanged retention max_bytes: 8589934592                                 │                    │
+│  scratch_entries: 2│- unchanged retention max_files: 100000                                     │                    │
+│  artifact_file_byte│- unchanged report limits cost_limit_microusd: 2000000                      │                    │
+│  artifact_attempt_b│- unchanged report limits time_limit_ms: 900000                             │                    │
+│  artifact_attempt_f│- unchanged fix limits cost_limit_microusd: 5000000                         │                    │
 │Mouse               │- unchanged fix limits time_limit_ms: 1800000                               │                    │
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -548,11 +548,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Exported 29 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORTED · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -577,6 +575,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -585,11 +585,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PATH newer.json · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -597,23 +595,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
-│  Project profile: N│before anything changes.                                                    │                    │
-│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│  Planning model: cl│history stay.                                                               │                    │
-│  Execution model: c│Source                                                                      │                    │
-│  Review model: clau│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│  Validation model: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Default review len│Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Planning model: cl│before anything changes.                                                    │                    │
+│  Execution model: c│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Review model: clau│history stay.                                                               │                    │
+│  Validation model: │Source                                                                      │                    │
+│  Remediation model:│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│  Operator model: cl│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -622,11 +622,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Settings imported
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FILE · 120x36 · keyboard+mouse
- app
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ app : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -634,23 +632,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                                                                   │
 │  Check before task: On                                                                                               │
 │  Delivery: Direct push via origin/master                                                                             │
-│  Storage: task outp╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
-│  Project checks: 1 │Reads a file written by Export settings. A preview shows every setting      │                    │
-│  Project profile: N│before anything changes.                                                    │                    │
-│  Default review len│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
-│  Planning model: cl│history stay.                                                               │                    │
-│  Execution model: c│Source                                                                      │                    │
-│  Review model: clau│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│  Validation model: │command conflict: Settings file format 2 is newer than this ktask reads     │                    │
-│  Remediation model:│(1); upgrade ktask to import it                                             │                    │
-│  Operator model: cl│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  Work categories: 0│                                                                            │                    │
-│  Review lens overri╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: N╭ Import settings · disk ────────────────────────────────────────────────────╮                    │
+│  Default review len│Reads a file written by Export settings. A preview shows every setting      │                    │
+│  Planning model: cl│before anything changes.                                                    │                    │
+│  Execution model: c│Import replaces the settings the file names and keeps the rest; tasks and   │                    │
+│  Review model: clau│history stay.                                                               │                    │
+│  Validation model: │Source                                                                      │                    │
+│  Remediation model:│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
+│  Operator model: cl│command conflict: Settings file format 2 is newer than this ktask reads     │                    │
+│  Work categories: 0│(1); upgrade ktask to import it                                             │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │

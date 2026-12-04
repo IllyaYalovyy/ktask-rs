@@ -1,38 +1,38 @@
 @@ LENS NEW FORM · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
-│  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│  Agent network: Off│A new lens starts as a copy of the security lens; change what differs.      │                    │
-│  Check before task:│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  Delivery: Local   │Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
-│  Default review len│around every lens and cannot be edited here.                                │                    │
-│  Planning model: cl│Save in the project scope to override a user or built-in lens of the same   │                    │
-│  Execution model: c│name for this project only. Preview shows the effective prompt for an       │                    │
-│  Review model: code│example task (select a task first to preview its content), with             │                    │
-│  Validation model: │runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  Remediation model:│Lens name                                                                   │                    │
-│  Operator model: co│▏                                                                           │                    │
-│  Work categories: 0│Action                                                                      │                    │
-│  Review lens overri│< Save >   click / Space to change                                          │                    │
-│  Build cache: Off  │Save in                                                                     │                    │
-│  Report and fix lim│< User scope >   click / Space to change                                    │                    │
-│  scratch_bytes: 429│Description                                                                 │                    │
-│  scratch_entries: 2│                                                                            │                    │
-│  artifact_file_byte│Instructions                                                                │                    │
-│  artifact_attempt_b│Specialist review through the security lens: trust boundaries. Look at where│                    │
-│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Off                                                                                                  │
+│  Check before task:╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
+│  Delivery: Local   │A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Storage: task outp│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Project checks: 1 │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Project profile: N│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Default review len│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Planning model: cl│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Execution model: c│around every lens and cannot be edited here.                                │                    │
+│  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
+│  Remediation model:│example task (select a task first to preview its content), with             │                    │
+│  Operator model: co│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│▏                                                                           │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  Report and fix lim│< Save >   click / Space to change                                          │                    │
+│  scratch_bytes: 429│Save in                                                                     │                    │
+│  scratch_entries: 2│< User scope >   click / Space to change                                    │                    │
+│  artifact_file_byte│Description                                                                 │                    │
+│  artifact_attempt_b│                                                                            │                    │
+│  artifact_attempt_f│Instructions                                                                │                    │
+│  output_bytes: 6710│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  output_rows: 10000│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  runner_log_bytes: │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -44,40 +44,40 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS INVALID PLACEHOLDER · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
-│  Planner approval: ╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
-│  Agent network: Off│A new lens starts as a copy of the security lens; change what differs.      │                    │
-│  Check before task:│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  Delivery: Local   │Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  Storage: task outp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│  Project checks: 1 │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│  Project profile: N│The supervisor's rules, evidence handling and response schema are added     │                    │
-│  Default review len│around every lens and cannot be edited here.                                │                    │
-│  Planning model: cl│Save in the project scope to override a user or built-in lens of the same   │                    │
-│  Execution model: c│name for this project only. Preview shows the effective prompt for an       │                    │
-│  Review model: code│example task (select a task first to preview its content), with             │                    │
-│  Validation model: │runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  Remediation model:│Lens name                                                                   │                    │
-│  Operator model: co│Lock misuse                                                                 │                    │
-│  Work categories: 0│Action                                                                      │                    │
-│  Review lens overri│< Save >   click / Space to change                                          │                    │
-│  Build cache: Off  │Save in                                                                     │                    │
-│  Report and fix lim│< User scope >   click / Space to change                                    │                    │
-│  scratch_bytes: 429│Description                                                                 │                    │
-│  scratch_entries: 2│                                                                            │                    │
-│  artifact_file_byte│Instructions                                                                │                    │
-│  artifact_attempt_b│Check {{nope}}▏                                                             │                    │
-│  artifact_attempt_f│command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
-│  output_bytes: 6710│valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
-│  output_rows: 10000│{{context}}                                                                 │                    │
-│  runner_log_bytes: │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Off                                                                                                  │
+│  Check before task:╭ New lens ──────────────────────────────────────────────────────────────────╮                    │
+│  Delivery: Local   │A new lens starts as a copy of the security lens; change what differs.      │                    │
+│  Storage: task outp│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Project checks: 1 │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Project profile: N│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Default review len│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Planning model: cl│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Execution model: c│around every lens and cannot be edited here.                                │                    │
+│  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
+│  Remediation model:│example task (select a task first to preview its content), with             │                    │
+│  Operator model: co│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│Lock misuse                                                                 │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  Report and fix lim│< Save >   click / Space to change                                          │                    │
+│  scratch_bytes: 429│Save in                                                                     │                    │
+│  scratch_entries: 2│< User scope >   click / Space to change                                    │                    │
+│  artifact_file_byte│Description                                                                 │                    │
+│  artifact_attempt_b│                                                                            │                    │
+│  artifact_attempt_f│Instructions                                                                │                    │
+│  output_bytes: 6710│Check {{nope}}▏                                                             │                    │
+│  output_rows: 10000│command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
+│  runner_log_bytes: │valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
+│                    │{{context}}                                                                 │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
@@ -89,40 +89,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS PREVIEW · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ New lens ──────────────────────────────────────────────────────────────────╮
- No current task   | │Preview of the Lock misuse lens prompt for an example task (select a task   │
- Queue · no queued wo│first to preview its content). Nothing is saved.                            │
- This project   Defau│                                                                            │
-← → Scope · ↑ ↓ Setti│== Review lens Lock misuse (user scope) for work category code; example     │         [Enter Edit]
-╭ Config · This proje│task content filled in; the model reads the supervisor rules first ==       │────────────────────╮
-│› Mouse: Enabled    │Look for lock misuse in Example task.                                       │                    │
-│  Planner approval: │Goal: Example goal: the outcome wanted.                                     │                    │
-│  Agent network: Off│Criteria:                                                                   │                    │
-│  Check before task:│1. First example criterion                                                  │                    │
-│  Delivery: Local   │2. Second example criterion                                                 │                    │
-│  Storage: task outp│Context:                                                                    │                    │
-│  Project checks: 1 │[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
-│  Project profile: N│review scope, check results, evidence paths, earlier findings, the repair   │                    │
-│  Default review len│plan and answered questions]                                                │                    │
-│  Planning model: cl│                                                                            │                    │
-│  Execution model: c│                                                                            │                    │
-│  Review model: code│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
-│  Validation model: │Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
-│  Remediation model:│files, and you must not ask to; nobody will change it or grant permission.  │                    │
-│  Operator model: co│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
-│  Work categories: 0│criterion map and latest result/finding records before deciding, then       │                    │
-│  Review lens overri│inspect their exact sources on demand. Never accept an executor claim,      │                    │
-│  Build cache: Off  │stale evidence or a summary alone as proof. Search and page with the        │                    │
-│  Report and fix lim│evidence command instead of dumping whole files. A visual criterion         │                    │
-│  scratch_bytes: 429│requires inspecting the actual rendering: images opened at useful           │                    │
-│  scratch_entries: 2│resolution, or recorded terminal screens read as text. The supervisor check │                    │
-│  artifact_file_byte│Lens name                                                                   │                    │
-│  artifact_attempt_b│Lock misuse                                                                 │                    │
-│  artifact_attempt_f│Action                                                                      │                    │
-│  output_bytes: 6710│< Preview prompt >   click / Space to change                                │                    │
-│  output_rows: 10000│Save in                                                                     │                    │
-│  runner_log_bytes: │< User scope >   click / Space to change                                    │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ New lens ──────────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Preview of the Lock misuse lens prompt for an example task (select a task   │            [h About]
+← → Scope · ↑ ↓ Setti│first to preview its content). Nothing is saved.                            │         [Enter Edit]
+╭ Config · This proje│                                                                            │────────────────────╮
+│› Mouse: Enabled    │== Review lens Lock misuse (user scope) for work category code; example     │                    │
+│  Planner approval: │task content filled in; the model reads the supervisor rules first ==       │                    │
+│  Agent network: Off│Look for lock misuse in Example task.                                       │                    │
+│  Check before task:│Goal: Example goal: the outcome wanted.                                     │                    │
+│  Delivery: Local   │Criteria:                                                                   │                    │
+│  Storage: task outp│1. First example criterion                                                  │                    │
+│  Project checks: 1 │2. Second example criterion                                                 │                    │
+│  Project profile: N│Context:                                                                    │                    │
+│  Default review len│[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
+│  Planning model: cl│review scope, check results, evidence paths, earlier findings, the repair   │                    │
+│  Execution model: c│plan and answered questions]                                                │                    │
+│  Review model: code│                                                                            │                    │
+│  Validation model: │                                                                            │                    │
+│  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
+│  Operator model: co│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│  Work categories: 0│files, and you must not ask to; nobody will change it or grant permission.  │                    │
+│  Review lens overri│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│  Build cache: Off  │criterion map and latest result/finding records before deciding, then       │                    │
+│  Report and fix lim│inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│  scratch_bytes: 429│stale evidence or a summary alone as proof. Search and page with the        │                    │
+│  scratch_entries: 2│evidence command instead of dumping whole files. A visual criterion         │                    │
+│  artifact_file_byte│requires inspecting the actual rendering: images opened at useful           │                    │
+│  artifact_attempt_b│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│  artifact_attempt_f│Lens name                                                                   │                    │
+│  output_bytes: 6710│Lock misuse                                                                 │                    │
+│  output_rows: 10000│Action                                                                      │                    │
+│  runner_log_bytes: │< Preview prompt >   click / Space to change                                │                    │
+│                    │Save in                                                                     │                    │
+│                    │< User scope >   click / Space to change                                    │                    │
 │                    │Description                                                                 │                    │
 │                    │                                                                            │                    │
 │                    │Instructions                                                                │                    │
@@ -134,11 +134,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS DELETED · 120x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -168,6 +166,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

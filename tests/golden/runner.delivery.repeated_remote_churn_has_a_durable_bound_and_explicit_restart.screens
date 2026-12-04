@@ -1,10 +1,6 @@
 @@ BOUNDED REMOTE SYNC · 130x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · Paused: command conflict: Remote advanced beyond six synchronization cycles. Work and proof are reta…
- #1 Bound remote synchronization
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Bound remote synchronization
+ 1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Push · Next: Owner · Attempt 1                                                                                                  │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✓ Sync×6 <t> → ✓ Verify×7 <t> → ✓ Review×7 <t> → ✓ Validate×7 <t>   │
@@ -12,6 +8,7 @@
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                                         │
 │↶ Sync → Verify · Remote base advanced; rebased checkpoint requires new checks and independent review                           │
 │Budget 0 of 3 used                                                                                                              │
+│Single run · paused · Paused: command conflict: Remote advanced beyond six synchronization cycles. Work and proof are retained;…│
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                   ││Goal: Create result.txt containing verified                    │
@@ -31,6 +28,9 @@
 │• Workflow · Review · repair round 0/10                        ││                                                               │
 │• Workflow · Check · repair round 0/10                         ││                                                               │
 │• Workflow · Complete · repair round 0/10                      ││                                                               │
+│• Workflow · Validate · repair round 0/10                      ││                                                               │
+│• Workflow · Review · repair round 0/10                        ││                                                               │
+│• Workflow · Check · repair round 0/10                         ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them

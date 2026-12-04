@@ -1,13 +1,13 @@
 @@ No current task · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -70,11 +70,9 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -133,6 +131,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -141,40 +141,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus▏                                                                │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus▏                                                                │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│high                                                                        │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -212,40 +212,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults changed elsewhere · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus                                                                 │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus                                                                 │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│high                                                                        │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -283,40 +283,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE USER DEFAULTS · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus                                                                 │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus                                                                 │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│high                                                                        │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -354,40 +354,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus▏                                                                │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus▏                                                                │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│low                                                                         │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│low                                                                         │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -425,40 +425,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED USER DEFAULTS · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus▏                                                                │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus▏                                                                │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│low                                                                         │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│low                                                                         │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -496,11 +496,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -530,6 +528,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

@@ -1,8 +1,6 @@
 @@ COPIED PTY · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 2 · History 1
- Queue · Next #2: Later pending
+ project : ○ #3 Succeeded before copy
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -29,15 +27,15 @@
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED ORIGINAL · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 2 · History 1
- Queue · Next #2: Later pending
+ project : ○ #3 Succeeded before copy
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -64,15 +62,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED PTY · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Queue · Next #3: Cancelled before run
+ project : ! #2 Later pending
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -99,15 +97,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED ORIGINAL · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Queue · Next #3: Cancelled before run
+ project : ! #2 Later pending
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -126,6 +124,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││Review: unconfigured / none             │
 │                                                                            ││Validation: unconfigured / none         │
 │                                                                            ││Remediation: unconfigured / none        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

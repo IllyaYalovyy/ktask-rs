@@ -1,10 +1,6 @@
 @@ READINESS CURRENT · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readiness recovery
- Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
+ project : ○ #1 Readiness recovery
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -31,26 +27,30 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS DETAILS · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readiness recover╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · Codex │Run blocked · 1 blocker(s)                                                  │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │OK · Execution state                                                        │                    │
-│‖ Setup → – Baseline│OK · Project checks                                                         │                    │
-│Run blocked · Codex │OK · Approval                                                               │                    │
-│Run blocked (1) · u │OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 created: Readin│OK · remediation model                                                      │ified               │
+ project : ○ #1 Readiness recovery
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Run blocked · Codex │Run blocked · 1 blocker(s)                                                  │                    │
+│Run blocked (1) · u │                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
+│• #1 created: Readin│OK · Task                                                                   │ified               │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
@@ -73,12 +73,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS LAUNCH FAILED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readiness recovery
- Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness
+ project : ○ #1 Readiness recovery
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -105,27 +101,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 command conflict: codex executable not found on PATH
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Readiness recover│Run blocked · 1 blocker(s)                                                  │
- Run blocked · Codex │                                                                            │
-╭ Workflow ──────────│OK · Execution state                                                        │────────────────────╮
-│Setup · Next: Owner │OK · Project checks                                                         │                    │
-│‖ Setup → – Baseline│OK · Approval                                                               │                    │
-│Run blocked · Codex │OK · Task                                                                   │                    │
-│Run blocked (1) · u │OK · execution model                                                        │                    │
-│Budget 0 of 3 used  │OK · review model                                                           │                    │
-╰────────────────────│OK · validation model                                                       │────────────────────╯
-╭ Activity · #1 ─────│OK · remediation model                                                      │─────[Enter Details]╮
-│• command conflict: │OK · Writable workers (execution and repair) · Agent network Off · Codex    │ified               │
-│• #1 created: Readin│BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
+ project : ○ #1 Readiness recovery
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│‖ Setup → – Baseline│Run blocked · 1 blocker(s)                                                  │                    │
+│Run blocked · Codex │                                                                            │                    │
+│Run blocked (1) · u │OK · Execution state                                                        │                    │
+│Budget 0 of 3 used  │OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
+│• command conflict: │OK · execution model                                                        │ified               │
+│• #1 created: Readin│OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
@@ -147,22 +147,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task   ╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Readiness recover│Can run · 0 blocker(s)                                                      │
- Ready · r Run; check│                                                                            │
-╭ Workflow ──────────│OK · Execution state                                                        │────────────────────╮
-│Setup · Next: Owner │OK · Project checks                                                         │                    │
-│○ Setup → – Baseline│OK · Approval                                                               │                    │
-│Ready · r Run; check│OK · Task                                                                   │                    │
-│Can run · u Readines│OK · execution model                                                        │                    │
-│Budget 0 of 3 used  │OK · review model                                                           │                    │
-╰────────────────────│OK · validation model                                                       │────────────────────╯
-╭ Activity · #1 ─────│OK · remediation model                                                      │─────[Enter Details]╮
-│• command conflict: │OK · Writable workers (execution and repair) · Agent network Off · Codex    │ified               │
-│• #1 created: Readin│OK · Codex CLI                                                              │                    │
+ project : ○ #1 Readiness recovery
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│○ Setup → – Baseline│Can run · 0 blocker(s)                                                      │                    │
+│Ready · r Run; check│                                                                            │                    │
+│Can run · u Readines│OK · Execution state                                                        │                    │
+│Budget 0 of 3 used  │OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
+│• command conflict: │OK · execution model                                                        │ified               │
+│• #1 created: Readin│OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
@@ -184,15 +184,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

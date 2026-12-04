@@ -297,6 +297,14 @@ impl App {
         }
         match action {
             Action::View(view) => self.switch(view),
+            Action::About => {
+                self.dialog = Some(Dialog::new(
+                    DialogKind::About,
+                    "About",
+                    &self.backend.about(),
+                    vec![],
+                ));
+            }
             Action::ConfigScope(scope) => self.configuration.scope = scope,
             Action::ConfigSelect(index) => self.configuration.select(index),
             Action::ConfigOpen => {

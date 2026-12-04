@@ -1,16 +1,13 @@
 @@ LOST QUESTION HANDOFF · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · waiting · Awaiting answer to current task
- #1 Unanswered question
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Unanswered question
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
 │The worker needs your answer · r Answer · s Stop returns it to Pending                                      │
 │Budget 0 of 3 used                                                                                          │
+│Single run · waiting · Awaiting answer to current task                                                      │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Question from the worker ─────────────────[w Answer]╮
 │• Which content?                                     ││Which content?                                       │
@@ -27,29 +24,32 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION STOP DIALOG · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · waiting · Awaiting answer to current task
- #1 Unanswered question
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Unanswered question
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
-│The worker need╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮               │
-│Budget 0 of 3 u│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
-╰───────────────│as a git stash (git stash pop restores them).                               │───────────────╯
-╭ Activity · #1 │The task returns to Pending; Run starts it fresh with full limits.          │─────[w Answer]╮
-│• Which content│                                                                            │               │
-│• Workflow · Im│Reason (optional)                                                           │               │
-│• Current task │▏                                                                           │               │
-│• #1 created: U│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                      │
+│Budget 0 of 3 used                                                                                          │
+│Single run · waiting · Awaiting answer to current task                                                      │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮─────[w Answer]╮
+│• Which content│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
+│• Workflow · Im│as a git stash (git stash pop restores them).                               │               │
+│• Current task │The task returns to Pending; Run starts it fresh with full limits.          │               │
+│• #1 created: U│                                                                            │               │
+│               │Reason (optional)                                                           │               │
+│               │▏                                                                           │               │
+│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
@@ -65,24 +65,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE STOP REFUSED · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · waiting · Awaiting answer to current task
- #1 Unanswered question
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Unanswered question
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
-│The worker need╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮               │
-│Budget 0 of 3 u│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
-╰───────────────│as a git stash (git stash pop restores them).                               │───────────────╯
-╭ Activity · #1 │The task returns to Pending; Run starts it fresh with full limits.          │─────[w Answer]╮
-│• Which content│                                                                            │               │
-│• Workflow · Im│Reason (optional)                                                           │               │
-│• Current task │▏                                                                           │               │
-│• #1 created: U│command conflict: Task changed elsewhere; refresh the task                  │               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                                      │
+│Budget 0 of 3 used                                                                                          │
+│Single run · waiting · Awaiting answer to current task                                                      │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ╭ Stop #1 Unanswered question ───────────────────────────────────────────────╮─────[w Answer]╮
+│• Which content│The worker stops and this attempt ends. Its uncommitted changes are saved   │               │
+│• Workflow · Im│as a git stash (git stash pop restores them).                               │               │
+│• Current task │The task returns to Pending; Run starts it fresh with full limits.          │               │
+│• #1 created: U│                                                                            │               │
+│               │Reason (optional)                                                           │               │
+│               │▏                                                                           │               │
+│               │command conflict: Task changed elsewhere; refresh the task                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
@@ -98,12 +98,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED QUESTION · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Run one · stopped · Stopped by owner
- #1 Unanswered question
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Unanswered question
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                             │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
@@ -111,6 +107,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Ready · r Run; checks and repair run automatically                                                          │
 │Can run · u Readiness                                                                                       │
 │Budget 0 of 3 used                                                                                          │
+│Single run · stopped · Stopped by owner                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
@@ -120,6 +117,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow · Implement · repair round 0/10           ││                                                     │
 │• Current task attempt recorded                      ││                                                     │
 │• #1 created: Unanswered question                    ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │

@@ -291,7 +291,7 @@ fn planner_receives_category_targeted_guidance_for_an_unpinned_revision() -> Res
 
 fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.still("task controls", |s| {
-        s.contains("Current #1") && s.contains("[F8 More]")
+        s.contains("#1 ") && s.contains("[F8 More]")
     })?;
     press(terminal, mouse, "d Discussion", "d")?;
     terminal.screen("discussion", |s| s.contains("Task #1 · Discussion"))?;

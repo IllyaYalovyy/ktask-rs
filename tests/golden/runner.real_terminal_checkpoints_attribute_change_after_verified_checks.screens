@@ -1,8 +1,6 @@
 @@ ATTRIBUTE CHECKPOINT PTY · 120x35 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -26,6 +24,8 @@
 │                                                                            ││3 calls · uncached 180 · cache read 120 │
 │                                                                            ││· cache write 0 · output 30 · 210 new   │
 │                                                                            ││tokens                                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

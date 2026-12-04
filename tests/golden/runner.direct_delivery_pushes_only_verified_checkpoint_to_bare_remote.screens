@@ -1,5 +1,5 @@
 @@ DIRECT DELIVERY · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Deliver verified work                                            │
 │Outcome: Verified AI success                                        │
@@ -22,32 +22,32 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DIRECT DELIVERY · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#1 Deliver verified work                                                    │
- Session: Run one · c│Outcome: Verified AI success                                                │ter 0 repair rounds;…
- History · 1 shown / │Delivery: origin/main                                                       │
-[f Filter: All] [/ Se│Remote: ../remote.git                                                       │
-╭ History · 1 / 1 · F│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │────────────────────╮
-│› #1   Done     Deli│Push confirmed                                                              │k                   │
-│                    │Last attempt #1: succeeded · Checks, independent review and validation      │cess · AI · finished│
-│                    │passed after 0 repair rounds; published                                     │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │#1 Deliver verified work                                                    │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · F│Delivery: origin/main                                                       │────────────────────╮
+│› #1   Done     Deli│Remote: ../remote.git                                                       │k                   │
+│                    │Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │cess · AI · finished│
+│                    │Push confirmed                                                              │                    │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │                    │
+│                    │passed after 0 repair rounds; published                                     │txt containing      │
 │                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main                     │                    │
-│                    │                                                                            │txt containing      │
-│                    │#1 v3 · Done · ai                                                           │                    │
+│                    │                                                                            │                    │
+│                    │#1 v3 · Done · ai                                                           │ntains verified     │
 │                    │Deliver verified work                                                       │                    │
-│                    │Actions: Copy to queue                                                      │ntains verified     │
+│                    │Actions: Copy to queue                                                      │w tokens            │
 │                    │Current Revision 1 · Deliver verified work                                  │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │w tokens            │
-│                    │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance: 1: result.txt contains verified                                 │                    │
-│                    │execution: codex/execution / none                                           │cution / none       │
-│                    │review: codex/review / none                                                 │ / none             │
-│                    │validation: codex/validation / none                                         │lidation / none     │
-│                    │remediation: codex/remediation / none                                       │emediation / none   │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ctive <t>           │
-│                    │Task usage: 210 new tokens                                                  │80 · cache read 120 │
-│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │tput 30 · 210 new   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
 │                    │rounds; published xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main   │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │

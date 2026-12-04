@@ -853,7 +853,7 @@ fn real_profile_flows_create_select_clear_override_protect_and_delete_with_keybo
         let service = seeded(root)?;
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "No current task")?;
-        press(&mut t, mouse, "4", "4 Config")?;
+        press(&mut t, mouse, "9", "9 Config")?;
         screen(&t, mouse, "Storage: task output")?;
         let mut flow = Flow { t, mouse, service };
         flow.create_anthropic_from_project()?;

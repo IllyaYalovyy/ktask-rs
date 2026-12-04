@@ -1,20 +1,20 @@
 @@ DURABLE GATE queue=true human=true · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
- #2 Owner gate
- Human task · D Mark done when it is done
+ project : ○ #2 Owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push         │
 │Human task · D Mark done when it is done                                                          │
 │Run blocked (1) · u Readiness                                                                     │
 │Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Human task #2 needs Mark done                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #2 created: Owner gate                        ││Goal: Confirm direction                         │
 │                                                ││Proof: Direction confirmed                      │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -30,15 +30,15 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESTORED SESSION queue=true human=true · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -61,18 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DURABLE GATE queue=true human=false · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
- #2 Owner gate
- Pending revision 1 · needs approval · v Approve / n Reject
+ project : ! #2 Owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Pending revision 1 · needs approval · v Approve / n Reject                                        │
 │Run blocked (2) · u Readiness                                                                     │
 │Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Stopped: task #2 needs approval                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Queue review left drafts unchanged: command   ││Goal: Confirm direction                         │
@@ -87,20 +84,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #2 [v Approve] [n Reject] [Enter Details] [p Pause] [D Mark done] [B Stop after] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESTORED SESSION queue=true human=false · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -123,22 +123,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DURABLE GATE queue=false human=true · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Stopped after task #1 completed
- #2 Owner gate
- Human task · D Mark done when it is done
+ project : ○ #2 Owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push         │
 │Human task · D Mark done when it is done                                                          │
 │Run blocked (1) · u Readiness                                                                     │
 │Budget 0 of 3 used                                                                                │
+│Stopped after task #1 completed                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #2 created: Owner gate                        ││Goal: Confirm direction                         │
 │                                                ││Proof: Direction confirmed                      │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -154,22 +154,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESTORED SESSION queue=false human=true · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Stopped after task #1 completed
- #3 Work after gate
- Ready · r Run; checks and repair run automatically
+ project : ○ #3 Work after gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Ready · r Run; checks and repair run automatically                                                │
 │Can run · u Readiness                                                                             │
 │Budget 0 of 3 used                                                                                │
+│Stopped after task #1 completed                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #3 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #3 created: Work after gate                   ││Goal: Create result.txt containing verified     │
 │                                                ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -185,18 +185,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DURABLE GATE queue=false human=false · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Stopped after task #1 completed
- #2 Owner gate
- Pending revision 1 · needs approval · v Approve / n Reject
+ project : ! #2 Owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Pending revision 1 · needs approval · v Approve / n Reject                                        │
 │Run blocked (2) · u Readiness                                                                     │
 │Budget 0 of 3 used                                                                                │
+│Stopped after task #1 completed                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Queue review left drafts unchanged: command   ││Goal: Confirm direction                         │
@@ -211,23 +208,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #2 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESTORED SESSION queue=false human=false · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Stopped after task #1 completed
- #2 Owner gate
- Ready · r Run; checks and repair run automatically
+ project : ○ #2 Owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 │Ready · r Run; checks and repair run automatically                                                │
 │Can run · u Readiness                                                                             │
 │Budget 0 of 3 used                                                                                │
+│Stopped after task #1 completed                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• #2 revision 1 approved by human: owner        ││Goal: Confirm direction                         │
@@ -235,6 +232,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  conflict: queue review provider failed:…      ││                                                │
 │• Preparing 1 draft with the planning model.    ││                                                │
 │• #2 created: Owner gate                        ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

@@ -14,14 +14,14 @@ pub(crate) use text::OutputCache;
 use crate::{
     app::{Action, App, View},
     application::situation::Situation,
-    presentation::{Status, active_phase, duration},
+    presentation::{Status, Task},
 };
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect, Size},
     style::{Color, Style},
     text::{Line, Span},
-    widgets::{Block, BorderType, Clear, Paragraph, Wrap},
+    widgets::{Block, BorderType, Clear, Paragraph},
 };
 use text::{shortened, tail};
 
@@ -66,11 +66,10 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         );
         return;
     }
-    let [header, tabs, status, toolbar, body, actions, footer] = Layout::vertical([
+    let [header, tabs, toolbar, body, actions, footer] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
-        Constraint::Length(2),
-        Constraint::Length(2),
+        Constraint::Length(if app.view == View::Current { 0 } else { 2 }),
         Constraint::Min(0),
         Constraint::Length(1),
         Constraint::Length(2),
@@ -84,86 +83,9 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         .action_menu
         .as_mut()
         .map(|menu| menu.layout(body));
-    let context = if app.hub.stored() {
-        projects::summary(app)
-    } else {
-        Span::styled("   DEMO · MOCK DATA", Style::new().fg(WARN))
-    };
-    let name_width = (header.width as usize).saturating_sub(context.width() + 1);
-    frame.render_widget(
-        Paragraph::new(Line::from(vec![
-            Span::raw(" "),
-            Span::styled(
-                shortened(&app.project_name, name_width),
-                Style::new().fg(ACCENT).bold(),
-            ),
-            context,
-        ])),
-        header,
-    );
-    let mut x = tabs.x;
-    for (n, view) in View::ALL.iter().enumerate() {
-        let label = format!(" {n} {} ", view.label());
-        let rect = Rect::new(x, tabs.y, label.len() as u16, 1);
-        frame.render_widget(
-            Paragraph::new(label).style(if app.view == *view {
-                Style::new().fg(BG).bg(ACCENT).bold()
-            } else {
-                Style::new().fg(MUTED)
-            }),
-            rect,
-        );
-        app.hits.push((rect, Action::View(*view)));
-        x += rect.width + 1;
-    }
-    let current = app.current().map_or("No current task".into(), |t| {
-        let live = matches!(
-            t.status(),
-            Status::Running | Status::Paused | Status::NeedsInput
-        );
-        if let Some(Situation::Provider(wait)) = app.current_situation {
-            return format!("Current #{} · {}", t.id, wait.label());
-        }
-        let supervisor = match app.supervisor_alive.filter(|_| live) {
-            Some(true) => " · supervisor alive",
-            Some(false) => " · runner stopped",
-            None => "",
-        };
-        let time = t
-            .attempts
-            .last()
-            .filter(|_| live)
-            .map_or(String::new(), |a| format!(" · {}", duration(a.elapsed_ms)));
-        format!(
-            "Current #{} · {}{supervisor}{time}",
-            t.id,
-            t.status().label()
-        )
-    });
-    frame.render_widget(
-        Paragraph::new(vec![
-            Line::from(vec![
-                Span::styled(
-                    format!(" {current}"),
-                    Style::new()
-                        .fg(app.current().map_or(MUTED, |t| status_color(t.status())))
-                        .bold(),
-                ),
-                Span::styled(
-                    format!(
-                        "   |   Queue {} · History {}",
-                        app.queue.len(),
-                        app.history.len()
-                    ),
-                    Style::new().fg(MUTED),
-                ),
-            ]),
-            Line::styled(queue_progress(app, status.width), Style::new().fg(ACCENT)),
-        ]),
-        status,
-    );
+    draw_header(frame, app, header, tabs);
     match app.view {
-        View::Current => current::draw(frame, app, toolbar, body),
+        View::Current => current::draw(frame, app, body),
         View::Queue | View::History => catalog::draw(frame, app, toolbar, body, menu_area),
         View::Config => {
             let mut settings = body;
@@ -172,7 +94,6 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             }
             configuration::draw(frame, app, toolbar, settings);
         }
-        View::About => draw_information(frame, app, toolbar, body),
         View::Projects => projects::draw(frame, app, toolbar, body),
     }
     actions::draw_bar(frame, app, actions);
@@ -205,6 +126,73 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     app.selection.finish_frame(frame.buffer_mut());
 }
 
+fn run_glyph(situation: Option<&Situation>, task: &Task) -> (&'static str, Color) {
+    match situation {
+        Some(Situation::Starting | Situation::Executing) => ("▶", ACCENT),
+        Some(Situation::Provider(_)) => ("◷", ACCENT),
+        Some(Situation::Paused | Situation::SupervisorMissing) => ("‖", WARN),
+        Some(Situation::Answer | Situation::Approval | Situation::Dependency) => ("!", WARN),
+        Some(Situation::Answered) => ("‖", WARN),
+        Some(Situation::Capacity) if task.status() == Status::Pending => ("!", WARN),
+        _ => match task.status() {
+            Status::Running if task.waiting_for_limit() => ("◷", ACCENT),
+            Status::Running => ("▶", ACCENT),
+            Status::Paused => ("‖", WARN),
+            Status::NeedsInput | Status::NeedsDependency | Status::NeedsApproval => ("!", WARN),
+            Status::Failed => ("✗", BAD),
+            _ => ("○", MUTED),
+        },
+    }
+}
+
+fn draw_header(frame: &mut Frame, app: &mut App, identity: Rect, navigation: Rect) {
+    let mut spans = vec![
+        Span::raw(" "),
+        Span::styled(
+            app.project_name.replace(['\r', '\n', '\t'], " "),
+            Style::new().fg(ACCENT).bold(),
+        ),
+        Span::raw(" : "),
+    ];
+    let title = match app.current() {
+        Some(task) => {
+            let (glyph, color) = run_glyph(app.current_situation.as_ref(), task);
+            spans.push(Span::styled(glyph, Style::new().fg(color).bold()));
+            spans.push(Span::raw(format!(" #{} ", task.id)));
+            task.definition().title.replace(['\r', '\n', '\t'], " ")
+        }
+        None => "No current task".into(),
+    };
+    let fixed: usize = spans.iter().skip(2).map(Span::width).sum::<usize>() + 1;
+    let available = usize::from(identity.width).saturating_sub(fixed);
+    // A long project name still leaves room for a recognizable start to the task title.
+    let name_width = available.saturating_sub(text::width(&title).min(24));
+    spans[1].content = shortened(&spans[1].content, name_width).into();
+    spans.push(Span::raw(shortened(
+        &title,
+        available.saturating_sub(spans[1].width()),
+    )));
+    frame.render_widget(Paragraph::new(Line::from(spans)), identity);
+
+    let labels = View::ALL.map(|view| format!(" {} {} ", view.digit(), view.label()));
+    let right_width = (labels[3].len() + labels[4].len()) as u16;
+    let mut x = navigation.x;
+    for (view, label) in View::ALL.into_iter().zip(labels) {
+        if view == View::Config {
+            x = navigation.right() - right_width;
+        }
+        let rect = Rect::new(x, navigation.y, label.len() as u16, 1);
+        let style = if view == app.view {
+            Style::new().fg(BG).bg(ACCENT).bold()
+        } else {
+            Style::new().fg(MUTED)
+        };
+        frame.render_widget(Paragraph::new(label).style(style), rect);
+        app.hits.push((rect, Action::View(view)));
+        x = rect.right();
+    }
+}
+
 fn content(rect: Rect) -> Rect {
     Rect::new(
         rect.x + 1,
@@ -224,99 +212,6 @@ fn stop_error(reason: &str) -> Option<&str> {
     ]
     .iter()
     .find_map(|prefix| reason.strip_prefix(prefix))
-}
-
-fn queue_progress(app: &App, width: u16) -> String {
-    if app.view == View::Current
-        && app.current_explanation.is_some()
-        && matches!(
-            app.current_situation,
-            Some(Situation::Dependency | Situation::Provider(_))
-        )
-    {
-        return String::new();
-    }
-    if let Some(Situation::Provider(wait)) = app.current_situation {
-        return shortened(&format!(" {}", wait.detail()), width as usize);
-    }
-    if let Some(session) = &app.execution_session {
-        if session.stopped_after_task.is_some() && session.state == "stopped" {
-            return shortened(&format!(" {}", session.reason), width as usize);
-        }
-        let mode = if session.mode == "queue" {
-            "Queue"
-        } else {
-            "Run one"
-        };
-        let alive = app.supervisor_alive == Some(true);
-        let state = match session.state.as_str() {
-            "running" if !alive => "supervisor absent",
-            "running" => "running",
-            "resume_requested" if !alive => "supervisor absent",
-            "resume_requested" => "continuing",
-            "waiting" => "waiting",
-            "paused" => "paused",
-            "completed" => "complete",
-            _ => "stopped",
-        };
-        let next = app.queue.get(1).map_or_else(
-            || {
-                if app.queue.is_empty() {
-                    " · no queued work".into()
-                } else {
-                    String::new()
-                }
-            },
-            |task| format!(" · Next #{}", task.id),
-        );
-        let reason = if session
-            .reason
-            .starts_with("Continuation could not be confirmed:")
-        {
-            &session.reason
-        } else if matches!(session.state.as_str(), "running" | "resume_requested") && !alive {
-            "Supervisor absent; the next refresh pauses current, then r Resume"
-        } else if session.reason.starts_with("Waiting for answer:") {
-            "Awaiting answer to current task"
-        } else if session.state == "paused"
-            && app
-                .readiness
-                .as_ref()
-                .is_some_and(|r| r.revision_adoption_blocked)
-        {
-            "s Stop to decide the draft"
-        } else {
-            stop_error(&session.reason).unwrap_or(&session.reason)
-        };
-        let phase = app
-            .queue
-            .first()
-            .filter(|t| t.status() == crate::presentation::Status::Running)
-            .map(|t| format!(" · {}", active_phase(t)))
-            .unwrap_or_default();
-        // "complete · no queued work" already says the queue is complete.
-        let reason = if session.state == "completed" && reason.starts_with("Queue complete") {
-            String::new()
-        } else {
-            format!(" · {reason}")
-        };
-        return shortened(
-            &format!(" Session: {mode} · {state}{phase}{next}{reason}"),
-            width as usize,
-        );
-    }
-    let next = app.queue.get(1).map_or_else(
-        || {
-            if app.queue.is_empty() {
-                "no queued work"
-            } else {
-                "last task"
-            }
-            .to_owned()
-        },
-        |task| format!("Next #{}: {}", task.id, task.definition().title),
-    );
-    shortened(&format!(" Queue · {next}"), width as usize)
 }
 
 /// The forward move for the current task's state.
@@ -404,21 +299,6 @@ fn panel_button(frame: &mut Frame, app: &mut App, area: Rect, label: &str, actio
     let width = text::width(label) as u16 + 2;
     let rect = Rect::new(area.right() - width - 1, area.y, width, 1);
     buttons(frame, app, rect, &[(label, action)], false);
-}
-
-fn draw_information(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
-    frame.render_widget(
-        Paragraph::new(format!(" {}", app.view.label())).style(Style::new().fg(ACCENT).bold()),
-        toolbar,
-    );
-    let text = app.backend.information(&app.screen);
-    frame.render_widget(
-        Paragraph::new(text)
-            .wrap(Wrap { trim: false })
-            .block(panel(format!(" {} ", app.view.label()))),
-        area,
-    );
-    app.selection.zone(content(area));
 }
 
 fn draw_search(frame: &mut Frame, app: &mut App, toolbar: Rect, actions: Rect) {

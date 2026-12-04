@@ -1,5 +1,5 @@
 @@ INSERT FORM · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT APPROVAL · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Existing task
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: claude/sonnet / high                             │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PASTE LIMIT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTINGS REFUSAL FROM TASK TEXT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Title                                                               │
@@ -114,28 +114,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT FORM · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task   ╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · 1 shown / 1 │Position: after #1 / before end                                             │
-[f Filter: All] [/ Se│Needs review saves a draft.                                                 │
-╭ Queue · 1 / 1 · Mod│Title                                                                       │────────────────────╮
-│› #1   Pending  Exis│▏                                                                           │                    │
-│                    │Goal                                                                        │heck and role models│
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
+ project : ○ #1 Existing task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Se╭ Insert task ───────────────────────────────────────────────────────────────╮
+╭ Queue · 1 / 1 · Mod│Position: after #1 / before end                                             │────────────────────╮
+│› #1   Pending  Exis│Needs review saves a draft.                                                 │                    │
+│                    │Title                                                                       │heck and role models│
+│                    │▏                                                                           │                    │
+│                    │Goal                                                                        │                    │
 │                    │                                                                            │a real task         │
-│                    │Acceptance criteria (one per line) · 0                                      │                    │
-│                    │                                                                            │s restart           │
 │                    │                                                                            │                    │
+│                    │                                                                            │s restart           │
+│                    │Acceptance criteria (one per line) · 0                                      │                    │
 │                    │                                                                            │none yet            │
-│                    │Kind                                                                        │                    │
-│                    │< AI >   click / Space to change                                            │                    │
-│                    │Before task ID                                                              │onfigured / none    │
-│                    │                                                                            │igured / none       │
-│                    │Approval                                                                    │configured / none   │
-│                    │< Ready >   click / Space to change                                         │nconfigured / none  │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Kind                                                                        │onfigured / none    │
+│                    │< AI >   click / Space to change                                            │igured / none       │
+│                    │Before task ID                                                              │configured / none   │
+│                    │                                                                            │nconfigured / none  │
+│                    │Approval                                                                    │                    │
+│                    │< Ready >   click / Space to change                                         │                    │
 │                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │                    │
 │                    │Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel            │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]                   │                    │
@@ -145,28 +145,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task settings ─────────────────────────────────────────────────────────────╮
- Current #1 · Pending│Default execution: claude/sonnet / high                                     │
- Queue · last task   │Blank model uses the project default. Entered effort overrides any default. │
- Queue · 1 shown / 1 │With a custom model, blank effort means none.                               │
-[f Filter: All] [/ Se│Default category: AI → code, Docs → documents, Human → none                 │
-╭ Queue · 1 / 1 · Mod│Default review lenses: none (ordinary single review)                        │────────────────────╮
-│› #1   Pending  Exis│Execution provider/model                                                    │                    │
-│                    │▏                                                                           │heck and role models│
-│                    │Execution effort (optional)                                                 │                    │
+ project : ○ #1 Existing task
+ 1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 1 shown / 1 │Default execution: claude/sonnet / high                                     │
+[f Filter: All] [/ Se│Blank model uses the project default. Entered effort overrides any default. │
+╭ Queue · 1 / 1 · Mod│With a custom model, blank effort means none.                               │────────────────────╮
+│› #1   Pending  Exis│Default category: AI → code, Docs → documents, Human → none                 │                    │
+│                    │Default review lenses: none (ordinary single review)                        │heck and role models│
+│                    │Execution provider/model                                                    │                    │
+│                    │▏                                                                           │                    │
+│                    │Execution effort (optional)                                                 │a real task         │
 │                    │                                                                            │                    │
-│                    │Work category                                                               │a real task         │
+│                    │Work category                                                               │s restart           │
 │                    │< Default >   click / Space to change                                       │                    │
-│                    │Review lens 1                                                               │s restart           │
+│                    │Review lens 1                                                               │none yet            │
 │                    │< Project default >   click / Space to change                               │                    │
-│                    │Review lens 2                                                               │none yet            │
-│                    │< - >   click / Space to change                                             │                    │
-│                    │Review lens 3                                                               │                    │
+│                    │Review lens 2                                                               │                    │
 │                    │< - >   click / Space to change                                             │onfigured / none    │
-│                    │Review lens 4                                                               │igured / none       │
+│                    │Review lens 3                                                               │igured / none       │
 │                    │< - >   click / Space to change                                             │configured / none   │
-│                    │Review lens 5                                                               │nconfigured / none  │
+│                    │Review lens 4                                                               │nconfigured / none  │
+│                    │< - >   click / Space to change                                             │                    │
+│                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Task text · Title and goal are required                                     │                    │
 │                    │Ctrl-T: task text                                                           │                    │
@@ -176,28 +176,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PASTE LIMIT · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task   ╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · 1 shown / 1 │Position: after #1 / before end                                             │
-[f Filter: All] [/ Se│Needs review saves a draft.                                                 │
-╭ Queue · 1 / 1 · Mod│Title                                                                       │────────────────────╮
-│› #1   Pending  Exis│Inserted task                                                               │                    │
-│                    │Goal ↑                                                                      │heck and role models│
+ project : ○ #1 Existing task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Se╭ Insert task ───────────────────────────────────────────────────────────────╮
+╭ Queue · 1 / 1 · Mod│Position: after #1 / before end                                             │────────────────────╮
+│› #1   Pending  Exis│Needs review saves a draft.                                                 │                    │
+│                    │Title                                                                       │heck and role models│
+│                    │Inserted task                                                               │                    │
+│                    │Goal ↑                                                                      │                    │
+│                    │界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界  │a real task         │
 │                    │界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界  │                    │
-│                    │界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界  │                    │
-│                    │界界界界界界界界▏                                                           │a real task         │
+│                    │界界界界界界界界▏                                                           │s restart           │
 │                    │Acceptance criteria (one per line) · 0                                      │                    │
-│                    │                                                                            │s restart           │
-│                    │                                                                            │                    │
 │                    │                                                                            │none yet            │
-│                    │Kind                                                                        │                    │
-│                    │< AI >   click / Space to change                                            │                    │
-│                    │Before task ID                                                              │onfigured / none    │
-│                    │                                                                            │igured / none       │
-│                    │Approval                                                                    │configured / none   │
-│                    │< Ready >   click / Space to change                                         │nconfigured / none  │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Kind                                                                        │onfigured / none    │
+│                    │< AI >   click / Space to change                                            │igured / none       │
+│                    │Before task ID                                                              │configured / none   │
+│                    │                                                                            │nconfigured / none  │
+│                    │Approval                                                                    │                    │
+│                    │< Ready >   click / Space to change                                         │                    │
 │                    │Goal: paste shortened to the 8000-character limit                           │                    │
 │                    │Ctrl-T: settings                                                            │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]       │                    │
@@ -207,28 +207,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTINGS REFUSAL FROM TASK TEXT · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · last task   │Position: after #1 / before end                                             │
- Queue · 1 shown / 1 │Needs review saves a draft.                                                 │
-[f Filter: All] [/ Se│Title                                                                       │
-╭ Queue · 1 / 1 · Mod│Inserted task                                                               │────────────────────╮
-│› #1   Pending  Exis│Goal                                                                        │                    │
-│                    │Retry goal                                                                  │heck and role models│
+ project : ○ #1 Existing task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 ╭ Insert task ───────────────────────────────────────────────────────────────╮
+[f Filter: All] [/ Se│Position: after #1 / before end                                             │
+╭ Queue · 1 / 1 · Mod│Needs review saves a draft.                                                 │────────────────────╮
+│› #1   Pending  Exis│Title                                                                       │                    │
+│                    │Inserted task                                                               │heck and role models│
+│                    │Goal                                                                        │                    │
+│                    │Retry goal                                                                  │                    │
+│                    │                                                                            │a real task         │
 │                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │Acceptance criteria (one per line) · 1                                      │a real task         │
+│                    │Acceptance criteria (one per line) · 1                                      │s restart           │
 │                    │Criterion▏                                                                  │                    │
-│                    │                                                                            │s restart           │
+│                    │                                                                            │none yet            │
 │                    │                                                                            │                    │
-│                    │Kind                                                                        │none yet            │
-│                    │< AI >   click / Space to change                                            │                    │
-│                    │Before task ID                                                              │                    │
-│                    │                                                                            │onfigured / none    │
-│                    │Approval                                                                    │igured / none       │
-│                    │< Ready >   click / Space to change                                         │configured / none   │
-│                    │Task settings · Choose a lens in Review lens 1 before adding more, or clear │nconfigured / none  │
+│                    │Kind                                                                        │                    │
+│                    │< AI >   click / Space to change                                            │onfigured / none    │
+│                    │Before task ID                                                              │igured / none       │
+│                    │                                                                            │configured / none   │
+│                    │Approval                                                                    │nconfigured / none  │
+│                    │< Ready >   click / Space to change                                         │                    │
+│                    │Task settings · Choose a lens in Review lens 1 before adding more, or clear │                    │
 │                    │the later lenses                                                            │                    │
 │                    │Ctrl-T: settings                                                            │                    │
 │                    │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]       │                    │

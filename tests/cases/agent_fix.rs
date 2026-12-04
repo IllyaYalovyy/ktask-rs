@@ -923,7 +923,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     fixture.mode("gated")?;
     let release = fixture.root().join("release-fix");
     let mut t = Terminal::open_project(DEV, fixture.root(), &fixture.project(), cols, rows)?;
-    t.screen("current task", |s| s.contains("Current #1 · Pending"))?;
+    t.screen("current task", |s| s.contains(" : ○ #1 "))?;
 
     // From an instruction, started on Current Task.
     press(&mut t, mouse, "f Fix", "f")?;
@@ -989,7 +989,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     scroll_to(&mut t, mouse, "CHANGED")?;
     let remains = scroll_to(&mut t, mouse, "WHAT REMAINS")?;
     keep(&remains, "remains", mouse);
-    close(&mut t, mouse, "Current #1")?;
+    close(&mut t, mouse, "#1 ")?;
     fs::remove_file(&release)?;
 
     // From a report: read it, then carry it out and stop the fix.
@@ -1049,7 +1049,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     shows(&mut t, mouse, "older fix", &["Agent fix #2 · Done"])?;
     press(&mut t, mouse, "[Newer]", "]")?;
     shows(&mut t, mouse, "newer fix", &["Agent fix #3 · Stopped"])?;
-    close(&mut t, mouse, "Current #1")?;
+    close(&mut t, mouse, "#1 ")?;
 
     // Read a past fix from Projects.
     press(&mut t, mouse, "0 Projects", "0")?;
@@ -1076,7 +1076,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     t.screen("closed", |s| !s.contains("[Cancel]"))?;
 
     // The fix limits are configuration of the open project.
-    press(&mut t, mouse, "4 Config", "4")?;
+    press(&mut t, mouse, "9 Config", "9")?;
     t.screen("config", |s| s.contains("╭ Config "))?;
     press(&mut t, mouse, "i Report limits", "i")?;
     shows(
@@ -1119,7 +1119,7 @@ fn demo_fixes_are_a_fixture_that_never_opens_storage_or_an_agent() -> Result {
         for mouse in [false, true] {
             let sandbox = support::sandbox()?;
             let mut t = Terminal::open_at(DEV, sandbox.path(), cols, rows)?;
-            t.screen("demo", |s| s.contains("Current #1 · Failed"))?;
+            t.screen("demo", |s| s.contains(" : ✗ #1 "))?;
             press(&mut t, mouse, "f Fix", "f")?;
             shows(
                 &mut t,
@@ -1169,7 +1169,7 @@ fn demo_fixes_are_a_fixture_that_never_opens_storage_or_an_agent() -> Result {
             )?;
             press(&mut t, mouse, "[Older]", "[")?;
             shows(&mut t, mouse, "demo older", &["Agent fix #3 · Done"])?;
-            close(&mut t, mouse, "Current #1")?;
+            close(&mut t, mouse, "#1 ")?;
             press(&mut t, mouse, "0 Projects", "0")?;
             t.screen("demo projects", |s| {
                 s.contains("The simulator has one mock workspace")

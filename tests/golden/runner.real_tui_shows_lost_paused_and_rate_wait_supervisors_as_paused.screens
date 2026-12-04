@@ -1,15 +1,12 @@
 @@ LOST paused · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #1 Lost supervisor
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                     │
 │Budget 0 of 3 used                                                                                          │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Paused; useful work and session retained           ││Goal: Create result.txt containing verified          │
@@ -27,15 +24,16 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Queue · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
@@ -60,19 +58,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││/ none                         │
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
+│                                                                           ││1 calls · uncached unknown ·   │
+│                                                                           ││cache read unknown · cache     │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused History · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  History · 0 shown / 0 total · closed tasks
 [f Filter: All] [/ Search: type to find]
 ╭ History · 0 / 0 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │No tasks here.                                                        ││Nothing selected.                   │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
@@ -98,11 +98,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Config · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- This project   Defaults for new projects   Shared instance
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -123,6 +121,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
 │  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -131,48 +131,48 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused About · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- About
-
-╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ktask RS                                                                                                    │
-│A visual workspace for supervising AI coding tasks.                                                         │
-│                                                                                                            │
-│Codex, Claude Code or OpenCode can execute, review and validate tasks.                                      │
-│                                                                                                            │
-│Production and development use separate data roots.                                                         │
-│--demo uses simulated tasks. --paths shows data locations.                                                  │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Off                                                                                        │
+│  Check before task: Off                                                                                    │
+│  Delivery: Loc╭ About ─────────────────────────────────────────────────────────────────────╮               │
+│  Storage: task│ktask RS                                                                    │               │
+│  Project check│A visual workspace for supervising AI coding tasks.                         │               │
+│  Project profi│                                                                            │               │
+│  Default revie│Codex, Claude Code or OpenCode can execute, review and validate tasks.      │               │
+│  Planning mode│                                                                            │               │
+│  Execution mod│Production and development use separate data roots.                         │               │
+│  Review model:│--demo uses simulated tasks. --paths shows data locations.                  │               │
+│  Validation mo│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│  Remediation m│                                                                            │               │
+│  Operator mode│[Copy] [Close] [Up] [Down]                                                  │               │
+│  Work categori│                                                                            │               │
+│  Review lens o╰────────────────────────────────────────────────────────────────────────────╯               │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED paused · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                             │
 │Inspect results in History, or add more work.                                                               │
+│Queue run · complete                                                                                        │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -197,12 +197,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE WAIT · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Waiting for provider reset   |   Queue 1 · History 0
-
- #1 Lost supervisor
- Codex limit · Until <date> · continues automatically
+ project : ◷ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Supervisor · Attempt 1                                                                    │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
@@ -225,22 +221,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOST waiting · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
- #1 Lost supervisor
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Supervisor missing · Resume continues the attempt                                                           │
 │Budget 0 of 3 used                                                                                          │
+│Single run · paused · The supervisor stopped unexpectedly; Resume continues this attempt                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
@@ -258,15 +255,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Queue · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
@@ -291,19 +289,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││/ none                         │
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
+│                                                                           ││1 calls · uncached unknown ·   │
+│                                                                           ││cache read unknown · cache     │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting History · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  History · 0 shown / 0 total · closed tasks
 [f Filter: All] [/ Search: type to find]
 ╭ History · 0 / 0 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
 │No tasks here.                                                        ││Nothing selected.                   │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
@@ -329,11 +329,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Config · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
- This project   Defaults for new projects   Shared instance
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -354,6 +352,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
 │  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -362,43 +362,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting About · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
- About
-
-╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ktask RS                                                                                                    │
-│A visual workspace for supervising AI coding tasks.                                                         │
-│                                                                                                            │
-│Codex, Claude Code or OpenCode can execute, review and validate tasks.                                      │
-│                                                                                                            │
-│Production and development use separate data roots.                                                         │
-│--demo uses simulated tasks. --paths shows data locations.                                                  │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Off                                                                                        │
+│  Check before task: Off                                                                                    │
+│  Delivery: Loc╭ About ─────────────────────────────────────────────────────────────────────╮               │
+│  Storage: task│ktask RS                                                                    │               │
+│  Project check│A visual workspace for supervising AI coding tasks.                         │               │
+│  Project profi│                                                                            │               │
+│  Default revie│Codex, Claude Code or OpenCode can execute, review and validate tasks.      │               │
+│  Planning mode│                                                                            │               │
+│  Execution mod│Production and development use separate data roots.                         │               │
+│  Review model:│--demo uses simulated tasks. --paths shows data locations.                  │               │
+│  Validation mo│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│  Remediation m│                                                                            │               │
+│  Operator mode│[Copy] [Close] [Up] [Down]                                                  │               │
+│  Work categori│                                                                            │               │
+│  Review lens o╰────────────────────────────────────────────────────────────────────────────╯               │
+│  Build cache: Off                                                                                          │
+│  Report and fix limits: Report 15 min · fix 30 min                                                         │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT SUPERVISOR MISSING · 110x32 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
+ project : ‖ #1 Lost supervisor
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -423,20 +421,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED waiting · 110x32 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                             │
 │Inspect results in History, or add more work.                                                               │
+│Queue run · complete                                                                                        │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

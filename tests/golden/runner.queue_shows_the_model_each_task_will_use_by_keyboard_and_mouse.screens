@@ -1,8 +1,6 @@
 @@ QUEUE MODELS · 140x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Sol everywhere
+ project : ○ #1 Mixed models
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -21,6 +19,8 @@
 │                                                                                                ││Review: codex/review / none             │
 │                                                                                                ││Validation: codex/validation / none     │
 │                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │

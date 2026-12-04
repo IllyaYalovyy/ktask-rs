@@ -1,12 +1,12 @@
 @@ TUI SEARCH done · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Charlie waiting
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 2 total · closed tasks
 Search: done▏
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Done     Alpha shipped <date> 0 <t> -                        │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -22,14 +22,14 @@ Search: done▏
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TUI SEARCH cancelled · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Charlie waiting
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 2 total · closed tasks
 Search: cancelled▏
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #2   Cancelled Bravo dropped <date> 0 <t> -                       │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

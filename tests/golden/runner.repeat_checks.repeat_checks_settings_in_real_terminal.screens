@@ -1,19 +1,19 @@
 @@ REPEAT CHECK COUNT · 120x35 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Queue · last task   │means unconfigured.                                                         │
- #1 Repeat verificati│Apply current project defaults replaces all four role settings on Save.     │
- Ready · r Run; check│Effective defaults preview:                                                 │
-╭ Workflow ──────────│Execution: codex/execution / none                                           │────────────────────╮
-│Setup · Next: Owner │Review: codex/review / none                                                 │                    │
-│○ Setup → – Baseline│Validation: codex/validation / none                                         │                    │
-│Ready · r Run; check│Remediation: codex/remediation / none                                       │                    │
-│Can run · u Readines│Save approves a new revision.                                               │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Repeat│                                                                            │ified               │
+ project : ○ #1 Repeat verification
+ 1 Current  2 Queue  ╭ Task models and limits ────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │────────────────────╮
+│Setup · Next: Owner │means unconfigured.                                                         │                    │
+│○ Setup → – Baseline│Apply current project defaults replaces all four role settings on Save.     │                    │
+│Ready · r Run; check│Effective defaults preview:                                                 │                    │
+│Can run · u Readines│Execution: codex/execution / none                                           │                    │
+│Budget 0 of 3 used  │Review: codex/review / none                                                 │                    │
+╰────────────────────│Validation: codex/validation / none                                         │────────────────────╯
+╭ Activity · #1 ─────│Remediation: codex/remediation / none                                       │─────[Enter Details]╮
+│• #1 created: Repeat│Save approves a new revision.                                               │ified               │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
 │                    │Remediation provider/model                                                  │                    │
 │                    │codex/remediation                                                           │                    │
 │                    │Remediation effort (blank = none)                                           │                    │
@@ -35,23 +35,23 @@
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROPOSED CHECK COUNT · 120x35 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #1 Repeat verification
- Pending revision 3 · needs approval · v Approve / n Reject
+ project : ! #1 Repeat verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
-│‖ Setup → – Baseline╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮                    │
-│Pending revision 3 ·│Proposed revision 3 · Repeat verification                                   │                    │
-│Run blocked (1) · u │Goal: Create result.txt containing verified                                 │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. result.txt contains verified                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 3 save│Effective ready revision 2 · Repeat verification                            │ified               │
-│• #1 revision 2 save│Goal: Create result.txt containing verified                                 │                    │
-│• #1 created: Repeat│Acceptance criteria                                                         │                    │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Pending revision 3 · needs approval · v Approve / n Reject                                                            │
+│Run blocked (1) · u Readiness                                                                                         │
+│Budget 0 of 3 used                                                                                                    │
+╰────────────────────╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity · #1 ─────│Proposed revision 3 · Repeat verification                                   │─────[Enter Details]╮
+│• #1 revision 3 save│Goal: Create result.txt containing verified                                 │ified               │
+│• #1 revision 2 save│Acceptance criteria                                                         │                    │
+│• #1 created: Repeat│1. result.txt contains verified                                             │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 2 · Repeat verification                            │                    │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance criteria                                                         │                    │
 │                    │1. result.txt contains verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
@@ -71,7 +71,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPEAT CHECK COUNT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repeat verification
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │
@@ -94,8 +94,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROPOSED CHECK COUNT · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ! #1 Repeat verification
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
 │Proposed revision 3 · Repeat verification                           │
 │Goal: Create result.txt containing verified                         │

@@ -162,38 +162,95 @@ fn resource_lines(task: &Task, width: usize) -> Vec<Line<'static>> {
         .collect()
 }
 
-pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) {
-    let Some(task) = app.current() else {
-        frame.render_widget(
-            Paragraph::new(" Current Task").style(Style::new().bold()),
-            toolbar,
-        );
-        frame.render_widget(
-            Paragraph::new(if !app.history.is_empty() {
-                "Queue complete.\nInspect results in History, or add more work."
-            } else if app.needs_initial_setup() {
-                "No current task.\nSet up this project first: u Readiness lists what is missing."
+/// The run's scope and recorded disposition, independent of the current task's phase.
+fn run_summary(app: &App) -> Option<String> {
+    let session = app.execution_session.as_ref()?;
+    if matches!(app.current_situation, Some(Situation::Provider(_))) {
+        return None;
+    }
+    if session.stopped_after_task.is_some() && session.state == "stopped" {
+        return Some(session.reason.clone());
+    }
+    let mode = if session.mode == "queue" {
+        "Queue run"
+    } else {
+        "Single run"
+    };
+    let alive = app.supervisor_alive == Some(true);
+    let (state, reason) = match session.state.as_str() {
+        "running" | "resume_requested" if !alive => (
+            "supervisor absent",
+            if session
+                .reason
+                .starts_with("Continuation could not be confirmed:")
+            {
+                session.reason.as_str()
             } else {
-                "No current task.\nAdd or import work to begin."
-            })
-            .block(panel(" Ready ")),
-            area,
-        );
+                "Supervisor absent; the next refresh pauses current, then r Resume"
+            },
+        ),
+        "running" => ("running", session.reason.as_str()),
+        "resume_requested" => ("continuing", session.reason.as_str()),
+        "waiting" if session.reason.starts_with("Waiting for answer:") => {
+            ("waiting", "Awaiting answer to current task")
+        }
+        "waiting" => ("waiting", session.reason.as_str()),
+        "paused"
+            if alive
+                && app
+                    .current()
+                    .is_some_and(|task| task.status() == Status::Paused) =>
+        {
+            ("pausing", session.reason.as_str())
+        }
+        "paused"
+            if app
+                .readiness
+                .as_ref()
+                .is_some_and(|r| r.revision_adoption_blocked) =>
+        {
+            ("paused", "s Stop to decide the draft")
+        }
+        "paused" => ("paused", session.reason.as_str()),
+        "completed" if session.reason.starts_with("Queue complete") => ("complete", ""),
+        "completed" => ("complete", session.reason.as_str()),
+        _ => ("stopped", session.reason.as_str()),
+    };
+    let reason = super::stop_error(reason).unwrap_or(reason);
+    let mut summary = format!("{mode} · {state}");
+    if !reason.is_empty() {
+        summary.push_str(" · ");
+        summary.push_str(reason);
+    }
+    Some(summary)
+}
+
+pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
+    let columns = usize::from(area.width.saturating_sub(2));
+    let run = run_summary(app)
+        .map(|summary| Line::styled(shortened(&summary, columns), Style::new().fg(ACCENT)));
+    let Some(task) = app.current() else {
+        let (first, second) = if !app.history.is_empty() {
+            (
+                "Queue complete.",
+                "Inspect results in History, or add more work.",
+            )
+        } else if app.needs_initial_setup() {
+            (
+                "No current task.",
+                "Set up this project first: u Readiness lists what is missing.",
+            )
+        } else {
+            ("No current task.", "Add or import work to begin.")
+        };
+        let mut lines = vec![Line::raw(first), Line::raw(second)];
+        lines.extend(run);
+        frame.render_widget(Paragraph::new(lines).block(panel(" Ready ")), area);
         return;
     };
-    let (situation, tone) = situation(app, task, usize::from(toolbar.width.saturating_sub(1)));
-    frame.render_widget(
-        Paragraph::new(vec![
-            Line::styled(
-                format!(" #{} {}", task.id, task.definition().title),
-                Style::new().bold(),
-            ),
-            Line::styled(format!(" {situation}"), Style::new().fg(tone)),
-        ]),
-        toolbar,
-    );
-    let columns = usize::from(area.width.saturating_sub(2));
-    let mut lines = super::workflow::lines(app, task, columns, &situation);
+    let (situation, tone) = situation(app, task, columns);
+    let mut lines = super::workflow::lines(app, task, columns, &situation, tone);
+    lines.extend(run);
     lines.extend(resource_lines(task, columns));
     let [workflow, body] = Layout::vertical([
         Constraint::Length((lines.len() as u16 + 2).min(area.height)),
@@ -535,7 +592,7 @@ fn dependency_situation(message: &DependencyMessage, columns: usize) -> String {
             if width(item) + width(&directions) <= available {
                 format!("{item}{directions}")
             } else {
-                let directions = " · Follow project setup";
+                let directions = " · See project setup";
                 format!(
                     "{}{directions}",
                     shortened(item, available.saturating_sub(width(directions)))

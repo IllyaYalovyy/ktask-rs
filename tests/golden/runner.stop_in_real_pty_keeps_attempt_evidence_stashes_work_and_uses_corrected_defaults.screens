@@ -1,15 +1,12 @@
 @@ STOP REAL WORK BEFORE PAUSE · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
- Session: Queue · running · Workflow · Review · repair round 0/10 · Next #2 · Run requested
- #1 Stop invalid effort
- Workflow · Review · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Reviewer · Attempt 1                                                                                                       │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Workflow · Review · repair round 0/10 · p Pause · s Stop                                                                                  │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Review · repair round 0/10                             ││Goal: Create result.txt containing verified                         │
@@ -35,22 +32,22 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PAUSED · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
- #1 Stop invalid effort
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Owner · Attempt 1                                                                                                          │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                                                   │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
@@ -76,33 +73,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
- #1 Stop invalid effort
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Owner · Attempt 1                                                                                                          │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                                                   │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• Paused; useful work and sess╭ Stop #1 Stop invalid effort ───────────────────────────────────────────────╮                              │
-│• Pause requested; stopping wo│The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
-│• Workflow · Review · repair r│as a git stash (git stash pop restores them).                               │                              │
-│• Workflow · Check · repair ro│The task returns to Pending; Run starts it fresh with full limits.          │                              │
-│• Workflow · Implement · repai│                                                                            │                              │
-│• Supervisor started          │Reason (optional)                                                           │                              │
-│• Current task attempt recorde│▏                                                                           │                              │
-│• #1 created: Stop invalid eff│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│• Paused; useful work and session retained                          ││Proof: result.txt contains verified                                 │
+│• Pause requested; stopping worker                                  ││                                                                    │
+│• Workflow · Review · repair round 0/10                             ││                                                                    │
+│• Workflow · Check · repair ro╭ Stop #1 Stop invalid effort ───────────────────────────────────────────────╮                              │
+│• Workflow · Implement · repai│The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
+│• Supervisor started          │as a git stash (git stash pop restores them).                               │                              │
+│• Current task attempt recorde│The task returns to Pending; Run starts it fresh with full limits.          │                              │
+│• #1 created: Stop invalid eff│                                                                            │                              │
+│                              │Reason (optional)                                                           │                              │
+│                              │▏                                                                           │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
 │                              │                                                                            │                              │
@@ -122,18 +122,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Session: Queue · stopped · Next #2 · Stopped: Correct the effort
- #1 Stop invalid effort
- Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, u… │
 │Run blocked (1) · u Readiness                                                                                                             │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · stopped · Stopped: Correct the effort                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -158,37 +155,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Session: Queue · stopped · Nex│means unconfigured.                                                         │
- #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Workflow ────────────────────│Execution: codex/execution / none                                           │───────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt │Review: codex/review / none                                                 │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Validation: codex/validation / none                                         │                              │
-│Run blocked · review model: co│Remediation: codex/remediation / none                                       │ medium, high, xhigh, max, u… │
-│Run blocked (1) · u Readiness │Save approves a new revision.                                               │                              │
-│Budget 0 of 3 used            │                                                                            │                              │
-╰──────────────────────────────│                                                                            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│                                                                            │───────────────[Enter Details]╮
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt │means unconfigured.                                                         │                              │
+│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
+│Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, u… │
+│Run blocked (1) · u Readiness │Execution: codex/execution / none                                           │                              │
+│Budget 0 of 3 used            │Review: codex/review / none                                                 │                              │
+│Queue run · stopped · Stopped:│Validation: codex/validation / none                                         │                              │
+╰──────────────────────────────│Remediation: codex/remediation / none                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│Save approves a new revision.                                               │───────────────[Enter Details]╮
 │• Back to Pending; the next Ru│                                                                            │ified                         │
 │• Stopped: Correct the effort │                                                                            │                              │
 │• Uncommitted changes saved as│                                                                            │                              │
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│                                                                            │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Review · repair r│Execution provider/model                                                    │                              │
-│• Workflow · Check · repair ro│codex/execution▏                                                            │                              │
-│• Workflow · Implement · repai│Execution effort (blank = none)                                             │                              │
-│• Supervisor started          │                                                                            │                              │
-│• Current task attempt recorde│Review provider/model                                                       │                              │
-│• #1 created: Stop invalid eff│codex/review                                                                │                              │
+│• Workflow · Review · repair r│                                                                            │                              │
+│• Workflow · Check · repair ro│                                                                            │                              │
+│• Workflow · Implement · repai│                                                                            │                              │
+│• Supervisor started          │Execution provider/model                                                    │                              │
+│• Current task attempt recorde│codex/execution▏                                                            │                              │
+│• #1 created: Stop invalid eff│Execution effort (blank = none)                                             │                              │
+│                              │                                                                            │                              │
+│                              │Review provider/model                                                       │                              │
+│                              │codex/review                                                                │                              │
 │                              │Review effort (blank = none)                                                │                              │
 │                              │hight                                                                       │                              │
 │                              │Validation provider/model                                                   │                              │
@@ -204,32 +204,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Session: Queue · stopped · Nex│means unconfigured.                                                         │
- #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Workflow ────────────────────│Execution: codex/execution / none                                           │───────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt │Review: codex/review / none                                                 │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Validation: codex/validation / none                                         │                              │
-│Run blocked · review model: co│Remediation: codex/remediation / none                                       │ medium, high, xhigh, max, u… │
-│Run blocked (1) · u Readiness │Save approves a new revision.                                               │                              │
-│Budget 0 of 3 used            │                                                                            │                              │
-╰──────────────────────────────│                                                                            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│                                                                            │───────────────[Enter Details]╮
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt │means unconfigured.                                                         │                              │
+│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
+│Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, u… │
+│Run blocked (1) · u Readiness │Execution: codex/execution / none                                           │                              │
+│Budget 0 of 3 used            │Review: codex/review / none                                                 │                              │
+│Queue run · stopped · Stopped:│Validation: codex/validation / none                                         │                              │
+╰──────────────────────────────│Remediation: codex/remediation / none                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│Save approves a new revision.                                               │───────────────[Enter Details]╮
 │• Back to Pending; the next Ru│                                                                            │ified                         │
 │• Stopped: Correct the effort │                                                                            │                              │
 │• Uncommitted changes saved as│                                                                            │                              │
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│                                                                            │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Review · repair r│Validation effort (blank = none)                                            │                              │
+│• Workflow · Review · repair r│                                                                            │                              │
 │• Workflow · Check · repair ro│                                                                            │                              │
-│• Workflow · Implement · repai│Remediation provider/model                                                  │                              │
-│• Supervisor started          │codex/remediation                                                           │                              │
-│• Current task attempt recorde│Remediation effort (blank = none)                                           │                              │
-│• #1 created: Stop invalid eff│                                                                            │                              │
+│• Workflow · Implement · repai│                                                                            │                              │
+│• Supervisor started          │Validation effort (blank = none)                                            │                              │
+│• Current task attempt recorde│                                                                            │                              │
+│• #1 created: Stop invalid eff│Remediation provider/model                                                  │                              │
+│                              │codex/remediation                                                           │                              │
+│                              │Remediation effort (blank = none)                                           │                              │
+│                              │                                                                            │                              │
 │                              │Attempt limit (blank = unlimited)                                           │                              │
 │                              │3                                                                           │                              │
 │                              │Task time limit (all attempts)                                              │                              │
@@ -245,15 +245,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP EXPLICIT RUN COMPLETE · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete                                                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -286,36 +286,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │#1 Stop invalid effort                                                      │
- Session: Queue · complete · no│Outcome: Verified AI success                                                │
- History · 1 shown / 2 total · │Delivery: Local only                                                        │
-[f Filter: All] [/ Search: Stop│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
-╭ History · 1 / 1 · Finished At│Last attempt #2: succeeded · Checks, independent review and validation      │──────────────────────────────╮
-│› #1   Done     Stop invalid e│passed after 0 repair rounds                                                │rt                            │
-│                              │Evidence: Attempt 1 / 2 · interrupted                                       │success · AI · finished <date>│
-│                              │Stopped: Correct the effort                                                 │                              │
+ project : No current task
+ 1 Current  2 Queue  3 History ╭ Task details / attempts ───────────────────────────────────────────────────╮          9 Config  0 Projects
+ History · 1 shown / 2 total · │#1 Stop invalid effort                                                      │
+[f Filter: All] [/ Search: Stop│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · Finished At│Delivery: Local only                                                        │──────────────────────────────╮
+│› #1   Done     Stop invalid e│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │rt                            │
+│                              │Last attempt #2: succeeded · Checks, independent review and validation      │success · AI · finished <date>│
+│                              │passed after 0 repair rounds                                                │                              │
+│                              │Evidence: Attempt 1 / 2 · interrupted                                       │                              │
+│                              │Stopped: Correct the effort                                                 │revised goal after Stop       │
 │                              │                                                                            │                              │
-│                              │#1 v8 · Done · ai                                                           │revised goal after Stop       │
+│                              │#1 v8 · Done · ai                                                           │ contains verified            │
 │                              │Stop invalid effort                                                         │                              │
-│                              │Actions: Copy to queue                                                      │ contains verified            │
+│                              │Actions: Copy to queue                                                      │ new tokens + 1 call(s)       │
 │                              │Current Revision 3 · Stop invalid effort                                    │                              │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ new tokens + 1 call(s)       │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
 │                              │Goal: Verify the revised goal after Stop                                    │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │execution / none              │
+│                              │execution: codex/execution / none                                           │iew / none                    │
+│                              │review: codex/review / none                                                 │/validation / none            │
+│                              │validation: codex/validation / none                                         │x/remediation / none          │
+│                              │remediation: codex/remediation / none                                       │lled · Active <t> · waited <t>│
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │d 60 · cache read 40 · cache  │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │10 (+1 call(s) unreported) ·  │
+│                              │Earlier Revision 1 · Stop invalid effort                                    │ call(s) unreported           │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t>                  │
+│                              │Goal: Create result.txt containing verified                                 │d 180 · cache read 120 · cache│
+│                              │Acceptance: 1: result.txt contains verified                                 │30 · 210 new tokens           │
 │                              │execution: codex/execution / none                                           │                              │
-│                              │review: codex/review / none                                                 │execution / none              │
-│                              │validation: codex/validation / none                                         │iew / none                    │
-│                              │remediation: codex/remediation / none                                       │/validation / none            │
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │x/remediation / none          │
-│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │lled · Active <t> · waited <t>│
-│                              │Earlier Revision 1 · Stop invalid effort                                    │d 60 · cache read 40 · cache  │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │10 (+1 call(s) unreported) ·  │
-│                              │Goal: Create result.txt containing verified                                 │ call(s) unreported           │
-│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
-│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
-│                              │review: codex/review / hight                                                │30 · 210 new tokens           │
+│                              │review: codex/review / hight                                                │                              │
 │                              │validation: codex/validation / none                                         │                              │
 │                              │remediation: codex/remediation / none                                       │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
@@ -327,18 +327,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Session: Queue · stopped · Next #2 · Stopped by owner
- #1 Stop invalid effort
- Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, ultr
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Run blocked · review model: command conflict: review effort "hight" is invalidaccepted values: minimal, low, medium, high, xhigh, max, u… │
 │Run blocked (1) · u Readiness                                                                                                             │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · stopped · Stopped by owner                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -363,37 +360,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Session: Queue · stopped · Nex│means unconfigured.                                                         │
- #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Workflow ────────────────────│Execution: codex/execution / none                                           │───────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt │Review: codex/review / none                                                 │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Validation: codex/validation / none                                         │                              │
-│Run blocked · review model: co│Remediation: codex/remediation / none                                       │ medium, high, xhigh, max, u… │
-│Run blocked (1) · u Readiness │Save approves a new revision.                                               │                              │
-│Budget 0 of 3 used            │                                                                            │                              │
-╰──────────────────────────────│                                                                            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│                                                                            │───────────────[Enter Details]╮
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt │means unconfigured.                                                         │                              │
+│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
+│Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, u… │
+│Run blocked (1) · u Readiness │Execution: codex/execution / none                                           │                              │
+│Budget 0 of 3 used            │Review: codex/review / none                                                 │                              │
+│Queue run · stopped · Stopped │Validation: codex/validation / none                                         │                              │
+╰──────────────────────────────│Remediation: codex/remediation / none                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│Save approves a new revision.                                               │───────────────[Enter Details]╮
 │• Back to Pending; the next Ru│                                                                            │ified                         │
 │• Stopped by owner            │                                                                            │                              │
 │• Uncommitted changes saved as│                                                                            │                              │
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│                                                                            │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Review · repair r│Execution provider/model                                                    │                              │
-│• Workflow · Check · repair ro│codex/execution▏                                                            │                              │
-│• Workflow · Implement · repai│Execution effort (blank = none)                                             │                              │
-│• Supervisor started          │                                                                            │                              │
-│• Current task attempt recorde│Review provider/model                                                       │                              │
-│• #1 created: Stop invalid eff│codex/review                                                                │                              │
+│• Workflow · Review · repair r│                                                                            │                              │
+│• Workflow · Check · repair ro│                                                                            │                              │
+│• Workflow · Implement · repai│                                                                            │                              │
+│• Supervisor started          │Execution provider/model                                                    │                              │
+│• Current task attempt recorde│codex/execution▏                                                            │                              │
+│• #1 created: Stop invalid eff│Execution effort (blank = none)                                             │                              │
+│                              │                                                                            │                              │
+│                              │Review provider/model                                                       │                              │
+│                              │codex/review                                                                │                              │
 │                              │Review effort (blank = none)                                                │                              │
 │                              │hight                                                                       │                              │
 │                              │Validation provider/model                                                   │                              │
@@ -409,32 +409,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Que╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Session: Queue · stopped · Nex│means unconfigured.                                                         │
- #1 Stop invalid effort        │Apply current project defaults replaces all four role settings on Save.     │
- Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, ultr
-╭ Workflow ────────────────────│Execution: codex/execution / none                                           │───────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt │Review: codex/review / none                                                 │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Validation: codex/validation / none                                         │                              │
-│Run blocked · review model: co│Remediation: codex/remediation / none                                       │ medium, high, xhigh, max, u… │
-│Run blocked (1) · u Readiness │Save approves a new revision.                                               │                              │
-│Budget 0 of 3 used            │                                                                            │                              │
-╰──────────────────────────────│                                                                            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│                                                                            │───────────────[Enter Details]╮
+ project : ○ #1 Stop invalid effort
+ 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+│Setup · Next: Owner · Attempt │means unconfigured.                                                         │                              │
+│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
+│Run blocked · review model: co│Effective defaults preview:                                                 │ medium, high, xhigh, max, u… │
+│Run blocked (1) · u Readiness │Execution: codex/execution / none                                           │                              │
+│Budget 0 of 3 used            │Review: codex/review / none                                                 │                              │
+│Queue run · stopped · Stopped │Validation: codex/validation / none                                         │                              │
+╰──────────────────────────────│Remediation: codex/remediation / none                                       │──────────────────────────────╯
+╭ Activity · #1 ───────────────│Save approves a new revision.                                               │───────────────[Enter Details]╮
 │• Back to Pending; the next Ru│                                                                            │ified                         │
 │• Stopped by owner            │                                                                            │                              │
 │• Uncommitted changes saved as│                                                                            │                              │
 │• Supervisor yielded this atte│                                                                            │                              │
 │• Paused; useful work and sess│                                                                            │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Review · repair r│Remediation provider/model                                                  │                              │
-│• Workflow · Check · repair ro│codex/remediation                                                           │                              │
-│• Workflow · Implement · repai│Remediation effort (blank = none)                                           │                              │
-│• Supervisor started          │                                                                            │                              │
-│• Current task attempt recorde│Attempt limit (blank = unlimited)                                           │                              │
-│• #1 created: Stop invalid eff│3                                                                           │                              │
+│• Workflow · Review · repair r│                                                                            │                              │
+│• Workflow · Check · repair ro│                                                                            │                              │
+│• Workflow · Implement · repai│                                                                            │                              │
+│• Supervisor started          │Remediation provider/model                                                  │                              │
+│• Current task attempt recorde│codex/remediation                                                           │                              │
+│• #1 created: Stop invalid eff│Remediation effort (blank = none)                                           │                              │
+│                              │                                                                            │                              │
+│                              │Attempt limit (blank = unlimited)                                           │                              │
+│                              │3                                                                           │                              │
 │                              │Task time limit (all attempts)                                              │                              │
 │                              │< Off >   click / Space to change                                           │                              │
 │                              │Stage time limit (one agent turn)                                           │                              │
@@ -450,36 +450,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │#1 Stop invalid effort                                                      │
- Session: Queue · complete · no│Outcome: Verified AI success                                                │
- History · 1 shown / 2 total · │Delivery: Local only                                                        │
-[f Filter: All] [/ Search: Stop│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
-╭ History · 1 / 1 · Finished At│Last attempt #2: succeeded · Checks, independent review and validation      │──────────────────────────────╮
-│› #1   Done     Stop invalid e│passed after 0 repair rounds                                                │rt                            │
-│                              │Evidence: Attempt 1 / 2 · interrupted                                       │success · AI · finished <date>│
-│                              │Stopped by owner                                                            │                              │
+ project : No current task
+ 1 Current  2 Queue  3 History ╭ Task details / attempts ───────────────────────────────────────────────────╮          9 Config  0 Projects
+ History · 1 shown / 2 total · │#1 Stop invalid effort                                                      │
+[f Filter: All] [/ Search: Stop│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · Finished At│Delivery: Local only                                                        │──────────────────────────────╮
+│› #1   Done     Stop invalid e│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │rt                            │
+│                              │Last attempt #2: succeeded · Checks, independent review and validation      │success · AI · finished <date>│
+│                              │passed after 0 repair rounds                                                │                              │
+│                              │Evidence: Attempt 1 / 2 · interrupted                                       │                              │
+│                              │Stopped by owner                                                            │revised goal after Stop       │
 │                              │                                                                            │                              │
-│                              │#1 v8 · Done · ai                                                           │revised goal after Stop       │
+│                              │#1 v8 · Done · ai                                                           │ contains verified            │
 │                              │Stop invalid effort                                                         │                              │
-│                              │Actions: Copy to queue                                                      │ contains verified            │
+│                              │Actions: Copy to queue                                                      │ new tokens + 1 call(s)       │
 │                              │Current Revision 3 · Stop invalid effort                                    │                              │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ new tokens + 1 call(s)       │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
 │                              │Goal: Verify the revised goal after Stop                                    │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │execution / none              │
+│                              │execution: codex/execution / none                                           │iew / none                    │
+│                              │review: codex/review / none                                                 │/validation / none            │
+│                              │validation: codex/validation / none                                         │x/remediation / none          │
+│                              │remediation: codex/remediation / none                                       │lled · Active <t> · waited <t>│
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │d 60 · cache read 40 · cache  │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │10 (+1 call(s) unreported) ·  │
+│                              │Earlier Revision 1 · Stop invalid effort                                    │ call(s) unreported           │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t>                  │
+│                              │Goal: Create result.txt containing verified                                 │d 180 · cache read 120 · cache│
+│                              │Acceptance: 1: result.txt contains verified                                 │30 · 210 new tokens           │
 │                              │execution: codex/execution / none                                           │                              │
-│                              │review: codex/review / none                                                 │execution / none              │
-│                              │validation: codex/validation / none                                         │iew / none                    │
-│                              │remediation: codex/remediation / none                                       │/validation / none            │
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │x/remediation / none          │
-│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │lled · Active <t> · waited <t>│
-│                              │Earlier Revision 1 · Stop invalid effort                                    │d 60 · cache read 40 · cache  │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │10 (+1 call(s) unreported) ·  │
-│                              │Goal: Create result.txt containing verified                                 │ call(s) unreported           │
-│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
-│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
-│                              │review: codex/review / hight                                                │30 · 210 new tokens           │
+│                              │review: codex/review / hight                                                │                              │
 │                              │validation: codex/validation / none                                         │                              │
 │                              │remediation: codex/remediation / none                                       │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │

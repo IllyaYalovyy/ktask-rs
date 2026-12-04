@@ -1,13 +1,13 @@
 @@ No current task · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -70,11 +70,9 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -133,6 +131,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -141,40 +141,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│▏                                                                           │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│                                                                            │          │
-│  Work cat│execution provider/model                                                    │          │
+│  Agent network: Off                                                                              │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│▏                                                                           │          │
+│  Work cat│planning effort (optional)                                                  │          │
 │  Review l│                                                                            │          │
-│  Build ca│execution effort (optional)                                                 │          │
+│  Build ca│execution provider/model                                                    │          │
 │  Report a│                                                                            │          │
-│  scratch_│review provider/model                                                       │          │
+│  scratch_│execution effort (optional)                                                 │          │
 │  scratch_│                                                                            │          │
-│  artifact│review effort (optional)                                                    │          │
+│  artifact│review provider/model                                                       │          │
 │  artifact│                                                                            │          │
-│  artifact│validation provider/model                                                   │          │
+│  artifact│review effort (optional)                                                    │          │
 │  output_b│                                                                            │          │
-│  output_r│validation effort (optional)                                                │          │
+│  output_r│validation provider/model                                                   │          │
 │  runner_l│                                                                            │          │
+│          │validation effort (optional)                                                │          │
+│          │                                                                            │          │
 │          │remediation provider/model                                                  │          │
 │          │                                                                            │          │
 │          │remediation effort (optional)                                               │          │
@@ -212,40 +212,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS FORM · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus                                                                 │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: Off                                                                              │
+│  Check before task: On                                                                           │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus                                                                 │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│high                                                                        │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -283,11 +283,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Apply user defaults to this project? · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -305,18 +303,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
 │  Operator model: claude/opus / high [user defaults]                                              │
-│  Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│  Review l│Defaults saved for new projects. This project keeps its settings unless you │          │
-│  Build ca│apply them.                                                                 │          │
-│  Report a│Applying keeps check commands, remote and base branch, and changes no       │          │
-│  scratch_│existing task or attempt.                                                   │          │
-│  scratch_│                                                                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build ca╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  Report a│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  scratch_│apply them.                                                                 │          │
+│  scratch_│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  artifact│existing task or attempt.                                                   │          │
+│  artifact│                                                                            │          │
 │  artifact│profile: none (unchanged)                                                   │          │
-│  artifact│planning model: claude/opus / high (unchanged)                              │          │
-│  artifact│execution model: claude/opus / high (unchanged)                             │          │
-│  output_b│review model: claude/opus / high (unchanged)                                │          │
-│  output_r│validation model: claude/opus / high (unchanged)                            │          │
-│  runner_l│remediation model: claude/opus / high (unchanged)                           │          │
+│  output_b│planning model: claude/opus / high (unchanged)                              │          │
+│  output_r│execution model: claude/opus / high (unchanged)                             │          │
+│  runner_l│review model: claude/opus / high (unchanged)                                │          │
+│          │validation model: claude/opus / high (unchanged)                            │          │
+│          │remediation model: claude/opus / high (unchanged)                           │          │
 │          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
@@ -354,11 +354,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USER DEFAULTS PREVIEW · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -376,18 +374,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
 │  Operator model: claude/opus / high [user defaults]                                              │
-│  Work cat╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│  Review l│Defaults saved for new projects. This project keeps its settings unless you │          │
-│  Build ca│apply them.                                                                 │          │
-│  Report a│Applying keeps check commands, remote and base branch, and changes no       │          │
-│  scratch_│existing task or attempt.                                                   │          │
-│  scratch_│                                                                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Build ca╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  Report a│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  scratch_│apply them.                                                                 │          │
+│  scratch_│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  artifact│existing task or attempt.                                                   │          │
+│  artifact│                                                                            │          │
 │  artifact│profile: none (unchanged)                                                   │          │
-│  artifact│planning model: claude/opus / high (unchanged)                              │          │
-│  artifact│execution model: claude/opus / high (unchanged)                             │          │
-│  output_b│review model: claude/opus / high (unchanged)                                │          │
-│  output_r│validation model: claude/opus / high (unchanged)                            │          │
-│  runner_l│remediation model: claude/opus / high (unchanged)                           │          │
+│  output_b│planning model: claude/opus / high (unchanged)                              │          │
+│  output_r│execution model: claude/opus / high (unchanged)                             │          │
+│  runner_l│review model: claude/opus / high (unchanged)                                │          │
+│          │validation model: claude/opus / high (unchanged)                            │          │
+│          │remediation model: claude/opus / high (unchanged)                           │          │
 │          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
@@ -425,11 +425,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults applied to this project · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -459,6 +457,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -496,11 +496,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Planner approval: Review required · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -530,6 +528,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -567,40 +567,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ User defaults for new projects #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Review required                                                               │
-│  Agent ne╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Check be│Model changes also affect existing projects that inherit those models.      │          │
-│  Delivery│Other settings are copied at project registration. Existing task revisions  │          │
-│  Storage:│and attempts keep their pinned values.                                      │          │
-│  Project │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Project │over these models. Never inherited: the check command, directories, remote  │          │
-│  Default │and base branch.                                                            │          │
-│  Planning│Choose "Preview applying to this project" to see this project's values      │          │
-│  Executio│beside these before anything changes.                                       │          │
-│  Review m│planning provider/model                                                     │          │
-│  Validati│claude/opus▏                                                                │          │
-│  Remediat│planning effort (optional)                                                  │          │
-│  Operator│high                                                                        │          │
-│  Work cat│execution provider/model                                                    │          │
-│  Review l│claude/opus                                                                 │          │
-│  Build ca│execution effort (optional)                                                 │          │
-│  Report a│high                                                                        │          │
-│  scratch_│review provider/model                                                       │          │
-│  scratch_│claude/opus                                                                 │          │
+│  Agent network: On                                                                               │
+│  Check before task: Off                                                                          │
+│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
+│  Project │Other settings are copied at project registration. Existing task revisions  │          │
+│  Project │and attempts keep their pinned values.                                      │          │
+│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
+│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
+│  Executio│and base branch.                                                            │          │
+│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
+│  Validati│beside these before anything changes.                                       │          │
+│  Remediat│planning provider/model                                                     │          │
+│  Operator│claude/opus▏                                                                │          │
+│  Work cat│planning effort (optional)                                                  │          │
+│  Review l│high                                                                        │          │
+│  Build ca│execution provider/model                                                    │          │
+│  Report a│claude/opus                                                                 │          │
+│  scratch_│execution effort (optional)                                                 │          │
+│  scratch_│high                                                                        │          │
+│  artifact│review provider/model                                                       │          │
+│  artifact│claude/opus                                                                 │          │
 │  artifact│review effort (optional)                                                    │          │
-│  artifact│high                                                                        │          │
-│  artifact│validation provider/model                                                   │          │
-│  output_b│claude/opus                                                                 │          │
-│  output_r│validation effort (optional)                                                │          │
-│  runner_l│high                                                                        │          │
+│  output_b│high                                                                        │          │
+│  output_r│validation provider/model                                                   │          │
+│  runner_l│claude/opus                                                                 │          │
+│          │validation effort (optional)                                                │          │
+│          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
@@ -638,11 +638,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -667,11 +665,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
-│  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
-│  output_b│No checks configured.                                                       │          │
-│  output_r│                                                                            │          │
-│  runner_l│                                                                            │          │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_b╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│  output_r│Select a check, then Apply to edit or enable/disable.                       │          │
+│  runner_l│No checks configured.                                                       │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
 │          │Check to open                                                               │          │
 │          │< Add new check >   click / Space to change                                 │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -709,11 +709,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -733,16 +731,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  Report a│Leave the timeout blank to use the selected class default.                  │          │
-│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  scratch_│Name                                                                        │          │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
-│  artifact│Command                                                                     │          │
-│  artifact│                                                                            │          │
-│  output_b│Working directory (relative)                                                │          │
-│  output_r│.                                                                           │          │
-│  runner_l│Timeout (ms)                                                                │          │
+│  output_b│Command                                                                     │          │
+│  output_r│                                                                            │          │
+│  runner_l│Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
@@ -780,11 +780,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST CHECK FORM · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -804,16 +802,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  Report a│Leave the timeout blank to use the selected class default.                  │          │
-│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  scratch_│Name                                                                        │          │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
-│  artifact│Command                                                                     │          │
-│  artifact│                                                                            │          │
-│  output_b│Working directory (relative)                                                │          │
-│  output_r│.                                                                           │          │
-│  runner_l│Timeout (ms)                                                                │          │
+│  output_b│Command                                                                     │          │
+│  output_r│                                                                            │          │
+│  runner_l│Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
@@ -851,11 +851,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults applied to this project
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -914,6 +912,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -922,11 +922,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -951,11 +949,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
-│  artifact╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│  artifact│Select a check, then Apply to edit or enable/disable.                       │          │
-│  output_b│check [enabled]: true                                                       │          │
-│  output_r│                                                                            │          │
-│  runner_l│                                                                            │          │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
+│  artifact_attempt_files: 4096 files [built-in]                                                   │
+│  output_b╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│  output_r│Select a check, then Apply to edit or enable/disable.                       │          │
+│  runner_l│check [enabled]: true                                                       │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
 │          │Check to open                                                               │          │
 │          │< Add new check >   click / Space to change                                 │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -993,11 +993,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1017,16 +1015,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  Report a│Leave the timeout blank to use the selected class default.                  │          │
-│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  scratch_│Name                                                                        │          │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
 │  artifact│▏                                                                           │          │
-│  artifact│Command                                                                     │          │
-│  artifact│                                                                            │          │
-│  output_b│Working directory (relative)                                                │          │
-│  output_r│.                                                                           │          │
-│  runner_l│Timeout (ms)                                                                │          │
+│  output_b│Command                                                                     │          │
+│  output_r│                                                                            │          │
+│  runner_l│Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
@@ -1064,11 +1064,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 100x70 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -1088,16 +1086,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
-│  Build ca╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  Report a│Leave the timeout blank to use the selected class default.                  │          │
-│  scratch_│Checks cannot change during running, paused or waiting attempts.            │          │
-│  scratch_│Name                                                                        │          │
+│  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
+│  artifact│Name                                                                        │          │
 │  artifact│version-bump                                                                │          │
-│  artifact│Command                                                                     │          │
-│  artifact│true                                                                        │          │
-│  output_b│Working directory (relative)                                                │          │
-│  output_r│.                                                                           │          │
-│  runner_l│Timeout (ms)                                                                │          │
+│  output_b│Command                                                                     │          │
+│  output_r│true                                                                        │          │
+│  runner_l│Working directory (relative)                                                │          │
+│          │.                                                                           │          │
+│          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
 │          │State                                                                       │          │
 │          │< Enabled >   click / Space to change                                       │          │
@@ -1135,13 +1135,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUICK CHECK PRESET · 80x24 · keyboard+mouse
- run-000000
+ run-000000 : No current task
  ╭ Edit project check ────────────────────────────────────────────────────────╮
- │Leave the timeout blank to use the selected class default.                  │
- │Checks cannot change during running, paused or waiting attempts.            │
- │Name                                                                        │
-←│version-bump                                                                │]
-╭│Command                                                                     │╮
+ │Leave the timeout blank to use the selected class default.                  │]
+←│Checks cannot change during running, paused or waiting attempts.            │]
+╭│Name                                                                        │╮
+││version-bump                                                                ││
+││Command                                                                     ││
 ││true                                                                        ││
 ││Working directory (relative)                                                ││
 ││.                                                                           ││
@@ -1160,11 +1160,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 P╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 80x24 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -1177,6 +1175,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
 │  Planning model: claude/opus / high [user defaults]                          │
+│  Execution model: claude/opus / high [user defaults]                         │
+│  Review model: claude/opus / high [user defaults]                            │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │

@@ -1,20 +1,20 @@
 @@ EXPLICIT MODEL READINESS review · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Honor explicit role models
- Ready · r Run; checks and repair run automatically
-╭ Workflow ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
-│Setup · Next: Owner · No attem│Can run · 0 blocker(s)                                                      │                              │
-│○ Setup → – Baseline → ○ Imple│                                                                            │                              │
-│Ready · r Run; checks and repa│OK · Execution state                                                        │                              │
-│Can run · u Readiness         │OK · Project checks                                                         │                              │
-│Budget 0 of 3 used            │OK · Approval                                                               │                              │
-╰──────────────────────────────│OK · Task                                                                   │──────────────────────────────╯
-╭ Activity · #1 ───────────────│OK · execution model                                                        │───────────────[Enter Details]╮
-│• #1 revision 2 saved         │OK · review model                                                           │ified                         │
-│• #1 created: Honor explicit r│OK · validation model                                                       │                              │
+ project : ○ #1 Honor explicit role models
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness         ╭ Execution readiness ───────────────────────────────────────────────────────╮                              │
+│Budget 0 of 3 used            │Can run · 0 blocker(s)                                                      │                              │
+╰──────────────────────────────│                                                                            │──────────────────────────────╯
+╭ Activity · #1 ───────────────│OK · Execution state                                                        │───────────────[Enter Details]╮
+│• #1 revision 2 saved         │OK · Project checks                                                         │ified                         │
+│• #1 created: Honor explicit r│OK · Approval                                                               │                              │
+│                              │OK · Task                                                                   │                              │
+│                              │OK · execution model                                                        │                              │
+│                              │OK · review model                                                           │                              │
+│                              │OK · validation model                                                       │                              │
 │                              │OK · remediation model                                                      │                              │
 │                              │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                              │
 │                              │OK · Codex CLI                                                              │                              │
@@ -40,15 +40,15 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT MODEL COMPLETE review · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete                                                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -81,22 +81,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT MODEL READINESS remediation · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Honor explicit role models
- Ready · r Run; checks and repair run automatically
-╭ Workflow ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
-│Setup · Next: Owner · No attem│Can run · 0 blocker(s)                                                      │                              │
-│○ Setup → – Baseline → ○ Imple│                                                                            │                              │
-│Ready · r Run; checks and repa│OK · Execution state                                                        │                              │
-│Can run · u Readiness         │OK · Project checks                                                         │                              │
-│Budget 0 of 3 used            │OK · Approval                                                               │                              │
-╰──────────────────────────────│OK · Task                                                                   │──────────────────────────────╯
-╭ Activity · #1 ───────────────│OK · execution model                                                        │───────────────[Enter Details]╮
-│• #1 revision 2 saved         │OK · review model                                                           │ified                         │
-│• #1 created: Honor explicit r│OK · validation model                                                       │                              │
+ project : ○ #1 Honor explicit role models
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness         ╭ Execution readiness ───────────────────────────────────────────────────────╮                              │
+│Budget 0 of 3 used            │Can run · 0 blocker(s)                                                      │                              │
+╰──────────────────────────────│                                                                            │──────────────────────────────╯
+╭ Activity · #1 ───────────────│OK · Execution state                                                        │───────────────[Enter Details]╮
+│• #1 revision 2 saved         │OK · Project checks                                                         │ified                         │
+│• #1 created: Honor explicit r│OK · Approval                                                               │                              │
+│                              │OK · Task                                                                   │                              │
+│                              │OK · execution model                                                        │                              │
+│                              │OK · review model                                                           │                              │
+│                              │OK · validation model                                                       │                              │
 │                              │OK · remediation model                                                      │                              │
 │                              │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                              │
 │                              │OK · Codex CLI                                                              │                              │
@@ -122,15 +122,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT MODEL COMPLETE remediation · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete                                                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -163,22 +163,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT MODEL READINESS validation · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Honor explicit role models
- Ready · r Run; checks and repair run automatically
-╭ Workflow ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮──────────────────────────────╮
-│Setup · Next: Owner · No attem│Can run · 0 blocker(s)                                                      │                              │
-│○ Setup → – Baseline → ○ Imple│                                                                            │                              │
-│Ready · r Run; checks and repa│OK · Execution state                                                        │                              │
-│Can run · u Readiness         │OK · Project checks                                                         │                              │
-│Budget 0 of 3 used            │OK · Approval                                                               │                              │
-╰──────────────────────────────│OK · Task                                                                   │──────────────────────────────╯
-╭ Activity · #1 ───────────────│OK · execution model                                                        │───────────────[Enter Details]╮
-│• #1 revision 2 saved         │OK · review model                                                           │ified                         │
-│• #1 created: Honor explicit r│OK · validation model                                                       │                              │
+ project : ○ #1 Honor explicit role models
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness         ╭ Execution readiness ───────────────────────────────────────────────────────╮                              │
+│Budget 0 of 3 used            │Can run · 0 blocker(s)                                                      │                              │
+╰──────────────────────────────│                                                                            │──────────────────────────────╯
+╭ Activity · #1 ───────────────│OK · Execution state                                                        │───────────────[Enter Details]╮
+│• #1 revision 2 saved         │OK · Project checks                                                         │ified                         │
+│• #1 created: Honor explicit r│OK · Approval                                                               │                              │
+│                              │OK · Task                                                                   │                              │
+│                              │OK · execution model                                                        │                              │
+│                              │OK · review model                                                           │                              │
+│                              │OK · validation model                                                       │                              │
 │                              │OK · remediation model                                                      │                              │
 │                              │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                              │
 │                              │OK · Codex CLI                                                              │                              │
@@ -204,15 +204,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT MODEL COMPLETE validation · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete                                                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

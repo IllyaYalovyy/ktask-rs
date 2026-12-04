@@ -1,13 +1,13 @@
 @@ AUTOMATIC REPAIR COMPLETE · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -36,17 +36,15 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP BANNER · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Session: Queue · waiting · Task #1 stopped (agent): Active time limit reached (configured task-wide limit); work and e…
- #1 Too little time
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Too little time
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                                                   │
 │✓ Setup <t> → – Baseline → ✗ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit          │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 1 of 3 used                                                                                                    │
+│Queue run · waiting · Task #1 stopped (agent): Active time limit reached (configured task-wide limit); work and evide…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit  ┃
@@ -61,6 +59,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                           ││                                                          │
 │• #1 revision 2 saved                                     ││                                                          │
 │• #1 created: Too little time                             ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

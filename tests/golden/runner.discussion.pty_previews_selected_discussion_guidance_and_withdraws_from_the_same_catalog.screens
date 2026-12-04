@@ -1,19 +1,19 @@
 @@ knowledge catalog · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Project knowledge ─────────────────────────────────────────────────────────╮h         │
-│Ready · r │No entries in this project.                                                 │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│Action                                                                      │          │
-╰──────────│< Edit entry >   click / Space to change                                    │──────────╯
-╭ Activity │Entry ID or source message #                                                │r Details]╮
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Project knowledge ─────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │No entries in this project.                                                 │r Details]╮
 │• #1 creat│                                                                            │ified     │
+│          │Action                                                                      │          │
+│          │< Edit entry >   click / Space to change                                    │          │
+│          │Entry ID or source message #                                                │          │
+│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
@@ -28,21 +28,21 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ draft selected message · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan th╭ Draft reusable knowledge ──────────────────────────────────────────────────╮
- Ready · r │Choose the wording supported by the selected message.                       │
-╭ Workflow │Topic key                                                                   │──────────╮
-│Setup · Ne│▏                                                                           │          │
-│○ Setup → │Title                                                                       │h         │
-│Ready · r │Code review guidance                                                        │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│Guidance                                                                    │──────────╯
-╭ Activity │Cover retry in review. Private customer detail.                             │r Details]╮
-│• #1 creat│                                                                            │ified     │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → ╭ Draft reusable knowledge ──────────────────────────────────────────────────╮h         │
+│Ready · r │Choose the wording supported by the selected message.                       │          │
+│Can run · │Topic key                                                                   │          │
+│Budget 0 o│▏                                                                           │          │
+╰──────────│Title                                                                       │──────────╯
+╭ Activity │Code review guidance                                                        │r Details]╮
+│• #1 creat│Applicability                                                               │ified     │
+│          │                                                                            │          │
+│          │Guidance                                                                    │          │
+│          │Cover retry in review. Private customer detail.                             │          │
+│          │                                                                            │          │
 │          │                                                                            │          │
 │          │Why reusable                                                                │          │
 │          │                                                                            │          │
@@ -57,21 +57,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ scope defaults to this project · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Edit guidance ─────────────────────────────────────────────────────────────╮
- Current #1│Code review guidance                                                        │
- Queue · la│Scope choices · This project or All my projects on this instance            │
- #1 Plan th│Scope                                                                       │
- Ready · r │< This project >   click / Space to change                                  │
-╭ Workflow │Guidance                                                                    │──────────╮
-│Setup · Ne│Cover retry in review. Private customer detail.                             │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│Recovery code                                                               │          │
-╰──────────│Decision reason                                                             │──────────╯
+ project : ○ #1 Plan the result
+ 1 Current ╭ Edit guidance ─────────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Code review guidance                                                        │──────────╮
+│Setup · Ne│Scope choices · This project or All my projects on this instance            │          │
+│○ Setup → │Scope                                                                       │h         │
+│Ready · r │< This project >   click / Space to change                                  │          │
+│Can run · │Guidance                                                                    │          │
+│Budget 0 o│Cover retry in review. Private customer detail.                             │          │
+╰──────────│                                                                            │──────────╯
 ╭ Activity │                                                                            │r Details]╮
-│• #1 creat│Agent role                                                                  │ified     │
+│• #1 creat│Applicability                                                               │ified     │
+│          │Recovery code                                                               │          │
+│          │Decision reason                                                             │          │
+│          │                                                                            │          │
+│          │Agent role                                                                  │          │
 │          │< any >   click / Space to change                                           │          │
 │          │Work category (optional)                                                    │          │
 │          │                                                                            │          │
@@ -86,21 +86,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ exact publication preview · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Knowledge preview ─────────────────────────────────────────────────────────╮
- Current #1│All my projects on this instance · Code review guidance                     │
- Queue · la│Topic retry-review · decision                                               │
- #1 Plan th│Scope                                                                       │
- Ready · r │< All my projects on this instance >   click / Space to change              │
-╭ Workflow │Guidance                                                                    │──────────╮
-│Setup · Ne│Review recovery after interruption.                                         │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│Recovery code                                                               │          │
-╰──────────│Decision reason                                                             │──────────╯
-╭ Activity │The retry rule applies to recovery code▏                                    │r Details]╮
-│• #1 creat│Agent role                                                                  │ified     │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Knowledge preview ─────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │All my projects on this instance · Code review guidance                     │──────────╮
+│Setup · Ne│Topic retry-review · decision                                               │          │
+│○ Setup → │Scope                                                                       │h         │
+│Ready · r │< All my projects on this instance >   click / Space to change              │          │
+│Can run · │Guidance                                                                    │          │
+│Budget 0 o│Review recovery after interruption.                                         │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│Applicability                                                               │ified     │
+│          │Recovery code                                                               │          │
+│          │Decision reason                                                             │          │
+│          │The retry rule applies to recovery code▏                                    │          │
+│          │Agent role                                                                  │          │
 │          │< any >   click / Space to change                                           │          │
 │          │Work category (optional)                                                    │          │
 │          │                                                                            │          │
@@ -115,21 +115,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ shared entry saved · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1│Knowledge saved                                                             │
- Queue · la│                                                                            │
- #1 Plan th│Code review guidance · active · sharing active                              │
- Ready · r │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │
-╭ Workflow │Other rule 19 · proposed · This project                                     │──────────╮
-│Setup · Ne│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│○ Setup → │Other rule 18 · proposed · This project                                     │h         │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Project knowledge ─────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Knowledge saved                                                             │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │Code review guidance · active · sharing active                              │h         │
 │Ready · r │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│Can run · │Other rule 17 · proposed · This project                                     │          │
+│Can run · │Other rule 19 · proposed · This project                                     │          │
 │Budget 0 o│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-╰──────────│Other rule 16 · proposed · This project                                     │──────────╯
+╰──────────│Other rule 18 · proposed · This project                                     │──────────╯
 ╭ Activity │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │r Details]╮
-│• #1 creat│Other rule 15 · proposed · This project                                     │ified     │
+│• #1 creat│Other rule 17 · proposed · This project                                     │ified     │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 16 · proposed · This project                                     │          │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 15 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 14 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
@@ -144,21 +144,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ edit actively shared entry · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Edit guidance ─────────────────────────────────────────────────────────────╮
- Current #1│Publication · active                                                        │
- Queue · la│Code review guidance                                                        │
- #1 Plan th│Scope                                                                       │
- Ready · r │< All my projects on this instance >   click / Space to change              │
-╭ Workflow │Guidance                                                                    │──────────╮
-│Setup · Ne│Review recovery after interruption.                                         │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│Recovery code                                                               │          │
-╰──────────│Decision reason                                                             │──────────╯
+ project : ○ #1 Plan the result
+ 1 Current ╭ Edit guidance ─────────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Publication · active                                                        │──────────╮
+│Setup · Ne│Code review guidance                                                        │          │
+│○ Setup → │Scope                                                                       │h         │
+│Ready · r │< All my projects on this instance >   click / Space to change              │          │
+│Can run · │Guidance                                                                    │          │
+│Budget 0 o│Review recovery after interruption.                                         │          │
+╰──────────│                                                                            │──────────╯
 ╭ Activity │                                                                            │r Details]╮
-│• #1 creat│Agent role                                                                  │ified     │
+│• #1 creat│Applicability                                                               │ified     │
+│          │Recovery code                                                               │          │
+│          │Decision reason                                                             │          │
+│          │                                                                            │          │
+│          │Agent role                                                                  │          │
 │          │< any >   click / Space to change                                           │          │
 │          │Work category (optional)                                                    │          │
 │          │                                                                            │          │
@@ -173,21 +173,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ catalog shows truncation and conflicted publication · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1│Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │
- Queue · la│                                                                            │
- #1 Plan th│Latest rule · proposed · This project                                       │
- Ready · r │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │
-╭ Workflow │Code review guidance · active · sharing conflicted                          │──────────╮
-│Setup · Ne│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│○ Setup → │Other rule 19 · proposed · This project                                     │h         │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Project knowledge ─────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │Latest rule · proposed · This project                                       │h         │
 │Ready · r │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│Can run · │Other rule 18 · proposed · This project                                     │          │
+│Can run · │Code review guidance · active · sharing conflicted                          │          │
 │Budget 0 o│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-╰──────────│Other rule 17 · proposed · This project                                     │──────────╯
+╰──────────│Other rule 19 · proposed · This project                                     │──────────╯
 ╭ Activity │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │r Details]╮
-│• #1 creat│Other rule 16 · proposed · This project                                     │ified     │
+│• #1 creat│Other rule 18 · proposed · This project                                     │ified     │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 17 · proposed · This project                                     │          │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 16 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 15 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
@@ -202,21 +202,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ edit conflicted publication · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Edit guidance ─────────────────────────────────────────────────────────────╮
- Current #1│Publication · conflicted                                                    │
- Queue · la│Code review guidance                                                        │
- #1 Plan th│Scope                                                                       │
- Ready · r │< This project >   click / Space to change                                  │
-╭ Workflow │Guidance                                                                    │──────────╮
-│Setup · Ne│Review recovery after interruption.                                         │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│Recovery code                                                               │          │
-╰──────────│Decision reason                                                             │──────────╯
+ project : ○ #1 Plan the result
+ 1 Current ╭ Edit guidance ─────────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Publication · conflicted                                                    │──────────╮
+│Setup · Ne│Code review guidance                                                        │          │
+│○ Setup → │Scope                                                                       │h         │
+│Ready · r │< This project >   click / Space to change                                  │          │
+│Can run · │Guidance                                                                    │          │
+│Budget 0 o│Review recovery after interruption.                                         │          │
+╰──────────│                                                                            │──────────╯
 ╭ Activity │                                                                            │r Details]╮
-│• #1 creat│Agent role                                                                  │ified     │
+│• #1 creat│Applicability                                                               │ified     │
+│          │Recovery code                                                               │          │
+│          │Decision reason                                                             │          │
+│          │                                                                            │          │
+│          │Agent role                                                                  │          │
 │          │< any >   click / Space to change                                           │          │
 │          │Work category (optional)                                                    │          │
 │          │                                                                            │          │
@@ -231,21 +231,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ project-only preview · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Knowledge preview ─────────────────────────────────────────────────────────╮
- Current #1│This project · Saving will withdraw the conflicted publication.             │
- Queue · la│Topic retry-review · decision                                               │
- #1 Plan th│Scope                                                                       │
- Ready · r │< This project >   click / Space to change                                  │
-╭ Workflow │Guidance                                                                    │──────────╮
-│Setup · Ne│Review recovery after interruption.                                         │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │                                                                            │          │
-│Can run · │Applicability                                                               │          │
-│Budget 0 o│Recovery code                                                               │          │
-╰──────────│Decision reason                                                             │──────────╯
-╭ Activity │Keep this rule local▏                                                       │r Details]╮
-│• #1 creat│Agent role                                                                  │ified     │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Knowledge preview ─────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │This project · Saving will withdraw the conflicted publication.             │──────────╮
+│Setup · Ne│Topic retry-review · decision                                               │          │
+│○ Setup → │Scope                                                                       │h         │
+│Ready · r │< This project >   click / Space to change                                  │          │
+│Can run · │Guidance                                                                    │          │
+│Budget 0 o│Review recovery after interruption.                                         │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│Applicability                                                               │ified     │
+│          │Recovery code                                                               │          │
+│          │Decision reason                                                             │          │
+│          │Keep this rule local▏                                                       │          │
+│          │Agent role                                                                  │          │
 │          │< any >   click / Space to change                                           │          │
 │          │Work category (optional)                                                    │          │
 │          │                                                                            │          │
@@ -260,21 +260,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ local entry saved · 100x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1│Knowledge saved                                                             │
- Queue · la│                                                                            │
- #1 Plan th│Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │
- Ready · r │                                                                            │
-╭ Workflow │Latest rule · proposed · This project                                       │──────────╮
-│Setup · Ne│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│○ Setup → │Code review guidance · active · sharing withdrawn                           │h         │
-│Ready · r │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│Can run · │Other rule 19 · proposed · This project                                     │          │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Project knowledge ─────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Knowledge saved                                                             │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │h         │
+│Ready · r │                                                                            │          │
+│Can run · │Latest rule · proposed · This project                                       │          │
 │Budget 0 o│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-╰──────────│Other rule 18 · proposed · This project                                     │──────────╯
+╰──────────│Code review guidance · active · sharing withdrawn                           │──────────╯
 ╭ Activity │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │r Details]╮
-│• #1 creat│Other rule 17 · proposed · This project                                     │ified     │
+│• #1 creat│Other rule 19 · proposed · This project                                     │ified     │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 18 · proposed · This project                                     │          │
+│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
+│          │Other rule 17 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 16 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
@@ -289,12 +289,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ knowledge catalog · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -305,6 +301,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
 │                              │No entries in this project.                                                 │                              │
 │                              │                                                                            │                              │
@@ -335,12 +335,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ draft selected message · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -348,8 +344,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────╭ Draft reusable knowledge ──────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• #1 created: Plan the result │Choose the wording supported by the selected message.                       │ified                         │
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                              ╭ Draft reusable knowledge ──────────────────────────────────────────────────╮                              │
+│                              │Choose the wording supported by the selected message.                       │                              │
 │                              │Topic key                                                                   │                              │
 │                              │▏                                                                           │                              │
 │                              │Title                                                                       │                              │
@@ -381,21 +381,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ scope defaults to this project · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repa╭ Edit guidance ─────────────────────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │Code review guidance                                                        │                              │
-│Budget 0 of 3 used            │Scope choices · This project or All my projects on this instance            │                              │
-╰──────────────────────────────│Scope                                                                       │──────────────────────────────╯
-╭ Activity · #1 ───────────────│< This project >   click / Space to change                                  │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Guidance                                                                    │ified                         │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Edit guidance ─────────────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Code review guidance                                                        │ified                         │
+│                              │Scope choices · This project or All my projects on this instance            │                              │
+│                              │Scope                                                                       │                              │
+│                              │< This project >   click / Space to change                                  │                              │
+│                              │Guidance                                                                    │                              │
 │                              │Cover retry in review. Private customer detail.                             │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
@@ -427,21 +427,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ exact publication preview · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repa╭ Knowledge preview ─────────────────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │All my projects on this instance · Code review guidance                     │                              │
-│Budget 0 of 3 used            │Topic retry-review · decision                                               │                              │
-╰──────────────────────────────│Scope                                                                       │──────────────────────────────╯
-╭ Activity · #1 ───────────────│< All my projects on this instance >   click / Space to change              │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Guidance                                                                    │ified                         │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Knowledge preview ─────────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │All my projects on this instance · Code review guidance                     │ified                         │
+│                              │Topic retry-review · decision                                               │                              │
+│                              │Scope                                                                       │                              │
+│                              │< All my projects on this instance >   click / Space to change              │                              │
+│                              │Guidance                                                                    │                              │
 │                              │Review recovery after interruption.                                         │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
@@ -473,21 +473,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ shared entry saved · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Que╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Knowledge saved                                                             │
- Queue · last task             │                                                                            │
- #1 Plan the result            │Code review guidance · active · sharing active                              │
- Ready · r Run; checks and repa│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │
-╭ Workflow ────────────────────│Other rule 19 · proposed · This project                                     │──────────────────────────────╮
-│Setup · Next: Owner · No attem│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│○ Setup → – Baseline → ○ Imple│Other rule 18 · proposed · This project                                     │                              │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History ╭ Project knowledge ─────────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Knowledge saved                                                             │──────────────────────────────╮
+│Setup · Next: Owner · No attem│                                                                            │                              │
+│○ Setup → – Baseline → ○ Imple│Code review guidance · active · sharing active                              │                              │
 │Ready · r Run; checks and repa│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│Can run · u Readiness         │Other rule 17 · proposed · This project                                     │                              │
+│Can run · u Readiness         │Other rule 19 · proposed · This project                                     │                              │
 │Budget 0 of 3 used            │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-╰──────────────────────────────│Other rule 16 · proposed · This project                                     │──────────────────────────────╯
+╰──────────────────────────────│Other rule 18 · proposed · This project                                     │──────────────────────────────╯
 ╭ Activity · #1 ───────────────│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Other rule 15 · proposed · This project                                     │ified                         │
+│• #1 created: Plan the result │Other rule 17 · proposed · This project                                     │ified                         │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 16 · proposed · This project                                     │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 15 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 14 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
@@ -519,21 +519,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ edit actively shared entry · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repa╭ Edit guidance ─────────────────────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │Publication · active                                                        │                              │
-│Budget 0 of 3 used            │Code review guidance                                                        │                              │
-╰──────────────────────────────│Scope choices · This project or All my projects on this instance            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│Scope                                                                       │───────────────[Enter Details]╮
-│• #1 created: Plan the result │< All my projects on this instance >   click / Space to change              │ified                         │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Edit guidance ─────────────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Publication · active                                                        │ified                         │
+│                              │Code review guidance                                                        │                              │
+│                              │Scope choices · This project or All my projects on this instance            │                              │
+│                              │Scope                                                                       │                              │
+│                              │< All my projects on this instance >   click / Space to change              │                              │
 │                              │Guidance                                                                    │                              │
 │                              │Review recovery after interruption.                                         │                              │
 │                              │                                                                            │                              │
@@ -565,21 +565,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ catalog shows truncation and conflicted publication · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Que╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │
- Queue · last task             │                                                                            │
- #1 Plan the result            │Latest rule · proposed · This project                                       │
- Ready · r Run; checks and repa│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │
-╭ Workflow ────────────────────│Code review guidance · active · sharing conflicted                          │──────────────────────────────╮
-│Setup · Next: Owner · No attem│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│○ Setup → – Baseline → ○ Imple│Other rule 19 · proposed · This project                                     │                              │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History ╭ Project knowledge ─────────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │──────────────────────────────╮
+│Setup · Next: Owner · No attem│                                                                            │                              │
+│○ Setup → – Baseline → ○ Imple│Latest rule · proposed · This project                                       │                              │
 │Ready · r Run; checks and repa│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│Can run · u Readiness         │Other rule 18 · proposed · This project                                     │                              │
+│Can run · u Readiness         │Code review guidance · active · sharing conflicted                          │                              │
 │Budget 0 of 3 used            │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-╰──────────────────────────────│Other rule 17 · proposed · This project                                     │──────────────────────────────╯
+╰──────────────────────────────│Other rule 19 · proposed · This project                                     │──────────────────────────────╯
 ╭ Activity · #1 ───────────────│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Other rule 16 · proposed · This project                                     │ified                         │
+│• #1 created: Plan the result │Other rule 18 · proposed · This project                                     │ified                         │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 17 · proposed · This project                                     │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 16 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 15 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
@@ -611,21 +611,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background sup╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ edit conflicted publication · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repa╭ Edit guidance ─────────────────────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │Publication · conflicted                                                    │                              │
-│Budget 0 of 3 used            │Code review guidance                                                        │                              │
-╰──────────────────────────────│Scope choices · This project or All my projects on this instance            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│Scope                                                                       │───────────────[Enter Details]╮
-│• #1 created: Plan the result │< This project >   click / Space to change                                  │ified                         │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Edit guidance ─────────────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │Publication · conflicted                                                    │ified                         │
+│                              │Code review guidance                                                        │                              │
+│                              │Scope choices · This project or All my projects on this instance            │                              │
+│                              │Scope                                                                       │                              │
+│                              │< This project >   click / Space to change                                  │                              │
 │                              │Guidance                                                                    │                              │
 │                              │Review recovery after interruption.                                         │                              │
 │                              │                                                                            │                              │
@@ -657,21 +657,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ project-only preview · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repa╭ Knowledge preview ─────────────────────────────────────────────────────────╮                              │
-│Can run · u Readiness         │This project · Saving will withdraw the conflicted publication.             │                              │
-│Budget 0 of 3 used            │Topic retry-review · decision                                               │                              │
-╰──────────────────────────────│Code review guidance                                                        │──────────────────────────────╯
-╭ Activity · #1 ───────────────│Scope                                                                       │───────────────[Enter Details]╮
-│• #1 created: Plan the result │< This project >   click / Space to change                                  │ified                         │
+│Ready · r Run; checks and repair run automatically                                                                                        │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────╭ Knowledge preview ─────────────────────────────────────────────────────────╮───────────────[Enter Details]╮
+│• #1 created: Plan the result │This project · Saving will withdraw the conflicted publication.             │ified                         │
+│                              │Topic retry-review · decision                                               │                              │
+│                              │Code review guidance                                                        │                              │
+│                              │Scope                                                                       │                              │
+│                              │< This project >   click / Space to change                                  │                              │
 │                              │Guidance                                                                    │                              │
 │                              │Review recovery after interruption.                                         │                              │
 │                              │                                                                            │                              │
@@ -703,21 +703,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ local entry saved · 140x45 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Que╭ Project knowledge ─────────────────────────────────────────────────────────╮
- Current #1 · Pending   |   Que│Knowledge saved                                                             │
- Queue · last task             │                                                                            │
- #1 Plan the result            │Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │
- Ready · r Run; checks and repa│                                                                            │
-╭ Workflow ────────────────────│Latest rule · proposed · This project                                       │──────────────────────────────╮
-│Setup · Next: Owner · No attem│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│○ Setup → – Baseline → ○ Imple│Code review guidance · active · sharing withdrawn                           │                              │
-│Ready · r Run; checks and repa│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│Can run · u Readiness         │Other rule 19 · proposed · This project                                     │                              │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History ╭ Project knowledge ─────────────────────────────────────────────────────────╮          9 Config  0 Projects
+╭ Workflow ────────────────────│Knowledge saved                                                             │──────────────────────────────╮
+│Setup · Next: Owner · No attem│                                                                            │                              │
+│○ Setup → – Baseline → ○ Imple│Showing 20 entries. Find other IDs with ktask knowledge search QUERY --all. │                              │
+│Ready · r Run; checks and repa│                                                                            │                              │
+│Can run · u Readiness         │Latest rule · proposed · This project                                       │                              │
 │Budget 0 of 3 used            │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-╰──────────────────────────────│Other rule 18 · proposed · This project                                     │──────────────────────────────╯
+╰──────────────────────────────│Code review guidance · active · sharing withdrawn                           │──────────────────────────────╯
 ╭ Activity · #1 ───────────────│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Other rule 17 · proposed · This project                                     │ified                         │
+│• #1 created: Plan the result │Other rule 19 · proposed · This project                                     │ified                         │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 18 · proposed · This project                                     │                              │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
+│                              │Other rule 17 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 16 · proposed · This project                                     │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │

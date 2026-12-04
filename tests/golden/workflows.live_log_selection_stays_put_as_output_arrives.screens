@@ -1,10 +1,6 @@
 @@ LIVE LOG SELECTED · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ demo workspace : ▶ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Implement · Next: Worker · Attempt 2                                                                                  │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
@@ -25,17 +21,17 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Close output] [End Follow] [g Path] [s Stop] [D Mark done] [T Restart] [Copy] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE LOG UPDATED · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ demo workspace : ▶ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Verify · Next: Supervisor · Attempt 2                                                                                 │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
@@ -48,6 +44,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Executor: inspected the task                                                                                          │
 │Executor: implementing                                                                                                │
 │Checks: running                                                                                                       │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

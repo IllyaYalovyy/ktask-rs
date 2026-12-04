@@ -1,20 +1,20 @@
 @@ MISSING GIT DIRECTORY PAUSED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Wait for shared capacity
- Queue paused before the next task
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Queue paused before the next task                                                                      │
 │Run blocked (4) · u Readiness                                                                          │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · paused · Paused; no later task started                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
 │• #1 created: Wait for shared capacity             ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -32,22 +32,22 @@
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
- project
- 0 Projects  ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Current #1 ·│Capacity limit                                                              │
- Session: Que│                                                                            │
- #1 Wait for │OK · Execution state                                                        │
- Queue paused│OK · Project checks                                                         │
-╭ Workflow ──│OK · Approval                                                               │─────────────╮
-│Setup · Next│OK · Task                                                                   │             │
-│‖ Setup → – │OK · execution model                                                        │             │
-│Queue paused│OK · review model                                                           │             │
-│Run blocked │OK · validation model                                                       │             │
-│Budget 0 of │OK · remediation model                                                      │             │
-╰────────────│OK · Writable workers (execution and repair) · Agent network Off · Codex    │─────────────╯
-╭ Activity · │OK · Codex CLI                                                              │nter Details]╮
-│• Pause requ│OK · Read-only sandbox                                                      │rified       │
-│• #1 created│BLOCK · Git commit identity: Git user.name and user.email must be           │             │
+ project : ! #1 Wait for shared capacity
+ 1 Current  2╭ Execution readiness ───────────────────────────────────────────────────────╮g  0 Projects
+╭ Workflow ──│Capacity limit                                                              │─────────────╮
+│Setup · Next│                                                                            │             │
+│‖ Setup → – │OK · Execution state                                                        │             │
+│Queue paused│OK · Project checks                                                         │             │
+│Run blocked │OK · Approval                                                               │             │
+│Budget 0 of │OK · Task                                                                   │             │
+│Queue run · │OK · execution model                                                        │             │
+╰────────────│OK · review model                                                           │─────────────╯
+╭ Activity · │OK · validation model                                                       │nter Details]╮
+│• Pause requ│OK · remediation model                                                      │rified       │
+│• #1 created│OK · Writable workers (execution and repair) · Agent network Off · Codex    │             │
+│            │OK · Codex CLI                                                              │             │
+│            │OK · Read-only sandbox                                                      │             │
+│            │BLOCK · Git commit identity: Git user.name and user.email must be           │             │
 │            │configured for this project → git config user.name 'Your Name' && git       │             │
 │            │config user.email 'you@example.com'                                         │             │
 │            │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │             │
@@ -65,22 +65,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause request╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Wait for shared capacity
- Queue paused before the next task
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queue paused before the next task                                                                                     │
 │Run blocked (4) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; no later task started                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• #1 created: Wait for shared capacity                    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -108,22 +108,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Wait for shared c╭ Execution readiness ───────────────────────────────────────────────────────╮
- Queue paused before │Capacity limit                                                              │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │OK · Execution state                                                        │                    │
-│‖ Setup → – Baseline│OK · Project checks                                                         │                    │
-│Queue paused before │OK · Approval                                                               │                    │
-│Run blocked (4) · u │OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• Pause requested; n│OK · remediation model                                                      │ified               │
-│• #1 created: Wait f│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Queue paused before │Capacity limit                                                              │                    │
+│Run blocked (4) · u │                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+│Queue run · paused ·│OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
+│• Pause requested; n│OK · execution model                                                        │ified               │
+│• #1 created: Wait f│OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │

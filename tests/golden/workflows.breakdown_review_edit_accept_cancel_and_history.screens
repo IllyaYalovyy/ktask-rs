@@ -1,23 +1,23 @@
 @@ BREAKDOWN · 100x28 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Ready · r Run starts a simulated attempt
+ demo workspace : ○ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Supervisor · Attempt 1                                                              │
-│○ Setup → ╭ Break down task · capable model (mock) ────────────────────────────────────╮ → – Push │
-│Failed: fi│Replace #1 in place with the edited subtasks below.                         │          │
-│Simulation│Original and attempts move to History. Cancel changes nothing.              │          │
-│Budget 1 o│Step 1 title                                                                │          │
-╰──────────│Implement the focused change▏                                               │──────────╯
-╭ Activity │Step 2 title                                                                │r Details]╮
-│• #1 stopp│Verify the acceptance checks                                                │queue pag…│
-│  starts i│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│• Check fa│                                                                            │          │
-│• Executio│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Stopped │                                                                            │          │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push │
+│Failed: final row omitted                                                                         │
+│Ready · r Run starts a simulated attempt                                                          │
+│Simulation · step <n>/6                                                                           │
+│Budget 1 o╭ Break down task · capable model (mock) ────────────────────────────────────╮          │
+╰──────────│Replace #1 in place with the edited subtasks below.                         │──────────╯
+╭ Activity │Original and attempts move to History. Cancel changes nothing.              │r Details]╮
+│• #1 stopp│Step 1 title                                                                │queue pag…│
+│  starts i│Implement the focused change▏                                               │          │
+│• Check fa│Step 2 title                                                                │          │
+│• Executio│Verify the acceptance checks                                                │          │
+│• Stopped │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 │                                                ││                                                │

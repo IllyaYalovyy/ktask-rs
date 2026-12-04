@@ -1,20 +1,20 @@
 @@ READINESS EXTERNAL MODEL BLOCKED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 External setup re╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · Missin│Run blocked · 1 blocker(s)                                                  │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │OK · Execution state                                                        │                    │
-│‖ Setup → – Baseline│OK · Project checks                                                         │                    │
-│Run blocked · Missin│OK · Approval                                                               │                    │
-│Run blocked (1) · u │OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│BLOCK · review model: No model selected → m Models                          │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 revision 2 save│OK · remediation model                                                      │ified               │
-│• #1 created: Extern│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+ project : ○ #1 External setup repair
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Run blocked · Missin│Run blocked · 1 blocker(s)                                                  │                    │
+│Run blocked (1) · u │                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
+│• #1 revision 2 save│OK · Task                                                                   │ified               │
+│• #1 created: Extern│OK · execution model                                                        │                    │
+│                    │BLOCK · review model: No model selected → m Models                          │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
@@ -36,23 +36,23 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS EXTERNAL MODEL REFRESHED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 External setup re╭ Execution readiness ───────────────────────────────────────────────────────╮
- Ready · r Run; check│Can run · 0 blocker(s)                                                      │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │OK · Execution state                                                        │                    │
-│○ Setup → – Baseline│OK · Project checks                                                         │                    │
-│Ready · r Run; check│OK · Approval                                                               │                    │
-│Can run · u Readines│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 revision 3 save│OK · remediation model                                                      │ified               │
-│• #1 revision 2 save│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│• #1 created: Extern│OK · Codex CLI                                                              │                    │
+ project : ○ #1 External setup repair
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Ready · r Run; check│Can run · 0 blocker(s)                                                      │                    │
+│Can run · u Readines│                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
+│• #1 revision 3 save│OK · Task                                                                   │ified               │
+│• #1 revision 2 save│OK · execution model                                                        │                    │
+│• #1 created: Extern│OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
@@ -73,23 +73,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REFRESH ERROR · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 External setup repair
- Queued · u Readiness
+ project : ○ #1 External setup repair
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: — · No attempts yet                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queued · u Readiness                                                                                                  │
 │Run blocked (1) · u Readiness                                                                                         │
-│Budget 0 of 3 used  ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-╰────────────────────│Run blocked · 1 blocker(s)                                                  │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 revision 3 save│BLOCK · Refresh failed: database: no such table: execution_sessions →       │ified               │
-│• #1 revision 2 save│Refresh before running                                                      │                    │
-│• #1 created: Extern│                                                                            │                    │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 revision 3 saved                                     ││Goal: Create result.txt containing verified               │
+│• #1 revision 2 save╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│• #1 created: Extern│Run blocked · 1 blocker(s)                                                  │                    │
+│                    │                                                                            │                    │
+│                    │BLOCK · Refresh failed: database: no such table: execution_sessions →       │                    │
+│                    │Refresh before running                                                      │                    │
+│                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
@@ -110,15 +110,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS EXTERNAL MODEL COMPLETE · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

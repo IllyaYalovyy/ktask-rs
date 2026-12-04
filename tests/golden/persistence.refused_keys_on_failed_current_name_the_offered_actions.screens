@@ -1,20 +1,20 @@
 @@ REFUSED Cancel · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Failed current
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Validate · Next: Owner · Attempt 1                                                                                    │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
 │Failed check with review finding                                                                                      │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Failed check with review finding                        ││Goal: Persist a real task                                 │
 │• Current task attempt recorded                           ││Proof: Survives restart                                   │
 │• #1 created: Failed current                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -34,22 +34,22 @@
 #1: Cancel is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop after…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REFUSED Supersede · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Failed current
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Validate · Next: Owner · Attempt 1                                                                                    │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
 │Failed check with review finding                                                                                      │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Failed check with review finding                        ││Goal: Persist a real task                                 │
 │• Current task attempt recorded                           ││Proof: Survives restart                                   │
 │• #1 created: Failed current                              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

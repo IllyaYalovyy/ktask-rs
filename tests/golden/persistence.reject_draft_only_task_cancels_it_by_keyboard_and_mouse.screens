@@ -1,5 +1,5 @@
 @@ DRAFT-ONLY REJECTION PREVIEW · 70x22 · keyboard+mouse
- project
+ project : ! #1 Draft only
 ╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
 │Proposed revision 1 · Draft only                                    │
 │Goal: Persist a real task                                           │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT-ONLY REJECTION NEEDS A REASON · 70x22 · keyboard+mouse
- project
+ project : ! #1 Draft only
 ╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
 │Proposed revision 1 · Draft only                                    │
 │Goal: Persist a real task                                           │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT-ONLY REJECTION CONFIRMATION · 70x22 · keyboard+mouse
- project
+ project : ! #1 Draft only
 ╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
 │Proposed revision 1 · Draft only                                    │
 │Goal: Persist a real task                                           │
@@ -68,14 +68,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECTED DRAFT · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ project : ○ #2 Next ready
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Cancelled Draft only <date> 0 <t> -                          │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -91,21 +91,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT-ONLY REJECTION PREVIEW · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 2 · History 0
- Queue · Next #2: Next ready
- #1 Draft only       ╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮
- Pending revision 1 ·│Proposed revision 1 · Draft only                                            │
-╭ Workflow ──────────│Goal: Persist a real task                                                   │────────────────────╮
-│Setup · Next: Owner │Acceptance criteria                                                         │                    │
-│‖ Setup → ○ Baseline│1. Survives restart                                                         │                    │
-│Pending revision 1 ·│                                                                            │                    │
-│Run blocked (11) · u│No ready revision                                                           │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│Proposed execution settings                                                 │────────────────────╯
-╭ Activity · #1 ─────│Kind: ai                                                                    │─────[Enter Details]╮
-│• #1 created: Draft │Work category: code (built-in, checks apply)                                │                    │
+ project : ! #1 Draft only
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
+│Pending revision 1 ·│Proposed revision 1 · Draft only                                            │                    │
+│Run blocked (11) · u│Goal: Persist a real task                                                   │                    │
+│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
+╰────────────────────│1. Survives restart                                                         │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Draft │No ready revision                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Proposed execution settings                                                 │                    │
+│                    │Kind: ai                                                                    │                    │
+│                    │Work category: code (built-in, checks apply)                                │                    │
 │                    │Review lenses: none                                                         │                    │
 │                    │Execution: unconfigured                                                     │                    │
 │                    │Review: unconfigured                                                        │                    │
@@ -126,21 +126,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT-ONLY REJECTION CONFIRMATION · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 2 · History 0
- Queue · Next #2: Next ready
- #1 Draft only       ╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮
- Pending revision 1 ·│Proposed revision 1 · Draft only                                            │
-╭ Workflow ──────────│Goal: Persist a real task                                                   │────────────────────╮
-│Setup · Next: Owner │Acceptance criteria                                                         │                    │
-│‖ Setup → ○ Baseline│1. Survives restart                                                         │                    │
-│Pending revision 1 ·│                                                                            │                    │
-│Run blocked (11) · u│No ready revision                                                           │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│Proposed execution settings                                                 │────────────────────╯
-╭ Activity · #1 ─────│Kind: ai                                                                    │─────[Enter Details]╮
-│• #1 created: Draft │Work category: code (built-in, checks apply)                                │                    │
+ project : ! #1 Draft only
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
+│Pending revision 1 ·│Proposed revision 1 · Draft only                                            │                    │
+│Run blocked (11) · u│Goal: Persist a real task                                                   │                    │
+│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
+╰────────────────────│1. Survives restart                                                         │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• #1 created: Draft │No ready revision                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Proposed execution settings                                                 │                    │
+│                    │Kind: ai                                                                    │                    │
+│                    │Work category: code (built-in, checks apply)                                │                    │
 │                    │Review lenses: none                                                         │                    │
 │                    │Execution: unconfigured                                                     │                    │
 │                    │Review: unconfigured                                                        │                    │
@@ -161,10 +161,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECTED DRAFT · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ project : ○ #2 Next ready
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -183,6 +181,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││Review: unconfigured / none             │
 │                                                                            ││Validation: unconfigured / none         │
 │                                                                            ││Remediation: unconfigured / none        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

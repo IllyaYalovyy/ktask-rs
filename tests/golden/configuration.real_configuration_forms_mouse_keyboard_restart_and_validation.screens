@@ -1,13 +1,13 @@
 @@ No current task · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │No current task.                                                    │
 │Set up this project first: u Readiness lists what is missing.       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -22,11 +22,9 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -37,6 +35,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Use provider/model · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -91,11 +91,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #2 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -106,6 +104,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #2 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -136,12 +136,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Project configuration saved · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+@@ Project configuration saved · 70x22 · keyboard
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -152,6 +150,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/typo-model [project override]               │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #3 · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID EFFORT FORM · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │planning provider/model                                             │
@@ -205,12 +205,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Storage: task output #3 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+@@ Storage: task output #3 · 70x22 · keyboard
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -221,6 +219,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/typo-model [project override]               │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -229,7 +229,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #4 · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -252,7 +252,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planning effort · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ execution effort · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -298,7 +298,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review effort · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -321,7 +321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation effort · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remediation effort · 70x22 · keyboard
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -367,7 +367,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ operator effort · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -390,11 +390,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #2 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -405,6 +403,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -413,7 +413,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #5 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -436,11 +436,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #4 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -451,6 +449,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -459,11 +459,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Project checks ────────────────────────────────────────────────────╮
 │Select a check, then Apply to edit or enable/disable.               │
 │No checks configured.                                               │
@@ -482,7 +482,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -505,7 +505,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Check needs a name · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -528,11 +528,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #5 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -543,6 +541,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -551,11 +551,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project checks · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Project checks ────────────────────────────────────────────────────╮
 │Select a check, then Apply to edit or enable/disable.               │
 │No checks configured.                                               │
@@ -574,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #2 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -597,7 +597,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Timeout must be a positive integer · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -620,11 +620,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #3 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -635,6 +633,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -643,11 +643,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [ · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Project checks ────────────────────────────────────────────────────╮
 │Select a check, then Apply to edit or enable/disable.               │
 │build [enabled]: test -f Cargo.toml                                 │
@@ -666,7 +666,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #3 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -689,11 +689,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #4 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -704,6 +702,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -712,11 +712,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [ #2 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Project checks ────────────────────────────────────────────────────╮
 │Select a check, then Apply to edit or enable/disable.               │
 │build [disabled]: test -f Cargo.toml                                │
@@ -735,7 +735,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #4 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -758,11 +758,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #5 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -773,6 +771,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -781,11 +781,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ build [enabled] · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
 ╭ Project checks ────────────────────────────────────────────────────╮
 │Select a check, then Apply to edit or enable/disable.               │
 │build [enabled]: test -f Cargo.toml                                 │
@@ -804,7 +804,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check #5 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Edit project check ────────────────────────────────────────────────╮
 │Leave the timeout blank to use the selected class default.          │
 │Checks cannot change during running, paused or waiting attempts.    │
@@ -827,11 +827,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #6 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -842,6 +840,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -850,7 +850,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -873,11 +873,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #7 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -888,6 +886,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -896,7 +896,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #2 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -919,11 +919,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #6 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -934,6 +932,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -942,7 +942,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #3 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -965,11 +965,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Disabled · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Disabled                                                   │
@@ -980,6 +978,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Disabled                                                            │
 │                                                                    │
@@ -988,15 +988,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task #2 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │No current task.                                                    │
 │Set up this project first: u Readiness lists what is missing.       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -1011,11 +1011,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Disabled #2 · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Disabled                                                   │
@@ -1026,6 +1024,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Disabled                                                            │
 │                                                                    │
@@ -1034,7 +1034,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences #4 · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project preferences ───────────────────────────────────────────────╮
 │Saved per project in this instance. Keyboard stays available.       │
 │This policy controls new breakdown and repair tasks.                │
@@ -1057,11 +1057,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Enabled · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -1072,6 +1070,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: codex/planning / high [project override]          │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project configuration saved · 70x22 · mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -1080,7 +1103,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #3 · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1103,7 +1126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID EFFORT FORM · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │planning provider/model                                             │
@@ -1125,8 +1148,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output #3 · 70x22 · mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: unconfigured [unset]                              │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults #4 · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1149,7 +1195,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planning effort · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1172,7 +1218,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ execution effort · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1195,7 +1241,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review effort · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1218,7 +1264,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation provider/model · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1241,7 +1287,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validation effort · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -1264,7 +1310,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remediation effort · 70x22 · mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │

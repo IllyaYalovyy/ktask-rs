@@ -1,20 +1,20 @@
 @@ RUN ONE ANSWER CONTINUED · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Session: Run one · stopped · Run one completed the current task
- #2 Must wait for another Run
- Ready · r Run; checks and repair run automatically
+ project : ○ #2 Must wait for another Run
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · stopped · Run one completed the current task                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #2 created: Must wait for another Run                   ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

@@ -1,19 +1,19 @@
 @@ CLAUDE READINESS · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Claude in the TUI╭ Execution readiness ───────────────────────────────────────────────────────╮
- Ready · r Run; check│Can run · 0 blocker(s)                                                      │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │OK · Execution state                                                        │                    │
-│○ Setup → – Baseline│OK · Project checks                                                         │                    │
-│Ready · r Run; check│OK · Approval                                                               │                    │
-│Can run · u Readines│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• #1 created: Claude│OK · remediation model                                                      │ified               │
+ project : ○ #1 Claude in the TUI
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│○ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Ready · r Run; check│Can run · 0 blocker(s)                                                      │                    │
+│Can run · u Readines│                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
+│• #1 created: Claude│OK · Task                                                                   │ified               │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network On · Claude    │                    │
 │                    │Code                                                                        │                    │
 │                    │OK · Claude Code CLI                                                        │                    │
@@ -36,15 +36,15 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAUDE COMPLETE · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

@@ -1,16 +1,13 @@
 @@ QUESTION CONTROLS · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
- #1 Ask owner
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
 │The worker needs your answer · r Answer · s Stop returns it to Pending                            │
 │Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
 │• Supervisor yielded this attempt for resume    ││Which content?                                  │
@@ -25,31 +22,34 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FORWARD ASKS FOR THE ANSWER · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
- #1 Ask owner
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit╭ Answer AI question ────────────────────────────────────────────────────────╮          │
-│The worker│Which content?                                                              │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │                                                                            │[w Answer]╮
-│• Supervis│Answer                                                                      │          │
-│• Which co│▏                                                                           │          │
-│• Workflow│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│→ ○ Commit → – Push                                                                               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                            │
+│Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
+╰──────────╭ Answer AI question ────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Which content?                                                              │[w Answer]╮
 │• Supervis│                                                                            │          │
-│• Current │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• #1 creat│                                                                            │          │
+│• Which co│                                                                            │          │
+│• Workflow│                                                                            │          │
+│• Supervis│Answer                                                                      │          │
+│• Current │▏                                                                           │          │
+│• #1 creat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -61,26 +61,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER FORM · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
- #1 Ask owner
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit╭ Answer AI question ────────────────────────────────────────────────────────╮          │
-│The worker│Which content?                                                              │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │                                                                            │[w Answer]╮
-│• Supervis│Answer                                                                      │          │
-│• Which co│▏                                                                           │          │
-│• Workflow│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│→ ○ Commit → – Push                                                                               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                            │
+│Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
+╰──────────╭ Answer AI question ────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Which content?                                                              │[w Answer]╮
 │• Supervis│                                                                            │          │
-│• Current │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• #1 creat│                                                                            │          │
+│• Which co│                                                                            │          │
+│• Workflow│                                                                            │          │
+│• Supervis│Answer                                                                      │          │
+│• Current │▏                                                                           │          │
+│• #1 creat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -92,15 +92,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED SAME ATTEMPT · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

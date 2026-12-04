@@ -1,12 +1,12 @@
 @@ HISTORY NAVIGATION START · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
 │› #1   Done     Failed current <date> 2 <t> ? tkn                   │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -22,7 +22,7 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY DIRECT REVIEW · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ATTEMPT SUMMARY · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY FIRST REVIEW · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -91,9 +91,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY SECOND REVIEW · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ History · 1 shown / 1 total · closed tasks
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY FAILURE REASON · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
@@ -137,9 +137,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER REVIEW · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ History · 1 shown / 1 total · closed tasks
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │

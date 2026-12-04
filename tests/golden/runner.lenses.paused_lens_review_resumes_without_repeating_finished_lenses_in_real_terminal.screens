@@ -1,15 +1,12 @@
 @@ LENS REVIEW ACTIVE · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Review · repair round 0/10 · Run requested
- #1 Pause between lenses
- Workflow · Review · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Pause between lenses
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Reviewer · Attempt 1                                                                                   │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
 │Workflow · Review · repair round 0/10 · p Pause · s Stop                                                              │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · running · Run requested                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Workflow · Review · repair round 0/10                   ││Goal: Create result.txt containing verified               │
@@ -29,22 +26,22 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS REVIEW PAUSED · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #1 Pause between lenses
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Pause between lenses
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Review · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
@@ -64,74 +61,77 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS WORKFLOW AFTER RESUME · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
 │› #1   Done     Pause between lenses <date> 1 <t> 280 tkn +1 ?              ││Pause between lenses                    │
-│                    ╭ Attempt workflow ──────────────────────────────────────────────────────────╮cess · AI · finished│
-│                    │#1 Pause between lenses                                                     │                    │
+│                                                                            ││#1 · Verified AI success · AI · finished│
+│                                                                            ││<date>                                  │
+│                    ╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│                    │#1 Pause between lenses                                                     │txt containing      │
 │                    │                                                                            │                    │
-│                    │Attempt 1 · Done                                                            │txt containing      │
-│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │Attempt 1 · Done                                                            │                    │
+│                    │✓ Setup · passed · <t>                                                      │ntains verified     │
 │                    │✓ Implement · passed · <t>                                                  │                    │
-│                    │✓ Verify · passed · <t> · build · executed                                  │ntains verified     │
+│                    │✓ Verify · passed · <t> · build · executed                                  │w tokens + 1 call(s)│
 │                    │✓ Review · passed · <t>                                                     │                    │
-│                    │× Review · interrupted · <t>                                                │w tokens + 1 call(s)│
+│                    │× Review · interrupted · <t>                                                │                    │
 │                    │✓ Review · passed · <t>                                                     │                    │
-│                    │✓ Validate · passed · <t>                                                   │                    │
-│                    │✓ Commit · passed · <t>                                                     │                    │
-│                    │                                                                            │cution / none       │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │ / none             │
+│                    │✓ Validate · passed · <t>                                                   │cution / none       │
+│                    │✓ Commit · passed · <t>                                                     │ / none             │
 │                    │                                                                            │lidation / none     │
-│                    │[Copy] [Close] [Up] [Down]                                                  │emediation / none   │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │emediation / none   │
 │                    │                                                                            │ctive <t> · waited <t>│
-│                    ╰────────────────────────────────────────────────────────────────────────────╯40 · cache read 160 │
-│                                                                            ││· cache write 0 · output 40 (+1 call(s) │
-│                                                                            ││unreported) · 280 new tokens + 1 call(s)│
+│                    │[Copy] [Close] [Up] [Down]                                                  │40 · cache read 160 │
+│                    │                                                                            │tput 40 (+1 call(s) │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯w tokens + 1 call(s)│
 │                                                                            ││unreported                              │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS RESULTS · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Session: Queue · com│Outcome: Checks, independent review and validation passed after 0 repair    │
- History · 1 shown / │rounds                                                                      │
-[f Filter: All] [/ Se│Role steps, findings and acceptance results                                 │
-╭ History · 1 / 1 · F│                                                                            │────────────────────╮
-│› #1   Done     Paus│Step 1 · execution · codex/execution · succeeded                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │cess · AI · finished│
-│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+[f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
+╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
+│› #1   Done     Paus│Role steps, findings and acceptance results                                 │                    │
+│                    │                                                                            │cess · AI · finished│
+│                    │Step 1 · execution · codex/execution · succeeded                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │txt containing      │
 │                    │                                                                            │                    │
-│                    │Step 2 · check · build · succeeded                                          │txt containing      │
-│                    │Supervisor check result: Check exited 0                                     │                    │
+│                    │Step 2 · check · build · succeeded                                          │                    │
+│                    │Supervisor check result: Check exited 0                                     │ntains verified     │
 │                    │Command: test -f result.txt                                                 │                    │
-│                    │Exit code: 0                                                                │ntains verified     │
+│                    │Exit code: 0                                                                │w tokens + 1 call(s)│
 │                    │                                                                            │                    │
-│                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │w tokens + 1 call(s)│
+│                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │                    │
 │                    │Review verdict: concurrency lens: concurrency has only a polish note        │                    │
-│                    │Minor: result.txt:1: optional concurrency polish                            │                    │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │                    │
-│                    │                                                                            │cution / none       │
-│                    │Step 4 · review · codex/review · interrupted                                │ / none             │
-│                    │Review verdict: Paused; useful work and session retained                    │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │Step 5 · review (security lens) · codex/review · succeeded                  │ctive <t> · waited <t>│
-│                    │Review verdict: security lens: security review passed                       │40 · cache read 160 │
-│                    │Find results                                                                │tput 40 (+1 call(s) │
-│                    │▏                                                                           │w tokens + 1 call(s)│
+│                    │Minor: result.txt:1: optional concurrency polish                            │cution / none       │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │ / none             │
+│                    │                                                                            │lidation / none     │
+│                    │Step 4 · review · codex/review · interrupted                                │emediation / none   │
+│                    │Review verdict: Paused; useful work and session retained                    │ctive <t> · waited <t>│
+│                    │                                                                            │40 · cache read 160 │
+│                    │Step 5 · review (security lens) · codex/review · succeeded                  │tput 40 (+1 call(s) │
+│                    │Review verdict: security lens: security review passed                       │w tokens + 1 call(s)│
+│                    │Find results                                                                │                    │
+│                    │▏                                                                           │                    │
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
@@ -139,34 +139,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS SUMMARY · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#1 Pause between lenses                                                     │
- Session: Queue · com│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- History · 1 shown / │Outcome: Checks, independent review and validation passed after 0 repair    │
-[f Filter: All] [/ Se│rounds                                                                      │
-╭ History · 1 / 1 · F│                                                                            │────────────────────╮
-│› #1   Done     Paus│Recorded steps (select Reviews or Failures for findings)                    │                    │
-│                    │Step 1 · execution · succeeded · codex/execution                            │cess · AI · finished│
-│                    │Worker claim (unverified): Verified result                                  │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │#1 Pause between lenses                                                     │
+[f Filter: All] [/ Se│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+╭ History · 1 / 1 · F│Outcome: Checks, independent review and validation passed after 0 repair    │────────────────────╮
+│› #1   Done     Paus│rounds                                                                      │                    │
+│                    │                                                                            │cess · AI · finished│
+│                    │Recorded steps (select Reviews or Failures for findings)                    │                    │
+│                    │Step 1 · execution · succeeded · codex/execution                            │                    │
+│                    │Worker claim (unverified): Verified result                                  │txt containing      │
 │                    │Step 2 · check · succeeded                                                  │                    │
-│                    │Supervisor check build · succeeded: Check exited 0                          │txt containing      │
-│                    │Step 3 · review (concurrency lens) · succeeded · codex/review               │                    │
+│                    │Supervisor check build · succeeded: Check exited 0                          │                    │
+│                    │Step 3 · review (concurrency lens) · succeeded · codex/review               │ntains verified     │
 │                    │review verdict · succeeded (open Reviews for findings)                      │                    │
-│                    │Step 4 · review · interrupted · codex/review                                │ntains verified     │
+│                    │Step 4 · review · interrupted · codex/review                                │w tokens + 1 call(s)│
 │                    │review verdict · interrupted (open Reviews for findings)                    │                    │
-│                    │Step 5 · review (security lens) · succeeded · codex/review                  │w tokens + 1 call(s)│
+│                    │Step 5 · review (security lens) · succeeded · codex/review                  │                    │
 │                    │review verdict · succeeded (open Reviews for findings)                      │                    │
-│                    │Step 6 · validation · succeeded · codex/validation                          │                    │
-│                    │validation verdict · succeeded (open Results for findings)                  │                    │
-│                    │Accepted: validation passed                                                 │cution / none       │
-│                    │                                                                            │ / none             │
-│                    │Artifacts (open text in Transcripts)                                        │lidation / none     │
-│                    │#1 build · text/plain · 0 bytes                                             │emediation / none   │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │ctive <t> · waited <t>│
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │40 · cache read 160 │
-│                    │                                                                            │tput 40 (+1 call(s) │
-│                    │←/→ section · PgUp/PgDn · Esc close                                         │w tokens + 1 call(s)│
+│                    │Step 6 · validation · succeeded · codex/validation                          │cution / none       │
+│                    │validation verdict · succeeded (open Results for findings)                  │ / none             │
+│                    │Accepted: validation passed                                                 │lidation / none     │
+│                    │                                                                            │emediation / none   │
+│                    │Artifacts (open text in Transcripts)                                        │ctive <t> · waited <t>│
+│                    │#1 build · text/plain · 0 bytes                                             │40 · cache read 160 │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 40 (+1 call(s) │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │w tokens + 1 call(s)│
+│                    │                                                                            │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Overview] [Reviews] [Failures] [Results] [Output] [Transcripts] [Close]    │                    │
 │                    │[Copy]                                                                      │                    │
 ╰────────────────────│                                                                            │────────────────────╯

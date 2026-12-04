@@ -1038,6 +1038,7 @@ impl Backend for DemoWorkspace {
             }
             DialogKind::Config | DialogKind::ResetConfig => return self.configure(screen, dialog),
             DialogKind::Readiness
+            | DialogKind::About
             | DialogKind::Help
             | DialogKind::Stats
             | DialogKind::Events
@@ -1263,31 +1264,31 @@ impl Backend for DemoWorkspace {
         }
     }
 
-    fn information(&self, screen: &Screen) -> String {
+    fn demo_configuration(&self, screen: &Screen) -> String {
         let on = |on: bool, yes: &'static str, no: &'static str| if on { yes } else { no };
-        if screen.view == View::Config {
-            format!(
-                "Mouse: {}\nSimulation step delay: {} ms\nPlanner approval: {}\nSame-task retry: {}\nCleanup: {}\n\nDemo datasets: Large, Guided, Empty, Waits, Approvals.\nConfigure edits these session-only settings.\nKeyboard remains available with mouse disabled.",
-                on(screen.mouse_enabled, "Enabled", "Disabled"),
-                self.tick_ms,
-                on(self.review_required, "Review required", "Automatic"),
-                on(
-                    self.clean_retry,
-                    "Clean after checkpoint",
-                    "Keep useful work"
-                ),
-                on(
-                    self.cleanup_fail_once,
-                    "Fail next switch (mock)",
-                    "Success (mock)"
-                ),
-            )
-        } else {
-            format!(
-                "{}\n\nA visual workspace for supervising AI coding tasks.\n\nMOCK DATA: tasks, models, execution, and file operations\nare simulated; no backend, AI calls, or task CLI yet.\n\nDevelopment and production have separate app roots.\nUse --paths to inspect this instance's paths.",
-                crate::PRODUCT
-            )
-        }
+        format!(
+            "Mouse: {}\nSimulation step delay: {} ms\nPlanner approval: {}\nSame-task retry: {}\nCleanup: {}\n\nDemo datasets: Large, Guided, Empty, Waits, Approvals.\nConfigure edits these session-only settings.\nKeyboard remains available with mouse disabled.",
+            on(screen.mouse_enabled, "Enabled", "Disabled"),
+            self.tick_ms,
+            on(self.review_required, "Review required", "Automatic"),
+            on(
+                self.clean_retry,
+                "Clean after checkpoint",
+                "Keep useful work"
+            ),
+            on(
+                self.cleanup_fail_once,
+                "Fail next switch (mock)",
+                "Success (mock)"
+            ),
+        )
+    }
+
+    fn about(&self) -> String {
+        format!(
+            "{}\n\nA visual workspace for supervising AI coding tasks.\n\nMOCK DATA: tasks, models, execution, and file operations\nare simulated in this workspace.\n\nDevelopment and production have separate app roots.\nUse --paths to inspect this instance's paths.",
+            crate::PRODUCT
+        )
     }
 
     fn config_controls(&self) -> Vec<(&'static str, Action)> {

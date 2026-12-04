@@ -1,8 +1,6 @@
 @@ READINESS WHILE INSPECTION RUNS · 70x22 · keyboard+mouse
- alpha   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ alpha : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
@@ -17,15 +15,15 @@
 │                                        ││task                      │
 │                                        ││Queue: 0 unfinished ·     │
 │                                        ││History: 0 finished       │
+│                                        ││                          │
+│                                        ││This project is open ·    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UPDATED READINESS · 70x22 · keyboard+mouse
- alpha   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ alpha : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
@@ -40,15 +38,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││task                      │
 │                                        ││Queue: 0 unfinished ·     │
 │                                        ││History: 0 finished       │
+│                                        ││                          │
+│                                        ││This project is open ·    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS WHILE INSPECTION RUNS · 110x30 · keyboard+mouse
- alpha   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ alpha : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -71,15 +69,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UPDATED READINESS · 110x30 · keyboard+mouse
- alpha   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ alpha : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -94,6 +92,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││This project is open · Enter returns to   │
 │                                                                ││it.                                       │
+│                                                                ││                                          │
+│                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │

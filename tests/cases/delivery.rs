@@ -767,7 +767,7 @@ fn real_tui_restart_recovers_stale_checkpoint_by_keyboard_and_mouse() -> Result 
         checkpoint_intent(&f, true)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
         let before = t.screen("paused checkpoint and restart control", |s| {
-            s.contains("Current #1 · Paused")
+            s.contains(" : ‖ #1 ")
         })?;
         assert!(t.mouse_capture());
         if mouse {
@@ -1072,15 +1072,15 @@ fn retargeted_direct_branch_serves_the_next_queued_task_in_real_pty() -> Result 
     f.add("Second queued task uses alternate")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
     let ready = t.screen("two queued tasks", |s| {
-        s.contains("Queue 2") && s.contains("r Run")
+        s.contains(" : ○ #1 ") && s.contains("[r Run]")
     })?;
     t.send("r")?;
     let done = t.screen("queue completed", |s| {
-        crate::support::finished(s) && { s.contains("No current task") && s.contains("History 2") }
+        crate::support::finished(s) && { s.contains("No current task") }
     })?;
     t.send("3")?;
     let history = t.screen("both delivered tasks", |s| {
-        crate::support::finished(s) && {
+        s.contains("total · closed tasks") && {
             s.contains("Retain verified checkpoint")
                 && s.contains("Second queued task uses alternate")
         }
@@ -1133,7 +1133,7 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
     t.send("p")?;
     let paused = t.screen("repair paused", |s| {
         s.contains("Paused; worker stopped, Resume continues")
-            && s.contains("Paused · runner stopped")
+            && s.contains(" : ‖ #")
             && s.contains("r Resume")
             && s.contains("‖ Repair ")
             && s.contains("× Sync ")
@@ -1272,11 +1272,11 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
             s.contains("Retain verified checkpoint") && s.contains("r Run")
         })?;
         if mouse {
-            t.click("4 Config")?;
+            t.click("9 Config")?;
             t.screen("configuration navigation", |s| s.contains("╭ Config "))?;
             t.click_action("g Git delivery")?;
         } else {
-            t.send("4g")?;
+            t.send("9g")?;
         }
         t.screen("direct delivery form", |s| {
             s.contains("╭ Git delivery") && s.contains("Direct push")
@@ -1366,9 +1366,7 @@ exec /usr/bin/git "$@"
         crate::support::record(
             "DELIVERY PAUSED",
             mouse,
-            &t.screen("paused", |s| {
-                s.contains("Paused · runner stopped") && s.contains("r Resume")
-            })?,
+            &t.screen("paused", |s| s.contains(" : ‖ #") && s.contains("r Resume"))?,
         );
         fs::write(f.scratch.path().join("release-fetch"), "")?;
         if mouse {
@@ -1441,9 +1439,7 @@ exec /usr/bin/git "$@"
 
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.screen("push paused", |s| {
-        s.contains("Current #1 · Paused · runner stopped")
-            && s.contains("‖ Push")
-            && s.contains("r Resume")
+        s.contains(" : ‖ #1 ") && s.contains("‖ Push") && s.contains("r Resume")
     })?;
     let time = if crashed {
         "time unknown".into()
@@ -2059,7 +2055,7 @@ fi"#,
         "BOUNDED REMOTE SYNC",
         false,
         &t.screen("retained synchronization", |s| {
-            s.contains("Current #1 · Paused") && s.contains("six synchronization cycles")
+            s.contains(" : ‖ #1 ") && s.contains("six synchronization cycles")
         })?,
     );
     t.send("\x03")?;
@@ -2569,9 +2565,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         for (cols, rows) in [(70, 22), (120, 35)] {
             for mouse in [false, true] {
                 let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
-                t.screen("run one has finished", |s| {
-                    s.contains("No current task") && s.contains("History 1")
-                })?;
+                t.screen("run one has finished", |s| s.contains("No current task"))?;
                 press(&mut t, mouse, "3 History", "3")?;
                 t.screen("delivered release in history", |s| {
                     shows_view(s, "History") && s.contains(" Done ")

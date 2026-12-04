@@ -138,7 +138,6 @@ fn available(app: &App) -> Vec<Control> {
             }
             commands
         }
-        ScreenView::About => vec![("Esc Back", Back)],
         ScreenView::Projects => app.project_controls(),
     };
     if app.view != ScreenView::Projects {

@@ -4,7 +4,7 @@ use super::{
     text::{shortened, width},
 };
 use crate::{
-    app::App,
+    app::{App, Output},
     application::{
         limits,
         situation::{Next, Situation},
@@ -239,7 +239,13 @@ fn rail(
     rows
 }
 
-pub(super) fn lines(app: &App, task: &Task, columns: usize, situation: &str) -> Vec<Line<'static>> {
+pub(super) fn lines(
+    app: &App,
+    task: &Task,
+    columns: usize,
+    situation: &str,
+    tone: Color,
+) -> Vec<Line<'static>> {
     let attempt = task.attempts.last();
     let path = attempt.map(attempt_path);
     let path = path.as_deref();
@@ -346,8 +352,20 @@ pub(super) fn lines(app: &App, task: &Task, columns: usize, situation: &str) -> 
     } else {
         ""
     };
-    if !reason.is_empty() {
+    if !reason.is_empty() && reason != situation {
         lines.push(Line::raw(shortened(reason, columns)));
+    }
+    // With output open, use the recorded reason in place of repeated controls.
+    // A new reason should not move the log while its output is being selected.
+    if reason.is_empty()
+        || reason == situation
+        || app.output == Output::Hidden
+        || app.current_explanation.is_some()
+    {
+        lines.push(Line::styled(
+            shortened(situation, columns),
+            Style::new().fg(tone),
+        ));
     }
     if let Some(repair) = repair {
         lines.push(Line::styled(

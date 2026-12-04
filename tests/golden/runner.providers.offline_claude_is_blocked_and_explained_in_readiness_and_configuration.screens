@@ -1,23 +1,23 @@
 @@ OFFLINE READINESS · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Offline Claude             ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Agent
-╭ Workflow ────────────────────│                                                                            │──────────────────────────────╮
-│Setup · Next: Owner · No attem│OK · Execution state                                                        │                              │
-│‖ Setup → – Baseline → ○ Imple│OK · Project checks                                                         │                              │
-│Run blocked · Writable workers│OK · Approval                                                               │laude Code cannot enforce Age…│
-│Run blocked (1) · u Readiness │OK · Task                                                                   │                              │
-│Budget 0 of 3 used            │OK · execution model                                                        │                              │
-╰──────────────────────────────│OK · review model                                                           │──────────────────────────────╯
-╭ Activity · #1 ───────────────│OK · validation model                                                       │───────────────[Enter Details]╮
-│• #1 created: Offline Claude  │OK · remediation model                                                      │ified                         │
+ project : ○ #1 Offline Claude
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                     │
+│‖ Setup → – Baseline → ○ Imple╭ Execution readiness ───────────────────────────────────────────────────────╮                              │
+│Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Age…│
+│Run blocked (1) · u Readiness │                                                                            │                              │
+│Budget 0 of 3 used            │OK · Execution state                                                        │                              │
+╰──────────────────────────────│OK · Project checks                                                         │──────────────────────────────╯
+╭ Activity · #1 ───────────────│OK · Approval                                                               │───────────────[Enter Details]╮
+│• #1 created: Offline Claude  │OK · Task                                                                   │ified                         │
+│                              │OK · execution model                                                        │                              │
+│                              │OK · review model                                                           │                              │
+│                              │OK · validation model                                                       │                              │
+│                              │OK · remediation model                                                      │                              │
 │                              │BLOCK · Writable workers (execution and repair) · Agent network Off ·       │                              │
 │                              │Claude Code: command conflict: Claude Code cannot enforce Agent network Off │                              │
 │                              │for writable workers; set Agent network On or choose Codex for execution    │                              │
-│                              │and repair → Esc, 4 Config, e Preferences: Agent network On; or m Models:   │                              │
+│                              │and repair → Esc, 9 Config, e Preferences: Agent network On; or m Defaults: │                              │
 │                              │Codex execution                                                             │                              │
 │                              │OK · Claude Code CLI                                                        │                              │
 │                              │OK · Read-only sandbox                                                      │                              │
@@ -40,39 +40,39 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OFFLINE CONFIGURATION · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- This project   Defaults for new projects   Shared instance
+ project : ○ #1 Offline Claude
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
-│  Planner approval: Automatic ╭ Project preferences ───────────────────────────────────────────────────────╮                              │
-│  Agent network: Off          │Saved per project in this instance. Keyboard stays available.               │                              │
-│  Check before task: Off      │This policy controls new breakdown and repair tasks.                        │                              │
-│  Delivery: Local             │Agent network applies to execution and repair workers. On permits network   │                              │
-│  Storage: task output · 30 da│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
-│  Project checks: 1 enabled of│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
-│  Project profile: None       │blocked.                                                                    │                              │
-│  Default review lenses: None │Check before task runs the project checks on a task's clean starting        │                              │
-│  Planning model: claude/opus │commit; a red start enters bounded automatic repair with the original task  │                              │
-│  Execution model: claude/exec│goal.                                                                       │                              │
-│  Review model: claude/review │Mouse                                                                       │                              │
-│  Validation model: claude/val│< Enabled >   click / Space to change                                       │                              │
-│  Remediation model: claude/re│Planner approval                                                            │                              │
-│  Operator model: claude/remed│< Automatic >   click / Space to change                                     │                              │
-│  Work categories: 0 project o│Agent network                                                               │                              │
-│  Review lens overrides: 0 pro│< Off >   click / Space to change                                           │                              │
-│  Build cache: Off            │Check before task                                                           │                              │
+│  Planner approval: Automatic                                                                                                             │
+│  Agent network: Off                                                                                                                      │
+│  Check before task: Off      ╭ Project preferences ───────────────────────────────────────────────────────╮                              │
+│  Delivery: Local             │Saved per project in this instance. Keyboard stays available.               │                              │
+│  Storage: task output · 30 da│This policy controls new breakdown and repair tasks.                        │                              │
+│  Project checks: 1 enabled of│Agent network applies to execution and repair workers. On permits network   │                              │
+│  Project profile: None       │access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
+│  Default review lenses: None │Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
+│  Planning model: claude/opus │blocked.                                                                    │                              │
+│  Execution model: claude/exec│Check before task runs the project checks on a task's clean starting        │                              │
+│  Review model: claude/review │commit; a red start enters bounded automatic repair with the original task  │                              │
+│  Validation model: claude/val│goal.                                                                       │                              │
+│  Remediation model: claude/re│Mouse                                                                       │                              │
+│  Operator model: claude/remed│< Enabled >   click / Space to change                                       │                              │
+│  Work categories: 0 project o│Planner approval                                                            │                              │
+│  Review lens overrides: 0 pro│< Automatic >   click / Space to change                                     │                              │
+│  Build cache: Off            │Agent network                                                               │                              │
 │  Report and fix limits: Repor│< Off >   click / Space to change                                           │                              │
-│  scratch_bytes: 4294967296 by│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_entries: 200000 entr│                                                                            │                              │
-│  artifact_file_bytes: 1342177│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  scratch_bytes: 4294967296 by│Check before task                                                           │                              │
+│  scratch_entries: 200000 entr│< Off >   click / Space to change                                           │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_attempt_bytes: 1073│                                                                            │                              │
-│  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
-│  output_rows: 100000 rows [built-in]                                                                                                     │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
 │Mouse                                                                                                                                     │
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │

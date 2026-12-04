@@ -1,29 +1,29 @@
 @@ PULL REQUEST HISTORY · 140x36 · keyboard
- project
- 0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │#1 Publish useful PR description                                            │
- Session: Run one · complete · │Outcome: Verified AI success                                                │ir rounds; pull request https:…
- History · 1 shown / 1 total · │Delivery: origin/ktask/project-1-<branch-id> → main                         │
-[f Filter: All] [/ Search: type│Remote: https://github.com/owner/repo.git                                   │
-╭ History · 1 / 1 · Finished At│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │──────────────────────────────╮
-│› #1   Done     Publish useful│Push confirmed                                                              │ description                  │
-│                              │PR: https://github.com/Owner/Repo/pull/1                                    │success · AI · finished <date>│
-│                              │PR status: Open (last observed <date>)                                      │                              │
+ project : No current task
+ 1 Current  2 Queue  3 History ╭ Task details / attempts ───────────────────────────────────────────────────╮          9 Config  0 Projects
+ History · 1 shown / 1 total · │#1 Publish useful PR description                                            │
+[f Filter: All] [/ Search: type│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · Finished At│Delivery: origin/ktask/project-1-<branch-id> → main                         │──────────────────────────────╮
+│› #1   Done     Publish useful│Remote: https://github.com/owner/repo.git                                   │ description                  │
+│                              │Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │success · AI · finished <date>│
+│                              │Push confirmed                                                              │                              │
+│                              │PR: https://github.com/Owner/Repo/pull/1                                    │                              │
+│                              │PR status: Open (last observed <date>)                                      │lt.txt containing verified    │
 │                              │Last attempt #1: succeeded · Checks, independent review and validation      │                              │
-│                              │passed after 0 repair rounds; pull request                                  │lt.txt containing verified    │
+│                              │passed after 0 repair rounds; pull request                                  │ contains verified            │
 │                              │https://github.com/Owner/Repo/pull/1                                        │                              │
-│                              │                                                                            │ contains verified            │
+│                              │                                                                            │ new tokens                   │
 │                              │#1 v3 · Done · ai                                                           │                              │
-│                              │Publish useful PR description                                               │ new tokens                   │
-│                              │Actions: Copy to queue                                                      │                              │
-│                              │Current Revision 1 · Publish useful PR description                          │                              │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │execution / none              │
-│                              │Goal: Create result.txt containing verified                                 │iew / none                    │
-│                              │Acceptance: 1: result.txt contains verified                                 │/validation / none            │
-│                              │execution: codex/execution / none                                           │x/remediation / none          │
-│                              │review: codex/review / none                                                 │· Active <t>                  │
-│                              │validation: codex/validation / none                                         │d 180 · cache read 120 · cache│
-│                              │remediation: codex/remediation / none                                       │30 · 210 new tokens           │
+│                              │Publish useful PR description                                               │                              │
+│                              │Actions: Copy to queue                                                      │execution / none              │
+│                              │Current Revision 1 · Publish useful PR description                          │iew / none                    │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │/validation / none            │
+│                              │Goal: Create result.txt containing verified                                 │x/remediation / none          │
+│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
+│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
+│                              │review: codex/review / none                                                 │30 · 210 new tokens           │
+│                              │validation: codex/validation / none                                         │                              │
+│                              │remediation: codex/remediation / none                                       │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Task usage: 210 new tokens                                                  │                              │
 │                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │

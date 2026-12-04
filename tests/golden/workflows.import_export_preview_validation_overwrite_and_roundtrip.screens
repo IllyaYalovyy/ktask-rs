@@ -1,61 +1,61 @@
 @@ IMPORT PREVIEW · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │› #1   Failed   Recover a failed check                              economy medium││Recover a failed check            │
 │  #2   Pending  [Human] Approve the queue interaction               economy medium││#1 · Failed · AI                  │
-│  #3   Pending  Choo╭ Import preview · simulated ────────────────────────────────────────────────╮                    │
-│  #4   Pending  Fail│Position: after #2 / before #3                                              │every task on the   │
-│  #5   Pending  Work│AI · Imported check                                                         │ge.                 │
-│  #6   Pending  Inst│Human · Imported review                                                     │                    │
-│  #7   Pending  Queu│                                                                            │ tasks are          │
-│  #8   Pending  Keyb│Before task ID                                                              │                    │
-│  #9   Pending  Sear│3▏                                                                          │                    │
-│  #10  Pending  Fail│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │$0.08               │
-│  #11  Pending  Work│                                                                            │                    │
-│  #12  Pending  Inst│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]                       │                    │
+│  #3   Pending  Choose the export format                            economy medium││                                  │
+│  #4   Pending  Failure recovery · case 4                           economy medium││Goal: Include every task on the   │
+│  #5   Pending  Work╭ Import preview · simulated ────────────────────────────────────────────────╮ge.                 │
+│  #6   Pending  Inst│Position: after #2 / before #3                                              │                    │
+│  #7   Pending  Queu│AI · Imported check                                                         │ tasks are          │
+│  #8   Pending  Keyb│Human · Imported review                                                     │                    │
+│  #9   Pending  Sear│                                                                            │                    │
+│  #10  Pending  Fail│Before task ID                                                              │$0.08               │
+│  #11  Pending  Work│3▏                                                                          │                    │
+│  #12  Pending  Inst│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │                    │
 │  #13  Pending  Queu│                                                                            │nomy / medium       │
-│  #14  Pending  Keyb╰────────────────────────────────────────────────────────────────────────────╯e / high            │
-│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
-│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #14  Pending  Keyb│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]                       │e / high            │
+│  #15  Pending  Sear│                                                                            │pable / high        │
+│  #16  Pending  Fail╰────────────────────────────────────────────────────────────────────────────╯apable / high       │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
+│  #20  Pending  Keyboard navigation · case 20                       economy medium││                                  │
+│  #21  Pending  Search matching · case 21                           economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Retry] [i Insert] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OVERWRITE CONFIRMATION · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 122 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 122 shown / 122 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 122 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │  #1   Failed   Recover a failed check                              economy medium││Imported check                    │
 │  #2   Pending  [Human] Approve the queue interaction               economy medium││#241 · Pending · AI               │
-│› #241 Pending  Impo╭ Overwrite mock file? ──────────────────────────────────────────────────────╮                    │
-│  #242 Pending  [Hum│/demo/existing.tsv already exists.                                          │he imported task    │
-│  #3   Pending  Choo│Confirm replaces it; cancel preserves its contents.                         │                    │
-│  #4   Pending  Fail│                                                                            │pass                │
-│  #5   Pending  Work│                                                                            │                    │
+│› #241 Pending  Imported check                                      economy medium││                                  │
+│  #242 Pending  [Human] Imported review                             economy medium││Goal: Verify the imported task    │
+│  #3   Pending  Choo╭ Overwrite mock file? ──────────────────────────────────────────────────────╮                    │
+│  #4   Pending  Fail│/demo/existing.tsv already exists.                                          │pass                │
+│  #5   Pending  Work│Confirm replaces it; cancel preserves its contents.                         │                    │
 │  #6   Pending  Inst│                                                                            │$0.00               │
 │  #7   Pending  Queu│                                                                            │                    │
-│  #8   Pending  Keyb│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  #8   Pending  Keyb│                                                                            │                    │
 │  #9   Pending  Sear│                                                                            │nomy / medium       │
-│  #10  Pending  Fail│[Copy] [Apply] [Cancel] [Up] [Down]                                         │e / high            │
+│  #10  Pending  Fail│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e / high            │
 │  #11  Pending  Work│                                                                            │pable / high        │
-│  #12  Pending  Inst╰────────────────────────────────────────────────────────────────────────────╯apable / high       │
-│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #12  Pending  Inst│[Copy] [Apply] [Cancel] [Up] [Down]                                         │apable / high       │
+│  #13  Pending  Queu│                                                                            │                    │
+│  #14  Pending  Keyb╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  #15  Pending  Search matching · case 15                           economy medium││                                  │
 │  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
+│  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
+│  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #241 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Imported 2 tasks · simulated files only

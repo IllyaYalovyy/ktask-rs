@@ -1,10 +1,6 @@
 @@ HUMAN COMPLETION LEADS · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
- #1 Owner decision
- Human task · D Mark done when it is done
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → – Implement → – Verify → – Review            │
@@ -17,15 +13,17 @@
 │• #1 created: Owner decision     ││Goal: Decide                     │
 │                                 ││Proof: Decision recorded         │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [D Mark done] [Enter Details] [B Stop after] [x Cancel] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI DETAILS LEAD · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
@@ -40,15 +38,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI COMPLETION IN MENU · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
@@ -63,17 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  i  Insert       │
 │                                               │ │  /  Search       │
 │                                               │ │  f  Filter       │
-╰───────────────────────────────────────────────╯ ╰ 1–9 of 16 ───────╯
+│                                               │ │  o  Import       │
+│                                               │ │  E  Export       │
+╰───────────────────────────────────────────────╯ ╰ 1–11 of 16 ──────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HUMAN COMPLETION LEADS · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
- #1 Owner decision
- Human task · D Mark done when it is done
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push                             │
@@ -94,15 +90,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [D Mark done] [Enter Details] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI DETAILS LEAD · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -125,20 +123,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Remediation: codex/remediation /  │
 │                                                                                  ││none                              │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI COMPLETION IN MENU · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: AI work waiting behind the owner
+ project : ○ #1 Owner decision
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │  #1   Pending  [Human] Owner decision                             codex/execution││AI work waiting behind the owner  │
 │› #2   Pending  AI work waiting behind the owner                   codex/execution││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
 │                                                                                  │╰──────────────────────────────────╯
 │                                                                                  │                ╭ More actions ────╮
 │                                                                                  │                │ Task #2          │

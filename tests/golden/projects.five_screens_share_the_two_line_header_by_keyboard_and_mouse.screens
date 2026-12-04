@@ -1,10 +1,6 @@
 @@ STARTUP · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- #2 Waiting task
- Run blocked · Missing check and role models · u Readiness
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
@@ -13,8 +9,12 @@
 │Budget 0 of 3 used                                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #2 created: Waiting task                           ││Goal: Show this project among the others             │
-│                                                     ││Proof: Listed on Projects                            │
+│• #2 created: Run the test at the cursor and rerun   ││Goal: Show this project among the others             │
+│  the last action with a longer title                ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -30,20 +30,20 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│› * alpha-app Missing check and role models   1 queued · #2 Wai…││alpha-app · open                          │
+│› * alpha-app Missing check and role models   1 queued · #2 Run…││alpha-app · open                          │
 │    beta-lib  Idle                            0 queued · No unf…││/tmp/ktask-screens-----------------------/│
 │                                                                ││ktask-test-scratch/run-000000/alpha-app   │
 │                                                                ││                                          │
 │                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
-│                                                                ││Current: #2 Waiting task · Pending        │
+│                                                                ││Current: #2 Run the test at the cursor and│
+│                                                                ││rerun the last action with a longer title │
+│                                                                ││· Pending                                 │
 │                                                                ││Queue: 1 unfinished · History: 1 finished │
 │                                                                ││                                          │
 │                                                                ││This project is open · Enter returns to   │
@@ -61,12 +61,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- #2 Waiting task
- Run blocked · Missing check and role models · u Readiness
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
@@ -75,8 +71,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #2 created: Waiting task                           ││Goal: Show this project among the others             │
-│                                                     ││Proof: Listed on Projects                            │
+│• #2 created: Run the test at the cursor and rerun   ││Goal: Show this project among the others             │
+│  the last action with a longer title                ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -92,14 +92,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
-│› #2   Pending  Waiting task                                   unconfigured││Waiting task                   │
+│› #2   Pending  Run the test at the cursor and rerun the last… unconfigured││Run the test at the cursor and │
+│                                                                           ││rerun the last action with a   │
+│                                                                           ││longer title                   │
 │                                                                           ││#2 · Missing check and role    │
 │                                                                           ││models · AI                    │
 │                                                                           ││                               │
@@ -123,10 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
@@ -149,16 +147,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ 4 Config · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- This project   Defaults for new projects   Shared instance
+@@ 9 Config · 110x30 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -177,6 +175,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -184,52 +184,52 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ 5 About · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- About
-
-╭ About ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ktask RS                                                                                                    │
-│A visual workspace for supervising AI coding tasks.                                                         │
-│                                                                                                            │
-│Codex, Claude Code or OpenCode can execute, review and validate tasks.                                      │
-│                                                                                                            │
-│Production and development use separate data roots.                                                         │
-│--demo uses simulated tasks. --paths shows data locations.                                                  │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
-│                                                                                                            │
+@@ About from Config · 110x30 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: On                                                                                         │
+│  Check before ╭ About ─────────────────────────────────────────────────────────────────────╮               │
+│  Delivery: Dir│ktask RS                                                                    │               │
+│  Storage: task│A visual workspace for supervising AI coding tasks.                         │               │
+│  Project check│                                                                            │               │
+│  Project profi│Codex, Claude Code or OpenCode can execute, review and validate tasks.      │               │
+│  Default revie│                                                                            │               │
+│  Planning mode│Production and development use separate data roots.                         │               │
+│  Execution mod│--demo uses simulated tasks. --paths shows data locations.                  │               │
+│  Review model:│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
+│  Validation mo│                                                                            │               │
+│  Remediation m│[Copy] [Close] [Up] [Down]                                                  │               │
+│  Operator mode│                                                                            │               │
+│  Work categori╰────────────────────────────────────────────────────────────────────────────╯               │
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Build cache: Off                                                                                          │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│› * alpha-app Missing check and role models   1 queued · #2 Wai…││alpha-app · open                          │
+│› * alpha-app Missing check and role models   1 queued · #2 Run…││alpha-app · open                          │
 │    beta-lib  Idle                            0 queued · No unf…││/tmp/ktask-screens-----------------------/│
 │                                                                ││ktask-test-scratch/run-000000/alpha-app   │
 │                                                                ││                                          │
 │                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
-│                                                                ││Current: #2 Waiting task · Pending        │
+│                                                                ││Current: #2 Run the test at the cursor and│
+│                                                                ││rerun the last action with a longer title │
+│                                                                ││· Pending                                 │
 │                                                                ││Queue: 1 unfinished · History: 1 finished │
 │                                                                ││                                          │
 │                                                                ││This project is open · Enter returns to   │
@@ -246,21 +246,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ AFTER KEY 6 · 110x30 · keyboard
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+@@ AFTER UNUSED DIGIT KEYS · 110x30 · keyboard
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│› * alpha-app Missing check and role models   1 queued · #2 Wai…││alpha-app · open                          │
+│› * alpha-app Missing check and role models   1 queued · #2 Run…││alpha-app · open                          │
 │    beta-lib  Idle                            0 queued · No unf…││/tmp/ktask-screens-----------------------/│
 │                                                                ││ktask-test-scratch/run-000000/alpha-app   │
 │                                                                ││                                          │
 │                                                                ││State: Missing check and role models      │
 │                                                                ││Runner: not running                       │
-│                                                                ││Current: #2 Waiting task · Pending        │
+│                                                                ││Current: #2 Run the test at the cursor and│
+│                                                                ││rerun the last action with a longer title │
+│                                                                ││· Pending                                 │
 │                                                                ││Queue: 1 unfinished · History: 1 finished │
 │                                                                ││                                          │
 │                                                                ││This project is open · Enter returns to   │
@@ -278,30 +278,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #2 · Pe│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
- Queue · last ta│Tab / Shift-Tab: next / previous screen                                     │
- Projects · 2 re│Click tabs, rows, buttons, and fields; wheel scrolls.                       │
- Click a project│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │
-╭ Projects · 1 /│Drag body text to select; click Copy or press F6 for OSC 52.                │───────────────╮
-│› * alpha-app M│Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
-│    beta-lib  I│F2 selects a text pane; F2 again moves to the next pane.                    │--------------/│
-│               │Shift-arrows extend selection; Enter copies; Esc clears.                    │00/alpha-app   │
-│               │F7 releases mouse capture for native terminal selection.                    │               │
-│               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │le models      │
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
+ Projects · 2 re│1 Current  2 Queue  3 History  9 Config  0 Projects                         │
+ Click a project│Tab / Shift-Tab: next / previous screen                                     │
+╭ Projects · 1 /│Config: h About                                                             │───────────────╮
+│› * alpha-app M│Click tabs, rows, buttons, and fields; wheel scrolls.                       │               │
+│    beta-lib  I│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │--------------/│
+│               │Drag body text to select; click Copy or press F6 for OSC 52.                │00/alpha-app   │
+│               │Ctrl-Shift-C copies selection when terminal reports modifiers.              │               │
+│               │F2 selects a text pane; F2 again moves to the next pane.                    │le models      │
+│               │Shift-arrows extend selection; Enter copies; Esc clears.                    │               │
+│               │F7 releases mouse capture for native terminal selection.                    │ the cursor and│
+│               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │a longer title │
 │               │Current: D mark done, x cancel pending, R supersede pending                 │               │
-│               │Current: c models/limits, e edit, b break down; v approve, n reject         │Pending        │
-│               │Current: w answer, o report / raw log, u readiness, B stop after completion │ry: 1 finished │
-│               │Queue: a add, i insert, e edit, m move, b break down, r run current         │               │
-│               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │r returns to   │
+│               │Current: c models/limits, e edit, b break down; v approve, n reject         │ry: 1 finished │
+│               │Current: w answer, o report / raw log, u readiness, B stop after completion │               │
+│               │Queue: a add, i insert, e edit, m move, b break down, r run current         │r returns to   │
+│               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │               │
 │               │Queue: c models/limits, B stop after completion, v approve, n reject        │               │
 │               │Queue/History: / search, f filter, Esc clear                                │               │
 │               │History: C copy to queue, V reviews, F failures                             │               │
 │               │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │               │
 │               │Home/End: first/last; End follows current output                            │               │
 │               │Enter: inspect selected task; [ / ]: inspect attempts                       │               │
-│               │Details: s summary, v reviews, f failures, g results, o output, t           │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
@@ -309,30 +309,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 ╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #2 · Pe│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
- Queue · last ta│S: project statistics; l: events; a: add; ?: help; q: quit                  │
- Projects · 2 re│Forms: Tab/Shift-Tab focus · Space cycles choices                           │
- Click a project│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │
-╭ Projects · 1 /│Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │───────────────╮
-│› * alpha-app M│Ctrl-A clears the whole field · Enter applies outside multiline editors     │               │
-│    beta-lib  I│Esc cancels dialogs/search; Ctrl-C copies selection or quits                │--------------/│
-│               │Search: Enter applies; Esc restores previous query                          │00/alpha-app   │
-│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │               │
-│               │Changes save immediately. r runs the current task in a background           │le models      │
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
+ Projects · 2 re│Details: n/p step, Left/Right section, < / > evidence page                  │
+ Click a project│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
+╭ Projects · 1 /│S: project statistics; l: events; a: add; ?: help; q: quit                  │───────────────╮
+│› * alpha-app M│Forms: Tab/Shift-Tab focus · Space cycles choices                           │               │
+│    beta-lib  I│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │--------------/│
+│               │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │00/alpha-app   │
+│               │Ctrl-A clears the whole field · Enter applies outside multiline editors     │               │
+│               │Esc cancels dialogs/search; Ctrl-C copies selection or quits                │le models      │
+│               │Search: Enter applies; Esc restores previous query                          │               │
+│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │ the cursor and│
+│               │Changes save immediately. r runs the current task in a background           │a longer title │
 │               │supervisor; p pauses it.                                                    │               │
-│               │r on a paused task resumes the same attempt; on a failed task it retries,   │Pending        │
-│               │keeping the code and restarting the limits.                                 │ry: 1 finished │
-│               │s Stop returns any live task to Pending and stashes its uncommitted         │               │
-│               │changes; the next Run starts fresh. T Restart also starts it again from     │r returns to   │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │ry: 1 finished │
+│               │keeping the code and restarting the limits.                                 │               │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │r returns to   │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
 │               │current HEAD.                                                               │               │
 │               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
 │               │superseded (R); History offers C Copy to queue.                             │               │
 │               │Checks gate every result; review and validation judge it once the checks    │               │
 │               │pass.                                                                       │               │
 │               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
-│               │keeps its own queue and background runner. There m points a project at      │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
@@ -340,12 +340,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- #2 Waiting task
- Run blocked · Missing check and role models · u Readiness
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -355,18 +351,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Waiting task       ││Goal: Show this project among th…│
-│                                 ││Proof: Listed on Projects        │
+│• #2 created: Run the test at    ││Goal: Show this project among th…│
+│  the cursor and rerun the last… ││Proof: Listed on Projects        │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
@@ -379,19 +377,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
-│                                        ││Current: #2 Waiting task ·│
-│                                        ││Pending                   │
+│                                        ││Current: #2 Run the test  │
+│                                        ││at the cursor and rerun   │
+│                                        ││the last action with a    │
+│                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- #2 Waiting task
- Run blocked · Missing check and role models · u Readiness
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -401,22 +397,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Waiting task       ││Goal: Show this project among th…│
-│                                 ││Proof: Listed on Projects        │
+│• #2 created: Run the test at    ││Goal: Show this project among th…│
+│  the cursor and rerun the last… ││Proof: Listed on Projects        │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Missing check and role models ─────────────────────╮
-│› #2   Pending  Waiting task                                        │
+│› #2   Pending  Run the test at the cursor and rerun the last actio…│
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -432,10 +432,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
@@ -450,16 +448,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ 4 Config · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- This project   Defaults for new projects   Shared instance
+@@ 9 Config · 70x22 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -470,6 +468,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -477,13 +477,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ 5 About · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- About
-
+@@ About from Config · 70x22 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ About ─────────────────────────────────────────────────────────────╮
 │ktask RS                                                            │
 │A visual workspace for supervising AI coding tasks.                 │
@@ -493,18 +491,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Production and development use separate data roots.                 │
 │--demo uses simulated tasks. --paths shows data locations.          │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
-│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
@@ -517,17 +515,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
-│                                        ││Current: #2 Waiting task ·│
-│                                        ││Pending                   │
+│                                        ││Current: #2 Run the test  │
+│                                        ││at the cursor and rerun   │
+│                                        ││the last action with a    │
+│                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ AFTER KEY 6 · 70x22 · keyboard
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
+@@ AFTER UNUSED DIGIT KEYS · 70x22 · keyboard
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 2 · * open ─────────────╮╭ Project ─────────────────╮
@@ -540,17 +538,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││State: Missing check and  │
 │                                        ││role models               │
 │                                        ││Runner: not running       │
-│                                        ││Current: #2 Waiting task ·│
-│                                        ││Pending                   │
+│                                        ││Current: #2 Run the test  │
+│                                        ││at the cursor and rerun   │
+│                                        ││the last action with a    │
+│                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
-│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
+│1 Current  2 Queue  3 History  9 Config  0 Projects                 │
 │Tab / Shift-Tab: next / previous screen                             │
+│Config: h About                                                     │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
 │F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
@@ -562,7 +563,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Pending)                                                            │
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
-│Current: w answer, o report / raw log, u readiness, B stop after    │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -570,8 +570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 70x22 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
+│Enter: inspect selected task; [ / ]: inspect attempts               │
 │Details: s summary, v reviews, f failures, g results, o output, t   │
 │transcripts                                                         │
 │Details: n/p step, Left/Right section, < / > evidence page          │
@@ -585,7 +586,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │editors                                                             │
 │Esc cancels dialogs/search; Ctrl-C copies selection or quits        │
 │Search: Enter applies; Esc restores previous query                  │
-│Current/Projects: i agent report; in it s stop, [ ] older/newer     │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

@@ -19,18 +19,25 @@ pub enum View {
     Queue,
     History,
     Config,
-    About,
 }
 impl View {
-    /// Tab order; a screen's position is the digit key that opens it.
-    pub const ALL: [Self; 6] = [
-        Self::Projects,
+    /// Tab order follows the navigation row from left to right.
+    pub const ALL: [Self; 5] = [
         Self::Current,
         Self::Queue,
         Self::History,
         Self::Config,
-        Self::About,
+        Self::Projects,
     ];
+    pub fn digit(self) -> char {
+        match self {
+            Self::Projects => '0',
+            Self::Current => '1',
+            Self::Queue => '2',
+            Self::History => '3',
+            Self::Config => '9',
+        }
+    }
     pub fn label(self) -> &'static str {
         match self {
             Self::Projects => "Projects",
@@ -38,7 +45,6 @@ impl View {
             Self::Queue => "Queue",
             Self::History => "History",
             Self::Config => "Config",
-            Self::About => "About",
         }
     }
 }
@@ -49,6 +55,7 @@ pub enum Action {
     Back,
     Quit,
     Help,
+    About,
     MoreActions,
     Copy,
     /// The current task's forward move: Run, Resume, Retry, or Answer when it needs input.
@@ -713,9 +720,10 @@ impl App {
         let action = match key.code {
             KeyCode::Char('q') => Some(Action::Quit),
             KeyCode::Char('?') => Some(Action::Help),
-            KeyCode::Char(ch @ '0'..='5') => {
-                Some(Action::View(View::ALL[(ch as u8 - b'0') as usize]))
-            }
+            KeyCode::Char(ch @ '0'..='9') => View::ALL
+                .into_iter()
+                .find(|view| view.digit() == ch)
+                .map(Action::View),
             KeyCode::Tab | KeyCode::BackTab => {
                 let n = View::ALL.iter().position(|v| *v == self.view).unwrap_or(0);
                 let count = View::ALL.len();
@@ -726,7 +734,7 @@ impl App {
                 };
                 Some(Action::View(View::ALL[(n + step) % count]))
             }
-            KeyCode::Esc if matches!(self.view, View::About | View::Config) => Some(Action::Back),
+            KeyCode::Esc if self.view == View::Config => Some(Action::Back),
             KeyCode::Esc => Some(Action::Clear),
             // Projects lists every project; task commands belong to the open one's screens.
             KeyCode::Char('S') if self.view != View::Projects => Some(Action::Stats),
@@ -815,6 +823,9 @@ impl App {
                 }
             },
             View::Config => {
+                if code == KeyCode::Char('h') {
+                    return Some(Action::About);
+                }
                 if !self.configuration.rows.is_empty() {
                     let scope = self.configuration.scope;
                     let last = crate::config_browser::SCOPES.len() - 1;
@@ -861,7 +872,6 @@ impl App {
                     None
                 }
             },
-            View::About => None,
         }
     }
     fn dialog_key(&mut self, key: KeyEvent) {

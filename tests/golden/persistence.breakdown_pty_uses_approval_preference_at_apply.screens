@@ -1,6 +1,6 @@
 @@ BREAKDOWN PREFERENCE initial=ReviewRequired PROPOSAL · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Preference change target
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
 │• Plan the implementation                                           │
@@ -22,10 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=Automatic APPLIED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Queue · Next #3: Verify the result
+ project : ○ #2 Plan the implementation
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Missing project check ─────────────────────────────╮
@@ -40,13 +38,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE initial=Automatic PROPOSAL · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Preference change target
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
 │• Plan the implementation                                           │
@@ -68,15 +68,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=ReviewRequired APPLIED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Queue · Next #3: Verify the result
+ project : ! #2 Plan the implementation
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮
 │› #2   Needs approval Plan the implementation                       │
 │  #3   Needs approval Verify the result                             │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

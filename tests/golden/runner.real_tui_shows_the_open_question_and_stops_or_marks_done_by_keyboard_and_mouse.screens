@@ -1,16 +1,13 @@
 @@ QUESTION SCREEN · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
- #1 Ask owner
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
 │The worker needs your answer · r Answer · s Stop returns it to Pending                            │
 │Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Question from the worker ────────────[w Answer]╮
 │• Supervisor yielded this attempt for resume    ││Which content?                                  │
@@ -25,17 +22,16 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Answer] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ATTEMPT STOPPED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped: Not worth answering
- #1 Ask owner
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                   │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
@@ -43,6 +39,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Ready · r Run; checks and repair run automatically                                                │
 │Can run · u Readiness                                                                             │
 │Budget 0 of 3 used                                                                                │
+│Queue run · stopped · Stopped: Not worth answering                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
@@ -56,30 +53,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE FORM · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · waiting · Awaiting answer to current task
- #1 Ask owner
- The worker needs your answer · r Answer · s Stop returns it to Pending
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit╭ Mark done #1 Ask owner ────────────────────────────────────────────────────╮          │
-│The worker│Records the task as done by your decision and moves it to History.          │          │
-│Budget 0 o│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
-╰──────────│them first to keep them in the tree.                                        │──────────╯
-╭ Activity │                                                                            │[w Answer]╮
-│• Supervis│Reason (optional)                                                           │          │
-│• Which co│▏                                                                           │          │
-│• Workflow│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│• Current │                                                                            │          │
-│• #1 creat│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│→ ○ Commit → – Push                                                                               │
+│The worker needs your answer · r Answer · s Stop returns it to Pending                            │
+│Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Awaiting answer to current task                                             │
+╰──────────╭ Mark done #1 Ask owner ────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Records the task as done by your decision and moves it to History.          │[w Answer]╮
+│• Supervis│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
+│• Which co│them first to keep them in the tree.                                        │          │
+│• Workflow│                                                                            │          │
+│• Current │Reason (optional)                                                           │          │
+│• #1 creat│▏                                                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
@@ -92,15 +92,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER MARK DONE · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -123,10 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE IN HISTORY · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
@@ -149,6 +147,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││Validation: codex/validation /   │
 │                                                               ││none                             │
 │                                                               ││Remediation: codex/remediation / │
+│                                                               ││none                             │
+│                                                               ││Attempt 1 · Cancelled · Active <t>│
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 #1 marked done

@@ -75,11 +75,11 @@ fn both_instances_run_side_by_side_in_one_checkout() -> Result {
     fs::write(&sentinel, "production task queue")?;
     let mut prod = Terminal::open_at(PROD, root, 100, 26)?;
     let production = prod.screen("production", |s| {
-        s.contains("(ktask)") && s.contains("MOCK DATA")
+        s.contains("(ktask)") && s.starts_with(" demo workspace : ")
     })?;
     let mut dev = Terminal::open_at(DEV, root, 100, 26)?;
     let development = dev.screen("development", |s| {
-        s.contains("ktask-dev") && s.contains("MOCK DATA")
+        s.contains("ktask-dev") && s.starts_with(" demo workspace : ")
     })?;
     crate::support::record("PRODUCTION", false, &production);
     crate::support::record("DEVELOPMENT", false, &development);
@@ -89,7 +89,7 @@ fn both_instances_run_side_by_side_in_one_checkout() -> Result {
     dev.finish()?;
     prod.send("?")?;
     prod.screen("production remains live", |s| {
-        s.contains("Keyboard help") && s.contains("Current #1")
+        s.contains("Keyboard help") && s.contains("#1 ")
     })?;
     prod.send("\x03")?;
     prod.finish()?;
@@ -111,7 +111,9 @@ fn shutdown_restores_live_terminals_across_instances() -> Result {
         assert!(terminal.mouse_capture());
         crate::support::record(&format!("Before shutdown ({name})"), false, &screen);
     }
-    let demo = simulator.screen("isolated demo before shutdown", |s| s.contains("MOCK DATA"))?;
+    let demo = simulator.screen("isolated demo before shutdown", |s| {
+        s.starts_with(" demo workspace : ")
+    })?;
     crate::support::record("Before shutdown (demo)", false, &demo);
 
     let output = Command::new(PROD)

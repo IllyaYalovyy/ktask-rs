@@ -1,13 +1,13 @@
 @@ RECOVERED QUEUE · 90x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                       9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                         │
 │Inspect results in History, or add more work.                                           │
+│Queue run · complete                                                                    │
+│                                                                                        │
+│                                                                                        │
+│                                                                                        │
 │                                                                                        │
 │                                                                                        │
 │                                                                                        │
@@ -28,10 +28,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED HISTORY · 90x28 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                       9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ─────────╮╭ Details ────────────────────╮
@@ -52,20 +50,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                         ││none                         │
 │                                                         ││Review: codex/review / none  │
 │                                                         ││Validation: codex/validation │
+│                                                         ││/ none                       │
+│                                                         ││Remediation:                 │
 ╰─────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED QUEUE · 110x32 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                             │
 │Inspect results in History, or add more work.                                                               │
+│Queue run · complete                                                                                        │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -90,10 +90,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED HISTORY · 110x32 · keyboard+mouse
- project   Projects: 0 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ──────────────────────╮╭ Details ───────────────────────────╮
@@ -118,6 +116,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││3 calls · uncached 180 · cache read │
 │                                                                      ││120 · cache write 0 · output 30 ·   │
 │                                                                      ││210 new tokens                      │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them

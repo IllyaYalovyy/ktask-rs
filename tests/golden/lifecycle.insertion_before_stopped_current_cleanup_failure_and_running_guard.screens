@@ -1,10 +1,6 @@
 @@ CLEANUP BLOCKED · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #241 · Pending   |   Queue 121 · History 120
- Queue · Next #1: Recover a failed check
- #241 Repair first
- Ready · r Run starts a simulated attempt
+ demo workspace : ○ #241 Repair first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Supervisor · No attempts yet                          │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,12 +13,16 @@
 │  preserved · retry Run/Retry to…││Proof: Check                     │
 │• Workspace #241: useful work    ││                                 │
 │  checkpointed (mock); existing… ││                                 │
+│• #241 saved · mock workspace    ││                                 │
+│• Configuration applied ·        ││                                 │
+│  session only                   ││                                 │
+│• Check failed · #1              ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #241 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HANDOFF EVENTS · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ○ #242 Can precede paused
 ╭ Project events ────────────────────────────────────────────────────╮
 │#242 saved · mock workspace                                         │
 │Current paused · later tasks will not start                         │

@@ -1,28 +1,28 @@
 @@ ADD TASK AFTER PLAIN CTRL-C · 100x28 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Queue · 12╭ Add task ──────────────────────────────────────────────────────────────────╮
-[f Filter: │Title, goal, and acceptance criteria are required.                          │
-╭ Queue · 1│Title                                                                       │──────────╮
-│› #1   Fai│Copy this title▏                                                            │heck      │
-│  #2   Pen│Goal                                                                        │          │
-│  #3   Pen│                                                                            │          │
-│  #4   Pen│                                                                            │y task on │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1╭ Add task ──────────────────────────────────────────────────────────────────╮──────────╮
+│› #1   Fai│Title, goal, and acceptance criteria are required.                          │heck      │
+│  #2   Pen│Title                                                                       │          │
+│  #3   Pen│Copy this title▏                                                            │          │
+│  #4   Pen│Goal                                                                        │y task on │
 │  #5   Pen│                                                                            │ge.       │
-│  #6   Pen│Acceptance criteria (one per line) · 0                                      │          │
+│  #6   Pen│                                                                            │          │
 │  #7   Pen│                                                                            │ks are    │
-│  #8   Pen│                                                                            │          │
+│  #8   Pen│Acceptance criteria (one per line) · 0                                      │          │
 │  #9   Pen│                                                                            │          │
-│  #10  Pen│Kind                                                                        │8         │
-│  #11  Pen│< AI >   click / Space to change                                            │          │
-│  #12  Pen│Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
-│  #13  Pen│Tab: field · Ctrl-A: clear                                                  │ / medium │
-│  #14  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │high      │
-│  #15  Pen│                                                                            │e / high  │
-│  #16  Pen╰────────────────────────────────────────────────────────────────────────────╯le / high │
-│  #17  Pending  Workspace cleanup · case 17                         ││                            │
+│  #10  Pen│                                                                            │8         │
+│  #11  Pen│                                                                            │          │
+│  #12  Pen│Kind                                                                        │          │
+│  #13  Pen│< AI >   click / Space to change                                            │ / medium │
+│  #14  Pen│Enter / Ctrl-S: save · Ctrl-T: settings                                     │high      │
+│  #15  Pen│Tab: field · Ctrl-A: clear                                                  │e / high  │
+│  #16  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │le / high │
+│  #17  Pen│                                                                            │          │
+│  #18  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
+│  #19  Pending  Queue pagination · case 19                          ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Retry] [F8 More]
 Sent 9 characters via OSC 52 · F7: native selection fallback

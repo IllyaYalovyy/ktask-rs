@@ -1,22 +1,22 @@
 @@ MOVE FORM · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
-│    beta-lib   ╭ Move project delta-gone ───────────────────────────────────────────────────╮--------------/│
-│›   delta-gone │Now:                                                                        │00/delta-gone  │
-│    gamma-docs │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delt│               │
+│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
+│    gamma-docs ╭ Move project delta-gone ───────────────────────────────────────────────────╮               │
+│               │Now:                                                                        │               │
+│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delt│               │
 │               │a-gone                                                                      │               │
-│               │ktask moves no files. Move or clone the repository yourself, then enter its │               │
+│               │ktask moves no files. Move or clone the repository yourself, then enter its │ry: 0 finished │
 │               │folder here. Tasks, history and settings follow the project.                │               │
-│               │New folder                                                                  │ry: 0 finished │
-│               │screens-----------------------/ktask-test-scratch/run-000000/delta-restored▏│               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │this project;  │
-│               │                                                                            │ept.           │
+│               │New folder                                                                  │this project;  │
+│               │screens-----------------------/ktask-test-scratch/run-000000/delta-restored▏│ept.           │
+│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
@@ -30,10 +30,8 @@
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVED · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -56,29 +54,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Project moved to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delta-restored
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ DELETE FORM · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+@@ DELETE FORM · 110x30 · keyboard
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│  * alpha-app  ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮               │
-│›   beta-lib   │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │--------------/│
-│    delta-gone │tasks with their attempts, output, evidence, usage and settings, and        │00/beta-lib    │
-│    gamma-docs │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
-│               │                                                                            │               │
+│  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
+│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮ec/beta-lib    │
+│    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
+│               │tasks with their attempts, output, evidence, usage and settings, and        │               │
+│               │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
+│               │                                                                            │eta plan ·     │
 │               │Nothing in                                                                  │               │
-│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│eta plan ·     │
+│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│ry: 0 finished │
 │               │-lib is touched: the repository, its commits and stashes stay as they are.  │               │
-│               │Type the project name to delete it                                          │ry: 0 finished │
+│               │Type the project name to delete it                                          │ns it.         │
 │               │▏                                                                           │               │
-│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ns it.         │
+│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
@@ -91,25 +91,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ WRONG NAME · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+@@ WRONG NAME · 110x30 · keyboard
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│  * alpha-app  ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮               │
-│›   beta-lib   │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │--------------/│
-│    delta-gone │tasks with their attempts, output, evidence, usage and settings, and        │00/beta-lib    │
-│    gamma-docs │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
-│               │                                                                            │               │
+│  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
+│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮ec/beta-lib    │
+│    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
+│               │tasks with their attempts, output, evidence, usage and settings, and        │               │
+│               │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
+│               │                                                                            │eta plan ·     │
 │               │Nothing in                                                                  │               │
-│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│eta plan ·     │
+│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│ry: 0 finished │
 │               │-lib is touched: the repository, its commits and stashes stay as they are.  │               │
-│               │Type the project name to delete it                                          │ry: 0 finished │
+│               │Type the project name to delete it                                          │ns it.         │
 │               │beta▏                                                                       │               │
-│               │command conflict: Type the project's exact name to delete it                │ns it.         │
+│               │command conflict: Type the project's exact name to delete it                │               │
 │               │                                                                            │               │
 │               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
@@ -123,10 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETED · 110x30 · keyboard+mouse
- alpha-app   Projects: 1 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 3 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 3 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -149,7 +147,71 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Deleted project beta-lib: 1 tasks, 0 attempts · its folder was not touched
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DELETE FORM · 110x30 · mouse
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ Projects · 4 registered · 0 running · 2 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
+│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮9f/beta-lib    │
+│    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
+│               │tasks with their attempts, output, evidence, usage and settings, and        │               │
+│               │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
+│               │                                                                            │eta plan ·     │
+│               │Nothing in                                                                  │               │
+│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│ry: 0 finished │
+│               │-lib is touched: the repository, its commits and stashes stay as they are.  │               │
+│               │Type the project name to delete it                                          │ns it.         │
+│               │▏                                                                           │               │
+│               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
+│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│               │                                                                            │               │
+│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+The open project cannot be deleted · open another one first, or use ktask project-delete
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ WRONG NAME · 110x30 · mouse
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ Projects · 4 registered · 0 running · 2 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
+│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮9f/beta-lib    │
+│    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
+│               │tasks with their attempts, output, evidence, usage and settings, and        │               │
+│               │ktask's own files for this project (logs, evidence, preferences, caches).   │               │
+│               │                                                                            │eta plan ·     │
+│               │Nothing in                                                                  │               │
+│               │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/beta│ry: 0 finished │
+│               │-lib is touched: the repository, its commits and stashes stay as they are.  │               │
+│               │Type the project name to delete it                                          │ns it.         │
+│               │beta▏                                                                       │               │
+│               │command conflict: Type the project's exact name to delete it                │               │
+│               │                                                                            │               │
+│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│               │                                                                            │               │
+│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -181,7 +181,7 @@ fn writable_network(report: &mut Readiness, service: &Service, provider: Option<
                     .map_err(|e| e.to_string())
             })
         }),
-        "Esc, 4 Config, e Preferences: Agent network On; or m Models: Codex execution",
+        "Esc, 9 Config, e Preferences: Agent network On; or m Defaults: Codex execution",
     );
 }
 

@@ -1,10 +1,6 @@
 @@ STARTUP IN A PROJECT · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
- #111 Projects fixture 111
- Run blocked · Missing check and role models · u Readiness
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
@@ -25,15 +21,17 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #111 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -56,15 +54,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
- alpha-app   Projects: 3 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 3 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -87,15 +85,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
- alpha-app   Projects: 2 need you · 1 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 1 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -118,17 +116,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
- beta-lib   Projects: 3 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #221 · Needs approval   |   Queue 1 · History 0
- Queue · last task
- #221 Approve the beta plan
- Pending revision 1 · needs approval · v Approve / n Reject
+ beta-lib : ! #221 Approve the beta plan
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
@@ -149,15 +145,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #221 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING FOLDER · 110x30 · keyboard+mouse
- beta-lib   Projects: 3 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #221 · Needs approval   |   Queue 1 · History 0
- Queue · last task
+ beta-lib : ! #221 Approve the beta plan
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 3 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
@@ -180,15 +178,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 │                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
- alpha-app   Projects: 3 need you · 0 running
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #111 · Pending   |   Queue 110 · History 110
- Queue · Next #112: Projects fixture 112
+ alpha-app : ○ #111 Projects fixture 111
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 110 shown / 110 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 4 / 110 · Model ──────────────────────────────────────────────────╮╭ Details ──────────────────────╮
@@ -211,6 +209,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #127 Pending  Projects fixture 127                           unconfigured││                               │
 │  #128 Pending  Projects fixture 128                           unconfigured││                               │
 │  #129 Pending  Projects fixture 129                           unconfigured││                               │
+│  #130 Pending  Projects fixture 130                           unconfigured││                               │
+│  #131 Pending  Projects fixture 131                           unconfigured││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #114 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #111 [r Run] [u Readiness] [F8 More]
 Opened alpha-app · 0 Projects lists every project; runs continue in the background

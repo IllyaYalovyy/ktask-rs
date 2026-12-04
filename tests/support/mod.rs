@@ -147,24 +147,23 @@ pub fn eventually<T>(what: &str, mut probe: impl FnMut() -> Result<Option<T>>) -
     }
 }
 
-/// A supervisor that is still leaving although the screen already shows its result: a task
-/// paused with a live supervisor, or a session still running with an emptied queue or a
-/// current task that is neither running nor next to run. The header, Session line and
-/// controls are about to change, so no wait settles on such a screen.
+/// Current can show a task that has stopped before its supervisor exits.
 fn leaving(screen: &str) -> bool {
-    let line = |start: &str| screen.lines().find(|line| line.starts_with(start));
-    let ended = line(" Current #")
-        .is_some_and(|task| !task.contains("· Running") && !task.contains("· Pending"));
-    screen.contains("· Paused · supervisor alive")
-        || line(" Session: ").is_some_and(|session| {
-            session.contains("· running ·") && (ended || session.contains("no queued work"))
-        })
+    let identity = screen.lines().next().unwrap_or_default();
+    let active = identity.contains(" : ▶ #")
+        || identity.contains(" : ○ #")
+        || screen.contains("No attempts yet");
+    screen.lines().any(|line| {
+        line.starts_with("│Queue run · pausing")
+            || line.starts_with("│Single run · pausing")
+            || !active
+                && (line.starts_with("│Queue run · running")
+                    || line.starts_with("│Single run · running"))
+    })
 }
 
-/// The end of a run as the TUI settles on it. Current Task already says the queue is
-/// complete while the supervisor is still leaving; a screen to record waits for both.
 pub fn finished(screen: &str) -> bool {
-    screen.contains("· complete · no queued work")
+    screen.contains("Queue run · complete") || screen.contains("Single run · complete")
 }
 
 pub fn location(screen: &str, needle: &str) -> Result<(usize, usize)> {

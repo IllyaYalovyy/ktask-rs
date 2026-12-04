@@ -1,9 +1,9 @@
 @@ MARK DONE FORM · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Mark done #1 Recover a failed check ───────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
 │A live attempt stops first and its uncommitted changes are stashed; │
@@ -16,13 +16,13 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Stopped for a decision         ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ○ #2 Approve the queue interaction
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Recover a failed check                                           │
 │Done · AI                                                           │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY RESOLUTION · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ○ #2 Approve the queue interaction
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Execution: economy / medium                                         │
 │Review: capable / high                                              │

@@ -1,6 +1,6 @@
 @@ form · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -22,8 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIX FORM · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -45,8 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRMATION · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
 │Instruction: Correct the build check                                │
@@ -68,8 +68,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
 │Instruction: Correct the build check                                │
@@ -91,8 +91,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
 │Instruction: Correct the build check                                │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Running · project ──────────────────────────────────╮
 │Not known yet.                                                      │
 │                                                                    │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Running · project ──────────────────────────────────╮
 │Not known yet.                                                      │
 │                                                                    │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ done · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -206,7 +206,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO STEPS · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -229,7 +229,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 70x22 · keyboard
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │- check build: before failed · after passed (after: exit 0)         │
 │                                                                    │
@@ -252,7 +252,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 70x22 · keyboard
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 70x22 · keyboard
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │stays paused; ktask run continues the queue                         │
 │                                                                    │
@@ -298,8 +298,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Agent reports · project ───────────────────────────────────────────╮
 │A read-only agent investigates this project on this host and        │
 │reports what happened and how to fix it. It changes nothing.        │
@@ -321,7 +321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent report #1 · Finished · project ──────────────────────────────╮
 │Agent report #1 · Finished                                          │
 │                                                                    │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT PRESELECTED · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -367,8 +367,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT CONFIRMATION · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Start agent fix · project? ────────────────────────────────────────╮
 │Project: project                                                    │
 │Carries out the proposed steps of report #1                         │
@@ -390,7 +390,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #3 · Running · project ──────────────────────────────────╮
 │marks this step as the owner's                                      │
 │                                                                    │
@@ -413,7 +413,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -436,7 +436,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │Agent fix #2 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -459,7 +459,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -482,7 +482,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fixes · project ─────────────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -505,7 +505,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST FIX · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #3 · Stopped · project ──────────────────────────────────╮
 │Agent fix #3 · Stopped                                              │
 │NOT DONE: Stopped by owner                                          │
@@ -528,7 +528,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent report limits ───────────────────────────────────────────────╮
 │What one report or fix of this project may use; running ones keep   │
 │theirs.                                                             │
@@ -551,7 +551,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 70x22 · mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │VERIFICATION                                                        │
 │Verified: check build failed before and passes now                  │
@@ -574,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 70x22 · mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -597,7 +597,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 70x22 · mouse
- project
+ project : ○ #1 Repair me
 ╭ Agent fix #2 · Done · project ─────────────────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -620,21 +620,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ form · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent fixes · project ─────────────────────────────────────────────────────╮                    │
-│Can run · u Readines│An agent repairs this project on this host, records every change and        │                    │
-│Budget 0 of 3 used  │verifies the result. Apply shows what it may do before it starts.           │                    │
-╰────────────────────│No fixes yet.                                                               │────────────────────╯
-╭ Activity · #1 ─────│Fix                                                                         │─────[Enter Details]╮
-│• #1 created: Repair│< New fix >   click / Space to change                                       │                    │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Agent fixes · project ─────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• #1 created: Repair│An agent repairs this project on this host, records every change and        │                    │
+│                    │verifies the result. Apply shows what it may do before it starts.           │                    │
+│                    │No fixes yet.                                                               │                    │
+│                    │Fix                                                                         │                    │
+│                    │< New fix >   click / Space to change                                       │                    │
 │                    │Carry out                                                                   │                    │
 │                    │< The instruction below >   click / Space to change                         │                    │
 │                    │Instruction (when not a report)                                             │                    │
@@ -657,21 +657,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIX FORM · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent fixes · project ─────────────────────────────────────────────────────╮                    │
-│Can run · u Readines│An agent repairs this project on this host, records every change and        │                    │
-│Budget 0 of 3 used  │verifies the result. Apply shows what it may do before it starts.           │                    │
-╰────────────────────│No fixes yet.                                                               │────────────────────╯
-╭ Activity · #1 ─────│Fix                                                                         │─────[Enter Details]╮
-│• #1 created: Repair│< New fix >   click / Space to change                                       │                    │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Agent fixes · project ─────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• #1 created: Repair│An agent repairs this project on this host, records every change and        │                    │
+│                    │verifies the result. Apply shows what it may do before it starts.           │                    │
+│                    │No fixes yet.                                                               │                    │
+│                    │Fix                                                                         │                    │
+│                    │< New fix >   click / Space to change                                       │                    │
 │                    │Carry out                                                                   │                    │
 │                    │< The instruction below >   click / Space to change                         │                    │
 │                    │Instruction (when not a report)                                             │                    │
@@ -694,21 +694,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRMATION · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readines╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Project: project                                                            │                    │
-╰────────────────────│Instruction: Correct the build check                                        │────────────────────╯
-╭ Activity · #1 ─────│When verified: leave the runner paused                                      │─────[Enter Details]╮
-│• #1 created: Repair│Model: codex/operator · 30m 00s · $5.00                                     │                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Repair╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
+│                    │Project: project                                                            │                    │
+│                    │Instruction: Correct the build check                                        │                    │
+│                    │When verified: leave the runner paused                                      │                    │
+│                    │Model: codex/operator · 30m 00s · $5.00                                     │                    │
 │                    │The runner is paused first.                                                 │                    │
 │                    │May: use ktask commands for this project; repair its folder and Git state   │                    │
 │                    │without discarding work; change this account's setup, never with elevated   │                    │
@@ -731,21 +731,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO write product code · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readines╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Project: project                                                            │                    │
-╰────────────────────│Instruction: Correct the build check                                        │────────────────────╯
-╭ Activity · #1 ─────│When verified: leave the runner paused                                      │─────[Enter Details]╮
-│• #1 created: Repair│Model: codex/operator · 30m 00s · $5.00                                     │                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Repair╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
+│                    │Project: project                                                            │                    │
+│                    │Instruction: Correct the build check                                        │                    │
+│                    │When verified: leave the runner paused                                      │                    │
+│                    │Model: codex/operator · 30m 00s · $5.00                                     │                    │
 │                    │The runner is paused first.                                                 │                    │
 │                    │May: use ktask commands for this project; repair its folder and Git state   │                    │
 │                    │without discarding work; change this account's setup, never with elevated   │                    │
@@ -768,21 +768,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ confirm · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readines╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Project: project                                                            │                    │
-╰────────────────────│Instruction: Correct the build check                                        │────────────────────╯
-╭ Activity · #1 ─────│When verified: leave the runner paused                                      │─────[Enter Details]╮
-│• #1 created: Repair│Model: codex/operator · 30m 00s · $5.00                                     │                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Repair╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
+│                    │Project: project                                                            │                    │
+│                    │Instruction: Correct the build check                                        │                    │
+│                    │When verified: leave the runner paused                                      │                    │
+│                    │Model: codex/operator · 30m 00s · $5.00                                     │                    │
 │                    │The runner is paused first.                                                 │                    │
 │                    │May: use ktask commands for this project; repair its folder and Git state   │                    │
 │                    │without discarding work; change this account's setup, never with elevated   │                    │
@@ -805,21 +805,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
- Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
- Queue · last task   │                                                                            │
- #1 Repair me        │VERIFICATION                                                                │
- Ready · r Run; check│Not verified yet.                                                           │
-╭ Workflow ──────────│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Cost: not reported (limit $5.00) · time limit 30m 00s                       │────────────────────╮
 │Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│STEPS                                                                       │                    │
-│Ready · r Run; check│1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
-│Can run · u Readines│none starts while the fix works                                             │                    │
+│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
+│Ready · r Run; check│Not verified yet.                                                           │                    │
+│Can run · u Readines│- check build: before failed · after not run (before: exit 1)               │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│CHANGED (files, settings, where work went)                                  │────────────────────╯
-╭ Activity · #1 ─────│Nothing recorded.                                                           │─────[Enter Details]╮
-│• #1 created: Repair│                                                                            │                    │
+╰────────────────────│STEPS                                                                       │────────────────────╯
+╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
+│• #1 created: Repair│none starts while the fix works                                             │                    │
+│                    │                                                                            │                    │
+│                    │CHANGED (files, settings, where work went)                                  │                    │
+│                    │Nothing recorded.                                                           │                    │
+│                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │Not known yet.                                                              │                    │
 │                    │                                                                            │                    │
@@ -842,21 +842,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮
- Current #1 · Pending│Cost: not reported (limit $5.00) · time limit 30m 00s                       │
- Queue · last task   │                                                                            │
- #1 Repair me        │VERIFICATION                                                                │
- Ready · r Run; check│Not verified yet.                                                           │
-╭ Workflow ──────────│- check build: before failed · after not run (before: exit 1)               │────────────────────╮
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Running · project ──────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Cost: not reported (limit $5.00) · time limit 30m 00s                       │────────────────────╮
 │Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│STEPS                                                                       │                    │
-│Ready · r Run; check│1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
-│Can run · u Readines│none starts while the fix works                                             │                    │
+│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
+│Ready · r Run; check│Not verified yet.                                                           │                    │
+│Can run · u Readines│- check build: before failed · after not run (before: exit 1)               │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│CHANGED (files, settings, where work went)                                  │────────────────────╯
-╭ Activity · #1 ─────│Nothing recorded.                                                           │─────[Enter Details]╮
-│• #1 created: Repair│                                                                            │                    │
+╰────────────────────│STEPS                                                                       │────────────────────╯
+╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
+│• #1 created: Repair│none starts while the fix works                                             │                    │
+│                    │                                                                            │                    │
+│                    │CHANGED (files, settings, where work went)                                  │                    │
+│                    │Nothing recorded.                                                           │                    │
+│                    │                                                                            │                    │
 │                    │WHAT REMAINS                                                                │                    │
 │                    │Not known yet.                                                              │                    │
 │                    │                                                                            │                    │
@@ -879,21 +879,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -916,21 +916,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ done · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -953,21 +953,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO STEPS · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -990,21 +990,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CHANGED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -1027,21 +1027,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO WHAT REMAINS · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -1064,21 +1064,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ remains · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• #1 created: Repair│none starts while the fix works                                             │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• #1 created: Repair│- check build: before failed · after passed (after: exit 0)                 │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
 │                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
 │                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
@@ -1101,23 +1101,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT FORM · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent reports · project ───────────────────────────────────────────────────╮                    │
-│Can run · u Readines│A read-only agent investigates this project on this host and reports what   │                    │
-│Budget 0 of 3 used  │happened and how to fix it. It changes nothing.                             │                    │
-╰────────────────────│Model: codex/operator · 15 min · $2.00                                      │────────────────────╯
-╭ Activity · #1 ─────│1 report(s):                                                                │─────[Enter Details]╮
-│• agent fix #2: ktas│#1 · Finished · <date> · Explain the current state                          │                    │
-│  README.md'        │Report                                                                      │                    │
-│• #1 created: Repair│< New report >   click / Space to change                                    │                    │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Agent reports · project ───────────────────────────────────────────────────╮─────[Enter Details]╮
+│• agent fix #2: ktas│A read-only agent investigates this project on this host and reports what   │                    │
+│  README.md'        │happened and how to fix it. It changes nothing.                             │                    │
+│• #1 created: Repair│Model: codex/operator · 15 min · $2.00                                      │                    │
+│                    │1 report(s):                                                                │                    │
+│                    │#1 · Finished · <date> · Explain the current state                          │                    │
+│                    │Report                                                                      │                    │
+│                    │< New report >   click / Space to change                                    │                    │
 │                    │Question (blank: explain the current state)                                 │                    │
 │                    │                                                                            │                    │
 │                    │Task ID (blank: current task)                                               │                    │
@@ -1138,23 +1138,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT WITH FIX BUTTON · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent report #1 · Finished · project ──────────────────────────────────────╮
- Current #1 · Pending│Agent report #1 · Finished                                                  │
- Queue · last task   │                                                                            │
- #1 Repair me        │WHAT HAPPENED                                                               │
- Ready · r Run; check│The check command is wrong.                                                 │
-╭ Workflow ──────────│                                                                            │────────────────────╮
-│Setup · Next: Owner │CAUSE                                                                       │                    │
-│○ Setup → ○ Baseline│It names a missing file.                                                    │                    │
-│Ready · r Run; check│                                                                            │                    │
-│Can run · u Readines│Shown by:                                                                   │                    │
-│Budget 0 of 3 used  │- command ls: no such file                                                  │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│PROPOSED FIX (nothing was applied)                                          │─────[Enter Details]╮
-│• agent fix #2: ktas│1. [configuration change] ktask check-set build to test README.md           │                    │
-│  README.md'        │2. [owner only] Decide whether to keep the check                            │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
+│Setup · Next: Owner │                                                                            │                    │
+│○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
+│Ready · r Run; check│The check command is wrong.                                                 │                    │
+│Can run · u Readines│                                                                            │                    │
+│Budget 0 of 3 used  │CAUSE                                                                       │                    │
+╰────────────────────│It names a missing file.                                                    │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• agent fix #2: ktas│Shown by:                                                                   │                    │
+│  README.md'        │- command ls: no such file                                                  │                    │
 │• #1 created: Repair│                                                                            │                    │
+│                    │PROPOSED FIX (nothing was applied)                                          │                    │
+│                    │1. [configuration change] ktask check-set build to test README.md           │                    │
+│                    │2. [owner only] Decide whether to keep the check                            │                    │
+│                    │                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -1175,23 +1175,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT PRESELECTED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent fixes · project ─────────────────────────────────────────────────────╮                    │
-│Can run · u Readines│An agent repairs this project on this host, records every change and        │                    │
-│Budget 0 of 3 used  │verifies the result. Apply shows what it may do before it starts.           │                    │
-╰────────────────────│1 fix(es):                                                                  │────────────────────╯
-╭ Activity · #1 ─────│#2 · fix · Done · <date> · Correct the build check                          │─────[Enter Details]╮
-│• agent fix #2: ktas│Fix                                                                         │                    │
-│  README.md'        │< New fix >   click / Space to change                                       │                    │
-│• #1 created: Repair│Carry out                                                                   │                    │
+│Ready · r Run; checks and repair run automatically                                                                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────╭ Agent fixes · project ─────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• agent fix #2: ktas│An agent repairs this project on this host, records every change and        │                    │
+│  README.md'        │verifies the result. Apply shows what it may do before it starts.           │                    │
+│• #1 created: Repair│1 fix(es):                                                                  │                    │
+│                    │#2 · fix · Done · <date> · Correct the build check                          │                    │
+│                    │Fix                                                                         │                    │
+│                    │< New fix >   click / Space to change                                       │                    │
+│                    │Carry out                                                                   │                    │
 │                    │< Report #1 · Explain the current state >   click / Space to change         │                    │
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
@@ -1212,23 +1212,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT CONFIRMATION · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Repair me
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readines╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Project: project                                                            │                    │
-╰────────────────────│Carries out the proposed steps of report #1                                 │────────────────────╯
-╭ Activity · #1 ─────│When verified: continue the queue                                           │─────[Enter Details]╮
-│• agent fix #2: ktas│Model: codex/operator · 30m 00s · $5.00                                     │                    │
-│  README.md'        │The runner is paused first.                                                 │                    │
-│• #1 created: Repair│May: use ktask commands for this project; repair its folder and Git state   │                    │
+│Can run · u Readiness                                                                                                 │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• agent fix #2: ktas╭ Start agent fix · project? ────────────────────────────────────────────────╮                    │
+│  README.md'        │Project: project                                                            │                    │
+│• #1 created: Repair│Carries out the proposed steps of report #1                                 │                    │
+│                    │When verified: continue the queue                                           │                    │
+│                    │Model: codex/operator · 30m 00s · $5.00                                     │                    │
+│                    │The runner is paused first.                                                 │                    │
+│                    │May: use ktask commands for this project; repair its folder and Git state   │                    │
 │                    │without discarding work; change this account's setup, never with elevated   │                    │
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
@@ -1249,23 +1249,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #2 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #3 · Running · project ──────────────────────────────────────────╮
- Current #1 · Pending│Not verified yet.                                                           │
- Queue · last task   │- check build: before passed · after not run (before: exit 0)               │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│STEPS                                                                       │
-╭ Workflow ──────────│1. [applied] supervisor: Pause the project runner — no runner was running;  │────────────────────╮
-│Setup · Next: Owner │none starts while the fix works                                             │                    │
-│○ Setup → ○ Baseline│2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
-│Ready · r Run; check│report marks this step as the owner's                                       │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CHANGED (files, settings, where work went)                                  │                    │
-╰────────────────────│Nothing recorded.                                                           │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• agent fix #2: ktas│WHAT REMAINS                                                                │                    │
-│  README.md'        │- left for the owner: Decide whether to keep the check — the report marks   │                    │
-│• #1 created: Repair│this step as the owner's                                                    │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #3 · Running · project ──────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Not verified yet.                                                           │────────────────────╮
+│Setup · Next: Owner │- check build: before passed · after not run (before: exit 0)               │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│STEPS                                                                       │                    │
+│Can run · u Readines│1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│Budget 0 of 3 used  │none starts while the fix works                                             │                    │
+╰────────────────────│2. [left for the owner] supervisor: Decide whether to keep the check — the  │────────────────────╯
+╭ Activity · #1 ─────│report marks this step as the owner's                                       │─────[Enter Details]╮
+│• agent fix #2: ktas│                                                                            │                    │
+│  README.md'        │CHANGED (files, settings, where work went)                                  │                    │
+│• #1 created: Repair│Nothing recorded.                                                           │                    │
+│                    │                                                                            │                    │
+│                    │WHAT REMAINS                                                                │                    │
+│                    │- left for the owner: Decide whether to keep the check — the report marks   │                    │
+│                    │this step as the owner's                                                    │                    │
 │                    │                                                                            │                    │
 │                    │PROGRESS                                                                    │                    │
 │                    │· Fixing from report #1 · codex/operator · time limit 30m 00s · cost limit  │                    │
@@ -1286,23 +1286,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue · last task   │NOT DONE: Stopped by owner                                                  │
- #1 Repair me        │The runner stays paused.                                                    │
- Ready · r Run; check│                                                                            │
-╭ Workflow ──────────│VERIFICATION                                                                │────────────────────╮
-│Setup · Next: Owner │Not verified: the fix ended before its verification                         │                    │
-│○ Setup → ○ Baseline│- check build: before passed · after not run (before: exit 0)               │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #3 · Stopped                                                      │────────────────────╮
+│Setup · Next: Owner │NOT DONE: Stopped by owner                                                  │                    │
+│○ Setup → ○ Baseline│The runner stays paused.                                                    │                    │
 │Ready · r Run; check│                                                                            │                    │
-│Can run · u Readines│STEPS                                                                       │                    │
-│Budget 0 of 3 used  │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
-╰────────────────────│none starts while the fix works                                             │────────────────────╯
-╭ Activity · #1 ─────│2. [left for the owner] supervisor: Decide whether to keep the check — the  │─────[Enter Details]╮
-│• agent fix #2: ktas│report marks this step as the owner's                                       │                    │
-│  README.md'        │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
-│• #1 created: Repair│paused: the fix is not verified                                             │                    │
+│Can run · u Readines│VERIFICATION                                                                │                    │
+│Budget 0 of 3 used  │Not verified: the fix ended before its verification                         │                    │
+╰────────────────────│- check build: before passed · after not run (before: exit 0)               │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• agent fix #2: ktas│STEPS                                                                       │                    │
+│  README.md'        │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│• #1 created: Repair│none starts while the fix works                                             │                    │
+│                    │2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
+│                    │report marks this step as the owner's                                       │                    │
+│                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
+│                    │paused: the fix is not verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │Nothing recorded.                                                           │                    │
@@ -1323,23 +1323,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #2 · Done                                                         │
- Queue · last task   │The runner stays paused (ktask run continues).                              │
- #1 Repair me        │                                                                            │
- Ready · r Run; check│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│Fixture fix summary.                                                        │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│○ Setup → ○ Baseline│VERIFICATION                                                                │                    │
-│Ready · r Run; check│Verified: check build failed before and passes now                          │                    │
-│Can run · u Readines│- check build: before failed · after passed (after: exit 0)                 │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #2 · Done · project ─────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #2 · Done                                                         │────────────────────╮
+│Setup · Next: Owner │The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → ○ Baseline│                                                                            │                    │
+│Ready · r Run; check│AGENT SUMMARY                                                               │                    │
+│Can run · u Readines│Fixture fix summary.                                                        │                    │
 │Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity · #1 ─────│1. [applied] supervisor: Pause the project runner — no runner was running;  │─────[Enter Details]╮
-│• agent fix #2: ktas│none starts while the fix works                                             │                    │
-│  README.md'        │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
-│• #1 created: Repair│Check saved: build                                                          │                    │
+╰────────────────────│VERIFICATION                                                                │────────────────────╯
+╭ Activity · #1 ─────│Verified: check build failed before and passes now                          │─────[Enter Details]╮
+│• agent fix #2: ktas│- check build: before failed · after passed (after: exit 0)                 │                    │
+│  README.md'        │                                                                            │                    │
+│• #1 created: Repair│STEPS                                                                       │                    │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│                    │none starts while the fix works                                             │                    │
+│                    │2. [applied] ktask: ktask check-set build --command 'test -f README.md' —   │                    │
+│                    │Check saved: build                                                          │                    │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
 │                    │paused; ktask run continues the queue                                       │                    │
 │                    │                                                                            │                    │
@@ -1360,23 +1360,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEWER FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue · last task   │NOT DONE: Stopped by owner                                                  │
- #1 Repair me        │The runner stays paused.                                                    │
- Ready · r Run; check│                                                                            │
-╭ Workflow ──────────│VERIFICATION                                                                │────────────────────╮
-│Setup · Next: Owner │Not verified: the fix ended before its verification                         │                    │
-│○ Setup → ○ Baseline│- check build: before passed · after not run (before: exit 0)               │                    │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #3 · Stopped                                                      │────────────────────╮
+│Setup · Next: Owner │NOT DONE: Stopped by owner                                                  │                    │
+│○ Setup → ○ Baseline│The runner stays paused.                                                    │                    │
 │Ready · r Run; check│                                                                            │                    │
-│Can run · u Readines│STEPS                                                                       │                    │
-│Budget 0 of 3 used  │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
-╰────────────────────│none starts while the fix works                                             │────────────────────╯
-╭ Activity · #1 ─────│2. [left for the owner] supervisor: Decide whether to keep the check — the  │─────[Enter Details]╮
-│• agent fix #2: ktas│report marks this step as the owner's                                       │                    │
-│  README.md'        │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
-│• #1 created: Repair│paused: the fix is not verified                                             │                    │
+│Can run · u Readines│VERIFICATION                                                                │                    │
+│Budget 0 of 3 used  │Not verified: the fix ended before its verification                         │                    │
+╰────────────────────│- check build: before passed · after not run (before: exit 0)               │────────────────────╯
+╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
+│• agent fix #2: ktas│STEPS                                                                       │                    │
+│  README.md'        │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
+│• #1 created: Repair│none starts while the fix works                                             │                    │
+│                    │2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
+│                    │report marks this step as the owner's                                       │                    │
+│                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
+│                    │paused: the fix is not verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │Nothing recorded.                                                           │                    │
@@ -1397,23 +1397,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS FORM · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Projects · 1 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ───────────────────────────────────────────╮╭ Project ─────────────────────────────────────╮
 │› * project Ready   1 queued · #1 Repair me                           ││project · open                                │
-│                    ╭ Agent fixes · project ─────────────────────────────────────────────────────╮---------------/ktas│
-│                    │An agent repairs this project on this host, records every change and        │project             │
+│                                                                      ││/tmp/ktask-screens-----------------------/ktas│
+│                                                                      ││k-test-scratch/run-000000/project             │
+│                    ╭ Agent fixes · project ─────────────────────────────────────────────────────╮                    │
+│                    │An agent repairs this project on this host, records every change and        │                    │
 │                    │verifies the result. Apply shows what it may do before it starts.           │                    │
-│                    │2 fix(es):                                                                  │                    │
-│                    │#3 · fix · Stopped · <date> · Carry out report #1                           │                    │
-│                    │#2 · fix · Done · <date> · Correct the build check                          │nding               │
-│                    │Fix                                                                         │ory: 0 finished     │
+│                    │2 fix(es):                                                                  │nding               │
+│                    │#3 · fix · Stopped · <date> · Carry out report #1                           │ory: 0 finished     │
+│                    │#2 · fix · Done · <date> · Correct the build check                          │                    │
+│                    │Fix                                                                         │er returns to it.   │
 │                    │< New fix >   click / Space to change                                       │                    │
-│                    │Carry out                                                                   │er returns to it.   │
+│                    │Carry out                                                                   │                    │
 │                    │< The instruction below >   click / Space to change                         │                    │
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
@@ -1434,23 +1434,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST FIX · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮
- Current #1 · Pending│Agent fix #3 · Stopped                                                      │
- Queue · last task   │NOT DONE: Stopped by owner                                                  │
- Projects · 1 registe│The runner stays paused.                                                    │
- Click a project row │                                                                            │
-╭ Projects · 1 / 1 · │VERIFICATION                                                                │────────────────────╮
-│› * project Ready   │Not verified: the fix ended before its verification                         │                    │
-│                    │- check build: before passed · after not run (before: exit 0)               │---------------/ktas│
-│                    │                                                                            │project             │
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  ╭ Agent fix #3 · Stopped · project ──────────────────────────────────────────╮9 Config  0 Projects
+ Projects · 1 registe│Agent fix #3 · Stopped                                                      │
+ Click a project row │NOT DONE: Stopped by owner                                                  │
+╭ Projects · 1 / 1 · │The runner stays paused.                                                    │────────────────────╮
+│› * project Ready   │                                                                            │                    │
+│                    │VERIFICATION                                                                │---------------/ktas│
+│                    │Not verified: the fix ended before its verification                         │project             │
+│                    │- check build: before passed · after not run (before: exit 0)               │                    │
+│                    │                                                                            │                    │
 │                    │STEPS                                                                       │                    │
-│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │                    │
-│                    │none starts while the fix works                                             │                    │
-│                    │2. [left for the owner] supervisor: Decide whether to keep the check — the  │nding               │
-│                    │report marks this step as the owner's                                       │ory: 0 finished     │
+│                    │1. [applied] supervisor: Pause the project runner — no runner was running;  │nding               │
+│                    │none starts while the fix works                                             │ory: 0 finished     │
+│                    │2. [left for the owner] supervisor: Decide whether to keep the check — the  │                    │
+│                    │report marks this step as the owner's                                       │er returns to it.   │
 │                    │3. [left for the owner] supervisor: Continue the queue — the runner stays   │                    │
-│                    │paused: the fix is not verified                                             │er returns to it.   │
+│                    │paused: the fix is not verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │Nothing recorded.                                                           │                    │
@@ -1471,35 +1471,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #3: stop re╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIMITS FORM · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- This project   Defaults for new projects   Shared instance
+ project : ○ #1 Repair me
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: On ╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
-│  Check before task:│What one report or fix of this project may use; running ones keep theirs.   │                    │
-│  Delivery: Local   │Codex reports no cost, so only the time limit bounds it.                    │                    │
-│  Storage: task outp│The model is the operator role in m Defaults; unset, the remediation model. │                    │
-│  Project checks: 1 │Time limit per report (minutes)                                             │                    │
-│  Project profile: N│15▏                                                                         │                    │
-│  Default review len│Cost limit per report (USD)                                                 │                    │
-│  Planning model: co│2.00                                                                        │                    │
-│  Execution model: c│Time limit per fix (minutes)                                                │                    │
-│  Review model: code│30                                                                          │                    │
-│  Validation model: │Cost limit per fix (USD)                                                    │                    │
-│  Remediation model:│5.00                                                                        │                    │
-│  Operator model: co│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Work categories: 0│                                                                            │                    │
-│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Agent network: On                                                                                                   │
+│  Check before task: On                                                                                               │
+│  Delivery: Local   ╭ Agent report limits ───────────────────────────────────────────────────────╮                    │
+│  Storage: task outp│What one report or fix of this project may use; running ones keep theirs.   │                    │
+│  Project checks: 1 │Codex reports no cost, so only the time limit bounds it.                    │                    │
+│  Project profile: N│The model is the operator role in m Defaults; unset, the remediation model. │                    │
+│  Default review len│Time limit per report (minutes)                                             │                    │
+│  Planning model: co│15▏                                                                         │                    │
+│  Execution model: c│Cost limit per report (USD)                                                 │                    │
+│  Review model: code│2.00                                                                        │                    │
+│  Validation model: │Time limit per fix (minutes)                                                │                    │
+│  Remediation model:│30                                                                          │                    │
+│  Operator model: co│Cost limit per fix (USD)                                                    │                    │
+│  Work categories: 0│5.00                                                                        │                    │
+│  Review lens overri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Build cache: Off  │                                                                            │                    │
-│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  Report and fix lim│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │

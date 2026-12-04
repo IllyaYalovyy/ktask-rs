@@ -1,11 +1,11 @@
 @@ Project inherited model · 70x22 · keyboard
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
 │  Check before task: On                                             │
 │  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
@@ -22,7 +22,7 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -45,13 +45,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 70x22 · keyboard
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
 │  Check before task: On                                             │
 │  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
@@ -68,11 +68,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
 │  Agent network: Off                                                │
@@ -83,6 +81,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/inherited [user defaults]                  │
+│  Review model: unconfigured [unset]                                │
+│  Validation model: unconfigured [unset]                            │
 │Check timeout                                                       │
 │600000 ms                                                           │
 │                                                                    │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ User defaults for new projects ────────────────────────────────────╮
 │Model changes also affect existing projects that inherit those      │
 │models. Other settings are copied at project registration. Existing │
@@ -114,11 +114,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default saved · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
 │  Agent network: Off                                                │
@@ -129,6 +127,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/inherited [user defaults]                  │
+│  Review model: unconfigured [unset]                                │
+│  Validation model: unconfigured [unset]                            │
 │Check timeout                                                       │
 │45000 ms                                                            │
 │                                                                    │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Shared work categories ────────────────────────────────────────────╮
 │A work category tells AI turns how to execute, review, validate and │
 │remediate a kind of work. A project's own category overrides the    │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Shared review lenses ──────────────────────────────────────────────╮
 │A review lens is a specialist review, such as concurrency, security │
 │or simplicity. A task that selects lenses is reviewed once per      │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ╭ Lens concurrency (built-in) · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ Lens concurrency (built-in) ───────────────────────────────────────╮
 │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}},      │
 │{{context}}. Task fields and context are always delivered; a        │
@@ -206,9 +206,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared limit editor distinguishes project override · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ╭ Resource limit · scratch_entries ──────────────────────────────────╮
 │Instance value: 200000 entries (built-in) · ceiling 800000 entries  │
 │This project: 65000 entries (project override) · ceiling 260000     │
@@ -228,14 +228,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit setting · 70x22 · keyboard
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+@@ Shared output limit setting · 70x22 · keyboard+mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
+│  Model profiles: 0 saved                                           │
+│  Work category templates: 3 available templates                    │
 │  Review lens templates: 3 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
@@ -252,10 +252,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit editor · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Resource limit · output_rows ──────────────────────────────────────╮
 │Instance value: 100000 rows (built-in) · ceiling 400000 rows        │
 │This project: 100000 rows (built-in) · ceiling 400000 rows          │
@@ -274,14 +274,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit saved · 70x22 · keyboard
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+@@ Shared output limit saved · 70x22 · keyboard+mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
+│  Model profiles: 0 saved                                           │
+│  Work category templates: 3 available templates                    │
 │  Review lens templates: 3 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
@@ -298,13 +298,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared limit shows environment override · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
+│  Work category templates: 3 available templates                    │
+│  Review lens templates: 3 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -321,13 +321,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
+│  Agent network: Off                                                │
 │  Baseline checks: On                                               │
 │  Check timeout: 45000 ms                                           │
 │  Planner approval: Automatic                                       │
@@ -335,6 +334,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Default profile: None                                             │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/inherited [user defaults]                  │
+│  Review model: unconfigured [unset]                                │
 │Execution model                                                     │
 │codex/inherited [user defaults]                                     │
 │                                                                    │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 70x22 · keyboard+mouse
- run-000000
+ run-000000 : No current task
 ╭ User defaults for new projects ────────────────────────────────────╮
 │Model changes also affect existing projects that inherit those      │
 │models. Other settings are copied at project registration. Existing │
@@ -367,13 +367,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 70x22 · keyboard
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
 │  Default review lenses: None                                       │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
@@ -390,13 +390,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
@@ -413,13 +413,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 70x22 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Review lens overrides: 1 project override · 1 user · 1 built-in   │
+│  Build cache: Off                                                  │
 │  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 65000 entries [project override]                 │
@@ -436,13 +436,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 70x22 · mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
@@ -459,13 +459,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 70x22 · mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
@@ -481,60 +481,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit setting · 70x22 · mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · Shared instance ──────────────────────────────────────────╮
-│  scratch_bytes: 4294967296 bytes [built-in]                        │
-│  scratch_entries: 75000 entries [instance default]                 │
-│  artifact_file_bytes: 134217728 bytes [built-in]                   │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
-│  artifact_attempt_files: 4096 files [built-in]                     │
-│  output_bytes: 67108864 bytes [built-in]                           │
-│› output_rows: 100000 rows [built-in]                               │
-│  runner_log_bytes: 45000 bytes [environment]                       │
-│output_rows                                                         │
-│Value: 100000 rows [built-in] · Ceiling: 400000 rows                │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Saved scratch_entries: 75000 entries in force (instance default)
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared output limit saved · 70x22 · mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · Shared instance ──────────────────────────────────────────╮
-│  scratch_bytes: 4294967296 bytes [built-in]                        │
-│  scratch_entries: 75000 entries [instance default]                 │
-│  artifact_file_bytes: 134217728 bytes [built-in]                   │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
-│  artifact_attempt_files: 4096 files [built-in]                     │
-│  output_bytes: 67108864 bytes [built-in]                           │
-│› output_rows: 12345 rows [instance default]                        │
-│  runner_log_bytes: 45000 bytes [environment]                       │
-│output_rows                                                         │
-│Value: 12345 rows [instance default] · Ceiling: 49380 rows          │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Saved output_rows: 12345 rows in force (instance default)
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 70x22 · mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
@@ -551,11 +505,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherited model · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
@@ -580,6 +532,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Execution model                                                                                                       │
 │codex/inherited [user defaults]                                                                                       │
 │                                                                                                                      │
@@ -588,35 +542,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override editor · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Curre╭ Project model defaults ────────────────────────────────────────────────────╮
- No current task   | │Effective models for tasks defined now, and where each comes from (user     │
- Queue · no queued wo│defaults, then the selected profile, then these overrides):                 │
- This project   Defau│planning provider/model                                                     │
-← → Scope · ↑ ↓ Setti│                                                                            │         [Enter Edit]
-╭ Config · This proje│planning effort (optional)                                                  │────────────────────╮
+ run-000000 : No current task
+ 1 Current  2 Queue  ╭ Project model defaults ────────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Effective models for tasks defined now, and where each comes from (user     │            [h About]
+← → Scope · ↑ ↓ Setti│defaults, then the selected profile, then these overrides):                 │         [Enter Edit]
+╭ Config · This proje│planning provider/model                                                     │────────────────────╮
 │  Mouse: Enabled    │                                                                            │                    │
-│  Planner approval: │execution provider/model                                                    │                    │
-│  Agent network: Off│▏                                                                           │                    │
-│  Check before task:│execution effort (optional)                                                 │                    │
-│  Delivery: Local   │                                                                            │                    │
-│  Storage: task outp│review provider/model                                                       │                    │
+│  Planner approval: │planning effort (optional)                                                  │                    │
+│  Agent network: Off│                                                                            │                    │
+│  Check before task:│execution provider/model                                                    │                    │
+│  Delivery: Local   │▏                                                                           │                    │
+│  Storage: task outp│execution effort (optional)                                                 │                    │
 │  Project checks: 0 │                                                                            │                    │
-│  Project profile: N│review effort (optional)                                                    │                    │
+│  Project profile: N│review provider/model                                                       │                    │
 │  Default review len│                                                                            │                    │
-│  Planning model: un│validation provider/model                                                   │                    │
+│  Planning model: un│review effort (optional)                                                    │                    │
 │› Execution model: c│                                                                            │                    │
-│  Review model: unco│validation effort (optional)                                                │                    │
+│  Review model: unco│validation provider/model                                                   │                    │
 │  Validation model: │                                                                            │                    │
-│  Remediation model:│remediation provider/model                                                  │                    │
+│  Remediation model:│validation effort (optional)                                                │                    │
 │  Operator model: un│                                                                            │                    │
-│  Work categories: 1│remediation effort (optional)                                               │                    │
+│  Work categories: 1│remediation provider/model                                                  │                    │
 │  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │operator provider/model                                                     │                    │
+│  Build cache: Off  │remediation effort (optional)                                               │                    │
 │  Report and fix lim│                                                                            │                    │
-│  scratch_bytes: 429│operator effort (optional)                                                  │                    │
+│  scratch_bytes: 429│operator provider/model                                                     │                    │
 │  scratch_entries: 6│                                                                            │                    │
-│  artifact_file_byte│New projects                                                                │                    │
+│  artifact_file_byte│operator effort (optional)                                                  │                    │
+│  artifact_attempt_b│                                                                            │                    │
+│  artifact_attempt_f│New projects                                                                │                    │
 │Execution model     │< Keep their defaults >   click / Space to change                           │                    │
 │codex/inherited [use│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -625,11 +579,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project override saved · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
@@ -654,6 +606,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Execution model                                                                                                       │
 │codex/own-model [project override]                                                                                    │
 │                                                                                                                      │
@@ -662,11 +616,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Default check timeout setting · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
 │  Agent network: Off                                                                                                  │
@@ -691,6 +643,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Check timeout                                                                                                         │
 │600000 ms                                                                                                             │
 │                                                                                                                      │
@@ -699,25 +653,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default editor · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Curre╭ User defaults for new projects ────────────────────────────────────────────╮
- No current task   | │Model changes also affect existing projects that inherit those models.      │
- Queue · no queued wo│Other settings are copied at project registration. Existing task revisions  │
- This project   Defau│execution provider/model                                                    │
-← → Scope · ↑ ↓ Setti│codex/inherited                                                             │         [Enter Edit]
-╭ Config · Defaults f│execution effort (optional)                                                 │────────────────────╮
-│  Agent network: Off│                                                                            │                    │
-│  Baseline checks: O│review provider/model                                                       │                    │
+ run-000000 : No current task
+ 1 Current  2 Queue  ╭ User defaults for new projects ────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Model changes also affect existing projects that inherit those models.      │            [h About]
+← → Scope · ↑ ↓ Setti│Other settings are copied at project registration. Existing task revisions  │         [Enter Edit]
+╭ Config · Defaults f│execution provider/model                                                    │────────────────────╮
+│  Agent network: Off│codex/inherited                                                             │                    │
+│  Baseline checks: O│execution effort (optional)                                                 │                    │
 │› Check timeout: 600│                                                                            │                    │
-│  Planner approval: │review effort (optional)                                                    │                    │
+│  Planner approval: │review provider/model                                                       │                    │
 │  Git delivery mode:│                                                                            │                    │
-│  Default profile: N│validation provider/model                                                   │                    │
+│  Default profile: N│review effort (optional)                                                    │                    │
 │  Planning model: un│                                                                            │                    │
-│  Execution model: c│validation effort (optional)                                                │                    │
+│  Execution model: c│validation provider/model                                                   │                    │
 │  Review model: unco│                                                                            │                    │
-│  Validation model: │remediation provider/model                                                  │                    │
+│  Validation model: │validation effort (optional)                                                │                    │
 │  Remediation model:│                                                                            │                    │
-│  Operator model: un│remediation effort (optional)                                               │                    │
+│  Operator model: un│remediation provider/model                                                  │                    │
+│                    │                                                                            │                    │
+│                    │remediation effort (optional)                                               │                    │
 │                    │                                                                            │                    │
 │                    │operator provider/model                                                     │                    │
 │                    │                                                                            │                    │
@@ -736,11 +690,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ New project default saved · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
 │  Agent network: Off                                                                                                  │
@@ -765,6 +717,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Check timeout                                                                                                         │
 │45000 ms                                                                                                              │
 │                                                                                                                      │
@@ -773,24 +727,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared work categories · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued wo╭ Shared work categories ────────────────────────────────────────────────────╮
- This project   Defau│A work category tells AI turns how to execute, review, validate and         │
-← → Scope · ↑ ↓ Setti│remediate a kind of work. A project's own category overrides the user scope │         [Enter Edit]
-╭ Config · Shared ins│and the built-in code, documents and art categories of the same name;       │────────────────────╮
-│  Model profiles: 0 │choose one on a task's form.                                                │                    │
-│› Work category temp│                                                                            │                    │
-│  Review lens templa│Categories:                                                                 │                    │
-│  scratch_bytes: 429│code · built-in scope · project checks apply · Source code: project checks  │                    │
-│  scratch_entries: 2│gate it and the diff is held to the Clean Code bar.                         │                    │
-│  artifact_file_byte│documents · built-in scope · project checks do not apply · Documents, plans │                    │
-│  artifact_attempt_b│and other non-code files: no project checks.                                │                    │
-│  artifact_attempt_f│art · built-in scope · project checks do not apply · Images, icons, sound   │                    │
-│  output_bytes: 6710│and other assets: no project checks; judged on the deliverables.            │                    │
-│  output_rows: 10000│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│  runner_log_bytes: │templates it was defined with.                                              │                    │
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setti╭ Shared work categories ────────────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · Shared ins│A work category tells AI turns how to execute, review, validate and         │────────────────────╮
+│  Model profiles: 0 │remediate a kind of work. A project's own category overrides the user scope │                    │
+│› Work category temp│and the built-in code, documents and art categories of the same name;       │                    │
+│  Review lens templa│choose one on a task's form.                                                │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2│Categories:                                                                 │                    │
+│  artifact_file_byte│code · built-in scope · project checks apply · Source code: project checks  │                    │
+│  artifact_attempt_b│gate it and the diff is held to the Clean Code bar.                         │                    │
+│  artifact_attempt_f│documents · built-in scope · project checks do not apply · Documents, plans │                    │
+│  output_bytes: 6710│and other non-code files: no project checks.                                │                    │
+│  output_rows: 10000│art · built-in scope · project checks do not apply · Images, icons, sound   │                    │
+│  runner_log_bytes: │and other assets: no project checks; judged on the deliverables.            │                    │
+│                    │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│                    │templates it was defined with.                                              │                    │
 │                    │Select a category and choose Apply to edit, preview, override or delete it. │                    │
 │                    │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
 │                    │Task fields and context are always delivered; a placeholder only chooses    │                    │
@@ -810,24 +764,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Curre╭ Shared review lenses ──────────────────────────────────────────────────────╮
- No current task   | │A review lens is a specialist review, such as concurrency, security or      │
- Queue · no queued wo│simplicity. A task that selects lenses is reviewed once per lens, each in   │
- This project   Defau│its own read-only session, instead of by the single ordinary review; one    │
-← → Scope · ↑ ↓ Setti│repair is requested only after every lens has finished. Specialist reviews  │         [Enter Edit]
-╭ Config · Shared ins│are opt-in: choose lenses on a task's form or as the project's defaults.    │────────────────────╮
-│  Model profiles: 0 │                                                                            │                    │
-│  Work category temp│Shared templates are available to every project. A project override takes   │                    │
-│› Review lens templa│precedence for that project.                                                │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2│Lenses:                                                                     │                    │
-│  artifact_file_byte│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│  artifact_attempt_b│cleanup, each with a concrete interleaving.                                 │                    │
-│  artifact_attempt_f│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│  output_bytes: 6710│secrets, each with a reachable abuse.                                       │                    │
-│  output_rows: 10000│simplicity · user scope · Duplication, speculative generality and needless  │                    │
-│  runner_log_bytes: │complexity, each with its maintenance cost.                                 │                    │
+ run-000000 : No current task
+ 1 Current  2 Queue  ╭ Shared review lenses ──────────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│A review lens is a specialist review, such as concurrency, security or      │            [h About]
+← → Scope · ↑ ↓ Setti│simplicity. A task that selects lenses is reviewed once per lens, each in   │         [Enter Edit]
+╭ Config · Shared ins│its own read-only session, instead of by the single ordinary review; one    │────────────────────╮
+│  Model profiles: 0 │repair is requested only after every lens has finished. Specialist reviews  │                    │
+│  Work category temp│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
+│› Review lens templa│                                                                            │                    │
+│  scratch_bytes: 429│Shared templates are available to every project. A project override takes   │                    │
+│  scratch_entries: 2│precedence for that project.                                                │                    │
+│  artifact_file_byte│                                                                            │                    │
+│  artifact_attempt_b│Lenses:                                                                     │                    │
+│  artifact_attempt_f│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│  output_bytes: 6710│cleanup, each with a concrete interleaving.                                 │                    │
+│  output_rows: 10000│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│  runner_log_bytes: │secrets, each with a reachable abuse.                                       │                    │
+│                    │simplicity · user scope · Duplication, speculative generality and needless  │                    │
+│                    │complexity, each with its maintenance cost.                                 │                    │
 │                    │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
 │                    │instructions it was defined with.                                           │                    │
 │                    │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
@@ -847,24 +801,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ╭ Lens concurrency (built-in) · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setti╭ Lens concurrency (built-in) ───────────────────────────────────────────────╮         [Enter Edit]
-╭ Config · Shared ins│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │────────────────────╮
-│  Model profiles: 0 │Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  Work category temp│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│› Review lens templa│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│  scratch_bytes: 429│The supervisor's rules, evidence handling and response schema are added     │                    │
-│  scratch_entries: 2│around every lens and cannot be edited here.                                │                    │
-│  artifact_file_byte│Save in the project scope to override a user or built-in lens of the same   │                    │
-│  artifact_attempt_b│name for this project only. Preview shows the effective prompt for an       │                    │
-│  artifact_attempt_f│example task (select a task first to preview its content), with             │                    │
-│  output_bytes: 6710│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  output_rows: 10000│Lens name                                                                   │                    │
-│  runner_log_bytes: │concurrency▏                                                                │                    │
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Model profiles: 0 ╭ Lens concurrency (built-in) ───────────────────────────────────────────────╮                    │
+│  Work category temp│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│› Review lens templa│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  scratch_bytes: 429│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  scratch_entries: 2│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  artifact_file_byte│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  artifact_attempt_b│around every lens and cannot be edited here.                                │                    │
+│  artifact_attempt_f│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  output_bytes: 6710│name for this project only. Preview shows the effective prompt for an       │                    │
+│  output_rows: 10000│example task (select a task first to preview its content), with             │                    │
+│  runner_log_bytes: │runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│                    │Lens name                                                                   │                    │
+│                    │concurrency▏                                                                │                    │
 │                    │Action                                                                      │                    │
 │                    │< Save >   click / Space to change                                          │                    │
 │                    │Save in                                                                     │                    │
@@ -884,24 +838,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared limit editor distinguishes project override · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
 │  Review lens templates: 3 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│› scratch_entries: 2╭ Resource limit · scratch_entries ──────────────────────────────────────────╮                    │
-│  artifact_file_byte│Instance value: 200000 entries (built-in) · ceiling 800000 entries          │                    │
-│  artifact_attempt_b│This project: 65000 entries (project override) · ceiling 260000 entries     │                    │
-│  artifact_attempt_f│Built-in value: 200000 entries.                                             │                    │
-│  output_bytes: 6710│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│  output_rows: 10000│Instance default value (blank = built-in)                                   │                    │
-│  runner_log_bytes: │▏                                                                           │                    │
+│› scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_b╭ Resource limit · scratch_entries ──────────────────────────────────────────╮                    │
+│  artifact_attempt_f│Instance value: 200000 entries (built-in) · ceiling 800000 entries          │                    │
+│  output_bytes: 6710│This project: 65000 entries (project override) · ceiling 260000 entries     │                    │
+│  output_rows: 10000│Built-in value: 200000 entries.                                             │                    │
+│  runner_log_bytes: │The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│                    │Instance default value (blank = built-in)                                   │                    │
+│                    │▏                                                                           │                    │
 │                    │Instance default ceiling (blank = built-in)                                 │                    │
 │                    │                                                                            │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
@@ -921,11 +875,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 User defaults saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit setting · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
@@ -950,6 +902,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │output_rows                                                                                                           │
 │Value: 100000 rows [built-in] · Ceiling: 400000 rows                                                                  │
 │                                                                                                                      │
@@ -958,24 +912,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit editor · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
 │  Review lens templates: 3 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│  scratch_entries: 7╭ Resource limit · output_rows ──────────────────────────────────────────────╮                    │
-│  artifact_file_byte│Instance value: 100000 rows (built-in) · ceiling 400000 rows                │                    │
-│  artifact_attempt_b│This project: 100000 rows (built-in) · ceiling 400000 rows                  │                    │
-│  artifact_attempt_f│Built-in value: 100000 rows.                                                │                    │
-│  output_bytes: 6710│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│› output_rows: 10000│Instance default value (blank = built-in)                                   │                    │
-│  runner_log_bytes: │▏                                                                           │                    │
+│  scratch_entries: 75000 entries [instance default]                                                                   │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_b╭ Resource limit · output_rows ──────────────────────────────────────────────╮                    │
+│  artifact_attempt_f│Instance value: 100000 rows (built-in) · ceiling 400000 rows                │                    │
+│  output_bytes: 6710│This project: 100000 rows (built-in) · ceiling 400000 rows                  │                    │
+│› output_rows: 10000│Built-in value: 100000 rows.                                                │                    │
+│  runner_log_bytes: │The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│                    │Instance default value (blank = built-in)                                   │                    │
+│                    │▏                                                                           │                    │
 │                    │Instance default ceiling (blank = built-in)                                 │                    │
 │                    │                                                                            │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
@@ -995,11 +949,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved scratch_entries: 75000 entries in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared output limit saved · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
@@ -1024,6 +976,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │output_rows                                                                                                           │
 │Value: 12345 rows [instance default] · Ceiling: 49380 rows                                                            │
 │                                                                                                                      │
@@ -1032,11 +986,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared limit shows environment override · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
@@ -1061,6 +1013,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │runner_log_bytes                                                                                                      │
 │Value: 45000 bytes [environment] · Ceiling: 180000 bytes                                                              │
 │                                                                                                                      │
@@ -1069,11 +1023,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model setting explains its reach · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
 │  Agent network: Off                                                                                                  │
@@ -1097,6 +1049,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Execution model                                                                                                       │
 │codex/inherited [user defaults]                                                                                       │
 │                                                                                                                      │
@@ -1106,25 +1060,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Inherited model editor explains its reach · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Curre╭ User defaults for new projects ────────────────────────────────────────────╮
- No current task   | │Model changes also affect existing projects that inherit those models.      │
- Queue · no queued wo│Other settings are copied at project registration. Existing task revisions  │
- This project   Defau│planning provider/model                                                     │
-← → Scope · ↑ ↓ Setti│                                                                            │         [Enter Edit]
-╭ Config · Defaults f│planning effort (optional)                                                  │────────────────────╮
+ run-000000 : No current task
+ 1 Current  2 Queue  ╭ User defaults for new projects ────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Model changes also affect existing projects that inherit those models.      │            [h About]
+← → Scope · ↑ ↓ Setti│Other settings are copied at project registration. Existing task revisions  │         [Enter Edit]
+╭ Config · Defaults f│planning provider/model                                                     │────────────────────╮
 │  Agent network: Off│                                                                            │                    │
-│  Baseline checks: O│execution provider/model                                                    │                    │
-│  Check timeout: 450│codex/inherited▏                                                            │                    │
-│  Planner approval: │execution effort (optional)                                                 │                    │
-│  Git delivery mode:│                                                                            │                    │
-│  Default profile: N│review provider/model                                                       │                    │
+│  Baseline checks: O│planning effort (optional)                                                  │                    │
+│  Check timeout: 450│                                                                            │                    │
+│  Planner approval: │execution provider/model                                                    │                    │
+│  Git delivery mode:│codex/inherited▏                                                            │                    │
+│  Default profile: N│execution effort (optional)                                                 │                    │
 │  Planning model: un│                                                                            │                    │
-│› Execution model: c│review effort (optional)                                                    │                    │
+│› Execution model: c│review provider/model                                                       │                    │
 │  Review model: unco│                                                                            │                    │
-│  Validation model: │validation provider/model                                                   │                    │
+│  Validation model: │review effort (optional)                                                    │                    │
 │  Remediation model:│                                                                            │                    │
-│  Operator model: un│validation effort (optional)                                                │                    │
+│  Operator model: un│validation provider/model                                                   │                    │
+│                    │                                                                            │                    │
+│                    │validation effort (optional)                                                │                    │
 │                    │                                                                            │                    │
 │                    │remediation provider/model                                                  │                    │
 │                    │                                                                            │                    │
@@ -1143,11 +1097,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work categories · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
@@ -1172,6 +1124,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Work categories                                                                                                       │
 │1 project override · 0 user · 2 built-in                                                                              │
 │                                                                                                                      │
@@ -1180,11 +1134,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Review lens overrides · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Mouse: Enabled                                                                                                      │
@@ -1209,6 +1161,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │Review lens overrides                                                                                                 │
 │1 project override · 1 user · 1 built-in                                                                              │
 │                                                                                                                      │
@@ -1217,13 +1171,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project inherits shared output limit · 120x36 · keyboard+mouse
- run-000000
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Agent network: Off                                                                                                  │
+│  Check before task: On                                                                                               │
 │  Delivery: Local                                                                                                     │
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │

@@ -1,10 +1,6 @@
 @@ LIVE SQLITE BEFORE release_over_copy=false · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -13,6 +9,10 @@
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -22,12 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=false · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -36,6 +32,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=false · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -59,6 +55,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -68,12 +68,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=false · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -82,6 +78,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│NEW SQLITE OUTPUT 00                                                │
+│NEW SQLITE OUTPUT 01                                                │
+│NEW SQLITE OUTPUT 02                                                │
+│NEW SQLITE OUTPUT 03                                                │
 │NEW SQLITE OUTPUT 04                                                │
 │NEW SQLITE OUTPUT 05                                                │
 │NEW SQLITE OUTPUT 06                                                │
@@ -91,12 +91,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=false · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -104,6 +100,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -122,12 +122,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=false · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -135,6 +131,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -153,12 +153,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=false · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -166,6 +162,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -184,12 +184,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=false · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -197,6 +193,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
 │Persistent line 14                                                                                                    │
 │Persistent line 15                                                                                                    │
 │Persistent line 16                                                                                                    │
@@ -215,12 +215,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=true · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -229,6 +225,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -238,12 +238,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=true · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -252,6 +248,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -261,12 +261,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=true · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -275,6 +271,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ─────────────────────────[Enter Details]╮
+│Persistent line 11                                                  │
+│Persistent line 12                                                  │
+│Persistent line 13                                                  │
+│Persistent line 14                                                  │
 │Persistent line 15                                                  │
 │Persistent line 16                                                  │
 │Persistent line 17                                                  │
@@ -284,12 +284,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=true · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -298,6 +294,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│NEW SQLITE OUTPUT 00                                                │
+│NEW SQLITE OUTPUT 01                                                │
+│NEW SQLITE OUTPUT 02                                                │
+│NEW SQLITE OUTPUT 03                                                │
 │NEW SQLITE OUTPUT 04                                                │
 │NEW SQLITE OUTPUT 05                                                │
 │NEW SQLITE OUTPUT 06                                                │
@@ -307,12 +307,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=true · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -320,6 +316,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -338,12 +338,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=true · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -351,6 +347,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -369,12 +369,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=true · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -382,6 +378,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 1 ───────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 02                                                                                                    │
+│Persistent line 03                                                                                                    │
+│Persistent line 04                                                                                                    │
+│Persistent line 05                                                                                                    │
 │Persistent line 06                                                                                                    │
 │Persistent line 07                                                                                                    │
 │Persistent line 08                                                                                                    │
@@ -400,12 +400,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=true · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Live log selection
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Live log selection
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -413,6 +409,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Persistent line 10                                                                                                    │
+│Persistent line 11                                                                                                    │
+│Persistent line 12                                                                                                    │
+│Persistent line 13                                                                                                    │
 │Persistent line 14                                                                                                    │
 │Persistent line 15                                                                                                    │
 │Persistent line 16                                                                                                    │

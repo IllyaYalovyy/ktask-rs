@@ -1,5 +1,5 @@
 @@ OLDER PUSH CONFIRMED · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#2 Interrupted second push                                          │
 │Outcome: Marked done                                                │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PUSH ACKNOWLEDGEMENT MISSING · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Interrupted publication                                          │
 │Outcome: Marked done                                                │
@@ -45,32 +45,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLDER PUSH CONFIRMED · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#2 Interrupted second push                                                  │
- Queue · no queued wo│Outcome: Marked done                                                        │
- History · 2 shown / │Delivery: origin/ktask/topic → main                                         │
-[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
-╭ History · 1 / 2 · F│Commit: 3333333333333333333333333333333333333333                            │────────────────────╮
-│› #2   Done     Inte│Push confirmed for 2222222222222222222222222222222222222222                 │ush                 │
-│  #1   Done     Inte│Push confirmation unavailable for this commit                               │I · finished <date> │
-│                    │Reason: Owner closed the task                                               │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 2 shown / │#2 Interrupted second push                                                  │
+[f Filter: All] [/ Se│Outcome: Marked done                                                        │
+╭ History · 1 / 2 · F│Delivery: origin/ktask/topic → main                                         │────────────────────╮
+│› #2   Done     Inte│Remote: https://github.com/owner/repo.git                                   │ush                 │
+│  #1   Done     Inte│Commit: 3333333333333333333333333333333333333333                            │I · finished <date> │
+│                    │Push confirmed for 2222222222222222222222222222222222222222                 │                    │
+│                    │Push confirmation unavailable for this commit                               │                    │
+│                    │Reason: Owner closed the task                                               │ task               │
 │                    │Resolved by: human: owner                                                   │                    │
-│                    │Last attempt #2: interrupted · Interrupted before push acknowledgement      │ task               │
+│                    │Last attempt #2: interrupted · Interrupted before push acknowledgement      │art                 │
 │                    │                                                                            │                    │
-│                    │#2 v4 · Done · ai                                                           │art                 │
+│                    │#2 v4 · Done · ai                                                           │et                  │
 │                    │Interrupted second push                                                     │                    │
-│                    │Actions: Copy to queue                                                      │et                  │
-│                    │Current Revision 1 · Interrupted second push                                │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Persist a real task                                                   │ture-model / none   │
-│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
-│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
-│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
-│                    │validation: codex/fixture-judge-2 / none                                    │                    │
-│                    │remediation: codex/fixture-judge-3 / none                                   │d · Active <t>      │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Interrupted second push                                │ture-model / none   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │e-judge-1 / none    │
+│                    │Goal: Persist a real task                                                   │xture-judge-2 / none│
+│                    │Acceptance: 1: Survives restart                                             │ixture-judge-3 /    │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │review: codex/fixture-judge-1 / none                                        │d · Active <t>      │
+│                    │validation: codex/fixture-judge-2 / none                                    │nknown · cache read │
+│                    │remediation: codex/fixture-judge-3 / none                                   │e unknown · output  │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #2: interrupted · revision 1 · active <t> · waiting <t>         │                    │
 │                    │  Outcome: Interrupted before push acknowledgement                          │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
@@ -80,32 +80,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PUSH ACKNOWLEDGEMENT MISSING · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#1 Interrupted publication                                                  │
- Queue · no queued wo│Outcome: Marked done                                                        │
- History · 2 shown / │Intended destination: origin/ktask/topic → main                             │
-[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
-╭ History · 2 / 2 · F│Commit: 3333333333333333333333333333333333333333                            │────────────────────╮
-│  #2   Done     Inte│Push confirmation unavailable for this commit                               │ion                 │
-│› #1   Done     Inte│Reason: Owner closed the task                                               │I · finished <date> │
-│                    │Resolved by: human: owner                                                   │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 2 shown / │#1 Interrupted publication                                                  │
+[f Filter: All] [/ Se│Outcome: Marked done                                                        │
+╭ History · 2 / 2 · F│Intended destination: origin/ktask/topic → main                             │────────────────────╮
+│  #2   Done     Inte│Remote: https://github.com/owner/repo.git                                   │ion                 │
+│› #1   Done     Inte│Commit: 3333333333333333333333333333333333333333                            │I · finished <date> │
+│                    │Push confirmation unavailable for this commit                               │                    │
+│                    │Reason: Owner closed the task                                               │                    │
+│                    │Resolved by: human: owner                                                   │ task               │
 │                    │Last attempt #1: interrupted · Interrupted before push acknowledgement      │                    │
-│                    │                                                                            │ task               │
+│                    │                                                                            │art                 │
 │                    │#1 v4 · Done · ai                                                           │                    │
-│                    │Interrupted publication                                                     │art                 │
+│                    │Interrupted publication                                                     │et                  │
 │                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Interrupted publication                                │et                  │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │ture-model / none   │
-│                    │execution: codex/fixture-model / none                                       │e-judge-1 / none    │
-│                    │review: codex/fixture-judge-1 / none                                        │xture-judge-2 / none│
-│                    │validation: codex/fixture-judge-2 / none                                    │ixture-judge-3 /    │
-│                    │remediation: codex/fixture-judge-3 / none                                   │                    │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │d · Active <t>      │
-│                    │Task usage: none yet                                                        │nknown · cache read │
-│                    │Attempt 1 · #1: interrupted · revision 1 · active <t> · waiting <t>         │e unknown · output  │
+│                    │Current Revision 1 · Interrupted publication                                │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
+│                    │Goal: Persist a real task                                                   │e-judge-1 / none    │
+│                    │Acceptance: 1: Survives restart                                             │xture-judge-2 / none│
+│                    │execution: codex/fixture-model / none                                       │ixture-judge-3 /    │
+│                    │review: codex/fixture-judge-1 / none                                        │                    │
+│                    │validation: codex/fixture-judge-2 / none                                    │d · Active <t>      │
+│                    │remediation: codex/fixture-judge-3 / none                                   │nknown · cache read │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Task usage: none yet                                                        │                    │
+│                    │Attempt 1 · #1: interrupted · revision 1 · active <t> · waiting <t>         │                    │
 │                    │  Outcome: Interrupted before push acknowledgement                          │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │

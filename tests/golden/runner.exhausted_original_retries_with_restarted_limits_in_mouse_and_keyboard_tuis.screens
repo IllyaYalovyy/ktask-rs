@@ -1,18 +1,16 @@
 @@ EXHAUSTED CURRENT · 100x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Session: Run one · stopped · Task #1 stopped (review): Remediation did not finish the task after 3…
- #1 Original at its coding limit
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Original at its coding limit
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺ → ✗ Review×23 <t> → ✗ Validate×23 <t>  │
 │→ ✗ Repair×25 <t> → ○ Commit → – Push                                                             │
 │Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.     │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it · Blockers…│
 │Verify reused from task #1 · build                                                                │
 │Budget 1 of 1 used                                                                                │
+│Single run · stopped · Task #1 stopped (review): Remediation did not finish the task after 3 reme…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are       ┃
@@ -35,20 +33,22 @@
 │• Workflow · Validate · repair round 9/10       ││                                                │
 │• Workflow · Review · repair round 9/10         ││                                                │
 │• Workflow · Check · repair round 9/10          ││                                                │
+│  Why: result.txt:1: the reviewers finding is…  ││                                                │
+│• Workflow · Fix · repair round 9/10            ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRIED CURRENT · 100x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

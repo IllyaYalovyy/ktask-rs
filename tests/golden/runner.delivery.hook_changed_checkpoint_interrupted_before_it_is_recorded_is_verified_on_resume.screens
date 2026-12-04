@@ -1,29 +1,29 @@
 @@ HOOK REVERIFICATION DETAILS · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Que╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   |   Queue 0 │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Session: Run one · complete · │Outcome: Checks, independent review and validation passed after 0 repair    │ir rounds
- History · 1 shown / 1 total · │rounds                                                                      │
-[f Filter: All] [/ Search: type│Output page 1 / 1 · chunk 1 / 1 · 15 records · newest first · snapshot #15  │
-╭ History · 1 / 1 · Finished At│                                                                            │──────────────────────────────╮
-│› #1   Done     Recover a hook│#15 [stdout] Validation verdict · complete: Verified result                 │anged checkpoint              │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │success · AI · finished <date>│
-│                              │#14 [system] validation: codex/validation · resume session                  │                              │
+ project : No current task
+ 1 Current  2 Queue  3 History ╭ Task details / attempts ───────────────────────────────────────────────────╮          9 Config  0 Projects
+ History · 1 shown / 1 total · │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+[f Filter: All] [/ Search: type│Outcome: Checks, independent review and validation passed after 0 repair    │
+╭ History · 1 / 1 · Finished At│rounds                                                                      │──────────────────────────────╮
+│› #1   Done     Recover a hook│Output page 1 / 1 · chunk 1 / 1 · 15 records · newest first · snapshot #15  │anged checkpoint              │
+│                              │                                                                            │success · AI · finished <date>│
+│                              │#15 [stdout] Validation verdict · complete: Verified result                 │                              │
+│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                              │
+│                              │#14 [system] validation: codex/validation · resume session                  │lt.txt containing verified    │
 │                              │#13 [stdout] Review verdict · complete: Verified result                     │                              │
-│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │lt.txt containing verified    │
+│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │ contains verified            │
 │                              │#12 [system] review: codex/review · resume session                          │                              │
-│                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │ contains verified            │
+│                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │ new tokens                   │
 │                              │#10 [system] Commit hooks changed checkpoint                                │                              │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │ new tokens                   │
-│                              │paths: A stamp.txt · rerunning checks, review and validation before         │                              │
-│                              │delivery; repair count retained                                             │                              │
-│                              │#9 [system] Execution started; results require checks, review and validation│execution / none              │
-│                              │#8 [stdout] Validation verdict · complete: Verified result                  │iew / none                    │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │/validation / none            │
-│                              │#7 [system] validation: codex/validation · new session                      │x/remediation / none          │
-│                              │#6 [stdout] Review verdict · complete: Verified result                      │· Active <t> · waited <t>     │
-│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │d 180 · cache read 120 · cache│
-│                              │#5 [system] review: codex/review · new session                              │30 · 210 new tokens           │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │                              │
+│                              │paths: A stamp.txt · rerunning checks, review and validation before         │execution / none              │
+│                              │delivery; repair count retained                                             │iew / none                    │
+│                              │#9 [system] Execution started; results require checks, review and validation│/validation / none            │
+│                              │#8 [stdout] Validation verdict · complete: Verified result                  │x/remediation / none          │
+│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │· Active <t> · waited <t>     │
+│                              │#7 [system] validation: codex/validation · new session                      │d 180 · cache read 120 · cache│
+│                              │#6 [stdout] Review verdict · complete: Verified result                      │30 · 210 new tokens           │
+│                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │                              │
+│                              │#5 [system] review: codex/review · new session                              │                              │
 │                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │                              │
 │                              │#3 [stdout] Worker claim (unverified) · complete: Verified result           │                              │
 │                              │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt │                              │

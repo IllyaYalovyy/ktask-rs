@@ -1,10 +1,6 @@
 @@ REAL 1 Current · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
- #3 Cancel and copy
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,19 +13,23 @@
 │• #3 created: Cancel and copy    ││Goal: Persist a real task        │
 │                                 ││Proof: Survives restart          │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #3 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 2 Queue · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Missing check and role models ─────────────────────╮
 │› #3   Pending  Cancel and copy                                     │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -45,10 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 3 History · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────╮
@@ -63,16 +61,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ REAL 4 Config · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
- This project   Defaults for new projects   Shared instance
+@@ REAL 9 Config · 70x22 · mouse
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -83,6 +81,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -90,13 +90,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ REAL 5 About · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
- About
-
+@@ REAL ABOUT · 70x22 · mouse
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ About ─────────────────────────────────────────────────────────────╮
 │ktask RS                                                            │
 │A visual workspace for supervising AI coding tasks.                 │
@@ -106,18 +104,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Production and development use separate data roots.                 │
 │--demo uses simulated tasks. --paths shows data locations.          │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
-│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE STATS · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Project statistics ────────────────────────────────────────────────╮
 │Queue: 1                                                            │
 │History: 2                                                          │
@@ -137,10 +137,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE EVENTS · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #3 Cancel and copy
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Project events ────────────────────────────────────────────────────╮
 │#3 created: Cancel and copy                                         │
 │#2 cancelled: Cancelled by owner                                    │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE HELP · 70x22 · mouse
- project
+ project : ○ #3 Cancel and copy
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │Changes save immediately. r runs the current task in a background   │
 │supervisor; p pauses it.                                            │

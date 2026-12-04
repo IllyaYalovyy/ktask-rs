@@ -1,15 +1,12 @@
 @@ STARTUP RESOURCE PTY first · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
- #1 Inspect startup output pressure
- Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+ project : ‖ #1 Inspect startup output pressure
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retained.…│
 │Limit output_bytes                                                                                                    │
 │Now 1 · needed 64                                                                                                     │
 │Cannot raise · + explains                                                                                             │
@@ -29,35 +26,38 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [+ Raise and resume] [Enter Details] [o Log] [g Path] [p Pause] [s Stop] [D Mark done] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY refused · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retai…
- #1 Inspect startup output pressure
- Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+ project : ‖ #1 Inspect startup output pressure
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
 │Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
-│Budget 0 of 3 used  ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│Limit output_bytes  │Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that   │                    │
-│Now 1 · needed 64   │caused the pause has changed, so the same work would pause again.           │                    │
-│Cannot raise · + exp│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
-╰────────────────────│variable                                                                    │────────────────────╯
-╭ Activity · #1 ─────│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │─────[Enter Details]╮
-│• command conflict: │variable                                                                    │ified               │
-│  bytes, needed 64 b│New value                                                                   │                    │
-│• Supervisor yielded│▏                                                                           │                    │
-│• Resource limit: at│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
-│  100000 rows; captu│                                                                            │                    │
-│• Supervisor started│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│• Current task attem│                                                                            │                    │
-│• #1 created: Inspec╰────────────────────────────────────────────────────────────────────────────╯                    │
+│Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused: Resource limit: attempt output exceeds 1 bytes or 100000 rows; captured output retained.…│
+│Limit output_bytes                                                                                                    │
+│Now 1 · needed 64                                                                                                     │
+│Cannot raise · + exp╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
+╰────────────────────│Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that   │────────────────────╯
+╭ Activity · #1 ─────│caused the pause has changed, so the same work would pause again.           │─────[Enter Details]╮
+│• command conflict: │KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │ified               │
+│  bytes, needed 64 b│variable                                                                    │                    │
+│• Supervisor yielded│KTASK_OUTPUT_BYTES overrides the stored output_bytes; change or unset that  │                    │
+│• Resource limit: at│variable                                                                    │                    │
+│  100000 rows; captu│New value                                                                   │                    │
+│• Supervisor started│▏                                                                           │                    │
+│• Current task attem│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│• #1 created: Inspec│                                                                            │                    │
+│                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -69,10 +69,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 command conflict: Resume refused: output_bytes is 1 bytes, needed 64 bytes and nothing that caused the pause has change…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP RESOURCE PTY recovered · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -96,6 +94,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││3 calls · uncached 180 · cache read 120 │
 │                                                                            ││· cache write 0 · output 30 · 210 new   │
 │                                                                            ││tokens                                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

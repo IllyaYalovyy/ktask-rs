@@ -1,8 +1,6 @@
 @@ CONTROL A WITH PAUSED B done=false · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Queue · Next #1: Failed current
+ project : ‖ #2 Paused prerequisite
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -29,15 +27,15 @@
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · ? new tokens   │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #2 [r Resume] [i Insert] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=true · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Paused · runner stopped · <t> |   Queue 1 · History 1
- Queue · last task
+ project : ‖ #2 Paused prerequisite
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -64,15 +62,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││0 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · none yet       │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Resume] [i Insert] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=false #2 · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Queue · Next #1: Failed current
+ project : ‖ #2 Paused prerequisite
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -99,15 +97,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · ? new tokens   │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #2 [r Resume] [i Insert] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH PAUSED B done=true #2 · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Paused · runner stopped · <t> |   Queue 1 · History 1
- Queue · last task
+ project : ‖ #2 Paused prerequisite
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -134,6 +132,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││0 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · none yet       │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Resume] [i Insert] [F8 More]
 #1 marked done

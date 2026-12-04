@@ -1,10 +1,6 @@
 @@ NEEDS APPROVAL · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 3 · History 0
- Queue · Next #2: Approve the queue interaction
- #1 Review planned work
- Pending revision 1 · needs approval · v Approve / n Reject
+ demo workspace : ! #1 Review planned work
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,12 +13,16 @@
 │  session only                   ││Proof: All 240 tasks are reachab…│
 │• Mock workspace reset           ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [v Approve] [n Reject] [Enter Details] [D Mark done] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECT REVISION · 70x22 · mouse
- run-000000
+ run-000000 : ! #1 Ready inputs
 ╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · First draft                                   │
 │Goal: Goal                                                          │

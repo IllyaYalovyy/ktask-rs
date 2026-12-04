@@ -1,5 +1,5 @@
 @@ HUMAN CATEGORY REFUSAL · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Add task ──────────────────────────────────────────────────────────╮
 │Needs review saves a draft.                                         │
 │Title                                                               │
@@ -22,15 +22,15 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HUMAN CATEGORY REFUSAL · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task        ╭ Add task ──────────────────────────────────────────────────────────────────╮
-                     │Needs review saves a draft.                                                 │
-╭ Ready ─────────────│Title                                                                       │────────────────────╮
-│No current task.    │Write a report                                                              │                    │
-│Set up this project │Goal                                                                        │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No current task.                                                                                                      │
+│Set up this project ╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
+│                    │Needs review saves a draft.                                                 │                    │
+│                    │Title                                                                       │                    │
+│                    │Write a report                                                              │                    │
+│                    │Goal                                                                        │                    │
 │                    │Explain the result                                                          │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │

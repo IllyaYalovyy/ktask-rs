@@ -1,9 +1,7 @@
 @@ Defaults show project limit warning count · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Defaults for new projects ────────────────────────────────╮
 │› Agent network: Off                                                │
@@ -13,6 +11,8 @@
 │  Git delivery mode: Local                                          │
 │  Default profile: None                                             │
 │  Planning model: claude/opus / high [user defaults]                │
+│  Execution model: claude/sonnet / high [user defaults]             │
+│  Review model: claude/opus / high [user defaults]                  │
 │Agent network                                                       │
 │Off                                                                 │
 │                                                                    │
@@ -21,14 +21,13 @@
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared save shows project limit warning count · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+@@ Shared save shows project limit warning count · 70x22 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
+│  Model profiles: 0 saved                                           │
 │  Work category templates: 3 available templates                    │
 │  Review lens templates: 3 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
@@ -36,29 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
 │› artifact_attempt_files: 6 files [instance default]                │
-│artifact_attempt_files                                              │
-│Value: 6 files [instance default] · Ceiling: 24 files               │
-│                                                                    │
-│Limit warnings: 2 · see This project                                │
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Saved artifact_attempt_files: 6 files in force (instance default)
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Shared save shows project limit warning count · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · Shared instance ──────────────────────────────────────────╮
-│  scratch_bytes: 4294967296 bytes [built-in]                        │
-│  scratch_entries: 200000 entries [built-in]                        │
-│  artifact_file_bytes: 134217728 bytes [built-in]                   │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
-│› artifact_attempt_files: 6 files [instance default]                │
 │  output_bytes: 67108864 bytes [built-in]                           │
-│  output_rows: 100000 rows [built-in]                               │
 │artifact_attempt_files                                              │
 │Value: 6 files [instance default] · Ceiling: 24 files               │
 │                                                                    │
@@ -68,11 +45,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Defaults show project limit warning count · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Defaults for new projects ──────────────────────────────────────────────────────────────────────────────────╮
 │› Agent network: Off                                                                                                  │
@@ -96,6 +71,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │Agent network                                                                                                         │
 │Off                                                                                                                   │
 │                                                                                                                      │
@@ -105,11 +82,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared save shows project limit warning count · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
@@ -133,6 +108,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │artifact_attempt_files                                                                                                │
 │Value: 6 files [instance default] · Ceiling: 24 files                                                                 │
 │                                                                                                                      │
@@ -142,34 +119,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 120x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · c╭ Resource limits ───────────────────────────────────────────────────────────╮ter 0 repair rounds
- This project   Defau│Project values override instance defaults. A change applies to the next     │
-← → Scope · ↑ ↓ Setti│step of a paused attempt.                                                   │         [Enter Edit]
-╭ Config · This proje│scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │────────────────────╮
-│› Mouse: Enabled    │used 12288 bytes                                                            │                    │
-│  Planner approval: │scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │                    │
-│  Agent network: Off│7 entries                                                                   │                    │
-│  Check before task:│artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · │                    │
-│  Delivery: Local   │used 1 bytes                                                                │                    │
-│  Storage: task outp│artifact_attempt_bytes: 3 bytes (project override) · ceiling 12 bytes ·     │                    │
-│  Project checks: 1 │used 3 bytes                                                                │                    │
-│  Project profile: N│artifact_attempt_files: 6 files (instance default) · ceiling 24 files ·     │                    │
-│  Default review len│used 4 files                                                                │                    │
-│  Planning model: cl│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
-│  Execution model: c│664 bytes                                                                   │                    │
-│  Review model: code│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
-│  Validation model: │runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
-│  Remediation model:│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
-│  Operator model: co│successful task needed                                                      │                    │
-│  Work categories: 0│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setti╭ Resource limits ───────────────────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · This proje│Project values override instance defaults. A change applies to the next     │────────────────────╮
+│› Mouse: Enabled    │step of a paused attempt.                                                   │                    │
+│  Planner approval: │scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │                    │
+│  Agent network: Off│used 12288 bytes                                                            │                    │
+│  Check before task:│scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │                    │
+│  Delivery: Local   │7 entries                                                                   │                    │
+│  Storage: task outp│artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · │                    │
+│  Project checks: 1 │used 1 bytes                                                                │                    │
+│  Project profile: N│artifact_attempt_bytes: 3 bytes (project override) · ceiling 12 bytes ·     │                    │
+│  Default review len│used 3 bytes                                                                │                    │
+│  Planning model: cl│artifact_attempt_files: 6 files (instance default) · ceiling 24 files ·     │                    │
+│  Execution model: c│used 4 files                                                                │                    │
+│  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
+│  Validation model: │664 bytes                                                                   │                    │
+│  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
+│  Operator model: co│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
+│  Work categories: 0│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
 │  Review lens overri│successful task needed                                                      │                    │
-│  Build cache: Off  │                                                                            │                    │
-│  Report and fix lim│Limit to edit                                                               │                    │
-│  scratch_bytes: 429│< scratch_bytes >   click / Space to change                                 │                    │
-│  scratch_entries: 2│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Build cache: Off  │Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+│  Report and fix lim│successful task needed                                                      │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2│Limit to edit                                                               │                    │
+│  artifact_file_byte│< scratch_bytes >   click / Space to change                                 │                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Mouse               │                                                                            │                    │
 │Enabled             │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -179,34 +156,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Off╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮                    │
-│  Check before task:│In force: 6 files (instance default) · ceiling 24 files · used 4 files      │                    │
-│  Delivery: Local   │Built-in value: 4096 files.                                                 │                    │
-│  Storage: task outp│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│  Project checks: 1 │Project value (blank = inherit)                                             │                    │
-│  Project profile: N│▏                                                                           │                    │
-│  Default review len│Project ceiling (blank = inherit)                                           │                    │
-│  Planning model: cl│                                                                            │                    │
-│  Execution model: c│Instance default value (blank = built-in)                                   │                    │
-│  Review model: code│6                                                                           │                    │
-│  Validation model: │Instance default ceiling (blank = built-in)                                 │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: co│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Agent network: Off                                                                                                  │
+│  Check before task: Off                                                                                              │
+│  Delivery: Local   ╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮                    │
+│  Storage: task outp│In force: 6 files (instance default) · ceiling 24 files · used 4 files      │                    │
+│  Project checks: 1 │Built-in value: 4096 files.                                                 │                    │
+│  Project profile: N│The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│  Default review len│Project value (blank = inherit)                                             │                    │
+│  Planning model: cl│▏                                                                           │                    │
+│  Execution model: c│Project ceiling (blank = inherit)                                           │                    │
+│  Review model: code│                                                                            │                    │
+│  Validation model: │Instance default value (blank = built-in)                                   │                    │
+│  Remediation model:│6                                                                           │                    │
+│  Operator model: co│Instance default ceiling (blank = built-in)                                 │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Review lens overri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Build cache: Off  │                                                                            │                    │
-│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  Report and fix lim│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -216,11 +193,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -244,6 +219,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -253,34 +230,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 120x36 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · c╭ Resource limits ───────────────────────────────────────────────────────────╮ter 0 repair rounds
- This project   Defau│Project values override instance defaults. A change applies to the next     │
-← → Scope · ↑ ↓ Setti│step of a paused attempt.                                                   │         [Enter Edit]
-╭ Config · This proje│scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │────────────────────╮
-│› Mouse: Enabled    │used 12288 bytes                                                            │                    │
-│  Planner approval: │scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │                    │
-│  Agent network: Off│7 entries                                                                   │                    │
-│  Check before task:│artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · │                    │
-│  Delivery: Local   │used 1 bytes                                                                │                    │
-│  Storage: task outp│artifact_attempt_bytes: 3 bytes (project override) · ceiling 12 bytes ·     │                    │
-│  Project checks: 1 │used 3 bytes                                                                │                    │
-│  Project profile: N│artifact_attempt_files: 6 files (project override) · ceiling 24 files ·     │                    │
-│  Default review len│used 4 files                                                                │                    │
-│  Planning model: cl│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
-│  Execution model: c│664 bytes                                                                   │                    │
-│  Review model: code│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
-│  Validation model: │runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
-│  Remediation model:│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
-│  Operator model: co│successful task needed                                                      │                    │
-│  Work categories: 0│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setti╭ Resource limits ───────────────────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · This proje│Project values override instance defaults. A change applies to the next     │────────────────────╮
+│› Mouse: Enabled    │step of a paused attempt.                                                   │                    │
+│  Planner approval: │scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │                    │
+│  Agent network: Off│used 12288 bytes                                                            │                    │
+│  Check before task:│scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │                    │
+│  Delivery: Local   │7 entries                                                                   │                    │
+│  Storage: task outp│artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · │                    │
+│  Project checks: 1 │used 1 bytes                                                                │                    │
+│  Project profile: N│artifact_attempt_bytes: 3 bytes (project override) · ceiling 12 bytes ·     │                    │
+│  Default review len│used 3 bytes                                                                │                    │
+│  Planning model: cl│artifact_attempt_files: 6 files (project override) · ceiling 24 files ·     │                    │
+│  Execution model: c│used 4 files                                                                │                    │
+│  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
+│  Validation model: │664 bytes                                                                   │                    │
+│  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
+│  Operator model: co│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
+│  Work categories: 0│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
 │  Review lens overri│successful task needed                                                      │                    │
-│  Build cache: Off  │                                                                            │                    │
-│  Report and fix lim│Limit to edit                                                               │                    │
-│  scratch_bytes: 429│< scratch_bytes >   click / Space to change                                 │                    │
-│  scratch_entries: 2│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Build cache: Off  │Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+│  Report and fix lim│successful task needed                                                      │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2│Limit to edit                                                               │                    │
+│  artifact_file_byte│< scratch_bytes >   click / Space to change                                 │                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Mouse               │                                                                            │                    │
 │Enabled             │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -290,34 +267,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: Off╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮                    │
-│  Check before task:│In force: 6 files (project override) · ceiling 24 files · used 4 files      │                    │
-│  Delivery: Local   │Built-in value: 4096 files.                                                 │                    │
-│  Storage: task outp│The ceiling bounds automatic extensions and Raise and resume.               │                    │
-│  Project checks: 1 │Project value (blank = inherit)                                             │                    │
-│  Project profile: N│6▏                                                                          │                    │
-│  Default review len│Project ceiling (blank = inherit)                                           │                    │
-│  Planning model: cl│                                                                            │                    │
-│  Execution model: c│Instance default value (blank = built-in)                                   │                    │
-│  Review model: code│6                                                                           │                    │
-│  Validation model: │Instance default ceiling (blank = built-in)                                 │                    │
-│  Remediation model:│                                                                            │                    │
-│  Operator model: co│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Agent network: Off                                                                                                  │
+│  Check before task: Off                                                                                              │
+│  Delivery: Local   ╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮                    │
+│  Storage: task outp│In force: 6 files (project override) · ceiling 24 files · used 4 files      │                    │
+│  Project checks: 1 │Built-in value: 4096 files.                                                 │                    │
+│  Project profile: N│The ceiling bounds automatic extensions and Raise and resume.               │                    │
+│  Default review len│Project value (blank = inherit)                                             │                    │
+│  Planning model: cl│6▏                                                                          │                    │
+│  Execution model: c│Project ceiling (blank = inherit)                                           │                    │
+│  Review model: code│                                                                            │                    │
+│  Validation model: │Instance default value (blank = built-in)                                   │                    │
+│  Remediation model:│6                                                                           │                    │
+│  Operator model: co│Instance default ceiling (blank = built-in)                                 │                    │
 │  Work categories: 0│                                                                            │                    │
-│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Review lens overri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  Build cache: Off  │                                                                            │                    │
-│  Report and fix lim╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  Report and fix lim│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -327,11 +304,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
@@ -355,6 +330,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -364,13 +341,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 7 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 80x24 · keyboard
- project
+ project : No current task
  ╭ Resource limits ───────────────────────────────────────────────────────────╮
- │Project values override instance defaults. A change applies to the next     │
- │step of a paused attempt.                                                   │…
- │scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │
-←│used 12288 bytes                                                            │]
-╭│scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │╮
+ │Project values override instance defaults. A change applies to the next     │]
+←│step of a paused attempt.                                                   │]
+╭│scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │╮
+││used 12288 bytes                                                            ││
+││scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  ││
 ││7 entries                                                                   ││
 ││artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · ││
 ││used 1 bytes                                                                ││
@@ -389,13 +366,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- ╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮…
- │In force: 7 files (project override) · ceiling 28 files · used 4 files      │
-←│Built-in value: 4096 files.                                                 │]
-╭│The ceiling bounds automatic extensions and Raise and resume.               │╮
+ project : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
+←╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮]
+╭│In force: 7 files (project override) · ceiling 28 files · used 4 files      │╮
+││Built-in value: 4096 files.                                                 ││
+││The ceiling bounds automatic extensions and Raise and resume.               ││
 ││Project value (blank = inherit)                                             ││
 ││7▏                                                                          ││
 ││Project ceiling (blank = inherit)                                           ││
@@ -414,11 +391,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and …
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -430,6 +405,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 1 enabled of 1                                              │
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
+│  Planning model: claude/opus / high [user defaults]                          │
+│  Execution model: codex/execution [project override]                         │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │
@@ -439,13 +416,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 4 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 80x24 · mouse
- project
+ project : No current task
  ╭ Resource limits ───────────────────────────────────────────────────────────╮
- │Project values override instance defaults. A change applies to the next     │
- │step of a paused attempt.                                                   │…
- │scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │
-←│used 12288 bytes                                                            │]
-╭│scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  │╮
+ │Project values override instance defaults. A change applies to the next     │]
+←│step of a paused attempt.                                                   │]
+╭│scratch_bytes: 4294967296 bytes (built-in) · ceiling 17179869184 bytes ·    │╮
+││used 12288 bytes                                                            ││
+││scratch_entries: 200000 entries (built-in) · ceiling 800000 entries · used  ││
 ││7 entries                                                                   ││
 ││artifact_file_bytes: 134217728 bytes (built-in) · ceiling 536870912 bytes · ││
 ││used 1 bytes                                                                ││
@@ -464,13 +441,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- ╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮…
- │In force: 4 files (project override) · ceiling 16 files · used 4 files      │
-←│Built-in value: 4096 files.                                                 │]
-╭│The ceiling bounds automatic extensions and Raise and resume.               │╮
+ project : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
+←╭ Resource limit · artifact_attempt_files ───────────────────────────────────╮]
+╭│In force: 4 files (project override) · ceiling 16 files · used 4 files      │╮
+││Built-in value: 4096 files.                                                 ││
+││The ceiling bounds automatic extensions and Raise and resume.               ││
 ││Project value (blank = inherit)                                             ││
 ││4▏                                                                          ││
 ││Project ceiling (blank = inherit)                                           ││
@@ -489,11 +466,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and …
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance            [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                 [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                              │
@@ -505,6 +480,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 1 enabled of 1                                              │
 │  Project profile: None                                                       │
 │  Default review lenses: None                                                 │
+│  Planning model: claude/opus / high [user defaults]                          │
+│  Execution model: codex/execution [project override]                         │
 │Mouse                                                                         │
 │Enabled                                                                       │
 │                                                                              │
@@ -514,7 +491,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 5 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 70x22 · keyboard
- project
+ project : No current task
 ╭ Resource limits ───────────────────────────────────────────────────╮
 │Project values override instance defaults. A change applies to the  │
 │next step of a paused attempt.                                      │
@@ -537,8 +514,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Resource limit · artifact_attempt_files ───────────────────────────╮
 │In force: 5 files (project override) · ceiling 20 files · used 4    │
 │files                                                               │
@@ -560,11 +537,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -574,6 +549,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -583,13 +560,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_bytes · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in  │
+│  Build cache: Off                                                  │
 │  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
@@ -606,13 +583,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_files · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Build cache: Off                                                  │
+│  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -629,7 +606,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 6 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-overview · 70x22 · mouse
- project
+ project : No current task
 ╭ Resource limits ───────────────────────────────────────────────────╮
 │Project values override instance defaults. A change applies to the  │
 │next step of a paused attempt.                                      │
@@ -652,8 +629,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Resource limit · artifact_attempt_files ───────────────────────────╮
 │In force: 6 files (project override) · ceiling 24 files · used 4    │
 │files                                                               │
@@ -675,11 +652,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │› Mouse: Enabled                                                    │
@@ -689,6 +664,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Local                                                   │
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
 │Mouse                                                               │
 │Enabled                                                             │
 │                                                                    │
@@ -698,13 +675,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 7 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_bytes · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Review lens overrides: 0 project overrides · 0 user · 3 built-in  │
+│  Build cache: Off                                                  │
 │  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
@@ -721,13 +698,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved artifact_attempt_files: 7 files in force (project override)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ artifact_attempt_files · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent r…
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Build cache: Off                                                  │
+│  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │

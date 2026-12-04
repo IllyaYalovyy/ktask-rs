@@ -1,22 +1,22 @@
 @@ READINESS QUESTION OPEN · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs input · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · w╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Answer then resum│Needs input · answer to continue                                            │
- The worker needs you│                                                                            │
-╭ Workflow ──────────│OK · Execution state                                                        │─[g Path]─[o Report]╮
-│Implement · Next: Ow│OK · Project checks                                                         │                    │
-│✓ Setup <t> → – Base│OK · Approval                                                               │ommit → – Push      │
-│The worker needs you│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │──────────[w Answer]╮
-│• Supervisor yielded│OK · remediation model                                                      │                    │
-│• Which content?    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│• Workflow · Impleme│OK · Codex CLI                                                              │                    │
-│• Current task attem│OK · Read-only sandbox                                                      │                    │
-│• #1 created: Answer│OK · Commit identity: Project Author <project@example.com>                  │                    │
+ project : ! #1 Answer then resume
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Implement · Next: Ow╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│✓ Setup <t> → – Base│Needs input · answer to continue                                            │ommit → – Push      │
+│The worker needs you│                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+│Single run · waiting│OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │──────────[w Answer]╮
+│• Supervisor yielded│OK · execution model                                                        │                    │
+│• Which content?    │OK · review model                                                           │                    │
+│• Workflow · Impleme│OK · validation model                                                       │                    │
+│• Current task attem│OK · remediation model                                                      │                    │
+│• #1 created: Answer│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
+│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │

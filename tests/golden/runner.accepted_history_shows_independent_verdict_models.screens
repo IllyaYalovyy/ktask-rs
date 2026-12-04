@@ -1,8 +1,6 @@
 @@ ACCEPTED HISTORY · 120x50 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Run one · complete · no queued work · Checks, independent review and validation passed after 0 repair rounds
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -10,21 +8,23 @@
 │                                                                            ││#1 · Verified AI success · AI · finished│
 │                                                                            ││<date>                                  │
 │                                                                            ││                                        │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮txt containing      │
-│                    │#1 Show verified outcome                                                    │                    │
+│                                                                            ││Goal: Create result.txt containing      │
+│                                                                            ││verified                                │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
+│                    │#1 Show verified outcome                                                    │ntains verified     │
 │                    │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │                    │
-│                    │Outcome: Checks, independent review and validation passed after 0 repair    │ntains verified     │
+│                    │Outcome: Checks, independent review and validation passed after 0 repair    │w tokens            │
 │                    │rounds                                                                      │                    │
-│                    │                                                                            │w tokens            │
-│                    │Recorded steps (select Reviews for findings)                                │                    │
-│                    │Step 1 · execution · succeeded · codex/execution                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │cution / none       │
-│                    │Step 2 · check · succeeded                                                  │ / none             │
-│                    │Supervisor check build · succeeded: Check exited 0                          │lidation / none     │
-│                    │Step 3 · review · succeeded · codex/review                                  │emediation / none   │
-│                    │review verdict · succeeded (open Reviews for findings)                      │ctive <t>           │
-│                    │Step 4 · validation · succeeded · codex/validation                          │80 · cache read 120 │
-│                    │validation verdict · succeeded (open Results for findings)                  │tput 30 · 210 new   │
+│                    │                                                                            │                    │
+│                    │Recorded steps (select Reviews for findings)                                │cution / none       │
+│                    │Step 1 · execution · succeeded · codex/execution                            │ / none             │
+│                    │Worker claim (unverified): Verified result                                  │lidation / none     │
+│                    │Step 2 · check · succeeded                                                  │emediation / none   │
+│                    │Supervisor check build · succeeded: Check exited 0                          │ctive <t>           │
+│                    │Step 3 · review · succeeded · codex/review                                  │80 · cache read 120 │
+│                    │review verdict · succeeded (open Reviews for findings)                      │tput 30 · 210 new   │
+│                    │Step 4 · validation · succeeded · codex/validation                          │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │                    │
 │                    │Accepted: validation passed                                                 │                    │
 │                    │                                                                            │                    │
 │                    │Artifacts (open text in Transcripts)                                        │                    │

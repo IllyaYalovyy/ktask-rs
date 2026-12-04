@@ -1,8 +1,6 @@
 @@ RUNNING PENDING QUEUE · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
- Queue · Next #2: Pending second
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -25,21 +23,23 @@
 │                                                                    ││Remediation:                │
 │                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE MENU · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
- Queue · Next #2: Pending second
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮
-│  #1   Running  Running first                                       │
-│› #2   Pending  Pending second                                      │          ╭ More actions ────╮
-│  #3   Pending  Pending third                                       │          │ Task #2          │
+╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Running  Running first                                       ││Pending second              │
+│› #2   Pending  Pending second                                      ││#2 · Queued · AI            │
+│  #3   Pending  Pending third                                       │╰────────────────────────────╯
+│                                                                    │          ╭ More actions ────╮
+│                                                                    │          │ Task #2          │
 │                                                                    │          │› c  Models       │
 │                                                                    │          │  b  Break down   │
 │                                                                    │          │  R  Supersede    │
@@ -61,10 +61,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU INVALIDATED · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
- Queue · Next #3: Pending third
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -86,16 +84,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││codex/fixture-judge-2 / none│
 │                                                                    ││Remediation:                │
 │                                                                    ││codex/fixture-judge-3 / none│
-│                                                                    ││Attempt 1 · Running · Active│
+│                                                                    ││Attempt 1 · Running · Active <t>│
+│                                                                    ││0 calls · uncached unknown ·│
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
- Queue · Next #2: Pending second
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
@@ -110,15 +108,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING PENDING QUEUE MENU · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 3 · History 0
- Queue · Next #2: Pending second
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Queued ───────────────────────╮ ╭ More actions ────╮
@@ -133,20 +131,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  i  Insert       │
 │                                               │ │  /  Search       │
 │                                               │ │  f  Filter       │
-╰───────────────────────────────────────────────╯ ╰ 1–9 of 16 ───────╯
+│                                               │ │  o  Import       │
+│                                               │ │  E  Export       │
+╰───────────────────────────────────────────────╯ ╰ 1–11 of 16 ──────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING QUEUE MENU INVALIDATED · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 2 · History 1
- Queue · Next #3: Pending third
+ project : ‖ #1 Running first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 2 · Supervisor missing ────────────────────────────────╮
 │› #1   Running  Running first                                       │
 │  #3   Pending  Pending third                                       │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

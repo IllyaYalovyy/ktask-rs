@@ -1,10 +1,6 @@
 @@ AUTONOMOUS QUEUE · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Continue without another Run
- #1 Recover connection and failed check
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Recover connection and failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
@@ -25,22 +21,23 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONNECTION RECOVERY · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
- #1 Recover connection and failed check
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Recover connection and failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Implement · Next: Worker · Attempt 1                                                              │
 │✓ Setup <t> → – Baseline → ▶ Implement! <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push│
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                       │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                  │
@@ -56,20 +53,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AUTONOMOUS RESULT · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

@@ -3,7 +3,7 @@ use support::{copy, copy_key, drag, location, mouse_copy};
 
 fn ready(t: &Terminal) -> Result<String> {
     t.screen("current at startup", |s| {
-        s.contains("Current #1") && s.contains("╭ Workflow ")
+        s.contains("#1 ") && s.contains("╭ Workflow ")
     })
 }
 /// Sends keys and waits for `text`, which the screen must not show before them.
@@ -252,7 +252,7 @@ fn live_log_selection_stays_put_as_output_arrives() -> Result {
     let mut t = Terminal::open(120, 30)?;
     ready(&t)?;
     // The first simulated step lands well after the selection below is made.
-    key(&mut t, "4e", "Step delay (ms)")?;
+    key(&mut t, "9e", "Step delay (ms)")?;
     key(&mut t, "\t\x015000\x13", "Configuration applied")?;
     key(&mut t, "1", "╭ Workflow ")?;
     t.send("ro")?;
@@ -279,7 +279,7 @@ fn live_log_selection_stays_put_as_output_arrives() -> Result {
     assert!(text.contains("Executor:"), "log copy: {text:?}");
     assert!(!text.contains('│'));
     let cleared = select(&mut t, |t| t.send("\x1b"), |h| h.is_empty())?;
-    assert!(cleared.contains("Current #1"), "{cleared}");
+    assert!(cleared.contains("#1 "), "{cleared}");
     quit(&mut t)
 }
 
@@ -288,7 +288,7 @@ fn plain_log_click_keeps_following_as_output_arrives() -> Result {
     for (cols, rows) in [(70, 22), (120, 30)] {
         let mut t = Terminal::open(cols, rows)?;
         ready(&t)?;
-        key(&mut t, "4e", "Step delay (ms)")?;
+        key(&mut t, "9e", "Step delay (ms)")?;
         key(&mut t, "\t\x012000\x13", "Configuration applied")?;
         key(&mut t, "1ro", "Log · following")?;
         t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
@@ -321,7 +321,7 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
     for (cols, rows) in [(70, 22), (120, 30)] {
         let mut t = Terminal::open(cols, rows)?;
         ready(&t)?;
-        key(&mut t, "4e", "Step delay (ms)")?;
+        key(&mut t, "9e", "Step delay (ms)")?;
         // Longer than the interactions below, so no simulated step lands among them.
         key(&mut t, "\t\x0110000\x13", "Configuration applied")?;
         t.send("1ro")?;
@@ -330,8 +330,8 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
         })?;
         let log = location(&running, "Log · following")?;
 
-        let help = key(&mut t, "?", "B stop after")?;
-        let phrase = location(&help, "stop after")?;
+        let help = key(&mut t, "?", "b break down")?;
+        let phrase = location(&help, "break down")?;
         assert!(
             phrase.0 >= log.0 && phrase.1 > log.1,
             "log={log:?}, phrase={phrase:?}\n{help}"
@@ -342,7 +342,7 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
             |h| h.contains(&phrase),
         )?;
         crate::support::record("MODAL MOUSE SELECTED", true, &selected);
-        assert!(mouse_copy(&mut t)?.contains("stop after"));
+        assert!(mouse_copy(&mut t)?.contains("break down"));
         t.click("Close")?;
         let after_mouse = t.screen("log still follows after modal mouse selection", |s| {
             s.contains("Log · following") && !s.contains("Keyboard help")
@@ -372,10 +372,14 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
 fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     let mut t = Terminal::open(70, 22)?;
     ready(&t)?;
-    key(&mut t, "4e", "Step delay (ms)")?;
+    key(&mut t, "9e", "Step delay (ms)")?;
     key(&mut t, "\t\x012000\x13", "Configuration applied")?;
     key(&mut t, "1ro", "Log · following")?;
     t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
+    // The shorter header gives output more room. Pause and resume add two log
+    // entries to the same attempt so following still reaches the pane's edge.
+    key(&mut t, "p", " : ‖ #1 ")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
     let full = t.screen("full following log", |s| {
         s.contains("step 5/6")
             && s.contains("Validation: checking the goal")
@@ -418,15 +422,15 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     assert!(!copied.contains('│'));
     println!("FULL LOG COPIED AFTER UPDATE: {copied:?}");
     let cleared = select(&mut t, |t| t.send("\x1b"), |h| h.is_empty())?;
-    assert!(cleared.contains("Current #1"), "{cleared}");
+    assert!(cleared.contains("#1 "), "{cleared}");
     quit(&mut t)
 }
 fn guided(t: &mut Terminal) -> Result {
-    key(t, "4e", "Configuration")?;
+    key(t, "9e", "Configuration")?;
     key(t, "\t\t ", "< Guided >")?;
     key(t, "\x13", "Reset mock workspace?")?;
     key(t, "\x13", "Configuration applied")?;
-    current(t, "1", "Queue 3")?;
+    current(t, "1", " : ✗ #1 ")?;
     Ok(())
 }
 
@@ -445,23 +449,23 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     crate::support::record(
         "CONFIG",
         true,
-        &click(&mut t, "4 Config", "Mouse: Enabled")?,
+        &click(&mut t, "9 Config", "Mouse: Enabled")?,
     );
     crate::support::record(
         "ABOUT",
         true,
-        &click(&mut t, "5 About", "A visual workspace")?,
+        &click(&mut t, "h About", "A visual workspace")?,
     );
-    click(&mut t, "Esc Back", "Mouse: Enabled")?;
-    key(&mut t, "\t", "A visual workspace")?;
+    t.click("Close")?;
+    closed(&t, "╭ About ", "Mouse: Enabled")?;
+    key(&mut t, "\t", "Projects · 0 registered")?;
     key(&mut t, "\x1b[Z", "Mouse: Enabled")?;
     for (tab, marker) in [
         ("0 Projects", "Projects · 0 registered"),
         ("1 Current", "╭ Workflow "),
         ("2 Queue", "Queue · 120 shown"),
         ("3 History", "History · 120 shown"),
-        ("4 Config", "Mouse: Enabled"),
-        ("5 About", "A visual workspace"),
+        ("9 Config", "Mouse: Enabled"),
     ] {
         click(&mut t, tab, marker)?;
         t.resize(70, 22)?;
@@ -472,6 +476,12 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
                 && (s.contains("[F8 More]") || s.contains("[? Help]"))
         })?;
         crate::support::record(&format!("MINIMUM {tab}"), true, &screen);
+        if tab == "9 Config" {
+            let about = click(&mut t, "h About", "A visual workspace")?;
+            crate::support::record("MINIMUM ABOUT", true, &about);
+            t.click("Close")?;
+            closed(&t, "╭ About ", marker)?;
+        }
         t.resize(120, 30)?;
         t.screen("restored", |s| s.contains(marker))?;
     }
@@ -481,14 +491,19 @@ fn all_screens_mouse_navigation_minimum_size_and_help() -> Result {
     let form_help = t.screen("Help explains the task editors", |s| {
         s.contains("Ctrl-T switches task text/settings") && s.contains("Enter adds a line")
     })?;
-    assert!(!form_help.contains("1 Current  2 Queue"));
+    assert!(
+        !support::dialog_text(&form_help, "Keyboard help", None).contains("1 Current  2 Queue")
+    );
     assert!(form_help.contains("h overview, u check PR"), "{form_help}");
     assert!(form_help.contains(", / . transcript"), "{form_help}");
     crate::support::record("TASK FORM HELP", true, &form_help);
-    click(&mut t, "Up", "1 Current  2 Queue")?;
+    t.click("Up")?;
+    t.screen("help returns to navigation keys", |s| {
+        support::dialog_text(s, "Keyboard help", None).contains("1 Current  2 Queue")
+    })?;
     t.click("Close")?;
     t.screen("help closed", |s| {
-        s.contains("A visual workspace") && !s.contains("Keyboard help")
+        s.contains("Mouse: Enabled") && !s.contains("Keyboard help")
     })?;
     t.click_action("q Quit")?;
     t.finish()
@@ -503,10 +518,10 @@ fn queue_search_filter_navigation_history_and_selection_are_independent() -> Res
     key(&mut t, "\x1b[B", "› #3 ")?;
     key(&mut t, "\x1b[A", "› #2 ")?;
     key(&mut t, "k", "› #1 ")?;
-    key(&mut t, "\x1b[6~", "› #20 ")?;
+    key(&mut t, "\x1b[6~", "› #22 ")?;
     key(&mut t, "\x1b[5~", "› #1 ")?;
     let queue = key(&mut t, "G", "› #120 ")?;
-    current(&mut t, "1", "Current #1 · Failed")?;
+    current(&mut t, "1", " : ✗ #1 ")?;
     let restored = key(&mut t, "2", "› #120 ")?;
     assert_eq!(queue, restored);
     let before_search = key(&mut t, "kkkkk", "› #115 ")?;
@@ -744,38 +759,36 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     ready(&t)?;
     guided(&mut t)?;
     key(&mut t, "x", "#1: Cancel is not available for a failed task")?;
-    key(&mut t, "r", "Current #1 · Running")?;
-    key(&mut t, "p", "Current #1 · Paused")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
+    key(&mut t, "p", " : ‖ #1 ")?;
     std::thread::sleep(std::time::Duration::from_millis(600));
     key(&mut t, "?", "Keyboard help")?;
     t.send("\x1b")?;
-    closed(&t, "Keyboard help", "Current #1 · Paused")?;
-    key(&mut t, "r", "Current #1 · Running")?;
+    closed(&t, "Keyboard help", " : ‖ #1 ")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("unrepaired retry fails", |s| {
-        s.contains("Current #1 · Failed") && s.contains("Attempt 2")
+        s.contains(" : ✗ #1 ") && s.contains("Attempt 2")
     })?;
-    key(&mut t, "r", "Current #1 · Running")?;
-    key(&mut t, "p", "Current #1 · Paused")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
+    key(&mut t, "p", " : ‖ #1 ")?;
     let stop = key(&mut t, "s", "Stop #1 Recover a failed check")?;
     crate::support::record("STOP", false, &stop);
     t.send("\x1b")?;
-    closed(&t, "Stop #1", "Current #1 · Paused")?;
-    key(&mut t, "s\r", "Current #1 · Pending")?;
-    key(&mut t, "r", "Current #1 · Running")?;
+    closed(&t, "Stop #1", " : ‖ #1 ")?;
+    key(&mut t, "s\r", " : ○ #1 ")?;
+    key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("a fresh run fails again", |s| {
-        s.contains("Current #1 · Failed") && s.contains("Attempt 4")
+        s.contains(" : ✗ #1 ") && s.contains("Attempt 4")
     })?;
-    key(&mut t, "D\r", "Current #2 · Pending")?;
-    key(&mut t, "D\r", "Current #3 · Pending")?;
-    key(&mut t, "r", "Current #3 · Running")?;
-    t.screen("AI asks", |s| s.contains("Current #3 · Needs input"))?;
+    key(&mut t, "D\r", " : ○ #2 ")?;
+    key(&mut t, "D\r", " : ○ #3 ")?;
+    key(&mut t, "r", " : ▶ #3 ")?;
+    t.screen("AI asks", |s| s.contains(" : ! #3 "))?;
     let question = key(&mut t, "w", "Answer AI question")?;
     crate::support::record("QUESTION", false, &question);
     key(&mut t, "\r", "An answer is required")?;
     key(&mut t, "TSV\r", "Answer recorded")?;
-    let done = t.screen("all work done", |s| {
-        s.contains("Queue complete.") && s.contains("History 3")
-    })?;
+    let done = t.screen("all work done", |s| s.contains("Queue complete."))?;
     crate::support::record("QUEUE COMPLETE", false, &done);
     key(&mut t, "3", "History · 3 shown")?;
     key(&mut t, "/#1\r\r", "Attempt 4 / 4")?;
@@ -795,42 +808,42 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     t.wheel(false, col as u16, row as u16 + 1)?;
     t.screen("mouse output scroll", |s| s.contains("Log · scrolled"))?;
     key(&mut t, "\x1b[H", "PASS  queue fixture 01")?;
-    key(&mut t, "\x1b[6~", "PASS  queue fixture 04")?;
+    key(&mut t, "\x1b[6~", "PASS  queue fixture 08")?;
     key(&mut t, "\x1b[5~", "PASS  queue fixture 01")?;
     click(&mut t, "End Follow", "Log · following")?;
     crate::support::record(
         "MINIMUM RUNNING",
         true,
-        &click(&mut t, "r Retry", "Current #1 · Running")?,
+        &click(&mut t, "r Retry", " : ▶ #1 ")?,
     );
     crate::support::record(
         "MINIMUM PAUSED",
         true,
-        &click(&mut t, "p Pause", "Current #1 · Paused")?,
+        &click(&mut t, "p Pause", " : ‖ #1 ")?,
     );
-    click(&mut t, "r Resume", "Current #1 · Running")?;
-    click(&mut t, "p Pause", "Current #1 · Paused")?;
+    click(&mut t, "r Resume", " : ▶ #1 ")?;
+    click(&mut t, "p Pause", " : ‖ #1 ")?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
     t.click("Cancel")?;
-    closed(&t, "Stop #1", "Current #1 · Paused")?;
+    closed(&t, "Stop #1", " : ‖ #1 ")?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
-    click(&mut t, "Apply", "Current #1 · Pending")?;
-    click(&mut t, "r Run", "Current #1 · Running")?;
+    click(&mut t, "Apply", " : ○ #1 ")?;
+    click(&mut t, "r Run", " : ▶ #1 ")?;
     t.screen("fresh run failed", |s| {
-        s.contains("Current #1 · Failed") && s.contains("Attempt 3")
+        s.contains(" : ✗ #1 ") && s.contains("Attempt 3")
     })?;
     click(&mut t, "D Mark done", "Mark done #1 Recover a failed check")?;
-    let marked = click(&mut t, "Apply", "Current #2 · Pending")?;
+    let marked = click(&mut t, "Apply", " : ○ #2 ")?;
     crate::support::record("MINIMUM HUMAN", true, &marked);
     click(
         &mut t,
         "D Mark done",
         "Mark done #2 Approve the queue interaction",
     )?;
-    click(&mut t, "Apply", "Current #3 · Pending")?;
-    click(&mut t, "r Run", "Current #3 · Running")?;
+    click(&mut t, "Apply", " : ○ #3 ")?;
+    click(&mut t, "r Run", " : ▶ #3 ")?;
     let open_question = t.screen("question", |s| {
-        s.contains("Current #3 · Needs input") && s.contains("Which export format")
+        s.contains(" : ! #3 ") && s.contains("Which export format")
     })?;
     let question_at = location(&open_question, "Which export format")?;
     let selected_question = select(
@@ -841,7 +854,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     crate::support::record("MINIMUM QUESTION SELECTED", true, &selected_question);
     assert!(copy(&mut t)?.starts_with("Which export format"));
     let cleared = select(&mut t, |t| t.send("\x1b"), |h| h.is_empty())?;
-    assert!(cleared.contains("Current #3 · Needs input"), "{cleared}");
+    assert!(cleared.contains(" : ! #3 "), "{cleared}");
     crate::support::record(
         "MINIMUM QUESTION",
         true,
@@ -913,7 +926,7 @@ fn import_export_preview_validation_overwrite_and_roundtrip() -> Result {
     click(&mut t, "Apply", "Import preview")?;
     click(&mut t, "Down", "case 140")?;
     let roundtrip = click(&mut t, "Apply", "Imported 120 tasks")?;
-    assert!(roundtrip.contains("Queue 242"), "{roundtrip}");
+    assert!(roundtrip.contains("Queue · 242 shown"), "{roundtrip}");
     quit(&mut t)
 }
 
@@ -927,19 +940,19 @@ fn breakdown_review_edit_accept_cancel_and_history() -> Result {
         "b",
         "#1: Supersede is not available for a failed task",
     )?;
-    key(&mut t, "s\r", "Current #1 · Pending")?;
+    key(&mut t, "s\r", " : ○ #1 ")?;
     let proposal = key(&mut t, "b", "Break down task")?;
     crate::support::record("BREAKDOWN", false, &proposal);
     key(&mut t, "\x01\r", "Both subtask titles are required")?;
     t.send("\x1b")?;
-    closed(&t, "Break down task", "Current #1 · Pending")?;
+    closed(&t, "Break down task", " : ○ #1 ")?;
     click(&mut t, "b Break down", "Break down task")?;
     key(&mut t, "\x01Fix boundary", "Fix boundary")?;
     focus(&mut t, "Step 2 title")?;
     key(&mut t, "\x01Verify boundary", "Verify boundary")?;
     let replaced = click(&mut t, "Apply", "#1 replaced by 2 subtasks")?;
     assert!(
-        replaced.contains("Current #241 · Pending") && replaced.contains("› #241 "),
+        replaced.contains(" : ○ #241 ") && replaced.contains("› #241 "),
         "{replaced}"
     );
     let overview = key(&mut t, "3/#1 \r\r", "Outcome: Superseded (simulated)")?;
@@ -958,7 +971,7 @@ fn breakdown_review_edit_accept_cancel_and_history() -> Result {
 fn configuration_validation_cancel_mouse_toggle_and_empty_state() -> Result {
     let mut t = Terminal::open(100, 28)?;
     ready(&t)?;
-    click(&mut t, "4 Config", "Mouse: Enabled")?;
+    click(&mut t, "9 Config", "Mouse: Enabled")?;
     let config = click(&mut t, "e Configure", "Step delay (ms)")?;
     crate::support::record("CONFIGURATION FORM", true, &config);
     focus(&mut t, "Step delay (ms)")?;
@@ -977,18 +990,18 @@ fn configuration_validation_cancel_mouse_toggle_and_empty_state() -> Result {
     );
     key(&mut t, "e \r", "Mouse: Enabled")?;
     click(&mut t, "2 Queue", "Queue · 120 shown")?;
-    key(&mut t, "4e\t\t  \r", "Reset mock workspace?")?;
+    key(&mut t, "9e\t\t  \r", "Reset mock workspace?")?;
     t.send("\x1b")?;
     closed(&t, "Reset mock workspace?", "Mouse: Enabled")?;
-    t.send("4e\t\t  \r\r")?;
+    t.send("9e\t\t  \r\r")?;
     t.screen("empty dataset applied", |s| {
-        s.contains("Configuration applied") && s.contains("Queue 0 · History 0")
+        s.contains("Configuration applied") && s.contains(" : No current task")
     })?;
     let empty = key(&mut t, "1", "No current task.")?;
     crate::support::record("EMPTY WORKSPACE", true, &empty);
     click(&mut t, "a Add", "Add task")?;
     key(&mut t, "First task\tGoal\tCheck\x13", "saved")?;
-    current(&mut t, "1", "Current #241 · Pending")?;
+    current(&mut t, "1", " : ○ #241 ")?;
     quit(&mut t)
 }
 
@@ -1117,7 +1130,7 @@ fn mouse_insertion_positions_paste_and_pending_breakdown() -> Result {
     key(&mut t, "\x1b[1;3B", "after #120 / before end")?;
     click(&mut t, "Earlier", "after #119 / before #120")?;
     let inserted = click(&mut t, "Apply", "#241 saved")?;
-    assert!(inserted.contains("Current #1 · Failed"), "{inserted}");
+    assert!(inserted.contains(" : ✗ #1 "), "{inserted}");
     click(&mut t, "m Move", "Move pending task")?;
     click(&mut t, "↑ Earlier", "Before: #119 ")?;
     click(&mut t, "Enter Apply move", "#241 moved")?;
@@ -1128,15 +1141,15 @@ fn mouse_insertion_positions_paste_and_pending_breakdown() -> Result {
         "b\x01Review first\t\x01Approve next\r",
         "#2 replaced by 2 subtasks",
     )?;
-    current(&mut t, "1", "Current #1 · Failed")?;
+    current(&mut t, "1", " : ✗ #1 ")?;
     key(&mut t, "e", "Edit task")?;
     key(&mut t, "\x01Updated failed task\r", "#1 saved")?;
-    key(&mut t, "1r", "Current #1 · Running")?;
-    key(&mut t, "p", "Current #1 · Paused")?;
+    key(&mut t, "1r", " : ▶ #1 ")?;
+    key(&mut t, "p", " : ‖ #1 ")?;
     // A paused task can be edited; the next Resume continues with the new revision.
     key(&mut t, "e", "Edit task")?;
     t.send("\x1b")?;
-    closed(&t, "Edit task", "Current #1 · Paused")?;
+    closed(&t, "Edit task", " : ‖ #1 ")?;
     key(&mut t, "2g", "› #1 ")?;
     refused(
         &mut t,
@@ -1190,7 +1203,8 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
             "{screen}"
         );
         crate::support::record(&format!("MINIMUM DIALOG {title}"), true, &screen);
-        key(&mut t, "\x1b", "╭ Workflow ")?;
+        t.send("\x1b")?;
+        closed(&t, title, "╭ Workflow ")?;
     }
     key(&mut t, "2j", "› #2 ")?;
     for (keys, title) in [
@@ -1209,7 +1223,8 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
             "{screen}"
         );
         crate::support::record(&format!("MINIMUM DIALOG {title}"), true, &screen);
-        key(&mut t, "\x1b", "› #2 ")?;
+        t.send("\x1b")?;
+        closed(&t, title, "› #2 ")?;
     }
     click(&mut t, "/ Search", "Apply search")?;
     key(&mut t, "no-such-task", "No matching tasks.")?;
@@ -1230,7 +1245,7 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
     crate::support::record("MINIMUM DIALOG Copy to queue", true, &screen);
     t.send("\x1b")?;
     closed(&t, &title, "History · 120 shown")?;
-    key(&mut t, "4e", "Step delay (ms)")?;
+    key(&mut t, "9e", "Step delay (ms)")?;
     key(&mut t, "\t\t  \r", "Reset mock workspace?")?;
     let reset = t.screen("reset confirmation", |s| {
         s.contains("Apply resets all session tasks")
@@ -1253,7 +1268,7 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
         for mouse in [false, true] {
             let mut t = Terminal::open(cols, rows)?;
             ready(&t)?;
-            key(&mut t, "4e", "Step delay (ms)")?;
+            key(&mut t, "9e", "Step delay (ms)")?;
             key(&mut t, "\t\x015000\x13", "Configuration applied")?;
             if mouse {
                 click(&mut t, "2 Queue", "Queue · 120 shown")?;
@@ -1333,7 +1348,7 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
                 t.send("r")?;
             }
             let running = t.screen("retry starts current task", |s| {
-                s.contains("Current #1 · Running") && s.contains("#2 [Enter Details]")
+                s.contains(" : ▶ #1 ") && s.contains("#2 [Enter Details]")
             })?;
             crate::support::record("RETRY RUNS CURRENT TASK", mouse, &running);
             assert!(
@@ -1360,7 +1375,7 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             t.send("\x1b")?;
             closed(&t, "╭ More actions ", "#2 [Enter Details]")?;
             t.send("p")?;
-            t.screen("retry paused", |s| s.contains("Current #1 · Paused"))?;
+            t.screen("retry paused", |s| s.contains(" : ‖ #1 "))?;
             if mouse {
                 t.click_action("q Quit")?;
                 t.finish()?;

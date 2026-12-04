@@ -1,13 +1,13 @@
 @@ KEYBOARD NEW TASK FORM · 100x30 · keyboard
- project
- 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
- No current│Default execution: claude/sonnet / high                                     │
- Queue · no│Blank model uses the project default. Entered effort overrides any default. │
- Current Ta│With a custom model, blank effort means none.                               │
-           │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ───│Default review lenses: none (ordinary single review)                        │──────────╮
-│No current│Execution provider/model                                                    │          │
-│Set up thi│▏                                                                           │          │
+ project : No current task
+ 1 Current ╭ Task settings ─────────────────────────────────────────────────────────────╮0 Projects
+╭ Ready ───│Default execution: claude/sonnet / high                                     │──────────╮
+│No current│Blank model uses the project default. Entered effort overrides any default. │          │
+│Set up thi│With a custom model, blank effort means none.                               │          │
+│          │Default category: AI → code, Docs → documents, Human → none                 │          │
+│          │Default review lenses: none (ordinary single review)                        │          │
+│          │Execution provider/model                                                    │          │
+│          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │          │
 │          │Work category                                                               │          │
@@ -30,10 +30,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD MODEL SAVED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
+ project : ○ #1 Keyboard model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -56,35 +54,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [r Run] [u Readiness] [i Insert] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE NEW TASK FORM · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- Queue · 1 ╭ Add task ──────────────────────────────────────────────────────────────────╮
-[f Filter: │Needs review saves a draft.                                                 │
-╭ Queue · 1│Title                                                                       │──────────╮
-│› #1   Pen│▏                                                                           │k         │
-│          │Goal                                                                        │ct check ·│
+ project : ○ #1 Keyboard model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1╭ Add task ──────────────────────────────────────────────────────────────────╮──────────╮
+│› #1   Pen│Needs review saves a draft.                                                 │k         │
+│          │Title                                                                       │ct check ·│
+│          │▏                                                                           │          │
+│          │Goal                                                                        │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │Acceptance criteria (one per line) · 0                                      │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
 │          │                                                                            │ yet      │
-│          │Kind                                                                        │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Kind                                                                        │orker /   │
 │          │< AI >   click / Space to change                                            │          │
-│          │Approval                                                                    │orker /   │
-│          │< Ready >   click / Space to change                                         │          │
-│          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │s / high  │
-│          │Tab: field · Ctrl-A: clear                                                  │/sonnet / │
+│          │Approval                                                                    │s / high  │
+│          │< Ready >   click / Space to change                                         │/sonnet / │
+│          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
+│          │Tab: field · Ctrl-A: clear                                                  │e/fable / │
 │          │[Task settings] [Copy] [Apply] [Cancel]                                     │          │
-│          │                                                                            │e/fable / │
+│          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
@@ -92,10 +92,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE MODEL SAVED · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Mouse model task
+ project : ○ #1 Keyboard model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -118,15 +116,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERTED MODEL SAVED · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 3 · History 0
- Queue · Next #1: Keyboard model task
+ project : ○ #3 Inserted model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -149,35 +147,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [r Run] [u Readiness] [i Insert] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERT TASK FORM · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 3 · History 0
- Queue · Ne╭ Insert task ───────────────────────────────────────────────────────────────╮
- Queue · 3 │Position: after #2 / before end                                             │
-[f Filter: │Needs review saves a draft.                                                 │
-╭ Queue · 1│Title                                                                       │──────────╮
-│› #3   Pen│▏                                                                           │k         │
-│  #1   Pen│Goal                                                                        │ct check ·│
-│  #2   Pen│                                                                            │          │
+ project : ○ #3 Inserted model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: ╭ Insert task ───────────────────────────────────────────────────────────────╮
+╭ Queue · 1│Position: after #2 / before end                                             │──────────╮
+│› #3   Pen│Needs review saves a draft.                                                 │k         │
+│  #1   Pen│Title                                                                       │ct check ·│
+│  #2   Pen│▏                                                                           │          │
+│          │Goal                                                                        │          │
+│          │                                                                            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │Acceptance criteria (one per line) · 0                                      │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
 │          │                                                                            │ yet      │
-│          │Kind                                                                        │          │
-│          │< AI >   click / Space to change                                            │          │
-│          │Before task ID                                                              │nsert /   │
 │          │                                                                            │          │
-│          │Approval                                                                    │s / high  │
-│          │< Ready >   click / Space to change                                         │/sonnet / │
+│          │                                                                            │          │
+│          │Kind                                                                        │nsert /   │
+│          │< AI >   click / Space to change                                            │          │
+│          │Before task ID                                                              │s / high  │
+│          │                                                                            │/sonnet / │
+│          │Approval                                                                    │          │
+│          │< Ready >   click / Space to change                                         │e/fable / │
 │          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
-│          │Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel            │e/fable / │
+│          │Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel            │          │
 │          │[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]                   │          │
 │          │                                                                            │          │
 ╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
@@ -185,10 +185,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERTED MODEL SAVED · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Pending   |   Queue 4 · History 0
- Queue · Next #1: Keyboard model task
+ project : ○ #3 Inserted model task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 4 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -209,6 +207,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯

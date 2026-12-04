@@ -1,10 +1,6 @@
 @@ FULL LOG BEFORE MOUSE DOWN · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ demo workspace : ▶ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Validate · Next: Final judge · Attempt 2                            │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
@@ -14,6 +10,10 @@
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+│Executor: inspected the task                                        │
+│Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
@@ -22,12 +22,8 @@
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG FROZEN ON MOUSE DOWN · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · <t> |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Running (simulated) · p Pause · s Stop
+ demo workspace : ▶ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Validate · Next: Final judge · Attempt 2                            │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
@@ -37,6 +33,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Executor: inspected the task                                        │
+│Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG UPDATED BEFORE DRAG · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Verify · Next: Owner · Attempt 2                                    │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
@@ -60,6 +56,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 2 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Executor: inspected the task                                        │
+│Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
@@ -68,12 +68,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG SELECTED AFTER UPDATE · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Verify · Next: Owner · Attempt 2                                    │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
@@ -83,6 +79,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 2 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+│Executor: inspected the task                                        │
+│Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │

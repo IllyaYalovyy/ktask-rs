@@ -1144,7 +1144,7 @@ impl Flow {
     fn select_on_a_task(&mut self) -> Result {
         self.press("2", "2 Queue")?;
         self.t.screen("queue", |s| {
-            s.contains("Existing") && !s.contains("A work category")
+            s.contains("total · execution order") && s.contains("Existing")
         })?;
         self.press("a", "a Add")?;
         screen(&self.t, self.mouse, "╭ Add task")?;
@@ -1183,7 +1183,7 @@ impl Flow {
     }
 
     fn delete_the_override(&mut self) -> Result {
-        self.press("4", "4 Config")?;
+        self.press("9", "9 Config")?;
         screen(&self.t, self.mouse, "Storage: task output")?;
         self.open_list()?;
         let entries = [
@@ -1234,9 +1234,9 @@ fn real_category_flows_create_preview_override_select_and_delete_with_keyboard_a
         let mut t = Terminal::open_real(BIN, root, 100, 70)?;
         screen(&t, mouse, "Existing")?;
         if mouse {
-            t.click("4 Config")?;
+            t.click("9 Config")?;
         } else {
-            t.send("4")?;
+            t.send("9")?;
         }
         let config = screen(&t, mouse, "Storage: task output")?;
         assert!(config.contains("Shared instance"), "{config}");

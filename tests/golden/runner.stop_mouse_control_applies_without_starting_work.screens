@@ -1,20 +1,20 @@
 @@ STOP DIALOG · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Mouse stop
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Mouse stop
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                                                   │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
-│Paused · r╭ Stop #1 Mouse stop ────────────────────────────────────────────────────────╮          │
-│Budget 0 o│The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
-╰──────────│as a git stash (git stash pop restores them).                               │──────────╯
-╭ Activity │The task returns to Pending; Run starts it fresh with full limits.          │r Details]╮
-│• Fixture │                                                                            │ified     │
-│• Current │Reason (optional)                                                           │          │
-│• #1 creat│▏                                                                           │          │
+│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
+│Budget 0 of 3 used                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Fixture ╭ Stop #1 Mouse stop ────────────────────────────────────────────────────────╮ified     │
+│• Current │The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
+│• #1 creat│as a git stash (git stash pop restores them).                               │          │
+│          │The task returns to Pending; Run starts it fresh with full limits.          │          │
+│          │                                                                            │          │
+│          │Reason (optional)                                                           │          │
+│          │▏                                                                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
@@ -30,12 +30,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE STOP PENDING · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Mouse stop
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Mouse stop
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                   │
 │× Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
@@ -49,6 +45,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Fixture handoff                               ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Mouse stop                        ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

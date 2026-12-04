@@ -1,20 +1,20 @@
 @@ MARK DONE FAILED FORM · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Queue · Next #2: Pending done
- #1 Failed current
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Failed current
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Validate · Next: Owner · Attempt 1                                                                                    │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
 │Failed check with review finding                                                                                      │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 1 of 3 used                                                                                                    │
-╰────────────────────╭ Mark done #1 Failed current ───────────────────────────────────────────────╮────────────────────╯
-╭ Activity · #1 ─────│Records the task as done by your decision and moves it to History.          │─────[Enter Details]╮
-│• Failed check with │A live attempt stops first and its uncommitted changes are stashed; commit  │                    │
-│• Current task attem│them first to keep them in the tree.                                        │                    │
-│• #1 created: Failed│                                                                            │                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Failed check with review finding                        ││Goal: Persist a real task                                 │
+│• Current task attem╭ Mark done #1 Failed current ───────────────────────────────────────────────╮                    │
+│• #1 created: Failed│Records the task as done by your decision and moves it to History.          │                    │
+│                    │A live attempt stops first and its uncommitted changes are stashed; commit  │                    │
+│                    │them first to keep them in the tree.                                        │                    │
+│                    │                                                                            │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │▏                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
@@ -34,12 +34,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED FAILED DONE · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Queue · last task
- #2 Pending done
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #2 Pending done
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
@@ -64,15 +60,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #2 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED DONE HISTORY · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -91,6 +89,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││Review: unconfigured / none             │
 │                                                                            ││Validation: unconfigured / none         │
 │                                                                            ││Remediation: unconfigured / none        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

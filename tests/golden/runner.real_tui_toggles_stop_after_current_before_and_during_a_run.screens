@@ -1,10 +1,6 @@
 @@ CURRENT MARKED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Starts on the next Run
- #1 Task with a mutable completion stop
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,86 +13,86 @@
 │• Stop after completion set      ││Stop after completion            │
 │• #1 created: Task with a        ││Goal: Create result.txt containi…│
 │  mutable completion stop        ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [x Cancel] [e Edit] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING CLEARED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History
- Session: Queue · running · Workflow · Implement · repair round 0/10 …
- #1 Task with a mutable completion stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
 │Budget 0 of 3 used                                                  │
+│Queue run · running · Run requested                                 │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Stop after completion cleared  ││Goal: Create result.txt containi…│
 │• Workflow · Implement · repair  ││Proof: result.txt contains verif…│
 │  round 0/10                     ││                                 │
 │• Supervisor started             ││                                 │
+│• Current task attempt recorded  ││                                 │
+│• Stop after completion set      ││                                 │
+│• #1 created: Task with a        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History
- Session: Queue · running · Workflow · Implement · repair round 0/10 …
- #1 Task with a mutable completion stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
 │Budget 0 of 3 used                                                  │
+│Queue run · running · Run requested                                 │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Stop after completion set      ││Stop after completion            │
 │• Stop after completion cleared  ││Goal: Create result.txt containi…│
 │• Workflow · Implement · repair  ││Proof: result.txt contains verif…│
 │  round 0/10                     ││                                 │
+│• Supervisor started             ││                                 │
+│• Current task attempt recorded  ││                                 │
+│• Stop after completion set      ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume c…
- #1 Task with a mutable completion stop
- Paused · r Resume continues this attempt · s Stop returns it to Pendi
+ project : ‖ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                 │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Paused · r Resume continues this attempt · s Stop returns it to Pen…│
 │Budget 0 of 3 used                                                  │
+│Queue run · paused · Paused; worker stopped, Resume continues the s…│
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Supervisor yielded this        ││Stop after completion            │
 │  attempt for resume             ││Goal: Create result.txt containi…│
 │• Paused; useful work and        ││Proof: result.txt contains verif…│
 │  session retained               ││                                 │
+│• Pause requested; stopping      ││                                 │
+│  worker                         ││                                 │
+│• Stop after completion set      ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MARKED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Starts on the next Run
- #1 Task with a mutable completion stop
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -117,22 +113,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Clear stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING CLEARED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
- #1 Task with a mutable completion stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                  │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · running · Run requested                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion cleared                           ││Goal: Create result.txt containing verified               │
@@ -148,22 +145,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
- #1 Task with a mutable completion stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                  │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · running · Run requested                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion set                               ││Stop after completion                                     │
@@ -179,22 +176,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
- #1 Task with a mutable completion stop
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Task with a mutable completion stop
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Stop after completion                                     │
@@ -207,6 +204,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                           ││                                                          │
 │• Stop after completion set                               ││                                                          │
 │• #1 created: Task with a mutable completion stop         ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

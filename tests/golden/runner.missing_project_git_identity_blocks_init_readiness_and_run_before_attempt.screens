@@ -1,19 +1,19 @@
 @@ MISSING IDENTITY SCREEN · 160x38 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Needs a commit identity              ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │
-╭ Workflow ──────────────────────────────│                                                                            │────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet   │OK · Execution state                                                        │                                        │
-│‖ Setup → – Baseline → ○ Implement → ○ V│OK · Project checks                                                         │                                        │
-│Run blocked · Git commit identity: Git u│OK · Approval                                                               │                                        │
-│Run blocked (1) · u Readiness           │OK · Task                                                                   │                                        │
-│Budget 0 of 3 used                      │OK · execution model                                                        │                                        │
-╰────────────────────────────────────────│OK · review model                                                           │────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────│OK · validation model                                                       │─────────────────────────[Enter Details]╮
-│• #1 created: Needs a commit identity   │OK · remediation model                                                      │ified                                   │
+ project : ○ #1 Needs a commit identity
+ 1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                                         │
+│‖ Setup → – Baseline → ○ Implement → ○ V╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
+│Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │                                        │
+│Run blocked (1) · u Readiness           │                                                                            │                                        │
+│Budget 0 of 3 used                      │OK · Execution state                                                        │                                        │
+╰────────────────────────────────────────│OK · Project checks                                                         │────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────│OK · Approval                                                               │─────────────────────────[Enter Details]╮
+│• #1 created: Needs a commit identity   │OK · Task                                                                   │ified                                   │
+│                                        │OK · execution model                                                        │                                        │
+│                                        │OK · review model                                                           │                                        │
+│                                        │OK · validation model                                                       │                                        │
+│                                        │OK · remediation model                                                      │                                        │
 │                                        │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                                        │
 │                                        │OK · Codex CLI                                                              │                                        │
 │                                        │OK · Read-only sandbox                                                      │                                        │
@@ -38,21 +38,21 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Needs a commit identity
- Ready · r Run; checks and repair run aut╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Workflow ──────────────────────────────│Can run · 0 blocker(s)                                                      │────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet   │                                                                            │                                        │
-│○ Setup → – Baseline → ○ Implement → ○ V│OK · Execution state                                                        │                                        │
-│Ready · r Run; checks and repair run aut│OK · Project checks                                                         │                                        │
-│Can run · u Readiness                   │OK · Approval                                                               │                                        │
-│Budget 0 of 3 used                      │OK · Task                                                                   │                                        │
-╰────────────────────────────────────────│OK · execution model                                                        │────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────│OK · review model                                                           │─────────────────────────[Enter Details]╮
-│• #1 created: Needs a commit identity   │OK · validation model                                                       │ified                                   │
+ project : ○ #1 Needs a commit identity
+ 1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                                                         │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                                     │
+│Ready · r Run; checks and repair run aut╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
+│Can run · u Readiness                   │Can run · 0 blocker(s)                                                      │                                        │
+│Budget 0 of 3 used                      │                                                                            │                                        │
+╰────────────────────────────────────────│OK · Execution state                                                        │────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────│OK · Project checks                                                         │─────────────────────────[Enter Details]╮
+│• #1 created: Needs a commit identity   │OK · Approval                                                               │ified                                   │
+│                                        │OK · Task                                                                   │                                        │
+│                                        │OK · execution model                                                        │                                        │
+│                                        │OK · review model                                                           │                                        │
+│                                        │OK · validation model                                                       │                                        │
 │                                        │OK · remediation model                                                      │                                        │
 │                                        │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                                        │
 │                                        │OK · Codex CLI                                                              │                                        │

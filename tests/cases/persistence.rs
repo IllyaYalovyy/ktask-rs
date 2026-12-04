@@ -54,7 +54,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         drop(service);
         let mut t = terminal_at(root, 100, 28)?;
         let current = t.screen("dependency current", |s| {
-            s.contains("Current #111 · Needs dependency") && s.contains("r Recheck")
+            s.contains(" : ! #111 ") && s.contains("r Recheck")
         })?;
         crate::support::record("DEPENDENCY CURRENT", mouse, &current);
         if mouse {
@@ -72,9 +72,9 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             s.contains("r Recheck") && !s.contains("╭ Execution readiness")
         })?;
         if mouse {
-            t.click("4 Config")?;
+            t.click("9 Config")?;
         } else {
-            t.send("4")?;
+            t.send("9")?;
         }
         let configuration = t.screen("dependency configuration", |s| {
             s.contains("r Recheck") && s.contains("Dependency setup required")
@@ -117,7 +117,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("1")?;
         }
         t.screen("return to dependency current", |s| {
-            s.contains("Current #111 · Needs dependency") && s.contains("r Recheck")
+            s.contains(" : ! #111 ") && s.contains("r Recheck")
         })?;
         support::write_executable(&executable, b"#!/bin/sh\necho 'ripgrep 14.1.1'\n")?;
         if mouse {
@@ -126,7 +126,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("r")?;
         }
         t.screen("dependency rechecked", |s| {
-            s.contains("Dependency wait cleared") && s.contains("Current #111 · Pending")
+            s.contains("Dependency wait cleared") && s.contains(" : ○ #111 ")
         })?;
         t.send("q")?;
         t.finish()?;
@@ -165,7 +165,7 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
             drop(service);
             let mut t = terminal_at(root, cols, rows)?;
             let waiting = t.screen("setup dependency in the workflow", |s| {
-                s.contains("Current #1 · Needs dependency")
+                s.contains(" : ! #1 ")
                     && s.contains("Setup · Next: Owner")
                     && s.contains("‖ Setup")
                     && s.contains("Make missing-tool executable")
@@ -185,7 +185,7 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
                 t.send("\x13")?;
             }
             let stopped = t.screen("dependency after Stop", |s| {
-                s.contains("Current #1 · Pending") && !s.contains("Stop #1")
+                s.contains(" : ○ #1 ") && !s.contains("Stop #1")
             })?;
             crate::support::record("dependency stop", mouse, &stopped);
             t.send("q")?;
@@ -347,8 +347,7 @@ fn real_pty_copies_succeeded_with_mouse_and_cancelled_with_keyboard_to_queue() -
         let screen = t.screen("copied into the queue", |s| {
             on_queue(s)
                 && s.contains("Copied to the queue as #3")
-                && s.contains("Queue 2")
-                && s.contains("History 1")
+                && s.contains(" / 2 total · execution order")
         })?;
         crate::support::record("COPIED PTY", mouse, &screen);
         // The Queue table is the first cell of its rows; the details pane shares the lines.
@@ -566,7 +565,7 @@ fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard
 
     let mut terminal = terminal_at(root, 120, 34)?;
     let other_screen = terminal.screen("other task still asks", |screen| {
-        screen.contains("Current #2 · Needs input")
+        screen.contains(" : ! #2 ")
             && screen.contains("Keep the other task question open?")
             && !screen.contains("Which behavior should the first attempt use?")
     })?;
@@ -610,8 +609,7 @@ fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard
     assert_ne!(new_question, old_question);
     let mut terminal = terminal_at(root, 120, 34)?;
     let question_screen = terminal.screen("new question", |screen| {
-        screen.contains("Current #1 · Needs input")
-            && screen.contains("Which behavior should the new attempt use?")
+        screen.contains(" : ! #1 ") && screen.contains("Which behavior should the new attempt use?")
     })?;
     crate::support::record("NEW QUESTION", false, &question_screen);
     terminal.send("w")?;
@@ -671,7 +669,7 @@ fn task_details_show_each_revision_once_with_accurate_position() -> Result {
         48,
     )?;
     terminal.screen("ready revision is current", |screen| {
-        screen.contains("Current #1 · Needs approval") && screen.contains("Current ready revision")
+        screen.contains(" : ! #1 ") && screen.contains("Current ready revision")
     })?;
     terminal.send("\r")?;
     let details = terminal.screen("revision position in task details", |screen| {
@@ -1232,7 +1230,7 @@ fn codex_only_usage_reaches_current_history_stats_and_cli() -> Result {
     for mouse in [false, true] {
         let mut t = terminal_at(root, 100, 45)?;
         let current = t.screen("Codex current usage", |s| {
-            s.contains("╭ Workflow ") && s.contains("Current #1")
+            s.contains("╭ Workflow ") && s.contains("#1 ")
         })?;
         assert!(!current.contains("2k new tokens"), "{current}");
         crate::support::record("CODEX CURRENT", mouse, &current);
@@ -1353,7 +1351,7 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     )?;
     // Validation reported no input, cache write or cost: what the review reported still shows.
     let current = t.screen("current recorded usage", |s| {
-        s.contains("╭ Workflow ") && s.contains("Current #1")
+        s.contains("╭ Workflow ") && s.contains("#1 ")
     })?;
     crate::support::record("USAGE CURRENT", false, &current);
     let details = key(&mut t, "\r", "Task details / attempts")?;
@@ -1461,7 +1459,7 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
                 rows,
             )?;
             let current = t.screen("workflow with usage in Details", |s| {
-                s.contains("╭ Workflow ") && s.contains("Current #1")
+                s.contains("╭ Workflow ") && s.contains("#1 ")
             })?;
             assert!(
                 !current.contains("246G") && !current.contains("246,913,578,024"),
@@ -1692,7 +1690,7 @@ fn running_step_and_token_expansion_stay_visible_at_minimum_size() -> Result {
     for mouse in [false, true] {
         let mut t = terminal(root)?;
         let screen = t.screen("minimum running step and exact token path", |s| {
-            s.contains("Current #1 · Running · runner stopped")
+            s.contains(" : ‖ #1 ")
                 && s.contains("Implement · Next:")
                 && !s.contains("in 123G, cache 186G, out 76G")
                 && s.contains("Run")
@@ -1719,7 +1717,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
     failed_task(root)?;
     let mut t = terminal(root)?;
     let current = t.screen("real failed workflow", |s| {
-        s.contains("Current #1") && s.contains("╭ Workflow ")
+        s.contains("#1 ") && s.contains("╭ Workflow ")
     })?;
     crate::support::record("PERSISTENT REPORT BEFORE SELECTION", false, &current);
     let goal = location(&current, "Goal:")?;
@@ -1732,7 +1730,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
     crate::support::record("PERSISTENT GOAL SELECTED", true, &selected);
     assert!(copy(&mut t)?.starts_with("Goal: Persist"));
     assert!(t.output_bytes().windows(7).any(|w| w == b"\x1b]52;c;"));
-    clear_selection(&mut t, "Current #1")?;
+    clear_selection(&mut t, "#1 ")?;
     let report = key(&mut t, "o", "Review · failed")?;
     let report_at = location(&report, "Review · failed")?;
     drag_select(
@@ -1742,7 +1740,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
         "report selected",
     )?;
     assert!(copy(&mut t)?.starts_with("Review · failed"));
-    clear_selection(&mut t, "Current #1")?;
+    clear_selection(&mut t, "#1 ")?;
     let log = key(&mut t, "o", "Log ·")?;
     assert!(log.contains("Check failed: transcript evidence"));
     crate::support::record("PERSISTENT RAW LOG", true, &log);
@@ -1755,7 +1753,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
     )?;
     let log_copy = copy(&mut t)?;
     assert!(log_copy.starts_with("Check failed: transc"), "{log_copy:?}");
-    clear_selection(&mut t, "Current #1")?;
+    clear_selection(&mut t, "#1 ")?;
     key(&mut t, "\r", "Task details / attempts")?;
     let details = scroll_until(
         &mut t,
@@ -1851,7 +1849,7 @@ fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Resul
     drop(db);
     let before_browsing = evidence_contents(root)?;
     let mut t = terminal(root)?;
-    t.screen("current attempt ready", |s| s.contains("Current #1"))?;
+    t.screen("current attempt ready", |s| s.contains("#1 "))?;
     crate::support::record(
         "CURRENT BROWSER START",
         false,
@@ -2358,7 +2356,7 @@ fn attempt_browser_preserves_nul_suffixes_and_utf8_across_byte_chunks() -> Resul
     drop(reader);
     let before_current = evidence_contents(root)?;
     let mut current = terminal(root)?;
-    current.screen("NUL current task ready", |s| s.contains("Current #1"))?;
+    current.screen("NUL current task ready", |s| s.contains("#1 "))?;
     key(&mut current, "\r", "Task details / attempts")?;
     exercise_nul_browser(&mut current, "CURRENT")?;
     quit(&mut current)?;
@@ -2520,9 +2518,7 @@ fn attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh() -
         writer.output(&run, "stdout", &format!("ORIGINAL OUTPUT {sequence:03}"))?;
     }
     let mut t = terminal(root)?;
-    t.screen("stable pages current task ready", |s| {
-        s.contains("Current #1")
-    })?;
+    t.screen("stable pages current task ready", |s| s.contains("#1 "))?;
     key(&mut t, "\r", "Output page 1 / 3")?;
     let old_page = key(&mut t, ">", "Output page 2 / 3")?;
     assert!(old_page.contains("#81 [stdout] ORIGINAL OUTPUT 081"));
@@ -2882,8 +2878,7 @@ fn quit(t: &mut Terminal) -> Result {
     t.finish()
 }
 
-// Every screen shows the tab labels and the global status line ("Current #1 · Failed |
-// Queue 2 · History 0"), so waits for a view use what only that view draws.
+// The identity and navigation are shared, so waits use text specific to the view.
 fn on_current(s: &str) -> bool {
     s.contains("╭ Task brief ") || s.contains("╭ Ready")
 }
@@ -2910,7 +2905,7 @@ fn switch_away_and_back(t: &mut Terminal) -> Result {
     t.send("2")?;
     t.screen("Queue", on_queue)?;
     t.send("1")?;
-    t.screen("Current", |s| on_current(s) && s.contains("Current #1"))?;
+    t.screen("Current", |s| on_current(s) && s.contains("#1 "))?;
     Ok(())
 }
 /// Sends `keys` to a fresh terminal once it has drawn, and waits for History.
@@ -3406,8 +3401,8 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
         110,
         42,
     )?;
-    t.screen("mouse Config navigation", |s| s.contains("4 Config"))?;
-    t.click("4 Config")?;
+    t.screen("mouse Config navigation", |s| s.contains("9 Config"))?;
+    t.click("9 Config")?;
     let config = t.screen("Config storage button", |s| {
         s.contains("Storage: task output")
     })?;
@@ -3495,7 +3490,7 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
         110,
         42,
     )?;
-    keyboard.send("4")?;
+    keyboard.send("9")?;
     keyboard.screen("keyboard Config", |s| s.contains("Storage: task output"))?;
     keyboard.send("k")?;
     let keyboard_preview = keyboard.screen("keyboard cleanup preview", |s| {
@@ -3530,7 +3525,7 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     })?;
     crate::support::record("RETENTION PRUNED HISTORY SCREEN", false, &pruned_history);
     keyboard.click("Close")?;
-    keyboard.send("4")?;
+    keyboard.send("9")?;
     keyboard.screen("policy Config", |s| {
         !s.contains("Task details / attempts") && s.contains("Storage: task output")
     })?;
@@ -3585,8 +3580,8 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
         120,
         42,
     )?;
-    mouse.screen("mouse current loaded", |s| s.contains("4 Config"))?;
-    mouse.click("4 Config")?;
+    mouse.screen("mouse current loaded", |s| s.contains("9 Config"))?;
+    mouse.click("9 Config")?;
     mouse.screen("mouse config loaded", |s| {
         s.contains("Storage: task output")
     })?;
@@ -3632,8 +3627,8 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
         105,
         32,
     )?;
-    keyboard.screen("keyboard current loaded", |s| s.contains("4 Config"))?;
-    keyboard.send("4")?;
+    keyboard.screen("keyboard current loaded", |s| s.contains("9 Config"))?;
+    keyboard.send("9")?;
     keyboard.screen("keyboard config loaded", |s| {
         s.contains("Storage: task output")
     })?;
@@ -3968,7 +3963,7 @@ fn populated_storage_backlog_returns_to_the_terminal_between_batches() -> Result
         110,
         42,
     )?;
-    terminal.send("4")?;
+    terminal.send("9")?;
     terminal.screen("keyboard Config with backlog", |s| {
         s.contains("Storage: task output")
     })?;
@@ -4166,7 +4161,7 @@ fn reservation_release_continues_in_real_terminal() -> Result {
         110,
         42,
     )?;
-    terminal.send("4")?;
+    terminal.send("9")?;
     terminal.screen("keyboard Config after reservation recovery", |s| {
         s.contains("Storage: task output")
     })?;
@@ -5031,7 +5026,7 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         "REAL RESTART",
         false,
         &t.screen("persisted", |s| {
-            s.contains("Real durable task") && s.contains("Current #1 · Pending")
+            s.contains("Real durable task") && s.contains(" : ○ #1 ")
         })?,
     );
     t.send("c")?;
@@ -5115,7 +5110,7 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
         key(&mut t, "f", &format!("Filter: {label}"))?;
     }
     let docs = t.screen("docs filter", |s| {
-        s.contains("Filter: Docs") && !s.contains("Plain AI task")
+        s.contains("Filter: Docs") && !s.lines().skip(1).any(|line| line.contains("Plain AI task"))
     })?;
     crate::support::record("KEYBOARD DOCS FILTER", true, &docs);
     assert!(docs.contains("[Docs] Key docs") && docs.contains("[Docs] Mouse docs"));
@@ -5127,7 +5122,9 @@ fn docs_kind_is_chosen_filtered_and_shown_by_keyboard_and_mouse() -> Result {
         t.click_action("f Filter")?;
         t.screen(label, |s| s.contains(&format!("Filter: {label}")))?;
     }
-    let docs = t.screen("docs filter by mouse", |s| !s.contains("Plain AI task"))?;
+    let docs = t.screen("docs filter by mouse", |s| {
+        !s.lines().skip(1).any(|line| line.contains("Plain AI task"))
+    })?;
     crate::support::record("MOUSE DOCS FILTER", true, &docs);
     quit(&mut t)?;
 
@@ -5818,31 +5815,31 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     human.kind = Kind::Human;
     s.create(&[human, definition("Cancel and copy")], None, false)?;
     let mut t = terminal(scratch.path())?;
-    t.screen("draft", |s| s.contains("Current #1 · Needs approval"))?;
+    t.screen("draft", |s| s.contains(" : ! #1 "))?;
     t.click_action("v Approve")?;
     t.screen("first draft preview", |s| {
         s.contains("[Approve revision 1]")
     })?;
     t.click("Approve revision 1")?;
-    t.screen("ready", |s| s.contains("Current #1 · Pending"))?;
+    t.screen("ready", |s| s.contains(" : ○ #1 "))?;
     t.click_action("D Mark done")?;
     t.screen("mark done form", |s| {
         s.contains("Mark done #1 Human approval")
     })?;
     t.click("Apply")?;
-    t.screen("next", |s| s.contains("Current #2 · Needs approval"))?;
+    t.screen("next", |s| s.contains(" : ! #2 "))?;
     t.click_action("v Approve")?;
     t.screen("second draft preview", |s| {
         s.contains("[Approve revision 1]")
     })?;
     t.click("Approve revision 1")?;
-    t.screen("ready second", |s| s.contains("Current #2 · Pending"))?;
+    t.screen("ready second", |s| s.contains(" : ○ #2 "))?;
     t.click("2 Queue")?;
     t.screen("queue", on_queue)?;
     t.click_action("x Cancel")?;
     t.screen("confirm", |s| s.contains("Cancel #2 Cancel and copy"))?;
     t.click("Apply")?;
-    t.screen("cancelled", |s| s.contains("Queue 0"))?;
+    t.screen("cancelled", |s| s.contains("Queue · 0 shown / 0 total"))?;
     t.click("3 History")?;
     // History lists the latest closed task first and selects it.
     t.screen("history", |s| {
@@ -5854,9 +5851,9 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     })?;
     t.click("Apply")?;
     t.screen("copied", |s| {
-        s.contains("Queue 1") && s.contains("Copied to the queue as #3")
+        s.contains(" : ○ #3 ") && s.contains("Copied to the queue as #3")
     })?;
-    // Config and About draw these only on their own screens.
+    // Use text specific to each destination.
     let anywhere: fn(&str) -> bool = |_| true;
     for (tab, view, text) in [
         (
@@ -5866,8 +5863,7 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
         ),
         ("2 Queue", on_queue, "Cancel and copy"),
         ("3 History", on_history, "Human approv"),
-        ("4 Config", anywhere, "Storage: task output"),
-        ("5 About", anywhere, "A visual workspace"),
+        ("9 Config", anywhere, "Storage: task output"),
     ] {
         t.click(tab)?;
         crate::support::record(
@@ -5876,7 +5872,15 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
             &t.screen(tab, |s| view(s) && s.contains(text))?,
         );
     }
-    key(&mut t, "4e", "Project preferences")?;
+    t.click("h About")?;
+    crate::support::record(
+        "REAL ABOUT",
+        true,
+        &t.screen("About from Config", |s| s.contains("A visual workspace"))?,
+    );
+    t.click("Close")?;
+    t.screen("back to Config", |s| !s.contains("╭ About "))?;
+    key(&mut t, "9e", "Project preferences")?;
     t.click("< Enabled >")?;
     t.screen("disabled", |s| s.contains("< Disabled >"))?;
     submit(&mut t, "\r", "Project preferences", "Mouse: Disabled")?;
@@ -5967,9 +5971,9 @@ fn real_tui_disk_import_export_preview_overwrite_and_atomic_error() -> Result {
     );
     key(&mut t, "999\r", "insertion target is not in this queue")?;
     assert_eq!(service(scratch.path())?.snapshot()?.queue.len(), 1);
-    key(&mut t, "\x011\r", "Queue 2")?;
+    key(&mut t, "\x011\r", " / 2 total · execution order")?;
     t.send("1")?;
-    t.screen("Current", |s| on_current(s) && s.contains("Current #2"))?;
+    t.screen("Current", |s| on_current(s) && s.contains("#2 "))?;
     quit(&mut t)?;
     Ok(())
 }
@@ -5990,7 +5994,7 @@ fn real_instances_and_demo_never_share_task_data() -> Result {
     })?;
     let mut demo = Terminal::open_at(env!("CARGO_BIN_EXE_ktask-dev"), scratch.path(), 70, 22)?;
     demo.screen("demo", |s| {
-        s.contains("MOCK DATA") && s.contains("Queue 120")
+        s.starts_with(" demo workspace : ") && s.contains("Mock workspace")
     })?;
     submit(
         &mut demo,
@@ -6041,20 +6045,15 @@ fn running_guards_and_real_failure_resolution_preserve_attempt_evidence() -> Res
     db.connection().execute("UPDATE attempts SET state = 'failed', finished_at_ms = started_at_ms, outcome = 'Recorded fixture failure', failure_category = 'check' WHERE id = ?1", [attempt])?;
     db.connection().execute("INSERT INTO attempt_output(attempt_id, sequence, stream, recorded_at_ms, content) VALUES (?1, 1, 'system', ?2, 'Original evidence retained')", rusqlite::params![attempt, now])?;
     let mut t = terminal(scratch.path())?;
-    t.screen("failed", |s| s.contains("Current #1 · Failed"))?;
+    t.screen("failed", |s| s.contains(" : ✗ #1 "))?;
     t.send("\r")?;
     let details = t.screen("stored failure details", |s| {
         s.contains("Task details / attempts") && s.contains("Outcome: Recorded fixture failure")
     })?;
     crate::support::record("STORED FAILURE", false, &details);
-    submit(
-        &mut t,
-        "\x1b",
-        "Task details / attempts",
-        "Current #1 · Failed",
-    )?;
+    submit(&mut t, "\x1b", "Task details / attempts", " : ✗ #1 ")?;
     key(&mut t, "D", "Mark done #1 Stored failure")?;
-    key(&mut t, "Accepted evidence\r", "History 1")?;
+    key(&mut t, "Accepted evidence\r", "Queue complete.")?;
     let overview = key(&mut t, "3\r", "Outcome: Marked done")?;
     assert!(overview.contains("Reason: Accepted evidence"), "{overview}");
     assert!(
@@ -6132,10 +6131,10 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
     key(&mut t, "m\x1b[A", "Before: #1 Keep ready")?;
     t.send("\r")?;
     t.screen("order restored", |s| {
-        on_queue(s) && s.contains("Current #2") && !s.contains("Move pending task")
+        on_queue(s) && s.contains("#2 ") && !s.contains("Move pending task")
     })?;
     t.send("1")?;
-    t.screen("Current", |s| on_current(s) && s.contains("Current #2"))?;
+    t.screen("Current", |s| on_current(s) && s.contains("#2 "))?;
     quit(&mut t)?;
     let snapshot = service(scratch.path())?.snapshot()?;
     let d = &snapshot.queue[1].definition().definition;
@@ -6182,9 +6181,7 @@ fn sqlite_queue_and_history_handle_240_tasks_in_execution_order() -> Result {
         )?;
     }
     let mut t = terminal(scratch.path())?;
-    t.screen("large stored queue", |s| {
-        s.contains("Queue 120 · History 120") && s.contains("Current #121")
-    })?;
+    t.screen("large stored queue", |s| s.contains(" : ○ #121 "))?;
     t.send("2\x1b[F")?;
     t.screen("Queue end", |s| {
         on_queue(s) && s.contains("Durable task 240")
@@ -6212,7 +6209,7 @@ fn sqlite_queue_and_history_handle_240_tasks_in_execution_order() -> Result {
     t.send("2")?;
     t.screen("Queue", |s| on_queue(s) && s.contains("Durable task 240"))?;
     t.send("1")?;
-    t.screen("Current", |s| on_current(s) && s.contains("Current #121"))?;
+    t.screen("Current", |s| on_current(s) && s.contains("#121 "))?;
     quit(&mut t)?;
     assert_eq!(s.snapshot()?.queue.len(), 120);
     Ok(())
@@ -6256,8 +6253,8 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
             };
             let original = order(&mut writer)?;
             let mut t = terminal_at(root, cols, rows)?;
-            t.screen("first task is running", |s| {
-                s.contains("Current #1 · Running")
+            t.screen("first task awaits reconciliation", |s| {
+                s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
             })?;
             tab(&mut t, mouse, "2 Queue")?;
             let queue = t.screen("both distinct titles fit", |s| {
@@ -6541,7 +6538,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
             true,
         )?;
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("pending current", |s| s.contains("Current #1 · Pending"))?;
+        t.screen("pending current", |s| s.contains(" : ○ #1 "))?;
         control(&mut t, mouse, "x Cancel")?;
         let form = t.screen("cancel current form", |s| {
             s.contains("Cancel #1 Cancel from current") && s.contains("Reason (optional)")
@@ -6553,7 +6550,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
         type_field(&mut t, "Not needed")?;
         apply(&mut t, mouse)?;
         t.screen("current cancelled", |s| {
-            !s.contains("Cancel #1") && s.contains("Current #2 · Pending")
+            !s.contains("Cancel #1") && s.contains(" : ○ #2 ")
         })?;
         tab(&mut t, mouse, "2 Queue")?;
         t.screen("queue", |s| on_queue(s) && s.contains("› #2"))?;
@@ -6569,7 +6566,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
         })?;
         apply(&mut t, mouse)?;
         let screen = t.screen("queued task cancelled", |s| {
-            !s.contains("Cancel #3") && s.contains("Queue 1 · History 2")
+            !s.contains("Cancel #3") && s.contains(" / 1 total · execution order")
         })?;
         crate::support::record("CANCELLED FROM QUEUE", mouse, &screen);
         tab(&mut t, mouse, "3 History")?;
@@ -6609,7 +6606,7 @@ fn supersede_pending_requires_known_replacing_ids_by_keyboard_and_mouse() -> Res
             true,
         )?;
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("pending current", |s| s.contains("Current #1 · Pending"))?;
+        t.screen("pending current", |s| s.contains(" : ○ #1 "))?;
         control(&mut t, mouse, "R Supersede")?;
         let form = t.screen("supersede form", |s| {
             s.contains("Supersede #1 Replaced work")
@@ -6645,7 +6642,7 @@ fn supersede_pending_requires_known_replacing_ids_by_keyboard_and_mouse() -> Res
         type_field(&mut t, "Split up")?;
         apply(&mut t, mouse)?;
         t.screen("superseded", |s| {
-            !s.contains("Supersede #1") && s.contains("Current #2 · Pending")
+            !s.contains("Supersede #1") && s.contains(" : ○ #2 ")
         })?;
         tab(&mut t, mouse, "3 History")?;
         let history = t.screen("superseded in history", |s| {
@@ -6703,7 +6700,7 @@ fn copy_to_queue_from_history_for_done_cancelled_and_superseded_by_keyboard_and_
             .collect::<Result<Vec<_>>>()?;
         drop(writer);
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("startup", |s| s.contains("Queue 1 · History 3"))?;
+        t.screen("startup", |s| on_current(s) && s.contains(" #4 "))?;
         // History lists #3, #2, #1; the copies become #5, #6 and #7.
         for (id, title, state, copy) in [
             (1, "Done original", "Done", 5),
@@ -6775,7 +6772,7 @@ fn mark_done_failed_current_and_pending_queue_task_by_keyboard_and_mouse() -> Re
         let (failed, attempt) = failed_task(root)?;
         let pending = service(root)?.create(&[definition("Pending done")], None, true)?[0];
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("failed current", |s| s.contains("Current #1 · Failed"))?;
+        t.screen("failed current", |s| s.contains(" : ✗ #1 "))?;
         control(&mut t, mouse, "D Mark done")?;
         let form = t.screen("mark done failed form", |s| {
             s.contains("Mark done #1 Failed current") && s.contains("Reason (optional)")
@@ -6787,7 +6784,7 @@ fn mark_done_failed_current_and_pending_queue_task_by_keyboard_and_mouse() -> Re
         type_field(&mut t, "Accepted as is")?;
         apply(&mut t, mouse)?;
         let done = t.screen("failed marked done", |s| {
-            s.contains("#1 marked done") && s.contains("Current #2 · Pending")
+            s.contains("#1 marked done") && s.contains(" : ○ #2 ")
         })?;
         crate::support::record("MARKED FAILED DONE", mouse, &done);
         tab(&mut t, mouse, "2 Queue")?;
@@ -6798,7 +6795,7 @@ fn mark_done_failed_current_and_pending_queue_task_by_keyboard_and_mouse() -> Re
         })?;
         apply(&mut t, mouse)?;
         t.screen("pending marked done", |s| {
-            s.contains("#2 marked done") && s.contains("Queue 0 · History 2")
+            s.contains("#2 marked done") && s.contains(" : No current task")
         })?;
         tab(&mut t, mouse, "3 History")?;
         let history = t.screen("both done in history", |s| {
@@ -7364,9 +7361,7 @@ fn real_pty_stop_and_done_behind_paused_prerequisite_preserve_its_edits() -> Res
                     .output()?
                     .stdout;
                 let mut t = terminal_at(root, 120, 34)?;
-                t.screen("paused prerequisite current", |s| {
-                    s.contains("Current #2 · Paused")
-                })?;
+                t.screen("paused prerequisite current", |s| s.contains(" : ‖ #2 "))?;
                 tab(&mut t, mouse, "2 Queue")?;
                 t.screen("queue with failed A", |s| {
                     on_queue(s) && s.contains("#1") && s.contains("#2")
@@ -7460,9 +7455,7 @@ fn pty_control_behind_unstarted_prerequisite(state: &str, mouse: bool, done: boo
     fs::write(checkout.join("a-work.txt"), "unstaged A\n")?;
     fs::write(checkout.join("a-untracked.rs"), "untracked A\n")?;
     let mut t = terminal_at(root, 120, 34)?;
-    t.screen("unstarted B current", |s| {
-        s.contains("Current #2 · Pending")
-    })?;
+    t.screen("unstarted B current", |s| s.contains(" : ○ #2 "))?;
     tab(&mut t, mouse, "2 Queue")?;
     t.screen("A behind unstarted B", |s| {
         on_queue(s) && s.contains("#1") && s.contains("#2")
@@ -7665,9 +7658,7 @@ fn reject_draft_only_task_cancels_it_by_keyboard_and_mouse() -> Result {
         writer.create(&[definition("Next ready")], None, true)?;
         drop(writer);
         let mut t = terminal_at(root, cols, rows)?;
-        t.screen("draft current", |s| {
-            s.contains("Current #1 · Needs approval")
-        })?;
+        t.screen("draft current", |s| s.contains(" : ! #1 "))?;
         control(&mut t, mouse, "n Reject")?;
         let preview = t.screen("draft-only rejection preview", |s| {
             s.contains("╭ Reject revision 1")
@@ -7705,7 +7696,7 @@ fn reject_draft_only_task_cancels_it_by_keyboard_and_mouse() -> Result {
             t.send("\r")?;
         }
         t.screen("rejected", |s| {
-            !s.contains("╭ Reject revision 1") && s.contains("Current #2 · Pending")
+            !s.contains("╭ Reject revision 1") && s.contains(" : ○ #2 ")
         })?;
         tab(&mut t, mouse, "3 History")?;
         let history = t.screen("cancelled in history", |s| {
@@ -7728,7 +7719,7 @@ fn refused_keys_on_failed_current_name_the_offered_actions() -> Result {
     failed_task(root)?;
     let before = storage_contents(root)?;
     let mut t = terminal_at(root, 120, 34)?;
-    let screen = t.screen("failed current", |s| s.contains("Current #1 · Failed"))?;
+    let screen = t.screen("failed current", |s| s.contains(" : ✗ #1 "))?;
     // Every button shown is enabled, so the mouse is never offered a refused action.
     for button in ["x Cancel", "R Supersede", "C Copy to queue"] {
         assert!(!screen.contains(button), "{button} offered:\n{screen}");
@@ -7774,6 +7765,29 @@ fn action_line_command(
     }
 }
 
+fn about_from_configuration(t: &mut Terminal, mouse: bool) -> Result {
+    let selection = |s: &str| s.lines().any(|row| row.contains("› Mouse:"));
+    t.still("Mouse is selected in Configuration", selection)?;
+    if mouse {
+        t.click("h About")?;
+    } else {
+        t.send("h")?;
+    }
+    let about = t.screen("About from Configuration", |s| {
+        s.contains("╭ About ") && s.contains("A visual workspace")
+    })?;
+    support::record("ABOUT FROM CONFIGURATION", mouse, &about);
+    if mouse {
+        t.click("Close")?;
+    } else {
+        t.send("\x1b")?;
+    }
+    t.screen("About returns to the selected setting", |s| {
+        !s.contains("╭ About ") && s.contains("╭ Config ·") && selection(s)
+    })?;
+    Ok(())
+}
+
 #[test]
 fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result {
     for (cols, rows) in [(70, 22), (100, 30)] {
@@ -7789,7 +7803,9 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
 
             let mut t = terminal_at(root, cols, rows)?;
             let bar = |s: &str| s.lines().nth(usize::from(rows - 3)).unwrap().to_owned();
-            let current = t.screen("running Current", |s| s.contains("Current #1 · Running"))?;
+            let current = t.screen("unreconciled attempt", |s| {
+                s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
+            })?;
             assert!(
                 bar(&current).starts_with("#1 [p Pause] [Enter Details] [o Log]"),
                 "{current}"
@@ -7812,7 +7828,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                 let state = if running { "Running" } else { "Paused" };
                 tab(&mut t, mouse, "2 Queue")?;
                 t.screen("Queue opens", |s| {
-                    on_queue(s) && s.contains(&format!("Current #1 · {state}"))
+                    on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", state)
                 })?;
                 if !running {
                     // Queue remembers the previous selection.
@@ -7944,7 +7960,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
             t.send("\x1b")?;
             t.screen("copy closes", |s| !s.contains("Copy to queue #4"))?;
 
-            tab(&mut t, mouse, "4 Config")?;
+            tab(&mut t, mouse, "9 Config")?;
             let config = t.screen("Configuration action line", |s| {
                 bar(s).starts_with("[Enter Edit] [Esc Back] [e Preferences]")
             })?;
@@ -7958,18 +7974,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                 !s.contains("Project preferences")
             })?;
 
-            tab(&mut t, mouse, "5 About")?;
-            let about = t.screen("About action line", |s| bar(s).starts_with("[Esc Back]"))?;
-            assert!(!bar(&about).contains("F8 More"), "{about}");
-            support::record("ABOUT ACTIONS", mouse, &about);
-            t.send("\x1b[19~")?;
-            t.still("F8 is inert when every action fits", |s| {
-                !s.contains("╭ More actions ")
-            })?;
-            action_line_command(&mut t, mouse, &about, rows, "Esc Back", "\x1b")?;
-            t.screen("About returns to Configuration", |s| {
-                s.contains("╭ Config ·")
-            })?;
+            about_from_configuration(&mut t, mouse)?;
 
             tab(&mut t, mouse, "0 Projects")?;
             let projects = t.screen("Projects action line", |s| {
@@ -8010,7 +8015,7 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             writer.create(&[queued], None, true)?;
 
             let mut t = terminal_at(root, cols, rows)?;
-            t.screen("Current task ready", |s| s.contains("Current #2 · Failed"))?;
+            t.screen("Current task ready", |s| s.contains(" : ✗ #2 "))?;
             open_more(&mut t)?;
             let current = t.screen("Current overflow", |s| s.contains(MENU))?;
             assert!(current.contains("#2 Failed current"), "{current}");
@@ -8124,7 +8129,7 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
                 })?;
             }
 
-            tab(&mut t, mouse, "4 Config")?;
+            tab(&mut t, mouse, "9 Config")?;
             t.screen("Settings open", |s| s.contains("╭ Config ·"))?;
             open_more(&mut t)?;
             let settings = t.screen("Settings overflow", |s| s.contains(MENU))?;
@@ -8155,7 +8160,9 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
             true,
         )?;
         let mut t = terminal_at(root, cols, rows)?;
-        t.screen("running current", |s| s.contains("Current #1 · Running"))?;
+        t.screen("current awaits reconciliation", |s| {
+            s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
+        })?;
         key(&mut t, "2", "Queue · 3 shown")?;
         let screen = key(&mut t, "j", "› #2 ")?;
         crate::support::record("RUNNING PENDING QUEUE", false, &screen);

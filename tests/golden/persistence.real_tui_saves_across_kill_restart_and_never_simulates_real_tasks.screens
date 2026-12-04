@@ -1,13 +1,13 @@
 @@ REAL EMPTY · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │No current task.                                                    │
 │Set up this project first: u Readiness lists what is missing.       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -22,14 +22,14 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL ADD · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
+ project : ○ #1 Real durable task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Missing project check ─────────────────────────────╮
 │› #1   Pending  Real durable task                                   │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RUN PREFLIGHT · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Real durable task
- Run blocked · Missing project check · u Readiness
+ project : ○ #1 Real durable task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -63,17 +59,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• command conflict: git          ││Goal: Goal                       │
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
 │• #1 revision 2 saved            ││                                 │
+│• #1 created: Real durable task  ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Real durable task
- Run blocked · Missing project check · u Readiness
+ project : ○ #1 Real durable task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -86,6 +82,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• command conflict: git          ││Goal: Goal                       │
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
 │• #1 revision 2 saved            ││                                 │
+│• #1 created: Real durable task  ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…

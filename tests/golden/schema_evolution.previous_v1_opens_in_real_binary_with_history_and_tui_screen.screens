@@ -1,15 +1,12 @@
 @@ RECONCILED CURRENT SCREEN · 80x25 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Retained task
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Retained task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Setup · Next: Owner · Attempt 1                                               │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate     │
 │→ ○ Commit → – Push                                                           │
 │Old result                                                                    │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done│
 │Budget 1 of 3 used                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
@@ -20,25 +17,28 @@
 │                                      ││                                      │
 │                                      ││                                      │
 │                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LEGACY WORKFLOW TIMING · 80x25 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 1 · History 0
- Queue · last task
- #1 Retained task
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
-╭╭ Attempt workflow ──────────────────────────────────────────────────────────╮╮
+ project : ✗ #1 Retained task
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Setup · Next: Owner · Attempt 1                                               │
+│✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate     │
+│→ ○ Commit → – Push                                                           │
+│╭ Attempt workflow ──────────────────────────────────────────────────────────╮│
 ││#1 Retained task                                                            ││
 ││                                                                            ││
-││Attempt 1 · Failed                                                          ││
-││Current · Setup · failed                                                    ││
+╰│Attempt 1 · Failed                                                          │╯
+╭│Current · Setup · failed                                                    │╮
 ││× Setup · interrupted · time unknown                                        ││
-╰│                                                                            │╯
-╭│Wheel / PgUp / PgDn: scroll · Esc: close                                    │╮
+││                                                                            ││
+││Wheel / PgUp / PgDn: scroll · Esc: close                                    ││
 ││                                                                            ││
 ││[Copy] [Close] [Up] [Down]                                                  ││
 ││                                                                            ││

@@ -1,21 +1,21 @@
 @@ live comment queued · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Plan the result
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
-╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h]─[o Log]╮
-│Implement │Topic #1 · Live guidance                                                    │          │
-│✓ Setup  0│                                                                            │ → – Push │
-│Workflow ·│#1 · v1 · human owner · comment                                             │          │
-│Budget 0 o│Keep the result reviewed                                                    │          │
+ project : ▶ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                              │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                       │
+│Budget 0 o╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│Queue run │Topic #1 · Live guidance                                                    │          │
 ╰──────────│                                                                            │──────────╯
-╭ Activity │#2 · v1 · human owner · comment · planner reply pending · to executor:      │r Details]╮
-│• Workflow│queued                                                                      │ified     │
-│• Supervis│Use the final marker                                                        │          │
-│• Current │Action                                                                      │          │
-│• #1 creat│< Reply >   click / Space to change                                         │          │
+╭ Activity │#1 · v1 · human owner · comment                                             │r Details]╮
+│• Workflow│Keep the result reviewed                                                    │ified     │
+│• Supervis│                                                                            │          │
+│• Current │#2 · v1 · human owner · comment · planner reply pending · to executor:      │          │
+│• #1 creat│queued                                                                      │          │
+│          │Use the final marker                                                        │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -28,52 +28,52 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live comment delivered · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Plan th╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
- Workflow ·│Topic #1 · Live guidance                                                    │
-╭ Workflow │                                                                            │h]─[o Log]╮
-│Implement │#1 · v1 · human owner · comment                                             │          │
-│✓ Setup  0│Keep the result reviewed                                                    │ → – Push │
-│Workflow ·│                                                                            │          │
-│Budget 0 o│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │          │
-╰──────────│(attempt #1)                                                                │──────────╯
-╭ Activity │Use the final marker                                                        │r Details]╮
-│• Workflow│                                                                            │ified     │
-│• Supervis│#3 · v1 · ai planner codex/planning · proposal · reply to #2                │          │
-│• Existing│Keep the test marker stable.                                                │          │
-│• Supervis│Action                                                                      │          │
-│• Paused; │< Reply >   click / Space to change                                         │          │
-│• Pause re│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│• Workflow│                                                                            │          │
-│• Supervis│[Copy] [Open] [Close] [Up] [Down]                                           │          │
-│• Current │                                                                            │          │
-│• #1 creat╰────────────────────────────────────────────────────────────────────────────╯          │
+ project : ▶ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Worker · Attempt 1                                                              │
+│✓ Setup  0╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ → – Push │
+│Workflow ·│Topic #1 · Live guidance                                                    │          │
+│Budget 0 o│                                                                            │          │
+│Queue run │#1 · v1 · human owner · comment                                             │          │
+╰──────────│Keep the result reviewed                                                    │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• Workflow│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │ified     │
+│• Supervis│(attempt #1)                                                                │          │
+│• Existing│Use the final marker                                                        │          │
+│• Supervis│                                                                            │          │
+│• Paused; │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │          │
+│• Pause re│Keep the test marker stable.                                                │          │
+│• Workflow│Action                                                                      │          │
+│• Supervis│< Reply >   click / Space to change                                         │          │
+│• Current │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│• #1 creat│                                                                            │          │
+│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live comment queued · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Plan the result
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                                               │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
-│• Supervisor started          ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│• Current task attempt recorde│Topic #1 · Live guidance                                                    │                              │
-│• #1 created: Plan the result │                                                                            │                              │
+│• Supervisor started                                                ││Proof: result.txt contains verified                                 │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 created: Plan the result                                       ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Topic #1 · Live guidance                                                    │                              │
+│                              │                                                                            │                              │
 │                              │#1 · v1 · human owner · comment                                             │                              │
 │                              │Keep the result reviewed                                                    │                              │
 │                              │                                                                            │                              │
@@ -103,29 +103,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ live comment delivered · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Plan the result
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                                               │
 │Budget 0 of 3 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Workflow · Implement · repai╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified                         │
-│• Supervisor started          │Topic #1 · Live guidance                                                    │                              │
-│• Existing attempt resumed    │                                                                            │                              │
-│• Supervisor yielded this atte│#1 · v1 · human owner · comment                                             │                              │
-│• Paused; useful work and sess│Keep the result reviewed                                                    │                              │
+│• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
+│• Supervisor started                                                ││Proof: result.txt contains verified                                 │
+│• Existing attempt resumed                                          ││                                                                    │
+│• Supervisor yielded this atte╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│• Paused; useful work and sess│Topic #1 · Live guidance                                                    │                              │
 │• Pause requested; stopping wo│                                                                            │                              │
-│• Workflow · Implement · repai│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │                              │
-│• Supervisor started          │(attempt #1)                                                                │                              │
-│• Current task attempt recorde│Use the final marker                                                        │                              │
-│• #1 created: Plan the result │                                                                            │                              │
+│• Workflow · Implement · repai│#1 · v1 · human owner · comment                                             │                              │
+│• Supervisor started          │Keep the result reviewed                                                    │                              │
+│• Current task attempt recorde│                                                                            │                              │
+│• #1 created: Plan the result │#2 · v1 · human owner · comment · planner replied · to executor: delivered  │                              │
+│                              │(attempt #1)                                                                │                              │
+│                              │Use the final marker                                                        │                              │
+│                              │                                                                            │                              │
 │                              │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │                              │
 │                              │Keep the test marker stable.                                                │                              │
 │                              │Action                                                                      │                              │

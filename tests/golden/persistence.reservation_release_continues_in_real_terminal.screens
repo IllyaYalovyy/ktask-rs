@@ -1,9 +1,7 @@
 @@ RESERVATION RELEASE MOUSE CONTINUATION · 110x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -33,6 +31,8 @@
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
@@ -42,11 +42,9 @@
 Cleaned 1 attempt(s), 33 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD CONTINUATION · 110x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -76,6 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
@@ -85,11 +85,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Cleaned 0 attempt(s), 0 bytes · batch limit reached; reopen Storage for more
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESERVATION RELEASE KEYBOARD COMPLETION · 110x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -119,6 +117,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │

@@ -1,10 +1,6 @@
 @@ LARGE CURRENT · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -15,6 +11,10 @@
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
 │Large task output: retain every line without rewrapping on every    │
 │pointer move.                                                       │
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
 │                                                                    │
 │LAST LOG MARKER                                                     │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -22,10 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue · Next #2: Pending 0
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
@@ -40,15 +38,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Pending 7                                           │
 │  #10  Pending  Pending 8                                           │
 │  #11  Pending  Pending 9                                           │
+│  #12  Pending  Pending 10                                          │
+│  #13  Pending  Pending 11                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD QUEUE · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue · Next #2: Pending 0
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
@@ -63,17 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Pending 7                                           │
 │  #10  Pending  Pending 8                                           │
 │  #11  Pending  Pending 9                                           │
+│  #12  Pending  Pending 10                                          │
+│  #13  Pending  Pending 11                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT CACHE UPDATED · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -83,6 +79,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
 │pointer move.                                                       │
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
 │                                                                    │
 │LAST LOG MARKER                                                     │
 │NEW OUTPUT INVALIDATES CACHE                                        │
@@ -91,12 +91,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                     │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
@@ -105,6 +101,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
+│Large task output: retain every line without rewrapping on every    │
+│pointer move.                                                       │
 │                                                                    │
 │LAST LOG MARKER                                                     │
 │NEW OUTPUT INVALIDATES CACHE                                        │
@@ -114,12 +114,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE CURRENT · 120x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -127,6 +123,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
@@ -145,10 +145,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue · Next #2: Pending 0
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -171,15 +169,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
 │  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
 │  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
+│  #20  Pending  Pending 18                                     unconfigured       ││0 calls · uncached unknown · cache│
+│  #21  Pending  Pending 19                                     unconfigured       ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD QUEUE · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue · Next #2: Pending 0
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -202,17 +200,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
 │  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
 │  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
+│  #20  Pending  Pending 18                                     unconfigured       ││0 calls · uncached unknown · cache│
+│  #21  Pending  Pending 19                                     unconfigured       ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT CACHE UPDATED · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -220,6 +216,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
@@ -238,12 +238,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 201 · History 0
- Queue · Next #2: Pending 0
- #1 Large current log
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Large current log
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
 │Setup · Next: Owner · Attempt 1                                                                                       │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -251,6 +247,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following · attempt 1 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
+│Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │
 │Large task output: retain every line without rewrapping on every pointer move.                                        │

@@ -1,15 +1,12 @@
 @@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · supervisor absent · Workflow · Implement · repair round 0/10 · Supervisor absent; the nex…
- #1 Settle after guardian cleanup
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Supervisor missing · Resume continues the attempt                                                           │
 │Budget 0 of 3 used                                                                                          │
+│Single run · supervisor absent · Supervisor absent; the next refresh pauses current, then r Resume          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
@@ -27,22 +24,22 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTLED AFTER GUARDIAN LEASE · 110x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · The supervisor stopped unexpectedly; Resume continues this attempt
- #1 Settle after guardian cleanup
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 │Supervisor missing · Resume continues the attempt                                                           │
 │Budget 0 of 3 used                                                                                          │
+│Single run · paused · The supervisor stopped unexpectedly; Resume continues this attempt                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
@@ -52,6 +49,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow · Implement · repair round 0/10           ││                                                     │
 │• Current task attempt recorded                      ││                                                     │
 │• #1 created: Settle after guardian cleanup          ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │

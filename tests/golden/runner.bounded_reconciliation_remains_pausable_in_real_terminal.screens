@@ -1,19 +1,19 @@
 @@ BOUNDED ACCOUNTING RUNNING · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · running · Run requested
- #1 Pause while protected storage is counted
- Supervisor preparing the next task · p Pause stops the queue
+ project : ▶ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Supervisor · No attempts yet                                                             │
 │▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Supervisor preparing the next task · p Pause stops the queue                                           │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · running · Run requested                                                                    │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• #1 created: Pause while protected storage is     ││Goal: Create result.txt containing verified       │
 │  counted                                          ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -32,18 +32,15 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BOUNDED ACCOUNTING PAUSED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Queue paused before the next task                                                                      │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · paused · Paused; no later task started                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
@@ -60,26 +57,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BOUNDED ACCOUNTING RUNNING · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · running · Run requested
- #1 Pause while protected storage is counted
- Supervisor preparing the next task · p Pause stops the queue
+ project : ▶ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Supervisor · No attempts yet                                                                            │
 │▶ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Supervisor preparing the next task · p Pause stops the queue                                                          │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · running · Run requested                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #1 created: Pause while protected storage is counted    ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -108,22 +108,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BOUNDED ACCOUNTING PAUSED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queue paused before the next task                                                                                     │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; no later task started                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• #1 created: Pause while protected storage is counted    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -151,23 +151,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CRASHED PAUSE STILL PENDING · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Pause requested; no later task will start
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Queue paused before the next task                                                                      │
 │Run blocked (1) · u Readiness                                                                          │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · paused · Pause requested; no later task will start                                         │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
 │• #1 created: Pause while protected storage is     ││Proof: result.txt contains verified               │
 │  counted                                          ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -184,18 +184,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CRASHED PAUSE SETTLED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Queue paused before the next task                                                                      │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · paused · Paused; no later task started                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
@@ -212,27 +209,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CRASHED PAUSE STILL PENDING · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Pause requested; no later task will start
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queue paused before the next task                                                                                     │
 │Run blocked (1) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Pause requested; no later task will start                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• #1 created: Pause while protected storage is counted    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -260,22 +260,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CRASHED PAUSE SETTLED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Pause while protected storage is counted
- Queue paused before the next task
+ project : ‖ #1 Pause while protected storage is counted
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queue paused before the next task                                                                                     │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; no later task started                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• #1 created: Pause while protected storage is counted    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

@@ -1,8 +1,8 @@
 @@ DEMO EDIT TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: economy / medium                                 │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -16,30 +16,30 @@
 │[Back] [Copy] [Apply]                                               │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Execution stopped              ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 #1 saved · mock workspace
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
-│○ Setup → – Baseline╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
-│Failed: final row om│Default execution: economy / medium                                         │                    │
-│Simulation · step 6/│Blank model uses the project default. Entered effort overrides any default. │                    │
-│Budget 1 of 3 used  │With a custom model, blank effort means none.                               │                    │
-╰────────────────────│Execution provider/model                                                    │────────────────────╯
-╭ Activity ──────────│custom▏                                                                     │─────[Enter Details]╮
-│• #1 saved · mock wo│Execution effort (optional)                                                 │queue page.         │
-│• Check failed · #1 │high                                                                        │                    │
-│• Execution stopped │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
-│• Stopped for a deci│Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used  ╭ Task settings ─────────────────────────────────────────────────────────────╮                    │
+╰────────────────────│Default execution: economy / medium                                         │────────────────────╯
+╭ Activity ──────────│Blank model uses the project default. Entered effort overrides any default. │─────[Enter Details]╮
+│• #1 saved · mock wo│With a custom model, blank effort means none.                               │queue page.         │
+│• Check failed · #1 │Execution provider/model                                                    │                    │
+│• Execution stopped │custom▏                                                                     │                    │
+│• Stopped for a deci│Execution effort (optional)                                                 │                    │
+│                    │high                                                                        │                    │
+│                    │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
 │                    │[Back] [Copy] [Apply]                                                       │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │

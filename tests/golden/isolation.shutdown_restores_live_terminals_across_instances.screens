@@ -1,13 +1,13 @@
 @@ Before shutdown (production) · 100x26 · keyboard
- checkout
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ checkout : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -26,15 +26,15 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask)
 @@ Before shutdown (development) · 100x26 · keyboard
- checkout
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ checkout : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -53,16 +53,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Before shutdown (demo) · 100x26 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                  │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push │
 │Failed: final row omitted                                                                         │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
 │Simulation · step <n>/6                                                                           │
 │Budget 1 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -70,6 +67,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Check failed · #1                             ││Goal: Include every task on the final queue pag…│
 │• Execution stopped                             ││Proof: All 240 tasks are reachable.             │
 │• Stopped for a decision                        ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

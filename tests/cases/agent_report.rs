@@ -903,7 +903,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     fixture.mode("gated")?;
     let release = fixture.root().join("release-report");
     let mut t = Terminal::open_project(DEV, fixture.root(), &fixture.project(), cols, rows)?;
-    t.screen("current task", |s| s.contains("Current #1 · Pending"))?;
+    t.screen("current task", |s| s.contains(" : ○ #1 "))?;
 
     // Start from Current Task and watch it live.
     press(&mut t, mouse, "i Investigate", "i")?;
@@ -945,7 +945,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     )?;
     scroll_to(&mut t, mouse, "CAUSE")?;
     scroll_to(&mut t, mouse, "[owner only]")?;
-    close(&mut t, mouse, "Current #1")?;
+    close(&mut t, mouse, "#1 ")?;
     fs::remove_file(&release)?;
 
     // Start from Projects, for the project selected there.
@@ -1026,7 +1026,7 @@ fn drive(cols: u16, rows: u16, mouse: bool) -> Result {
     close(&mut t, mouse, "Projects · 2 registered")?;
 
     // The limits are configuration of the open project.
-    press(&mut t, mouse, "4 Config", "4")?;
+    press(&mut t, mouse, "9 Config", "9")?;
     t.screen("config", |s| s.contains("╭ Config "))?;
     press(&mut t, mouse, "i Report limits", "i")?;
     shows(
@@ -1069,7 +1069,7 @@ fn demo_reports_are_a_fixture_that_never_opens_storage_or_an_agent() -> Result {
         for mouse in [false, true] {
             let sandbox = support::sandbox()?;
             let mut t = Terminal::open_at(DEV, sandbox.path(), cols, rows)?;
-            t.screen("demo", |s| s.contains("Current #1 · Failed"))?;
+            t.screen("demo", |s| s.contains(" : ✗ #1 "))?;
             press(&mut t, mouse, "i Investigate", "i")?;
             shows(
                 &mut t,
@@ -1107,7 +1107,7 @@ fn demo_reports_are_a_fixture_that_never_opens_storage_or_an_agent() -> Result {
                 "demo stopped",
                 &["Agent report #2 · Stopped", "NOT A FINISHED REPORT"],
             )?;
-            close(&mut t, mouse, "Current #1")?;
+            close(&mut t, mouse, "#1 ")?;
             press(&mut t, mouse, "0 Projects", "0")?;
             t.screen("demo projects", |s| {
                 s.contains("The simulator has one mock workspace")

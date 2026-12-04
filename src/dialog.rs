@@ -65,6 +65,7 @@ impl QueueMove {
 
 #[derive(Clone)]
 pub enum DialogKind {
+    About,
     Discussion {
         task: i64,
         topic: Option<i64>,
@@ -784,6 +785,7 @@ impl Dialog {
                 | DialogKind::QueueReview { .. }
                 | DialogKind::BreakdownPending
                 | DialogKind::Help
+                | DialogKind::About
                 | DialogKind::Stats
                 | DialogKind::Events
                 | DialogKind::Report { .. }

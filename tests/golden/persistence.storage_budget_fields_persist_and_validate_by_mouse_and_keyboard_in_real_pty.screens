@@ -1,38 +1,38 @@
 @@ MOUSE STORAGE BUDGET FORM · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
-│  Project profile: N│SQLite: 991232 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│  Default review len│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
-│  Planning model: cl│referenced by reused checks · 0 bytes of open work                          │                    │
-│  Execution model: c│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│  Review model: clau│                                                                            │                    │
-│  Validation model: │Retain completed attempts (days)                                            │                    │
-│  Remediation model:│30▏                                                                         │                    │
-│  Operator model: cl│Action                                                                      │                    │
-│  Work categories: 0│< Save policy >   click / Space to change                                   │                    │
-│  Review lens overri│Maximum allocated bytes                                                     │                    │
-│  Build cache: Off  │8589934592                                                                  │                    │
-│  Report and fix lim│Maximum files and directories                                               │                    │
-│  scratch_bytes: 429│100000                                                                      │                    │
-│  scratch_entries: 2│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Agent network: On                                                                                                   │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Project profile: N│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
+│  Planning model: cl│SQLite: 991232 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│  Review model: clau│referenced by reused checks · 0 bytes of open work                          │                    │
+│  Validation model: │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│Retain completed attempts (days)                                            │                    │
+│  Work categories: 0│30▏                                                                         │                    │
+│  Review lens overri│Action                                                                      │                    │
+│  Build cache: Off  │< Save policy >   click / Space to change                                   │                    │
+│  Report and fix lim│Maximum allocated bytes                                                     │                    │
+│  scratch_bytes: 429│8589934592                                                                  │                    │
+│  scratch_entries: 2│Maximum files and directories                                               │                    │
+│  artifact_file_byte│100000                                                                      │                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  artifact_attempt_f│                                                                            │                    │
-│  output_bytes: 6710╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  output_rows: 100000 rows [built-in]                                                                                 │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│  output_bytes: 6710│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  output_rows: 10000│                                                                            │                    │
+│  runner_log_bytes: ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
@@ -42,40 +42,40 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INVALID BYTE BUDGET · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
-│  Project profile: N│SQLite: 991232 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│  Default review len│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
-│  Planning model: cl│referenced by reused checks · 0 bytes of open work                          │                    │
-│  Execution model: c│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│  Review model: clau│                                                                            │                    │
-│  Validation model: │Retain completed attempts (days)                                            │                    │
-│  Remediation model:│30                                                                          │                    │
-│  Operator model: cl│Action                                                                      │                    │
-│  Work categories: 0│< Save policy >   click / Space to change                                   │                    │
-│  Review lens overri│Maximum allocated bytes                                                     │                    │
-│  Build cache: Off  │bad▏                                                                        │                    │
-│  Report and fix lim│Maximum files and directories                                               │                    │
-│  scratch_bytes: 429│100000                                                                      │                    │
-│  scratch_entries: 2│Bytes must be an integer                                                    │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Agent network: On                                                                                                   │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Project profile: N│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
+│  Planning model: cl│SQLite: 991232 · WAL: 28672 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│  Review model: clau│referenced by reused checks · 0 bytes of open work                          │                    │
+│  Validation model: │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│  Remediation model:│                                                                            │                    │
+│  Operator model: cl│Retain completed attempts (days)                                            │                    │
+│  Work categories: 0│30                                                                          │                    │
+│  Review lens overri│Action                                                                      │                    │
+│  Build cache: Off  │< Save policy >   click / Space to change                                   │                    │
+│  Report and fix lim│Maximum allocated bytes                                                     │                    │
+│  scratch_bytes: 429│bad▏                                                                        │                    │
+│  scratch_entries: 2│Maximum files and directories                                               │                    │
+│  artifact_file_byte│100000                                                                      │                    │
+│  artifact_attempt_b│Bytes must be an integer                                                    │                    │
 │  artifact_attempt_f│                                                                            │                    │
-│  output_bytes: 6710╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  output_rows: 100000 rows [built-in]                                                                                 │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│  output_bytes: 6710│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  output_rows: 10000│                                                                            │                    │
+│  runner_log_bytes: ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
@@ -85,40 +85,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE SAVED BUDGETS · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                      │
 │  Planner approval: Automatic                                                                                         │
-│  Agent network: On ╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
-│  Check before task:│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
-│  Delivery: Direct p│Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Storage: task outp│Allocated: 1060864 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Project checks: 0 │reusable SQLite: 0 · protected: 1060864 bytes · WORK PAUSED AT CAPACITY     │                    │
-│  Project profile: N│RESERVE                                                                     │                    │
-│  Default review len│SQLite: 991232 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│  Planning model: cl│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
-│  Execution model: c│referenced by reused checks · 0 bytes of open work                          │                    │
-│  Review model: clau│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│  Validation model: │                                                                            │                    │
-│  Remediation model:│Retain completed attempts (days)                                            │                    │
-│  Operator model: cl│30▏                                                                         │                    │
-│  Work categories: 0│Action                                                                      │                    │
-│  Review lens overri│< Save policy >   click / Space to change                                   │                    │
-│  Build cache: Off  │Maximum allocated bytes                                                     │                    │
-│  Report and fix lim│2097152                                                                     │                    │
-│  scratch_bytes: 429│Maximum files and directories                                               │                    │
-│  scratch_entries: 2│500                                                                         │                    │
-│  artifact_file_byte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Agent network: On                                                                                                   │
+│  Check before task: On                                                                                               │
+│  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
+│  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
+│  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
+│  Project profile: N│Allocated: 1060864 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1060864 bytes · WORK PAUSED AT CAPACITY     │                    │
+│  Planning model: cl│RESERVE                                                                     │                    │
+│  Execution model: c│SQLite: 991232 · WAL: 36864 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Review model: clau│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│  Validation model: │referenced by reused checks · 0 bytes of open work                          │                    │
+│  Remediation model:│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│  Operator model: cl│                                                                            │                    │
+│  Work categories: 0│Retain completed attempts (days)                                            │                    │
+│  Review lens overri│30▏                                                                         │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  Report and fix lim│< Save policy >   click / Space to change                                   │                    │
+│  scratch_bytes: 429│Maximum allocated bytes                                                     │                    │
+│  scratch_entries: 2│2097152                                                                     │                    │
+│  artifact_file_byte│Maximum files and directories                                               │                    │
+│  artifact_attempt_b│500                                                                         │                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  runner_log_bytes: │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
@@ -128,11 +128,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD SAVED BUDGETS · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                     [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                          [Enter Edit]
 ╭ Config · This project ────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                       │
@@ -153,6 +151,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                           │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                     │
 │  Build cache: Off                                                                                     │
+│  Report and fix limits: Report 15 min · fix 30 min                                                    │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                           │
 │Mouse                                                                                                  │
 │Enabled                                                                                                │
 │                                                                                                       │
@@ -161,31 +161,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD REOPENED BUDGETS · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project╭ Storage retention ─────────────────────────────────────────────────────────╮
-← → Scope · ↑│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │  [Enter Edit]
-╭ Config · Th│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│› Mouse: Ena│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
-│  Planner ap│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
-│  Agent netw│SQLite: 991232 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
-│  Check befo│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
-│  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
-│  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
-│  Project ch│                                                                            │             │
-│  Project pr│Retain completed attempts (days)                                            │             │
-│  Default re│30▏                                                                         │             │
-│  Planning m│Action                                                                      │             │
-│  Execution │< Save policy >   click / Space to change                                   │             │
-│  Review mod│Maximum allocated bytes                                                     │             │
-│  Validation│3145728                                                                     │             │
-│  Remediatio│Maximum files and directories                                               │             │
-│  Operator m│600                                                                         │             │
-│  Work categ│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │             │
-│  Review len│                                                                            │             │
-│  Build cach│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                     [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                          [Enter Edit]
+╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
+│› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
+│  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
+│  Agent netw│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Check befo│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
+│  Delivery: │SQLite: 991232 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│  Project ch│referenced by reused checks · 0 bytes of open work                          │             │
+│  Project pr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
+│  Default re│                                                                            │             │
+│  Planning m│Retain completed attempts (days)                                            │             │
+│  Execution │30▏                                                                         │             │
+│  Review mod│Action                                                                      │             │
+│  Validation│< Save policy >   click / Space to change                                   │             │
+│  Remediatio│Maximum allocated bytes                                                     │             │
+│  Operator m│3145728                                                                     │             │
+│  Work categ│Maximum files and directories                                               │             │
+│  Review len│600                                                                         │             │
+│  Build cach│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │             │
+│  Report and│                                                                            │             │
+│  scratch_by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
 │Mouse       │                                                                            │             │
 │Enabled     ╰────────────────────────────────────────────────────────────────────────────╯             │
 │                                                                                                       │
@@ -194,31 +194,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD INVALID FILE BUDGET · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project╭ Storage retention ─────────────────────────────────────────────────────────╮
-← → Scope · ↑│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │  [Enter Edit]
-╭ Config · Th│Artifacts: 0 logical bytes · 0 distinct bytes                               │─────────────╮
-│› Mouse: Ena│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
-│  Planner ap│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
-│  Agent netw│SQLite: 991232 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
-│  Check befo│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
-│  Delivery: │referenced by reused checks · 0 bytes of open work                          │             │
-│  Storage: t│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
-│  Project ch│                                                                            │             │
-│  Project pr│Retain completed attempts (days)                                            │             │
-│  Default re│30                                                                          │             │
-│  Planning m│Action                                                                      │             │
-│  Execution │< Save policy >   click / Space to change                                   │             │
-│  Review mod│Maximum allocated bytes                                                     │             │
-│  Validation│3145728                                                                     │             │
-│  Remediatio│Maximum files and directories                                               │             │
-│  Operator m│bad▏                                                                        │             │
-│  Work categ│Files must be an integer                                                    │             │
-│  Review len│                                                                            │             │
-│  Build cach│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                     [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                          [Enter Edit]
+╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
+│› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
+│  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
+│  Agent netw│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Check befo│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
+│  Delivery: │SQLite: 991232 · WAL: 45056 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│  Project ch│referenced by reused checks · 0 bytes of open work                          │             │
+│  Project pr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
+│  Default re│                                                                            │             │
+│  Planning m│Retain completed attempts (days)                                            │             │
+│  Execution │30                                                                          │             │
+│  Review mod│Action                                                                      │             │
+│  Validation│< Save policy >   click / Space to change                                   │             │
+│  Remediatio│Maximum allocated bytes                                                     │             │
+│  Operator m│3145728                                                                     │             │
+│  Work categ│Maximum files and directories                                               │             │
+│  Review len│bad▏                                                                        │             │
+│  Build cach│Files must be an integer                                                    │             │
+│  Report and│                                                                            │             │
+│  scratch_by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
 │Mouse       │                                                                            │             │
 │Enabled     ╰────────────────────────────────────────────────────────────────────────────╯             │
 │                                                                                                       │
@@ -227,31 +227,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD CAPACITY STATUS · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no q╭ Storage retention ─────────────────────────────────────────────────────────╮
- This project│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │
-← → Scope · ↑│Artifacts: 0 logical bytes · 0 distinct bytes                               │  [Enter Edit]
-╭ Config · Th│Allocated: 5263360 bytes in 11 files/directories · eligible files: 0 ·      │─────────────╮
-│› Mouse: Ena│reusable SQLite: 0 · protected: 5263360 bytes · WORK PAUSED AT CAPACITY     │             │
-│  Planner ap│RESERVE                                                                     │             │
-│  Agent netw│SQLite: 991232 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
-│  Check befo│directories: 4                                                              │             │
-│  Delivery: │Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
-│  Storage: t│referenced by reused checks · 0 bytes of open work                          │             │
-│  Project ch│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
-│  Project pr│                                                                            │             │
-│  Default re│Retain completed attempts (days)                                            │             │
-│  Planning m│30▏                                                                         │             │
-│  Execution │Action                                                                      │             │
-│  Review mod│< Save policy >   click / Space to change                                   │             │
-│  Validation│Maximum allocated bytes                                                     │             │
-│  Remediatio│3145728                                                                     │             │
-│  Operator m│Maximum files and directories                                               │             │
-│  Work categ│600                                                                         │             │
-│  Review len│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │             │
-│  Build cach│                                                                            │             │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                     [h About]
+← → Scope · ↑╭ Storage retention ─────────────────────────────────────────────────────────╮  [Enter Edit]
+╭ Config · Th│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │─────────────╮
+│› Mouse: Ena│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
+│  Planner ap│Allocated: 5263360 bytes in 11 files/directories · eligible files: 0 ·      │             │
+│  Agent netw│reusable SQLite: 0 · protected: 5263360 bytes · WORK PAUSED AT CAPACITY     │             │
+│  Check befo│RESERVE                                                                     │             │
+│  Delivery: │SQLite: 991232 · WAL: 45056 · runner logs: 4194304 · evidence: 0 ·          │             │
+│  Storage: t│directories: 4                                                              │             │
+│  Project ch│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
+│  Project pr│referenced by reused checks · 0 bytes of open work                          │             │
+│  Default re│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
+│  Planning m│                                                                            │             │
+│  Execution │Retain completed attempts (days)                                            │             │
+│  Review mod│30▏                                                                         │             │
+│  Validation│Action                                                                      │             │
+│  Remediatio│< Save policy >   click / Space to change                                   │             │
+│  Operator m│Maximum allocated bytes                                                     │             │
+│  Work categ│3145728                                                                     │             │
+│  Review len│Maximum files and directories                                               │             │
+│  Build cach│600                                                                         │             │
+│  Report and│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │             │
+│  scratch_by│                                                                            │             │
 │Mouse       │[Copy] [Apply] [Cancel] [Up] [Down]                                         │             │
 │Enabled     │                                                                            │             │
 │            ╰────────────────────────────────────────────────────────────────────────────╯             │

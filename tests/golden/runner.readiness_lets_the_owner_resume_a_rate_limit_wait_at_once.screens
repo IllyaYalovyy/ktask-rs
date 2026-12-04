@@ -1,23 +1,23 @@
 @@ READINESS LIVE RATE WAIT · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Waiting for provider reset   |   Queue 1 · History 0
-
- #1 Readiness rate wait
- Codex limit · Until <date> · continues automatically
+ project : ◷ #1 Readiness rate wait
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Supervisor · Attempt 1                                                                              │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Codex limit · Until <date> · continues automatically                                                                  │
 │Resumes in <t>                                                                                                        │
 │Budget 0 of 3 used                                                                                                    │
-╰────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮────────────────────╯
-╭ Activity · #1 ─────│Waiting for provider reset · Codex limit · Until <date> · continues         │─────[Enter Details]╮
-│• Provider rate limi│automatically                                                               │ified               │
-│  same attempt and s│                                                                            │                    │
-│• Workflow · Impleme│                                                                            │                    │
-│• Current task attem│                                                                            │                    │
-│• #1 created: Readin│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Provider rate limited; retrying <date> with the         ││Goal: Create result.txt containing verified               │
+│  same attempt and session                                ││Proof: result.txt contains verified                       │
+│• Workflow · Impleme╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│• Current task attem│Waiting for provider reset · Codex limit · Until <date> · continues         │                    │
+│• #1 created: Readin│automatically                                                               │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [p Pause] [s Stop] [u Refresh] [Close]                           │                    │
 │                    │                                                                            │                    │
@@ -36,28 +36,28 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE WAIT · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · p╭ Execution readiness ───────────────────────────────────────────────────────╮
- #1 Readiness rate wa│Can run · 0 blocker(s)                                                      │
- Paused · r Resume co│                                                                            │
-╭ Workflow ──────────│OK · Execution state                                                        │────[g Path]─[o Log]╮
-│Implement · Next: Ow│OK · Project checks                                                         │                    │
-│✓ Setup <t> → – Base│OK · Approval                                                               │                    │
-│Paused · r Resume co│OK · Task                                                                   │                    │
-│Budget 0 of 3 used  │OK · execution model                                                        │                    │
-╰────────────────────│OK · review model                                                           │────────────────────╯
-╭ Activity · #1 ─────│OK · validation model                                                       │─────[Enter Details]╮
-│• Supervisor yielded│OK · remediation model                                                      │ified               │
-│• Paused during a pr│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│  now               │OK · Codex CLI                                                              │                    │
-│• Pause requested; s│OK · Read-only sandbox                                                      │                    │
-│• Provider rate limi│OK · Commit identity: Project Author <project@example.com>                  │                    │
-│  same attempt and s│OK · Supervisor ownership                                                   │                    │
-│• Workflow · Impleme│OK · Worker ownership                                                       │                    │
-│• Current task attem│OK · Workspace baseline                                                     │                    │
-│• #1 created: Readin│                                                                            │                    │
+ project : ‖ #1 Readiness rate wait
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Implement · Next: Ow╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│✓ Setup <t> → – Base│Can run · 0 blocker(s)                                                      │                    │
+│Paused · r Resume co│                                                                            │                    │
+│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
+│Single run · paused │OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
+│• Supervisor yielded│OK · execution model                                                        │ified               │
+│• Paused during a pr│OK · review model                                                           │                    │
+│  now               │OK · validation model                                                       │                    │
+│• Pause requested; s│OK · remediation model                                                      │                    │
+│• Provider rate limi│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│  same attempt and s│OK · Codex CLI                                                              │                    │
+│• Workflow · Impleme│OK · Read-only sandbox                                                      │                    │
+│• Current task attem│OK · Commit identity: Project Author <project@example.com>                  │                    │
+│• #1 created: Readin│OK · Supervisor ownership                                                   │                    │
+│                    │OK · Worker ownership                                                       │                    │
+│                    │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
 │                    │Queue: paused · Paused; worker stopped, Resume continues the same attempt   │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
@@ -73,15 +73,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE RESUMED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

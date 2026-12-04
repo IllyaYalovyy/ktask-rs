@@ -185,16 +185,14 @@ exec /usr/bin/git "$@"
             )?;
 
             let mut t = Terminal::open_project(DEV, root, &root.join("alpha"), cols, rows)?;
-            t.screen("the initial inspection found that beta needs setup", |s| {
-                s.contains("Projects: 1 need you")
-            })?;
+            t.screen("alpha opens", |s| s.starts_with(" alpha : "))?;
             if mouse {
                 t.click("0 Projects")?;
             } else {
                 t.send("0")?;
             }
             t.screen("beta needs setup in Projects", |s| {
-                row(s, "beta").contains("Writable")
+                s.contains("1 need you") && row(s, "beta").contains("Writable")
             })?;
 
             fs::write(root.join("hold"), "")?;
@@ -203,13 +201,13 @@ exec /usr/bin/git "$@"
                 Ok(root.join("held").exists().then_some(()))
             })?;
             let held = t.screen(
-                "beta's last result and the header count stay visible",
-                |s| s.contains("Projects: 1 need you") && row(s, "beta").contains("Writable"),
+                "beta's last result and the Projects count stay visible",
+                |s| s.contains("1 need you") && row(s, "beta").contains("Writable"),
             );
             fs::write(root.join("release"), "")?;
             support::record("READINESS WHILE INSPECTION RUNS", mouse, &held?);
             let ready = t.screen("beta is ready after the inspection finishes", |s| {
-                s.contains("Projects: 0 need you") && row(s, "beta").contains("Ready")
+                s.contains("0 need you") && row(s, "beta").contains("Ready")
             })?;
             support::record("UPDATED READINESS", mouse, &ready);
             t.send("q")?;
@@ -251,9 +249,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let mut gamma = four_projects(root)?;
         let mut t = Terminal::open_project(DEV, root, &root.join("alpha-app"), 110, 30)?;
         let current = t.screen("the folder's own project opens on Current", |s| {
-            s.starts_with(" alpha-app")
-                && s.contains("Current #111 · Pending")
-                && s.contains("Projects: 2 need you · 0 running")
+            s.starts_with(" alpha-app") && s.contains(" : ○ #111 ")
         })?;
         crate::support::record("STARTUP IN A PROJECT", mouse, &current);
 
@@ -292,8 +288,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let lease = fs::File::create(runners.join(format!("{}.lock", gamma.project_id)))?;
         lease.lock()?;
         let running = t.screen("list follows a runner lease", |s| {
-            row(s, "gamma-docs").contains("Starting")
-                && s.contains("Projects: 2 need you · 1 running")
+            row(s, "gamma-docs").contains("Starting") && s.contains("1 running · 2 need you")
         })?;
         crate::support::record("LIVE RUNNER", mouse, &running);
         drop(lease);
@@ -307,9 +302,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
             t.send("j\r")?;
         }
         let beta = t.screen("beta opened", |s| {
-            s.starts_with(" beta-lib")
-                && s.contains("Current #221 · Needs approval")
-                && s.contains("Opened beta-lib")
+            s.starts_with(" beta-lib") && s.contains(" : ! #221 ") && s.contains("Opened beta-lib")
         })?;
         crate::support::record("OPENED ANOTHER PROJECT", mouse, &beta);
 
@@ -557,25 +550,27 @@ fn projects_command_lists_every_project_without_registering_the_folder() -> Resu
 }
 
 /// Every tab in order: its label, which is also its digit key, and text only its screen shows.
-const TABS: [(&str, &str); 6] = [
-    ("0 Projects", "Projects · 2 registered"),
+const TABS: [(&str, &str); 5] = [
     ("1 Current", "Task brief"),
     ("2 Queue", "Queue · 1 / 1"),
     ("3 History", "History · 1 / 1"),
-    ("4 Config", "╭ Config "),
-    ("5 About", "╭ About "),
+    ("9 Config", "╭ Config "),
+    ("0 Projects", "Projects · 2 registered"),
 ];
 
-/// The tab bar names exactly the screens of `TABS` and highlights only `active`.
-fn assert_tab_bar(t: &Terminal, screen: &str, active: usize) {
+/// The navigation row has two groups and highlights only the active screen.
+fn assert_tab_bar(t: &Terminal, screen: &str, cols: u16, active: usize) {
     let bar = screen.lines().nth(1).unwrap_or("");
+    let left = " 1 Current  2 Queue  3 History";
+    let right = "9 Config  0 Projects";
+    let gap = usize::from(cols) - left.len() - right.len() - 1;
     assert_eq!(
-        bar.trim(),
-        TABS.map(|(label, _)| label).join("   "),
+        bar.trim_end(),
+        format!("{left}{:gap$}{right}", ""),
         "{screen}"
     );
     for (n, (label, _)) in TABS.iter().enumerate() {
-        let column = bar[..bar.find(label).unwrap()].chars().count();
+        let column = bar.find(label).unwrap();
         // The accent colour marks the active tab.
         assert_eq!(
             t.background_at(column, 1, (94, 218, 210)),
@@ -585,15 +580,35 @@ fn assert_tab_bar(t: &Terminal, screen: &str, active: usize) {
     }
 }
 
+fn record_about(t: &mut Terminal, mouse: bool) -> Result {
+    if mouse {
+        t.click("h About")?;
+    } else {
+        t.send("h")?;
+    }
+    let about = t.screen("About opens from Config", |s| s.contains("╭ About "))?;
+    support::record("About from Config", mouse, &about);
+    if mouse {
+        t.click("Close")?;
+    } else {
+        t.send("\x1b")?;
+    }
+    t.screen("About closes back to Config", |s| {
+        s.contains("╭ Config ") && !s.contains("╭ About ")
+    })?;
+    Ok(())
+}
+
 #[test]
-fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
+fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
     for (columns, rows) in [(110, 30), (70, 22)] {
         for mouse in [false, true] {
             let sandbox = support::sandbox()?;
             let root = sandbox.path();
             let mut alpha = project(root, "alpha-app")?;
+            let title = "Run the test at the cursor and rerun the last action with a longer title";
             let ids = alpha.create(
-                &[definition("Finished task"), definition("Waiting task")],
+                &[definition("Finished task"), definition(title)],
                 None,
                 true,
             )?;
@@ -606,11 +621,11 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
             )?;
             project(root, "beta-lib")?;
             let mut t = Terminal::open_project(DEV, root, &root.join("alpha-app"), columns, rows)?;
-            let started = t.screen("startup opens Current", |s| s.contains(TABS[1].1))?;
+            let started = t.screen("startup opens Current", |s| s.contains(TABS[0].1))?;
             crate::support::record("STARTUP", mouse, &started);
-            assert_tab_bar(&t, &started, 1);
+            assert_tab_bar(&t, &started, columns, 0);
 
-            for n in [0, 1, 2, 3, 4, 5, 0] {
+            for n in [4, 0, 1, 2, 3, 4] {
                 let (label, marker) = TABS[n];
                 if mouse {
                     t.click(label)?;
@@ -619,16 +634,17 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
                 }
                 let shown = t.screen(label, |s| s.contains(marker))?;
                 crate::support::record(label, mouse, &shown);
-                assert_tab_bar(&t, &shown, n);
-                assert!(
-                    shown.starts_with(" alpha-app") && t.bold_at(1, 0),
-                    "{shown}"
-                );
-                assert!(shown.contains("Current #2 · Pending"), "{shown}");
-                assert!(
-                    !shown.contains("SQLite") && !shown.contains("real tasks"),
-                    "{shown}"
-                );
+                assert_tab_bar(&t, &shown, columns, n);
+                let prefix = " alpha-app : ○ #2 ";
+                let identity = shown.lines().next().unwrap().trim_end();
+                assert!(identity.starts_with(prefix) && t.bold_at(1, 0), "{shown}");
+                if columns == 70 {
+                    let available = usize::from(columns) - prefix.chars().count() - 1;
+                    assert_eq!(identity, format!("{prefix}{}…", &title[..available]));
+                } else {
+                    assert_eq!(identity, format!("{prefix}{title}"));
+                }
+                assert!(!shown.contains("Session: ") && !shown.contains("Current #2 ·"));
                 assert!(
                     shown
                         .lines()
@@ -641,26 +657,30 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
                     bar.contains("[F8 More]") || bar.contains("[q Quit]"),
                     "{shown}"
                 );
+                if label == "9 Config" {
+                    record_about(&mut t, mouse)?;
+                }
             }
 
             if !mouse {
-                // Keys are handled in order, so had 6 opened any screen, the Tab or
-                // Shift-Tab after it would not reach this screen's neighbour.
-                for (key, order) in [("\t", [1, 2, 3, 4, 5, 0]), ("\x1b[Z", [5, 4, 3, 2, 1, 0])] {
+                // A legacy digit before Tab would open the wrong neighbour if it still
+                // changed screens. The reverse cycle also covers the wrap at Current.
+                for (key, order) in [("\t", [0, 1, 2, 3, 4]), ("\x1b[Z", [3, 2, 1, 0, 4])] {
                     for n in order {
                         let (label, marker) = TABS[n];
-                        t.send(&format!("6{key}"))?;
-                        let shown = t.screen(&format!("6 then {key:?} to {label}"), |s| {
+                        t.send(&format!("456{key}"))?;
+                        let shown = t.screen(&format!("456 then {key:?} to {label}"), |s| {
                             s.contains(marker)
                         })?;
-                        assert_tab_bar(&t, &shown, n);
+                        assert_tab_bar(&t, &shown, columns, n);
                     }
                 }
-                t.send("6")?;
-                let ignored =
-                    t.still("6 on Projects changes nothing", |s| s.contains(TABS[0].1))?;
-                crate::support::record("AFTER KEY 6", mouse, &ignored);
-                assert_tab_bar(&t, &ignored, 0);
+                t.send("456")?;
+                let ignored = t.still("unused digits leave Projects open", |s| {
+                    s.contains(TABS[4].1)
+                })?;
+                crate::support::record("AFTER UNUSED DIGIT KEYS", mouse, &ignored);
+                assert_tab_bar(&t, &ignored, columns, 4);
             }
             if mouse {
                 t.click_action("? Help")?;
@@ -669,7 +689,7 @@ fn projects_is_screen_zero_and_the_first_tab_by_keyboard_and_mouse() -> Result {
             }
             let help = t.screen("help names the screens", |s| s.contains("Keyboard help"))?;
             crate::support::record("HELP", mouse, &help);
-            assert!(help.contains("0 Projects  1 Current  2 Queue  3 History  4 Config  5 About"));
+            assert!(help.contains("1 Current  2 Queue  3 History  9 Config  0 Projects"));
             // One page at a time. The lines looked for come into view a page before the
             // last one, so each page is seen to have moved before the next is asked for.
             let top = |screen: &str| {
@@ -735,13 +755,13 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     t.screen("and back", |s| s.contains("Projects · 2 / 5"))?;
     t.send("\t")?;
     t.screen("Tab returns to Current", |s| {
-        s.contains("Current #221 · Needs approval") && s.contains("Pending revision")
+        s.contains(" : ! #221 ") && s.contains("Pending revision")
     })?;
     t.send("q")?;
     t.finish()?;
 
     let mut demo = Terminal::open_at(DEV, root, 70, 22)?;
-    demo.screen("demo", |s| s.contains("MOCK DATA"))?;
+    demo.screen("demo", |s| s.starts_with(" demo workspace : "))?;
     demo.click("0 Projects")?;
     let simulated = demo.screen("demo projects", |s| {
         s.contains("The simulator has one mock workspace")
@@ -880,7 +900,7 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
                 && row(s, "beta-lib").is_empty()
         })?;
         crate::support::record("DELETED", mouse, &deleted);
-        assert!(deleted.contains("Projects: 1 need you"));
+        assert!(deleted.contains("1 need you"));
         assert!(beta_files.iter().all(|file| !file.exists()));
         assert!(gamma_files.iter().all(|file| file.exists()));
         assert_eq!(fs::read_to_string(root.join("beta-lib/source.rs"))?, "kept");

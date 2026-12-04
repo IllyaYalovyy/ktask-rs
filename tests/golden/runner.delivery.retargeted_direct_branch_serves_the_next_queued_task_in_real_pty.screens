@@ -1,16 +1,13 @@
 @@ retargeted queue before run · 130x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Session: Run one · stopped · Next #2 · Stopped: Change delivery settings
- #1 Retain verified checkpoint
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Retain verified checkpoint
+ 1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → × Push <t>           │
 │Ready · r Run; checks and repair run automatically                                                                              │
 │Can run · u Readiness                                                                                                           │
 │Budget 0 of 3 used                                                                                                              │
+│Single run · stopped · Stopped: Change delivery settings                                                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                   ││Goal: Create result.txt containing verified                    │
@@ -31,20 +28,23 @@
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue after run · 130x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                 │
 │Inspect results in History, or add more work.                                                                                   │
+│Queue run · complete                                                                                                            │
+│                                                                                                                                │
+│                                                                                                                                │
+│                                                                                                                                │
 │                                                                                                                                │
 │                                                                                                                                │
 │                                                                                                                                │
@@ -73,10 +73,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue history · 130x36 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ───────────────────────────────────╮╭ Details ──────────────────────────────────╮
@@ -98,6 +96,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                   ││Attempt 1 · Done · Active <t>              │
 │                                                                                   ││3 calls · uncached 180 · cache read 120 ·  │
 │                                                                                   ││cache write 0 · output 30 · 210 new tokens │
+│                                                                                   ││                                           │
+│                                                                                   ││                                           │
 │                                                                                   ││                                           │
 │                                                                                   ││                                           │
 │                                                                                   ││                                           │

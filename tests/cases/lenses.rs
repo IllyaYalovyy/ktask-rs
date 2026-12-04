@@ -805,7 +805,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             "LENS REVIEW PAUSED",
             mouse,
             &t.screen("paused", |s| {
-                s.contains("Paused · runner stopped")
+                s.contains(" : ‖ #")
                     && s.contains("r Resume")
                     && s.contains("‖ Review ")
                     && !s.contains("Review×")
@@ -949,7 +949,7 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
         let f = Fixture::new()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 44)?;
         t.screen("ready", |s| s.contains("No current task."))?;
-        t.send("4")?;
+        t.send("9")?;
         let config = t.screen("configuration", |s| s.contains("Storage: task output"))?;
         crate::support::record("LENS CONFIG", mouse, &config);
         if mouse {
@@ -1110,7 +1110,7 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
         let f = Fixture::new()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 44)?;
         t.screen("ready", |s| s.contains("No current task."))?;
-        t.send("4")?;
+        t.send("9")?;
         t.screen("configuration", |s| s.contains("Storage: task output"))?;
         open_lenses(&mut t, mouse)?;
         apply(&mut t, mouse)?;

@@ -1,15 +1,12 @@
 @@ RUNNING STOP · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Running stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Running stop
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                                               │
 │Budget 0 of 1 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
@@ -35,29 +32,32 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Running stop
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Running stop
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                                               │
 │Budget 0 of 1 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
-│• Supervisor started          ╭ Stop #1 Running stop ──────────────────────────────────────────────────────╮                              │
-│• Current task attempt recorde│The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
-│• #1 revision 2 saved         │as a git stash (git stash pop restores them).                               │                              │
-│• #1 created: Running stop    │The task returns to Pending; Run starts it fresh with full limits.          │                              │
+│• Supervisor started                                                ││Proof: result.txt contains verified                                 │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 revision 2 saved                                               ││                                                                    │
+│• #1 created: Running stop    ╭ Stop #1 Running stop ──────────────────────────────────────────────────────╮                              │
+│                              │The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
+│                              │as a git stash (git stash pop restores them).                               │                              │
+│                              │The task returns to Pending; Run starts it fresh with full limits.          │                              │
 │                              │                                                                            │                              │
 │                              │Reason (optional)                                                           │                              │
 │                              │▏                                                                           │                              │
@@ -81,18 +81,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1: Edit is not available for a running task; it offers Pause, Stop, Restart, Mark done, Set or clear stop after completion
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING STOP PENDING · 140x40 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped: Wrong approach
- #1 Running stop
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Running stop
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Ready · r Run; checks and repair run automatically                                                                                        │
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 1 used                                                                                                                        │
+│Queue run · stopped · Stopped: Wrong approach                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -117,23 +114,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING STOP PENDING · 140x40 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · stopped · Stopped by owner
- #1 Running stop
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Running stop
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Setup · Next: Owner · Attempt 1                                                                                                           │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Ready · r Run; checks and repair run automatically                                                                                        │
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 1 used                                                                                                                        │
+│Queue run · stopped · Stopped by owner                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
@@ -147,6 +144,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                                     ││                                                                    │
 │• #1 revision 2 saved                                               ││                                                                    │
 │• #1 created: Running stop                                          ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

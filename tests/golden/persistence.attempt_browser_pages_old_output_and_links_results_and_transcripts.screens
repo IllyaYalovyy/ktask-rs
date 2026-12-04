@@ -1,5 +1,5 @@
 @@ CURRENT BROWSER START · 70x22 · keyboard
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 2 / 2 · #2 · revision 1 · failed                            │
 │Outcome: Second failure                                             │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EARLIER ATTEMPT · 70x22 · keyboard
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD OLDER PAGE · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OLD OUTPUT SEARCH RESULT · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: LATE/QUERY MATCHEARLY_MARKER_COPY request/check?             │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE EVIDENCE SELECTION · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: LATE/QUERY MATCHEARLY_MARKER_COPY request/check?             │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD EVIDENCE SELECTION · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: LATE/QUERY MATCHEARLY_MARKER_COPY request/check?             │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE FOCUSED SEARCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: E/QUERY MATCHEARLY_MARKER_COPY request/check?                │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MULTILINE SEARCH MATCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │LATE/QUERY MATCH                                                    │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SEARCH ACROSS SAME STREAM RECORDS · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: AVED_MATCHSAME_ROW_JOIN_TARGET                               │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -206,7 +206,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SEARCH ACROSS INTERLEAVED SAME STREAM RECORDS · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: e 19INTERLEAVED_MATCH                                        │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -229,7 +229,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SEARCH KEEPS STREAMS SEPARATE · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -252,7 +252,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BOUNDARY SEARCH MATCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxBOUNDARY_TARGET              │
 │Output page 28 / 28 · chunk 1 / 2049 · 2205 records · newest first  │
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HUGE OUTPUT MATCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqHUGE_END                     │
 │Output page 28 / 28 · chunk 2049 / 2049 · 2205 records · newest     │
@@ -298,7 +298,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STRUCTURED RESULTS · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -321,7 +321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESULTS ONLY SEARCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Validation verdict: validation structured finding                   │
 │Criterion 1 · needs_work: valid                                     │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESTORED OUTPUT POSITION · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -367,7 +367,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SUPERVISOR CHECK · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -390,7 +390,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UNICODE CHECK CHUNK · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -413,7 +413,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRANSCRIPT ONLY SEARCH ACROSS UTF8 CHUNK · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Match: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxéCHECK_END                   │
 │FIRST TRANSCRIPT LINE 000000 re                                     │
@@ -436,7 +436,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT DEEP POSITION · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -459,7 +459,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT KEYBOARD SCROLL SIX ROWS · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │FIRST TRANSCRIPT LINE 000175 retained evidence                      │
 │FIRST TRANSCRIPT LINE 000176 retained evidence                      │
@@ -482,7 +482,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT DEEP POSITION · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -505,7 +505,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT MOUSE SCROLL EIGHT ROWS · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │
@@ -528,7 +528,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST TRANSCRIPT POSITION RESTORED · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │FIRST TRANSCRIPT LINE 000175 retained evidence                      │
 │FIRST TRANSCRIPT LINE 000176 retained evidence                      │
@@ -551,7 +551,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SECOND TRANSCRIPT POSITION RESTORED · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │
@@ -574,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRANSCRIPT SCROLL AND ARTIFACT RESTORED AFTER ATTEMPT CHANGE · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │
@@ -597,7 +597,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT TRANSCRIPT SCROLL AND ARTIFACT RESTORED AFTER REOPEN · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │
@@ -620,7 +620,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PRUNED EVIDENCE · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -643,7 +643,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING EVIDENCE · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -666,7 +666,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EARLIER ATTEMPT RESTORED AFTER SCREEN SWITCH · 70x22 · mouse
- project
+ project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 2 · #1 · revision 1 · failed                            │
 │Outcome: Failed check with review finding                           │
@@ -689,7 +689,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY BROWSER · 70x22 · keyboard
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Outcome: Marked done                                                │
@@ -712,7 +712,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY TRANSCRIPT MOUSE SCROLL EIGHT ROWS · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │
@@ -735,7 +735,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY EARLIER ATTEMPT ARTIFACT AND SCROLL RESTORED AFTER SCREEN SWITCH · 70x22 · mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │SECOND TRANSCRIPT LINE 000002 retained evidence                     │
 │SECOND TRANSCRIPT LINE 000003 retained evidence                     │

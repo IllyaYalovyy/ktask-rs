@@ -1,21 +1,21 @@
 @@ REVISION POSITION DETAILS · 140x48 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs approval   |   Queue 1 · History 0
- Queue · last task             ╭ Task details / attempts ───────────────────────────────────────────────────╮
- #1 Current ready revision     │#1 v3 · Needs approval · ai                                                 │
- Pending revision 3 · needs app│Current ready revision                                                      │
-╭ Workflow ────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╮
-│Setup · Next: Owner · No attem│completion                                                                  │                              │
-│‖ Setup → ○ Baseline → ○ Imple│Current Revision 2 · Current ready revision                                 │                              │
-│Pending revision 3 · needs app│Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│Run blocked (10) · u Readiness│Goal: Approved goal                                                         │                              │
-│Budget 0 of 3 used            │Acceptance: 1: Survives restart                                             │                              │
-╰──────────────────────────────│execution: unconfigured                                                     │──────────────────────────────╯
-╭ Activity · #1 ───────────────│review: unconfigured                                                        │───────────────[Enter Details]╮
-│• #1 revision 3 saved         │validation: unconfigured                                                    │                              │
-│• #1 revision 2 saved         │remediation: unconfigured                                                   │                              │
-│• #1 created: Original revisio│Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
+ project : ! #1 Current ready revision
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attem╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
+│‖ Setup → ○ Baseline → ○ Imple│#1 v3 · Needs approval · ai                                                 │                              │
+│Pending revision 3 · needs app│Current ready revision                                                      │                              │
+│Run blocked (10) · u Readiness│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                              │
+│Budget 0 of 3 used            │completion                                                                  │                              │
+╰──────────────────────────────│Current Revision 2 · Current ready revision                                 │──────────────────────────────╯
+╭ Activity · #1 ───────────────│Approval: ready · human: owner · Category: code (built-in, checks apply)    │───────────────[Enter Details]╮
+│• #1 revision 3 saved         │Goal: Approved goal                                                         │                              │
+│• #1 revision 2 saved         │Acceptance: 1: Survives restart                                             │                              │
+│• #1 created: Original revisio│execution: unconfigured                                                     │                              │
+│                              │review: unconfigured                                                        │                              │
+│                              │validation: unconfigured                                                    │                              │
+│                              │remediation: unconfigured                                                   │                              │
+│                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Task usage: none yet                                                        │                              │
 │                              │Earlier Revision 1 · Original revision                                      │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │

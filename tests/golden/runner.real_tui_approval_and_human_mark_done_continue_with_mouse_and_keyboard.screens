@@ -1,10 +1,6 @@
 @@ OWNER GATE human=false · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Stopped: task #2 needs approval
- #2 Owner gate
- Pending revision 1 · needs approval · v Approve / n Reject
+ project : ! #2 Owner gate
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -12,25 +8,29 @@
 │Pending revision 1 · needs approval · v Approve / n Reject          │
 │Run blocked (2) · u Readiness                                       │
 │Budget 0 of 3 used                                                  │
+│Queue run · waiting · Stopped: task #2 needs approval               │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Queue review left drafts       ││Goal: Confirm direction          │
 │  unchanged: command conflict:…  ││Proof: Direction confirmed       │
 │• Preparing 1 draft with the     ││                                 │
+│  planning model.                ││                                 │
+│• #2 created: Owner gate         ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [v Approve] [n Reject] [Enter Details] [p Pause] [e Edit] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=false · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │Queue complete.                                                     │
 │Inspect results in History, or add more work.                       │
+│Queue run · complete                                                │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
- #2 Owner gate
- Human task · D Mark done when it is done
+ project : ○ #2 Owner gate
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → – Implement → – Verify → – Review            │
@@ -58,21 +54,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Human task · D Mark done when it is done                            │
 │Run blocked (1) · u Readiness                                       │
 │Budget 0 of 3 used                                                  │
+│Queue run · waiting · Human task #2 needs Mark done                 │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• #2 created: Owner gate         ││Goal: Confirm direction          │
 │                                 ││Proof: Direction confirmed       │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #2 [p Pause] [D Mark done] [Enter Details] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE DIALOG · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 2 · History 1
- Session: Queue · waiting · Next #3 · Human task #2 needs Mark done
- #2 Owner gate
+ project : ○ #2 Owner gate
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                               │
+│○ Setup → – Baseline → – Implement → – Verify → – Review            │
 ╭ Mark done #2 Owner gate ───────────────────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
 │A live attempt stops first and its uncommitted changes are stashed; │
@@ -91,15 +91,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=true · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 3
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │Queue complete.                                                     │
 │Inspect results in History, or add more work.                       │
+│Queue run · complete                                                │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │

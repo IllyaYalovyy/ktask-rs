@@ -1,14 +1,11 @@
 @@ CURRENT · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -25,15 +22,16 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 120 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -56,15 +54,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
+│  #20  Pending  Keyboard navigation · case 20                       economy medium││                                  │
+│  #21  Pending  Search matching · case 21                           economy medium││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [r Retry] [i Insert] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 120 shown / 120 total · read-only
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -87,16 +85,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #137 Done     Workspace cleanup · case 137                      1 <t> $0.03││                                        │
 │  #138 Done     Instance isolation · case 138                     1 <t> $0.03││                                        │
 │  #139 Done     Queue pagination · case 139                       1 <t> $0.03││                                        │
+│  #140 Done     Keyboard navigation · case 140                    1 <t> $0.03││                                        │
+│  #141 Done     Search matching · case 141                        1 <t> $0.03││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #121 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
 ╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                                                                        │
@@ -118,46 +116,46 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ABOUT · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+                                                                                                               [h About]
 
-╭ About ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ktask RS                                                                                                              │
-│                                                                                                                      │
-│A visual workspace for supervising AI coding tasks.                                                                   │
-│                                                                                                                      │
-│MOCK DATA: tasks, models, execution, and file operations                                                              │
-│are simulated; no backend, AI calls, or task CLI yet.                                                                 │
-│                                                                                                                      │
-│Development and production have separate app roots.                                                                   │
-│Use --paths to inspect this instance's paths.                                                                         │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
+╭ Config ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Mouse: Enabled                                                                                                        │
+│Simulation step delay: 400 ms                                                                                         │
+│Planner approval: Au╭ About ─────────────────────────────────────────────────────────────────────╮                    │
+│Same-task retry: Kee│ktask RS                                                                    │                    │
+│Cleanup: Success (mo│                                                                            │                    │
+│                    │A visual workspace for supervising AI coding tasks.                         │                    │
+│Demo datasets: Large│                                                                            │                    │
+│Configure edits thes│MOCK DATA: tasks, models, execution, and file operations                    │                    │
+│Keyboard remains ava│are simulated in this workspace.                                            │                    │
+│                    │                                                                            │                    │
+│                    │Development and production have separate app roots.                         │                    │
+│                    │Use --paths to inspect this instance's paths.                               │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+[e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 0 Projects · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 0 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ──────────────────────────────────────────────────────────╮
@@ -172,22 +170,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [i Investigate] [f Fix] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 1 Current · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                    │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Failed: final row omitted                                           │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
 │Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -195,15 +192,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Check failed · #1              ││Goal: Include every task on the …│
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 2 Queue · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 120 ───────────────────────────────────────────────────╮
@@ -218,15 +216,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Search matching · case 9                            │
 │  #10  Pending  Failure recovery · case 10                          │
 │  #11  Pending  Workspace cleanup · case 11                         │
+│  #12  Pending  Instance isolation · case 12                        │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [a Add] [r Retry] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 3 History · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 120 shown / 120 total · read-only
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
@@ -241,16 +239,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #129 Done     Search matching · case 129                1 <t> $0.03│
 │  #130 Done     Failure recovery · case 130               1 <t> $0.03│
 │  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
+│  #132 Done     Instance isolation · case 132             1 <t> $0.03│
+│  #133 Done     Queue pagination · case 133               1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
 #121 [Enter Details] [C Copy to queue] [V Reviews] [S Stats] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MINIMUM 4 Config · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config
+@@ MINIMUM 9 Config · 70x22 · mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
 
 ╭ Config ────────────────────────────────────────────────────────────╮
 │Mouse: Enabled                                                      │
@@ -264,50 +262,53 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Keyboard remains available with mouse disabled.                     │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MINIMUM 5 About · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- About
-
+@@ MINIMUM ABOUT · 70x22 · mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+                                                             [h About]
 ╭ About ─────────────────────────────────────────────────────────────╮
 │ktask RS                                                            │
 │                                                                    │
 │A visual workspace for supervising AI coding tasks.                 │
 │                                                                    │
 │MOCK DATA: tasks, models, execution, and file operations            │
-│are simulated; no backend, AI calls, or task CLI yet.               │
+│are simulated in this workspace.                                    │
 │                                                                    │
 │Development and production have separate app roots.                 │
 │Use --paths to inspect this instance's paths.                       │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[Esc Back] [l Events] [? Help] [q Quit]
+╰────────────────────────────────────────────────────────────────────╯
+[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #1 · Failed │0 Projects  1 Current  2 Queue  3 History  4 Config  5 About                │
- Queue · Next #2: App│Tab / Shift-Tab: next / previous screen                                     │
- About               │Click tabs, rows, buttons, and fields; wheel scrolls.                       │
-                     │F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │
-╭ About ─────────────│Drag body text to select; click Copy or press F6 for OSC 52.                │────────────────────╮
-│ktask RS            │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
-│                    │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
-│A visual workspace f│Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
-│                    │F7 releases mouse capture for native terminal selection.                    │                    │
-│MOCK DATA: tasks, mo│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
-│are simulated; no ba│Current: D mark done, x cancel pending, R supersede pending                 │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+                     │1 Current  2 Queue  3 History  9 Config  0 Projects                         │            [h About]
+                     │Tab / Shift-Tab: next / previous screen                                     │
+╭ Config ────────────│Config: h About                                                             │────────────────────╮
+│Mouse: Enabled      │Click tabs, rows, buttons, and fields; wheel scrolls.                       │                    │
+│Simulation step dela│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │                    │
+│Planner approval: Au│Drag body text to select; click Copy or press F6 for OSC 52.                │                    │
+│Same-task retry: Kee│Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
+│Cleanup: Success (mo│F2 selects a text pane; F2 again moves to the next pane.                    │                    │
+│                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
+│Demo datasets: Large│F7 releases mouse capture for native terminal selection.                    │                    │
+│Configure edits thes│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
+│Keyboard remains ava│Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│Development and prod│Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
-│Use --paths to inspe│Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
+│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+│                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
 │                    │Queue/History: / search, f filter, Esc clear                                │                    │
@@ -315,30 +316,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
 │                    │Home/End: first/last; End follows current output                            │                    │
 │                    │Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
-│                    │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[Esc Back] [l Events]│                                                                            │
+[e Configure] [i Repo│                                                                            │nts] [F8 More]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Keyboard help ─────────────────────────────────────────────────────────────╮
- Current #1 · Failed │F7 releases mouse capture for native terminal selection.                    │
- Queue · Next #2: App│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │
- About               │Current: D mark done, x cancel pending, R supersede pending                 │
-                     │Current: c models/limits, e edit, b break down; v approve, n reject         │
-╭ About ─────────────│Current: w answer, o report / raw log, u readiness, B stop after completion │────────────────────╮
-│ktask RS            │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
-│                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-│A visual workspace f│Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
-│                    │Queue/History: / search, f filter, Esc clear                                │                    │
-│MOCK DATA: tasks, mo│History: C copy to queue, V reviews, F failures                             │                    │
-│are simulated; no ba│j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+                     │Shift-arrows extend selection; Enter copies; Esc clears.                    │            [h About]
+                     │F7 releases mouse capture for native terminal selection.                    │
+╭ Config ────────────│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │────────────────────╮
+│Mouse: Enabled      │Current: D mark done, x cancel pending, R supersede pending                 │                    │
+│Simulation step dela│Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
+│Planner approval: Au│Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+│Same-task retry: Kee│Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
+│Cleanup: Success (mo│Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
+│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
+│Demo datasets: Large│Queue/History: / search, f filter, Esc clear                                │                    │
+│Configure edits thes│History: C copy to queue, V reviews, F failures                             │                    │
+│Keyboard remains ava│j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
 │                    │Home/End: first/last; End follows current output                            │                    │
-│Development and prod│Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
-│Use --paths to inspe│Details: s summary, v reviews, f failures, g results, o output, t           │                    │
+│                    │Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
+│                    │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
 │                    │transcripts                                                                 │                    │
 │                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
 │                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │
@@ -346,10 +347,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Forms: Tab/Shift-Tab focus · Space cycles choices                           │                    │
 │                    │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │                    │
 │                    │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │                    │
-│                    │Ctrl-A clears the whole field · Enter applies outside multiline editors     │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[Esc Back] [l Events]│                                                                            │
+[e Configure] [i Repo│                                                                            │nts] [F8 More]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

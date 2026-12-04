@@ -1,13 +1,13 @@
 @@ JOINED QUEUE COMPLETED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Ready ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                        │
 │Inspect results in History, or add more work.                                                          │
+│Queue run · complete                                                                                   │
+│                                                                                                       │
+│                                                                                                       │
+│                                                                                                       │
 │                                                                                                       │
 │                                                                                                       │
 │                                                                                                       │
@@ -32,15 +32,15 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ JOINED QUEUE COMPLETED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

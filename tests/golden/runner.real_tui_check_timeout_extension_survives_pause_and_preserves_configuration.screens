@@ -1,15 +1,12 @@
 @@ CHECK TIMEOUT REMEDIATION PAUSED · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #1 Finish a progressing verification
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Finish a progressing verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Baseline · Next: Owner · Attempt 1                                                                                    │
 │✓ Setup <t> → ‖ Baseline! <t> → ○ Implement → × Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
@@ -29,20 +26,23 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT EXTENSION PASSED · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -69,17 +69,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT REMEDIATION PAUSED · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #1 Finish a progressing verification
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Finish a progressing verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → × Repair <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
@@ -90,6 +87,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor started                                      ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• #1 created: Finish a progressing verification           ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

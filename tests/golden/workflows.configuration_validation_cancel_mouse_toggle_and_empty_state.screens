@@ -1,20 +1,20 @@
 @@ CONFIGURATION FORM · 100x28 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- Config    ╭ Configuration ─────────────────────────────────────────────────────────────╮
-           │Mouse and keyboard are supported equally.                                   │
-╭ Config ──│Changing Demo dataset resets this mock workspace only.                      │──────────╮
-│Mouse: Ena│Mouse                                                                       │          │
-│Simulation│< Enabled >   click / Space to change                                       │          │
-│Planner ap│Step delay (ms)                                                             │          │
-│Same-task │400                                                                         │          │
-│Cleanup: S│Demo dataset                                                                │          │
-│          │< Keep >   click / Space to change                                          │          │
-│Demo datas│Planner approval                                                            │          │
-│Configure │< Automatic >   click / Space to change                                     │          │
-│Keyboard r│Cleanup simulation                                                          │          │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+                                                                                           [h About]
+
+╭ Config ──╭ Configuration ─────────────────────────────────────────────────────────────╮──────────╮
+│Mouse: Ena│Mouse and keyboard are supported equally.                                   │          │
+│Simulation│Changing Demo dataset resets this mock workspace only.                      │          │
+│Planner ap│Mouse                                                                       │          │
+│Same-task │< Enabled >   click / Space to change                                       │          │
+│Cleanup: S│Step delay (ms)                                                             │          │
+│          │400                                                                         │          │
+│Demo datas│Demo dataset                                                                │          │
+│Configure │< Keep >   click / Space to change                                          │          │
+│Keyboard r│Planner approval                                                            │          │
+│          │< Automatic >   click / Space to change                                     │          │
+│          │Cleanup simulation                                                          │          │
 │          │< Success >   click / Space to change                                       │          │
 │          │Same-task retry                                                             │          │
 │          │< Keep useful work >   click / Space to change                              │          │
@@ -28,15 +28,15 @@
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EMPTY WORKSPACE · 100x28 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ demo workspace : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Add or import work to begin.                                                                      │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

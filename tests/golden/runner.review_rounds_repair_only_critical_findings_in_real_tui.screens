@@ -1,10 +1,6 @@
 @@ REVIEW LOOP READY critical=false · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Next task
- #1 Normal review and fix cycle
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -17,20 +13,24 @@
 │• #1 revision 2 saved            ││Goal: Create result.txt containi…│
 │• #1 created: Normal review and  ││Proof: result.txt contains verif…│
 │  fix cycle                      ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=false · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │Queue complete.                                                     │
 │Inspect results in History, or add more work.                       │
+│Queue run · complete                                                │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -45,12 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Next task
- #1 Normal review and fix cycle
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
@@ -63,40 +59,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #1 revision 2 saved            ││Goal: Create result.txt containi…│
 │• #1 created: Normal review and  ││Proof: result.txt contains verif…│
 │  fix cycle                      ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (review): Remed…
- #1 Normal review and fix cycle
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ project : ✗ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                    │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺          │
 │→ ✗ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t> → ○ Commit  │
 │→ – Push                                                            │
 │Remediation did not finish the task after 3 remediator turns. Work …│
+│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real a…│
 │Verify reused from task #1 · build                                  │
 │Budget 1 of 1 used                                                  │
+│Queue run · waiting · Task #1 stopped (review): Remediation did not…│
 ╰────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator      ┃
+┃turns. Work and evidence are retained.                              ┃
+┃Not resolved automatically: The worker's rounds and the remediator's┃
 ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 #1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=false · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Next task
- #1 Normal review and fix cycle
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -117,20 +113,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=false · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -153,12 +153,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Next task
- #1 Normal review and fix cycle
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -179,25 +175,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 120x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (review): Remediation did not finish the task after 3 remediator …
- #1 Normal review and fix cycle
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Normal review and fix cycle
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺ → ✗ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t>    │
 │→ ○ Commit → – Push                                                                                                   │
 │Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                         │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it · Blockers remain after 10 rep…│
 │Verify reused from task #1 · build                                                                                    │
 │Budget 1 of 1 used                                                                                                    │
+│Queue run · waiting · Task #1 stopped (review): Remediation did not finish the task after 3 remediator turns. Work an…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                 ┃
@@ -210,6 +208,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  turns. Work and evidence are retained.…                 ││Proof: result.txt contains verified                       │
 │• Workflow · Remediate · repair round 10/10               ││                                                          │
 │  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
+│• Workflow · Validate · repair round 10/10                ││                                                          │
+│• Workflow · Review · repair round 10/10                  ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution

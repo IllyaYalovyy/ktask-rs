@@ -1,15 +1,12 @@
 @@ SECOND WINDOW LIVE · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 2 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
- #1 Slow current
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Slow current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                              │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                       │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10      ││Goal: Create result.txt containing verified     │
@@ -25,22 +22,22 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FIRST WINDOW PAUSED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
- #1 Slow current
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Slow current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
 │Budget 0 of 3 used                                                                                │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
@@ -50,6 +47,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor started                            ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Slow current                      ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -61,17 +61,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED PAUSE · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 2 · History 0
- Session: Queue · paused · Next #2 · Paused; worker stopped, Resume continues the same attempt
- #1 Slow current
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Slow current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
 │Budget 0 of 3 used                                                                                │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
@@ -81,6 +78,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor started                            ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• #1 created: Slow current                      ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

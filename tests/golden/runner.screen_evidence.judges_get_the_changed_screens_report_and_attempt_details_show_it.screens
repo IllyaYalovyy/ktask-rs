@@ -1,30 +1,30 @@
 @@ changed screens report in attempt summary · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   | ╭ Task details / attempts ───────────────────────────────────────────────────╮
- Session: Run one · c│#1 Change a screen                                                          │ter 0 repair rounds
- History · 1 shown / │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
-[f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
-╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
-│› #1   Done     Chan│                                                                            │                    │
-│                    │Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       │cess · AI · finished│
-│                    │Recorded steps (select Reviews for findings)                                │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ History · 1 shown / ╭ Task details / attempts ───────────────────────────────────────────────────╮
+[f Filter: All] [/ Se│#1 Change a screen                                                          │
+╭ History · 1 / 1 · F│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │────────────────────╮
+│› #1   Done     Chan│Outcome: Checks, independent review and validation passed after 0 repair    │                    │
+│                    │rounds                                                                      │cess · AI · finished│
+│                    │                                                                            │                    │
+│                    │Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       │                    │
+│                    │Recorded steps (select Reviews for findings)                                │txt containing      │
 │                    │Step 1 · execution · succeeded · codex/execution                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │txt containing      │
-│                    │Step 2 · check · succeeded                                                  │                    │
+│                    │Worker claim (unverified): Verified result                                  │                    │
+│                    │Step 2 · check · succeeded                                                  │ntains verified     │
 │                    │Supervisor check build · succeeded: Check exited 0                          │                    │
-│                    │Step 3 · review · succeeded · codex/review                                  │ntains verified     │
+│                    │Step 3 · review · succeeded · codex/review                                  │w tokens            │
 │                    │review verdict · succeeded (open Reviews for findings)                      │                    │
-│                    │Step 4 · validation · succeeded · codex/validation                          │w tokens            │
-│                    │validation verdict · succeeded (open Results for findings)                  │                    │
-│                    │Accepted: validation passed                                                 │                    │
-│                    │                                                                            │cution / none       │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │ / none             │
-│                    │#1 frame-delta.snapshot · text/plain · 106 bytes                            │lidation / none     │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │emediation / none   │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │ctive <t>           │
-│                    │#2 build · text/plain · 387 bytes                                           │80 · cache read 120 │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 30 · 210 new   │
+│                    │Step 4 · validation · succeeded · codex/validation                          │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │cution / none       │
+│                    │Accepted: validation passed                                                 │ / none             │
+│                    │                                                                            │lidation / none     │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │emediation / none   │
+│                    │#1 frame-delta.snapshot · text/plain · 106 bytes                            │ctive <t>           │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │80 · cache read 120 │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │tput 30 · 210 new   │
+│                    │#2 build · text/plain · 387 bytes                                           │                    │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
@@ -36,32 +36,32 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- Session: Run one · c│Outcome: Checks, independent review and validation passed after 0 repair    │ter 0 repair rounds
- History · 1 shown / │rounds                                                                      │
-[f Filter: All] [/ Se│Supervisor check transcripts · 2 artifact(s)                                │
-╭ History · 1 / 1 · F│Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           │────────────────────╮
-│› #1   Done     Chan│Chunk 1 / 1                                                                 │                    │
-│                    │Changed screens report.                                                     │cess · AI · finished│
-│                    │=== NEW ui · opened · 80x24 · keyboard ===                                  │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+[f Filter: All] [/ Se│Outcome: Checks, independent review and validation passed after 0 repair    │
+╭ History · 1 / 1 · F│rounds                                                                      │────────────────────╮
+│› #1   Done     Chan│Supervisor check transcripts · 2 artifact(s)                                │                    │
+│                    │Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           │cess · AI · finished│
+│                    │Chunk 1 / 1                                                                 │                    │
+│                    │Changed screens report.                                                     │                    │
+│                    │=== NEW ui · opened · 80x24 · keyboard ===                                  │txt containing      │
 │                    │+++ after                                                                   │                    │
-│                    │hello from the new screen                                                   │txt containing      │
+│                    │hello from the new screen                                                   │                    │
+│                    │                                                                            │ntains verified     │
 │                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │Attempt inputs: revision 1 · session 1                                      │ntains verified     │
+│                    │Attempt inputs: revision 1 · session 1                                      │w tokens            │
 │                    │Revision 1 · Change a screen                                                │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │w tokens            │
-│                    │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance: 1: result.txt contains verified                                 │                    │
-│                    │execution: codex/execution / none                                           │cution / none       │
-│                    │review: codex/review / none                                                 │ / none             │
-│                    │validation: codex/validation / none                                         │lidation / none     │
-│                    │remediation: codex/remediation / none                                       │emediation / none   │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ctive <t>           │
-│                    │Active <t> · waiting <t>                                                    │80 · cache read 120 │
-│                    │Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output 30  │tput 30 · 210 new   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │cution / none       │
+│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
+│                    │execution: codex/execution / none                                           │lidation / none     │
+│                    │review: codex/review / none                                                 │emediation / none   │
+│                    │validation: codex/validation / none                                         │ctive <t>           │
+│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Active <t> · waiting <t>                                                    │                    │
+│                    │Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output 30  │                    │
 │                    │· 210 new tokens                                                            │                    │
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
 │                    │Find transcript                                                             │                    │
@@ -73,13 +73,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report in attempt summary · 80x24 · keyboard+mouse
- project
+ project : No current task
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │#1 Change a screen                                                          │
- │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │…
- │Outcome: Checks, independent review and validation passed after 0 repair    │
-[│rounds                                                                      │
-╭│                                                                            │╮
+[│Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
+╭│Outcome: Checks, independent review and validation passed after 0 repair    │╮
+││rounds                                                                      ││
+││                                                                            ││
 ││Check evidence: artifact #1 · frame-delta.snapshot (open Transcripts)       ││
 ││Recorded steps (select Reviews for findings)                                ││
 ││Step 1 · execution · succeeded · codex/execution                            ││
@@ -98,13 +98,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 R╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 80x24 · keyboard+mouse
- project
+ project : No current task
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │
- │Outcome: Checks, independent review and validation passed after 0 repair    │…
- │rounds                                                                      │
-[│Supervisor check transcripts · 2 artifact(s)                                │
-╭│Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           │╮
+[│Outcome: Checks, independent review and validation passed after 0 repair    │
+╭│rounds                                                                      │╮
+││Supervisor check transcripts · 2 artifact(s)                                ││
+││Artifact 1 / 2 · frame-delta.snapshot · 106 bytes                           ││
 ││Chunk 1 / 1                                                                 ││
 ││Changed screens report.                                                     ││
 ││=== NEW ui · opened · 80x24 · keyboard ===                                  ││

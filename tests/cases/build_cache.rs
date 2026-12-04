@@ -28,7 +28,7 @@ fn build_cache_flows_work_from_keyboard_and_mouse() -> Result {
                 }
             };
             screen(&t, mouse, "No current task")?;
-            go(&mut t, "4", "4 Config")?;
+            go(&mut t, "9", "9 Config")?;
             screen(&t, mouse, "Storage: task output")?;
             go(&mut t, "b", "b Build cache")?;
             let off = screen(&t, mouse, "Maintenance: Off")?;

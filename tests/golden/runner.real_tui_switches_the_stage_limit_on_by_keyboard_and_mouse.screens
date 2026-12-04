@@ -1,19 +1,19 @@
 @@ STAGE LIMIT OFF · 120x40 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1 · Pending│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Queue · last task   │means unconfigured.                                                         │
- #1 Limit me         │Apply current project defaults replaces all four role settings on Save.     │
- Ready · r Run; check│Effective defaults preview:                                                 │
-╭ Workflow ──────────│Execution: codex/execution / none                                           │────────────────────╮
-│Setup · Next: Owner │Review: codex/review / none                                                 │                    │
-│○ Setup → – Baseline│Validation: codex/validation / none                                         │                    │
-│Ready · r Run; check│Remediation: codex/remediation / none                                       │                    │
-│Can run · u Readines│Save approves a new revision.                                               │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Limit │                                                                            │ified               │
+ project : ○ #1 Limit me
+ 1 Current  2 Queue  ╭ Task models and limits ────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │────────────────────╮
+│Setup · Next: Owner │means unconfigured.                                                         │                    │
+│○ Setup → – Baseline│Apply current project defaults replaces all four role settings on Save.     │                    │
+│Ready · r Run; check│Effective defaults preview:                                                 │                    │
+│Can run · u Readines│Execution: codex/execution / none                                           │                    │
+│Budget 0 of 3 used  │Review: codex/review / none                                                 │                    │
+╰────────────────────│Validation: codex/validation / none                                         │────────────────────╯
+╭ Activity · #1 ─────│Remediation: codex/remediation / none                                       │─────[Enter Details]╮
+│• #1 created: Limit │Save approves a new revision.                                               │ified               │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │

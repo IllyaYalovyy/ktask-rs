@@ -1,6 +1,6 @@
 @@ DEMO FORM · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Agent reports · demo workspace ────────────────────────────────────╮
 │A read-only agent investigates this project on this host and        │
 │reports what happened and how to fix it. It changes nothing.        │
@@ -22,8 +22,8 @@
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Agent report #3 · Running · demo workspace ────────────────────────╮
 │Agent report #3 · Running                                           │
 │Question: Explain the current state                                 │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent report #3 · Running · demo workspace ────────────────────────╮
 │Agent report #3 · Running                                           │
 │Question: Explain the current state                                 │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent report #3 · Finished · demo workspace ───────────────────────╮
 │Agent report #3 · Finished                                          │
 │                                                                    │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO STOPPED · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent report #2 · Stopped · demo workspace ────────────────────────╮
 │Agent report #2 · Stopped                                           │
 │NOT A FINISHED REPORT: Stopped by owner                             │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent reports · demo workspace ────────────────────────────────────╮
 │A read-only agent investigates this project on this host and        │
 │reports what happened and how to fix it. It changes nothing.        │
@@ -137,23 +137,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FORM · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Agent reports · demo workspace ────────────────────────────────────────────╮                    │
-│Simulation · step 6/│A read-only agent investigates this project on this host and reports what   │                    │
-│Budget 1 of 3 used  │happened and how to fix it. It changes nothing.                             │                    │
-╰────────────────────│Model: codex/demo-operator · 15 min · $2.00                                 │────────────────────╯
-╭ Activity ──────────│2 report(s):                                                                │─────[Enter Details]╮
-│• Check failed · #1 │#2 · Stopped · <date> · Explain the current state                           │queue page.         │
-│• Execution stopped │#1 · Finished · <date> · Why did the demo check fail?                       │                    │
-│• Stopped for a deci│Report                                                                      │                    │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Agent reports · demo workspace ────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│A read-only agent investigates this project on this host and reports what   │─────[Enter Details]╮
+│• Check failed · #1 │happened and how to fix it. It changes nothing.                             │queue page.         │
+│• Execution stopped │Model: codex/demo-operator · 15 min · $2.00                                 │                    │
+│• Stopped for a deci│2 report(s):                                                                │                    │
+│                    │#2 · Stopped · <date> · Explain the current state                           │                    │
+│                    │#1 · Finished · <date> · Why did the demo check fail?                       │                    │
+│                    │Report                                                                      │                    │
 │                    │< New report >   click / Space to change                                    │                    │
 │                    │Question (blank: explain the current state)                                 │                    │
 │                    │                                                                            │                    │
@@ -174,23 +174,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
-│Simulation · step 6/│Agent report #3 · Running                                                   │                    │
-│Budget 1 of 3 used  │Question: Explain the current state                                         │                    │
-╰────────────────────│Task: the current task                                                      │────────────────────╯
-╭ Activity ──────────│Requested by human: owner                                                   │─────[Enter Details]╮
-│• Check failed · #1 │Model: codex/demo-operator                                                  │queue page.         │
-│• Execution stopped │Started <date> · running for <t>                                            │                    │
-│• Stopped for a deci│Usage: tokens not reported                                                  │                    │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Agent report #3 · Running                                                   │─────[Enter Details]╮
+│• Check failed · #1 │Question: Explain the current state                                         │queue page.         │
+│• Execution stopped │Task: the current task                                                      │                    │
+│• Stopped for a deci│Requested by human: owner                                                   │                    │
+│                    │Model: codex/demo-operator                                                  │                    │
+│                    │Started <date> · running for <t>                                            │                    │
+│                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │                    │                                                                            │                    │
 │                    │PROGRESS (no report yet)                                                    │                    │
@@ -211,23 +211,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
-│○ Setup → – Baseline╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
-│Failed: final row om│Agent report #3 · Running                                                   │                    │
-│Simulation · step 6/│Question: Explain the current state                                         │                    │
-│Budget 1 of 3 used  │Task: the current task                                                      │                    │
-╰────────────────────│Requested by human: owner                                                   │────────────────────╯
-╭ Activity ──────────│Model: codex/demo-operator                                                  │─────[Enter Details]╮
-│• Check failed · #1 │Started <date> · running for <t>                                            │queue page.         │
-│• Execution stopped │Usage: tokens not reported                                                  │                    │
-│• Stopped for a deci│Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used  ╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
+╰────────────────────│Agent report #3 · Running                                                   │────────────────────╯
+╭ Activity ──────────│Question: Explain the current state                                         │─────[Enter Details]╮
+│• Check failed · #1 │Task: the current task                                                      │queue page.         │
+│• Execution stopped │Requested by human: owner                                                   │                    │
+│• Stopped for a deci│Model: codex/demo-operator                                                  │                    │
+│                    │Started <date> · running for <t>                                            │                    │
+│                    │Usage: tokens not reported                                                  │                    │
+│                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │                    │                                                                            │                    │
 │                    │PROGRESS (no report yet)                                                    │                    │
 │                    │» Reading the demo task's attempts and events                               │                    │
@@ -248,23 +248,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Agent report #3 · Finished · demo workspace ───────────────────────────────╮
- Current #1 · Failed │Agent report #3 · Finished                                                  │
- Queue · Next #2: App│                                                                            │
- #1 Recover a failed │WHAT HAPPENED                                                               │
- Failed · r Retry kee│The demo check failed and the demo task stopped.                            │
-╭ Workflow ──────────│                                                                            │────[g Path]─[o Log]╮
-│Verify · Next: Owner│CAUSE                                                                       │                    │
-│○ Setup → – Baseline│A simulated assertion no longer matches the simulated output.               │                    │
-│Failed: final row om│                                                                            │                    │
-│Simulation · step 6/│Shown by:                                                                   │                    │
-│Budget 1 of 3 used  │- log runner.log:12: The simulated check output                             │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Agent report #3 · Finished · demo workspace ───────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent report #3 · Finished                                                  │────[g Path]─[o Log]╮
+│Verify · Next: Owner│                                                                            │                    │
+│○ Setup → – Baseline│WHAT HAPPENED                                                               │                    │
+│Failed: final row om│The demo check failed and the demo task stopped.                            │                    │
+│Failed · r Retry kee│                                                                            │                    │
+│Simulation · step 6/│CAUSE                                                                       │                    │
+│Budget 1 of 3 used  │A simulated assertion no longer matches the simulated output.               │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│PROPOSED FIX (nothing was applied)                                          │─────[Enter Details]╮
-│• Check failed · #1 │1. [repository change] Update the simulated assertion                       │queue page.         │
-│• Execution stopped │2. [ktask action] Retry the demo task                                       │                    │
-│• Stopped for a deci│                                                                            │                    │
+╭ Activity ──────────│Shown by:                                                                   │─────[Enter Details]╮
+│• Check failed · #1 │- log runner.log:12: The simulated check output                             │queue page.         │
+│• Execution stopped │                                                                            │                    │
+│• Stopped for a deci│PROPOSED FIX (nothing was applied)                                          │                    │
+│                    │1. [repository change] Update the simulated assertion                       │                    │
+│                    │2. [ktask action] Retry the demo task                                       │                    │
+│                    │                                                                            │                    │
 │                    │Question: Explain the current state                                         │                    │
 │                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
@@ -285,23 +285,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO STOPPED · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
-│○ Setup → – Baseline╭ Agent report #2 · Stopped · demo workspace ────────────────────────────────╮                    │
-│Failed: final row om│Agent report #2 · Stopped                                                   │                    │
-│Simulation · step 6/│NOT A FINISHED REPORT: Stopped by owner                                     │                    │
-│Budget 1 of 3 used  │                                                                            │                    │
-╰────────────────────│Question: Explain the current state                                         │────────────────────╯
-╭ Activity ──────────│Task: the current task                                                      │─────[Enter Details]╮
-│• Check failed · #1 │Requested by human: owner                                                   │queue page.         │
-│• Execution stopped │Model: codex/demo-operator                                                  │                    │
-│• Stopped for a deci│Started <date> · took <t>                                                   │                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used  ╭ Agent report #2 · Stopped · demo workspace ────────────────────────────────╮                    │
+╰────────────────────│Agent report #2 · Stopped                                                   │────────────────────╯
+╭ Activity ──────────│NOT A FINISHED REPORT: Stopped by owner                                     │─────[Enter Details]╮
+│• Check failed · #1 │                                                                            │queue page.         │
+│• Execution stopped │Question: Explain the current state                                         │                    │
+│• Stopped for a deci│Task: the current task                                                      │                    │
+│                    │Requested by human: owner                                                   │                    │
+│                    │Model: codex/demo-operator                                                  │                    │
+│                    │Started <date> · took <t>                                                   │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
 │                    │                                                                            │                    │
@@ -322,15 +322,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Projects · 0 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                                                                                 │
-│Start without --demo╭ Agent reports · demo workspace ────────────────────────────────────────────╮                    │
+│Start without --demo to list your projects.                                                                           │
+│                                                                                                                      │
+│                    ╭ Agent reports · demo workspace ────────────────────────────────────────────╮                    │
 │                    │A read-only agent investigates this project on this host and reports what   │                    │
 │                    │happened and how to fix it. It changes nothing.                             │                    │
 │                    │Model: codex/demo-operator · 15 min · $2.00                                 │                    │

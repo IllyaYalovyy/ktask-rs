@@ -1,19 +1,19 @@
 @@ empty discussion · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-│Ready · r │No topics yet.                                                              │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< New topic >   click / Space to change                                     │ified     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │No topics yet.                                                              │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Action                                                                      │          │
+│          │< New topic >   click / Space to change                                     │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -28,21 +28,21 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ new topic editor · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
-╭ Workflow ╭ New topic ─────────────────────────────────────────────────────────────────╮──────────╮
-│Setup · Ne│Start an independent discussion.                                            │          │
-│○ Setup → │Topic title                                                                 │h         │
-│Ready · r │▏                                                                           │          │
-│Can run · │Message kind                                                                │          │
-│Budget 0 o│< comment >   click / Space to change                                       │          │
-╰──────────│Message                                                                     │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• #1 creat│                                                                            │ified     │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · ╭ New topic ─────────────────────────────────────────────────────────────────╮          │
+│Budget 0 o│Start an independent discussion.                                            │          │
+╰──────────│Topic title                                                                 │──────────╯
+╭ Activity │▏                                                                           │r Details]╮
+│• #1 creat│Message kind                                                                │ified     │
+│          │< comment >   click / Space to change                                       │          │
+│          │Message                                                                     │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
 │          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
@@ -57,21 +57,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ independent topic · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-│Ready · r │Topic #2 · Encoding                                                         │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│#2 · v1 · human owner · comment                                             │          │
-╰──────────│Use UTF-8                                                                   │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< Reply >   click / Space to change                                         │ified     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Topic #2 · Encoding                                                         │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │#2 · v1 · human owner · comment                                             │          │
+│          │Use UTF-8                                                                   │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -86,21 +86,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ reply editor · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
-╭ Workflow ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮──────────╮
-│Setup · Ne│Use the question's message ID when posting an answer.                       │          │
-│○ Setup → │#2 · comment · Use UTF-8                                                    │h         │
-│Ready · r │Message kind                                                                │          │
-│Can run · │< comment >   click / Space to change                                       │          │
-│Budget 0 o│Reply to message # (optional)                                               │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │Message                                                                     │r Details]╮
-│• #1 creat│                                                                            │ified     │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮          │
+│Budget 0 o│Use the question's message ID when posting an answer.                       │          │
+╰──────────│#2 · comment · Use UTF-8                                                    │──────────╯
+╭ Activity │Message kind                                                                │r Details]╮
+│• #1 creat│< comment >   click / Space to change                                       │ified     │
+│          │Reply to message # (optional)                                               │          │
+│          │                                                                            │          │
+│          │Message                                                                     │          │
+│          │                                                                            │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -115,21 +115,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ chronological reply · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
-╭ Workflow ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╮
-│Setup · Ne│Topic #2 · Encoding                                                         │          │
-│○ Setup → │                                                                            │h         │
-│Ready · r │#2 · v1 · human owner · comment                                             │          │
-│Can run · │Use UTF-8                                                                   │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│#3 · v1 · human owner · comment                                             │──────────╯
-╭ Activity │Verify invalid bytes                                                        │r Details]╮
-│• #1 creat│Action                                                                      │ified     │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│Budget 0 o│Topic #2 · Encoding                                                         │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │#2 · v1 · human owner · comment                                             │r Details]╮
+│• #1 creat│Use UTF-8                                                                   │ified     │
+│          │                                                                            │          │
+│          │#3 · v1 · human owner · comment                                             │          │
+│          │Verify invalid bytes                                                        │          │
+│          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
@@ -144,21 +144,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ promote editor · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Promote message ───────────────────────────────────────────────────────────╮h         │
-│Ready · r │The new topic links to the original message and thread.                     │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│Source message #                                                            │          │
-╰──────────│3▏                                                                          │──────────╯
-╭ Activity │Topic title                                                                 │r Details]╮
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Promote message ───────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │The new topic links to the original message and thread.                     │r Details]╮
 │• #1 creat│                                                                            │ified     │
+│          │Source message #                                                            │          │
+│          │3▏                                                                          │          │
+│          │Topic title                                                                 │          │
+│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
@@ -173,21 +173,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ promoted reply with origin · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │Topic #3 · Invalid bytes                                                    │h         │
-│Ready · r │Promoted from topic #2                                                      │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│#3 · v1 · human owner · comment                                             │          │
-╰──────────│Verify invalid bytes                                                        │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< Reply >   click / Space to change                                         │ified     │
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 o╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+╰──────────│Topic #3 · Invalid bytes                                                    │──────────╯
+╭ Activity │Promoted from topic #2                                                      │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │#3 · v1 · human owner · comment                                             │          │
+│          │Verify invalid bytes                                                        │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -202,21 +202,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ duplicate promotion · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │Topic #3 · Invalid bytes                                                    │h         │
-│Ready · r │Promoted from topic #2                                                      │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│#3 · v1 · human owner · comment                                             │          │
-╰──────────│Verify invalid bytes                                                        │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< Reply >   click / Space to change                                         │ified     │
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 o╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+╰──────────│Topic #3 · Invalid bytes                                                    │──────────╯
+╭ Activity │Promoted from topic #2                                                      │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │#3 · v1 · human owner · comment                                             │          │
+│          │Verify invalid bytes                                                        │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
 │          │Message #3 is already topic #3                                              │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -231,21 +231,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ topics after restart · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Ne╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │#1 · Storage                                                                │h         │
-│Ready · r │#2 · Encoding                                                               │          │
-│Can run · │#3 · Invalid bytes · from topic #2 message #3                               │          │
-│Budget 0 o│Action                                                                      │          │
-╰──────────│< Open topic >   click / Space to change                                    │──────────╯
-╭ Activity │Topic                                                                       │r Details]╮
-│• #1 creat│< #1 · Storage >   click / Space to change                                  │ified     │
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 o╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+╰──────────│#1 · Storage                                                                │──────────╯
+╭ Activity │#2 · Encoding                                                               │r Details]╮
+│• #1 creat│#3 · Invalid bytes · from topic #2 message #3                               │ified     │
+│          │Action                                                                      │          │
+│          │< Open topic >   click / Space to change                                    │          │
+│          │Topic                                                                       │          │
+│          │< #1 · Storage >   click / Space to change                                  │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -260,21 +260,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ask the planner · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-│Ready · r │Topic #1 · Storage                                                          │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│#1 · v1 · human owner · decision                                            │          │
-╰──────────│Use an atomic rename                                                        │──────────╯
-╭ Activity │Action                                                                      │r Details]╮
-│• #1 creat│< Ask planner >   click / Space to change                                   │ified     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Topic #1 · Storage                                                          │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │#1 · v1 · human owner · decision                                            │          │
+│          │Use an atomic rename                                                        │          │
+│          │Action                                                                      │          │
+│          │< Ask planner >   click / Space to change                                   │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
@@ -289,21 +289,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ask planner editor · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Ask planner · topic #1 ────────────────────────────────────────────────────╮h         │
-│Ready · r │The planner replies in this topic.                                          │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│Message                                                                     │          │
-╰──────────│▏                                                                           │──────────╯
-╭ Activity │                                                                            │r Details]╮
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Ask planner · topic #1 ────────────────────────────────────────────────────╮──────────╯
+╭ Activity │The planner replies in this topic.                                          │r Details]╮
 │• #1 creat│                                                                            │ified     │
+│          │Message                                                                     │          │
+│          │▏                                                                           │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
@@ -318,21 +318,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner answer · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
-╭ Workflow │Topic #1 · Storage                                                          │──────────╮
-│Setup · Ne│                                                                            │          │
-│○ Setup → │#1 · v1 · human owner · decision                                            │h         │
-│Ready · r │Use an atomic rename                                                        │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│#4 · v1 · human owner · question · planner replied · next attempt only      │          │
-╰──────────│Which encoding?                                                             │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• #1 creat│#5 · v1 · ai planner codex/planning · answer · reply to #4                  │ified     │
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│Can run · │Topic #1 · Storage                                                          │          │
+│Budget 0 o│                                                                            │          │
+╰──────────│#1 · v1 · human owner · decision                                            │──────────╯
+╭ Activity │Use an atomic rename                                                        │r Details]╮
+│• #1 creat│                                                                            │ified     │
+│          │#4 · v1 · human owner · question · planner replied · next attempt only      │          │
+│          │Which encoding?                                                             │          │
+│          │                                                                            │          │
+│          │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │          │
 │          │Use UTF-8.                                                                  │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -347,21 +347,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ challenge editor · 100x28 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
-│○ Setup → ╭ Challenge · topic #1 ──────────────────────────────────────────────────────╮h         │
-│Ready · r │Describe the task or proposed design for the planner to challenge.          │          │
-│Can run · │                                                                            │          │
-│Budget 0 o│Message                                                                     │          │
-╰──────────│▏                                                                           │──────────╯
-╭ Activity │                                                                            │r Details]╮
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│Ready · r Run; checks and repair run automatically                                                │
+│Can run · u Readiness                                                                             │
+│Budget 0 of 3 used                                                                                │
+╰──────────╭ Challenge · topic #1 ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Describe the task or proposed design for the planner to challenge.          │r Details]╮
 │• #1 creat│                                                                            │ified     │
+│          │Message                                                                     │          │
+│          │▏                                                                           │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
@@ -376,21 +376,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ adversarial critique · 100x28 · keyboard+mouse
- project
- 0 Projects╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮
- Current #1│Topic #1 · Storage                                                          │
- Queue · la│                                                                            │
- #1 Plan th│#1 · v1 · human owner · decision                                            │
- Ready · r │Use an atomic rename                                                        │
-╭ Workflow │                                                                            │──────────╮
-│Setup · Ne│#4 · v1 · human owner · question · planner replied · next attempt only      │          │
-│○ Setup → │Which encoding?                                                             │h         │
-│Ready · r │                                                                            │          │
-│Can run · │#5 · v1 · ai planner codex/planning · answer · reply to #4                  │          │
-│Budget 0 o│Use UTF-8.                                                                  │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │#6 · v1 · human owner · comment · planner challenge ready · next attempt    │r Details]╮
-│• #1 creat│only                                                                        │ified     │
+ project : ○ #1 Plan the result
+ 1 Current ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Topic #1 · Storage                                                          │──────────╮
+│Setup · Ne│                                                                            │          │
+│○ Setup → │#1 · v1 · human owner · decision                                            │h         │
+│Ready · r │Use an atomic rename                                                        │          │
+│Can run · │                                                                            │          │
+│Budget 0 o│#4 · v1 · human owner · question · planner replied · next attempt only      │          │
+╰──────────│Which encoding?                                                             │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• #1 creat│#5 · v1 · ai planner codex/planning · answer · reply to #4                  │ified     │
+│          │Use UTF-8.                                                                  │          │
+│          │                                                                            │          │
+│          │#6 · v1 · human owner · comment · planner challenge ready · next attempt    │          │
+│          │only                                                                        │          │
 │          │Challenge atomic rename                                                     │          │
 │          │                                                                            │          │
 │          │#7 · v1 · ai planner codex/planning · critique · reply to #6                │          │
@@ -405,12 +405,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ empty discussion · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -421,6 +417,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │No topics yet.                                                              │                              │
 │                              │                                                                            │                              │
@@ -451,12 +451,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ new topic editor · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -466,6 +462,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
 │                              │Start an independent discussion.                                            │                              │
 │                              │Topic title                                                                 │                              │
@@ -497,12 +497,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ independent topic · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -513,6 +509,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #2 · Encoding                                                         │                              │
 │                              │                                                                            │                              │
@@ -543,12 +543,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ reply editor · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -557,7 +553,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 created: Plan the result ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮ified                         │
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Reply to topic #2 ─────────────────────────────────────────────────────────╮                              │
 │                              │Use the question's message ID when posting an answer.                       │                              │
 │                              │#2 · comment · Use UTF-8                                                    │                              │
 │                              │Message kind                                                                │                              │
@@ -589,12 +589,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ chronological reply · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -604,6 +600,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #2 · Encoding                                                         │                              │
 │                              │                                                                            │                              │
@@ -635,12 +635,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ promote editor · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -651,6 +647,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Promote message ───────────────────────────────────────────────────────────╮                              │
 │                              │The new topic links to the original message and thread.                     │                              │
 │                              │                                                                            │                              │
@@ -681,12 +681,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ promoted reply with origin · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -697,6 +693,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #3 · Invalid bytes                                                    │                              │
 │                              │Promoted from topic #2                                                      │                              │
@@ -727,12 +727,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ duplicate promotion · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -743,6 +739,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #3 · Invalid bytes                                                    │                              │
 │                              │Promoted from topic #2                                                      │                              │
@@ -773,12 +773,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ topics after restart · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -789,6 +785,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │#1 · Storage                                                                │                              │
 │                              │#2 · Encoding                                                               │                              │
@@ -819,12 +819,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ask the planner · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -835,6 +831,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #1 · Storage                                                          │                              │
 │                              │                                                                            │                              │
@@ -865,12 +865,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ask planner editor · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -881,6 +877,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Ask planner · topic #1 ────────────────────────────────────────────────────╮                              │
 │                              │The planner replies in this topic.                                          │                              │
 │                              │                                                                            │                              │
@@ -911,12 +911,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner answer · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -924,8 +920,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Can run · u Readiness                                                                                                                     │
 │Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• #1 created: Plan the result │Topic #1 · Storage                                                          │ified                         │
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Topic #1 · Storage                                                          │                              │
 │                              │                                                                            │                              │
 │                              │#1 · v1 · human owner · decision                                            │                              │
 │                              │Use an atomic rename                                                        │                              │
@@ -957,12 +957,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ challenge editor · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
@@ -973,6 +969,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Challenge · topic #1 ──────────────────────────────────────────────────────╮                              │
 │                              │Describe the task or proposed design for the planner to challenge.          │                              │
 │                              │                                                                            │                              │
@@ -1003,21 +1003,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ adversarial critique · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Plan the result
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 │Ready · r Run; checks and repair run automatically                                                                                        │
-│Can run · u Readiness         ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│Budget 0 of 3 used            │Topic #1 · Storage                                                          │                              │
-╰──────────────────────────────│                                                                            │──────────────────────────────╯
-╭ Activity · #1 ───────────────│#1 · v1 · human owner · decision                                            │───────────────[Enter Details]╮
-│• #1 created: Plan the result │Use an atomic rename                                                        │ified                         │
+│Can run · u Readiness                                                                                                                     │
+│Budget 0 of 3 used                                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• #1 created: Plan the result ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified                         │
+│                              │Topic #1 · Storage                                                          │                              │
+│                              │                                                                            │                              │
+│                              │#1 · v1 · human owner · decision                                            │                              │
+│                              │Use an atomic rename                                                        │                              │
 │                              │                                                                            │                              │
 │                              │#4 · v1 · human owner · question · planner replied · next attempt only      │                              │
 │                              │Which encoding?                                                             │                              │

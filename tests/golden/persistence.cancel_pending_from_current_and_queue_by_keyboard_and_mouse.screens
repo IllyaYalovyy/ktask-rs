@@ -1,19 +1,19 @@
 @@ CANCEL CURRENT FORM · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 3 · History 0
- Queue · Next #2: Stays pending
- #1 Cancel from current
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #1 Cancel from current
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Run blocked · Missing check and role models · u Readiness                                                             │
 │Run blocked (9) · u Readiness                                                                                         │
-│Budget 0 of 3 used  ╭ Cancel #1 Cancel from current ─────────────────────────────────────────────╮                    │
-╰────────────────────│The task moves to History as cancelled. Copy to queue brings it back as a   │────────────────────╯
-╭ Activity · #1 ─────│new task.                                                                   │─────[Enter Details]╮
-│• #1 created: Cancel│                                                                            │                    │
+│Budget 0 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 created: Cancel from current                         ││Goal: Persist a real task                                 │
+│                    ╭ Cancel #1 Cancel from current ─────────────────────────────────────────────╮                    │
+│                    │The task moves to History as cancelled. Copy to queue brings it back as a   │                    │
+│                    │new task.                                                                   │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Reason (optional)                                                           │                    │
 │                    │▏                                                                           │                    │
@@ -34,10 +34,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANCELLED FROM QUEUE · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #2 Stays pending
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
@@ -64,15 +62,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANCELLED HISTORY · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 2
- Queue · last task
+ project : ○ #2 Stays pending
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
@@ -91,6 +89,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││Review: unconfigured / none             │
 │                                                                            ││Validation: unconfigured / none         │
 │                                                                            ││Remediation: unconfigured / none        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

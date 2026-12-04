@@ -1,8 +1,6 @@
 @@ QUEUE WHILE RUNNING · 110x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
+ project : ▶ #1 Pause from Queue
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
@@ -27,15 +25,15 @@
 │                                                                           ││/ none                         │
 │                                                                           ││Attempt 1 · Running · Active <t>│
 │                                                                           ││1 calls · uncached unknown ·   │
+│                                                                           ││cache read unknown · cache     │
+│                                                                           ││write unknown · output unknown │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED FROM QUEUE · 110x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
+ project : ‖ #1 Pause from Queue
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
@@ -60,6 +58,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││/ none                         │
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
+│                                                                           ││1 calls · uncached unknown ·   │
+│                                                                           ││cache read unknown · cache     │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
 Pause requested

@@ -1,19 +1,19 @@
 @@ MARK DONE DIALOG · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Pending   |   Queue 1 · History 1
- Session: Queue · waiting · Human task #2 needs Mark done
- #2 Final owner gate
- Human task · D Mark done when it is done
+ project : ○ #2 Final owner gate
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                             │
 │○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push         │
-│Human task╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮          │
-│Run blocke│Records the task as done by your decision and moves it to History.          │          │
-│Budget 0 o│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
-╰──────────│them first to keep them in the tree.                                        │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• #2 creat│Reason (optional)                                                           │          │
+│Human task · D Mark done when it is done                                                          │
+│Run blocked (1) · u Readiness                                                                     │
+│Budget 0 of 3 used                                                                                │
+│Queue run · waiting · Human task #2 needs Mark done                                               │
+╰──────────╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮──────────╯
+╭ Activity │Records the task as done by your decision and moves it to History.          │r Details]╮
+│• #2 creat│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
+│          │them first to keep them in the tree.                                        │          │
+│          │                                                                            │          │
+│          │Reason (optional)                                                           │          │
 │          │▏                                                                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
@@ -30,15 +30,15 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINAL HUMAN ACK · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -61,15 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #2 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINAL HUMAN ACK REOPENED · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

@@ -1,22 +1,22 @@
 @@ STOP DIALOG · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Stopped then edited
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Stopped then edited
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                                               │
 │Budget 0 of 1 used                                                                                                                        │
+│Queue run · running · Run requested                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10                          ││Goal: Create result.txt containing verified                         │
-│• Supervisor started          ╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮                              │
-│• Current task attempt recorde│The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
-│• #1 revision 2 saved         │as a git stash (git stash pop restores them).                               │                              │
-│• #1 created: Stopped then edi│The task returns to Pending; Run starts it fresh with full limits.          │                              │
+│• Supervisor started                                                ││Proof: result.txt contains verified                                 │
+│• Current task attempt recorded                                     ││                                                                    │
+│• #1 revision 2 saved                                               ││                                                                    │
+│• #1 created: Stopped then edi╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮                              │
+│                              │The worker stops and this attempt ends. Its uncommitted changes are saved   │                              │
+│                              │as a git stash (git stash pop restores them).                               │                              │
+│                              │The task returns to Pending; Run starts it fresh with full limits.          │                              │
 │                              │                                                                            │                              │
 │                              │Reason (optional)                                                           │                              │
 │                              │▏                                                                           │                              │
@@ -40,15 +40,15 @@
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN AFTER STOP PRESERVED · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                                           │
 │Inspect results in History, or add more work.                                                                                             │
+│Queue run · complete                                                                                                                      │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -81,24 +81,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Run requested
- #1 Stopped then edited
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Stopped then edited
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                              │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
-│Workflow ·╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮          │
-│Budget 0 o│The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
-╰──────────│as a git stash (git stash pop restores them).                               │──────────╯
-╭ Activity │The task returns to Pending; Run starts it fresh with full limits.          │r Details]╮
-│• Workflow│                                                                            │ified     │
-│• Supervis│Reason (optional)                                                           │          │
-│• Current │▏                                                                           │          │
-│• #1 revis│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│• #1 creat│                                                                            │          │
+│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                       │
+│Budget 0 of 1 used                                                                                │
+│Queue run · running · Run requested                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮r Details]╮
+│• Workflow│The worker stops and this attempt ends. Its uncommitted changes are saved   │ified     │
+│• Supervis│as a git stash (git stash pop restores them).                               │          │
+│• Current │The task returns to Pending; Run starts it fresh with full limits.          │          │
+│• #1 revis│                                                                            │          │
+│• #1 creat│Reason (optional)                                                           │          │
+│          │▏                                                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
@@ -112,15 +112,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN AFTER STOP PRESERVED · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

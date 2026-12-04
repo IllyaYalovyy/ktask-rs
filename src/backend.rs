@@ -113,8 +113,10 @@ pub(crate) trait Backend {
     fn settings(&self, _screen: &Screen, _scope: usize) -> Option<crate::config_browser::Settings> {
         None
     }
-    /// The About screen or the demo Config screen's text.
-    fn information(&self, screen: &Screen) -> String;
+    fn about(&self) -> String;
+    fn demo_configuration(&self, _screen: &Screen) -> String {
+        String::new()
+    }
     /// Buttons on the Config screen; their keys work only when listed.
     fn config_controls(&self) -> Vec<(&'static str, Action)>;
     /// What a running task is doing, before its Pause/Stop hint.

@@ -353,6 +353,8 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(&format!(r"[│]\s*(?P<v>{DURATION}) · waited\b"), "<t>"),
         // A dialog border can leave only the end of "Active" before the duration.
         rule(&format!(r"│(?:ve|e) (?P<v>{DURATION}) · waited\b"), "<t>"),
+        // History details can leave the end of "Active" and the duration at the pane's edge.
+        rule(&format!(r"│[^│]*│ive (?P<v>{DURATION}) *│"), "<t>"),
         // Workflow rail times occupy three columns. Keep their footprint and leave unknown,
         // reused, and skipped stages intact.
         rule(
@@ -375,8 +377,6 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
             ),
             "<t>",
         ),
-        // the header's time on the current task
-        rule(&format!(r"· (?P<v>{DURATION}) +\|"), "<t>"),
         // a duration that wrapped onto its own pane line
         rule(
             r"(?:^|[│])\s*(?:time )?(?P<v>\d+(?:\.\d+)?s|\d+m \d\ds)\s*(?:$|[│])",
@@ -457,7 +457,7 @@ static LAUNCH_STORAGE_BYTE_VALUE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {
     rule(
-        r"^(?: Session: .*Resource limit: shared storage capacity reserve reached |│  (?:reserve reached )?)\(projected (?P<v>[0-9]{6,7})(?: /| *│)",
+        r"^(?:│(?:Queue|Single) run · .*Resource limit: shared storage capacity reserve reached |│  (?:reserve reached )?)\(projected (?P<v>[0-9]{6,7})(?: /| *│)",
         "0000000",
     )
 });
@@ -731,17 +731,16 @@ fn normalise_launch_storage_bytes(lines: &mut [String]) {
     }
 }
 
-/// Fit the canonical measurement inside the same visible Session width. The
-/// Activity pane already has padding after its wrapped text to absorb the digit.
+/// Preserve the visible width when a measurement is shortened in the Workflow panel.
 fn normalise_storage_projection(line: &str) -> String {
     let replaced = replace_token(line, &PROJECTED_STORAGE_BYTES);
-    if line.starts_with(" Session:")
-        && let Some(visible) = line.trim_end().strip_suffix('…')
-        && let Some(expanded) = replaced.trim_end().strip_suffix('…')
+    if (line.starts_with("│Queue run · ") || line.starts_with("│Single run · "))
+        && let Some((visible, _)) = line.split_once('…')
+        && let Some((expanded, suffix)) = replaced.split_once('…')
         && expanded.chars().count() > visible.chars().count()
     {
         let clipped: String = expanded.chars().take(visible.chars().count()).collect();
-        return format!("{clipped}…");
+        return format!("{clipped}…{suffix}");
     }
     replaced
 }
@@ -768,7 +767,7 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         .map(|line| line.into_iter().collect())
         .collect();
     normalise_launch_storage_bytes(&mut lines);
-    let simulated = screen.contains("(mock)") || screen.contains("demo workspace");
+    let simulated = screen.starts_with(" demo workspace : ");
     let work_storage_pause =
         screen.contains("storage_max_bytes is ") || screen.contains("Limit storage_max_bytes");
     let mut replaced = Vec::new();

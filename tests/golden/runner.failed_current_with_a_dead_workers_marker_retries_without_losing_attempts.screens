@@ -1,50 +1,50 @@
 @@ READINESS FAILED WORKER · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed ╭ Execution readiness ───────────────────────────────────────────────────────╮
- Session: Run one · s│Can run · 0 blocker(s)                                                      │t: EOF while parsing…
- #1 Failed with stale│                                                                            │
- Failed · r Retry kee│OK · Execution state                                                        │
-╭ Workflow ──────────│OK · Project checks                                                         │─[g Path]─[o Report]╮
-│Repair · Next: Owner│OK · Approval                                                               │                    │
-│✓ Setup <t> → – Base│OK · Task                                                                   │mit → – Push        │
-│command conflict: In│OK · execution model                                                        │                    │
-│↶ Repair → Repair · │OK · review model                                                           │1 column 0          │
-│Budget 0 of 3 used  │OK · validation model                                                       │                    │
-╰────────────────────│OK · remediation model                                                      │────────────────────╯
-┏ ■ EXECUTION STOPPED│OK · Writable workers (execution and repair) · Agent network Off · Codex    │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: command conf│OK · Codex CLI                                                              │                    ┃
-┃Not resolved automat│OK · Read-only sandbox                                                      │would fail the same ┃
-┃way.                │OK · Commit identity: Project Author <project@example.com>                  │                    ┃
-┃Next: Fix the cause │OK · Supervisor ownership                                                   │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · Worker ownership                                                       │━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────│OK · Workspace baseline                                                     │─────[Enter Details]╮
-│• command conflict: │                                                                            │ified               │
-│  parsing a value at│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
-│• Workflow · Fix · r│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
-│  Why: command confl│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
-│• Workflow · Remedia│retry would fail the same way.                                              │                    │
-│  Why: command confl│                                                                            │                    │
-│• Current task attem│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│• command conflict: │no attempt.                                                                 │                    │
-│  parsing a value at│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+ project : ✗ #1 Failed with stale worker
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮─[g Path]─[o Report]╮
+│Repair · Next: Owner│Can run · 0 blocker(s)                                                      │                    │
+│✓ Setup <t> → – Base│                                                                            │mit → – Push        │
+│command conflict: In│OK · Execution state                                                        │                    │
+│Failed · r Retry kee│OK · Project checks                                                         │                    │
+│↶ Repair → Repair · │OK · Approval                                                               │1 column 0          │
+│Budget 0 of 3 used  │OK · Task                                                                   │                    │
+│Single run · stopped│OK · execution model                                                        │ while parsing a va…│
+╰────────────────────│OK · review model                                                           │────────────────────╯
+┏ ■ EXECUTION STOPPED│OK · validation model                                                       │━━━━━━━━━━━━━━━━━━━━┓
+┃Reason: command conf│OK · remediation model                                                      │                    ┃
+┃Not resolved automat│OK · Writable workers (execution and repair) · Agent network Off · Codex    │would fail the same ┃
+┃way.                │OK · Codex CLI                                                              │                    ┃
+┃Next: Fix the cause │OK · Read-only sandbox                                                      │                    ┃
+┗━━━━━━━━━━━━━━━━━━━━│OK · Commit identity: Project Author <project@example.com>                  │━━━━━━━━━━━━━━━━━━━━┛
+╭ Activity · #1 ─────│OK · Supervisor ownership                                                   │─────[Enter Details]╮
+│• command conflict: │OK · Worker ownership                                                       │ified               │
+│  parsing a value at│OK · Workspace baseline                                                     │                    │
 │• Workflow · Fix · r│                                                                            │                    │
-│  Why: command confl│[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
+│  Why: command confl│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
+│• Workflow · Remedia│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
+│  Why: command confl│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
+│• Current task attem│retry would fail the same way.                                              │                    │
+│• command conflict: │                                                                            │                    │
+│  parsing a value at│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│• Workflow · Fix · r│no attempt.                                                                 │                    │
+│  Why: command confl│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │• Workflow · Remedia│                                                                            │                    │
+│  Why: command confl│[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
+│• Current task attem│                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [r Retry] [Enter D╰────────────────────────────────────────────────────────────────────────────╯[c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

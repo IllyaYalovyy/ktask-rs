@@ -1,15 +1,12 @@
 @@ CURRENT EXPLICIT CONTROLS · 70x22 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                    │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Failed: final row omitted                                           │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
 │Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -17,22 +14,22 @@
 │• Check failed · #1              ││Goal: Include every task on the …│
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                    │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
 │Failed: final row omitted                                           │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
 │Simulation · step <n>/6                                             │
 │Budget 1 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -40,12 +37,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Check failed · #1              ││Goal: Include every task on the …│
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [a Add] [Copy] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Recover a failed check                                           │
 │Failed · AI                                                         │
@@ -68,11 +68,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EVENTS BUTTON · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Project events ────────────────────────────────────────────────────╮
 │Check failed · #1                                                   │
 │Execution stopped                                                   │
@@ -85,22 +85,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Stopped for a decision         ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Sent 5 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EXPLICIT CONTROLS · 120x30 · keyboard
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -108,6 +105,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Check failed · #1                                       ││Goal: Include every task on the final queue page.         │
 │• Execution stopped                                       ││Proof: All 240 tasks are reachable.                       │
 │• Stopped for a decision                                  ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -122,16 +122,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Simulation · step <n>/6                                                                                               │
 │Budget 1 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -148,28 +145,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [Copy] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #1 · Failed │#1 Recover a failed check                                                   │
- Queue · Next #2: App│Failed · AI                                                                 │
- #1 Recover a failed │                                                                            │
- Failed · r Retry kee│Goal: Include every task on the final queue page.                           │
-╭ Workflow ──────────│Acceptance check: All 240 tasks are reachable.                              │────[g Path]─[o Log]╮
-│Verify · Next: Owner│Total cost: <cost> (simulated)                                              │                    │
-│○ Setup → – Baseline│Answer: None                                                                │                    │
-│Failed: final row om│                                                                            │                    │
-│Simulation · step 6/│Attempt 1 / 1                                                               │                    │
-│Budget 1 of 3 used  │Failed: final row omitted                                                   │                    │
-╰────────────────────│PASS  queue fixture 01                                                      │────────────────────╯
-╭ Activity ──────────│PASS  queue fixture 02                                                      │─────[Enter Details]╮
-│• Check failed · #1 │PASS  queue fixture 03                                                      │queue page.         │
-│• Execution stopped │PASS  queue fixture 04                                                      │                    │
-│• Stopped for a deci│PASS  queue fixture 05                                                      │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│#1 Recover a failed check                                                   │────[g Path]─[o Log]╮
+│Verify · Next: Owner│Failed · AI                                                                 │                    │
+│○ Setup → – Baseline│                                                                            │                    │
+│Failed: final row om│Goal: Include every task on the final queue page.                           │                    │
+│Failed · r Retry kee│Acceptance check: All 240 tasks are reachable.                              │                    │
+│Simulation · step 6/│Total cost: <cost> (simulated)                                              │                    │
+│Budget 1 of 3 used  │Answer: None                                                                │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│Attempt 1 / 1                                                               │─────[Enter Details]╮
+│• Check failed · #1 │Failed: final row omitted                                                   │queue page.         │
+│• Execution stopped │PASS  queue fixture 01                                                      │                    │
+│• Stopped for a deci│PASS  queue fixture 02                                                      │                    │
+│                    │PASS  queue fixture 03                                                      │                    │
+│                    │PASS  queue fixture 04                                                      │                    │
+│                    │PASS  queue fixture 05                                                      │                    │
 │                    │PASS  queue fixture 06                                                      │                    │
 │                    │PASS  queue fixture 07                                                      │                    │
 │                    │PASS  queue fixture 08                                                      │                    │
@@ -184,23 +184,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Sent 5 characters via╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EVENTS BUTTON · 120x30 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Project events ────────────────────────────────────────────────────────────╮                    │
-│Simulation · step 6/│Check failed · #1                                                           │                    │
-│Budget 1 of 3 used  │Execution stopped                                                           │                    │
-╰────────────────────│Stopped for a decision                                                      │────────────────────╯
-╭ Activity ──────────│                                                                            │─────[Enter Details]╮
-│• Check failed · #1 │                                                                            │queue page.         │
-│• Execution stopped │                                                                            │                    │
-│• Stopped for a deci│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Project events ────────────────────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Check failed · #1                                                           │─────[Enter Details]╮
+│• Check failed · #1 │Execution stopped                                                           │queue page.         │
+│• Execution stopped │Stopped for a decision                                                      │                    │
+│• Stopped for a deci│                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │

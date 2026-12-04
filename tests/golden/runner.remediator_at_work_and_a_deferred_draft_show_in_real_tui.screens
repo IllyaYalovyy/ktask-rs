@@ -1,16 +1,14 @@
 @@ REMEDIATOR AT WORK · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Remediate · repair round 10/10 · Run requested
- #1 Remediated task
- Round 10/10 · ktask is remediating · Check build failed (exit 7) · Checks still fail af… · l Events
+ project : ▶ #1 Remediated task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Remediator · Attempt 1                                                             │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ▶ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
+│Round 10/10 · ktask is remediating · Check build failed (exit 7) · Checks still fail a… · l Events│
 │↶ Verify → Repair · Check build failed (exit 7) · Checks still fail after 10 repair rounds        │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Workflow · Remediate · repair round 10/10     ││Goal: Create result.txt containing verified     │
@@ -25,23 +23,23 @@
 │  Why: Check build failed (exit 7) · check…     ││                                                │
 │• Workflow · Check · repair round 8/10          ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
+│• Workflow · Fix · repair round 8/10            ││                                                │
+│  Why: Check build failed (exit 7) · check…     ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WORKER APPLYING REMEDIATION PLAN · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Fix · repair round 7/10 · Run requested
- #1 Remediated task
- Round 7/10 · ktask is fixing · Check build failed (exit 7) · Checks still fail after 10… · l Events
+ project : ▶ #1 Remediated task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ▶ Repair×12 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
+│Round 7/10 · ktask is fixing · Check build failed (exit 7) · Checks still fail after 1… · l Events│
 │↶ Repair → Repair · Check build failed (exit 7) · Checks still fail after 10 repair rounds        │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Workflow · Fix · repair round 7/10            ││Goal: Create result.txt containing verified     │
@@ -56,15 +54,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Why: Check build failed (exit 7) · check…     ││                                                │
 │• Workflow · Fix · repair round 9/10            ││                                                │
 │  Why: Check build failed (exit 7) · check…     ││                                                │
+│• Workflow · Check · repair round 8/10          ││                                                │
+│  Why: Check build failed (exit 7) · check…     ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEFERRED DRAFT IN QUEUE · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #2 · Needs approval   |   Queue 1 · History 1
- Session: Queue · waiting · Stopped: task #2 needs approval
+ project : ! #2 [finding #1] Legacy export ignores the boundary case
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -87,6 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││Follow-up from task #1,     │
 │                                                                    ││attempt #1                  │
+│                                                                    ││                            │
+│                                                                    ││Models:                     │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution

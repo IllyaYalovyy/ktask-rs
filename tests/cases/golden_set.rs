@@ -375,10 +375,6 @@ impl Run {
         screen.push_str(&pane(format!("Project: {}", self.sandbox)));
         screen.push_str(&pane(format!("Project: {}", &self.sandbox[..6])));
         screen.push_str(&pane(format!("Active {} · waited 2s", self.elapsed)));
-        screen.push_str(&pane(format!(
-            "Current #1 · Running · {}   |",
-            self.elapsed
-        )));
         screen.push_str(&pane(format!("took {} · time limit 30m 00s", self.elapsed)));
         screen.push_str(&pane(format!("Started {} · retry after 1s", self.date)));
         screen.push_str(&pane(format!("tree {} · {}", self.hash, self.epoch)));
@@ -436,7 +432,6 @@ fn two_runs_of_one_screen_normalise_to_the_same_bytes() {
         "Project: run-000000",
         "Project: run-00 ",
         "Active <t> · waited <t>",
-        "Running · <t> |",
         "took <t> · time limit 30m 00s",
         "Started <date> · retry after 1s",
         "tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · <epoch>",
@@ -519,7 +514,7 @@ fn only_the_demo_timer_progress_is_read_as_progress() {
         checkout: "/nowhere/to/be/seen",
         version: "9.9.9",
     };
-    let demo = |lines: &str| format!(" demo workspace   DEMO · MOCK DATA\n{lines}");
+    let demo = |lines: &str| format!(" demo workspace : ▶ #1 Test\n{lines}");
     let running = demo("│Simulation · step 1/6     │\n");
     assert_eq!(
         normalise::normalise(&running, &none),
@@ -559,6 +554,12 @@ fn a_duration_wrapped_by_its_width_reads_like_a_short_one() {
         normalise::normalise(long, &none),
         normalise::normalise(short, &none)
     );
+    // The History pane behind task details can show only the end of "Active".
+    let partial = |duration: &str| format!("│Esc close 42│ive {duration:<7}│\n");
+    let expected = partial("<t>");
+    assert_eq!(normalise::normalise(&partial("6s"), &none), expected);
+    assert_eq!(normalise::normalise(&partial("12s"), &none), expected);
+
     // "Active" ends its line and the duration begins the next, whatever its length.
     let wrapped = |active: &str| {
         normalise::normalise(
@@ -752,7 +753,7 @@ fn storage_projection_keeps_the_configured_limit_and_visible_width() {
     };
     let frame = |bytes, trailing_space, padding| {
         format!(
-            " Session: Queue · paused · Paused: Resource limit: shared storage capacity reserve reached (projected {bytes} / 1048576{trailing_space}…\n\
+            "│Queue run · paused · Paused: Resource limit: shared storage capacity reserve reached (projected {bytes} / 1048576{trailing_space}…│\n\
              │  reserve reached (projected {bytes} /…{padding}││Next pane│\n\
              │Check output: projected 872448 / 1048576 bytes│\n"
         )

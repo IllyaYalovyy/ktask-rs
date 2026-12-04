@@ -1,20 +1,20 @@
 @@ READINESS MULTIPLE BLOCKERS · 120x38 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Blocked setup
- Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮
-╭ Workflow ──────────│Run blocked · 3 blocker(s)                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
-│‖ Setup → – Baseline│OK · Execution state                                                        │                    │
-│Run blocked · Missin│BLOCK · Project checks: No enabled check → c Checks                         │                    │
-│Run blocked (3) · u │OK · Approval                                                               │                    │
-│Budget 0 of 3 used  │OK · Task                                                                   │                    │
-╰────────────────────│OK · execution model                                                        │────────────────────╯
-╭ Activity · #1 ─────│OK · review model                                                           │─────[Enter Details]╮
-│• #1 revision 2 save│BLOCK · validation model: No model selected → m Models                      │ified               │
-│• #1 created: Blocke│OK · remediation model                                                      │                    │
+ project : ○ #1 Blocked setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Run blocked (3) · u │Run blocked · 3 blocker(s)                                                  │                    │
+│Budget 0 of 3 used  │                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity · #1 ─────│BLOCK · Project checks: No enabled check → c Checks                         │─────[Enter Details]╮
+│• #1 revision 2 save│OK · Approval                                                               │ified               │
+│• #1 created: Blocke│OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
+│                    │BLOCK · validation model: No model selected → m Models                      │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
@@ -38,12 +38,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS CHECK ACTION · 120x38 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Blocked setup
- Run blocked · Missing check and role models · u Readiness
+ project : ○ #1 Blocked setup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
@@ -51,9 +47,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked (3) · u Readiness                                                                                         │
 │Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────╭ Project checks ────────────────────────────────────────────────────────────╮─────[Enter Details]╮
-│• #1 revision 2 save│Select a check, then Apply to edit or enable/disable.                       │ified               │
-│• #1 created: Blocke│build [disabled]: test -f result.txt                                        │                    │
+╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #1 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
+│• #1 created: Blocked setup                               ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
+│                    │Select a check, then Apply to edit or enable/disable.                       │                    │
+│                    │build [disabled]: test -f result.txt                                        │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Check to open                                                               │                    │

@@ -1,9 +1,9 @@
 @@ MINIMUM DIALOG Stop #1 Recover a failed check · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Stop #1 Recover a failed check ────────────────────────────────────╮
 │The worker stops and this attempt ends. Its uncommitted changes are │
 │saved as a git stash (git stash pop restores them).                 │
@@ -16,17 +16,17 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Stopped for a decision         ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Mark done #1 Recover a failed check · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner · Attempt 1                                    │
+│○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Mark done #1 Recover a failed check ───────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
 │A live attempt stops first and its uncommitted changes are stashed; │
@@ -39,14 +39,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Stopped for a decision         ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Edit task · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
@@ -68,8 +68,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Add task · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Add task ──────────────────────────────────────────────────────────╮
 │Title, goal, and acceptance criteria are required.                  │
 │Title                                                               │
@@ -91,9 +91,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Project statistics · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 ╭ Project statistics · simulated ────────────────────────────────────╮
 │Tasks: 240                                                          │
 │Queue: 120                                                          │
@@ -114,10 +114,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Keyboard help · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
-│0 Projects  1 Current  2 Queue  3 History  4 Config  5 About        │
+│1 Current  2 Queue  3 History  9 Config  0 Projects                 │
 │Tab / Shift-Tab: next / previous screen                             │
+│Config: h About                                                     │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
 │F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
@@ -129,7 +130,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Pending)                                                            │
 │Current: D mark done, x cancel pending, R supersede pending         │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
-│Current: w answer, o report / raw log, u readiness, B stop after    │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Task details / attempts · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Recover a failed check                                           │
 │Failed · AI                                                         │
@@ -160,11 +160,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Cancel #2 Approve the queue interaction · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Cancel #2 Approve the queue interaction ───────────────────────────╮
 │The task moves to History as cancelled. Copy to queue brings it     │
 │back as a new task.                                                 │
@@ -177,17 +177,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Supersede #2 Approve the queue interaction · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Supersede #2 Approve the queue interaction ────────────────────────╮
 │Name the tasks that replace this one. It moves to History as        │
 │superseded.                                                         │
@@ -200,17 +200,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Mark done #2 Approve the queue interaction · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Mark done #2 Approve the queue interaction ────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
 │A live attempt stops first and its uncommitted changes are stashed; │
@@ -223,17 +223,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Break down task · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Break down task · capable model (mock) ────────────────────────────╮
 │Replace #2 in place with the edited subtasks below.                 │
 │Original and attempts move to History. Cancel changes nothing.      │
@@ -246,16 +246,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Move pending task · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Move pending task · execution order ───────────────────────────────╮
 │Moving #2 Approve the queue interaction · position 2 / 120          │
 │After:  #1 Recover a failed check                                   │
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Insert task · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #120 / before end                                   │
 │Title, goal, and acceptance criteria are required.                  │
@@ -298,11 +298,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Import · in-memory · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Import · in-memory demo files ─────────────────────────────────────╮
 │Available: /demo/import.tsv (valid), /demo/invalid.tsv              │
 │Only simulated files are read; no disk access.                      │
@@ -315,17 +315,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Export · in-memory · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮
 ╭ Export · in-memory demo files ─────────────────────────────────────╮
 │Writes to the session's virtual file shelf, NOT disk.               │
 │Use the destination in Import to read it back.                      │
@@ -338,17 +338,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #11  Pending  Workspace cleanup · case 11                         │
+│  #13  Pending  Queue pagination · case 13                          │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Copy to queue · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 120 shown / 120 total · read-only
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 120 · Attempts Time Usage ───────────────────────────╮
 ╭ Copy to queue #121 Queue pagination · case 121 ────────────────────╮
 │Adds a new pending task with the same definition. The original      │
 │stays in History unchanged.                                         │
@@ -361,13 +361,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  #131 Done     Workspace cleanup · case 131              1 <t> $0.03│
+│  #133 Done     Queue pagination · case 133               1 <t> $0.03│
 ╰────────────────────────────────────────────────────────────────────╯
 #121 [Enter Details] [C Copy to queue] [V Reviews] [S Stats] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM RESET · 70x22 · mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Reset mock workspace? ─────────────────────────────────────────────╮
 │Apply resets all session tasks to the chosen demo dataset.          │
 │No production data is touched. Cancel keeps the workspace.          │

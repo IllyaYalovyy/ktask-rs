@@ -1,10 +1,6 @@
 @@ dependency crash restored · 100x28 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Needs dependency   |   Queue 2 · History 0
-
- #1 Recover committed prerequisite request
- Make fixture-rg executable on PATH · r Recheck · u Readiness
+ project : ! #1 Recover committed prerequisite request
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
 │✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
@@ -12,6 +8,7 @@
 │Make fixture-rg executable on PATH · r Recheck · u Readiness                                      │
 │↶ Repair → Repair · Check build failed (exit 127) · The starting checks fail before any work began│
 │Budget 0 of 3 used                                                                                │
+│Single run · waiting · executable fixture-rg: fixture tool: command not found                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
@@ -23,6 +20,9 @@
 │• Workflow · Fix · repair round 0/10            ││                                                │
 │  Why: Check build failed (exit 127) · The…     ││                                                │
 │• Workflow · Remediate · repair round 0/10      ││                                                │
+│  Why: Check build failed (exit 127) · The…     ││                                                │
+│• Workflow · Starting checks · repair round 0/10││                                                │
+│• Current task attempt recorded                 ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Recheck] [Enter Details] [o Report] [g Path] [X Decline] [s Stop] [D Mark done] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them

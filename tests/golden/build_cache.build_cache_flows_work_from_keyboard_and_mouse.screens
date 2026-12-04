@@ -1,13 +1,13 @@
 @@ No current task · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                  │
 │Set up this project first: u Readiness lists what is missing.                                     │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -32,11 +32,9 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -57,6 +55,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -65,31 +65,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: Off                                                            │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│▏                                                                           │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│10000                                                                       │          │
-│  Validati│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: Off                                                            │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│▏                                                                           │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│10000                                                                       │          │
+│  Operator│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: Off                                                                                │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -98,31 +98,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
-│  Check be│Project project                                                             │          │
-│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Storage:│ect                                                                         │          │
-│  Project │Run before fresh tasks from this folder                                     │          │
-│  Project │Timeout: 10000 ms                                                           │          │
-│  Default │                                                                            │          │
-│  Planning│make cache-maintenance                                                      │          │
-│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│  Review m│                                                                            │          │
-│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ Enable build cache maintenance? ───────────────────────────────────────────╮          │
+│  Storage:│Project project                                                             │          │
+│  Project │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Default │Run before fresh tasks from this folder                                     │          │
+│  Planning│Timeout: 10000 ms                                                           │          │
+│  Executio│                                                                            │          │
+│  Review m│make cache-maintenance                                                      │          │
+│  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Operator│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
 │  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -131,11 +131,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -156,6 +154,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -164,31 +164,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: On                                                             │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│make cache-maintenance▏                                                     │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│10000                                                                       │          │
-│  Validati│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│make cache-maintenance▏                                                     │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│10000                                                                       │          │
+│  Operator│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: make cache-maintenance                                                             │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -197,31 +197,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enter a positive timeout in milliseconds · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: On                                                             │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│make cache-maintenance                                                      │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│0▏                                                                          │          │
-│  Validati│Enter a positive timeout in milliseconds                                    │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│make cache-maintenance                                                      │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│0▏                                                                          │          │
+│  Operator│Enter a positive timeout in milliseconds                                    │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: make cache-maintenance                                                             │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -230,31 +230,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Change build cache timeout? · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
 │  Agent network: On                                                                               │
-│  Check be╭ Change build cache timeout? ───────────────────────────────────────────────╮          │
-│  Delivery│Project project                                                             │          │
-│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Project │ect                                                                         │          │
-│  Project │Timeout: 10000 ms → 30000 ms                                                │          │
-│  Default │                                                                            │          │
-│  Planning│                                                                            │          │
-│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
+│  Check before task: On                                                                           │
+│  Delivery: Direct push via origin/master                                                         │
+│  Storage:╭ Change build cache timeout? ───────────────────────────────────────────────╮          │
+│  Project │Project project                                                             │          │
+│  Project │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Default │ect                                                                         │          │
+│  Planning│Timeout: 10000 ms → 30000 ms                                                │          │
+│  Executio│                                                                            │          │
 │  Review m│                                                                            │          │
-│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Operator│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -263,11 +263,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache timeout saved · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -288,6 +286,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -296,31 +296,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved build cache timeout · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: On                                                             │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│make cache-maintenance▏                                                     │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│30000                                                                       │          │
-│  Validati│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│make cache-maintenance▏                                                     │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│30000                                                                       │          │
+│  Operator│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: make cache-maintenance                                                             │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -329,31 +329,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
-│  Check be│Project project                                                             │          │
-│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Storage:│ect                                                                         │          │
-│  Project │Stop running this command                                                   │          │
-│  Project │Saved timeout: 30000 ms                                                     │          │
-│  Default │                                                                            │          │
-│  Planning│make cache-maintenance                                                      │          │
-│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│  Review m│                                                                            │          │
-│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Storage:│Project project                                                             │          │
+│  Project │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Default │Stop running this command                                                   │          │
+│  Planning│Saved timeout: 30000 ms                                                     │          │
+│  Executio│                                                                            │          │
+│  Review m│make cache-maintenance                                                      │          │
+│  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Operator│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -362,11 +362,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -387,6 +385,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -395,31 +395,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: On                                                             │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│make cache-maintenance▏                                                     │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│30000                                                                       │          │
-│  Validati│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: On                                                             │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│make cache-maintenance▏                                                     │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│30000                                                                       │          │
+│  Operator│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: make cache-maintenance                                                             │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -428,31 +428,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent ne╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
-│  Check be│Project project                                                             │          │
-│  Delivery│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Storage:│ect                                                                         │          │
-│  Project │Stop running this command                                                   │          │
-│  Project │Saved timeout: 30000 ms                                                     │          │
-│  Default │                                                                            │          │
-│  Planning│make cache-maintenance                                                      │          │
-│  Executio│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
-│  Review m│                                                                            │          │
-│  Validati│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Agent network: On                                                                               │
+│  Check before task: On                                                                           │
+│  Delivery╭ Disable build cache maintenance? ──────────────────────────────────────────╮          │
+│  Storage:│Project project                                                             │          │
+│  Project │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Default │Stop running this command                                                   │          │
+│  Planning│Saved timeout: 30000 ms                                                     │          │
+│  Executio│                                                                            │          │
+│  Review m│make cache-maintenance                                                      │          │
+│  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Operator╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Operator│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
 │  Build cache: make cache-maintenance                                                             │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -461,11 +461,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
@@ -486,6 +484,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
 │  Build cache: Off                                                                                │
+│  Report and fix limits: Report 15 min · fix 30 min                                               │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -494,31 +494,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 100x32 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
-│  Planner ╭ Build cache ───────────────────────────────────────────────────────────────╮          │
-│  Agent ne│Project project                                                             │          │
-│  Check be│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
-│  Delivery│ect                                                                         │          │
-│  Storage:│Maintenance: Off                                                            │          │
-│  Project │The command runs from this folder before fresh tasks. The project owns its  │          │
-│  Project │cache and coordinates with other builds.                                    │          │
-│  Default │Project command (blank turns it off)                                        │          │
-│  Planning│▏                                                                           │          │
-│  Executio│Timeout (ms)                                                                │          │
-│  Review m│30000                                                                       │          │
-│  Validati│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Remediat│                                                                            │          │
-│  Operator│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Planner approval: Automatic                                                                     │
+│  Agent network: On                                                                               │
+│  Check be╭ Build cache ───────────────────────────────────────────────────────────────╮          │
+│  Delivery│Project project                                                             │          │
+│  Storage:│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│          │
+│  Project │ect                                                                         │          │
+│  Project │Maintenance: Off                                                            │          │
+│  Default │The command runs from this folder before fresh tasks. The project owns its  │          │
+│  Planning│cache and coordinates with other builds.                                    │          │
+│  Executio│Project command (blank turns it off)                                        │          │
+│  Review m│▏                                                                           │          │
+│  Validati│Timeout (ms)                                                                │          │
+│  Remediat│30000                                                                       │          │
+│  Operator│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Build cache: Off                                                                                │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
+│  Report a╰────────────────────────────────────────────────────────────────────────────╯          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -527,15 +527,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No current task · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                                                          │
 │Set up this project first: u Readiness lists what is missing.                                                                             │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -573,11 +573,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -607,6 +605,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -619,11 +619,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -633,26 +631,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: Off                                                            │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│▏                                                                           │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: Off            │10000                                                                       │                              │
-│  Report and fix limits: Repor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: Off                                                            │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: Off            │▏                                                                           │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│10000                                                                       │                              │
+│  scratch_entries: 200000 entr│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -665,11 +665,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enable build cache maintenance? · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -681,24 +679,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
 │  Default review lenses: None                                                                                                             │
-│  Planning model: claude/opus ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
-│  Execution model: claude/sonn│Project project                                                             │                              │
-│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Validation model: claude/son│ect                                                                         │                              │
-│  Remediation model: claude/fa│Run before fresh tasks from this folder                                     │                              │
-│  Operator model: claude/fable│Timeout: 10000 ms                                                           │                              │
-│  Work categories: 0 project o│                                                                            │                              │
-│  Review lens overrides: 0 pro│make cache-maintenance                                                      │                              │
-│  Build cache: Off            │Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 by│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
+│  Validation model: claude/son│Project project                                                             │                              │
+│  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Operator model: claude/fable│ect                                                                         │                              │
+│  Work categories: 0 project o│Run before fresh tasks from this folder                                     │                              │
+│  Review lens overrides: 0 pro│Timeout: 10000 ms                                                           │                              │
+│  Build cache: Off            │                                                                            │                              │
+│  Report and fix limits: Repor│make cache-maintenance                                                      │                              │
+│  scratch_bytes: 4294967296 by│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  scratch_entries: 200000 entr│                                                                            │                              │
-│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  artifact_file_bytes: 1342177│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -711,11 +711,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance enabled · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -745,6 +743,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -757,11 +757,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -771,26 +769,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: On                                                             │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│make cache-maintenance▏                                                     │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: make cache-main│10000                                                                       │                              │
-│  Report and fix limits: Repor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: On                                                             │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│10000                                                                       │                              │
+│  scratch_entries: 200000 entr│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -803,11 +803,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Enter a positive timeout in milliseconds · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -817,26 +815,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: On                                                             │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│make cache-maintenance                                                      │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: make cache-main│0▏                                                                          │                              │
-│  Report and fix limits: Repor│Enter a positive timeout in milliseconds                                    │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: On                                                             │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance                                                      │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│0▏                                                                          │                              │
+│  scratch_entries: 200000 entr│Enter a positive timeout in milliseconds                                    │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -849,11 +849,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Change build cache timeout? · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -865,24 +863,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
 │  Default review lenses: None                                                                                                             │
-│  Planning model: claude/opus ╭ Change build cache timeout? ───────────────────────────────────────────────╮                              │
-│  Execution model: claude/sonn│Project project                                                             │                              │
-│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Validation model: claude/son│ect                                                                         │                              │
-│  Remediation model: claude/fa│Timeout: 10000 ms → 30000 ms                                                │                              │
-│  Operator model: claude/fable│                                                                            │                              │
-│  Work categories: 0 project o│                                                                            │                              │
-│  Review lens overrides: 0 pro│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / ╭ Change build cache timeout? ───────────────────────────────────────────────╮                              │
+│  Validation model: claude/son│Project project                                                             │                              │
+│  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Operator model: claude/fable│ect                                                                         │                              │
+│  Work categories: 0 project o│Timeout: 10000 ms → 30000 ms                                                │                              │
+│  Review lens overrides: 0 pro│                                                                            │                              │
 │  Build cache: make cache-main│                                                                            │                              │
-│  Report and fix limits: Repor│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  Report and fix limits: Repor│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                                                         │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
+│  scratch_entries: 200000 entr│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_file_bytes: 1342177│                                                                            │                              │
+│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  artifact_attempt_files: 4096 files [built-in]                                                                                           │
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -895,11 +895,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance enabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache timeout saved · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -929,6 +927,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -941,11 +941,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved build cache timeout · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -955,26 +953,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: On                                                             │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│make cache-maintenance▏                                                     │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: make cache-main│30000                                                                       │                              │
-│  Report and fix limits: Repor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: On                                                             │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│30000                                                                       │                              │
+│  scratch_entries: 200000 entr│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -987,11 +987,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1003,24 +1001,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
 │  Default review lenses: None                                                                                                             │
-│  Planning model: claude/opus ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│  Execution model: claude/sonn│Project project                                                             │                              │
-│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Validation model: claude/son│ect                                                                         │                              │
-│  Remediation model: claude/fa│Stop running this command                                                   │                              │
-│  Operator model: claude/fable│Saved timeout: 30000 ms                                                     │                              │
-│  Work categories: 0 project o│                                                                            │                              │
-│  Review lens overrides: 0 pro│make cache-maintenance                                                      │                              │
-│  Build cache: make cache-main│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 by│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│  Validation model: claude/son│Project project                                                             │                              │
+│  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Operator model: claude/fable│ect                                                                         │                              │
+│  Work categories: 0 project o│Stop running this command                                                   │                              │
+│  Review lens overrides: 0 pro│Saved timeout: 30000 ms                                                     │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  Report and fix limits: Repor│make cache-maintenance                                                      │                              │
+│  scratch_bytes: 4294967296 by│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  scratch_entries: 200000 entr│                                                                            │                              │
-│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  artifact_file_bytes: 1342177│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1033,11 +1033,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable cancelled · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1071,6 +1069,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │Mouse                                                                                                                                     │
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
@@ -1079,11 +1079,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: On #2 · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1093,26 +1091,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: On                                                             │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│make cache-maintenance▏                                                     │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: make cache-main│30000                                                                       │                              │
-│  Report and fix limits: Repor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: On                                                             │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│30000                                                                       │                              │
+│  scratch_entries: 200000 entr│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1125,11 +1125,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Disable build cache maintenance? #2 · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1141,24 +1139,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                                                          │
 │  Project profile: None                                                                                                                   │
 │  Default review lenses: None                                                                                                             │
-│  Planning model: claude/opus ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
-│  Execution model: claude/sonn│Project project                                                             │                              │
-│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Validation model: claude/son│ect                                                                         │                              │
-│  Remediation model: claude/fa│Stop running this command                                                   │                              │
-│  Operator model: claude/fable│Saved timeout: 30000 ms                                                     │                              │
-│  Work categories: 0 project o│                                                                            │                              │
-│  Review lens overrides: 0 pro│make cache-maintenance                                                      │                              │
-│  Build cache: make cache-main│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  Report and fix limits: Repor│                                                                            │                              │
-│  scratch_bytes: 4294967296 by│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  Planning model: claude/opus / high [user defaults]                                                                                      │
+│  Execution model: claude/sonnet / high [user defaults]                                                                                   │
+│  Review model: claude/opus / ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
+│  Validation model: claude/son│Project project                                                             │                              │
+│  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Operator model: claude/fable│ect                                                                         │                              │
+│  Work categories: 0 project o│Stop running this command                                                   │                              │
+│  Review lens overrides: 0 pro│Saved timeout: 30000 ms                                                     │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  Report and fix limits: Repor│make cache-maintenance                                                      │                              │
+│  scratch_bytes: 4294967296 by│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
 │  scratch_entries: 200000 entr│                                                                            │                              │
-│  artifact_file_bytes: 1342177╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                                     │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
+│  artifact_file_bytes: 1342177│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1171,11 +1171,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache timeout saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Build cache maintenance disabled · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1209,6 +1207,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │Mouse                                                                                                                                     │
 │Enabled                                                                                                                                   │
 │                                                                                                                                          │
@@ -1217,11 +1217,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Build cache maintenance disabled
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Maintenance: Off #2 · 140x45 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                                                          │
@@ -1231,26 +1229,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct push via origin/master                                                                                                 │
 │  Storage: task output · 30 days retention                                                                                                │
 │  Project checks: 0 enabled of 0                                                                                                          │
-│  Project profile: None       ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
-│  Default review lenses: None │Project project                                                             │                              │
-│  Planning model: claude/opus │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Execution model: claude/sonn│ect                                                                         │                              │
-│  Review model: claude/opus / │Maintenance: Off                                                            │                              │
-│  Validation model: claude/son│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Remediation model: claude/fa│cache and coordinates with other builds.                                    │                              │
-│  Operator model: claude/fable│Project command (blank turns it off)                                        │                              │
-│  Work categories: 0 project o│▏                                                                           │                              │
-│  Review lens overrides: 0 pro│Timeout (ms)                                                                │                              │
-│  Build cache: Off            │30000                                                                       │                              │
-│  Report and fix limits: Repor│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  Project profile: None                                                                                                                   │
+│  Default review lenses: None                                                                                                             │
+│  Planning model: claude/opus ╭ Build cache ───────────────────────────────────────────────────────────────╮                              │
+│  Execution model: claude/sonn│Project project                                                             │                              │
+│  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
+│  Validation model: claude/son│ect                                                                         │                              │
+│  Remediation model: claude/fa│Maintenance: Off                                                            │                              │
+│  Operator model: claude/fable│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: Off            │▏                                                                           │                              │
+│  Report and fix limits: Repor│Timeout (ms)                                                                │                              │
+│  scratch_bytes: 4294967296 by│30000                                                                       │                              │
+│  scratch_entries: 200000 entr│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  artifact_attempt_files: 4096 files [built-in]                                                                                           │
-│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
+│  artifact_attempt_bytes: 1073│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│                                                                                                                                          │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

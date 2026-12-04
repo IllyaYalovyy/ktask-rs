@@ -1,13 +1,13 @@
 @@ Set up this project first · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -44,14 +44,14 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue · 0 shown · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 0 shown / 0 total · execution order
 [f Filter: All] [/ Search: type to find]
 ╭ Queue · 0 / 0 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
 │No tasks here.                                                             ││Nothing selected.              │
+│                                                                           ││                               │
+│                                                                           ││                               │
 │                                                                           ││                               │
 │                                                                           ││                               │
 │                                                                           ││                               │
@@ -89,15 +89,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Set up this project first #2 · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -134,15 +134,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCK · Project check · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -179,15 +179,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -224,15 +224,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Command suggested from Makefile · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │               ╭ Edit project check ────────────────────────────────────────────────────────╮               │
 │               │Leave the timeout blank to use the selected class default.                  │               │
@@ -269,15 +269,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -314,15 +314,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCK · execution model · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -359,15 +359,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 110x44 · keyboard+mouse
- project
- 0 Projects   1 ╭ Project model defaults ────────────────────────────────────────────────────╮
- No current task│Effective models for tasks defined now, and where each comes from (user     │
- Queue · no queu│defaults, then the selected profile, then these overrides):                 │
- Current Task   │planning: unconfigured [unset]                                              │
-                │execution: unconfigured [unset]                                             │
-╭ Ready ────────│review: unconfigured [unset]                                                │───────────────╮
-│No current task│validation: unconfigured [unset]                                            │               │
-│Set up this pro│remediation: unconfigured [unset]                                           │               │
+ project : No current task
+ 1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
+╭ Ready ────────│Effective models for tasks defined now, and where each comes from (user     │───────────────╮
+│No current task│defaults, then the selected profile, then these overrides):                 │               │
+│Set up this pro│planning: unconfigured [unset]                                              │               │
+│               │execution: unconfigured [unset]                                             │               │
+│               │review: unconfigured [unset]                                                │               │
+│               │validation: unconfigured [unset]                                            │               │
+│               │remediation: unconfigured [unset]                                           │               │
 │               │operator: unconfigured [unset]                                              │               │
 │               │New tasks copy these; existing revisions stay pinned. Break down uses the   │               │
 │               │planning model.                                                             │               │
@@ -404,15 +404,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configur╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ < Start with these > · 110x44 · keyboard+mouse
- project
- 0 Projects   1 ╭ Project model defaults ────────────────────────────────────────────────────╮
- No current task│Effective models for tasks defined now, and where each comes from (user     │
- Queue · no queu│defaults, then the selected profile, then these overrides):                 │
- Current Task   │planning: unconfigured [unset]                                              │
-                │execution: unconfigured [unset]                                             │
-╭ Ready ────────│review: unconfigured [unset]                                                │───────────────╮
-│No current task│validation: unconfigured [unset]                                            │               │
-│Set up this pro│remediation: unconfigured [unset]                                           │               │
+ project : No current task
+ 1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
+╭ Ready ────────│Effective models for tasks defined now, and where each comes from (user     │───────────────╮
+│No current task│defaults, then the selected profile, then these overrides):                 │               │
+│Set up this pro│planning: unconfigured [unset]                                              │               │
+│               │execution: unconfigured [unset]                                             │               │
+│               │review: unconfigured [unset]                                                │               │
+│               │validation: unconfigured [unset]                                            │               │
+│               │remediation: unconfigured [unset]                                           │               │
 │               │operator: unconfigured [unset]                                              │               │
 │               │New tasks copy these; existing revisions stay pinned. Break down uses the   │               │
 │               │planning model.                                                             │               │
@@ -449,15 +449,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configur╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #2 · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Set up this project first: u Readiness lists what is missing.                                               │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -494,15 +494,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OK · Project setup · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Add or import work to begin.                                                                                │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -539,15 +539,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READY TO ADD WORK · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
 │Add or import work to begin.                                                                                │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -584,11 +584,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -621,6 +619,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
+│                                                                                                            │
+│                                                                                                            │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -629,40 +629,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
 │  Planner approval: Automatic                                                                               │
 │  Agent network: Off                                                                                        │
-│  Check before ╭ Project preferences ───────────────────────────────────────────────────────╮               │
-│  Delivery: Loc│Saved per project in this instance. Keyboard stays available.               │               │
-│  Storage: task│This policy controls new breakdown and repair tasks.                        │               │
-│  Project check│Agent network applies to execution and repair workers. On permits network   │               │
-│  Project profi│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │               │
-│  Default revie│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │               │
-│  Planning mode│blocked.                                                                    │               │
-│  Execution mod│Check before task runs the project checks on a task's clean starting        │               │
-│  Review model:│commit; a red start enters bounded automatic repair with the original task  │               │
-│  Validation mo│goal.                                                                       │               │
-│  Remediation m│Mouse                                                                       │               │
-│  Operator mode│< Enabled >   click / Space to change                                       │               │
-│  Work categori│Planner approval                                                            │               │
-│  Review lens o│< Automatic >   click / Space to change                                     │               │
-│  Build cache: │Agent network                                                               │               │
-│  Report and fi│< Off >   click / Space to change                                           │               │
-│  scratch_bytes│Check before task                                                           │               │
-│  scratch_entri│< On >   click / Space to change                                            │               │
-│  artifact_file│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│  artifact_atte│                                                                            │               │
-│  artifact_atte│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  Check before task: On                                                                                     │
+│  Delivery: Local                                                                                           │
+│  Storage: task╭ Project preferences ───────────────────────────────────────────────────────╮               │
+│  Project check│Saved per project in this instance. Keyboard stays available.               │               │
+│  Project profi│This policy controls new breakdown and repair tasks.                        │               │
+│  Default revie│Agent network applies to execution and repair workers. On permits network   │               │
+│  Planning mode│access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │               │
+│  Execution mod│Claude Code and OpenCode cannot enforce Off, so their writable turns are    │               │
+│  Review model:│blocked.                                                                    │               │
+│  Validation mo│Check before task runs the project checks on a task's clean starting        │               │
+│  Remediation m│commit; a red start enters bounded automatic repair with the original task  │               │
+│  Operator mode│goal.                                                                       │               │
+│  Work categori│Mouse                                                                       │               │
+│  Review lens o│< Enabled >   click / Space to change                                       │               │
+│  Build cache: │Planner approval                                                            │               │
+│  Report and fi│< Automatic >   click / Space to change                                     │               │
+│  scratch_bytes│Agent network                                                               │               │
+│  scratch_entri│< Off >   click / Space to change                                           │               │
+│  artifact_file│Check before task                                                           │               │
+│  artifact_atte│< On >   click / Space to change                                            │               │
+│  artifact_atte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
 │  output_bytes:│                                                                            │               │
-│  output_rows: ╰────────────────────────────────────────────────────────────────────────────╯               │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                │
+│  output_rows: │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  runner_log_by│                                                                            │               │
+│               ╰────────────────────────────────────────────────────────────────────────────╯               │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -674,11 +674,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved #3 · 110x44 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- This project   Defaults for new projects   Shared instance
+ project : No current task
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                            │
@@ -708,6 +706,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
+│                                                                                                            │
+│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

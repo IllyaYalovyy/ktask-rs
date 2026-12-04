@@ -1,8 +1,6 @@
 @@ KEYBOARD DOCS TASK SAVED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Key docs
+ project : ○ #1 Plain AI task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -25,15 +23,15 @@
 │                                                                    ││high                        │
 │                                                                    ││                            │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE DOCS TASK SAVED · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 3 · History 0
- Queue · Next #2: Key docs
+ project : ○ #1 Plain AI task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -56,15 +54,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││                            │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [r Run] [u Readiness] [S Stats] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD DOCS FILTER · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 3 · History 0
- Queue · Next #2: Key docs
+ project : ○ #1 Plain AI task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 3 total · execution order
 [f Filter: Docs] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -85,6 +83,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
@@ -92,10 +92,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE DOCS FILTER · 100x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 3 · History 0
- Queue · Next #2: Key docs
+ project : ○ #1 Plain AI task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 3 total · execution order
 [f Filter: Docs] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -116,6 +114,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯

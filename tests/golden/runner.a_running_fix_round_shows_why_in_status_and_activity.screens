@@ -1,29 +1,29 @@
 @@ WHY ON CURRENT · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
- Session: Run one · running · Workflow · Fix · repair round 1/10 · Ru…
- #1 Show why the round runs
- Round 1/10 · ktask is fixing · Check build failed (exit 1… · l Events
+ project : ▶ #1 Show why the round runs
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                   │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Round 1/10 · ktask is fixing · Check build failed (exit … · l Events│
 │↶ Verify → Repair · Check build failed (exit 101) · test demo::adds…│
 │Budget 0 of 3 used                                                  │
+│Single run · running · Run requested                                │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Workflow · Fix · repair round  ││Goal: Create result.txt containi…│
 │  1/10…                          ││Proof: result.txt contains verif…│
 │• Workflow · Check · repair      ││                                 │
 │  round 0/10                     ││                                 │
+│• Workflow · Implement · repair  ││                                 │
+│  round 0/10                     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR PATH · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ project : ▶ #1 Show why the round runs
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Attempt workflow ──────────────────────────────────────────────────╮
 │#1 Show why the round runs                                          │
 │                                                                    │
@@ -45,17 +45,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHY ON CURRENT · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Run one · running · Workflow · Fix · repair round 1/10 · Run requested
- #1 Show why the round runs
- Round 1/10 · ktask is fixing · Check build failed (exit 101) · test demo::adds ... FAILED · l Events
+ project : ▶ #1 Show why the round runs
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push                      │
+│Round 1/10 · ktask is fixing · Check build failed (exit 101) · test demo::adds ... FAILED · l Events                                      │
 │↶ Verify → Repair · Check build failed (exit 101) · test demo::adds ... FAILED                                                            │
 │Budget 0 of 3 used                                                                                                                        │
+│Single run · running · Run requested                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Workflow · Fix · repair round 1/10                                ││Goal: Create result.txt containing verified                         │
@@ -81,30 +79,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR PATH · 140x40 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Run one · running · Workflow · Fix · repair round 1/10 · Run requested
- #1 Show why the round runs
- Round 1/10 · ktask is fixing · Check build failed (exit 101) · test demo::adds ... FAILED · l Events
+ project : ▶ #1 Show why the round runs
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push                      │
+│Round 1/10 · ktask is fixing · Check build failed (exit 101) · test demo::adds ... FAILED · l Events                                      │
 │↶ Verify → Repair · Check build failed (exit 101) · test demo::adds ... FAILED                                                            │
 │Budget 0 of 3 used                                                                                                                        │
-╰──────────────────────────────╭ Attempt workflow ──────────────────────────────────────────────────────────╮──────────────────────────────╯
-╭ Activity · #1 ───────────────│#1 Show why the round runs                                                  │───────────────[Enter Details]╮
-│• Workflow · Fix · repair roun│                                                                            │ified                         │
-│  Why: Check build failed (exi│Attempt 1 · Running                                                         │                              │
-│• Workflow · Check · repair ro│✓ Setup · passed · <t>                                                      │                              │
-│• Workflow · Implement · repai│✓ Implement · passed · <t>                                                  │                              │
-│• Current task attempt recorde│✗ Verify · failed · <t> · build · executed                                  │                              │
-│• #1 created: Show why the rou│  Check build failed (exit 101)                                             │                              │
+│Single run · running · Run requested                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Workflow · Fix · repair roun╭ Attempt workflow ──────────────────────────────────────────────────────────╮ified                         │
+│  Why: Check build failed (exi│#1 Show why the round runs                                                  │                              │
+│• Workflow · Check · repair ro│                                                                            │                              │
+│• Workflow · Implement · repai│Attempt 1 · Running                                                         │                              │
+│• Current task attempt recorde│✓ Setup · passed · <t>                                                      │                              │
+│• #1 created: Show why the rou│✓ Implement · passed · <t>                                                  │                              │
+│                              │✗ Verify · failed · <t> · build · executed                                  │                              │
+│                              │  Check build failed (exit 101)                                             │                              │
 │                              │↶ Verify → Repair · Check build failed (exit 101) · test demo::adds ...     │                              │
 │                              │FAILED                                                                      │                              │
 │                              │▶ Repair · active · <t>                                                     │                              │

@@ -1,5 +1,5 @@
 @@ PR without edits · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#2 PR without edits                                                 │
 │Outcome: Verified AI success                                        │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Direct without edits · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Direct without edits                                             │
 │Outcome: Verified AI success                                        │
@@ -45,32 +45,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR without edits · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#2 PR without edits                                                         │
- Queue · no queued wo│Outcome: Verified AI success                                                │
- History · 2 shown / │Delivery: origin/ktask/project → main                                       │
-[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
-╭ History · 1 / 2 · F│No new commit                                                               │────────────────────╮
-│› #2   Done     PR w│Verified revision: 2222222222222222222222222222222222222222                 │                    │
-│  #1   Done     Dire│Push confirmed                                                              │cess · AI · finished│
-│                    │Last attempt #2: succeeded · Verified without edits after remote advance    │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 2 shown / │#2 PR without edits                                                         │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 1 / 2 · F│Delivery: origin/ktask/project → main                                       │────────────────────╮
+│› #2   Done     PR w│Remote: https://github.com/owner/repo.git                                   │                    │
+│  #1   Done     Dire│No new commit                                                               │cess · AI · finished│
+│                    │Verified revision: 2222222222222222222222222222222222222222                 │                    │
+│                    │Push confirmed                                                              │                    │
+│                    │Last attempt #2: succeeded · Verified without edits after remote advance    │ task               │
 │                    │                                                                            │                    │
-│                    │#2 v5 · Done · ai                                                           │ task               │
+│                    │#2 v5 · Done · ai                                                           │art                 │
 │                    │PR without edits                                                            │                    │
-│                    │Actions: Copy to queue                                                      │art                 │
+│                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · PR without edits                                       │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │et                  │
-│                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │                    │
-│                    │execution: codex/fixture-model / none                                       │ture-model / none   │
-│                    │review: codex/fixture-judge-1 / none                                        │e-judge-1 / none    │
-│                    │validation: codex/fixture-judge-2 / none                                    │xture-judge-2 / none│
-│                    │remediation: codex/fixture-judge-3 / none                                   │ixture-judge-3 /    │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
-│                    │Task usage: none yet                                                        │ctive <t> · waited <t>│
-│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │nknown · cache read │
-│                    │  Outcome: Verified without edits after remote advance                      │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
+│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
+│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
+│                    │validation: codex/fixture-judge-2 / none                                    │                    │
+│                    │remediation: codex/fixture-judge-3 / none                                   │ctive <t> · waited <t>│
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
+│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Verified without edits after remote advance                      │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
@@ -80,32 +80,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Direct without edits · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#1 Direct without edits                                                     │
- Queue · no queued wo│Outcome: Verified AI success                                                │
- History · 2 shown / │Delivery: origin/main                                                       │
-[f Filter: All] [/ Se│Remote: https://github.com/owner/repo.git                                   │
-╭ History · 2 / 2 · F│No new commit                                                               │────────────────────╮
-│  #2   Done     PR w│Verified revision: 2222222222222222222222222222222222222222                 │                    │
-│› #1   Done     Dire│Push confirmed                                                              │cess · AI · finished│
-│                    │Last attempt #1: succeeded · Verified without edits after remote advance    │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 2 shown / │#1 Direct without edits                                                     │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 2 / 2 · F│Delivery: origin/main                                                       │────────────────────╮
+│  #2   Done     PR w│Remote: https://github.com/owner/repo.git                                   │                    │
+│› #1   Done     Dire│No new commit                                                               │cess · AI · finished│
+│                    │Verified revision: 2222222222222222222222222222222222222222                 │                    │
+│                    │Push confirmed                                                              │                    │
+│                    │Last attempt #1: succeeded · Verified without edits after remote advance    │ task               │
 │                    │                                                                            │                    │
-│                    │#1 v5 · Done · ai                                                           │ task               │
+│                    │#1 v5 · Done · ai                                                           │art                 │
 │                    │Direct without edits                                                        │                    │
-│                    │Actions: Copy to queue                                                      │art                 │
+│                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Direct without edits                                   │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │et                  │
-│                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │                    │
-│                    │execution: codex/fixture-model / none                                       │ture-model / none   │
-│                    │review: codex/fixture-judge-1 / none                                        │e-judge-1 / none    │
-│                    │validation: codex/fixture-judge-2 / none                                    │xture-judge-2 / none│
-│                    │remediation: codex/fixture-judge-3 / none                                   │ixture-judge-3 /    │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
-│                    │Task usage: none yet                                                        │ctive <t> · waited <t>│
-│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │nknown · cache read │
-│                    │  Outcome: Verified without edits after remote advance                      │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
+│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
+│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
+│                    │validation: codex/fixture-judge-2 / none                                    │                    │
+│                    │remediation: codex/fixture-judge-3 / none                                   │ctive <t> · waited <t>│
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
+│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Verified without edits after remote advance                      │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │

@@ -1,16 +1,14 @@
 @@ REPAIR RUNNING · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History 0
- Session: Queue · running · Workflow · Fix · repair round 1/10 · Run requested
- #1 Pause and resume repair
- Round 1/10 · ktask is fixing · result.txt:1: the reviewers finding is real and in scope… · l Events
+ project : ▶ #1 Pause and resume repair
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ✗ Validate <t>         │
 │→ ▶ Repair <t> → ○ Commit → – Push                                                                │
+│Round 1/10 · ktask is fixing · result.txt:1: the reviewers finding is real and in scop… · l Events│
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it            │
 │Budget 0 of 3 used                                                                                │
+│Queue run · running · Run requested                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Workflow · Fix · repair round 1/10            ││Goal: Create result.txt containing verified     │
@@ -25,40 +23,38 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR RUNNING · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 1 · History
- Session: Queue · running · Workflow · Fix · repair round 1/10 · Run …
- #1 Pause and resume repair
- Round 1/10 · ktask is fixing · result.txt:1: the reviewer… · l Events
+ project : ▶ #1 Pause and resume repair
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Worker · Attempt 1                                   │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair <t> → ○ Commit → – Push  │
+│Round 1/10 · ktask is fixing · result.txt:1: the reviewe… · l Events│
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real a…│
 │Budget 0 of 3 used                                                  │
+│Queue run · running · Run requested                                 │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Workflow · Fix · repair round  ││Goal: Create result.txt containi…│
 │  1/10…                          ││Proof: result.txt contains verif…│
 │• Workflow · Validate · repair   ││                                 │
 │  round 0/10                     ││                                 │
+│• Workflow · Review · repair     ││                                 │
+│  round 0/10                     ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR PAUSED · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Queue · paused · Paused; worker stopped, Resume continues the same attempt
- #1 Pause and resume repair
- Paused · r Resume continues this attempt · s Stop returns it to Pending
+ project : ‖ #1 Pause and resume repair
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Repair · Next: Owner · Attempt 1                                                                  │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ✗ Validate <t>         │
@@ -66,6 +62,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
 │↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it            │
 │Budget 0 of 3 used                                                                                │
+│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
@@ -79,20 +76,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workflow · Implement · repair round 0/10      ││                                                │
 │• Supervisor started                            ││                                                │
 │• Current task attempt recorded                 ││                                                │
+│• #1 created: Pause and resume repair           ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 #1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR RESUMED · 100x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

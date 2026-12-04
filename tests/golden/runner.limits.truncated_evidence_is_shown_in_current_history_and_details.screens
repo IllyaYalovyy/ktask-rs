@@ -1,15 +1,12 @@
 @@ evidence-current · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guar…
- #1 Show what was left out
- Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+ project : ‖ #1 Show what was left out
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
 │Budget 0 of 3 used                                                                                                    │
+│Single run · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guardian …│
 │Limit scratch_bytes                                                                                                   │
 │Now 1048576 · needed 3022848                                                                                          │
 │+ Raise to 4194304 and resume                                                                                         │
@@ -31,41 +28,44 @@
 │  2 with ceiling 2 by human owner                         ││                                                          │
 │• #1 created: Show what was left out                      ││                                                          │
 │• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
+│  with ceiling inherited by human owner                   ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task details / attempts ───────────────────────────────────────────────────╮
- No current task   | │#1 Show what was left out                                                   │
- Session: Run one · c│Outcome: Verified AI success                                                │ter 0 repair rounds
- History · 1 shown / │Delivery: Local only                                                        │
-[f Filter: All] [/ Se│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
-╭ History · 1 / 1 · F│Last attempt #1: succeeded · Checks, independent review and validation      │────────────────────╮
-│› #1   Done     Show│passed after 0 repair rounds                                                │ut                  │
-│                    │Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │cess · AI · finished│
-│                    │                                                                            │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │#1 Show what was left out                                                   │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · F│Delivery: Local only                                                        │────────────────────╮
+│› #1   Done     Show│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │ut                  │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │cess · AI · finished│
+│                    │passed after 0 repair rounds                                                │                    │
+│                    │Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    │                    │
+│                    │                                                                            │txt containing      │
 │                    │#1 v5 · Done · ai                                                           │                    │
-│                    │Show what was left out                                                      │txt containing      │
-│                    │Actions: Copy to queue                                                      │                    │
+│                    │Show what was left out                                                      │                    │
+│                    │Actions: Copy to queue                                                      │ntains verified     │
 │                    │Current Revision 1 · Show what was left out                                 │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ntains verified     │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │w tokens + 1 call(s)│
 │                    │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance: 1: result.txt contains verified                                 │w tokens + 1 call(s)│
-│                    │execution: codex/execution / none                                           │                    │
-│                    │review: codex/review / none                                                 │2 of 5 files        │
-│                    │validation: codex/validation / none                                         │es), 3 not archived │
-│                    │remediation: codex/remediation / none                                       │                    │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
-│                    │Task usage: 210 new tokens + 1 call(s) unreported                           │cution / none       │
-│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │ / none             │
-│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │lidation / none     │
-│                    │rounds                                                                      │emediation / none   │
-│                    │  Usage: 4 calls · uncached 180 · cache read 120 · cache write 0 · output   │ctive <t> · waited <t>│
-│                    │30 (+1 call(s) unreported) · 210 new tokens + 1 call(s) unreported          │80 · cache read 120 │
-│                    │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │tput 30 (+1 call(s) │
-│                    │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │w tokens + 1 call(s)│
+│                    │Acceptance: 1: result.txt contains verified                                 │2 of 5 files        │
+│                    │execution: codex/execution / none                                           │es), 3 not archived │
+│                    │review: codex/review / none                                                 │                    │
+│                    │validation: codex/validation / none                                         │                    │
+│                    │remediation: codex/remediation / none                                       │cution / none       │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ / none             │
+│                    │Task usage: 210 new tokens + 1 call(s) unreported                           │lidation / none     │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │emediation / none   │
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │ctive <t> · waited <t>│
+│                    │rounds                                                                      │80 · cache read 120 │
+│                    │  Usage: 4 calls · uncached 180 · cache read 120 · cache write 0 · output   │tput 30 (+1 call(s) │
+│                    │30 (+1 call(s) unreported) · 210 new tokens + 1 call(s) unreported          │w tokens + 1 call(s)│
+│                    │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │                    │
+│                    │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
@@ -73,18 +73,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Paused · runner stopped · <t> |   Queue 1 · History 0
- Session: Run one · paused · Paused: Resource limit: managed scratch exceeded 1…
- #1 Show what was left out
- Capacity limit · resolve it, then r Resume · s Stop returns it to Pending
+ project : ‖ #1 Show what was left out
+ 1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                              │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
 │→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
 │Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
 │Budget 0 of 3 used                                                            │
+│Single run · paused · Paused: Resource limit: managed scratch exceeded 104857…│
 │Limit scratch_bytes                                                           │
 │Now 1048576 · needed 3022848                                                  │
 │+ Raise to 4194304 and resume                                                 │
@@ -93,18 +90,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
+│• Resource limit: managed scratch     ││                                      │
+│  exceeded 1048576 bytes or 200000…   ││                                      │
+│• Resource limit scratch_bytes:       ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 #1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse
- project
+ project : No current task
  ╭ Task details / attempts ───────────────────────────────────────────────────╮
  │#1 Show what was left out                                                   │
- │Outcome: Verified AI success                                                │…
- │Delivery: Local only                                                        │
-[│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │
-╭│Last attempt #1: succeeded · Checks, independent review and validation      │╮
+[│Outcome: Verified AI success                                                │
+╭│Delivery: Local only                                                        │╮
+││Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            ││
+││Last attempt #1: succeeded · Checks, independent review and validation      ││
 ││passed after 0 repair rounds                                                ││
 ││Evidence truncated: 2 of 5 files archived (2 of 5 bytes), 3 not archived    ││
 ││                                                                            ││

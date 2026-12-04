@@ -1,5 +1,5 @@
 @@ DEMO FORM · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -22,7 +22,7 @@
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REFUSAL · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -45,8 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO CONFIRMATION · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Start agent fix · demo workspace? ─────────────────────────────────╮
 │Project: demo workspace                                             │
 │Carries out the proposed steps of report #1                         │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fix #4 · Running · demo workspace ───────────────────────────╮
 │VERIFICATION                                                        │
 │Not verified yet.                                                   │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fix #4 · Running · demo workspace ───────────────────────────╮
 │                                                                    │
 │STEPS                                                               │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fix #4 · Done · demo workspace ──────────────────────────────╮
 │Agent fix #4 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO OLDER · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fix #3 · Done · demo workspace ──────────────────────────────╮
 │Agent fix #3 · Done                                                 │
 │The runner stays paused (ktask run continues).                      │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 70x22 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
+ demo workspace : ✗ #1 Recover a failed check
 ╭ Agent fixes · demo workspace ──────────────────────────────────────╮
 │An agent repairs this project on this host, records every change    │
 │and verifies the result. Apply shows what it may do before it       │
@@ -183,23 +183,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FORM · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮                    │
-│Simulation · step 6/│An agent repairs this project on this host, records every change and        │                    │
-│Budget 1 of 3 used  │verifies the result. Apply shows what it may do before it starts.           │                    │
-╰────────────────────│1 fix(es):                                                                  │────────────────────╯
-╭ Activity ──────────│#3 · fix · Done · <date> · Carry out report #1                              │─────[Enter Details]╮
-│• Check failed · #1 │Fix                                                                         │queue page.         │
-│• Execution stopped │< New fix >   click / Space to change                                       │                    │
-│• Stopped for a deci│Carry out                                                                   │                    │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│An agent repairs this project on this host, records every change and        │─────[Enter Details]╮
+│• Check failed · #1 │verifies the result. Apply shows what it may do before it starts.           │queue page.         │
+│• Execution stopped │1 fix(es):                                                                  │                    │
+│• Stopped for a deci│#3 · fix · Done · <date> · Carry out report #1                              │                    │
+│                    │Fix                                                                         │                    │
+│                    │< New fix >   click / Space to change                                       │                    │
+│                    │Carry out                                                                   │                    │
 │                    │< The instruction below >   click / Space to change                         │                    │
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
@@ -220,23 +220,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REFUSAL · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row om╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮                    │
-│Simulation · step 6/│An agent repairs this project on this host, records every change and        │                    │
-│Budget 1 of 3 used  │verifies the result. Apply shows what it may do before it starts.           │                    │
-╰────────────────────│1 fix(es):                                                                  │────────────────────╯
-╭ Activity ──────────│#3 · fix · Done · <date> · Carry out report #1                              │─────[Enter Details]╮
-│• Check failed · #1 │Fix                                                                         │queue page.         │
-│• Execution stopped │< New fix >   click / Space to change                                       │                    │
-│• Stopped for a deci│Carry out                                                                   │                    │
+│Failed: final row omitted                                                                                             │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰────────────────────╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│An agent repairs this project on this host, records every change and        │─────[Enter Details]╮
+│• Check failed · #1 │verifies the result. Apply shows what it may do before it starts.           │queue page.         │
+│• Execution stopped │1 fix(es):                                                                  │                    │
+│• Stopped for a deci│#3 · fix · Done · <date> · Carry out report #1                              │                    │
+│                    │Fix                                                                         │                    │
+│                    │< New fix >   click / Space to change                                       │                    │
+│                    │Carry out                                                                   │                    │
 │                    │< The instruction below >   click / Space to change                         │                    │
 │                    │Instruction (when not a report)                                             │                    │
 │                    │                                                                            │                    │
@@ -257,23 +257,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO CONFIRMATION · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
- #1 Recover a failed check
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
 │Failed: final row omitted                                                                                             │
-│Simulation · step 6/╭ Start agent fix · demo workspace? ─────────────────────────────────────────╮                    │
-│Budget 1 of 3 used  │Project: demo workspace                                                     │                    │
-╰────────────────────│Carries out the proposed steps of report #1                                 │────────────────────╯
-╭ Activity ──────────│When verified: leave the runner paused                                      │─────[Enter Details]╮
-│• Check failed · #1 │Model: codex/demo-operator · 30m 00s · $5.00                                │queue page.         │
-│• Execution stopped │The runner is paused first.                                                 │                    │
-│• Stopped for a deci│May: use ktask commands for this project; repair its folder and Git state   │                    │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
+│Simulation · step <n>/6                                                                                               │
+│Budget 1 of 3 used                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────╭ Start agent fix · demo workspace? ─────────────────────────────────────────╮─────[Enter Details]╮
+│• Check failed · #1 │Project: demo workspace                                                     │queue page.         │
+│• Execution stopped │Carries out the proposed steps of report #1                                 │                    │
+│• Stopped for a deci│When verified: leave the runner paused                                      │                    │
+│                    │Model: codex/demo-operator · 30m 00s · $5.00                                │                    │
+│                    │The runner is paused first.                                                 │                    │
+│                    │May: use ktask commands for this project; repair its folder and Git state   │                    │
 │                    │without discarding work; change this account's setup, never with elevated   │                    │
 │                    │privileges.                                                                 │                    │
 │                    │Never: delete or move projects, touch other projects, shut ktask down,      │                    │
@@ -294,23 +294,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: App╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
- #1 Recover a failed │Agent fix #4 · Running                                                      │
- Failed · r Retry kee│                                                                            │
-╭ Workflow ──────────│From: Carry out report #1                                                   │────[g Path]─[o Log]╮
-│Verify · Next: Owner│When verified: leave the runner paused                                      │                    │
-│○ Setup → – Baseline│Requested by human: owner                                                   │                    │
-│Failed: final row om│Model: codex/demo-operator                                                  │                    │
-│Simulation · step 6/│Started <date> · running for <t>                                            │                    │
-│Budget 1 of 3 used  │Usage: tokens not reported                                                  │                    │
-╰────────────────────│Cost: not reported (limit $5.00) · time limit 30m 00s                       │────────────────────╯
-╭ Activity ──────────│                                                                            │─────[Enter Details]╮
-│• Check failed · #1 │VERIFICATION                                                                │queue page.         │
-│• Execution stopped │Not verified yet.                                                           │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Verify · Next: Owner╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮                    │
+│○ Setup → – Baseline│Agent fix #4 · Running                                                      │                    │
+│Failed: final row om│                                                                            │                    │
+│Failed · r Retry kee│From: Carry out report #1                                                   │                    │
+│Simulation · step 6/│When verified: leave the runner paused                                      │                    │
+│Budget 1 of 3 used  │Requested by human: owner                                                   │                    │
+╰────────────────────│Model: codex/demo-operator                                                  │────────────────────╯
+╭ Activity ──────────│Started <date> · running for <t>                                            │─────[Enter Details]╮
+│• Check failed · #1 │Usage: tokens not reported                                                  │queue page.         │
+│• Execution stopped │Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
 │• Stopped for a deci│                                                                            │                    │
+│                    │VERIFICATION                                                                │                    │
+│                    │Not verified yet.                                                           │                    │
+│                    │                                                                            │                    │
 │                    │STEPS                                                                       │                    │
 │                    │No step yet.                                                                │                    │
 │                    │                                                                            │                    │
@@ -331,23 +331,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #4 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮
- Current #1 · Failed │Agent fix #4 · Running                                                      │
- Queue · Next #2: App│                                                                            │
- #1 Recover a failed │From: Carry out report #1                                                   │
- Failed · r Retry kee│When verified: leave the runner paused                                      │
-╭ Workflow ──────────│Requested by human: owner                                                   │────[g Path]─[o Log]╮
-│Verify · Next: Owner│Model: codex/demo-operator                                                  │                    │
-│○ Setup → – Baseline│Started <date> · running for <t>                                            │                    │
-│Failed: final row om│Usage: tokens not reported                                                  │                    │
-│Simulation · step 6/│Cost: not reported (limit $5.00) · time limit 30m 00s                       │                    │
-│Budget 1 of 3 used  │                                                                            │                    │
-╰────────────────────│VERIFICATION                                                                │────────────────────╯
-╭ Activity ──────────│Not verified yet.                                                           │─────[Enter Details]╮
-│• Check failed · #1 │- check demo-check: before failed · after not run                           │queue page.         │
-│• Execution stopped │                                                                            │                    │
-│• Stopped for a deci│STEPS                                                                       │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Agent fix #4 · Running · demo workspace ───────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #4 · Running                                                      │────[g Path]─[o Log]╮
+│Verify · Next: Owner│                                                                            │                    │
+│○ Setup → – Baseline│From: Carry out report #1                                                   │                    │
+│Failed: final row om│When verified: leave the runner paused                                      │                    │
+│Failed · r Retry kee│Requested by human: owner                                                   │                    │
+│Simulation · step 6/│Model: codex/demo-operator                                                  │                    │
+│Budget 1 of 3 used  │Started <date> · running for <t>                                            │                    │
+╰────────────────────│Usage: tokens not reported                                                  │────────────────────╯
+╭ Activity ──────────│Cost: not reported (limit $5.00) · time limit 30m 00s                       │─────[Enter Details]╮
+│• Check failed · #1 │                                                                            │queue page.         │
+│• Execution stopped │VERIFICATION                                                                │                    │
+│• Stopped for a deci│Not verified yet.                                                           │                    │
+│                    │- check demo-check: before failed · after not run                           │                    │
+│                    │                                                                            │                    │
+│                    │STEPS                                                                       │                    │
 │                    │1. [applied] supervisor: Pause the project runner — simulated               │                    │
 │                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
@@ -368,23 +368,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #4 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Agent fix #4 · Done · demo workspace ──────────────────────────────────────╮
- Current #1 · Failed │Agent fix #4 · Done                                                         │
- Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
- #1 Recover a failed │                                                                            │
- Failed · r Retry kee│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│The simulated check command was corrected.                                  │────[g Path]─[o Log]╮
-│Verify · Next: Owner│                                                                            │                    │
-│○ Setup → – Baseline│VERIFICATION                                                                │                    │
-│Failed: final row om│Verified: check demo-check failed before and passes now                     │                    │
-│Simulation · step 6/│- check demo-check: before failed · after passed                            │                    │
-│Budget 1 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity ──────────│1. [applied] supervisor: Pause the project runner — simulated               │─────[Enter Details]╮
-│• Check failed · #1 │2. [applied] ktask: ktask check-set demo-check --command demo — Check saved │queue page.         │
-│• Execution stopped │(simulated)                                                                 │                    │
-│• Stopped for a deci│                                                                            │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Agent fix #4 · Done · demo workspace ──────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #4 · Done                                                         │────[g Path]─[o Log]╮
+│Verify · Next: Owner│The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → – Baseline│                                                                            │                    │
+│Failed: final row om│AGENT SUMMARY                                                               │                    │
+│Failed · r Retry kee│The simulated check command was corrected.                                  │                    │
+│Simulation · step 6/│                                                                            │                    │
+│Budget 1 of 3 used  │VERIFICATION                                                                │                    │
+╰────────────────────│Verified: check demo-check failed before and passes now                     │────────────────────╯
+╭ Activity ──────────│- check demo-check: before failed · after passed                            │─────[Enter Details]╮
+│• Check failed · #1 │                                                                            │queue page.         │
+│• Execution stopped │STEPS                                                                       │                    │
+│• Stopped for a deci│1. [applied] supervisor: Pause the project runner — simulated               │                    │
+│                    │2. [applied] ktask: ktask check-set demo-check --command demo — Check saved │                    │
+│                    │(simulated)                                                                 │                    │
+│                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │- setting check demo-check: old -> demo                                     │                    │
 │                    │                                                                            │                    │
@@ -405,23 +405,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO OLDER · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Curre╭ Agent fix #3 · Done · demo workspace ──────────────────────────────────────╮
- Current #1 · Failed │Agent fix #3 · Done                                                         │
- Queue · Next #2: App│The runner stays paused (ktask run continues).                              │
- #1 Recover a failed │                                                                            │
- Failed · r Retry kee│AGENT SUMMARY                                                               │
-╭ Workflow ──────────│The simulated check command was corrected.                                  │────[g Path]─[o Log]╮
-│Verify · Next: Owner│                                                                            │                    │
-│○ Setup → – Baseline│VERIFICATION                                                                │                    │
-│Failed: final row om│Verified: check demo-check failed before and passes now                     │                    │
-│Simulation · step 6/│- check demo-check: before failed · after passed                            │                    │
-│Budget 1 of 3 used  │                                                                            │                    │
-╰────────────────────│STEPS                                                                       │────────────────────╯
-╭ Activity ──────────│1. [applied] supervisor: Pause the project runner — simulated               │─────[Enter Details]╮
-│• Check failed · #1 │2. [applied] ktask: ktask check-set demo-check --command demo — Check saved │queue page.         │
-│• Execution stopped │(simulated)                                                                 │                    │
-│• Stopped for a deci│                                                                            │                    │
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  ╭ Agent fix #3 · Done · demo workspace ──────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Agent fix #3 · Done                                                         │────[g Path]─[o Log]╮
+│Verify · Next: Owner│The runner stays paused (ktask run continues).                              │                    │
+│○ Setup → – Baseline│                                                                            │                    │
+│Failed: final row om│AGENT SUMMARY                                                               │                    │
+│Failed · r Retry kee│The simulated check command was corrected.                                  │                    │
+│Simulation · step 6/│                                                                            │                    │
+│Budget 1 of 3 used  │VERIFICATION                                                                │                    │
+╰────────────────────│Verified: check demo-check failed before and passes now                     │────────────────────╯
+╭ Activity ──────────│- check demo-check: before failed · after passed                            │─────[Enter Details]╮
+│• Check failed · #1 │                                                                            │queue page.         │
+│• Execution stopped │STEPS                                                                       │                    │
+│• Stopped for a deci│1. [applied] supervisor: Pause the project runner — simulated               │                    │
+│                    │2. [applied] ktask: ktask check-set demo-check --command demo — Check saved │                    │
+│                    │(simulated)                                                                 │                    │
+│                    │                                                                            │                    │
 │                    │CHANGED (files, settings, where work went)                                  │                    │
 │                    │- setting check demo-check: old -> demo                                     │                    │
 │                    │                                                                            │                    │
@@ -442,15 +442,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 120x36 · keyboard+mouse
- demo workspace   DEMO · MOCK DATA
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 120 · History 120
- Queue · Next #2: Approve the queue interaction
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Projects · 0 registered · 0 running · 0 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │The simulator has one mock workspace.                                                                                 │
-│Start without --demo╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮                    │
+│Start without --demo to list your projects.                                                                           │
+│                                                                                                                      │
+│                    ╭ Agent fixes · demo workspace ──────────────────────────────────────────────╮                    │
 │                    │An agent repairs this project on this host, records every change and        │                    │
 │                    │verifies the result. Apply shows what it may do before it starts.           │                    │
 │                    │2 fix(es):                                                                  │                    │

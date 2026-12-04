@@ -1,19 +1,19 @@
 @@ QUEUE CONTINUATION PENDING · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · running · Instance observer is continuing the queue
- #1 Wait for shared capacity
- Supervisor preparing the next task · p Pause stops the queue
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Supervisor preparing the next task · p Pause stops the queue                                           │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · running · Instance observer is continuing the queue                                        │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -32,22 +32,22 @@
 Queue continuation pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP FAILED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity …
- #1 Wait for shared capacity
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Ready · r Run; checks and repair run automatically                                                     │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · waiting · Instance observer could not continue: command conflict: Git commit identity is n…│
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -65,15 +65,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Queue continuation ended before a supervisor started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY COMPLETED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Ready ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                        │
 │Inspect results in History, or add more work.                                                          │
+│Queue run · complete                                                                                   │
+│                                                                                                       │
+│                                                                                                       │
+│                                                                                                       │
 │                                                                                                       │
 │                                                                                                       │
 │                                                                                                       │
@@ -98,21 +98,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE CONTINUATION PENDING · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · running · Instance observer is continuing the queue
- #1 Wait for shared capacity
- Supervisor preparing the next task · p Pause stops the queue
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Supervisor preparing the next task · p Pause stops the queue                                                          │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · running · Instance observer is continuing the queue                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -141,22 +141,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Queue continuation pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP FAILED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · waiting · Instance observer could not continue: command conflict: Git commit identity is not configur…
- #1 Wait for shared capacity
- Ready · r Run; checks and repair run automatically
+ project : ○ #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Ready · r Run; checks and repair run automatically                                                                    │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · waiting · Instance observer could not continue: command conflict: Git commit identity is not configured f…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -184,15 +184,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Queue continuation ended before a supervisor started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY COMPLETED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 1
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -227,22 +227,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER PAUSED · 105x32 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Wait for shared capacity
- Queue paused before the next task
+ project : ‖ #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Queue paused before the next task                                                                      │
 │Can run · u Readiness                                                                                  │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · paused · Paused; no later task started                                                     │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
 │• #1 created: Wait for shared capacity             ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -260,22 +260,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER PAUSED · 120x42 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Session: Queue · paused · Paused; no later task started
- #1 Wait for shared capacity
- Queue paused before the next task
+ project : ‖ #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                                 │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 │Queue paused before the next task                                                                                     │
 │Can run · u Readiness                                                                                                 │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · paused · Paused; no later task started                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• #1 created: Wait for shared capacity                    ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

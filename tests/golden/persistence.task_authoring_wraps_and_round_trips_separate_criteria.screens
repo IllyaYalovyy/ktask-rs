@@ -1,5 +1,5 @@
 @@ WRAPPING GOAL · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Add task ──────────────────────────────────────────────────────────╮
 │Needs review saves a draft.                                         │
 │Title                                                               │
@@ -22,7 +22,7 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PASTED CRITERIA · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Add task ──────────────────────────────────────────────────────────╮
 │Needs review saves a draft.                                         │
 │Title                                                               │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/author / high                              │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LATER REVIEW LENSES · 70x22 · keyboard+mouse
- project
+ project : No current task
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/author / high                              │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
- project
+ project : ○ #1 Readable report
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/revised-default / medium                   │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -206,15 +206,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRAPPING GOAL · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task        ╭ Add task ──────────────────────────────────────────────────────────────────╮
-                     │Needs review saves a draft.                                                 │
-╭ Ready ─────────────│Title                                                                       │────────────────────╮
-│No current task.    │Readable report                                                             │                    │
-│Set up this project │Goal                                                                        │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No current task.                                                                                                      │
+│Set up this project ╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
+│                    │Needs review saves a draft.                                                 │                    │
+│                    │Title                                                                       │                    │
+│                    │Readable report                                                             │                    │
+│                    │Goal                                                                        │                    │
 │                    │Keep the report readable when the input spans more than one terminal row    │                    │
 │                    │and all headings have long names.▏                                          │                    │
 │                    │                                                                            │                    │
@@ -237,15 +237,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PASTED CRITERIA · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 0
- Queue · no queued work
- Current Task        ╭ Add task ──────────────────────────────────────────────────────────────────╮
-                     │Needs review saves a draft.                                                 │
-╭ Ready ─────────────│Title                                                                       │────────────────────╮
-│No current task.    │Readable report                                                             │                    │
-│Set up this project │Goal ↑                                                                      │                    │
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No current task.                                                                                                      │
+│Set up this project ╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
+│                    │Needs review saves a draft.                                                 │                    │
+│                    │Title                                                                       │                    │
+│                    │Readable report                                                             │                    │
+│                    │Goal ↑                                                                      │                    │
 │                    │Goal middle three                                                           │                    │
 │                    │Goal final marker                                                           │                    │
 │                    │                                                                            │                    │
@@ -268,15 +268,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task settings ─────────────────────────────────────────────────────────────╮
- No current task   | │Default execution: codex/author / high                                      │
- Queue · no queued wo│Blank model uses the project default. Entered effort overrides any default. │
- Current Task        │With a custom model, blank effort means none.                               │
-                     │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ─────────────│Default review lenses: none (ordinary single review)                        │────────────────────╮
-│No current task.    │Execution provider/model                                                    │                    │
-│Set up this project │▏                                                                           │                    │
+ project : No current task
+ 1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Ready ─────────────│Default execution: codex/author / high                                      │────────────────────╮
+│No current task.    │Blank model uses the project default. Entered effort overrides any default. │                    │
+│Set up this project │With a custom model, blank effort means none.                               │                    │
+│                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
+│                    │Default review lenses: none (ordinary single review)                        │                    │
+│                    │Execution provider/model                                                    │                    │
+│                    │▏                                                                           │                    │
 │                    │Execution effort (optional)                                                 │                    │
 │                    │                                                                            │                    │
 │                    │Work category                                                               │                    │
@@ -299,22 +299,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
- Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
-╭ Workflow ──────────│Title                                                                       │────────────────────╮
-│Setup · Next: Owner │Readable report▏                                                            │                    │
-│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
-│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
-│Run blocked (7) · u │and all headings have long names.                                           │                    │
-│Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
-╰────────────────────│Acceptance criteria (one per line) · 2                                      │────────────────────╯
-╭ Activity · #1 ─────│Export matches the fixture                                                  │─────[Enter Details]╮
-│• #1 created: Readab│All headings are present                                                    │he input spans more…│
-│                    │                                                                            │ headings are prese…│
+ project : ○ #1 Readable report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
+│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+│Run blocked (7) · u │Title                                                                       │                    │
+│Budget 0 of 3 used  │Readable report▏                                                            │                    │
+╰────────────────────│Goal ↓                                                                      │────────────────────╯
+╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
+│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
+│                    │Preserve the original labels.                                               │ headings are prese…│
+│                    │Acceptance criteria (one per line) · 2                                      │                    │
+│                    │Export matches the fixture                                                  │                    │
+│                    │All headings are present                                                    │                    │
+│                    │                                                                            │                    │
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
@@ -330,22 +330,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
- Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
-╭ Workflow ──────────│Title                                                                       │────────────────────╮
-│Setup · Next: Owner │Readable report                                                             │                    │
-│‖ Setup → ○ Baseline│Goal ↑ ↓                                                                    │                    │
-│Run blocked · Missin│and all headings have long names.                                           │                    │
-│Run blocked (7) · u │Preserve the original labels.                                               │                    │
-│Budget 0 of 3 used  │▏Goal middle one                                                            │                    │
-╰────────────────────│Acceptance criteria (one per line) · 2                                      │────────────────────╯
-╭ Activity · #1 ─────│Export matches the fixture                                                  │─────[Enter Details]╮
-│• #1 created: Readab│All headings are present                                                    │he input spans more…│
-│                    │                                                                            │ headings are prese…│
+ project : ○ #1 Readable report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
+│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+│Run blocked (7) · u │Title                                                                       │                    │
+│Budget 0 of 3 used  │Readable report                                                             │                    │
+╰────────────────────│Goal ↑ ↓                                                                    │────────────────────╯
+╭ Activity · #1 ─────│and all headings have long names.                                           │─────[Enter Details]╮
+│• #1 created: Readab│Preserve the original labels.                                               │he input spans more…│
+│                    │▏Goal middle one                                                            │ headings are prese…│
+│                    │Acceptance criteria (one per line) · 2                                      │                    │
+│                    │Export matches the fixture                                                  │                    │
+│                    │All headings are present                                                    │                    │
+│                    │                                                                            │                    │
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
@@ -361,22 +361,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
- Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
-╭ Workflow ──────────│Title                                                                       │────────────────────╮
-│Setup · Next: Owner │Readable report                                                             │                    │
-│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
-│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
-│Run blocked (7) · u │and all headings have long names.                                           │                    │
-│Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
-╰────────────────────│Acceptance criteria (one per line) · 3 ↑                                    │────────────────────╯
-╭ Activity · #1 ─────│Verify: All headings are present                                            │─────[Enter Details]╮
-│• #1 created: Readab│Keep the report readable when the input spans more than one terminal row    │he input spans more…│
-│                    │and all headings have long names.▏                                          │ headings are prese…│
+ project : ○ #1 Readable report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
+│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+│Run blocked (7) · u │Title                                                                       │                    │
+│Budget 0 of 3 used  │Readable report                                                             │                    │
+╰────────────────────│Goal ↓                                                                      │────────────────────╯
+╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
+│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
+│                    │Preserve the original labels.                                               │ headings are prese…│
+│                    │Acceptance criteria (one per line) · 3 ↑                                    │                    │
+│                    │Verify: All headings are present                                            │                    │
+│                    │Keep the report readable when the input spans more than one terminal row    │                    │
+│                    │and all headings have long names.▏                                          │                    │
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
@@ -392,22 +392,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
- #1 Readable report  ╭ Edit task ─────────────────────────────────────────────────────────────────╮
- Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │
-╭ Workflow ──────────│Title                                                                       │────────────────────╮
-│Setup · Next: Owner │Readable report                                                             │                    │
-│‖ Setup → ○ Baseline│Goal ↓                                                                      │                    │
-│Run blocked · Missin│!Keep the report readable when the input spans more than one terminal row   │                    │
-│Run blocked (7) · u │and all headings have long names.                                           │                    │
-│Budget 0 of 3 used  │Preserve the original labels.                                               │                    │
-╰────────────────────│Acceptance criteria (one per line) · 3 ↑                                    │────────────────────╯
-╭ Activity · #1 ─────│Verify: All headings are present                                            │─────[Enter Details]╮
-│• #1 created: Readab│Keep the report readable when the input spans more than one terminal row    │he input spans more…│
-│                    │and all headings have long names.                                           │ headings are prese…│
+ project : ○ #1 Readable report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Setup · Next: Owner · No attempts yet                                                                                 │
+│‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
+│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+│Run blocked (7) · u │Title                                                                       │                    │
+│Budget 0 of 3 used  │Readable report                                                             │                    │
+╰────────────────────│Goal ↓                                                                      │────────────────────╯
+╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
+│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
+│                    │Preserve the original labels.                                               │ headings are prese…│
+│                    │Acceptance criteria (one per line) · 3 ↑                                    │                    │
+│                    │Verify: All headings are present                                            │                    │
+│                    │Keep the report readable when the input spans more than one terminal row    │                    │
+│                    │and all headings have long names.                                           │                    │
 │                    │Kind                                                                        │                    │
 │                    │< AI >   click / Space to change                                            │                    │
 │                    │Approval                                                                    │                    │
@@ -423,22 +423,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
- project
- 0 Projects   1 Curre╭ Task settings ─────────────────────────────────────────────────────────────╮
- Current #1 · Pending│Default execution: codex/revised-default / medium                           │
- Queue · last task   │Blank model uses the project default. Entered effort overrides any default. │
- #1 Readable report  │With a custom model, blank effort means none.                               │
- Run blocked · Missin│Default category: AI → code, Docs → documents, Human → none                 │
-╭ Workflow ──────────│Default review lenses: none (ordinary single review)                        │────────────────────╮
-│Setup · Next: Owner │Execution provider/model                                                    │                    │
-│‖ Setup → ○ Baseline│codex/author▏                                                               │                    │
-│Run blocked · Missin│Execution effort (optional)                                                 │                    │
-│Run blocked (7) · u │high                                                                        │                    │
-│Budget 0 of 3 used  │Work category                                                               │                    │
-╰────────────────────│< Default >   click / Space to change                                       │────────────────────╯
-╭ Activity · #1 ─────│Review lens 1                                                               │─────[Enter Details]╮
-│• #1 created: Readab│< None (ordinary review) >   click / Space to change                        │he input spans more…│
-│                    │Review lens 2                                                               │ headings are prese…│
+ project : ○ #1 Readable report
+ 1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Default execution: codex/revised-default / medium                           │────────────────────╮
+│Setup · Next: Owner │Blank model uses the project default. Entered effort overrides any default. │                    │
+│‖ Setup → ○ Baseline│With a custom model, blank effort means none.                               │                    │
+│Run blocked · Missin│Default category: AI → code, Docs → documents, Human → none                 │                    │
+│Run blocked (7) · u │Default review lenses: none (ordinary single review)                        │                    │
+│Budget 0 of 3 used  │Execution provider/model                                                    │                    │
+╰────────────────────│codex/author▏                                                               │────────────────────╯
+╭ Activity · #1 ─────│Execution effort (optional)                                                 │─────[Enter Details]╮
+│• #1 created: Readab│high                                                                        │he input spans more…│
+│                    │Work category                                                               │ headings are prese…│
+│                    │< Default >   click / Space to change                                       │                    │
+│                    │Review lens 1                                                               │                    │
+│                    │< None (ordinary review) >   click / Space to change                        │                    │
+│                    │Review lens 2                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Review lens 3                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │

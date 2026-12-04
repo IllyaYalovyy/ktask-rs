@@ -1,13 +1,13 @@
 @@ WHITESPACE DEFAULT FORM · 100x30 · keyboard
- project
- 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
- No current│Default execution: codex/default / medium                                   │
- Queue · no│Blank model uses the project default. Entered effort overrides any default. │
- Current Ta│With a custom model, blank effort means none.                               │
-           │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Ready ───│Default review lenses: none (ordinary single review)                        │──────────╮
-│No current│Execution provider/model                                                    │          │
-│Set up thi│▏                                                                           │          │
+ project : No current task
+ 1 Current ╭ Task settings ─────────────────────────────────────────────────────────────╮0 Projects
+╭ Ready ───│Default execution: codex/default / medium                                   │──────────╮
+│No current│Blank model uses the project default. Entered effort overrides any default. │          │
+│Set up thi│With a custom model, blank effort means none.                               │          │
+│          │Default category: AI → code, Docs → documents, Human → none                 │          │
+│          │Default review lenses: none (ordinary single review)                        │          │
+│          │Execution provider/model                                                    │          │
+│          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │          │
 │          │Work category                                                               │          │
@@ -30,10 +30,8 @@
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE DEFAULT SAVED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 1 · History 0
- Queue · last task
+ project : ○ #1 Default whitespace task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -56,35 +54,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
 │                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [r Run] [u Readiness] [i Insert] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE DEFAULT MODELS · 100x30 · keyboard
- project
- 0 Projects╭ Task models and limits ────────────────────────────────────────────────────╮
- Current #1│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
- Queue · la│means unconfigured.                                                         │
- Queue · 1 │Apply current project defaults replaces all four role settings on Save.     │
-[f Filter: │Effective defaults preview:                                                 │
-╭ Queue · 1│Execution: codex/default / medium                                           │──────────╮
-│› #1   Pen│Review: claude/opus / high                                                  │ task     │
-│          │Validation: claude/sonnet / high                                            │ct check ·│
+ project : ○ #1 Default whitespace task
+ 1 Current ╭ Task models and limits ────────────────────────────────────────────────────╮0 Projects
+ Queue · 1 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
+[f Filter: │means unconfigured.                                                         │
+╭ Queue · 1│Apply current project defaults replaces all four role settings on Save.     │──────────╮
+│› #1   Pen│Effective defaults preview:                                                 │ task     │
+│          │Execution: codex/default / medium                                           │ct check ·│
+│          │Review: claude/opus / high                                                  │          │
+│          │Validation: claude/sonnet / high                                            │          │
 │          │Remediation: claude/fable / high                                            │          │
 │          │Execution provider/model                                                    │          │
 │          │codex/default▏                                                              │          │
 │          │Execution effort (blank = none)                                             │          │
-│          │medium                                                                      │          │
+│          │medium                                                                      │ yet      │
 │          │Review provider/model                                                       │          │
-│          │claude/opus                                                                 │ yet      │
-│          │Review effort (blank = none)                                                │          │
+│          │claude/opus                                                                 │          │
+│          │Review effort (blank = none)                                                │efault /  │
 │          │high                                                                        │          │
-│          │Validation provider/model                                                   │efault /  │
-│          │claude/sonnet                                                               │          │
-│          │Validation effort (blank = none)                                            │s / high  │
-│          │high                                                                        │/sonnet / │
+│          │Validation provider/model                                                   │s / high  │
+│          │claude/sonnet                                                               │/sonnet / │
+│          │Validation effort (blank = none)                                            │          │
+│          │high                                                                        │e/fable / │
 │          │Remediation provider/model                                                  │          │
-│          │claude/fable                                                                │e/fable / │
+│          │claude/fable                                                                │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
@@ -92,30 +92,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE EFFORT FORM · 100x30 · keyboard
- project
- 0 Projects╭ Task settings ─────────────────────────────────────────────────────────────╮
- Current #1│Default execution: codex/default / medium                                   │
- Queue · la│Blank model uses the project default. Entered effort overrides any default. │
- Queue · 1 │With a custom model, blank effort means none.                               │
-[f Filter: │Default category: AI → code, Docs → documents, Human → none                 │
-╭ Queue · 1│Default review lenses: none (ordinary single review)                        │──────────╮
-│› #1   Pen│Execution provider/model                                                    │ task     │
-│          │▏                                                                           │ct check ·│
+ project : ○ #1 Default whitespace task
+ 1 Current ╭ Task settings ─────────────────────────────────────────────────────────────╮0 Projects
+ Queue · 1 │Default execution: codex/default / medium                                   │
+[f Filter: │Blank model uses the project default. Entered effort overrides any default. │
+╭ Queue · 1│With a custom model, blank effort means none.                               │──────────╮
+│› #1   Pen│Default category: AI → code, Docs → documents, Human → none                 │ task     │
+│          │Default review lenses: none (ordinary single review)                        │ct check ·│
+│          │Execution provider/model                                                    │          │
+│          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
 │          │                                                                            │          │
 │          │Work category                                                               │          │
 │          │< Default >   click / Space to change                                       │          │
-│          │Review lens 1                                                               │          │
+│          │Review lens 1                                                               │ yet      │
 │          │< Project default >   click / Space to change                               │          │
-│          │Review lens 2                                                               │ yet      │
-│          │< - >   click / Space to change                                             │          │
-│          │Review lens 3                                                               │          │
+│          │Review lens 2                                                               │          │
 │          │< - >   click / Space to change                                             │efault /  │
-│          │Review lens 4                                                               │          │
+│          │Review lens 3                                                               │          │
 │          │< - >   click / Space to change                                             │s / high  │
-│          │Review lens 5                                                               │/sonnet / │
+│          │Review lens 4                                                               │/sonnet / │
 │          │< - >   click / Space to change                                             │          │
-│          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │e/fable / │
+│          │Review lens 5                                                               │e/fable / │
+│          │< - >   click / Space to change                                             │          │
+│          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear                                  │          │
 │          │[Back] [Copy] [Apply]                                                       │          │
 ╰──────────│                                                                            │──────────╯
@@ -123,10 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRIMMED EFFORT SAVED · 100x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Pending   |   Queue 2 · History 0
- Queue · Next #2: Trimmed effort task
+ project : ○ #1 Default whitespace task
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
@@ -147,6 +145,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││high                        │
 │                                                                    ││Remediation: claude/fable / │
 │                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯

@@ -1,15 +1,13 @@
 @@ INDIVIDUAL CHECK TIMEOUT · 120x34 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build …
- #1 Keep supervisor checks bounded
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Keep supervisor checks bounded
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · waiting · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build (400 ms). The …│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
@@ -29,20 +27,22 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 #1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT MANUAL RETRY · 120x34 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- No current task   |   Queue 0 · History 2
- Session: Queue · complete · no queued work
- Current Task
-
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                                       │
 │Inspect results in History, or add more work.                                                                         │
+│Queue run · complete                                                                                                  │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -69,17 +69,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Supervisor started · close TUI safely · Pause stops execution
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INDIVIDUAL CHECK TIMEOUT · 120x34 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Failed   |   Queue 2 · History 0
- Session: Queue · waiting · Next #2 · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build …
- #1 Keep supervisor checks bounded
- Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done
+ project : ✗ #1 Keep supervisor checks bounded
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Verify · Next: Owner · Attempt 1                                                                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
+│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
 │Budget 0 of 3 used                                                                                                    │
+│Queue run · waiting · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build (400 ms). The …│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
@@ -97,6 +95,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded                           ││                                                          │
 │• #1 revision 2 saved                                     ││                                                          │
 │• #1 created: Keep supervisor checks bounded              ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯

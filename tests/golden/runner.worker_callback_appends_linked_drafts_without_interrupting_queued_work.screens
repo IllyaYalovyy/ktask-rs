@@ -1,15 +1,12 @@
 @@ FOLLOW-UP RUNNING CURRENT · 105x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 4 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
- #1 Origin task
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Origin task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                                                   │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push      │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop                                            │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · running · Run requested                                                                    │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Workflow · Implement · repair round 0/10         ││Goal: Create result.txt containing verified       │
@@ -25,15 +22,16 @@
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 105x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 4 · History 0
- Session: Queue · running · Workflow · Implement · repair round 0/10 · Next #2 · Run requested
+ project : ▶ #1 Origin task
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 4 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
@@ -56,27 +54,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                        ││Execution: codex/execution / │
 │                                                                        ││none                         │
 │                                                                        ││Review: codex/review / none  │
+│                                                                        ││Validation: codex/validation │
+│                                                                        ││/ none                       │
 ╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 105x30 · keyboard
- project
- 0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #1 ·│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│
- Session: Que│Current Revision 1 · Origin task                                            │ted
- #1 Origin ta│Approval: ready · human: owner · Category: code (built-in, checks apply)    │
- Workflow · I│Goal: Create result.txt containing verified                                 │
-╭ Workflow ──│Acceptance: 1: result.txt contains verified                                 │Path]─[o Log]╮
-│Implement · │execution: codex/execution / none                                           │             │
-│✓ Setup <t> │review: codex/review / none                                                 │ – Push      │
-│Workflow · I│validation: codex/validation / none                                         │             │
-│Budget 0 of │remediation: codex/remediation / none                                       │             │
-╰────────────│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │─────────────╯
-╭ Activity · │Task usage: ? new tokens                                                    │nter Details]╮
-│• Workflow ·│Follow-up #3: Discovered follow-up                                          │rified       │
-│• Current ta│Follow-up #4: Second discovery                                              │             │
-│• #1 created│Attempt 1 · #1: running · revision 1 · active <t> · waiting <t>             │s            │
+ project : ▶ #1 Origin task
+ 1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
+╭ Workflow ──│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│Path]─[o Log]╮
+│Implement · │Current Revision 1 · Origin task                                            │             │
+│✓ Setup <t> │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ – Push      │
+│Workflow · I│Goal: Create result.txt containing verified                                 │             │
+│Budget 0 of │Acceptance: 1: result.txt contains verified                                 │             │
+│Queue run · │execution: codex/execution / none                                           │             │
+╰────────────│review: codex/review / none                                                 │─────────────╯
+╭ Activity · │validation: codex/validation / none                                         │nter Details]╮
+│• Workflow ·│remediation: codex/remediation / none                                       │rified       │
+│• Current ta│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
+│• #1 created│Task usage: ? new tokens                                                    │s            │
+│            │Follow-up #3: Discovered follow-up                                          │             │
+│            │Follow-up #4: Second discovery                                              │             │
+│            │Attempt 1 · #1: running · revision 1 · active <t> · waiting <t>             │             │
 │            │  Outcome: in progress                                                      │             │
 │            │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │             │
 │            │unknown · output unknown · ? new tokens                                     │             │
@@ -92,33 +92,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING CURRENT · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 4 · History
- Session: Queue · running · Workflow · Implement · repair round 0/10 …
- #1 Origin task
- Workflow · Implement · repair round 0/10 · p Pause · s Stop
+ project : ▶ #1 Origin task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Worker · Attempt 1                                │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
 │Budget 0 of 3 used                                                  │
+│Queue run · running · Run requested                                 │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Workflow · Implement · repair  ││Goal: Create result.txt containi…│
 │  round 0/10                     ││Proof: result.txt contains verif…│
 │• Current task attempt recorded  ││Follow-ups: #3, #4 · Queue for d…│
 │• #1 created: Origin task        ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 70x22 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · supervisor alive · <t> |   Queue 4 · History
- Session: Queue · running · Workflow · Implement · repair round 0/10 …
+ project : ▶ #1 Origin task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 4 ─────────────────────────────────────────────────────╮
@@ -133,12 +131,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 70x22 · mouse
- project
+ project : ▶ #1 Origin task
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │remediation: codex/remediation / none                               │
 │Attempt limit: 3 · Task limit: Off · Stage limit: Off               │
@@ -161,18 +161,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP CURRENT · 105x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
- #3 Discovered follow-up
- Pending revision 1 · needs approval · v Approve / n Reject
+ project : ! #3 Discovered follow-up
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
 │Setup · Next: Owner · No attempts yet                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Pending revision 1 · needs approval · v Approve / n Reject                                             │
 │Run blocked (2) · u Readiness                                                                          │
 │Budget 0 of 3 used                                                                                     │
+│Queue run · waiting · Stopped: task #3 needs approval                                                  │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity · #3 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Queue review left drafts unchanged: command      ││Goal: Investigate discovered work                 │
@@ -187,15 +184,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
 #3 [v Approve] [n Reject] [Enter Details] [p Pause] [D Mark done] [B Stop after] [c Models] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP QUEUE KEYBOARD · 105x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
+ project : ! #3 Discovered follow-up
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
@@ -218,46 +216,46 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                        ││Validation: codex/validation │
 │                                                                        ││/ none                       │
 │                                                                        ││Remediation:                 │
+│                                                                        ││codex/remediation / none     │
+│                                                                        ││                             │
 ╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP DETAIL KEYBOARD · 105x30 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 ·╭ Task details / attempts ───────────────────────────────────────────────────╮
- Session: Que│#3 v1 · Needs approval · ai                                                 │
- Queue · 2 sh│Discovered follow-up                                                        │
-[f Filter: Al│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │
-╭ Queue · 1 /│completion                                                                  │─────────────╮
-│› #3   Needs│Current Revision 1 · Discovered follow-up                                   │w-up         │
-│  #4   Needs│Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │val · AI     │
+ project : ! #3 Discovered follow-up
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
+ Queue · 2 sh╭ Task details / attempts ───────────────────────────────────────────────────╮
+[f Filter: Al│#3 v1 · Needs approval · ai                                                 │
+╭ Queue · 1 /│Discovered follow-up                                                        │─────────────╮
+│› #3   Needs│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │w-up         │
+│  #4   Needs│completion                                                                  │val · AI     │
+│            │Current Revision 1 · Discovered follow-up                                   │             │
+│            │Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │e discovered │
 │            │apply)                                                                      │             │
-│            │Goal: Investigate discovered work                                           │e discovered │
-│            │Acceptance: 1: Review the discovery                                         │             │
+│            │Goal: Investigate discovered work                                           │             │
+│            │Acceptance: 1: Review the discovery                                         │e discovery  │
 │            │execution: codex/execution / none                                           │             │
-│            │review: codex/review / none                                                 │e discovery  │
-│            │validation: codex/validation / none                                         │             │
-│            │remediation: codex/remediation / none                                       │ne yet       │
-│            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ask #1,      │
+│            │review: codex/review / none                                                 │ne yet       │
+│            │validation: codex/validation / none                                         │ask #1,      │
+│            │remediation: codex/remediation / none                                       │             │
+│            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
 │            │Task usage: none yet                                                        │             │
-│            │Follow-up from task #1, attempt #1                                          │             │
+│            │Follow-up from task #1, attempt #1                                          │/execution / │
 │            │No attempt evidence recorded.                                               │             │
-│            │Find output                                                                 │/execution / │
-│            │▏                                                                           │             │
-│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │view / none  │
-│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │x/validation │
-│            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │             │
+│            │Find output                                                                 │view / none  │
+│            │▏                                                                           │x/validation │
+│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+│            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │n / none     │
 │            │[Refresh] [Up] [Down] [Close] [Copy]                                        │             │
 ╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
 #3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP HISTORY MOUSE · 105x30 · mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #3 · Needs approval   |   Queue 2 · History 2
- Session: Queue · waiting · Next #4 · Stopped: task #3 needs approval
+ project : ! #3 Discovered follow-up
+ 1 Current  2 Queue  3 History                                                      9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
 ╭ History · 2 / 2 · Finished Attempts Time Usage ──────────────────╮╭ Details ──────────────────────────╮
@@ -280,37 +278,39 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                  ││Validation: codex/validation / none│
 │                                                                  ││Remediation: codex/remediation /   │
 │                                                                  ││none                               │
+│                                                                  ││Attempt 1 · Done · Active <t>      │
+│                                                                  ││3 calls · uncached 180 · cache read│
 ╰──────────────────────────────────────────────────────────────────╯╰───────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [S Stats] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not stop them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP SOURCE DETAIL MOUSE · 105x30 · mouse
- project
- 0 Projects  ╭ Task details / attempts ───────────────────────────────────────────────────╮
- Current #3 ·│review: codex/review / none                                                 │
- Session: Que│validation: codex/validation / none                                         │
- History · 2 │remediation: codex/remediation / none                                       │
-[f Filter: Al│Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │
-╭ History · 2│Task usage: 210 new tokens                                                  │─────────────╮
-│  #2   Done │Follow-up #3: Discovered follow-up                                          │             │
-│› #1   Done │Follow-up #4: Second discovery                                              │ss · AI ·    │
-│            │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │             │
+ project : ! #3 Discovered follow-up
+ 1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
+ History · 2 │review: codex/review / none                                                 │
+[f Filter: Al│validation: codex/validation / none                                         │
+╭ History · 2│remediation: codex/remediation / none                                       │─────────────╮
+│  #2   Done │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
+│› #1   Done │Task usage: 210 new tokens                                                  │ss · AI ·    │
+│            │Follow-up #3: Discovered follow-up                                          │             │
+│            │Follow-up #4: Second discovery                                              │             │
+│            │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │t containing │
 │            │  Outcome: Checks, independent review and validation passed after 0 repair  │             │
-│            │rounds                                                                      │t containing │
-│            │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │             │
+│            │rounds                                                                      │             │
+│            │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │ains verified│
 │            │30 · 210 new tokens                                                         │             │
-│            │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │ains verified│
-│            │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │             │
-│            │  review: codex/review / none · 1 calls · uncached 60 · cache read 40 ·     │tokens       │
-│            │cache write 0 · output 10 · 70 new tokens · provider time <t>               │ed follow-up │
-│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │iscovery     │
-│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │             │
-│            │Resolution: system: runner · Checks, independent review and validation      │             │
-│            │passed after 0 repair rounds                                                │tion / none  │
-│            │Resolution: succeeded · system: runner · Checks, independent review and     │ none        │
-│            │validation passed after 0 repair rounds · <epoch>                           │dation / none│
-│            │←/→ section · PgUp/PgDn · Esc close                                         │ediation /   │
-│            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │             │
+│            │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │tokens       │
+│            │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │ed follow-up │
+│            │  review: codex/review / none · 1 calls · uncached 60 · cache read 40 ·     │iscovery     │
+│            │cache write 0 · output 10 · 70 new tokens · provider time <t>               │             │
+│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │             │
+│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │tion / none  │
+│            │Resolution: system: runner · Checks, independent review and validation      │ none        │
+│            │passed after 0 repair rounds                                                │dation / none│
+│            │Resolution: succeeded · system: runner · Checks, independent review and     │ediation /   │
+│            │validation passed after 0 repair rounds · <epoch>                           │             │
+│            │←/→ section · PgUp/PgDn · Esc close                                         │ive <t>      │
+│            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │ · cache read│
 ╰────────────│                                                                            │─────────────╯
 #1 [Enter Det│                                                                            │ats] [F8 More]
 Runs happen i╰────────────────────────────────────────────────────────────────────────────╯

@@ -1,11 +1,11 @@
 @@ LARGE SQLITE QUEUE · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #121 · Pending   |   Queue 120 · History 120
- Queue · Next #122: Durable task 122
+ project : ○ #121 Durable task 121
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 120 / 120 · Queued ────────────────────────────────────────╮
+│  #228 Pending  Durable task 228                                    │
+│  #229 Pending  Durable task 229                                    │
 │  #230 Pending  Durable task 230                                    │
 │  #231 Pending  Durable task 231                                    │
 │  #232 Pending  Durable task 232                                    │
@@ -22,10 +22,8 @@
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY · 70x22 · keyboard
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #121 · Pending   |   Queue 120 · History 120
- Queue · Next #122: Durable task 122
+ project : ○ #121 Durable task 121
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 120 shown / 120 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ History · 1 / 120 · Finished Attempts Time Usage ──────────────────╮
@@ -40,12 +38,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #112 Done     [Human] Durable task 112 <date> 0 <t> -             │
 │  #111 Done     [Human] Durable task 111 <date> 0 <t> -             │
 │  #110 Done     [Human] Durable task 110 <date> 0 <t> -             │
+│  #109 Done     [Human] Durable task 109 <date> 0 <t> -             │
+│  #108 Done     [Human] Durable task 108 <date> 0 <t> -             │
 ╰────────────────────────────────────────────────────────────────────╯
 #120 [Enter Details] [C Copy to queue] [d Discussion] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY DETAILS · 70x22 · keyboard
- project
+ project : ○ #121 Durable task 121
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#120 Durable task 120                                               │
 │Outcome: Owner completed                                            │

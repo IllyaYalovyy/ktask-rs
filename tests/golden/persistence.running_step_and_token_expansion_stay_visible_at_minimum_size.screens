@@ -1,10 +1,6 @@
 @@ RUNNING USAGE MINIMUM · 70x22 · keyboard+mouse
- project
- 0 Projects   1 Current   2 Queue   3 History   4 Config   5 About
- Current #1 · Running · runner stopped · <t> |   Queue 1 · History 0
- Queue · last task
- #1 Running usage
- Supervisor missing · Resume continues the attempt
+ project : ‖ #1 Running usage
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Implement · Next: Owner · Attempt 1                                 │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
@@ -17,12 +13,16 @@
 │• #1 created: Running usage      ││Proof: Survives restart          │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 #1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
 Runs happen in a background supervisor; quitting this screen does not…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE DETAILS MINIMUM · 70x22 · keyboard+mouse
- project
+ project : ‖ #1 Running usage
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Attempt 1 / 1 · #1 · revision 1 · running                           │
 │Outcome: No outcome recorded                                        │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE EXACT MINIMUM · 70x22 · keyboard
- project
+ project : ‖ #1 Running usage
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Running usage                                          │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE EXACT MINIMUM · 70x22 · mouse
- project
+ project : ‖ #1 Running usage
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │

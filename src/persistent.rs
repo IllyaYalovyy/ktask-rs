@@ -1028,7 +1028,8 @@ impl StoredWorkspace {
             | DialogKind::StoredImport(_)
             | DialogKind::Export
             | DialogKind::FileOverwrite { .. } => return self.transfer(screen, dialog),
-            DialogKind::Help
+            DialogKind::About
+            | DialogKind::Help
             | DialogKind::Stats
             | DialogKind::Events
             // The application applies these: they act on projects, not on this one's tasks.
@@ -1663,7 +1664,7 @@ impl Backend for StoredWorkspace {
         self.stored.get(&id)
     }
 
-    fn information(&self, _screen: &Screen) -> String {
+    fn about(&self) -> String {
         format!(
             "{}\nA visual workspace for supervising AI coding tasks.\n\nCodex, Claude Code or OpenCode can execute, review and validate tasks.\n\nProduction and development use separate data roots.\n--demo uses simulated tasks. --paths shows data locations.",
             crate::PRODUCT
