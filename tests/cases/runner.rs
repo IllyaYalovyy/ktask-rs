@@ -2163,16 +2163,7 @@ fn launch_capacity_fixture() -> Result<Fixture> {
 
 /// Reserve the observer lease while a test drives continuation through another entry point.
 fn hold_fixture_observer(f: &Fixture) -> Result<std::fs::File> {
-    let runners = f.scratch.path().join("state/ktask-dev/runners");
-    fs::create_dir_all(&runners)?;
-    let lease = OpenOptions::new()
-        .read(true)
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .open(runners.join(".observer.lock"))?;
-    lease.try_lock()?;
-    Ok(lease)
+    support::hold_observer(&f.scratch.path().join("state/ktask-dev"))
 }
 
 fn terminal_with_capacity_wait(mouse: bool) -> Result<(Fixture, Terminal, String)> {
@@ -13072,6 +13063,12 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
             live.finish()?;
             run.0.kill()?;
             run.0.wait()?;
+            // An attempt waiting for a provider reset is lost only once the reset has
+            // passed with no supervisor. Reproduce that without waiting the minute out.
+            f.db()?.connection().execute(
+                "UPDATE attempts SET resume_at_ms=waiting_since_ms WHERE task_id=1",
+                [],
+            )?;
         }
         f.supervisor_stopped()?;
         let before = f.ok(&["show", "1"])?;

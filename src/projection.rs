@@ -232,6 +232,7 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
         .is_some_and(domain::Attempt::spends_coding_attempt);
     Ok(model::Task {
         id: task.id as usize,
+        discussion: task.discussion,
         stop_after_completion: task.stop_after_completion,
         origin: task
             .origin_task_id

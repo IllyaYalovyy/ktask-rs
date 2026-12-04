@@ -191,6 +191,7 @@ pub struct Task {
     pub stored_status: Option<Status>,
     pub stop_after_completion: bool,
     pub id: usize,
+    pub discussion: crate::application::discussion::Counts,
     pub origin: Option<(usize, usize)>,
     pub follow_ups: Vec<(usize, String)>,
     pub revisions: Vec<Revision>,
@@ -214,6 +215,7 @@ impl Task {
             stored_status: None,
             stop_after_completion: false,
             id,
+            discussion: Default::default(),
             origin: None,
             follow_ups: Vec::new(),
             revisions: vec![Revision {

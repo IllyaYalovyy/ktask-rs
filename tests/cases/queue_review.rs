@@ -132,6 +132,20 @@ fn task_discussion(f: &Fixture, task: &str) -> Result<Value> {
     Ok(f.ok(&["discussion", task])?["topics"].clone())
 }
 
+fn assert_published_question(f: &Fixture, proposal: &Value, snapshot: &str) -> Result<Value> {
+    let topic = task_discussion(f, "3")?;
+    assert!(topic[0]["title"].as_str().unwrap().contains(snapshot));
+    let message = &topic[0]["messages"][0];
+    assert_eq!(message["author"], "queue planner codex/queue-planner");
+    assert_eq!(message["author_kind"], "ai");
+    assert_eq!(message["body"], proposal["questions"][0]["question"]);
+    assert_eq!(message["revision"], 2);
+    assert_eq!(message["unanswered"], true);
+    assert_eq!(message["planning"], Value::Null);
+    assert_eq!(task_discussion(f, "1")?, json!([]));
+    Ok(topic)
+}
+
 fn snapshot_prompt(f: &Fixture) -> Result<(String, Value)> {
     let prompt = fs::read_to_string(file(f, "queue-review-prompt"))?;
     let (instruction, snapshot) = prompt.rsplit_once('\n').unwrap();
@@ -514,27 +528,19 @@ fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() ->
 
     assert_review_input(&f, id)?;
 
-    let topic = task_discussion(&f, "3")?;
-    assert!(topic[0]["title"].as_str().unwrap().contains(id));
-    assert_eq!(
-        topic[0]["messages"][0]["author"],
-        "queue planner codex/queue-planner"
-    );
-    assert_eq!(topic[0]["messages"][0]["author_kind"], "ai");
-    assert_eq!(
-        topic[0]["messages"][0]["body"],
-        proposal["questions"][0]["question"]
-    );
-    assert_eq!(topic[0]["messages"][0]["revision"], 2);
-    assert_eq!(topic[0]["messages"][0]["unanswered"], true);
-    assert_eq!(topic[0]["messages"][0]["planning"], Value::Null);
-    assert_eq!(task_discussion(&f, "1")?, json!([]));
+    let mut expected = before;
+    expected["tasks"][2]["discussion_messages"] = json!(1);
+    expected["tasks"][2]["new_discussion_messages"] = json!(1);
+    assert_eq!(f.ok(&["list", "--scope", "queue"])?, expected);
+
+    let topic = assert_published_question(&f, &proposal, id)?;
 
     // A retry after publication returns the original message receipt and no second question.
     let retried = f.ok(&["queue-review"])?;
     assert_eq!(retried, review);
+    expected["tasks"][2]["new_discussion_messages"] = json!(0);
+    assert_eq!(f.ok(&["list", "--scope", "queue"])?, expected);
     assert_eq!(task_discussion(&f, "3")?, topic);
-    assert_eq!(f.ok(&["list", "--scope", "queue"])?, before);
 
     let version = |index: usize| {
         review["reviewed_queue"][index]["version"]

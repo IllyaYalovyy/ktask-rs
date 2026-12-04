@@ -377,6 +377,13 @@ CREATE TABLE discussion_messages (
 CREATE INDEX ix_discussion_messages_topic ON discussion_messages(topic_id, id);
 CREATE INDEX ix_discussion_replies ON discussion_messages(reply_to) WHERE reply_to IS NOT NULL;
 CREATE INDEX ix_discussion_planner_messages ON discussion_messages(planner_request) WHERE planner_request IS NOT NULL;
+CREATE INDEX ix_discussion_ai_messages ON discussion_messages(task_id, id) WHERE author_kind = 'ai';
+
+-- The owner's latest seen AI message for each task. An absent row means nothing was seen.
+CREATE TABLE discussion_reads (
+    task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
+    seen_message_id INTEGER NOT NULL CHECK (seen_message_id > 0)
+) STRICT;
 
 CREATE TABLE discussion_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1458,7 +1465,11 @@ SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
          ELSE 'ready' END AS status,
     (SELECT count(*) FROM attempts spent WHERE spent.task_id = t.id AND spent.number > t.counted_from
         AND (spent.state = 'succeeded' OR (spent.state = 'failed'
-            AND spent.failure_category IN ('check', 'review', 'validation', 'agent', 'unknown')))) AS attempts_used
+            AND spent.failure_category IN ('check', 'review', 'validation', 'agent', 'unknown')))) AS attempts_used,
+    (SELECT count(*) FROM discussion_messages m WHERE m.task_id = t.id) AS discussion_messages,
+    (SELECT count(*) FROM discussion_messages m WHERE m.task_id = t.id AND m.author_kind = 'ai'
+        AND m.id > coalesce((SELECT seen_message_id FROM discussion_reads WHERE task_id = t.id), 0)
+    ) AS new_discussion_messages
 FROM tasks t
 LEFT JOIN task_revisions r ON r.task_id = t.id AND r.revision =
     (SELECT max(revision) FROM task_revisions WHERE task_id = t.id AND lifecycle = 'ready')

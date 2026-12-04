@@ -107,6 +107,180 @@ fn status(f: &Fixture, index: usize, key: &str, value: &str) -> Result<Value> {
     })
 }
 
+fn counts(task: &Value) -> (i64, i64) {
+    (
+        task["discussion_messages"].as_i64().unwrap(),
+        task["new_discussion_messages"].as_i64().unwrap(),
+    )
+}
+
+#[test]
+fn owner_print_acknowledges_discussion_after_successful_output() -> Result {
+    let f = setup()?;
+    f.add("Other conversation")?;
+    let post_as_ai = |task| {
+        f.ok(&[
+            "--actor-kind",
+            "ai",
+            "--actor",
+            "worker",
+            "discussion",
+            task,
+            "topic",
+            "Worker update",
+            "There is a result to review",
+        ])
+    };
+    post_as_ai("1")?;
+    post_as_ai("2")?;
+    let version = f.ok(&["show", "1"])?["version"].clone();
+
+    let (read, write) = nix::unistd::pipe()?;
+    drop(read);
+    let interrupted = f
+        .process()
+        .args(["discussion", "1"])
+        .stdout(Stdio::from(write))
+        .status()?;
+    assert_eq!(interrupted.code(), Some(141));
+    assert_eq!(counts(&f.ok(&["show", "1"])?), (1, 1));
+
+    let printed = f
+        .process()
+        .args(["--actor", "Mira", "discussion", "1"])
+        .output()?;
+    assert!(printed.status.success(), "{:?}", printed.stderr);
+    assert!(String::from_utf8(printed.stdout)?.contains("There is a result to review"));
+    let after = f.ok(&["list"])?;
+    assert_eq!(counts(&after["tasks"][0]), (1, 0));
+    assert_eq!(counts(&after["tasks"][1]), (1, 1));
+    assert_eq!(f.ok(&["show", "1"])?["version"], version);
+    f.ok(&["discussion", "2"])?;
+    f.ok(&["shutdown"])?;
+    assert_eq!(counts(&f.ok(&["show", "1"])?), (1, 0));
+    assert_eq!(counts(&f.ok(&["show", "2"])?), (1, 0));
+    Ok(())
+}
+
+#[test]
+fn pty_queue_updates_discussion_counts_for_owner_and_ai() -> Result {
+    let title =
+        "Check the complete discussion count on a task with a deliberately long Queue title";
+    for (width, height) in [(70, 22), (140, 45)] {
+        for mouse in [false, true] {
+            let f = setup()?;
+            f.ok(&["edit", "1", "--title", title])?;
+            f.add("A task without messages")?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            t.still("ready to open Queue", |s| s.contains("2 Queue"))?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            let empty = t.screen("queue without messages", |s| {
+                s.contains("Queue · 2 shown") && s.contains("A task without messages")
+            })?;
+            assert!(!empty.contains("Discussion:"));
+            support::record("queue without messages", mouse, &empty);
+
+            open(&mut t, mouse)?;
+            submit(&mut t, mouse, "Open")?;
+            t.screen("new owner topic editor", |s| {
+                s.contains("Start an independent discussion.") && s.contains("Topic title")
+            })?;
+            t.send("Owner's topic")?;
+            if mouse {
+                t.click("Message    ")?;
+            } else {
+                t.send("\t\t")?;
+            }
+            t.send("An owner message")?;
+            submit(&mut t, mouse, "Save")?;
+            t.screen("owner topic posted", |s| {
+                s.contains("An owner message") && s.contains("#1 · Owner's topic")
+            })?;
+            close(&mut t, mouse)?;
+            let owner = t.still("owner message has no new count", |s| {
+                queue_count(s, "1") && (width == 70 || s.contains("1 total · 0 new"))
+            })?;
+            support::record("owner message has no new count", mouse, &owner);
+
+            f.ok(&[
+                "--actor-kind",
+                "ai",
+                "--actor",
+                "worker",
+                "discussion",
+                "1",
+                "topic",
+                "Worker's topic",
+                "An AI topic opener",
+            ])?;
+            let opener = t.still("AI topic updates the open Queue", |s| {
+                queue_count(s, "2 +1")
+            })?;
+            support::record("AI topic updates the open Queue", mouse, &opener);
+            f.ok(&[
+                "--actor-kind",
+                "ai",
+                "--actor",
+                "planner",
+                "discussion",
+                "1",
+                "reply",
+                "1",
+                "An AI reply",
+                "--reply-to",
+                "1",
+            ])?;
+            let reply = t.still("AI reply updates the open Queue", |s| {
+                queue_count(s, "3 +2") && (width == 70 || s.contains("3 total · 2 new"))
+            })?;
+            let (row, col) = reply
+                .lines()
+                .enumerate()
+                .find_map(|(row, line)| {
+                    line.find("3 +2").map(|col| {
+                        assert!(line[..col].contains('…'));
+                        (row, line[..col].chars().count())
+                    })
+                })
+                .unwrap();
+            assert!(!t.foreground_at(col, row, (255, 199, 105)));
+            assert!(t.foreground_at(col + 2, row, (255, 199, 105)));
+            assert!(t.foreground_at(col + 3, row, (255, 199, 105)));
+            support::record("AI reply updates the open Queue", mouse, &reply);
+
+            let ai = f.ok(&["--actor-kind", "ai", "--actor", "worker", "discussion", "1"])?;
+            assert_eq!(ai["topics"][0]["messages"][1]["body"], "An AI reply");
+            assert_eq!(ai["topics"][0]["messages"][1]["reply_to"], 1);
+            assert_eq!(counts(&f.ok(&["show", "1"])?), (3, 2));
+            let still_new = t.still("AI read leaves the count new", |s| queue_count(s, "3 +2"))?;
+            support::record("AI read leaves the count new", mouse, &still_new);
+
+            open(&mut t, mouse)?;
+            let opened = t.still("owner opened both topics", |s| {
+                s.contains("Owner's topic") && s.contains("Worker's topic")
+            })?;
+            support::record("owner opened Discussion", mouse, &opened);
+            close(&mut t, mouse)?;
+            let seen = t.still("owner read clears the new count", |s| {
+                queue_count(s, "3") && (width == 70 || s.contains("3 total · 0 new"))
+            })?;
+            support::record("owner read clears the new count", mouse, &seen);
+            assert_eq!(counts(&f.ok(&["show", "1"])?), (3, 0));
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
+fn queue_count(screen: &str, count: &str) -> bool {
+    screen.lines().any(|line| {
+        line.split('│').nth(1).is_some_and(|row| {
+            row.contains("Check the complete") && row.trim_end().ends_with(&format!(" {count}"))
+        })
+    })
+}
+
 #[test]
 fn cli_topics_planner_and_summary_survive_restart() -> Result {
     let f = setup()?;
@@ -163,8 +337,8 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
         "Challenge the proposed write design",
     ])?;
     support::eventually("planner question and adversarial critique", || {
-        let topics = discussion(&f)?;
-        Ok((topics[1]["messages"].as_array().unwrap().len() == 7).then_some(()))
+        let task = f.ok(&["show", "1"])?;
+        Ok((counts(&task) == (9, 2)).then_some(()))
     })?;
     let topics = discussion(&f)?;
     let encoding = topics[0]["messages"].as_array().unwrap();
@@ -1298,6 +1472,7 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
     for table in [
         "discussion_topics",
         "discussion_messages",
+        "discussion_reads",
         "discussion_requests",
     ] {
         let count =

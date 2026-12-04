@@ -1298,9 +1298,14 @@ impl Backend for StoredWorkspace {
             Action::ExportSettings | Action::ImportSettings => Some(self.open_settings(action)?),
             Action::Breakdown => Some(self.propose_breakdown(screen)?),
             Action::QueueReview => Some(self.start_queue_review(screen)?),
-            Action::Discussion => target
-                .map(|task| crate::discussion_ui::open(&self.service, task.id as i64, None))
-                .transpose()?,
+            Action::Discussion => {
+                let Some(task) = target else { return Ok(None) };
+                let (dialog, marked) = crate::discussion_ui::open(&self.service, task.id as i64)?;
+                if marked {
+                    self.reload(screen)?;
+                }
+                Some(dialog)
+            }
             Action::Add | Action::Insert | Action::Edit => Some(project_view::task_form(
                 screen,
                 action,
@@ -1363,8 +1368,12 @@ impl Backend for StoredWorkspace {
             dialog.kind,
             DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }
         ) {
+            let editing = matches!(dialog.kind, DialogKind::DiscussionEdit { .. });
             let paths = screen.instance.paths().map_err(|error| error.to_string())?;
             crate::discussion_ui::apply(&mut self.service, &paths, dialog)?;
+            if editing {
+                self.reload(screen)?;
+            }
             return Ok(false);
         }
         if matches!(&dialog.kind, DialogKind::Move(proposal) if proposal.position == proposal.original)

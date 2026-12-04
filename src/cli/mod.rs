@@ -822,14 +822,38 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             cli.json,
         );
     }
-    let mut reply = execute::command(&mut service, &paths.config, &paths.cache, &paths, command)?;
+    execute_project_command(&mut service, &paths, command, cli.json)
+}
+
+fn execute_project_command(
+    service: &mut Service,
+    paths: &crate::instance::Paths,
+    command: &Command,
+    json_output: bool,
+) -> Result<()> {
+    let (mut reply, viewed_discussion) = if let Command::Discussion {
+        target,
+        action: None,
+    } = command
+    {
+        let topics = service.discussion(target.id)?;
+        (
+            discussion::transcript(target.id, &topics),
+            Some((target.id, topics)),
+        )
+    } else {
+        (
+            execute::command(service, &paths.config, &paths.cache, paths, command)?,
+            None,
+        )
+    };
     let continuation = if matches!(command, Command::DependencyDecline { .. }) {
-        crate::runner::continue_pending_session(&mut service, &paths)
+        crate::runner::continue_pending_session(service, paths)
     } else if matches!(
         command,
         Command::Answer { .. } | Command::Approve { .. } | Command::Done { .. }
     ) {
-        crate::runner::continue_after_intervention(&mut service, &paths)
+        crate::runner::continue_after_intervention(service, paths)
     } else {
         Ok(false)
     };
@@ -842,9 +866,13 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             .push_str(&format!("Continuation could not be confirmed: {message}\n"));
     }
     if service.instance_needs_observer().unwrap_or(false) {
-        crate::runner::observer::ensure(&paths);
+        crate::runner::observer::ensure(paths);
     }
-    emit(reply, cli.json)
+    emit(reply, json_output)?;
+    if let Some((task, topics)) = viewed_discussion {
+        service.mark_discussion_seen(task, &topics)?;
+    }
+    Ok(())
 }
 
 fn validate(cli: &Cli) -> Result<()> {

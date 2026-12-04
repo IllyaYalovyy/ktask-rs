@@ -60,6 +60,12 @@ const FAILED_HANDOFF: &str = "r.state='failed' AND EXISTS(
     SELECT 1 FROM discussion_messages m WHERE m.id=r.source_message
       AND m.kind IN ('decision','constraint','hint'))";
 
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Counts {
+    pub total: i64,
+    pub new: i64,
+}
+
 #[derive(Debug, Serialize)]
 pub struct Topic {
     pub id: i64,
@@ -195,6 +201,31 @@ impl Service {
         let topics = topics(&tx, task)?;
         tx.commit()?;
         Ok(topics)
+    }
+
+    /// Acknowledge only the displayed snapshot. A later append stays new and an
+    /// older snapshot cannot move the read position backwards.
+    pub(crate) fn mark_discussion_seen(&self, task: i64, topics: &[Topic]) -> Result<bool> {
+        if !matches!(self.actor.kind, ActorKind::Human) {
+            return Ok(false);
+        }
+        let Some(latest) = topics
+            .iter()
+            .flat_map(|topic| &topic.messages)
+            .filter(|message| message.author_kind == "ai")
+            .map(|message| message.id)
+            .max()
+        else {
+            return Ok(false);
+        };
+        let changed = self.db.connection().execute(
+            "INSERT INTO discussion_reads(task_id, seen_message_id)
+             SELECT id, ?3 FROM tasks WHERE id=?1 AND project_id=?2 AND lifecycle<>'deleted'
+             ON CONFLICT(task_id) DO UPDATE SET seen_message_id=excluded.seen_message_id
+             WHERE excluded.seen_message_id > discussion_reads.seen_message_id",
+            params![task, self.project_id, latest],
+        )?;
+        Ok(changed > 0)
     }
 
     pub(crate) fn discussion_version(&self, task: i64) -> Result<i64> {
@@ -1138,4 +1169,58 @@ fn queue_review_topic(
         params![task, title],
     )?;
     Ok(db.last_insert_rowid())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn delayed_discussion_read_keeps_concurrent_posts_new_and_never_rewinds() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let root = scratch.path().join("project");
+        std::fs::create_dir(&root)?;
+        let state = scratch.path().join("state");
+        let mut owner = Service::open(Database::open_in(&state)?, &root, None)?;
+        let mut ai = Service::find(Database::open_in(&state)?, &root)?.unwrap();
+        ai.set_actor(Actor {
+            kind: ActorKind::Ai,
+            name: "worker".into(),
+        })?;
+        let task = owner.create(
+            &[Definition {
+                title: "Concurrent discussion".into(),
+                goal: "Acknowledge a snapshot".into(),
+                kind: Kind::Human,
+                category: None,
+                lenses: None,
+                criteria: vec!["Later posts stay new".into()],
+                models: Default::default(),
+                attempt_limit: None,
+                timeout_ms: None,
+                stage_timeout_ms: None,
+                check_runs: 1,
+            }],
+            None,
+            true,
+        )?[0];
+        let post = Post {
+            kind: MessageKind::Comment,
+            body: "Worker update",
+            reply_to: None,
+            planning: None,
+        };
+        let first = ai.post_discussion(task, None, None, "Updates", post)?;
+        let older = owner.discussion(task)?;
+        ai.post_discussion(task, None, Some(first.topic), "", post)?;
+        let newer = owner.discussion(task)?;
+
+        assert!(owner.mark_discussion_seen(task, &older)?);
+        assert_eq!(owner.task(task)?.unwrap().discussion.new, 1);
+        assert!(owner.mark_discussion_seen(task, &newer)?);
+        assert!(!owner.mark_discussion_seen(task, &older)?);
+        assert_eq!(owner.task(task)?.unwrap().discussion.new, 0);
+        Ok(())
+    }
 }

@@ -28,15 +28,15 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner failure with recovery action · 100x28 · keyboard+mouse
- project : ○ #1 Plan the result
+ project : ○ #1 Revise the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
 ╭ Activity │Topic #1 · Output paths                                                     │r Details]╮
-│• Task cre│                                                                            │ified     │
-│          │#1 · v2 · human owner · comment                                             │          │
+│• revision│                                                                            │ified     │
+│• Task cre│#1 · v2 · human owner · comment                                             │          │
 │          │Keep the existing paths                                                     │          │
 │          │                                                                            │          │
 │          │#2 · v2 · human owner · question · unanswered · planner failed · next       │          │
@@ -132,15 +132,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner failure with recovery action · 140x45 · keyboard+mouse
- project : ○ #1 Plan the result
+ project : ○ #1 Revise the result
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Ready                                                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
+│• revision 2 saved                                                  ││Goal: Create result.txt containing verified                         │
+│• Task created                                                      ││Proof: result.txt contains verified                                 │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

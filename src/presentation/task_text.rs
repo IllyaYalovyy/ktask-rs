@@ -498,6 +498,7 @@ mod tests {
     fn sample() -> Task {
         Task {
             id: 7,
+            discussion: Default::default(),
             version: 4,
             lifecycle: "open".into(),
             status: "failed".into(),

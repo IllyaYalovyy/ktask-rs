@@ -88,6 +88,8 @@ fn previous_v1_opens_in_real_binary_with_history_and_tui_screen() -> Result {
     assert_eq!(reply["ok"], true);
     assert_eq!(reply["data"]["stop_after_completion"], false);
     assert_eq!(reply["data"]["definition"]["check_runs"], 1);
+    assert_eq!(reply["data"]["discussion_messages"], 0);
+    assert_eq!(reply["data"]["new_discussion_messages"], 0);
     let db = Connection::open(&db_path)?;
     assert_eq!(before, retained_data(&db)?);
     for table in ["tasks", "task_revisions", "attempts"] {

@@ -5,25 +5,25 @@ use super::{
 };
 use crate::application::{
     Service,
-    discussion::{MessageKind, PlanningMode, Post, Posted},
+    discussion::{MessageKind, PlanningMode, Post, Posted, Topic},
 };
 use serde_json::json;
 
 pub(super) fn command(
     service: &mut Service,
     task: &Target,
-    action: Option<&DiscussionAction>,
+    action: &DiscussionAction,
 ) -> Result<Reply> {
     let id = task.id;
     let version = task.if_version;
     let posted = match action {
-        Some(DiscussionAction::Topic { title, message }) => {
+        DiscussionAction::Topic { title, message } => {
             service.post_discussion(id, version, None, title, post(message))?
         }
-        Some(DiscussionAction::Reply { topic, message }) => {
+        DiscussionAction::Reply { topic, message } => {
             service.post_discussion(id, version, Some(*topic), "", post(message))?
         }
-        Some(DiscussionAction::Challenge { topic, body }) => service.post_discussion(
+        DiscussionAction::Challenge { topic, body } => service.post_discussion(
             id,
             version,
             Some(*topic),
@@ -35,7 +35,7 @@ pub(super) fn command(
                 planning: Some(PlanningMode::Challenge),
             },
         )?,
-        Some(DiscussionAction::Promote { message, title }) => {
+        DiscussionAction::Promote { message, title } => {
             let promoted = service.promote_discussion(id, version, *message, title)?;
             let topic = promoted.topic;
             let text = promoted.duplicate_notice(*message).map_or_else(
@@ -48,24 +48,24 @@ pub(super) fn command(
                 text,
             });
         }
-        None => {
-            let topics = service.discussion(id)?;
-            let mut text = format!("Task #{id} discussion\n");
-            for topic in &topics {
-                text.push('\n');
-                topic.write_transcript(&mut text, safe, "  ");
-            }
-            return Ok(Reply {
-                data: json!({"task":id,"topics":topics}),
-                text,
-            });
-        }
     };
     Ok(receipt(
         id,
         &posted,
-        matches!(action, Some(DiscussionAction::Challenge { .. })),
+        matches!(action, DiscussionAction::Challenge { .. }),
     ))
+}
+
+pub(super) fn transcript(id: i64, topics: &[Topic]) -> Reply {
+    let mut text = format!("Task #{id} discussion\n");
+    for topic in topics {
+        text.push('\n');
+        topic.write_transcript(&mut text, safe, "  ");
+    }
+    Reply {
+        data: json!({"task":id,"topics":topics}),
+        text,
+    }
 }
 
 fn post(message: &DiscussionMessage) -> Post<'_> {

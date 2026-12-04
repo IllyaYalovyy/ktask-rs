@@ -1,0 +1,483 @@
+@@ queue without messages · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with …│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner message has no new count · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task wit… 1│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI topic updates the open Queue · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task … 2 +1│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI reply updates the open Queue · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task … 3 +2│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI read leaves the count new · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task … 3 +2│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner opened Discussion · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+│#1 · Owner's topic                                                  │
+│#2 · Worker's topic                                                 │
+│Action                                                              │
+│< Open topic >   click / Space to change                            │
+│Topic                                                               │
+│< #1 · Owner's topic >   click / Space to change                    │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Open] [Close] [Up] [Down]                                   │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner read clears the new count · 70x22 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a …
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task wit… 3│
+│  #2   Pending  A task without messages                             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ queue without messages · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a deliberate… codex/execution││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                          codex/execution││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner message has no new count · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delibera… codex/execution 1││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                        codex/execution  ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 1 total · 0 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI topic updates the open Queue · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delib… codex/execution 2 +1││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                     codex/execution     ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 2 total · 1 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI reply updates the open Queue · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delib… codex/execution 3 +2││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                     codex/execution     ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 3 total · 2 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI read leaves the count new · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delib… codex/execution 3 +2││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                     codex/execution     ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 3 total · 2 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner opened Discussion · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delibera… codex/execution 3││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                        codex/execution  ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 3 total · 0 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │#1 · Owner's topic                                                          │0 · none yet                  │
+│                              │#2 · Worker's topic                                                         │                              │
+│                              │Action                                                                      │                              │
+│                              │< Open topic >   click / Space to change                                    │ codex/execution / none       │
+│                              │Topic                                                                       │dex/review / none             │
+│                              │< #1 · Owner's topic >   click / Space to change                            │: codex/validation / none     │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n: codex/remediation / none   │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ owner read clears the new count · 140x45 · keyboard+mouse
+ project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Check the complete discussion count on a task with a delibera… codex/execution 3││Check the complete discussion count on a│
+│  #2   Pending  A task without messages                                        codex/execution  ││task with a deliberately long Queue     │
+│                                                                                                ││title                                   │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 3 total · 0 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                                                                                                ││verified                                │
+│                                                                                                ││                                        │
+│                                                                                                ││Check: result.txt contains verified     │
+│                                                                                                ││                                        │
+│                                                                                                ││Attempts: 0 · none yet                  │
+│                                                                                                ││                                        │
+│                                                                                                ││Models:                                 │
+│                                                                                                ││Execution: codex/execution / none       │
+│                                                                                                ││Review: codex/review / none             │
+│                                                                                                ││Validation: codex/validation / none     │
+│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

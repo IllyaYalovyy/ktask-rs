@@ -25,8 +25,25 @@ pub(crate) enum Edit {
     Promote,
 }
 
-pub(crate) fn open(service: &Service, task: i64, selected: Option<i64>) -> Result<Dialog, String> {
+pub(crate) fn open(service: &Service, task: i64) -> Result<(Dialog, bool), String> {
     let topics = service.discussion(task).map_err(|e| e.to_string())?;
+    let dialog = browser(task, None, &topics);
+    let marked = service
+        .mark_discussion_seen(task, &topics)
+        .map_err(|e| e.to_string())?;
+    Ok((dialog, marked))
+}
+
+pub(crate) fn show_topic(
+    service: &Service,
+    task: i64,
+    selected: Option<i64>,
+) -> Result<Dialog, String> {
+    let topics = service.discussion(task).map_err(|e| e.to_string())?;
+    Ok(browser(task, selected, &topics))
+}
+
+fn browser(task: i64, selected: Option<i64>, topics: &[Topic]) -> Dialog {
     let selected_topic = topics.iter().find(|topic| Some(topic.id) == selected);
     let (operations, primary): (&[&str], _) = if topics.is_empty() {
         (&["New topic", "Knowledge"], "New topic")
@@ -55,15 +72,15 @@ pub(crate) fn open(service: &Service, task: i64, selected: Option<i64>) -> Resul
         let choices: Vec<_> = options.iter().map(String::as_str).collect();
         fields.push(Field::choice(TOPIC, &choices, &options[0]));
     }
-    Ok(Dialog::new(
+    Dialog::new(
         DialogKind::Discussion {
             task,
             topic: selected,
         },
         &format!("Task #{task} · Discussion"),
-        &body(&topics, selected_topic),
+        &body(topics, selected_topic),
         fields,
-    ))
+    )
 }
 
 pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<bool, String> {
@@ -82,7 +99,7 @@ pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<bool, St
             let topic = optional_value(dialog, TOPIC).to_owned();
             let action = dialog.get(ACTION).to_owned();
             let focus = dialog.focus;
-            *dialog = open(service, task, None)?;
+            *dialog = browser(task, None, &topics);
             if let Some(field) = dialog.fields.get_mut(1)
                 && field.choices.contains(&topic)
             {
@@ -180,7 +197,7 @@ pub(crate) fn apply(
         }
         Err(error) => return Err(error.to_string()),
     };
-    *dialog = open(service, task, Some(topic))?;
+    *dialog = show_topic(service, task, Some(topic))?;
     if let Some(notice) = notice {
         dialog.error = notice;
     }
@@ -195,8 +212,8 @@ fn browse(
 ) -> Result<Dialog, String> {
     let selected = || topic.ok_or_else(|| "Open a topic first".to_owned());
     let edit = match dialog.get(ACTION) {
-        "All topics" => return open(service, task, None),
-        "Open topic" => return open(service, task, Some(chosen_topic(dialog)?)),
+        "All topics" => return show_topic(service, task, None),
+        "Open topic" => return show_topic(service, task, Some(chosen_topic(dialog)?)),
         "Knowledge" => return crate::knowledge_ui::open(service, task, topic, ""),
         "New topic" => Edit::New,
         "Reply" => Edit::Reply(selected()?),

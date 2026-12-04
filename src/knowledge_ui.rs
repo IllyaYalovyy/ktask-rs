@@ -148,7 +148,7 @@ pub(crate) fn apply(
         Page::Catalog => {
             *dialog = match dialog.get(ACTION) {
                 "Return to discussion" => {
-                    crate::discussion_ui::open(service, session.task, session.topic)?
+                    crate::discussion_ui::show_topic(service, session.task, session.topic)?
                 }
                 "Draft from message" => {
                     let number = dialog

@@ -319,6 +319,7 @@ erDiagram
 ```mermaid
 erDiagram
     tasks ||--o{ discussion_topics : "task_id"
+    tasks ||--o| discussion_reads : "task_id"
     discussion_messages o|--o| discussion_topics : "task_id, origin_message"
     discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
     task_revisions ||--o{ discussion_messages : "task_id, revision"
@@ -798,6 +799,21 @@ Planner messages identify the provider and model in their author field.
 - Index `ix_discussion_messages_topic` on `(topic_id, id)`.
 - Partial index `ix_discussion_replies` on `(reply_to)` for non-NULL replies.
 - Partial index `ix_discussion_planner_messages` on `(planner_request)` for non-NULL planning requests.
+- Partial index `ix_discussion_ai_messages` on `(task_id, id)` for AI messages.
+
+### discussion_reads
+
+The owner's read position advances through the last AI message in the discussion snapshot
+they opened or printed. A missing row leaves all AI messages new. A later post stays new,
+and acknowledging an older snapshot leaves the read position where it is.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Task whose discussion the owner read. |
+| `seen_message_id` | INTEGER | no | Highest acknowledged AI message ID. |
+
+- PK `(task_id)`.
+- FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
 
 ### discussion_requests
 
@@ -2248,7 +2264,7 @@ User-scope (`project_id` NULL) and project-scope work categories: how to execute
 
 | View | Definition |
 | --- | --- |
-| `task_details` | Task + newest ready revision + newer pending draft + latest attempt; status and attempts_used are derived |
+| `task_details` | Task + newest ready revision + newer pending draft + latest attempt. Derives status, attempts_used, discussion_messages, and new_discussion_messages. |
 | `queue_tasks` | task_details with NULL closed_at_ms |
 | `history_tasks` | task_details with non-NULL closed_at_ms |
 | `current_tasks` | One queue row per project: running attempt first, otherwise smallest order_key |

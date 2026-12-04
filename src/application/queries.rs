@@ -34,7 +34,7 @@ impl Event {
     }
 }
 
-const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms, stop_after_completion";
+const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages";
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,
@@ -65,6 +65,10 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
         counted_from: r.get(10)?,
         closed_at_ms: r.get(11)?,
         stop_after_completion: r.get(12)?,
+        discussion: discussion::Counts {
+            total: r.get(13)?,
+            new: r.get(14)?,
+        },
     })
 }
 fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {

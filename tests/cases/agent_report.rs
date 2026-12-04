@@ -457,6 +457,9 @@ fn a_failed_task_with_no_runner_is_investigated_without_changes() -> Result {
         "File exists",
     ])?;
     fs::write(fixture.root().join("worker-fails"), "")?;
+    // The instance observer assesses a failed run by itself, whenever its next look
+    // comes. Without it, only the investigation could change what is compared below.
+    let _observer = support::hold_observer(&fixture.root().join("state/ktask-dev"))?;
     // Every task turn ends without a verdict until the runner gives up.
     let output = fixture.run(&["run"])?;
     assert_eq!(output.status.code(), Some(4), "{output:?}");

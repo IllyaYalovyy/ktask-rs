@@ -351,24 +351,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending  Export CSV                                         codex/execution││Improve reports                   │
-│  #2   Pending  Define report schema                               codex/execution││#3 · Queued · AI                  │
-│› #3   Pending  Improve reports                                    codex/execution││                                  │
-│  #4   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮reports             │
+│  #1   Pending  Export CSV                                       codex/execution  ││Improve reports                   │
+│  #2   Pending  Define report schema                             codex/execution  ││#3 · Queued · AI                  │
+│› #3   Pending  Improve reports                                  codex/execution 1││                                  │
+│  #4   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮total · 0 new       │
 │                    │Topic #1 · Queue review                                                     │                    │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx            │ are better         │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx            │reports             │
 │                    │                                                                            │                    │
-│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │none yet            │
+│                    │#1 · v1 · ai queue planner codex/queue-planner · question · unanswered      │ are better         │
 │                    │Which report behavior should change?                                        │                    │
-│                    │Action                                                                      │                    │
-│                    │< Reply >   click / Space to change                                         │ex/execution / none │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │review / none       │
+│                    │Action                                                                      │none yet            │
+│                    │< Reply >   click / Space to change                                         │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │ex/execution / none │
+│                    │[Copy] [Open] [Close] [Up] [Down]                                           │review / none       │
 │                    │                                                                            │dex/validation /    │
-│                    │[Copy] [Open] [Close] [Up] [Down]                                           │                    │
-│                    │                                                                            │odex/remediation /  │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││                                  │
-│                                                                                  ││                                  │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

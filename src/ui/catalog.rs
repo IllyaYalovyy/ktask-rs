@@ -1,11 +1,11 @@
 //! Queue and History: a filtered list of tasks beside the selected task's details.
 use super::{
-    ACCENT, buttons, content, panel, status_color,
+    ACCENT, WARN, buttons, content, panel, status_color,
     text::{shortened, width},
 };
 use crate::{
     app::{Action, App, View},
-    application::situation::Situation,
+    application::{discussion, situation::Situation},
     backend::Column,
     presentation::{Kind, Revision, Status, Task, model_summary, role_models},
 };
@@ -21,6 +21,7 @@ const QUEUE_SPLIT_MIN_WIDTH: u16 = 100;
 const QUEUE_TITLE_MIN_WIDTH: usize = 44;
 // Space for the toolbar's labels, brackets and gaps, including Details and Move.
 const TOOLBAR_CONTROL_WIDTH: usize = 56;
+const DISCUSSION_WIDTH: usize = 8;
 
 const MODEL: &[Column] = &[Column {
     name: "Model",
@@ -34,6 +35,7 @@ pub(super) struct Entry {
     pub title: String,
     /// Cells right of the title, one per column.
     pub cells: Vec<String>,
+    discussion: DiscussionCell,
 }
 
 /// A laid-out row: "#id Status " in the status color, the title padded to fill the width,
@@ -43,6 +45,41 @@ pub(super) struct Row {
     pub prefix: String,
     pub title: String,
     pub cells: String,
+    new_messages: String,
+}
+
+#[derive(Default)]
+struct DiscussionCell {
+    total: String,
+    new: String,
+}
+
+impl DiscussionCell {
+    fn from_counts(counts: discussion::Counts) -> Self {
+        if counts.total == 0 {
+            return Self::default();
+        }
+        let mut cell = Self {
+            total: counts.total.to_string(),
+            new: if counts.new == 0 {
+                String::new()
+            } else {
+                format!(" +{}", counts.new)
+            },
+        };
+        // The Details pane has the exact counts when both numbers cannot fit here.
+        if cell.width() > DISCUSSION_WIDTH {
+            cell.total = "1k+".into();
+        }
+        if cell.width() > DISCUSSION_WIDTH {
+            cell.new = " +1k+".into();
+        }
+        cell
+    }
+
+    fn width(&self) -> usize {
+        self.total.len() + self.new.len()
+    }
 }
 
 /// Rows for `entries` in `width` cells. IDs and statuses take at least "#123 Pending ";
@@ -69,6 +106,11 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
                 .unwrap_or(0)
         })
         .collect();
+    let discussion_width = entries
+        .iter()
+        .map(|entry| entry.discussion.width())
+        .max()
+        .unwrap_or(0);
     entries
         .iter()
         .map(|entry| {
@@ -77,7 +119,7 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
                 entry.id,
                 entry.status.label()
             );
-            let cells: String = entry
+            let mut cells: String = entry
                 .cells
                 .iter()
                 .zip(columns.iter().zip(&cell_widths))
@@ -90,13 +132,21 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
                     }
                 })
                 .collect();
-            let title_width = width.saturating_sub(self::width(&prefix) + self::width(&cells));
+            let new_messages = entry.discussion.new.clone();
+            if discussion_width > 0 {
+                let pad = " ".repeat(1 + discussion_width - entry.discussion.width());
+                cells.push_str(&pad);
+                cells.push_str(&entry.discussion.total);
+            }
+            let title_width = width
+                .saturating_sub(self::width(&prefix) + self::width(&cells) + new_messages.len());
             let title = shortened(&entry.title, title_width);
             let gap = " ".repeat(title_width.saturating_sub(self::width(&title)));
             Row {
                 prefix,
                 title: title + &gap,
                 cells,
+                new_messages,
             }
         })
         .collect()
@@ -171,8 +221,16 @@ fn details(app: &App, task: &Task) -> String {
     } else {
         ""
     };
+    let discussion = if app.view == View::Queue && task.discussion.total > 0 {
+        format!(
+            "\n\nDiscussion: {} total · {} new",
+            task.discussion.total, task.discussion.new
+        )
+    } else {
+        String::new()
+    };
     format!(
-        "{marker}{}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
+        "{marker}{}\n#{} · {} · {}{}{discussion}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
         revision.title,
         task.id,
         status,
@@ -279,7 +337,7 @@ pub(super) fn draw(
         .position(|id| Some(*id) == app.catalog().selected);
     app.page_size = list.height.saturating_sub(2) as usize;
     app.list_rect = list;
-    // Reserve title space before giving any cells to the model.
+    // Bound the model column. The discussion cell takes its space from the title.
     let row_width = usize::from(list.width.saturating_sub(4));
     let id_width = visible
         .iter()
@@ -341,6 +399,11 @@ pub(super) fn draw(
                     id: task.id,
                     status,
                     title: tagged(task, revision),
+                    discussion: if app.view == View::Queue {
+                        DiscussionCell::from_counts(task.discussion)
+                    } else {
+                        DiscussionCell::default()
+                    },
                     cells: match app.view {
                         _ if columns.is_empty() => Vec::new(),
                         View::History => app.backend.history_cells(task),
@@ -357,6 +420,7 @@ pub(super) fn draw(
                     Span::styled(row.prefix, Style::new().fg(status_color(entry.status))),
                     Span::raw(row.title),
                     Span::raw(row.cells),
+                    Span::styled(row.new_messages, Style::new().fg(WARN)),
                 ]))
             })
             .collect();
@@ -408,6 +472,7 @@ mod tests {
             status,
             title: title.into(),
             cells: cells.iter().map(|cell| (*cell).into()).collect(),
+            discussion: DiscussionCell::default(),
         }
     }
 
@@ -476,5 +541,15 @@ mod tests {
         );
         assert_eq!(rows[0].title, "");
         assert_eq!(rows[0].cells, " codex/gpt high");
+    }
+
+    #[test]
+    fn discussion_cell_with_large_counts_stays_within_eight_characters() {
+        let cell = DiscussionCell::from_counts(discussion::Counts {
+            total: i64::MAX,
+            new: 1000,
+        });
+        assert_eq!(cell.width(), DISCUSSION_WIDTH);
+        assert_eq!(cell.total + &cell.new, "1k+ +1k+");
     }
 }

@@ -690,9 +690,18 @@ pub(super) fn command(
 ) -> Result<Reply> {
     match command {
         Command::Knowledge { action } => super::knowledge::command(service, action),
-        Command::Discussion { target, action } => {
-            super::discussion::command(service, target, action.as_ref())
-        }
+        Command::Discussion {
+            target,
+            action: Some(action),
+        } => super::discussion::command(service, target, action),
+        // Fix-scoped reads print the discussion without acknowledging it for the owner.
+        Command::Discussion {
+            target,
+            action: None,
+        } => Ok(super::discussion::transcript(
+            target.id,
+            &service.discussion(target.id)?,
+        )),
         Command::Delivery {
             mode,
             remote,

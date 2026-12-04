@@ -398,6 +398,7 @@ pub struct CheckCounts {
 #[derive(Clone, Debug)]
 pub struct Task {
     pub id: i64,
+    pub discussion: discussion::Counts,
     pub version: i64,
     pub lifecycle: String,
     pub status: String,

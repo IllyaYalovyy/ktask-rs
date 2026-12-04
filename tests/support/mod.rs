@@ -102,6 +102,21 @@ pub fn write_executable(to: &Path, script: impl AsRef<[u8]>) -> Result {
     install_executable(to, Stdio::piped(), Some(script.as_ref()))
 }
 
+/// Holds the instance observer's lease of the instance whose state is in `state`, so that
+/// no observer starts there until the returned file is dropped.
+pub fn hold_observer(state: &Path) -> Result<std::fs::File> {
+    let runners = state.join("runners");
+    std::fs::create_dir_all(&runners)?;
+    let lease = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(runners.join(".observer.lock"))?;
+    lease.try_lock()?;
+    Ok(lease)
+}
+
 /// The kernel start time of `pid`, or None once it no longer exists. Unlike the pid,
 /// which the kernel reuses, the pair identifies one process.
 pub fn start_time(pid: u32) -> Result<Option<u64>> {
@@ -522,6 +537,14 @@ impl Terminal {
             .screen()
             .cell(row as u16, col as u16)
             .is_some_and(|cell| cell.bgcolor() == vt100::Color::Rgb(r, g, b))
+    }
+    pub fn foreground_at(&self, col: usize, row: usize, (r, g, b): (u8, u8, u8)) -> bool {
+        self.parser
+            .lock()
+            .unwrap()
+            .screen()
+            .cell(row as u16, col as u16)
+            .is_some_and(|cell| cell.fgcolor() == vt100::Color::Rgb(r, g, b))
     }
     pub fn bold_at(&self, col: usize, row: usize) -> bool {
         self.parser
