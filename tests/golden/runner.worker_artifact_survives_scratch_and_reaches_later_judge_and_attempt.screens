@@ -26,7 +26,7 @@
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │─────────────╯
-[r Retry] [p │[Find] [Up] [Down] [Close] [Copy]                                           │F8 More]
+[r Retry] [p │[Find] [Up] [Down] [Close] [Copy]                                           │ [F8 More]
              ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │                                                                            │             │
 │            ╰────────────────────────────────────────────────────────────────────────────╯             │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT OPEN · 125x42 · keyboard+mouse
@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
 │                      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
 ╰──────────────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │───────────────────────╯
-[r Retry] [p Pause] [s │[Find] [Up] [Down] [Close] [Copy]                                           │on] [a Add] [F8 More]
+[r Retry] [p Pause] [s │[Find] [Up] [Down] [Close] [Copy]                                           │[d Discussion] [F8 More]
                        ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse
@@ -143,6 +143,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                             ││                                                            │
 │                                                             ││                                                            │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

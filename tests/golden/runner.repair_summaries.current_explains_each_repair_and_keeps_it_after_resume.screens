@@ -18,7 +18,7 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY SUMMARY PENDING · 140x40 · keyboard+mouse
@@ -59,7 +59,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY NAMED TESTS · 70x22 · keyboard+mouse
@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  worker                         ││                                 │
 │• Entered Verify                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY NAMED TESTS · 140x40 · keyboard+mouse
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WORKER CLAIM WHILE VERIFYING · 70x22 · keyboard+mouse
@@ -146,7 +146,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Paused; useful work and        ││                                 │
 │  session retained               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WORKER CLAIM WHILE VERIFYING · 140x40 · keyboard+mouse
@@ -187,7 +187,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY SCREENS ONLY · 70x22 · keyboard+mouse
@@ -210,7 +210,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Pause requested; stopping      ││                                 │
 │  worker                         ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY SCREENS ONLY · 140x40 · keyboard+mouse
@@ -251,7 +251,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW BLOCKER · 70x22 · keyboard+mouse
@@ -274,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Repair                 ││                                 │
 │• Existing attempt resumed       ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW BLOCKER · 140x40 · keyboard+mouse
@@ -315,7 +315,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATION BLOCKERS · 70x22 · keyboard+mouse
@@ -338,7 +338,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  attempt for resume             ││                                 │
 │• Paused; useful work and        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIRS IN PATH · 70x22 · keyboard+mouse
@@ -425,7 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIRS IN PATH · 140x40 · keyboard+mouse
@@ -466,7 +466,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LAST REPAIR IN PATH · 140x40 · keyboard+mouse
@@ -507,7 +507,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIRS IN HISTORY · 70x22 · keyboard+mouse

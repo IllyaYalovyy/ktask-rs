@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED #3 · 70x22 · keyboard+mouse
@@ -248,7 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED #3 · 70x22 · keyboard+mouse
@@ -271,7 +271,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN stopped=true approval=ReviewRequired cancel=false PROPOSAL · 70x22 · keyboard+mouse
@@ -294,7 +294,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN APPLIED #4 · 70x22 · keyboard+mouse
@@ -340,7 +340,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN CANCELLED #4 · 70x22 · keyboard+mouse
@@ -363,6 +363,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [x Cancel] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

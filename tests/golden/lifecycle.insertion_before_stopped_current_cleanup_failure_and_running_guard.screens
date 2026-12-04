@@ -44,3 +44,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RETURN TO PAUSED TASK · 70x22 · keyboard
+ demo workspace : ‖ #241 Repair first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                       │
+│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
+│→ ○ Validate → – Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #242 done · Marked done by     ││Goal: Goal                       │
+│  owner                          ││Proof: Check                     │
+│• #242 saved · mock workspace    ││                                 │
+│• Current paused · later tasks   ││                                 │
+│  will not start                 ││                                 │
+│• Current running · simulation   ││                                 │
+│  only                           ││                                 │
+│• Workspace #241: owned scratch  ││                                 │
+│  cleaned (mock)                 ││                                 │
+│• Workspace #241: useful work    ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+#242 done · Marked done by owner
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -18,7 +18,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 #1 saved · mock workspace
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
@@ -49,6 +49,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 #1 saved · mock workspace
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

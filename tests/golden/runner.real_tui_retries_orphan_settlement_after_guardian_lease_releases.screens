@@ -18,7 +18,7 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard+mouse
@@ -51,7 +51,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTLED AFTER GUARDIAN LEASE · 70x22 · keyboard+mouse
@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTLED AFTER GUARDIAN LEASE · 110x32 · keyboard+mouse
@@ -107,6 +107,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

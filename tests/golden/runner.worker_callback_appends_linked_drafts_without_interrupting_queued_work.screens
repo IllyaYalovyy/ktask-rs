@@ -26,7 +26,7 @@
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 105x30 · keyboard
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │─────────────╯
-[p Pause] [s │[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
+[p Pause] [s │[Refresh] [Up] [Down] [Close] [Copy]                                        │[F8 More]
              ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING CURRENT · 70x22 · keyboard
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP APPENDED QUEUE · 70x22 · mouse

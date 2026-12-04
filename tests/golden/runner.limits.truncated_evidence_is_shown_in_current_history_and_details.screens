@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[+ Raise and resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Task created                        ││                                      │
 │• Resource limit scratch_bytes        ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[+ Raise and resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse

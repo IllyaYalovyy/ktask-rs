@@ -24,7 +24,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 100x28 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 100x28 · keyboard+mouse
@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 100x28 · keyboard+mouse
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 140x45 · keyboard+mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 140x45 · keyboard+mouse
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 140x45 · keyboard+mouse

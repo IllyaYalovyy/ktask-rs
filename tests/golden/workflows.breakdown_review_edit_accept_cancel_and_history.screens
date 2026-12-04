@@ -24,6 +24,6 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [o Log] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 #1 stopped · changes stashed (mock) · Run starts it fresh
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

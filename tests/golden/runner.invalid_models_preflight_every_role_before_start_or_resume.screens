@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 command conflict: execution effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=true · 120x36 · keyboard+mouse
@@ -217,7 +217,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 command conflict: review effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=true · 120x36 · keyboard+mouse
@@ -254,7 +254,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 command conflict: validation effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=true · 120x36 · keyboard+mouse
@@ -291,6 +291,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 command conflict: remediation effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

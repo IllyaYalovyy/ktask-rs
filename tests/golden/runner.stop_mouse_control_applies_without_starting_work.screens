@@ -26,7 +26,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE STOP PENDING · 100x30 · mouse
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

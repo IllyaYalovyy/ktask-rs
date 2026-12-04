@@ -18,7 +18,7 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT RAW LOG · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 Sent 15 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse

@@ -293,6 +293,9 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
     )?;
     key(&mut t, "\x1b", "Queue · 121 shown")?;
     key(&mut t, "1p", " : ‖ #241 ")?;
+    key(&mut t, "o", "Log · following")?;
+    key(&mut t, "o", "╭ Activity ")?;
+    key(&mut t, "o", "Log · following")?;
     key(
         &mut t,
         "2iCan precede paused\tGoal\tCheck\t\t241\r",
@@ -306,6 +309,14 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
             s.contains("checkpointed") && s.contains("cleaned")
         })?,
     );
+    t.send("\x1b")?;
+    t.screen("events closed", |s| !s.contains("Project events"))?;
+    key(&mut t, "D", "Mark done #242")?;
+    key(&mut t, "\r", " : ‖ #241 ")?;
+    let returned = t.screen("replaced Current log stays closed", |s| {
+        s.contains(" : ‖ #241 ") && s.contains("[o Log]") && !s.contains("╭ Log ·")
+    })?;
+    crate::support::record("RETURN TO PAUSED TASK", false, &returned);
     quit(&mut t)
 }
 

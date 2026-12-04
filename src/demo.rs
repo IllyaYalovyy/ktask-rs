@@ -147,9 +147,7 @@ impl DemoWorkspace {
         ));
         screen.history_catalog.selected = Some(task.id);
         screen.history.insert(0, task);
-        screen.follow = true;
-        screen.output = crate::app::Output::Hidden;
-        screen.log_offset = 0;
+        screen.reset_current_output();
         screen.reconcile();
         if self.queue_running
             && screen.current().is_some_and(|t| {
@@ -706,8 +704,7 @@ impl DemoWorkspace {
             (screen.queue, screen.history) = mock::dataset(&dataset);
             screen.queue_catalog = Catalog::default();
             screen.history_catalog = Catalog::default();
-            screen.follow = true;
-            screen.log_offset = 0;
+            screen.reset_current_output();
             screen.events = vec!["Mock workspace reset".into()];
             screen.task_events = screen.events.clone();
             self.last_workspace = screen.current().map(|t| t.id);
@@ -959,6 +956,7 @@ impl Backend for DemoWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
+        let previous = screen.current().map(|task| task.id);
         match dialog.kind.clone() {
             DialogKind::Task { id, insert } => self.save_task(screen, dialog, id, insert)?,
             DialogKind::Stop(_)
@@ -1091,6 +1089,9 @@ impl Backend for DemoWorkspace {
                 return Err("Disk operations require SQLite mode".into());
             }
             DialogKind::DeclineDependency(_) => return Err("No dependency request in demo".into()),
+        }
+        if screen.current().map(|task| task.id) != previous {
+            screen.reset_current_output();
         }
         Ok(true)
     }
@@ -1426,11 +1427,6 @@ fn close(screen: &mut Screen, id: usize, status: Status, reason: &str) -> Result
     task.resolution_reason = format!("Human: owner · {reason}");
     screen.history.insert(0, task);
     screen.history_catalog.selected = Some(id);
-    screen.follow = true;
-    if index == 0 {
-        screen.output = crate::app::Output::Hidden;
-    }
-    screen.log_offset = 0;
     screen.record(format!("#{id} {} · {reason}", badge(status).to_lowercase()));
     Ok(())
 }

@@ -36,7 +36,7 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PAUSED · 140x40 · keyboard+mouse
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · keyboard
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
@@ -200,7 +200,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [D Mark d│                                                                            │] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
@@ -241,7 +241,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [D Mark d│                                                                            │] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP EXPLICIT RUN COMPLETE · 140x40 · keyboard+mouse
@@ -364,7 +364,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
@@ -405,7 +405,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [D Mark d│                                                                            │] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
@@ -446,7 +446,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [D Mark d│                                                                            │] [d Discussion] [F8 More]
+[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse

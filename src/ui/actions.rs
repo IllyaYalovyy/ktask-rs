@@ -238,13 +238,21 @@ struct Bar {
 }
 
 fn fit(commands: &[Control], mut remaining: usize) -> Bar {
+    // Reserve the Current output button before fitting the run controls in front of it.
+    let mut output_width = commands
+        .iter()
+        .find(|control| control.action == Action::Output)
+        .map_or(0, |control| width(&control.drawn_label(None)) + 1);
     let mut tasks = Vec::new();
     let mut visible = Vec::new();
     let mut overflow = Vec::new();
     for &control in commands {
+        if control.action == Action::Output {
+            output_width = 0;
+        }
         let task = control.new_task(&tasks);
         let cells = width(&control.drawn_label(task)) + 1;
-        if cells <= remaining {
+        if cells <= remaining.saturating_sub(output_width) {
             visible.push(control);
             tasks.extend(task);
             remaining -= cells;

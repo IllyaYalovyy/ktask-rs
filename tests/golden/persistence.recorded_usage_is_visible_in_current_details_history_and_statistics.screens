@@ -41,7 +41,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE DETAILS · 100x45 · keyboard
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-[r Retry] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │F8 More]
+[r Retry] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │] [F8 More]
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE STATS · 100x45 · mouse
@@ -133,7 +133,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 70x45 · keyboard+mouse

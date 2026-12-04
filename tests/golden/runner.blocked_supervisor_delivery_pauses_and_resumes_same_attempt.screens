@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Clear stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKED SUPERVISOR PTY recovered · 120x36 · keyboard+mouse

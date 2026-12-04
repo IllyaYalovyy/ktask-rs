@@ -21,7 +21,7 @@
 │                                      ││                                      │
 │                                      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LEGACY WORKFLOW TIMING · 80x25 · keyboard
@@ -47,6 +47,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                      ││                                      │
 │                                      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

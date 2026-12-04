@@ -18,7 +18,7 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Sent 5 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EXPLICIT CONTROLS · 120x30 · keyboard
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 120x30 · mouse
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 120x30 · mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-[r Retry] [s Stop] [D│[Refresh] [Up] [Down] [Close] [Copy]                                        │d] [f Fix] [F8 More]
+[r Retry] [s Stop] [o│[Refresh] [Up] [Down] [Close] [Copy]                                        │s] [a Add] [F8 More]
 Sent 5 characters via╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EVENTS BUTTON · 120x30 · mouse
@@ -211,6 +211,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Sent 5 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

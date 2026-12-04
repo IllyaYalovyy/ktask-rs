@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  worker                         ││                                 │
 │• Existing attempt resumed       ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP CONFIRMATION FROM READINESS · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │• Existing attempt resumed       ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 4 saved               ││                                 │
 │• revision 3 saved               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[v Approve] [n Reject] [o Report] [D Mark done] [c Models] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 att…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER DRAFT · 120x34 · keyboard+mouse
@@ -145,7 +145,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER READY REVISION · 120x34 · keyboard+mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[c Checks] [m Models] [s Stop] [r Resume] [u Refresh] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Resume] [s Stop] [╰────────────────────────────────────────────────────────────────────────────╯Readiness] [F8 More]
+[r Resume] [s Stop] [╰────────────────────────────────────────────────────────────────────────────╯ion] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME BLOCKED BY THE NEWER DRAFT · 120x34 · keyboard+mouse
@@ -215,7 +215,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP CONFIRMATION FROM READINESS · 120x34 · keyboard+mouse
@@ -250,7 +250,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 120x34 · keyboard+mouse
@@ -285,6 +285,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+[v Approve] [n Reject] [o Report] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

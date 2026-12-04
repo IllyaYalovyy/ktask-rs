@@ -18,7 +18,7 @@
 │                                                                    │
 │LAST LOG MARKER                                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │LAST LOG MARKER                                                     │
 │NEW OUTPUT INVALIDATES CACHE                                        │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW OUTPUT INVALIDATES CACHE                                        │
 │OUTPUT DURING CONTINUOUS HOVER                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE CURRENT · 120x30 · keyboard
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │LAST LOG MARKER                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ POINTER FLOOD · 120x30 · mouse
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │LAST LOG MARKER                                                                                                       │
 │NEW OUTPUT INVALIDATES CACHE                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT REFRESH DURING HOVER · 120x30 · mouse
@@ -265,6 +265,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW OUTPUT INVALIDATES CACHE                                                                                          │
 │OUTPUT DURING CONTINUOUS HOVER                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

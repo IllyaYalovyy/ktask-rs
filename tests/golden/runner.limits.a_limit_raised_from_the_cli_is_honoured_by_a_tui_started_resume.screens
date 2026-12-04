@@ -32,7 +32,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 120x36 · keyboard+mouse
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND OPTIONAL RAISE · 80x24 · keyboard+mouse
@@ -94,7 +94,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Resource limit scratch_bytes        ││                                      │
 │  (project) set to 1048576 with…      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [D Mark done] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG OPEN · 70x22 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following ────────────────────────────────────[Enter Details]╮
+│Worker claim (unverified) · complete: Verified result               │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected    │
+│result.txt                                                          │
+│Check build: printf x >> "$HOME/check-runs"; head -c 3000000        │
+│/dev/zero > "$TMPDIR/flood.bin"; sleep 1; test -f result.txt        │
+│(timeout 3600000 ms)                                                │
+│Diagnosing resource limit breach: codex/remediation · read-only     │
+│{"judgment":{"action":"escalate","reason":"The use is not something │
+│a worker repair would change"}}                                     │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [o Report] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 80x24 · keyboard+mouse
@@ -119,6 +142,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt recorded       ││                                      │
 │• Task created                        ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [D Mark done] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [T Restart] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

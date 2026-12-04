@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM PAUSED · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [s Stop] [o Close output] [D Mark done] [e Edit] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM HUMAN · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• #2 done · Marked done by owner ││                                 │
 │• #1 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [c Models] [F8 More]
+[r Answer] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │• #1 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [c Models] [F8 More]
+[r Answer] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse

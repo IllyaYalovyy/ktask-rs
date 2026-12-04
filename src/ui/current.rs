@@ -26,16 +26,19 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     use Action::*;
     let (run, alternate) = run_controls(app);
     let raise_leads = run.1 == RaiseResume;
-    let manual = app
-        .current()
-        .is_some_and(|task| !task.definition().kind.runs_ai());
+    let has_output = app.enabled(Output);
+    let alternate_before_output = !raise_leads || has_output;
+    let manual_without_output = !has_output
+        && app
+            .current()
+            .is_some_and(|task| !task.definition().kind.runs_ai());
     let done = ("D Mark done", MarkDone);
     let pause = (!raise_leads || alternate.is_some()).then_some(("p Pause", Pause));
     let has_forward = [Run, Answer, Approve]
         .into_iter()
         .any(|action| app.enabled(action));
     let mut controls = vec![run];
-    if !raise_leads {
+    if alternate_before_output {
         controls.extend(alternate);
     }
     controls.extend([
@@ -46,17 +49,22 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     if !has_forward {
         controls.extend(pause);
     }
-    controls.extend(manual.then_some(done));
-    controls.extend([("Enter Details", Inspect), ("End Follow", Follow)]);
+    controls.extend(manual_without_output.then_some(done));
     // A queue waiting for the owner can still be paused, but its next action leads.
     if has_forward {
         controls.extend(pause);
     }
-    controls.extend([("X Decline", DeclineDependency), ("s Stop", Stop)]);
-    controls.extend((!manual).then_some(done));
+    controls.extend([
+        ("X Decline", DeclineDependency),
+        ("s Stop", Stop),
+        (output_label(app), Output),
+    ]);
+    controls.extend((!manual_without_output).then_some(done));
     controls.extend([
         (super::stop_after_label(app), SetStopAfter),
         ("T Restart", Restart),
+        ("Enter Details", Inspect),
+        ("End Follow", Follow),
         ("x Cancel", CancelTask),
         ("R Supersede", Supersede),
         ("c Models", Models),
@@ -79,7 +87,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         ("f Fix", Fix),
         ("S Stats", Stats),
     ]);
-    if raise_leads {
+    if !alternate_before_output {
         controls.extend(alternate);
     }
     controls

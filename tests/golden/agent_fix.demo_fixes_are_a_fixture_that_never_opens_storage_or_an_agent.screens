@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Start fix] [Cancel] [Up] [Down]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 70x22 · keyboard+mouse
@@ -216,7 +216,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REFUSAL · 120x36 · keyboard+mouse
@@ -253,7 +253,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO CONFIRMATION · 120x36 · keyboard+mouse
@@ -290,7 +290,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 120x36 · keyboard+mouse
@@ -327,7 +327,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [F8 More]
 Agent fix #4 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 120x36 · keyboard+mouse
@@ -364,7 +364,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Copy] [s Stop] [Older] [Newer] [b Fixes] [Up] [Down] [Close]               │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Retry] [s Stop] [D╰────────────────────────────────────────────────────────────────────────────╯d] [f Fix] [F8 More]
+[r Retry] [s Stop] [o╰────────────────────────────────────────────────────────────────────────────╯s] [a Add] [F8 More]
 Agent fix #4 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 120x36 · keyboard+mouse
@@ -401,7 +401,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-[r Retry] [s Stop] [D│                                                                            │d] [f Fix] [F8 More]
+[r Retry] [s Stop] [o│                                                                            │s] [a Add] [F8 More]
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO OLDER · 120x36 · keyboard+mouse
@@ -438,7 +438,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Older] [Newer] [b Fixes] [Up] [Down] [Close]                        │────────────────────╯
-[r Retry] [s Stop] [D│                                                                            │d] [f Fix] [F8 More]
+[r Retry] [s Stop] [o│                                                                            │s] [a Add] [F8 More]
 Agent fix #4 started ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 120x36 · keyboard+mouse

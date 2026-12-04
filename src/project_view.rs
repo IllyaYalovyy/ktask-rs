@@ -129,9 +129,7 @@ pub(crate) fn show(
     }
     screen.events = data.events.into_iter().map(|event| event.message).collect();
     if screen.current().map(|t| t.id) != previous {
-        screen.follow = true;
-        screen.output = crate::app::Output::Hidden;
-        screen.log_offset = 0;
+        screen.reset_current_output();
     }
     screen.reconcile();
     Ok(stored)

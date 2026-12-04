@@ -292,6 +292,31 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                         .is_some_and(|line| line.starts_with(resumed_bar))
             })?;
             crate::support::record("RESUME AND OPTIONAL RAISE", mouse, &raised);
+            if cols == 80 {
+                t.resize(70, 22)?;
+                t.screen("minimum size with output closed", |s| {
+                    s.lines().count() == 22 && s.contains("[o Log]")
+                })?;
+                press(&mut t, mouse, "o Log", "o")?;
+                let compact = t.screen("open log at minimum size", |s| {
+                    s.contains("╭ Log · following") && s.contains("[o Report]")
+                })?;
+                let bar = compact.lines().nth(19).unwrap();
+                assert!(
+                    bar.starts_with("[r Resume] [+ Raise and resume]")
+                        && bar.contains("[o Report]"),
+                    "{compact}"
+                );
+                crate::support::record("RESUME WITH LOG OPEN", mouse, &compact);
+                press(&mut t, mouse, "Esc Close", "\x1b")?;
+                t.screen("log closes before resizing back", |s| {
+                    !s.contains("╭ Log ·") && s.contains("[o Log]")
+                })?;
+                t.resize(cols, rows)?;
+                t.screen("original size restored", |s| {
+                    s.lines().count() == usize::from(rows)
+                })?;
+            }
             press(&mut t, mouse, "+ Raise and resume", "+")?;
             t.screen("Optional raise opens", |s| {
                 s.contains("╭ Raise and resume") && s.contains("8388608")

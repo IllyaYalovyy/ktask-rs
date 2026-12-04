@@ -6728,6 +6728,8 @@ fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
 #[test]
 fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
     let f = Fixture::new()?;
+    // Keep the observer away from the paused attempt until its old decision is on record.
+    let observer = hold_fixture_observer(&f)?;
     f.provider("shared-delivery-repair")?;
     fs::write(
         f.scratch.path().join("shared-repair-scenario"),
@@ -6744,6 +6746,7 @@ fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
         ["Instance observer approves an in-scope recovery: old decision\nConfirm the hook can see the required marker."],
     )?;
     fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
+    drop(observer);
     f.ok(&["run", "--background"])?;
     support::eventually("supervisor rejects the historical observer plan", || {
         Ok(f.scratch
@@ -11688,6 +11691,132 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
         summaries.join("\n")
     );
     f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> Result {
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            f.provider("overlap")?;
+            f.add("Keep the current log open")?;
+            f.add("Next task starts with output closed")?;
+            let marker = |name| f.scratch.path().join(name);
+            fs::write(marker("hold-repair"), "")?;
+            f.ok(&[
+                "check-set",
+                "build",
+                "--command",
+                r#"if [ -f result.txt ] && [ ! -f "$HOME/release-verify" ]; then
+                    until [ -f "$HOME/release-verify" ]; do sleep 0.05; done
+                    echo 'Verify needs one repair'
+                    exit 7
+                fi"#,
+            ])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            let bar_row = usize::from(rows - 3);
+            let bar = |screen: &str| screen.lines().nth(bar_row).unwrap_or_default().to_owned();
+            let bar_output = |t: &mut Terminal, screen: &str, label: &str| -> Result {
+                let (column, _) = support::location(&bar(screen), label)?;
+                if mouse {
+                    let (x, y) = (column + 1, bar_row + 1);
+                    t.send(&format!("\x1b[<0;{x};{y}M\x1b[<0;{x};{y}m"))
+                } else {
+                    t.send("o")
+                }
+            };
+            let log_open = |s: &str| s.contains("╭ Log · following");
+            let workflow = |s: &str| s.lines().nth(2).unwrap_or_default().to_owned();
+            let ready = t.screen("ready before the first attempt", |s| {
+                bar(s).contains("[r Run]")
+            })?;
+            assert!(!bar(&ready).contains("[o "), "{ready}");
+            press(&mut t, mouse, "r Run", "r")?;
+            let implement = t.screen("Implement runs with output closed", |s| {
+                s.contains("▶ Implement") && workflow(s).contains("[o Log]") && !log_open(s)
+            })?;
+            let actions = bar(&implement);
+            assert!(
+                actions.starts_with("[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after]"),
+                "{implement}"
+            );
+            if cols == 120 {
+                assert!(
+                    actions.contains("[B Stop after] [T Restart]"),
+                    "{implement}"
+                );
+            }
+            crate::support::record("IMPLEMENT OUTPUT ACTION", mouse, &implement);
+
+            bar_output(&mut t, &implement, "[o Log]")?;
+            t.screen("bar opens the log", log_open)?;
+
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("Queue opens", |s| s.contains("Queue · 2 shown"))?;
+            press(&mut t, mouse, "1 Current", "1")?;
+            let returned = t.screen("log is still open after visiting Queue", log_open)?;
+            crate::support::record("LOG AFTER NAVIGATION", mouse, &returned);
+
+            fs::write(marker("release"), "")?;
+            let verify = t.screen("log stays open when Verify starts", |s| {
+                log_open(s) && s.contains("▶ Verify")
+            })?;
+            crate::support::record("LOG DURING VERIFY", mouse, &verify);
+
+            fs::write(marker("release-verify"), "")?;
+            let repair = t.screen("log stays open in the first repair round", |s| {
+                log_open(s) && s.contains("▶ Repair") && s.contains("repair round 1 of 10")
+            })?;
+            assert!(
+                bar(&repair)
+                    .starts_with("[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after]"),
+                "{repair}"
+            );
+            crate::support::record("LOG DURING REPAIR", mouse, &repair);
+            bar_output(&mut t, &repair, "[o Report]")?;
+            let report = t.screen("Report action switches from log to report", |s| {
+                s.contains("╭ Report ") && bar(s).contains("[o Log]")
+            })?;
+            crate::support::record("REPORT DURING REPAIR", mouse, &report);
+            bar_output(&mut t, &report, "[o Log]")?;
+            t.screen("Log action switches back from report", log_open)?;
+            press(&mut t, mouse, "Esc Close", "\x1b")?;
+            t.screen("Esc closes the log", |s| {
+                !log_open(s) && !s.contains("╭ Report ") && !s.contains("[Esc Close]")
+            })?;
+            if mouse {
+                t.click("o Log")?; // The Workflow button is the first match.
+            } else {
+                t.send("o")?;
+            }
+            t.screen(
+                "Workflow button reopens the log before the task changes",
+                log_open,
+            )?;
+
+            f.ok(&["stop-after", "1"])?;
+            fs::write(marker("repair-released"), "")?;
+            f.state("succeeded")?;
+            f.supervisor_stopped()?;
+            t.screen("successor is current", |s| s.contains(" : ○ #2 "))?;
+            fs::remove_file(marker("release"))?;
+            press(&mut t, mouse, "r Run", "r")?;
+            let next = t.screen("successor starts with output closed", |s| {
+                s.contains(" : ▶ #2 ")
+                    && s.contains("▶ Implement")
+                    && workflow(s).contains("[o Log]")
+            })?;
+            assert!(!log_open(&next), "{next}");
+            crate::support::record("SUCCESSOR OUTPUT CLOSED", mouse, &next);
+            press(&mut t, mouse, "p Pause", "p")?;
+            t.screen("successor paused", |s| s.contains(" : ‖ #2 "))?;
+            f.supervisor_stopped()?;
+            t.send("q")?;
+            t.finish()?;
+            f.no_scratch()?;
+        }
+    }
     Ok(())
 }
 
@@ -16732,11 +16861,11 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
                 assert!(!workflow.contains(duplicate), "{running}");
             }
             let actions = running.lines().nth(usize::from(rows - 3)).unwrap();
-            for duplicate in ["#1", "[Enter Details]", "[o Log]", "[g Path]", "[l Events]"] {
+            for duplicate in ["#1", "[Enter Details]", "[g Path]", "[l Events]"] {
                 assert!(!actions.contains(duplicate), "{running}");
             }
             assert!(
-                actions.contains("[p Pause]") && actions.contains("[s Stop]"),
+                actions.starts_with("[p Pause] [s Stop] [o Log]"),
                 "{running}"
             );
             assert!(!running.contains("background supervisor"), "{running}");

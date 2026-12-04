@@ -30,7 +30,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 #1: Cancel is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop after…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REFUSED Supersede · 120x34 · keyboard
@@ -65,6 +65,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 #1: Supersede is not available for a failed task; it offers Retry, Edit, Stop, Restart, Mark done, Set or clear stop af…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

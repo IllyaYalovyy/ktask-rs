@@ -18,7 +18,7 @@
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG FROZEN ON MOUSE DOWN · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG UPDATED BEFORE DRAG · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Retry] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Close output] [D Mark done] [c Models] [F8 More]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG SELECTED AFTER UPDATE · 70x22 · mouse
@@ -87,6 +87,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Retry] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Close output] [D Mark done] [c Models] [F8 More]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

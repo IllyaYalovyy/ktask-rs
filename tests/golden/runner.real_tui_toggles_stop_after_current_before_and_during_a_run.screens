@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Clear stop after] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [T Restart] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUIT CONFIRMATION · 70x22 · keyboard+mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Clear stop after] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [T Restart] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 70x22 · keyboard+mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Task created                   ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Clear stop after] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [T Restart] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MARKED · 120x30 · keyboard+mouse
@@ -172,7 +172,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING MARKED · 120x30 · keyboard+mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Clear stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUIT CONFIRMATION · 120x30 · keyboard+mouse
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Clear stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED MARKED · 120x30 · keyboard+mouse
@@ -265,6 +265,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
+[r Resume] [s Stop] [o Log] [D Mark done] [B Clear stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

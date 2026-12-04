@@ -32,7 +32,7 @@
 │                    │[c Checks] [m Models] [p Pause] [s Stop] [r Retry] [u Refresh] [Close]      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Retry] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯sion] [F8 More]
+[r Retry] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse

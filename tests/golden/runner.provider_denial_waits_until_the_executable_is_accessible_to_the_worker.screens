@@ -28,7 +28,7 @@
 │               │                                                                            │               │
 │               │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │               │
 ╰───────────────│                                                                            │───────────────╯
-[r Recheck] [p P│                                                                            │iness] [F8 More]
+[r Recheck] [p P│                                                                            │on] [F8 More]
 Dependency not v╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
@@ -61,6 +61,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 Dependency wait cleared · r continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

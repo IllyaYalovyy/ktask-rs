@@ -481,6 +481,12 @@ impl Screen {
     pub fn current(&self) -> Option<&Task> {
         self.queue.first()
     }
+
+    pub(crate) fn reset_current_output(&mut self) {
+        self.follow = true;
+        self.output = Output::Hidden;
+        self.log_offset = 0;
+    }
     pub(crate) fn needs_initial_setup(&self) -> bool {
         self.current().is_none()
             && self.history.is_empty()

@@ -72,6 +72,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Event 5                        ││                                 │
 │• Event 4                        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

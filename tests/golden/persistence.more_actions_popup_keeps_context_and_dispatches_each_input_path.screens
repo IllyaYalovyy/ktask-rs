@@ -3,10 +3,10 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                       │
-│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
-│→ ✗ Validate <t> → ○ Commit → ○ Push              ╭ More actions ───╮
-│Why: Failed check with review finding             │ Current         │
-╰──────────────────────────────────────────────────│› c  Models      │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify ╭ More actions ───╮
+│→ ✗ Validate <t> → ○ Commit → ○ Push              │ Current         │
+│Why: Failed check with review finding             │› T  Restart     │
+╰──────────────────────────────────────────────────│  c  Models      │
 ╭ Activity ─────────────[l Events]╮╭ Task brief ───│  e  Edit        │
 │• Current task attempt recorded  ││Goal: Persist a│  d  Discussion  │
 │• Task created                   ││Proof: Survives│  u  Readiness   │
@@ -18,7 +18,7 @@
 │                                 ││               │  ?  Help        │
 │                                 ││               │  q  Quit        │
 ╰─────────────────────────────────╯╰───────────────╰─────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
@@ -175,11 +175,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                              ╭ More actions ───╮
 │                                                ││                              │ Current         │
 │                                                ││                              │› d  Discussion  │
 │                                                ││                              │  u  Readiness   │
+│                                                ││                              │  a  Add         │
 │                                                ││                              │  i  Investigate │
 │                                                ││                              │  f  Fix         │
 │                                                ││                              │ ktask           │
@@ -187,7 +187,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                              │  ?  Help        │
 │                                                ││                              │  q  Quit        │
 ╰────────────────────────────────────────────────╯╰──────────────────────────────╰─────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse

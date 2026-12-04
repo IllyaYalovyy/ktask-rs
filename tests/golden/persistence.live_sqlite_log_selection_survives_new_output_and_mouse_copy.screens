@@ -18,7 +18,7 @@
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=false · 70x22 · mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=false · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=false · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW SQLITE OUTPUT 06                                                │
 │NEW SQLITE OUTPUT 07                                                │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=false · 120x30 · keyboard
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=false · 120x30 · mouse
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=false · 120x30 · mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=false · 120x30 · mouse
@@ -211,7 +211,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW SQLITE OUTPUT 06                                                                                                  │
 │NEW SQLITE OUTPUT 07                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=true · 70x22 · keyboard
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=true · 70x22 · mouse
@@ -257,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=true · 70x22 · mouse
@@ -280,7 +280,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                  │
 │ANCHOR fixed text for mouse copy                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=true · 70x22 · mouse
@@ -303,7 +303,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW SQLITE OUTPUT 06                                                │
 │NEW SQLITE OUTPUT 07                                                │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [a Add] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE BEFORE release_over_copy=true · 120x30 · keyboard
@@ -334,7 +334,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE SELECTED release_over_copy=true · 120x30 · mouse
@@ -365,7 +365,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=true · 120x30 · mouse
@@ -396,7 +396,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=true · 120x30 · mouse
@@ -427,6 +427,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │NEW SQLITE OUTPUT 06                                                                                                  │
 │NEW SQLITE OUTPUT 07                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
