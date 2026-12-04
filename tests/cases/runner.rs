@@ -15061,9 +15061,9 @@ fn queue_readiness_actions_target_current_instead_of_the_selected_draft() -> Res
             })?;
             press(&mut t, mouse, "2 Queue", "2")?;
             t.screen("Queue open", |s| shows_view(s, "Queue"))?;
-            press(&mut t, mouse, "#2   Needs approval", "j")?;
+            press(&mut t, mouse, "#2   Draft", "j")?;
             let selected = t.screen("later draft selected", |s| {
-                s.contains("› #2   Needs approval")
+                s.contains("› #2   Draft")
                     && s.lines()
                         .nth(usize::from(rows - 3))
                         .is_some_and(|bar| bar.starts_with("#2 [v Approve]"))
@@ -15109,7 +15109,7 @@ fn queue_readiness_actions_target_current_instead_of_the_selected_draft() -> Res
 
             press(&mut t, mouse, "2 Queue", "2")?;
             t.screen("Queue still selects the later draft", |s| {
-                s.contains("› #2   Needs approval")
+                s.contains("› #2   Draft")
             })?;
             t.send("q")?;
             t.finish()?;
@@ -15619,7 +15619,7 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                 t.send("r")?;
             }
             let gate = t.screen("owner gate", |s| {
-                s.contains(if human { "Your task" } else { "Needs approval" })
+                s.contains(if human { "Your task" } else { "Draft" })
                     && s.contains("#2 ")
                     && s.contains("Owner gate")
                     && (human || s.contains("Queue review left drafts"))
@@ -15703,11 +15703,7 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
                 && s.contains("Owner gate")
                 && (human || s.contains("Queue review left drafts unchanged"))
                 && s.contains(if queue {
-                    if human {
-                        "│Your task"
-                    } else {
-                        "│Needs approval"
-                    }
+                    if human { "│Your task" } else { "│Draft" }
                 } else {
                     "Stopped after task #1 completed"
                 })
@@ -19449,7 +19445,7 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         press(&mut t, mouse, "2 Queue", "2")?;
         let queue = t.screen("deferred draft in Queue", |s| {
             s.contains("Queue · 1 shown / 1 total")
-                && s.contains("#2   Needs approval")
+                && s.contains("#2   Draft")
                 && s.contains("[finding #1] Legacy export")
                 && s.contains("Goal: Where: export.txt")
                 && s.contains("Impact: A boundary value")

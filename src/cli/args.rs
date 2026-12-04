@@ -759,8 +759,8 @@ pub enum Command {
     },
     /// Show one task: definition, revisions, attempts with steps, usage, cost and reports.
     ///
-    /// "state" is the task's place in the state machine: needs_approval, pending, running,
-    /// paused, needs_input, failed, done, cancelled or superseded.
+    /// Draft appears as needs_approval in the JSON "state" field. Other values include
+    /// pending, running, paused, needs_input, failed, done, cancelled and superseded.
     Show {
         /// Task ID.
         #[arg(value_parser = positive)]
@@ -823,7 +823,7 @@ pub enum Command {
     /// Change a task by appending a revision; unspecified fields are kept.
     ///
     /// The approval state is kept unless --approval is given. Edit is available for
-    /// Pending, Needs approval, Paused, Needs input and Failed tasks. Use Stop to
+    /// Pending, Draft, Paused, Needs input and Failed tasks. Use Stop to
     /// return a task in Needs dependency to Pending before editing.
     Edit {
         #[command(flatten)]

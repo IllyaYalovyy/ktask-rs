@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft only
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
 │Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
 ╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft only
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
 │Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
 ╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯

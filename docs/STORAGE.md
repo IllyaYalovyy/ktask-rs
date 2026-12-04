@@ -41,7 +41,7 @@ a second stored lifecycle. Running is pinned by the attempt. Otherwise current i
 unfinished task in execution order: failure blocks later work, but insertion before non-running
 current can make remediation current. New/unapproved current is never silently skipped.
 The task states shown to owners (`application::lifecycle::State`) derive from this view and
-the live attempt's wait reason: new → Needs approval; ready → Pending; running, or waiting for a
+the live attempt's wait reason: new → Draft; ready → Pending; running, or waiting for a
 provider limit → Running; paused → Paused; waiting on a question → Needs input; failed → Failed;
 succeeded/succeeded_override → Done; superseded → Superseded; cancelled (and older deleted or
 failed_skipped rows) → Cancelled. Each state offers a fixed set of actions; every command

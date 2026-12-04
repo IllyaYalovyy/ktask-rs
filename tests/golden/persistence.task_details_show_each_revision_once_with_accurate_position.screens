@@ -2,8 +2,8 @@
  project : ! #1 Current ready revision
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                ╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
-│‖ Setup → ○ Baseline → ○ Imple│#1 v3 · Needs approval · ai                                                 │                              │
+│Draft                         ╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
+│‖ Setup → ○ Baseline → ○ Imple│#1 v3 · Draft · ai                                                          │                              │
 │Why: Pending revision 3 · Unap│Current ready revision                                                      │                              │
 ╰──────────────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╯
 ╭ Activity ────────────────────│completion                                                                  │───────────────[Enter Details]╮

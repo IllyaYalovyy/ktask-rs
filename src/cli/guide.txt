@@ -161,7 +161,8 @@ AGENT FIXES (repair one project on request; only the owner starts it: no --actor
   listed with status refused. Its changes are recorded as actor "agent fix #N" (AI).
 
 STATES ("state" in list, show and current; "actions" lists what each offers)
-  needs_approval  no approved revision, or a newer draft: approve, reject, edit, move, done
+  Draft           no approved revision, or a newer draft: approve, reject, edit, move, done
+                  The JSON "state" value is needs_approval.
   pending         queued; run, edit, move, cancel, supersede --by IDS, done
   running         an attempt is executing, or waiting for a provider limit (attempt
                   wait_reason "rate_limit", resume_at_ms; it resumes by itself):

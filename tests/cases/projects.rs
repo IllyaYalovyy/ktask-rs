@@ -271,7 +271,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         assert!(row(&listed, "alpha-app").contains("* alpha-app"));
         assert!(row(&listed, "alpha-app").contains("Missing check and role models"));
         assert!(row(&listed, "alpha-app").contains("110 queued · #111"));
-        assert!(row(&listed, "beta-lib").contains("Needs approval"));
+        assert!(row(&listed, "beta-lib").contains("Draft"));
         assert!(row(&listed, "beta-lib").contains("1 queued · #221"));
         assert!(row(&listed, "delta-gone").contains("Missing folder"));
         assert!(!listed.contains("p Pause") && !listed.contains("a Add"));
@@ -542,7 +542,7 @@ fn projects_command_lists_every_project_without_registering_the_folder() -> Resu
     let text = String::from_utf8(run(&["projects"])?.stdout)?;
     println!("PROJECTS TEXT\n{text}");
     assert!(text.contains("\tneeds_owner\t1\tbeta-lib\t"));
-    assert!(text.contains("#221 Needs approval · Approve the beta plan"));
+    assert!(text.contains("#221 Draft · Approve the beta plan"));
 
     let scoped = run(&["projects", "--project", "."])?;
     assert_eq!(scoped.status.code(), Some(2));

@@ -668,19 +668,22 @@ fn cli_help_usage_and_read_commands_do_not_create_storage() -> Result {
         vec!["--help"],
         vec!["add", "--help"],
         vec!["edit", "--help"],
+        vec!["show", "--help"],
         vec!["--version"],
     ] {
         let output = run(root, &args)?;
         assert!(output.status.success());
         assert!(output.stderr.is_empty());
         // The full help is the usage guide for scripts and agents.
-        let guide = String::from_utf8_lossy(&output.stdout).contains("EXIT CODES");
-        assert_eq!(guide, args == ["--help"], "{args:?}");
-        println!(
-            "HELP {}\n{}",
-            args.join(" "),
-            String::from_utf8(output.stdout)?
-        );
+        let text = String::from_utf8(output.stdout)?;
+        assert_eq!(text.contains("EXIT CODES"), args == ["--help"], "{args:?}");
+        match args.as_slice() {
+            ["--help"] => assert!(text.contains("Draft           no approved revision")),
+            ["edit", "--help"] => assert!(text.contains("Pending, Draft, Paused")),
+            ["show", "--help"] => assert!(text.contains("Draft appears as needs_approval")),
+            _ => {}
+        }
+        println!("HELP {}\n{text}", args.join(" "));
     }
     for args in [
         vec!["list"],
@@ -1223,6 +1226,23 @@ fn cli_models_drafts_approval_rejection_and_actor_attribution() -> Result {
         ],
         0,
     )?;
+    let draft = json(root, &["show", "2"], 0)?;
+    assert_eq!(draft["data"]["state"], "needs_approval");
+    assert_eq!(draft["data"]["situation"]["label"], "Draft");
+    let shown = String::from_utf8(run(root, &["show", "2"])?.stdout)?;
+    assert!(shown.contains("#2 v1 · Draft · human"), "{shown}");
+    let listed = String::from_utf8(run(root, &["list", "--search", "#2 Draft"])?.stdout)?;
+    assert!(
+        listed.contains("2\tv1\tDraft\thuman\tDraft Human"),
+        "{listed}"
+    );
+    let refused = json(root, &["cancel", "2"], 4)?;
+    assert!(
+        refused["error"]["message"]
+            .as_str()
+            .is_some_and(|message| message.contains("Cancel is not available for a draft task")),
+        "{refused}"
+    );
     json(root, &["reject", "2", "--reason", "Unneeded"], 0)?;
     assert_eq!(json(root, &["current"], 0)?["data"]["id"], 1);
     Ok(())

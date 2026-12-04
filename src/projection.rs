@@ -48,7 +48,7 @@ fn project_revision(revision: &domain::Revision) -> Result<model::Revision, Stri
         actor: revision
             .actor
             .clone()
-            .unwrap_or_else(|| "Needs approval".into()),
+            .unwrap_or_else(|| Status::NeedsApproval.label().into()),
         repaired: false,
     })
 }

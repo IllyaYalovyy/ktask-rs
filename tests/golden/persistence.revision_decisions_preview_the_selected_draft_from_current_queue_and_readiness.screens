@@ -2,7 +2,7 @@
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 2 · Draft title                               │
@@ -232,7 +232,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revision 2 · Draft title                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -267,7 +267,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
@@ -302,7 +302,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
@@ -339,8 +339,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending      ╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
-│› #2   Needs approva│Proposed revision 2 · Draft title                                           │roval · AI          │
+│  #1   Pending  Othe╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
+│› #2   Draft    Rev │Proposed revision 2 · Draft title                                           │I                   │
 │                    │Goal: Use the proposed goal                                                 │                    │
 │                    │Acceptance criteria                                                         │proposed goal       │
 │                    │1. Confirm the proposed behavior                                            │                    │
@@ -374,8 +374,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending      ╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
-│› #2   Needs approva│Proposed revision 2 · Draft title                                           │roval · AI          │
+│  #1   Pending  Othe╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
+│› #2   Draft    Rev │Proposed revision 2 · Draft title                                           │I                   │
 │                    │Goal: Use the proposed goal                                                 │                    │
 │                    │Acceptance criteria                                                         │proposed goal       │
 │                    │1. Confirm the proposed behavior                                            │                    │
@@ -407,7 +407,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
@@ -442,7 +442,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯

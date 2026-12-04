@@ -35,10 +35,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 4 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
-│› #1   Running        Origin task                                       ││Origin task                  │
-│  #2   Pending        Later task                                        ││#1 · Running · AI            │
-│  #3   Needs approval Discovered follow-up                              ││                             │
-│  #4   Needs approval Second discovery                                  ││Goal: Create result.txt      │
+│› #1   Running  Origin task                                             ││Origin task                  │
+│  #2   Pending  Later task                                              ││#1 · Running · AI            │
+│  #3   Draft    Discovered follow-up                                    ││                             │
+│  #4   Draft    Second discovery                                        ││Goal: Create result.txt      │
 │                                                                        ││containing verified          │
 │                                                                        ││                             │
 │                                                                        ││Check: result.txt contains   │
@@ -120,10 +120,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 4 ─────────────────────────────────────────────────────╮
-│› #1   Running        Origin task                                   │
-│  #2   Pending        Later task                                    │
-│  #3   Needs approval Discovered follow-up                          │
-│  #4   Needs approval Second discovery                              │
+│› #1   Running  Origin task                                         │
+│  #2   Pending  Later task                                          │
+│  #3   Draft    Discovered follow-up                                │
+│  #4   Draft    Second discovery                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -164,7 +164,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #3 Discovered follow-up
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                         │
+│Draft                                                                                                  │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Why: Pending revision 1                                                                                │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -197,8 +197,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────────╮╭ Details ────────────────────╮
-│› #3   Needs approval Discovered follow-up                              ││Discovered follow-up         │
-│  #4   Needs approval Second discovery                                  ││#3 · Needs approval · AI     │
+│› #3   Draft    Discovered follow-up                                    ││Discovered follow-up         │
+│  #4   Draft    Second discovery                                        ││#3 · Draft · AI              │
 │                                                                        ││                             │
 │                                                                        ││Goal: Investigate discovered │
 │                                                                        ││work                         │
@@ -226,10 +226,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #3 Discovered follow-up
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
  Queue · 2 sh╭ Task details / attempts ───────────────────────────────────────────────────╮
-[f Filter: Al│#3 v1 · Needs approval · ai                                                 │
+[f Filter: Al│#3 v1 · Draft · ai                                                          │
 ╭ Queue · 1 /│Discovered follow-up                                                        │─────────────╮
-│› #3   Needs│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │w-up         │
-│  #4   Needs│completion                                                                  │val · AI     │
+│› #3   Draft│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │w-up         │
+│  #4   Draft│completion                                                                  │             │
 │            │Current Revision 1 · Discovered follow-up                                   │             │
 │            │Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │e discovered │
 │            │apply)                                                                      │             │

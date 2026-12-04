@@ -4,8 +4,8 @@
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
-│  #1   Pending        Current needs an execution model              │
-│› #2   Needs approval Later draft                                   │
+│  #1   Pending  Current needs an execution model                    │
+│› #2   Draft    Later draft                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -73,8 +73,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending        Current needs an execution model             unconfigured   ││Later draft                       │
-│› #2   Needs approval Later draft                                  codex/execution││#2 · Needs approval · AI          │
+│  #1   Pending  Current needs an execution model                   unconfigured   ││Later draft                       │
+│› #2   Draft    Later draft                                        codex/execution││#2 · Draft · AI                   │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Finish later                │
 │                                                                                  ││                                  │

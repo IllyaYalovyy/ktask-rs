@@ -2,7 +2,7 @@
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
 ╭ Workflow ─────│Attempt 1 / 1 · #1 · revision 1 · failed                                    │ath]─[o Report]╮
-│Needs approval │Outcome: Historical failed outcome                                          │               │
+│Draft          │Outcome: Historical failed outcome                                          │               │
 │‖ Setup <t> → ○│Output page 1 / 1 · chunk 1 / 1 · 0 records · newest first · snapshot #0    │Push           │
 │Why: Pending re│No output records on this page.                                             │               │
 ╰───────────────│                                                                            │───────────────╯
@@ -24,7 +24,7 @@
 │               │read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
 │               │provider time <t>                                                           │               │
 │               │                                                                            │               │
-│               │#1 v6 · Needs approval · ai                                                 │               │
+│               │#1 v6 · Draft · ai                                                          │               │
 │               │New ready intent                                                            │               │
 │               │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │               │completion                                                                  │               │
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
 ╭ Workflow ─────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │ath]─[o Report]╮
-│Needs approval │Goal: Original pinned goal                                                  │               │
+│Draft          │Goal: Original pinned goal                                                  │               │
 │‖ Setup <t> → ○│Acceptance: 1: Original pinned criterion                                    │Push           │
 │Why: Pending re│execution: codex/old-role-0 / high                                          │               │
 ╰───────────────│review: codex/old-role-1 / low                                              │───────────────╯
@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
 │               │provider time <t>                                                           │               │
 │               │                                                                            │               │
-│               │#1 v6 · Needs approval · ai                                                 │               │
+│               │#1 v6 · Draft · ai                                                          │               │
 │               │New ready intent                                                            │               │
 │               │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │               │completion                                                                  │               │
@@ -80,13 +80,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
 ╭ Workflow ─────│Active <t> · waiting <t>                                                    │ath]─[o Report]╮
-│Needs approval │Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
+│Draft          │Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
 │‖ Setup <t> → ○│unknown · output unknown · ? new tokens                                     │Push           │
 │Why: Pending re│execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
 ╰───────────────│read unknown · cache write unknown · output unknown · ? new tokens ·        │───────────────╯
 ╭ Activity ─────│provider time <t>                                                           │[Enter Details]╮
 │• revision 3 sa│                                                                            │               │
-│• revision 2 sa│#1 v6 · Needs approval · ai                                                 │               │
+│• revision 2 sa│#1 v6 · Draft · ai                                                          │               │
 │• Historical fa│New ready intent                                                            │               │
 │• Current task │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │• revision 1 ap│completion                                                                  │               │
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
 ╭ Workflow ─────│New ready intent                                                            │ath]─[o Report]╮
-│Needs approval │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
+│Draft          │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │‖ Setup <t> → ○│completion                                                                  │Push           │
 │Why: Pending re│Current Revision 2 · New ready intent                                       │               │
 ╰───────────────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │───────────────╯

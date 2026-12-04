@@ -322,7 +322,7 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
         "Runner stopped" => return Some("The runner exited before the attempt finished".into()),
         "Needs input" => return Some("The worker is waiting for your answer".into()),
         "Your task" => return Some("This task is assigned to you".into()),
-        "Needs approval" => {
+        label if label == Status::NeedsApproval.label() => {
             return task.draft().map(|draft| {
                 if task.ready().is_some() {
                     format!("Pending revision {} · {}", draft.number, draft.title)

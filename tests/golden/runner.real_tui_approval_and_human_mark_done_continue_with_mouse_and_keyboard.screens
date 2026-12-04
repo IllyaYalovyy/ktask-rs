@@ -2,7 +2,7 @@
  project : ! #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: Pending revision 1                                             │

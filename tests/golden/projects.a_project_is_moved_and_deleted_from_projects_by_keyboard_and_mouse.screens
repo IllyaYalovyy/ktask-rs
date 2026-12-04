@@ -5,7 +5,7 @@
  /tmp/ktask-screens---------------------… is not a project · n adds it
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
-│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
 │    gamma-docs ╭ Move project delta-gone ───────────────────────────────────────────────────╮               │
 │               │Now:                                                                        │               │
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
-│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │›   delta-gone Idle                            0 queued · No un…││ktask-test-scratch/run-000000/delta-restor│
 │    gamma-docs Idle                            0 queued · No un…││ed                                        │
 │                                                                ││                                          │
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
-│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮ec/beta-lib    │
 │    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
 │               │tasks with their attempts, output, evidence, usage and settings, and        │               │
@@ -98,7 +98,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
-│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮ec/beta-lib    │
 │    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
 │               │tasks with their attempts, output, evidence, usage and settings, and        │               │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
-│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮9f/beta-lib    │
 │    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
 │               │tasks with their attempts, output, evidence, usage and settings, and        │               │
@@ -191,7 +191,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 2 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │  * alpha-app  Missing check and role models 110 queued · #111 …││beta-lib                                  │
-│›   beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│›   beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone ╭ DANGER · Delete project beta-lib ──────────────────────────────────────────╮9f/beta-lib    │
 │    gamma-docs │This cannot be undone. It permanently deletes 1 unfinished and 0 finished   │               │
 │               │tasks with their attempts, output, evidence, usage and settings, and        │               │

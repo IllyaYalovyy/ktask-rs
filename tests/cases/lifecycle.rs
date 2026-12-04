@@ -147,8 +147,10 @@ fn model_form_all_fields_mouse_keyboard_validation_and_attempt_snapshot() -> Res
 fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Result {
     let mut t = open()?;
     dataset(&mut t, "     ", "< Approvals >")?;
-    let new = t.screen("new current", |s| s.contains(" : ! #1 "))?;
-    crate::support::record("NEEDS APPROVAL", false, &new);
+    let new = t.screen("draft is current", |s| {
+        s.contains(" : ! #1 ") && s.contains("│Draft ")
+    })?;
+    crate::support::record("DRAFT", false, &new);
     key(&mut t, "r", "Approve a revision first")?;
     click(&mut t, "v Approve", "approved by Human")?;
     key(&mut t, "r", " : ▶ #1 ")?;

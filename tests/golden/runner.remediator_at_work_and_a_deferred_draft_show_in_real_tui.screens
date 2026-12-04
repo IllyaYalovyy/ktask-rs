@@ -66,9 +66,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│› #2   Needs approval [finding #1] Legacy export ignores the bounda…││[finding #1] Legacy export  │
+│› #2   Draft    [finding #1] Legacy export ignores the boundary case││[finding #1] Legacy export  │
 │                                                                    ││ignores the boundary case   │
-│                                                                    ││#2 · Needs approval · AI    │
+│                                                                    ││#2 · Draft · AI             │
 │                                                                    ││                            │
 │                                                                    ││Goal: Where: export.txt     │
 │                                                                    ││Impact: A boundary value is │

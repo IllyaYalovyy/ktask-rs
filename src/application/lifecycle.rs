@@ -63,7 +63,7 @@ impl State {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::NeedsApproval => "Needs approval",
+            Self::NeedsApproval => "Draft",
             Self::Pending => "Pending",
             Self::Running => "Running",
             Self::Paused => "Paused",

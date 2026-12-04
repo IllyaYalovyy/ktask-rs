@@ -6,14 +6,14 @@
 ╭ Projects · 3 / 5 · * open ─────────────╮╭ Project ─────────────────╮
 │    a-project-with-a-na… Idle           ││beta-lib · open           │
 │    alpha-app            Missing check… ││/tmp/ktask-screens--------│
-│› * beta-lib             Needs approval ││---------------/ktask-test│
+│› * beta-lib             Draft          ││---------------/ktask-test│
 │    delta-gone           Missing folder ││-scratch/run-000000/beta-l│
 │    gamma-docs           Idle           ││ib                        │
 │                                        ││                          │
-│                                        ││State: Needs approval     │
+│                                        ││State: Draft              │
 │                                        ││Runner: not running       │
 │                                        ││Current: #221 Approve the │
-│                                        ││beta plan · Needs approval│
+│                                        ││beta plan · Draft         │
 │                                        ││Queue: 1 unfinished ·     │
 │                                        ││History: 0 finished       │
 │                                        ││                          │

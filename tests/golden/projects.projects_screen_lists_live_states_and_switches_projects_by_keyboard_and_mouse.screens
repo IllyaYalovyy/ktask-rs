@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
-│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
 │    gamma-docs Idle                            0 queued · No un…││                                          │
 │                                                                ││State: Missing check and role models      │
@@ -67,7 +67,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
-│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
 │    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
 │                                                                ││State: Missing check and role models      │
@@ -98,7 +98,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │› * alpha-app  Missing check and role models 110 queued · #111 …││alpha-app · open                          │
-│    beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│    beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │    delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/alpha-app   │
 │    gamma-docs Starting                        1 queued · #222 …││                                          │
 │                                                                ││State: Missing check and role models      │
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  beta-lib : ! #221 Approve the beta plan
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                              │
+│Draft                                                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
 │Why: Pending revision 1                                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 3 / 4 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
 │    alpha-app  Missing check and role models 110 queued · #111 …││delta-gone                                │
-│  * beta-lib   Needs approval                  1 queued · #221 …││/tmp/ktask-screens-----------------------/│
+│  * beta-lib   Draft                           1 queued · #221 …││/tmp/ktask-screens-----------------------/│
 │›   delta-gone Missing folder                  0 queued · No un…││ktask-test-scratch/run-000000/delta-gone  │
 │    gamma-docs Missing check and role models   1 queued · #222 …││                                          │
 │                                                                ││State: Missing folder                     │

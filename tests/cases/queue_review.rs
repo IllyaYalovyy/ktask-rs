@@ -822,7 +822,7 @@ fn queue_review_pty_prepares_merges_and_changes_lenses_for_owner_approval() -> R
             press(&mut terminal, mouse, "Cancel", "\x1b")?;
             terminal.screen("merge dialog closed", |s| !s.contains("Reject revision 1"))?;
             if mouse {
-                terminal.click("#4   Needs approval")?;
+                terminal.click("#4   Draft")?;
             } else {
                 terminal.send("kk")?;
             }

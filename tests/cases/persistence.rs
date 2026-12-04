@@ -769,13 +769,11 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
                     tab(&mut t, mouse, "2 Queue")?;
                     t.screen("queue loaded", on_queue)?;
                     if mouse {
-                        t.click("#2   Needs approval")?;
+                        t.click("#2   Draft")?;
                     } else {
                         t.send("j")?;
                     }
-                    t.screen("selected later draft", |s| {
-                        s.contains("› #2   Needs approval")
-                    })?;
+                    t.screen("selected later draft", |s| s.contains("› #2   Draft"))?;
                 }
                 if entry == "Readiness" {
                     control(&mut t, mouse, "u Readiness")?;
@@ -897,14 +895,13 @@ fn approval_is_immediate_from_current_queue_readiness_and_more_actions() -> Resu
                         tab(&mut t, mouse, "2 Queue")?;
                         t.screen("queue loaded", on_queue)?;
                         if mouse {
-                            t.click("#2   Needs approval")?;
+                            t.click("#2   Draft")?;
                         } else {
                             t.send("j")?;
                         }
                         t.screen("selected later draft", |s| {
                             s.lines().any(|line| {
-                                line.contains("› #2   Needs approval")
-                                    && line.contains("Draft to approve")
+                                line.contains("› #2   Draft") && line.contains("Draft to approve")
                             })
                         })?
                     }

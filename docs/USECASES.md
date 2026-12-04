@@ -38,7 +38,7 @@ A Docs task has the AI lifecycle with the checks removed: implement → review �
 
 | State | Actions |
 |---|---|
-| Needs approval | Approve → Pending; Reject → Pending (previous revision) or Cancelled (none); Edit, Move, Mark done |
+| Draft | Approve → Pending; Reject → Pending (previous revision) or Cancelled (none); Edit, Move, Mark done |
 | Pending | Run, Edit, Move, Cancel, Supersede, Mark done |
 | Running (including a provider-limit wait) | Pause, Stop, Restart, Mark done; automatically → Paused (runner died), Needs input, Failed, Superseded (judge breakdown), Done |
 | Paused | Resume, Edit, Stop, Restart, Mark done |

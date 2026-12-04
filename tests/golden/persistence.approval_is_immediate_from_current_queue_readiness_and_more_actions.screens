@@ -2,7 +2,7 @@
  project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 1                                             │
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Effective ready task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 2 · Draft to approve                          │
@@ -96,8 +96,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
-│  #1   Pending        Other current task                            │
-│› #2   Needs approval Draft to approve                              │
+│  #1   Pending  Other current task                                  │
+│› #2   Draft    Draft to approve                                    │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -142,8 +142,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
-│  #1   Pending        Other current task                            │
-│› #2   Needs approval Rev 2 · Draft to approve                      │
+│  #1   Pending  Other current task                                  │
+│› #2   Draft    Rev 2 · Draft to approve                            │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -278,7 +278,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
 │Why: Pending revision 1                           │ Current         │
@@ -324,7 +324,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Effective ready task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Needs approval                                                      │
+│Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
 │Why: Pending revision 2 · Draft to approve        │ Current         │
@@ -370,7 +370,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revision 1                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -440,7 +440,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Effective ready task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revision 2 · Draft to approve                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -512,8 +512,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending        Other current task                              unconfigured││Draft to approve                  │
-│› #2   Needs approval Draft to approve                                unconfigured││#2 · Needs approval · AI          │
+│  #1   Pending  Other current task                                    unconfigured││Draft to approve                  │
+│› #2   Draft    Draft to approve                                      unconfigured││#2 · Draft · AI                   │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Persist a real task         │
 │                                                                                  ││                                  │
@@ -582,8 +582,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending        Other current task                              unconfigured││Draft to approve                  │
-│› #2   Needs approval Rev 2 · Draft to approve                        unconfigured││#2 · Needs approval · AI          │
+│  #1   Pending  Other current task                                    unconfigured││Draft to approve                  │
+│› #2   Draft    Rev 2 · Draft to approve                              unconfigured││#2 · Draft · AI                   │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Persist a real task         │
 │                                                                                  ││                                  │
@@ -650,7 +650,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft to approve
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 11 blocker(s)                                                 │────────────────────╮
-│Needs approval      │                                                                            │                    │
+│Draft               │                                                                            │                    │
 │‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
 │Why: Pending revisio│Answer / r Run                                                              │                    │
 ╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
@@ -720,7 +720,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Effective ready task
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 10 blocker(s)                                                 │────────────────────╮
-│Needs approval      │                                                                            │                    │
+│Draft               │                                                                            │                    │
 │‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
 │Why: Pending revisio│Answer / r Run                                                              │                    │
 ╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
@@ -790,7 +790,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revision 1                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -860,7 +860,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Effective ready task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
 │Why: Pending revision 2 · Draft to approve                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

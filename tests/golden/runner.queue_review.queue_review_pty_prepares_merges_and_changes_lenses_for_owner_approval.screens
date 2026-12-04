@@ -142,11 +142,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 5 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│› #1   Pending        Export CSV                                   codex/execution││Export CSV                        │
-│  #2   Needs approval Duplicate export                             codex/execution││#1 · Ready · AI                   │
-│  #3   Pending        Keep schema stable                           codex/execution││                                  │
-│  #4   Needs approval Fix cleanup                                  codex/execution││Goal: Export the report in CSV    │
-│  #5   Needs approva╭ Reviewing queue ───────────────────────────────────────────────────────────╮                    │
+│› #1   Pending  Export CSV                                         codex/execution││Export CSV                        │
+│  #2   Draft    Duplicate export                                   codex/execution││#1 · Ready · AI                   │
+│  #3   Pending  Keep schema stable                                 codex/execution││                                  │
+│  #4   Draft    Fix cleanup                                        codex/execution││Goal: Export the report in CSV    │
+│  #5   Draft    Rest╭ Reviewing queue ───────────────────────────────────────────────────────────╮                    │
 │                    │Preparing 3 drafts with the planning model.                                 │ludes all report    │
 │                    │Cancel stops the request.                                                   │                    │
 │                    │                                                                            │                    │
@@ -173,11 +173,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 total · execution order
 [f Filter: All] [/ Se╭ Queue review ──────────────────────────────────────────────────────────────╮
 ╭ Queue · 1 / 5 · Mod│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │────────────────────╮
-│› #1   Pending      │Planning model codex/queue-planner                                          │                    │
-│  #4   Needs approva│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
-│  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│Pending drafts reviewed.                                                    │he report in CSV    │
-│  #5   Needs approva│                                                                            │                    │
+│› #1   Pending  Expo│Planning model codex/queue-planner                                          │                    │
+│  #4   Draft    Rev │Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
+│  #3   Pending  Keep│                                                                            │                    │
+│  #2   Draft    Dupl│Pending drafts reviewed.                                                    │he report in CSV    │
+│  #5   Draft    Rest│                                                                            │                    │
 │                    │#2 revision 1 · Merged into task #1                                         │ludes all report    │
 │                    │Task #1 already exports every report column.                                │                    │
 │                    │                                                                            │                    │
@@ -204,11 +204,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 total · execution order
 [f Filter: All] [/ Se╭ Queue review ──────────────────────────────────────────────────────────────╮
 ╭ Queue · 1 / 5 · Mod│Snapshot xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │────────────────────╮
-│› #1   Pending      │Planning model codex/queue-planner                                          │                    │
-│  #4   Needs approva│Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
-│  #3   Pending      │                                                                            │                    │
-│  #2   Needs approva│Pending drafts reviewed.                                                    │he report in CSV    │
-│  #5   Needs approva│                                                                            │                    │
+│› #1   Pending  Expo│Planning model codex/queue-planner                                          │                    │
+│  #4   Draft    Rev │Reviewed order · #1 v1 → #2 v1 → #3 v1 → #4 v1 → #5 v1                      │I                   │
+│  #3   Pending  Keep│                                                                            │                    │
+│  #2   Draft    Dupl│Pending drafts reviewed.                                                    │he report in CSV    │
+│  #5   Draft    Rest│                                                                            │                    │
 │                    │#2 revision 1 · Merged into task #1                                         │ludes all report    │
 │                    │Task #1 already exports every report column.                                │                    │
 │                    │                                                                            │                    │
@@ -235,11 +235,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 │Proposed revision 1 · Duplicate export                                      │
 [f Filter: All] [/ Se│Merged into task #1 · queue planner codex/queue-planner                     │
 ╭ Queue · 4 / 5 · Mod│Task #1 already exports every report column.                                │────────────────────╮
-│  #1   Pending      │Goal: Export the same report in CSV                                         │rt                  │
-│  #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
-│  #3   Pending      │1. Check the finding                                                        │                    │
-│› #2   Needs approva│                                                                            │he same report in   │
-│  #5   Needs approva│No ready revision                                                           │                    │
+│  #1   Pending  Expo│Goal: Export the same report in CSV                                         │rt                  │
+│  #4   Draft    Rev │Acceptance criteria                                                         │I                   │
+│  #3   Pending  Keep│1. Check the finding                                                        │                    │
+│› #2   Draft    Dupl│                                                                            │he same report in   │
+│  #5   Draft    Rest│No ready revision                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Proposed execution settings                                                 │he finding          │
 │                    │Kind: ai                                                                    │                    │
@@ -266,11 +266,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 │Proposed revision 2 · Clean up cancelled work                               │
 [f Filter: All] [/ Se│Revised draft · queue planner codex/queue-planner                           │
 ╭ Queue · 2 / 5 · Mod│Cancellation leaves the worker scratch path.                                │────────────────────╮
-│  #1   Pending      │Goal: Remove worker scratch after cancellation                              │lled work           │
-│› #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
-│  #3   Pending      │1. Cancel a worker and verify its scratch path disappears                   │                    │
-│  #2   Needs approva│                                                                            │orker scratch after │
-│  #5   Needs approva│No ready revision                                                           │                    │
+│  #1   Pending  Expo│Goal: Remove worker scratch after cancellation                              │lled work           │
+│› #4   Draft    Rev │Acceptance criteria                                                         │I                   │
+│  #3   Pending  Keep│1. Cancel a worker and verify its scratch path disappears                   │                    │
+│  #2   Draft    Dupl│                                                                            │orker scratch after │
+│  #5   Draft    Rest│No ready revision                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Proposed execution settings                                                 │a worker and verify │
 │                    │Kind: ai                                                                    │th disappears       │
@@ -297,11 +297,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 5 shown / 5 │Proposed revision 2 · Clean up cancelled work                               │
 [f Filter: All] [/ Se│Revised draft · queue planner codex/queue-planner                           │
 ╭ Queue · 2 / 5 · Mod│Cancellation leaves the worker scratch path.                                │────────────────────╮
-│  #1   Pending      │Goal: Remove worker scratch after cancellation                              │lled work           │
-│› #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
-│  #3   Pending      │1. Cancel a worker and verify its scratch path disappears                   │                    │
-│  #2   Needs approva│                                                                            │orker scratch after │
-│  #5   Needs approva│No ready revision                                                           │                    │
+│  #1   Pending  Expo│Goal: Remove worker scratch after cancellation                              │lled work           │
+│› #4   Draft    Rev │Acceptance criteria                                                         │I                   │
+│  #3   Pending  Keep│1. Cancel a worker and verify its scratch path disappears                   │                    │
+│  #2   Draft    Dupl│                                                                            │orker scratch after │
+│  #5   Draft    Rest│No ready revision                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Proposed execution settings                                                 │a worker and verify │
 │                    │Kind: ai                                                                    │th disappears       │

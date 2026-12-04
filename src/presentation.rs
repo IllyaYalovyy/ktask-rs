@@ -14,7 +14,7 @@ pub use crate::application::lifecycle::{Action as TaskAction, State as Status};
 /// The short upper-case badge a task row shows for its state.
 pub fn badge(status: Status) -> &'static str {
     match status {
-        Status::NeedsApproval => "APPROVE?",
+        Status::NeedsApproval => "DRAFT",
         Status::Pending => "PENDING",
         Status::Running => "RUNNING",
         Status::Paused => "PAUSED",
@@ -111,7 +111,7 @@ impl Revision {
             "Revision {} · {}\n{models}\nAttempt limit: {} · task limit: {} · stage limit: {}",
             self.number,
             if self.state == RevisionState::Draft {
-                "Needs approval"
+                Status::NeedsApproval.label()
             } else {
                 &self.actor
             },

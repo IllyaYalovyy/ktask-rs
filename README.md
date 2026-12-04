@@ -75,7 +75,7 @@ before the actions that apply to it.
 
 | State | Actions |
 | --- | --- |
-| Needs approval | `v` Approve, `n` Reject, `e` Edit, `m` Move, `D` Mark done |
+| Draft | `v` Approve, `n` Reject, `e` Edit, `m` Move, `D` Mark done |
 | Pending | `r` Run, `e` Edit, `m` Move, `x` Cancel, `R` Supersede, `D` Mark done |
 | Running (also while waiting for a provider limit) | `p` Pause, `s` Stop, `D` Mark done |
 | Paused | `r` Resume, `e` Edit, `s` Stop, `D` Mark done |

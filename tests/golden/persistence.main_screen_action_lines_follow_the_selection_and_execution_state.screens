@@ -27,9 +27,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 3 · Supervisor missing ────────────────────────────────╮
-│› #1   Running        Active first                                  │
-│  #2   Pending        Ready second                                  │
-│  #3   Needs approval Draft third                                   │
+│› #1   Running  Active first                                        │
+│  #2   Pending  Ready second                                        │
+│  #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -50,9 +50,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
-│  #1   Running        Active first                                  │
-│› #2   Pending        Ready second                                  │
-│  #3   Needs approval Draft third                                   │
+│  #1   Running  Active first                                        │
+│› #2   Pending  Ready second                                        │
+│  #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -73,9 +73,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮
-│  #1   Running        Active first                                  │
-│  #2   Pending        Ready second                                  │
-│› #3   Needs approval Draft third                                   │
+│  #1   Running  Active first                                        │
+│  #2   Pending  Ready second                                        │
+│› #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -96,9 +96,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮
-│› #1   Paused         Active first                                  │
-│  #2   Pending        Ready second                                  │
-│  #3   Needs approval Draft third                                   │
+│› #1   Paused   Active first                                        │
+│  #2   Pending  Ready second                                        │
+│  #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -119,9 +119,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
-│  #1   Paused         Active first                                  │
-│› #2   Pending        Ready second                                  │
-│  #3   Needs approval Draft third                                   │
+│  #1   Paused   Active first                                        │
+│› #2   Pending  Ready second                                        │
+│  #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -142,9 +142,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮
-│  #1   Paused         Active first                                  │
-│  #2   Pending        Ready second                                  │
-│› #3   Needs approval Draft third                                   │
+│  #1   Paused   Active first                                        │
+│  #2   Pending  Ready second                                        │
+│› #3   Draft    Draft third                                         │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -334,9 +334,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│› #1   Running        Active first                                  ││Active first                │
-│  #2   Pending        Ready second                                  ││#1 · Supervisor missing · AI│
-│  #3   Needs approval Draft third                                   ││                            │
+│› #1   Running  Active first                                        ││Active first                │
+│  #2   Pending  Ready second                                        ││#1 · Supervisor missing · AI│
+│  #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │
@@ -365,9 +365,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Running        Active first                                  ││Ready second                │
-│› #2   Pending        Ready second                                  ││#2 · Queued · AI            │
-│  #3   Needs approval Draft third                                   ││                            │
+│  #1   Running  Active first                                        ││Ready second                │
+│› #2   Pending  Ready second                                        ││#2 · Queued · AI            │
+│  #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │
@@ -396,9 +396,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Running        Active first                                  ││Draft third                 │
-│  #2   Pending        Ready second                                  ││#3 · Needs approval · AI    │
-│› #3   Needs approval Draft third                                   ││                            │
+│  #1   Running  Active first                                        ││Draft third                 │
+│  #2   Pending  Ready second                                        ││#3 · Draft · AI             │
+│› #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │
@@ -427,9 +427,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│› #1   Paused         Active first                                  ││Active first                │
-│  #2   Pending        Ready second                                  ││#1 · Paused · AI            │
-│  #3   Needs approval Draft third                                   ││                            │
+│› #1   Paused   Active first                                        ││Active first                │
+│  #2   Pending  Ready second                                        ││#1 · Paused · AI            │
+│  #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │
@@ -458,9 +458,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Paused         Active first                                  ││Ready second                │
-│› #2   Pending        Ready second                                  ││#2 · Queued · AI            │
-│  #3   Needs approval Draft third                                   ││                            │
+│  #1   Paused   Active first                                        ││Ready second                │
+│› #2   Pending  Ready second                                        ││#2 · Queued · AI            │
+│  #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │
@@ -489,9 +489,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Paused         Active first                                  ││Draft third                 │
-│  #2   Pending        Ready second                                  ││#3 · Needs approval · AI    │
-│› #3   Needs approval Draft third                                   ││                            │
+│  #1   Paused   Active first                                        ││Draft third                 │
+│  #2   Pending  Ready second                                        ││#3 · Draft · AI             │
+│› #3   Draft    Draft third                                         ││                            │
 │                                                                    ││Goal: Persist a real task   │
 │                                                                    ││                            │
 │                                                                    ││Check: Survives restart     │

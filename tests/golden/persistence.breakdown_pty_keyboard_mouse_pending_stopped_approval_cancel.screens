@@ -119,8 +119,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮
-│› #2   Needs approval Plan the implementation                       │
-│  #3   Needs approval Verify the result                             │
+│› #2   Draft    Plan the implementation                             │
+│  #3   Draft    Verify the result                                   │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -303,8 +303,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 ─────────────────────────────────────────────────────╮
-│› #2   Needs approval Plan the implementation                       │
-│  #3   Needs approval Verify the result                             │
+│› #2   Draft    Plan the implementation                             │
+│  #3   Draft    Verify the result                                   │
 │                                                                    │
 │                                                                    │
 │                                                                    │

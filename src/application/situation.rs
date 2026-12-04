@@ -239,7 +239,7 @@ impl Situation {
             Self::SupervisorMissing => "Supervisor missing",
             Self::Answer => "Needs input",
             Self::Answered => "Answer saved",
-            Self::Approval => "Needs approval",
+            Self::Approval => State::NeedsApproval.label(),
             Self::Dependency => "Needs dependency",
             Self::Capacity => "Capacity limit",
             Self::Failed => "Failed",

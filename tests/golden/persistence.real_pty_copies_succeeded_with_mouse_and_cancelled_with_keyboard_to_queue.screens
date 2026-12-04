@@ -74,8 +74,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #2   Needs approval Later pending                                   unconfigured││Cancelled before run              │
-│› #3   Pending        [Human] Cancelled before run                    unconfigured││#3 · Queued · Human               │
+│  #2   Draft    Later pending                                         unconfigured││Cancelled before run              │
+│› #3   Pending  [Human] Cancelled before run                          unconfigured││#3 · Queued · Human               │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Persist a real task         │
 │                                                                                  ││                                  │

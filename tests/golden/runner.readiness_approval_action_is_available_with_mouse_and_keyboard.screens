@@ -2,7 +2,7 @@
  project : ! #1 Approval readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
+│Draft                                                                                                                 │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │Why: Pending revisio│Run blocked · 2 blocker(s)                                                  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
