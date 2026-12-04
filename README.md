@@ -583,17 +583,16 @@ category: naming a different one is refused, so switch by copying the task to a 
 ## Review lenses
 
 By default every AI-run task gets one independent review, held to its category's bar. A **review
-lens** is an opt-in specialist review that a task can use instead, such as **concurrency**,
-**security** or **simplicity** (built in), or one you write. Selecting lenses never creates audit
-tasks: the same task, attempt and ten-round repair budget cover them all.
+lens** is an opt-in specialist review that a task can use instead. ktask ships **concurrency**,
+**security**, **simplicity**, **clean-code**, **libraries** and **test-quality**. You can
+write your own. Selected lenses share the same task, attempt and ten-round repair budget.
 
 A task with lenses is reviewed once per lens, in the order selected. Each lens gets its own
 read-only session on the configured review model, with the task's title, goal and criteria and
 the same review scope and evidence (the diff and the check results), and nothing from the other
-lenses. The review fixed rules still apply, and the category's general review is not run for the
-task, so choose a lens such as simplicity when you want that bar kept. Findings keep the lens
-that raised them. Only after **every** selected lens has finished does ktask act: all their
-findings go together to the final judge, and a lens finding never starts a repair by itself.
+lenses. The supervisor's fixed review rules apply to each lens. The lenses take the place of
+the category's general review. Findings keep the lens that raised them. Once **every** selected
+lens finishes, ktask sends the findings together to the final judge for a repair decision.
 The blockers the final judge keeps make one fix round for that reviewed source state, one of
 the attempt's ten however many lenses found something. Lenses add no owner approval step. After a repair the new source state is reviewed by
 every lens again. A paused or interrupted attempt resumes without repeating a lens whose review
@@ -605,7 +604,7 @@ future change that gets harder), the consequence and the smallest proportionate 
 anything weaker is minor.
 
 ```sh
-ktask lens list                                       # concurrency, security, simplicity and your own
+ktask lens list                                       # built-in lenses and your own
 ktask lens save "Data races" --scope user --description "Shared state in the scheduler" \
     --instructions 'Review only unsynchronized shared state in the change. Task: {{title}} ... {{context}}'
 ktask lens save security --scope project --instructions @security.txt   # this project's override

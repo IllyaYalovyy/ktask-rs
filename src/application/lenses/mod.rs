@@ -524,9 +524,25 @@ mod tests {
 
     #[test]
     fn built_ins_are_valid_and_ask_for_reachable_defects_and_proportionate_fixes() {
-        let names: Vec<_> = builtin::all().iter().map(|l| l.name.clone()).collect();
-        assert_eq!(names, ["concurrency", "security", "simplicity"]);
-        for lens in builtin::all() {
+        let lenses = builtin::all();
+        let names: Vec<_> = lenses.iter().map(|l| l.name.as_str()).collect();
+        assert_eq!(
+            names,
+            [
+                "concurrency",
+                "security",
+                "simplicity",
+                "clean-code",
+                "libraries",
+                "test-quality"
+            ]
+        );
+        for lens in &lenses {
+            assert_eq!(
+                builtin::named(&lens.name.to_ascii_uppercase()).as_ref(),
+                Some(lens)
+            );
+            assert_eq!(lens.scope, Scope::BuiltIn);
             lens.validate().expect("built-in instructions are valid");
             let text = &lens.instructions;
             assert!(
@@ -539,6 +555,7 @@ mod tests {
                 assert!(text.contains(placeholder), "{} {placeholder}", lens.name);
             }
         }
+        assert_eq!(builtin::named("unknown"), None);
     }
 
     #[test]

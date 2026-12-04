@@ -155,7 +155,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: codex/remediation [project override]                                                             │
 │  Operator model: codex/remediation [remediation model]                                                               │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
@@ -177,4 +177,139 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Deleted user lens Lock misuse; it inherits again
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BUILT-IN LENS FORM · 120x44 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Off                                                                                                  │
+│  Check before task: Off                                                                                              │
+│  Delivery: Local   ╭ Lens clean-code (built-in) ────────────────────────────────────────────────╮                    │
+│  Storage: task outp│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  Project checks: 1 │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  Project profile: N│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  Default review len│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Planning model: cl│The supervisor's rules, evidence handling and response schema are added     │                    │
+│  Execution model: c│around every lens and cannot be edited here.                                │                    │
+│  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
+│  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
+│  Remediation model:│example task (select a task first to preview its content), with             │                    │
+│  Operator model: co│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│clean-code▏                                                                 │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  Report and fix lim│< Save >   click / Space to change                                          │                    │
+│  scratch_bytes: 429│Save in                                                                     │                    │
+│  scratch_entries: 2│< User scope >   click / Space to change                                    │                    │
+│  artifact_file_byte│Description                                                                 │                    │
+│  artifact_attempt_b│Misleading code, dead paths and repeated rules, each with its maintenance co│                    │
+│  artifact_attempt_f│Instructions                                                                │                    │
+│  output_bytes: 6710│Specialist review through the clean-code lens examines how the required beha│                    │
+│  output_rows: 10000│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  runner_log_bytes: │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
+│                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Deleted user lens Lock misuse; it inherits again
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BUILT-IN LENS OVERRIDE PREVIEW · 120x44 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  ╭ Lens clean-code (built-in) ────────────────────────────────────────────────╮9 Config  0 Projects
+ This project   Defau│Preview of the clean-code lens prompt for an example task (select a task    │            [h About]
+← → Scope · ↑ ↓ Setti│first to preview its content). Nothing is saved.                            │         [Enter Edit]
+╭ Config · This proje│                                                                            │────────────────────╮
+│› Mouse: Enabled    │== Review lens clean-code (project scope) for work category code; example   │                    │
+│  Planner approval: │task content filled in; the model reads the supervisor rules first ==       │                    │
+│  Agent network: Off│Check names in Example task.                                                │                    │
+│  Check before task:│Goal: Example goal: the outcome wanted.                                     │                    │
+│  Delivery: Local   │Criteria:                                                                   │                    │
+│  Storage: task outp│1. First example criterion                                                  │                    │
+│  Project checks: 1 │2. Second example criterion                                                 │                    │
+│  Project profile: N│Context:                                                                    │                    │
+│  Default review len│[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
+│  Planning model: cl│review scope, check results, evidence paths, earlier findings, the repair   │                    │
+│  Execution model: c│plan and answered questions]                                                │                    │
+│  Review model: code│                                                                            │                    │
+│  Validation model: │                                                                            │                    │
+│  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
+│  Operator model: co│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│  Work categories: 0│files, and you must not ask to; nobody will change it or grant permission.  │                    │
+│  Review lens overri│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│  Build cache: Off  │criterion map and latest result/finding records before deciding, then       │                    │
+│  Report and fix lim│inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│  scratch_bytes: 429│stale evidence or a summary alone as proof. Search and page with the        │                    │
+│  scratch_entries: 2│evidence command instead of dumping whole files. A visual criterion         │                    │
+│  artifact_file_byte│requires inspecting the actual rendering: images opened at useful           │                    │
+│  artifact_attempt_b│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│  artifact_attempt_f│Lens name                                                                   │                    │
+│  output_bytes: 6710│clean-code                                                                  │                    │
+│  output_rows: 10000│Action                                                                      │                    │
+│  runner_log_bytes: │< Preview prompt >   click / Space to change                                │                    │
+│                    │Save in                                                                     │                    │
+│                    │< Project scope >   click / Space to change                                 │                    │
+│                    │Description                                                                 │                    │
+│                    │Misleading code, dead paths and repeated rules, each with its maintenance co│                    │
+│                    │Instructions                                                                │                    │
+│Mouse               │Check names in {{title}}.                                                   │                    │
+│Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
+[Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
+Deleted user lens Loc╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BUILT-IN LENS RESTORED · 120x44 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                                    [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
+╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
+│  Agent network: Off                                                                                                  │
+│  Check before task: Off                                                                                              │
+│  Delivery: Local                                                                                                     │
+│  Storage: task output · 30 days retention                                                                            │
+│  Project checks: 1 enabled of 1                                                                                      │
+│  Project profile: None                                                                                               │
+│  Default review lenses: None                                                                                         │
+│  Planning model: claude/opus / high [user defaults]                                                                  │
+│  Execution model: codex/execution [project override]                                                                 │
+│  Review model: codex/review [project override]                                                                       │
+│  Validation model: codex/validation [project override]                                                               │
+│  Remediation model: codex/remediation [project override]                                                             │
+│  Operator model: codex/remediation [remediation model]                                                               │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Build cache: Off                                                                                                    │
+│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
+│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
+│  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│Mouse                                                                                                                 │
+│Enabled                                                                                                               │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
+Deleted project lens clean-code; it inherits again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

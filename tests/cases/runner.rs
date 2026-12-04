@@ -9559,6 +9559,9 @@ case '{mode}' in
     *"Specialist review through the concurrency lens"*) lens=concurrency;;
     *"Specialist review through the security lens"*) lens=security;;
     *"Specialist review through the simplicity lens"*) lens=simplicity;;
+    *"Specialist review through the clean-code lens"*) lens=clean-code;;
+    *"Specialist review through the libraries lens"*) lens=libraries;;
+    *"Specialist review through the test-quality lens"*) lens=test-quality;;
    esac
    n=0; [ ! -f "$HOME/lens-count-$lens" ] || n=$(cat "$HOME/lens-count-$lens")
    n=$((n + 1)); printf '%s' "$n" > "$HOME/lens-count-$lens"

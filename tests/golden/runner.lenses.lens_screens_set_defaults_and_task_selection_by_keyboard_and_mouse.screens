@@ -20,7 +20,7 @@
 │  Remediation model: codex/remediation [project override]                                                             │
 │  Operator model: codex/remediation [remediation model]                                                               │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
@@ -47,44 +47,44 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : No current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                                    [h About]
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
-╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
-│› Mouse: Enabled                                                                                                      │
-│  Planner approval: ╭ Review lenses ─────────────────────────────────────────────────────────────╮                    │
-│  Agent network: Off│A review lens is a specialist review, such as concurrency, security or      │                    │
-│  Check before task:│simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
-│  Delivery: Local   │its own read-only session, instead of by the single ordinary review; one    │                    │
-│  Storage: task outp│repair is requested only after every lens has finished. Specialist reviews  │                    │
-│  Project checks: 1 │are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
-│  Project profile: N│                                                                            │                    │
-│  Default review len│Default lenses of this project: none (ordinary single review)               │                    │
-│  Planning model: cl│                                                                            │                    │
-│  Execution model: c│Lenses:                                                                     │                    │
-│  Review model: code│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│  Validation model: │cleanup, each with a concrete interleaving.                                 │                    │
-│  Remediation model:│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│  Operator model: co│secrets, each with a reachable abuse.                                       │                    │
-│  Work categories: 0│simplicity · built-in scope · Duplication, speculative generality and       │                    │
-│  Review lens overri│needless complexity, each with its maintenance cost.                        │                    │
-│  Build cache: Off  │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│  Report and fix lim│instructions it was defined with.                                           │                    │
-│  scratch_bytes: 429│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│  scratch_entries: 2│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  artifact_file_byte│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  artifact_attempt_b│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│  artifact_attempt_f│In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
-│  output_bytes: 6710│The supervisor's rules, evidence handling and response schema are added     │                    │
-│  output_rows: 10000│around every lens and cannot be edited here.                                │                    │
-│  runner_log_bytes: │Lens                                                                        │                    │
+← → Scope · ↑ ↓ Setti╭ Review lenses ─────────────────────────────────────────────────────────────╮         [Enter Edit]
+╭ Config · This proje│A review lens is a specialist review, such as concurrency, security or      │────────────────────╮
+│› Mouse: Enabled    │simplicity. A task that selects lenses is reviewed once per lens, each in   │                    │
+│  Planner approval: │its own read-only session, instead of by the single ordinary review; one    │                    │
+│  Agent network: Off│repair is requested only after every lens has finished. Specialist reviews  │                    │
+│  Check before task:│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
+│  Delivery: Local   │                                                                            │                    │
+│  Storage: task outp│Default lenses of this project: none (ordinary single review)               │                    │
+│  Project checks: 1 │                                                                            │                    │
+│  Project profile: N│Lenses:                                                                     │                    │
+│  Default review len│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│  Planning model: cl│cleanup, each with a concrete interleaving.                                 │                    │
+│  Execution model: c│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│  Review model: code│secrets, each with a reachable abuse.                                       │                    │
+│  Validation model: │simplicity · built-in scope · Unrequested capabilities and speculative      │                    │
+│  Remediation model:│design layers, each with its maintenance cost.                              │                    │
+│  Operator model: co│clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
+│  Work categories: 0│rules, each with its maintenance cost.                                      │                    │
+│  Review lens overri│libraries · built-in scope · Maintained library APIs that replace           │                    │
+│  Build cache: Off  │handwritten code, and unmaintained dependencies.                            │                    │
+│  Report and fix lim│test-quality · built-in scope · Tests that add little proof or cost too     │                    │
+│  scratch_bytes: 429│much, with effective coverage preserved.                                    │                    │
+│  scratch_entries: 2│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│  artifact_file_byte│instructions it was defined with.                                           │                    │
+│  artifact_attempt_b│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│  artifact_attempt_f│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  output_bytes: 6710│Task fields and context are always delivered; a placeholder only chooses    │                    │
+│  output_rows: 10000│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│  runner_log_bytes: │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│                    │The supervisor's rules, evidence handling and response schema are added     │                    │
+│                    │around every lens and cannot be edited here.                                │                    │
+│                    │Lens                                                                        │                    │
 │                    │< New lens >   click / Space to change                                      │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│Mouse               │                                                                            │                    │
+│Enabled             │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
-│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│                    │                                                                            │                    │
-│Mouse               ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│Enabled                                                                                                               │
-│                                                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -147,7 +147,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 1 enabled of 1                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: security, simplicity                                                                         │
+│  Default review lenses: clean-code, libraries                                                                        │
 │  Planning model: claude/opus / high [user defaults]                                                                  │
 │  Execution model: codex/execution [project override]                                                                 │
 │  Review model: codex/review [project override]                                                                       │
@@ -155,7 +155,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: codex/remediation [project override]                                                             │
 │  Operator model: codex/remediation [remediation model]                                                               │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
@@ -176,7 +176,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Default review lenses: security, simplicity; only tasks defined afterwards use them
+Default review lenses: clean-code, libraries; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM · 120x44 · keyboard+mouse
  project : No current task
@@ -192,7 +192,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Blank model uses the project default. Entered effort overrides any default. │                    │
 │                    │With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
-│                    │Default review lenses: security, simplicity                                 │                    │
+│                    │Default review lenses: clean-code, libraries                                │                    │
 │                    │Execution provider/model                                                    │                    │
 │                    │▏                                                                           │                    │
 │                    │Execution effort (optional)                                                 │                    │
@@ -221,7 +221,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 [a Add] [u Readiness] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [l Events] [? Help] [q Quit]
-Default review lenses: security, simplicity; only tasks defined afterwards use them
+Default review lenses: clean-code, libraries; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK FORM FILLED · 120x44 · keyboard+mouse
  project : No current task
@@ -237,7 +237,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Blank model uses the project default. Entered effort overrides any default. │                    │
 │                    │With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
-│                    │Default review lenses: security, simplicity                                 │                    │
+│                    │Default review lenses: clean-code, libraries                                │                    │
 │                    │Execution provider/model                                                    │                    │
 │                    │                                                                            │                    │
 │                    │Execution effort (optional)                                                 │                    │
@@ -245,7 +245,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Work category                                                               │                    │
 │                    │< Default >   click / Space to change                                       │                    │
 │                    │Review lens 1                                                               │                    │
-│                    │< concurrency >   click / Space to change                                   │                    │
+│                    │< test-quality >   click / Space to change                                  │                    │
 │                    │Review lens 2                                                               │                    │
 │                    │< security >   click / Space to change                                      │                    │
 │                    │Review lens 3                                                               │                    │
@@ -266,7 +266,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 [a Add] [u Readiness] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [l Events] [? Help] [q Quit]
-Default review lenses: security, simplicity; only tasks defined afterwards use them
+Default review lenses: clean-code, libraries; only tasks defined afterwards use them
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS TASK DETAILS · 120x44 · keyboard+mouse
  project : ○ #1 Chosen lenses
@@ -286,7 +286,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │after completion                                                            │none yet            │
 │                    │Current Revision 1 · Chosen lenses                                          │                    │
 │                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                    │
-│                    │Review lenses: concurrency, security                                        │ex/execution / none │
+│                    │Review lenses: test-quality, security                                       │ex/execution / none │
 │                    │Goal: Create result.txt containing verified                                 │review / none       │
 │                    │Acceptance: 1: result.txt contains verified                                 │dex/validation /    │
 │                    │execution: codex/execution / none                                           │                    │

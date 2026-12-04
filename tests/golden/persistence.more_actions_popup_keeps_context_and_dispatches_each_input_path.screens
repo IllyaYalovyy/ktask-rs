@@ -274,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                   ││  b  Build cache     │
 │  Operator model: claude/fable / high [remediation model]                  ││  i  Report limits   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in               ││  E  Export settings │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in         ││  o  Import settings │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in         ││  o  Import settings │
 │  Build cache: Off                                                         ││ ktask               │
 │Mouse                                                                      ││  l  Events          │
 │Enabled                                                                    ││  ?  Help            │

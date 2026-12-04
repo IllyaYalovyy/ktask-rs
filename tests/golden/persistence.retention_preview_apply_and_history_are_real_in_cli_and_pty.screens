@@ -20,7 +20,7 @@
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
@@ -278,7 +278,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
@@ -493,7 +493,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
@@ -622,7 +622,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  Report and fix limits: Report 15 min · fix 30 min                                                         │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │

@@ -3,6 +3,15 @@
 //! with the deterministic provider fixture and real terminals.
 use super::*;
 
+const NAMES: [&str; 6] = [
+    "concurrency",
+    "security",
+    "simplicity",
+    "clean-code",
+    "libraries",
+    "test-quality",
+];
+
 fn query<T: rusqlite::types::FromSql>(f: &Fixture, sql: &str) -> Result<T> {
     Ok(f.db()?.connection().query_row(sql, [], |r| r.get(0))?)
 }
@@ -54,19 +63,65 @@ fn built_in_lenses_are_opt_in_and_ask_for_reachable_defects() -> Result {
         .iter()
         .map(|l| l["name"].as_str().unwrap())
         .collect();
-    assert_eq!(names, ["concurrency", "security", "simplicity"]);
+    assert_eq!(names, NAMES);
     for lens in list["lenses"].as_array().unwrap() {
-        let shown = f.ok(&["lens", "show", lens["name"].as_str().unwrap()])?["lens"].clone();
+        let name = lens["name"].as_str().unwrap();
+        assert_eq!(lens["scope"], "built_in");
+        assert_eq!(lens["default"], false);
+        assert_eq!(lens["description"].as_str().unwrap().lines().count(), 1);
+        let shown = f.ok(&["lens", "show", name])?["lens"].clone();
         let text = shown["instructions"].as_str().unwrap();
         assert!(
             text.contains("Report only a defect you can reach")
                 && text.contains("smallest proportionate correction"),
             "{shown}"
         );
+        let preview = f.ok(&["lens", "preview", name])?;
+        assert!(
+            preview["prompt"]
+                .as_str()
+                .unwrap()
+                .contains(&format!("Specialist review through the {name} lens")),
+            "{preview}"
+        );
     }
     // Specialist review is opt-in: nothing is selected until a task or the project says so.
     f.add("Ordinary")?;
-    assert_eq!(lens_names(&f.ok(&["show", "1"])?), Vec::<String>::new());
+    f.ok(&["lens", "defaults", "--set", "libraries"])?;
+    f.add("Defaulted")?;
+    assert!(lens_names(&f.ok(&["show", "1"])?).is_empty());
+    assert_eq!(lens_names(&f.ok(&["show", "2"])?), ["libraries"]);
+
+    let custom = "Look for library reuse in {{title}}.";
+    f.ok(&[
+        "lens",
+        "save",
+        "libraries",
+        "--scope",
+        "project",
+        "--instructions",
+        custom,
+    ])?;
+    let shown = f.ok(&["lens", "show", "libraries"])?;
+    assert_eq!(shown["lens"]["scope"], "project");
+    assert_eq!(shown["lens"]["instructions"], custom);
+    let original = f.ok(&["lens", "preview", "--task", "2"])?;
+    assert_eq!(original["scope"], "built_in");
+    assert!(
+        original["prompt"]
+            .as_str()
+            .unwrap()
+            .contains("Specialist review through the libraries lens")
+    );
+    f.ok(&["lens", "delete", "libraries", "--scope", "project"])?;
+    assert_eq!(
+        f.ok(&["lens", "show", "libraries"])?["lens"]["scope"],
+        "built_in"
+    );
+    assert_eq!(
+        f.ok(&["lens", "defaults"])?["defaults"],
+        json_names(&["libraries"])
+    );
     f.no_scratch()?;
     Ok(())
 }
@@ -437,13 +492,13 @@ fn assert_every_lens_ran_in_a_session_of_its_own(f: &Fixture) -> Result {
     Ok(())
 }
 
-fn assert_each_lens_prompt_holds_only_its_own_instructions(f: &Fixture) -> Result {
+fn assert_lens_prompt_holds_only_its_own_instructions(f: &Fixture, name: &str) -> Result {
     // Each lens got its own instructions, the task fields and the evidence, and nothing of
     // the others.
-    let first = fs::read_to_string(f.scratch.path().join("lens-prompt-security-1"))?;
+    let first = fs::read_to_string(f.scratch.path().join(format!("lens-prompt-{name}-1")))?;
     for needed in [
-        "Specialist review through the security lens",
-        "Judge it only through the security lens",
+        &format!("Specialist review through the {name} lens"),
+        &format!("Judge it only through the {name} lens"),
         "read-only by design",
         "Goal: Create result.txt containing verified",
         "1. result.txt contains verified",
@@ -452,10 +507,10 @@ fn assert_each_lens_prompt_holds_only_its_own_instructions(f: &Fixture) -> Resul
     ] {
         assert!(first.contains(needed), "{needed}\n{first}");
     }
-    for other in ["concurrency", "simplicity"] {
+    for other in NAMES.into_iter().filter(|other| *other != name) {
         assert!(
             !first.contains(&format!("Specialist review through the {other} lens")),
-            "{other} leaked into the security review"
+            "{other} leaked into the {name} review"
         );
     }
     Ok(())
@@ -590,7 +645,7 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     f.guardian_finished()?;
 
     assert_every_lens_ran_in_a_session_of_its_own(&f)?;
-    assert_each_lens_prompt_holds_only_its_own_instructions(&f)?;
+    assert_lens_prompt_holds_only_its_own_instructions(&f, "security")?;
     assert_one_repair_covered_every_lens(&f)?;
     assert_results_name_each_lens_and_its_findings(&f)?;
     // The minor note travels with the accepted result to validation.
@@ -601,6 +656,42 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     );
     // No question or approval gate appeared for any lens.
     assert_eq!(query::<i64>(&f, "SELECT count(*) FROM questions")?, 0);
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn clean_code_libraries_and_test_quality_review_in_separate_sessions() -> Result {
+    let f = Fixture::new()?;
+    f.provider("lens-flow")?;
+    let names = ["clean-code", "libraries", "test-quality"];
+    f.ok(&["lens", "defaults", "--set", names[0], names[1], names[2]])?;
+    f.add("Reviewed for maintainability")?;
+    let run = f.process().args(["run"]).output()?;
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    f.guardian_finished()?;
+
+    let log = lens_log(&f)?;
+    assert_eq!(log.len(), names.len(), "{log:?}");
+    let mut sessions = std::collections::BTreeSet::new();
+    for (line, name) in log.iter().zip(names) {
+        let mut fields = line.split_whitespace();
+        assert_eq!(fields.next(), Some(name), "{line}");
+        assert!(sessions.insert(fields.next().unwrap()), "{log:?}");
+        assert_eq!(fields.next(), Some("resumed="), "{line}");
+        assert_lens_prompt_holds_only_its_own_instructions(&f, name)?;
+    }
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(lens_names(&task), names);
+    let reviews = task["attempts"][0]["lens_reviews"].as_array().unwrap();
+    assert_eq!(reviews.len(), names.len(), "{reviews:?}");
+    for (review, name) in reviews.iter().zip(names) {
+        assert_eq!(review["lens"], name);
+    }
     f.no_scratch()?;
     Ok(())
 }
@@ -937,8 +1028,6 @@ fn apply(t: &mut Terminal, mouse: bool) -> Result {
     }
 }
 
-const NAMES: [&str; 3] = ["concurrency", "security", "simplicity"];
-
 #[test]
 fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
@@ -957,15 +1046,15 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             s.contains("A review lens is a specialist review")
         })?;
         crate::support::record("LENS LIST", mouse, &list);
-        for line in [
-            "concurrency · built-in scope",
-            "security · built-in scope",
-            "simplicity · built-in scope",
-            "Default lenses of this project: none (ordinary single review)",
-            "{{context}} is runtime-only",
-        ] {
-            assert!(list.contains(line), "{line}\n{list}");
+        for name in NAMES {
+            let line = format!("{name} · built-in scope");
+            assert!(list.contains(&line), "{line}\n{list}");
         }
+        assert!(
+            list.contains("Default lenses of this project: none (ordinary single review)"),
+            "{list}"
+        );
+        assert!(list.contains("{{context}} is runtime-only"), "{list}");
         // The project defaults form: two lenses in order.
         cycle(
             &mut t,
@@ -984,20 +1073,20 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             .into_iter()
             .chain(NAMES)
             .collect();
-        cycle(&mut t, mouse, "Review lens 1", &first, 0, 2)?;
+        cycle(&mut t, mouse, "Review lens 1", &first, 0, 4)?;
         if !mouse {
             t.send("\t")?;
         }
         let later: Vec<&str> = ["-"].into_iter().chain(NAMES).collect();
-        cycle(&mut t, mouse, "Review lens 2", &later, 0, 3)?;
+        cycle(&mut t, mouse, "Review lens 2", &later, 0, 5)?;
         apply(&mut t, mouse)?;
         let saved = t.screen("defaults saved", |s| {
-            s.contains("Default review lenses: security, simplicity")
+            s.contains("Default review lenses: clean-code, libraries")
         })?;
         crate::support::record("LENS DEFAULTS SAVED", mouse, &saved);
         assert_eq!(
             f.ok(&["lens", "defaults"])?["defaults"],
-            json_names(&["security", "simplicity"])
+            json_names(&["clean-code", "libraries"])
         );
 
         // A new task starts on the project default; choosing lenses on the form overrides it.
@@ -1029,7 +1118,7 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
         crate::support::record("LENS TASK FORM", mouse, &form);
         assert!(form.contains("< Project default >"), "{form}");
         assert!(
-            form.contains("Default review lenses: security, simplicity"),
+            form.contains("Default review lenses: clean-code, libraries"),
             "{form}"
         );
         // Model, effort and category precede the lens fields.
@@ -1040,7 +1129,7 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             .into_iter()
             .chain(NAMES)
             .collect();
-        cycle(&mut t, mouse, "Review lens 1", &first, 0, 2)?;
+        cycle(&mut t, mouse, "Review lens 1", &first, 0, 7)?;
         if !mouse {
             t.send("\t")?;
         }
@@ -1054,13 +1143,13 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
         let created = f.ok(&["show", "1"])?;
         assert_eq!(
             lens_names(&created),
-            ["concurrency", "security"],
+            ["test-quality", "security"],
             "{created}"
         );
         // The task's own details name the lenses it pinned.
         t.send("\r")?;
         let details = t.screen("details", |s| {
-            s.contains("Review lenses: concurrency, security")
+            s.contains("Review lenses: test-quality, security")
         })?;
         crate::support::record("LENS TASK DETAILS", mouse, &details);
         t.send("\x1b")?;
@@ -1163,9 +1252,12 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
             "1. concurrency (built-in)",
             "2. security (built-in)",
             "3. simplicity (built-in)",
-            "4. Lock misuse (user)",
+            "4. clean-code (built-in)",
+            "5. libraries (built-in)",
+            "6. test-quality (built-in)",
+            "7. Lock misuse (user)",
         ];
-        cycle(&mut t, mouse, "Lens", &entries, 0, 5)?;
+        cycle(&mut t, mouse, "Lens", &entries, 0, 8)?;
         apply(&mut t, mouse)?;
         t.screen("edit form", |s| s.contains("Lens Lock misuse (user)"))?;
         if !mouse {
@@ -1176,6 +1268,76 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
         let deleted = t.screen("deleted", |s| s.contains("Deleted user lens Lock misuse"))?;
         crate::support::record("LENS DELETED", mouse, &deleted);
         assert_eq!(exit(&f, &["lens", "show", "Lock misuse"])?.0, Some(3));
+
+        // A built-in lens remains available after its project override is deleted.
+        open_lenses(&mut t, mouse)?;
+        let mut entries = entries[..8].to_vec();
+        cycle(&mut t, mouse, "Lens", &entries, 0, 5)?;
+        apply(&mut t, mouse)?;
+        let builtin = t.screen("built-in lens opened", |s| {
+            s.contains("Lens clean-code (built-in)")
+        })?;
+        crate::support::record("BUILT-IN LENS FORM", mouse, &builtin);
+        if !mouse {
+            t.send("\t\t")?;
+        }
+        cycle(
+            &mut t,
+            mouse,
+            "Save in",
+            &["User scope", "Project scope"],
+            0,
+            1,
+        )?;
+        replace(
+            &mut t,
+            mouse,
+            "Instructions",
+            "\t\t",
+            "Check names in {{title}}.",
+        )?;
+        if !mouse {
+            t.send("\x1b[Z\x1b[Z\x1b[Z")?;
+        }
+        cycle(&mut t, mouse, "Action", &ACTIONS[..2], 0, 1)?;
+        apply(&mut t, mouse)?;
+        let preview = t.screen("built-in override preview", |s| {
+            s.contains("Preview of the clean-code lens prompt for an example task")
+        })?;
+        crate::support::record("BUILT-IN LENS OVERRIDE PREVIEW", mouse, &preview);
+        assert_eq!(
+            f.ok(&["lens", "show", "clean-code"])?["lens"]["scope"],
+            "built_in"
+        );
+        cycle(&mut t, mouse, "Action", &ACTIONS[..2], 1, 1)?;
+        apply(&mut t, mouse)?;
+        t.screen("override saved", |s| {
+            s.contains("Saved project lens clean-code")
+        })?;
+        assert_eq!(
+            f.ok(&["lens", "show", "clean-code"])?["lens"]["instructions"],
+            "Check names in {{title}}."
+        );
+        open_lenses(&mut t, mouse)?;
+        entries[5] = "4. clean-code (project)";
+        cycle(&mut t, mouse, "Lens", &entries, 0, 5)?;
+        apply(&mut t, mouse)?;
+        t.screen("override reopened", |s| {
+            s.contains("Lens clean-code (project)")
+        })?;
+        if !mouse {
+            t.send("\t")?;
+        }
+        cycle(&mut t, mouse, "Action", &ACTIONS, 0, 2)?;
+        apply(&mut t, mouse)?;
+        let inherited = t.screen("built-in inherited again", |s| {
+            s.contains("Deleted project lens clean-code; it inherits again")
+        })?;
+        crate::support::record("BUILT-IN LENS RESTORED", mouse, &inherited);
+        assert_eq!(
+            f.ok(&["lens", "show", "clean-code"])?["lens"]["scope"],
+            "built_in"
+        );
         t.send("q")?;
         t.finish()?;
     }

@@ -629,7 +629,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
@@ -660,7 +660,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Remediat│[Copy] [Close] [Up] [Down]                                                  │          │
 │  Operator│                                                                            │          │
 │  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Review lens overrides: 0 project overrides · 0 user · 3 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
 │Mouse                                                                                             │
 │Enabled                                                                                           │

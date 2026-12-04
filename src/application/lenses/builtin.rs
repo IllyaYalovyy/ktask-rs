@@ -1,10 +1,12 @@
-//! The built-in review lenses: concurrency, security and simplicity. A user or a project
-//! overrides one by saving a lens of the same name.
+//! A user or a project overrides a built-in review lens by saving a lens of the same name.
 use super::{Lens, Scope};
 
 pub const CONCURRENCY: &str = "concurrency";
 pub const SECURITY: &str = "security";
 pub const SIMPLICITY: &str = "simplicity";
+pub const CLEAN_CODE: &str = "clean-code";
+pub const LIBRARIES: &str = "libraries";
+pub const TEST_QUALITY: &str = "test-quality";
 
 const TASK_BLOCK: &str =
     "\nTask: {{title}}\nGoal: {{goal}}\nCriteria:\n{{criteria}}\nContext:\n{{context}}";
@@ -13,7 +15,31 @@ const SHARED_BAR: &str = "Review the Review scope once through this lens alone a
 
 const CONCURRENCY_TEXT: &str = "Specialist review through the concurrency lens: shared state and ordering. Look at what the change lets run at the same time: threads, async tasks, processes, signal handlers, database transactions and files or sockets that several actors touch. Check shared mutable state and its synchronization, lock scope and ordering (including locks held across blocking calls or I/O), check-then-act and read-modify-write gaps, operations that must be atomic but are not, lost wakeups, deadlock and starvation, cancellation, shutdown and cleanup of what was started, ordering assumptions about events, and retries that are not safe to repeat. For a race or deadlock, write out the interleaving step by step; a hazard you cannot interleave is not a finding.";
 const SECURITY_TEXT: &str = "Specialist review through the security lens: trust boundaries. Look at where the change meets input or privileges it does not control: command-line, environment, files, network, database and model output. Check validation at those boundaries, injection into shells, SQL, paths and templates, path traversal and symlink following, authentication and authorization decisions, secrets in code, logs, argv or temporary files, file and process permissions, sandbox and isolation guarantees, unsafe deserialization, resource exhaustion by untrusted input, and new dependencies or privileges. For each finding, state who controls the input, what they can make happen and what it costs; a weakness no untrusted actor can reach is not a finding.";
-const SIMPLICITY_TEXT: &str = "Specialist review through the simplicity lens: the least code that solves the task. Look for what makes the next change harder than it needs to be: logic the project already has written again, abstraction, configuration or generality nothing uses yet, indirection that hides a straight path, functions that do several things or mix levels of abstraction, dead or commented-out code, names that mislead, tests that cannot fail, and work beyond the task's scope. Compare with how the project already solves the same problem and prefer reusing it. A finding names the concrete maintenance cost, for example which future edit must now touch several places, and the smaller shape that would remove it; taste without a cost is not a finding.";
+const SIMPLICITY_TEXT: &str = "Specialist review through the simplicity lens examines the scope and design of the solution. \
+    Look for unrequested capabilities exposed to callers, settings for variation the task never needs, and layers built for hypothetical uses. \
+    A finding names the capability or design layer the task can do without, what it costs to carry, and how to remove it while preserving required behavior. \
+    Leave readability and upkeep of the implementation to clean-code, library substitution to libraries, and test value and cost to test-quality.";
+const CLEAN_CODE_TEXT: &str = "Specialist review through the clean-code lens examines how the required behavior is implemented. \
+    Look for unclear names, functions doing more than one job, dead code and unreachable arms, needless branches, rules or literals that must change together, and comments that contradict the code. \
+    Name the file:line and what a maintainer would misunderstand, edit incorrectly or have to change in more than one place. \
+    For dead code or unreachable arms, show why they cannot run and what a maintainer would wrongly infer or edit. \
+    For a needless branch, show why it adds no behavior and what makes the extra path misleading or costly to maintain. \
+    Dead code, duplication and needless branches are findings even when behavior is correct today. \
+    Leave unnecessary capabilities and speculative design layers to simplicity, library substitution to libraries, and test value and cost to test-quality.";
+const LIBRARIES_TEXT: &str = "Specialist review through the libraries lens looks for reuse of mature library APIs and reliance on unmaintained dependencies. \
+    Examine handwritten code in the change and dependencies it adds or relies on, using the project's manifests, lockfiles, dependency policies and available upstream evidence. \
+    For a proposed swap, name the maintained library and exact API, the code it replaces, and the cost in integration work, behavior changes and any new dependency burden. \
+    Look first in the project's existing dependencies and the language's standard library. \
+    Propose a library only when maintenance is supported by evidence and the project's licence and source policy allows it where present, including any applicable deny.toml. \
+    For an unmaintained dependency, cite the evidence and name the library and API the changed code relies on. \
+    Suggest a replacement only if it meets the same conditions. Never ask to install anything on the machine. \
+    Leave internal duplication to clean-code, speculative design to simplicity, and exploitable dependency weaknesses to security.";
+const TEST_QUALITY_TEXT: &str = "Specialist review through the test-quality lens examines what each test proves and what it costs. \
+    Look for tests that cannot fail when the behavior breaks, repeat proof another test already provides, assert implementation details, or rely on sleeps and timing margins. \
+    Judge assertions by the observable behavior they prove. For a speed finding, name the cause, such as a sleep, a real process, or a full terminal run where a function call would prove the behavior. \
+    For removal, merging or moving a test, name the existing test or specific replacement test that will still prove the behavior and explain which cases and assertions it retains. \
+    Keep any distinct proof of integration, inputs, boundaries or failures. Never propose lowering effective coverage. \
+    Leave readability of the product implementation to clean-code and library reuse in that implementation to libraries.";
 
 fn lens(name: &str, description: &str, text: &str) -> Lens {
     Lens {
@@ -39,8 +65,23 @@ pub fn all() -> Vec<Lens> {
         ),
         lens(
             SIMPLICITY,
-            "Duplication, speculative generality and needless complexity, each with its maintenance cost.",
+            "Unrequested capabilities and speculative design layers, each with its maintenance cost.",
             SIMPLICITY_TEXT,
+        ),
+        lens(
+            CLEAN_CODE,
+            "Misleading code, dead paths and repeated rules, each with its maintenance cost.",
+            CLEAN_CODE_TEXT,
+        ),
+        lens(
+            LIBRARIES,
+            "Maintained library APIs that replace handwritten code, and unmaintained dependencies.",
+            LIBRARIES_TEXT,
+        ),
+        lens(
+            TEST_QUALITY,
+            "Tests that add little proof or cost too much, with effective coverage preserved.",
+            TEST_QUALITY_TEXT,
         ),
     ]
 }
