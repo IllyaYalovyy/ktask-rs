@@ -1202,6 +1202,7 @@ fn attempts(
                 observer_handoff: r.get(15)?,
                 observer_blocker: r.get(16)?,
                 workflow: None,
+                repair_rounds: Vec::new(),
                 worker_claim: None,
                 question: r.get(10)?,
                 steps: Vec::new(),
@@ -1239,8 +1240,13 @@ fn attempts(
         // The live pane only follows the current attempt. Historical output is
         // fetched in bounded pages when its evidence browser is opened.
         let live = live.as_deref_mut().filter(|_| Some(attempt.id) == latest);
+        attempt.repair_rounds = super::repair_round::read(db, attempt.id)?;
         if !historical_logs {
-            attempt.workflow = Some(super::workflow::read(db, attempt.id)?);
+            attempt.workflow = Some(super::workflow::read(
+                db,
+                attempt.id,
+                &attempt.repair_rounds,
+            )?);
         }
         if historical_logs || live.is_some() {
             attempt.logs = match live {

@@ -13,8 +13,9 @@ use super::{
 use crate::{
     application::{
         Filing, FollowUp, ModelConfig, ROLES, Service,
-        execution::{Run, Step},
+        execution::{AssessmentNote, Run, Step},
         knowledge::Audience,
+        repair_round,
     },
     instance::Paths,
     storage::Result,
@@ -331,6 +332,10 @@ fn answered_turn(
     };
     let mut stream = provider::Stream::new(turn.provider);
     let mut prompt = prompt;
+    if role == "repair" && service.check_repair_in_progress(step)? {
+        prompt.push('\n');
+        prompt.push_str(crate::application::prompt::CHECK_REPAIR_SUMMARY);
+    }
     let audience = Audience::parse(configured).expect("configured task role");
     if let Some(notice) = super::knowledge::task_guidance(service, run, audience, &mut prompt)?
         && let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)?
@@ -369,7 +374,7 @@ fn answered_turn(
         }
     };
     if assessment.outcome == "blocked" {
-        service.finish_assessment(step, false, &assessment.summary)?;
+        service.finish_assessment(step, false, &assessment.summary, None)?;
         let question = assessment.question.expect("validated");
         if nudge.is_none() {
             return ai_turn(
@@ -543,10 +548,22 @@ fn record_assessment(
             || matches!(role, "execution" | "repair")
                 && !service.decline_constraints(run.task)?.is_empty());
     let claim = assessment.summary.clone();
+    let explanation = assessment
+        .repair_summary
+        .as_deref()
+        .and_then(repair_round::summary);
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
-        service.finish_assessment(step, needs_work, &summary)?;
+        let note = match role {
+            "repair" if !not_caused => Some(AssessmentNote::Repair {
+                claim: &claim,
+                summary: explanation.as_deref(),
+            }),
+            "review" if needs_work => explanation.as_deref().map(AssessmentNote::Review),
+            _ => None,
+        };
+        service.finish_assessment(step, needs_work, &summary, note)?;
     }
     let report = serde_json::json!({
         "task_id": run.task, "attempt_id": run.attempt,

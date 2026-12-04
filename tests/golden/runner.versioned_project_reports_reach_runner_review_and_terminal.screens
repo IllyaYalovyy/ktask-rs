@@ -4,7 +4,7 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Why: Check build: Missing check completion record · Suite unit · passed                                               │
+│Verify check build failed. Repair summary pending. See the log.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Report ───────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Outcome: running                                                                                                      │
@@ -18,7 +18,7 @@
 │Suite unit · passed                                                                                                   │
 │                                                                                                                      │
 │Workflow · Repair · repair round 1/10                                                                                 │
-│Why: Check build: Missing check completion record · Suite unit · passed                                               │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
-│Why: Check build: Missing check completion record · Suite unit · pa…│
+│Verify check build failed. Repair summary pending. See the log.     │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Report ─────────────────────────────────────────────[Enter Details]╮
 │Outcome: running                                                    │

@@ -12,7 +12,9 @@ use crate::{
         delivery::Stage,
         execution::{Check, Run},
         progress::{PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
+        repair_round,
         stop::CHECKS_STILL_FAIL,
+        workflow::Stage as WorkflowStage,
     },
     storage::{Error, Result},
 };
@@ -247,7 +249,7 @@ fn phases(
                     service.save_progress(run, progress)?;
                     continue;
                 }
-                Outcome::Failed("check", report) | Outcome::Changes { report, .. } => {
+                Outcome::VerificationFailed { report, .. } => {
                     // A failing starting state is the project's problem, not this task's:
                     // the remediator settles it and no repair round of the task is spent.
                     escalate(service, run, progress, STARTING_CHECKS_FAIL, &report)?;
@@ -341,9 +343,7 @@ fn phases(
             }
             // A failing check needs no judgment: its summary goes straight to the worker for
             // as long as the task has repair rounds; then the remediator takes over.
-            Outcome::Failed("check", report) | Outcome::Changes { report, .. }
-                if matches!(progress.phase, Phase::Check | Phase::VerifyFix) =>
-            {
+            Outcome::VerificationFailed { check, report } => {
                 if progress.phase == Phase::VerifyFix {
                     escalate(
                         service,
@@ -361,7 +361,18 @@ fn phases(
                         &report,
                     )?;
                 } else {
-                    fix_checks(service, run, progress, &report)?;
+                    prepare_check_repair(progress, &report);
+                    service.save_repair_round(
+                        run,
+                        progress,
+                        &repair_round::Start {
+                            stage: WorkflowStage::Verify,
+                            check: Some(&check),
+                            summary: None,
+                        },
+                        None,
+                    )?;
+                    continue;
                 }
             }
             // The final judge kept blockers: the worker fixes them, round after round.
@@ -374,7 +385,26 @@ fn phases(
                         &format!("Blockers remain after {REPAIR_ROUNDS} repair rounds"),
                         &report,
                     )?;
+                } else if matches!(progress.phase, Phase::Validate | Phase::Decide) {
+                    prepare_blocker_repair(progress, &report);
+                    let summary = serde_json::from_str::<serde_json::Value>(&report)
+                        .ok()
+                        .and_then(|result| {
+                            repair_round::summary(result["assessment"]["repair_summary"].as_str()?)
+                        });
+                    service.save_repair_round(
+                        run,
+                        progress,
+                        &repair_round::Start {
+                            stage: WorkflowStage::Validate,
+                            check: None,
+                            summary: summary.as_deref(),
+                        },
+                        None,
+                    )?;
+                    continue;
                 } else {
+                    // A conflict during rebase continuation is a delivery repair.
                     request_fixes(service, run, progress, &report)?;
                 }
             }
@@ -412,7 +442,8 @@ fn verify_work(
     let after = ctx.workspace.fingerprint(&workers)?;
     if before != after {
         let paths = ctx.workspace.tree_difference(&before, &after)?;
-        return Ok(Outcome::Changes {
+        return Ok(Outcome::VerificationFailed {
+            check: "source stability".into(),
             report: format!(
                 "Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source."
             ),
@@ -639,12 +670,7 @@ pub(super) fn request_fixes(
     progress: &mut Progress,
     report: &str,
 ) -> Result<()> {
-    progress.round += 1;
-    progress.context = format!(
-        "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
-        progress.round,
-    );
-    progress.phase = Phase::Fix;
+    prepare_blocker_repair(progress, report);
     progress.why = finding_headline(report);
     service.note(
         run,
@@ -653,6 +679,16 @@ pub(super) fn request_fixes(
             progress.round, progress.why,
         ),
     )
+}
+
+fn prepare_blocker_repair(progress: &mut Progress, report: &str) {
+    progress.round += 1;
+    progress.context = format!(
+        "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
+        progress.round,
+    );
+    progress.phase = Phase::Fix;
+    progress.why.clear();
 }
 
 /// Lead with a blocker the final judge kept, falling back to its summary.
@@ -682,14 +718,12 @@ pub(super) fn fix_checks(
     progress: &mut Progress,
     report: &str,
 ) -> Result<()> {
-    progress.round += 1;
-    progress.context = format!(
-        "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never skip, weaken or delete a test. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
-        progress.round,
-    );
-    progress.phase = Phase::Fix;
-    progress.why = report.lines().take(2).collect::<Vec<_>>().join(" · ");
+    prepare_check_repair(progress, report);
     let headline = report.lines().next().unwrap_or(report);
+    progress.why = match report.split_once('\n') {
+        Some((first, rest)) => format!("{first} · {}", rest.lines().next().unwrap_or_default()),
+        None => headline.to_owned(),
+    };
     service.note(
         run,
         &format!(
@@ -697,6 +731,16 @@ pub(super) fn fix_checks(
             progress.round
         ),
     )
+}
+
+pub(super) fn prepare_check_repair(progress: &mut Progress, report: &str) {
+    progress.round += 1;
+    progress.context = format!(
+        "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never skip, weaken or delete a test. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
+        progress.round,
+    );
+    progress.phase = Phase::Fix;
+    progress.why.clear();
 }
 
 /// A recorded assessment as text: its summary, findings and failed criteria.

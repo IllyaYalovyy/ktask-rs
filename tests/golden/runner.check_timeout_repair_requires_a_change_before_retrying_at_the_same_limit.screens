@@ -4,7 +4,7 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
-│Why: Check build timed out after 400 ms · The suite is blocked waiting for setup.                                     │
+│Verify check build failed. Repair summary pending. See the log.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Entered Verify                                          ││Goal: Create result.txt containing verified               │
@@ -40,14 +40,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
-│Why: Check build timed out after 400 ms · The suite is blocked      │
-│waiting for setup.                                                  │
+│Verify check build failed. Repair summary pending. See the log.     │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Entered Verify                 ││Goal: Create result.txt containi…│
 │• Entered Implement              ││Proof: result.txt contains verif…│
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │

@@ -436,7 +436,7 @@ fn record(fixing: &mut Fixing, event: Event, clock: &mut Clock<'_>) -> Result<()
                 },
             )
         }
-        Event::Text(text) => {
+        Event::Text(text) | Event::Narration(text) => {
             let shown: String = text.chars().take(400).collect();
             fixing
                 .service

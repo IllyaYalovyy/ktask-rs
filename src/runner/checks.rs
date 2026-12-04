@@ -45,7 +45,8 @@ pub(super) fn run(
             } else {
                 "after an earlier check, before the next check launched"
             };
-            return Ok(Outcome::Changes {
+            return Ok(Outcome::VerificationFailed {
+                check: check.name.clone(),
                 report: format!(
                     "Worktree changed {when}; check {} cannot verify a stable source state. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
                     check.name
@@ -152,7 +153,8 @@ fn unstable_repeat_tree(
     observed: &str,
 ) -> Result<Outcome> {
     let paths = ctx.workspace.tree_difference(tree, observed)?;
-    Ok(Outcome::Changes {
+    Ok(Outcome::VerificationFailed {
+        check: check.name.clone(),
         report: format!(
             "Worktree changed during repeat verification with check {}. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
             check.name
@@ -212,7 +214,8 @@ fn recorded_repeat(
     record: &RecordedRepeatCheck,
 ) -> Result<Outcome> {
     if record.tree.as_deref() != Some(tree) {
-        return Ok(Outcome::Changes {
+        return Ok(Outcome::VerificationFailed {
+            check: check.name.clone(),
             report: format!(
                 "Check {} (step #{}) changed the worktree during repeat verification.",
                 check.name, record.step
@@ -374,14 +377,21 @@ fn report_with_log(
             }
             Outcome::Passed(format!("\nSupervisor check evidence: {evidence}"))
         }
-        Outcome::Failed(category, message) => Outcome::Failed(
-            category,
-            format!(
+        Outcome::Failed(category, message) => {
+            let report = format!(
                 "{message}\n{}{}",
                 log.description(),
                 service.artifact_manifest(run.attempt, &ctx.paths.state)?
-            ),
-        ),
+            );
+            if category == "check" {
+                Outcome::VerificationFailed {
+                    check: check.name.clone(),
+                    report,
+                }
+            } else {
+                Outcome::Failed(category, report)
+            }
+        }
         other => other,
     })
 }

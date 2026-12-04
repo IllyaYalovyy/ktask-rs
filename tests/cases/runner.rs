@@ -28,6 +28,8 @@ mod knowledge;
 mod limits;
 #[path = "queue_review.rs"]
 mod queue_review;
+#[path = "repair_summaries.rs"]
+mod repair_summaries;
 #[path = "repeat_checks.rs"]
 mod repeat_checks;
 
@@ -12363,7 +12365,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
                 && s.contains("attempt 1 of 3")
                 && s.contains("repair round 1 of 10")
                 && s.contains("▶ Repair")
-                && s.contains("│Why: result.txt:1:")
+                && s.contains("Validate failed. Repair summary unavailable.")
                 && s.contains("[l Events]")
         };
         let running = t.screen("repair running", repair_visible)?;
@@ -17209,11 +17211,10 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
         let mut runner = start()?;
         wait_for_repair()?;
         let before = f.ok(&["current"])?;
+        assert_eq!(before["attempts"][0]["repair_rounds"][0]["check"], "build");
         assert_eq!(
-            before["explanation"],
-            format!(
-                "Repair · Check build timed out after {LIMIT_MS} ms · The suite is blocked waiting for setup."
-            )
+            before["attempts"][0]["repair_rounds"][0]["summary"],
+            Value::Null
         );
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
         terminal.screen("Current is ready to inspect", |s| s.contains("1 Current"))?;
@@ -17227,7 +17228,7 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             let screen = terminal.screen("timeout repair names the check", |s| {
                 s.lines().count() == usize::from(rows)
                     && s.contains("repair round 1 of 10")
-                    && s.contains("│Why: Check build timed out")
+                    && s.contains("Verify check build failed. Repair summary pending.")
                     && s.contains("[l Events]")
             })?;
             crate::support::record("REPAIR TIMED-OUT CHECK", changed, &screen);
@@ -17243,7 +17244,10 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
         wait_for_repair()?;
         let after = f.ok(&["current"])?;
         assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
-        assert_eq!(after["explanation"], before["explanation"]);
+        assert_eq!(
+            after["attempts"][0]["repair_rounds"],
+            before["attempts"][0]["repair_rounds"]
+        );
         fs::write(f.scratch.path().join("repair-released"), "")?;
         let run = support::eventually("check timeout and repair finish", || {
             Ok(resumed.0.try_wait()?)
@@ -19855,15 +19859,11 @@ fn failing_checks_return_to_the_worker_with_their_errors_and_no_judge() -> Resul
         failed.2
     );
     assert!(failed.2.contains("expected 2, got 3"), "{}", failed.2);
-    let why: String = db.connection().query_row(
-        "SELECT message FROM events WHERE kind='workflow.progress' AND message LIKE '%Why:%' ORDER BY id LIMIT 1",
-        [],
-        |r| r.get(0),
-    )?;
-    assert!(
-        why.contains("Workflow · Repair · repair round 1/10\nWhy: Check build failed (exit 101)"),
-        "{why}"
-    );
+    let recorded = f.ok(&["show", "1"])?;
+    let repair = &recorded["attempts"][0]["repair_rounds"][0];
+    assert_eq!(repair["check"], "build");
+    assert_eq!(repair["summary"], Value::Null);
+    assert_eq!(repair["active"], false);
     f.no_scratch()?;
     Ok(())
 }
@@ -19909,11 +19909,11 @@ fn a_running_repair_round_shows_why_once() -> Result {
             let screen = t.screen("workflow shows why the worker is fixing", |s| {
                 s.contains("▶ Repair")
                     && s.contains("✗ Verify")
-                    && s.contains("│Why: Check build failed (exit 101)")
+                    && s.contains("Verify check build failed. Repair summary pending.")
                     && s.contains("repair round 1 of 10")
             })?;
             assert_eq!(
-                screen.matches("Check build failed (exit 101)").count(),
+                screen.matches("Verify check build failed.").count(),
                 1,
                 "{screen}"
             );
@@ -19928,7 +19928,7 @@ fn a_running_repair_round_shows_why_once() -> Result {
             t.screen("events closed", |s| !s.contains("Project events"))?;
             press(&mut t, mouse, "g Path", "g")?;
             let path = t.screen("failed check remains in the path", |s| {
-                s.contains("✗ Verify · failed") && s.contains("Check build failed (exit 101)")
+                s.contains("✗ Verify · failed") && s.contains("summary pending.")
             })?;
             crate::support::record("REPAIR PATH", mouse, &path);
             t.send("\x1b")?;

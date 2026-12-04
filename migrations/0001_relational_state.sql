@@ -710,7 +710,7 @@ CREATE TABLE attempt_progress (
     reset_fresh INTEGER NOT NULL DEFAULT 0 CHECK (reset_fresh IN (0,1)),
     repeat_check_plan TEXT,
     repeat_check_after_step INTEGER NOT NULL DEFAULT 0 CHECK (repeat_check_after_step >= 0),
-    -- One readable line: why the current fix round runs (failing check or judge's reason).
+    -- Supervisor explanations for remediation, delivery and other workflow transitions.
     why TEXT NOT NULL DEFAULT ''
 ) STRICT;
 
@@ -798,6 +798,7 @@ CREATE TABLE attempt_steps (
     finished_at_ms INTEGER CHECK (finished_at_ms >= started_at_ms),
     report TEXT,
     final_question TEXT CHECK (final_question IS NULL OR (role='remediation' AND state='succeeded' AND length(trim(final_question))>0)),
+    repair_summary TEXT CHECK (repair_summary IS NULL OR (role='review' AND state='changes_requested')),
     discussion_context TEXT CHECK (discussion_context IS NULL OR
         (role='execution' AND discussion_context IN ('offered','received'))),
     CHECK ((repeat_check_after_step IS NULL) = (repeat_check_run IS NULL)),
@@ -1017,6 +1018,18 @@ CREATE TABLE events (
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
     CHECK (attempt_id IS NULL OR task_id IS NOT NULL)
+) STRICT;
+
+-- The phase event identifies a repair even if a replan reuses its displayed round number.
+CREATE TABLE repair_rounds (
+    event_id INTEGER PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
+    round INTEGER NOT NULL CHECK (round BETWEEN 1 AND 10),
+    stage TEXT NOT NULL CHECK (stage IN ('verify','validate')),
+    check_name TEXT,
+    summary TEXT,
+    worker_claim TEXT,
+    closed INTEGER NOT NULL DEFAULT 0 CHECK (closed IN (0,1)),
+    CHECK ((stage='verify') = (check_name IS NOT NULL))
 ) STRICT;
 
 CREATE TABLE attempt_output (

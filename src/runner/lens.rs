@@ -190,6 +190,7 @@ mod tests {
         agent::Assessment {
             outcome: outcome.into(),
             summary: "Summary line\nmore".into(),
+            repair_summary: None,
             question: None,
             criteria: vec![agent::Evidence {
                 ordinal: 1,

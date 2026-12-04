@@ -301,7 +301,16 @@ impl<'s, F: FnMut(&Service) -> Result<Option<Outcome>>> Sink<'s, F> {
             for event in events {
                 match event {
                     provider::Event::Text(text) => rows.push(("stdout".into(), text)),
+                    provider::Event::Narration(text) => {
+                        if *role == "execution" {
+                            service.publish_repair_summary(run, step, &text)?;
+                        }
+                        rows.push(("stdout".into(), text));
+                    }
                     provider::Event::Message(reply) => {
+                        if *role == "execution" {
+                            service.publish_repair_summary(run, step, &reply)?;
+                        }
                         rows.push(("stdout".into(), agent::display(&reply, role)))
                     }
                     // Keep the stored order: earlier output first.

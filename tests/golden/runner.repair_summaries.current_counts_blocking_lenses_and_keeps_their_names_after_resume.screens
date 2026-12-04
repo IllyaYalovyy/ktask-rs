@@ -1,0 +1,128 @@
+@@ TWO BLOCKING LENSES · 70x22 · keyboard+mouse
+ project : ▶ #1 Present both lens blockers
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                 │
+│Review found 2 blockers · awaiting validation                       │
+│concurrency · Concurrent retries overwrite data. security · Expired │
+│invites still work.                                                 │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Entered Review                 ││Goal: Create result.txt containi…│
+│• Entered Verify                 ││Proof: result.txt contains verif…│
+│• Entered Implement              ││                                 │
+│• Current task attempt recorded  ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TWO BLOCKING LENSES · 140x40 · keyboard+mouse
+ project : ▶ #1 Present both lens blockers
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                                                                                            │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                             │
+│Review found 2 blockers · awaiting validation                                                                                             │
+│concurrency · Concurrent retries overwrite data. security · Expired invites still work.                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Entered Review                                                    ││Goal: Create result.txt containing verified                         │
+│• Entered Verify                                                    ││Proof: result.txt contains verified                                 │
+│• Entered Implement                                                 ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BLOCKING LENSES WITH ONE SUMMARY MISSING · 70x22 · keyboard+mouse
+ project : ▶ #1 Present both lens blockers
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                 │
+│Review found 2 blockers · awaiting validation                       │
+│concurrency · Concurrent retries overwrite data. security · Expired │
+│invites still work.                                                 │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Existing attempt resumed       ││Goal: Create result.txt containi…│
+│• Supervisor yielded this        ││Proof: result.txt contains verif…│
+│  attempt for resume             ││                                 │
+│• Paused; useful work and        ││                                 │
+│  session retained               ││                                 │
+│• Pause requested; stopping      ││                                 │
+│  worker                         ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BLOCKING LENSES WITH ONE SUMMARY MISSING · 140x40 · keyboard+mouse
+ project : ▶ #1 Present both lens blockers
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                                                                                            │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                             │
+│Review found 2 blockers · awaiting validation                                                                                             │
+│concurrency · Concurrent retries overwrite data. security · Expired invites still work.                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Existing attempt resumed                                          ││Goal: Create result.txt containing verified                         │
+│• Supervisor yielded this attempt for resume                        ││Proof: result.txt contains verified                                 │
+│• Paused; useful work and session retained                          ││                                                                    │
+│• Pause requested; stopping worker                                  ││                                                                    │
+│• Entered Review                                                    ││                                                                    │
+│• Entered Verify                                                    ││                                                                    │
+│• Entered Implement                                                 ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -668,6 +668,14 @@ pub(crate) fn history_details(
             let _ = writeln!(text, "{outcome}");
         }
     }
+    for record in task
+        .attempts
+        .iter()
+        .filter(|record| !record.repair_rounds.is_empty())
+    {
+        let _ = writeln!(text, "Repairs in attempt #{}", record.id);
+        task_text::repairs(&mut text, record, str::to_owned);
+    }
     let _ = write!(
         text,
         "\n{}",

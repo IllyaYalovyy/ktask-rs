@@ -91,7 +91,7 @@ pub(super) fn event(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
             stream.input_accepted = true;
             for block in blocks(&value["message"]["content"]) {
                 match block["type"].as_str() {
-                    Some("text") => events.push(Event::Text(text(&block["text"]))),
+                    Some("text") => events.push(Event::Narration(text(&block["text"]))),
                     // The structured result is reported once, by the final result event.
                     Some("tool_use") if block["name"] != "StructuredOutput" => {
                         events.push(Event::Text(tool_text(

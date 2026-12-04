@@ -4,6 +4,7 @@ use super::{
     backoff::Notice,
     check_output,
     checks::{Transcript, archive_transcript},
+    cycle,
     diagnosis::{self, Diagnosed, Inquiry, Judgment},
 };
 use crate::{
@@ -11,9 +12,11 @@ use crate::{
         Service,
         check_timeout::{CheckTimeout, TimeoutDecision},
         execution::Run,
-        progress::{Progress, REPAIR_ROUNDS},
+        progress::{Phase, Progress, REPAIR_ROUNDS},
         prompt::Turn,
+        repair_round,
         stop::CHECK_TIMEOUT_STOP,
+        workflow::Stage,
     },
     storage::Result,
 };
@@ -121,17 +124,19 @@ pub(super) fn resolve(
         judgment => judgment,
     };
     let reason = judgment.reason();
+    let verification_repair =
+        progress.phase != Phase::Baseline && matches!(&judgment, Judgment::Repair { .. });
     let (action, extension_ms, stop) = match &judgment {
         Judgment::Repair { plan, .. } => {
-            diagnosis::apply_repair(
-                service,
-                run,
-                progress,
-                &format!(
-                    "Check {} timed out after {} ms\n{reason}\nAuthorized timeout repair plan:\n{plan}\n{report}",
-                    timeout.name, timeout.timeout_ms
-                ),
-            )?;
+            let context = format!(
+                "Check {} timed out after {} ms\n{reason}\nAuthorized timeout repair plan:\n{plan}\n{report}",
+                timeout.name, timeout.timeout_ms
+            );
+            if verification_repair {
+                cycle::prepare_check_repair(progress, &context);
+            } else {
+                diagnosis::apply_repair(service, run, progress, &context)?;
+            }
             ("repair", None, None)
         }
         Judgment::Extend { .. } => {
@@ -148,16 +153,26 @@ pub(super) fn resolve(
         }
         Judgment::Escalate { .. } => ("escalate", None, Some(stopped(timeout, reason, &report))),
     };
-    service.save_decision(
-        run,
-        progress,
-        &TimeoutDecision {
-            step: timeout.step,
-            action,
-            reason,
-            extension_ms,
-        },
-    )?;
+    let decision = TimeoutDecision {
+        step: timeout.step,
+        action,
+        reason,
+        extension_ms,
+    };
+    if verification_repair {
+        service.save_repair_round(
+            run,
+            progress,
+            &repair_round::Start {
+                stage: Stage::Verify,
+                check: Some(&timeout.name),
+                summary: None,
+            },
+            Some(&decision),
+        )?;
+    } else {
+        service.save_decision(run, progress, &decision)?;
+    }
     Ok(stop)
 }
 

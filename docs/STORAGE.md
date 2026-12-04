@@ -363,6 +363,7 @@ erDiagram
     attempts o|--o{ events : "attempt_id, task_id"
     tasks o|--o{ events : "task_id, project_id"
     projects ||--o{ events : "project_id"
+    events ||--o| repair_rounds : "event_id"
     attempts ||--o{ attempt_output : "attempt_id"
     attempts ||--o| attempt_output_usage : "attempt_id"
     attempts ||--o| output_pruning : "attempt_id"
@@ -583,7 +584,7 @@ Durable phase within one attempt. Initial implementation is round zero; at most 
 | `reset_fresh` | INTEGER | no | Unused; always 0. Kept because V1 reconciliation cannot drop columns. |
 | `repeat_check_plan` | TEXT | yes | Active series inputs, including the source tree, review base, required run count and ordered check definitions with effective timeouts. NULL when no series is active. |
 | `repeat_check_after_step` | INTEGER | no | Step ID immediately preceding the series within the attempt, or 0 if there was no preceding step. Used with the active plan to resume interrupted verification. |
-| `why` | TEXT | no | A short explanation for the current repair round or a temporary check timeout extension. |
+| `why` | TEXT | no | Supervisor explanation for remediation, delivery, or another workflow transition. Model-written repair summaries are stored in `repair_rounds`. |
 
 - PK `(attempt_id)`.
 - FK `(attempt_id)` → `attempts(id)`.
@@ -644,6 +645,7 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `finished_at_ms` | INTEGER | yes | Finish time. NULL while running or when orphan settlement interrupts the step after the supervisor dies and the end time is unknown. |
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
 | `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
+| `repair_summary` | TEXT | yes | The reviewer's explanation of the blockers in a review step with state changes_requested. |
 | `discussion_context` | TEXT | yes | An executor step has offered or received guidance previously delivered in another session of the same attempt. The original delivery receipts stay with their steps. |
 
 - PK `(id)`.
@@ -1933,6 +1935,25 @@ completes the worker step. The supervisor checks this receipt before accepting t
 - PK `(task_id, revision, repair_key)`.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
+
+### repair_rounds
+
+Owner-facing explanations for repairs after Verify or Validate. The workflow event and the
+round are recorded together. The event identifies the round across pause and resume, even if
+a later remediation plan reuses the displayed round number.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `event_id` | INTEGER | no | Workflow progress event that started this repair. |
+| `round` | INTEGER | no | Displayed repair round, from 1 through 10. |
+| `stage` | TEXT | no | Failed workflow stage, verify or validate. |
+| `check_name` | TEXT | yes | Name of the failed check for Verify. NULL for Validate. |
+| `summary` | TEXT | yes | Model-written explanation of the failure and repair. NULL when pending or unavailable. |
+| `worker_claim` | TEXT | yes | The worker's unverified change statement from its completed repair step. |
+| `closed` | INTEGER | no | 0 while Current can show the repair explanation. 1 when only history retains it. |
+
+- PK `(event_id)`.
+- FK `(event_id)` → `events(id)` ON DELETE CASCADE.
 
 ### resource_breaches
 

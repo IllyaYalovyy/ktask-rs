@@ -93,6 +93,10 @@ enum Outcome {
     Changes {
         report: String,
     },
+    VerificationFailed {
+        check: String,
+        report: String,
+    },
     /// The worker reports that what it was asked to fix is not caused by this task.
     NotCaused(String),
     CheckTimedOut,

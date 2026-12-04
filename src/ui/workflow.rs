@@ -8,6 +8,7 @@ use crate::{
     application::{
         limits,
         progress::REPAIR_ROUNDS,
+        repair_round::sentence_ends,
         situation::Situation,
         workflow::{Current, Delivery, Stage, State, Visit, Workflow},
     },
@@ -111,6 +112,8 @@ fn attempt_path(attempt: &Attempt) -> Cow<'_, Workflow> {
         }),
         repair_round: 0,
         repair_reason: None,
+        live_repair: None,
+        review_summary: None,
         visits,
         loops: Vec::new(),
     })
@@ -325,7 +328,27 @@ pub(super) fn lines(
         overlay.or(recorded_current.map(|c| c.state)),
         columns,
     ));
+    let active = path
+        .filter(|_| recorded_current.is_some())
+        .and_then(|p| p.live_repair.as_ref());
+    let review = path.and_then(|p| p.review_summary.as_deref());
+    if let Some(repair) = active {
+        append_summary(&mut lines, &repair.reason(), columns, tone);
+        if let Some(claim) = &repair.worker_claim {
+            append_summary(
+                &mut lines,
+                &format!("Worker claim (unverified): {claim}"),
+                columns,
+                tone,
+            );
+        }
+    } else if let Some(review) = review {
+        append_summary(&mut lines, review, columns, tone);
+    }
     let reason = reason.or_else(|| {
+        if active.is_some() || review.is_some() {
+            return None;
+        }
         if current != Stage::Repair {
             return None;
         }
@@ -344,7 +367,7 @@ pub(super) fn lines(
             reason.split_whitespace().collect::<Vec<_>>().join(" ")
         )
     });
-    if app.output != Output::Hidden {
+    if app.output != Output::Hidden && active.is_none() && review.is_none() {
         // A changing cause must not move the open log and its selected cells.
         lines.push(reason.map_or_else(Line::default, |reason| {
             Line::styled(shortened(&reason, columns), Style::new().fg(tone))
@@ -368,9 +391,46 @@ pub(super) fn lines(
     lines
 }
 
+fn append_summary(lines: &mut Vec<Line<'static>>, summary: &str, columns: usize, tone: Color) {
+    lines.extend(
+        summary_rows(summary, columns)
+            .into_iter()
+            .map(|line| Line::styled(line, Style::new().fg(tone))),
+    );
+}
+
+fn summary_rows(summary: &str, columns: usize) -> Vec<String> {
+    const MAX_ROWS: usize = 4;
+    const MORE: &str = "See the log for the rest.";
+    let width = columns.max(1);
+    let summary = summary.trim();
+    let mut rows = wrapped(summary, width);
+    if rows.len() <= MAX_ROWS {
+        return rows;
+    }
+    let complete_sentences = sentence_ends(summary)
+        .map(|end| wrapped(&format!("{} {MORE}", &summary[..end]), width))
+        .take_while(|rows| rows.len() <= MAX_ROWS)
+        .last();
+    complete_sentences.unwrap_or_else(|| {
+        // If even the first sentence is too long, keep a preview and a separate log pointer.
+        let pointer = wrapped(MORE, width);
+        rows.truncate(MAX_ROWS.saturating_sub(pointer.len()));
+        rows.extend(pointer);
+        rows
+    })
+}
+
 fn loop_label(repair: &crate::application::workflow::Loop) -> String {
     let from = repair.from.map_or("Prior attempt", Stage::label);
-    format!("↶ {from} → {} · {}", repair.to.label(), repair.reason)
+    let round = repair
+        .round
+        .map_or(String::new(), |n| format!(" round {n}"));
+    format!(
+        "↶ {from} → {}{round} · {}",
+        repair.to.label(),
+        repair.reason
+    )
 }
 
 fn reuse_label(visit: &Visit) -> String {
@@ -444,6 +504,22 @@ pub(crate) fn details(task: &Task) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn overflow_preserves_a_sentence_and_keeps_a_preview_when_none_fits() {
+        let sentence = "I fixed the missing row in result.txt.";
+        let oversized = format!("{}ends here.", "The long second sentence ".repeat(12));
+        let text = format!("Worker claim (unverified): {sentence} {oversized}");
+        let rows = summary_rows(&text, 68);
+        assert_eq!(
+            rows.join(" "),
+            format!("Worker claim (unverified): {sentence} See the log for the rest.")
+        );
+        let rows = summary_rows(&oversized, 68);
+        assert_eq!(rows.len(), 4);
+        assert!(rows[0].starts_with("The long second sentence"));
+        assert_eq!(rows[3], "See the log for the rest.");
+    }
 
     #[test]
     fn check_pass_sums_recorded_time_and_only_marks_full_reuse() {

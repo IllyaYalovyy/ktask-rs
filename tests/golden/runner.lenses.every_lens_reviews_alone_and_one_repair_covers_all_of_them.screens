@@ -5,8 +5,7 @@
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair <t> → ○ Commit → – Push  │
-│Why: result.txt:1: the reviewers finding is real and in scope; fix  │
-│it                                                                  │
+│Validate failed. Repair summary unavailable. See the log.           │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Entered Validate               ││Goal: Create result.txt containi…│
@@ -15,6 +14,7 @@
 │• Entered Implement              ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
@@ -28,7 +28,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ✗ Validate <t> → ▶ Repair <t> → ○ Commit   │
 │→ – Push                                                                                                              │
-│Why: result.txt:1: the reviewers finding is real and in scope; fix it                                                 │
+│Validate failed. Repair summary unavailable. See the log.                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Entered Validate                                        ││Goal: Create result.txt containing verified               │

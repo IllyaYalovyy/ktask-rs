@@ -6,6 +6,7 @@ use crate::{
         execution::Run,
         lenses::Lens,
         prompt::{self, Callback, Turn, compose},
+        repair_round,
     },
     storage::{Error, Result},
 };
@@ -28,6 +29,8 @@ pub(super) fn planning_model(service: &Service, missing: &str) -> Result<ModelCo
 pub struct Assessment {
     pub outcome: String,
     pub summary: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repair_summary: Option<String>,
     pub question: Option<String>,
     pub criteria: Vec<Evidence>,
     #[serde(default)]
@@ -406,9 +409,9 @@ pub(super) fn readonly_proposal_while(
 pub const NOT_CAUSED: &str = "not_caused";
 
 pub fn schema() -> Value {
-    json!({"type":"object","additionalProperties":false,"required":["outcome","summary","question","criteria","findings"],"properties":{
+    json!({"type":"object","additionalProperties":false,"required":["outcome","summary","repair_summary","question","criteria","findings"],"properties":{
         "outcome":{"type":"string","enum":["complete","changes_requested","blocked","not_caused"]},
-        "summary":{"type":"string"},"question":{"type":["string","null"]},
+        "summary":{"type":"string"},"repair_summary":{"type":["string","null"]},"question":{"type":["string","null"]},
         "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description","task"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"},"task":{"anyOf":[{"type":"null"},follow_up_schema()]}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
     }})
@@ -557,6 +560,9 @@ pub fn display(reply: &str, role: &str) -> String {
         .lines()
         .map(|line| format!("{claim} · {outcome}: {line}"))
         .collect::<Vec<_>>();
+    if let Some(summary) = a.repair_summary.as_deref().and_then(repair_round::summary) {
+        lines.push(format!("{claim} · repair summary: {summary}"));
+    }
     for c in &a.criteria {
         let state = if c.passed {
             "claimed pass"

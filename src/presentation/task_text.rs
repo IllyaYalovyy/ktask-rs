@@ -335,6 +335,7 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
             ));
         }
         if detail == Detail::Full {
+            repairs(&mut text, attempt, escape);
             evidence(&mut text, attempt, escape);
         }
     }
@@ -367,6 +368,21 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
         ));
     }
     text
+}
+
+pub(crate) fn repairs(
+    text: &mut String,
+    attempt: &crate::application::Attempt,
+    escape: fn(&str) -> String,
+) {
+    for repair in &attempt.repair_rounds {
+        let _ = writeln!(
+            text,
+            "  {} · {}",
+            repair.heading(),
+            escape(&repair.reason())
+        );
+    }
 }
 
 /// An attempt's recorded evidence, indented under its summary.
@@ -519,6 +535,7 @@ mod tests {
                 cost_microusd: None,
                 report: Some("Supervisor said".into()),
                 repair: None,
+                repair_rounds: Vec::new(),
                 observer_handoff: None,
                 observer_blocker: None,
                 worker_claim: None,

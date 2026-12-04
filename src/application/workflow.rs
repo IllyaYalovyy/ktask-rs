@@ -4,6 +4,7 @@ use super::{
     delivery,
     execution::{ORPHANED_PAUSE, Run, legacy_orphan_report},
     progress::{Decision, Phase, Progress},
+    repair_round::{self, RepairRound},
     *,
 };
 
@@ -126,6 +127,7 @@ pub(crate) struct Visit {
     pub trigger: Option<String>,
     pub at: Option<i64>,
     pub pass: Option<i64>,
+    repair_summary: Option<String>,
 }
 
 impl Visit {
@@ -139,6 +141,7 @@ impl Visit {
             reused_from_task: None,
             trigger: None,
             pass: None,
+            repair_summary: None,
         }
     }
 }
@@ -149,6 +152,7 @@ pub(crate) struct Loop {
     pub to: Stage,
     pub reason: String,
     pub at: i64,
+    pub round: Option<i64>,
 }
 
 #[derive(Clone, Debug)]
@@ -157,6 +161,8 @@ pub(crate) struct Workflow {
     pub current: Option<Current>,
     pub repair_round: i64,
     pub repair_reason: Option<String>,
+    pub live_repair: Option<RepairRound>,
+    pub review_summary: Option<String>,
     pub visits: Vec<Visit>,
     pub loops: Vec<Loop>,
 }
@@ -197,7 +203,7 @@ impl Service {
                 // Complete leaves the phase unchanged during delivery and supervisor repair.
                 // Read the recorded stage before saving the transition to Check.
                 let mode = Delivery::of(&self.attempt_delivery(run)?.mode);
-                events(self.db.connection(), run.attempt, Some(mode))?
+                events(self.db.connection(), run.attempt, Some(mode), &[])?
                     .stages
                     .last
                     .unwrap_or(Stage::Validate)
@@ -405,7 +411,12 @@ struct Events {
     first_unknown_stop: Option<i64>,
 }
 
-fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Events> {
+fn events(
+    db: &Connection,
+    attempt: i64,
+    mode: Option<Delivery>,
+    repairs: &[RepairRound],
+) -> Result<Events> {
     let mut phase_events = Vec::new();
     let mut loops = Vec::new();
     let mut stages = Stages::default();
@@ -446,12 +457,22 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
                     matches!(event.phase, Phase::Fix | Phase::Judge) && continuing.is_none();
                 let reserved_repair =
                     continuing.is_none() && previous.is_some_and(|p| p.phase == event.phase);
-                if (repair_transition || reserved_repair) && !event.why.is_empty() {
+                if let Ok(index) = repairs.binary_search_by_key(&id, |repair| repair.event) {
+                    let repair = &repairs[index];
+                    loops.push(Loop {
+                        from: Some(repair.stage),
+                        to: Stage::Repair,
+                        reason: repair.reason(),
+                        at,
+                        round: Some(repair.round),
+                    });
+                } else if (repair_transition || reserved_repair) && !event.why.is_empty() {
                     loops.push(Loop {
                         from: stages.last,
                         to: Stage::Repair,
                         reason: event.why.clone(),
                         at,
+                        round: None,
                     });
                     if event.phase == Phase::Complete {
                         // Supervisor repair reserves its round without changing the saved
@@ -480,6 +501,7 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
                     to: Stage::Verify,
                     reason: reason.to_owned(),
                     at,
+                    round: None,
                 });
                 if matches!(stages.open(), Some(Stage::Sync | Stage::Commit)) {
                     stages.close_delivery(State::Passed, Some(at));
@@ -540,7 +562,7 @@ fn events(db: &Connection, attempt: i64, mode: Option<Delivery>) -> Result<Event
     })
 }
 
-pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
+pub(super) fn read(db: &Connection, attempt: i64, repairs: &[RepairRound]) -> Result<Workflow> {
     let AttemptRow {
         state,
         start,
@@ -579,7 +601,7 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         waits,
         wait,
         first_unknown_stop,
-    } = events(db, attempt, delivery)?;
+    } = events(db, attempt, delivery, repairs)?;
     let running = state == "running";
     let clock = end.or(wait).or_else(|| running.then(now_ms));
     let elapsed = |start: i64, end: i64| {
@@ -733,6 +755,10 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         }
     }
     visits.sort_by_key(|v| v.at.unwrap_or(i64::MAX));
+    let review_summary = (phase == Some(Phase::Validate) && running)
+        .then(|| review_summary(db, attempt, &visits))
+        .transpose()?
+        .flatten();
     Ok(Workflow {
         delivery,
         current: current.map(|stage| Current {
@@ -743,9 +769,89 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
             .or_else(|| phase_events.last().and_then(|event| event.round))
             .unwrap_or(0),
         repair_reason,
+        live_repair: repairs.iter().find(|repair| repair.active).cloned(),
+        review_summary,
         visits,
         loops,
     })
+}
+
+fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Option<String>> {
+    // Review steps can span several visits after a pause. Use the same source and round
+    // identity as the runner when it carries completed lenses into validation.
+    let mut statement = db.prepare_cached(
+        "SELECT l.lens,f.description,s.repair_summary,count(*) OVER (PARTITION BY l.ordinal)
+         FROM attempt_progress p JOIN lens_reviews l ON l.attempt_id=p.attempt_id
+             AND l.repair_round=p.repair_round AND l.source_tree=p.verified_tree
+         JOIN lens_review_findings f ON f.attempt_id=l.attempt_id AND f.repair_round=l.repair_round
+             AND f.source_tree=l.source_tree AND f.ordinal=l.ordinal
+         JOIN attempt_steps s ON s.id=l.step_id
+         WHERE p.attempt_id=?1 AND f.severity='critical' ORDER BY l.ordinal,f.finding",
+    )?;
+    let blockers = statement
+        .query_map([attempt], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, Option<String>>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    if blockers.len() > 1 {
+        use std::fmt::Write as _;
+        let mut text = String::new();
+        let mut details = String::new();
+        for (lens, finding, summary, count) in &blockers {
+            let summary = summary.as_deref().filter(|_| *count == 1);
+            let name = blocker_name(finding).or_else(|| summary.and_then(blocker_name));
+            let (out, wording) = match name {
+                Some(name) => (&mut text, name),
+                None => (
+                    &mut details,
+                    summary
+                        .map(str::to_owned)
+                        .or_else(|| repair_round::summary(finding))
+                        .unwrap_or_else(|| "Finding details are in the log.".into()),
+                ),
+            };
+            let _ = write!(out, " {lens} · {wording}");
+            if !wording.ends_with(['.', '!', '?']) {
+                out.push('.');
+            }
+        }
+        text.push_str(&details);
+        return Ok(Some(format!(
+            "Review found {} blockers · awaiting validation\n{}",
+            blockers.len(),
+            text.trim_start()
+        )));
+    }
+    let message = if let Some((_, _, summary, _)) = blockers.first() {
+        Some(summary.as_deref())
+    } else {
+        visits
+            .iter()
+            .rev()
+            .find(|visit| visit.stage == Stage::Review)
+            .filter(|review| review.state == State::ChangesRequested)
+            .map(|review| review.repair_summary.as_deref())
+    };
+    Ok(message.map(|summary| match summary {
+        Some(summary) => format!("Review · awaiting validation · {summary}"),
+        None => repair_round::unavailable(Stage::Review, None, false),
+    }))
+}
+
+fn blocker_name(text: &str) -> Option<String> {
+    let text = text.trim();
+    let end = repair_round::sentence_ends(text)
+        .next()
+        .unwrap_or(text.len());
+    let name = &text[..end];
+    (name.chars().count() <= 64)
+        .then(|| repair_round::summary(name))
+        .flatten()
 }
 
 fn steps(
@@ -756,7 +862,7 @@ fn steps(
 ) -> Result<Vec<Visit>> {
     let mut stmt = db.prepare_cached(
         "SELECT s.role,s.state,s.workflow_phase,s.started_at_ms,s.finished_at_ms,
-                s.check_name,source.task_id,substr(s.report,1,512),s.workflow_event_id,s.id
+                s.check_name,source.task_id,substr(s.report,1,512),s.workflow_event_id,s.id,s.repair_summary
          FROM attempt_steps s LEFT JOIN attempt_steps source ON source.id=s.reused_from_step_id
          WHERE s.attempt_id=?1 ORDER BY s.ordinal",
     )?;
@@ -795,6 +901,7 @@ fn steps(
             visit.at = Some(start);
             visit.check = r.get(5)?;
             visit.reused_from_task = reused;
+            visit.repair_summary = r.get(10)?;
             let step: i64 = r.get(9)?;
             let pass = event.map(|event| event.pass).unwrap_or_else(|| {
                 // Before phase history was recorded, only contiguous work in the

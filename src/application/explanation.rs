@@ -14,6 +14,7 @@ enum Cause {
     Dependency(Vec<Unmet>),
     Provider(Wait),
     Repair(Repair),
+    RepairRound(String),
 }
 
 #[derive(Clone, PartialEq, Eq)]
@@ -42,7 +43,15 @@ impl Cause {
                 (!unmet.is_empty()).then_some(Self::Dependency(unmet))
             }
             Situation::Provider(wait) => Some(Self::Provider(*wait)),
-            Situation::Executing => task.attempts.last()?.repair.clone().map(Self::Repair),
+            Situation::Executing => {
+                let attempt = task.attempts.last()?;
+                attempt
+                    .repair_rounds
+                    .iter()
+                    .find(|round| round.active)
+                    .map(|round| Self::RepairRound(round.reason()))
+                    .or_else(|| attempt.repair.clone().map(Self::Repair))
+            }
             _ => None,
         }
     }
@@ -116,6 +125,7 @@ impl Explanation {
             }
             Cause::Provider(wait) => (Message::Provider(wait.detail()), None),
             Cause::Repair(repair) => (Message::Repair(one_line(&repair.why)), None),
+            Cause::RepairRound(reason) => (Message::Repair(reason.clone()), None),
         };
         *cached = Some(Self {
             task: task.id,

@@ -27,13 +27,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Remediation did not finish the task after 3 remediator     │
 │turns. Work and evidence are retained.                              │
-│Output page 1 / 3 · chunk 1 / 1 · 195 records · newest first ·      │
-│snapshot #195                                                       │
+│Output page 1 / 3 · chunk 1 / 1 · 176 records · newest first ·      │
+│snapshot #176                                                       │
 │                                                                    │
-│#195 [system] Attempt failed (review); evaluating automatic recovery│
-│#194 [system] Blockers remain after 10 repair rounds · the          │
+│#176 [system] Attempt failed (review); evaluating automatic recovery│
+│#175 [system] Blockers remain after 10 repair rounds · the          │
 │remediator takes over                                               │
-│#193 [stdout] Validation verdict · changes requested: Mandatory     │
+│#174 [stdout] Validation verdict · changes requested: Mandatory     │
 │proof is missing                                                    │
 │Validation criterion verdict #1 · needs work: Required boundary     │
 │Find output                                                         │
@@ -73,13 +73,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt 1 / 1 · #1 · revision 1 · failed                            │
 │Outcome: Remediation did not finish the task after 3 remediator     │
 │turns. Work and evidence are retained.                              │
-│Output page 1 / 3 · chunk 1 / 1 · 195 records · newest first ·      │
-│snapshot #195                                                       │
+│Output page 1 / 3 · chunk 1 / 1 · 176 records · newest first ·      │
+│snapshot #176                                                       │
 │                                                                    │
-│#195 [system] Attempt failed (review); evaluating automatic recovery│
-│#194 [system] Blockers remain after 10 repair rounds · the          │
+│#176 [system] Attempt failed (review); evaluating automatic recovery│
+│#175 [system] Blockers remain after 10 repair rounds · the          │
 │remediator takes over                                               │
-│#193 [stdout] Validation verdict · changes requested: Mandatory     │
+│#174 [stdout] Validation verdict · changes requested: Mandatory     │
 │proof is missing                                                    │
 │Validation criterion verdict #1 · needs work: Required boundary     │
 │Find output                                                         │

@@ -1,4 +1,5 @@
 //! Persisted progress within an attempt; a review finding is ordinary work.
+use super::repair_round::Start;
 use super::{execution::Run, *};
 
 /// A decision recorded in the same transaction as the progress that follows from it.
@@ -68,7 +69,7 @@ pub struct Progress {
     pub context: String,
     pub evidence: String,
     pub verified_tree: String,
-    /// Why the current fix round runs, in one line the owner can read.
+    /// Supervisor explanation for a workflow transition outside the normal repair loop.
     pub why: String,
 }
 
@@ -247,7 +248,17 @@ impl Service {
 
     /// The runner owns this row through its attempt token, including during resume.
     pub fn save_progress(&mut self, run: &Run, progress: &Progress) -> Result<()> {
-        self.save_workflow(run, progress, None)
+        self.save_workflow(run, progress, None, None)
+    }
+
+    pub(crate) fn save_repair_round(
+        &mut self,
+        run: &Run,
+        progress: &Progress,
+        start: &Start<'_>,
+        decision: Option<&dyn Decision>,
+    ) -> Result<()> {
+        self.save_workflow(run, progress, decision, Some(start))
     }
 
     /// Saves the workflow together with the decision it follows, in one transaction.
@@ -257,7 +268,7 @@ impl Service {
         progress: &Progress,
         decision: &dyn Decision,
     ) -> Result<()> {
-        self.save_workflow(run, progress, Some(decision))
+        self.save_workflow(run, progress, Some(decision), None)
     }
 
     fn save_workflow(
@@ -265,6 +276,7 @@ impl Service {
         run: &Run,
         progress: &Progress,
         decision: Option<&dyn Decision>,
+        start: Option<&Start<'_>>,
     ) -> Result<()> {
         let tx = self
             .db
@@ -275,6 +287,15 @@ impl Service {
             "UPDATE attempts SET report=?3 WHERE id=?1 AND execution_token=?2 AND state='running'",
             params![run.attempt,run.token,label],
         )? == 1, "Attempt ownership lost")?;
+        let close_repair = start.is_some()
+            || !matches!(progress.phase, Phase::Fix | Phase::Integrate | Phase::Check)
+                && (progress.phase != Phase::Review || run.runs_checks());
+        // A resource diagnosis can reserve another round without leaving Repair.
+        tx.execute(
+            "UPDATE repair_rounds SET closed=1 WHERE closed=0 AND (round<>?2 OR ?3)
+             AND event_id IN (SELECT id FROM events WHERE attempt_id=?1 AND kind='workflow.progress')",
+            params![run.attempt, progress.round, close_repair],
+        )?;
         tx.execute(
             "INSERT INTO attempt_progress(attempt_id,repair_round,phase,context,evidence,verified_tree,why)
              VALUES (?1,?2,?3,?4,?5,?6,?7)
@@ -297,6 +318,12 @@ impl Service {
              VALUES (?1,?2,?3,?4,'workflow.progress','info',?5,?6)",
             params![self.project_id, run.task, run.attempt, now_ms(), label, progress.phase],
         )?;
+        if let Some(start) = start {
+            tx.execute(
+                "INSERT INTO repair_rounds(event_id,round,stage,check_name,summary) VALUES (?1,?2,?3,?4,?5)",
+                params![tx.last_insert_rowid(), progress.round, start.stage, start.check, start.summary],
+            )?;
+        }
         if let Some(decision) = decision {
             decision.record(&tx, run)?;
         }

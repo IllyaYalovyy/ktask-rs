@@ -809,7 +809,7 @@ fn record_event(prepared: &mut Prepared, event: Event, cost: &mut Option<i64>) -
                 },
             )
         }
-        Event::Text(text) => {
+        Event::Text(text) | Event::Narration(text) => {
             let shown: String = text.chars().take(400).collect();
             prepared
                 .service

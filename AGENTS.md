@@ -23,7 +23,12 @@
   deferred; each minor finding of the accepting verdict is filed as its own draft. A
   blocker of the same kind as the previous round's makes the judge list every violating case
   at once. Only an in-scope blocker costs a round. Never let a review pull a task beyond its
-  goal. Every fix round shows a one-line why.
+  goal. For a failed Verify, Review or Validate, Current shows up to four wrapped lines
+  naming what failed and what the worker is fixing and why. The worker supplies the Verify
+  summary in its repair turn. The reviewer and final judge write theirs with their verdicts.
+  Name each blocker and give their total when there are several. If the summary is missing,
+  name the step and check and point to the log. Label the worker's change statement as
+  unverified until the next result. Keep each repair summary in Path, History and ktask current.
 - A filed finding becomes a draft at the end of the queue, always a draft for the owner to
   approve, and always one task for one problem: never a list. Its title is `[finding #N]`
   (the task it was found in) and the problem in one actionable line; its description says

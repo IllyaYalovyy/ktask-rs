@@ -90,6 +90,7 @@ pub mod prompt;
 mod queries;
 pub(crate) mod queue_review;
 pub mod registry;
+pub(crate) mod repair_round;
 pub mod retention;
 pub(crate) mod scoped;
 pub mod search;
@@ -334,6 +335,7 @@ pub struct Attempt {
     pub(crate) observer_blocker: Option<String>,
     #[serde(skip)]
     pub(crate) workflow: Option<workflow::Workflow>,
+    pub(crate) repair_rounds: Vec<repair_round::RepairRound>,
     /// Most recent completed execution step's claim, separate from supervisor evidence.
     pub worker_claim: Option<String>,
     /// Open question text while the attempt waits for an answer.

@@ -5,7 +5,7 @@
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
-│Why: Check build failed (exit 101) · test demo::adds ... FAILED     │
+│Verify check build failed. Repair summary pending. See the log.     │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Entered Verify                 ││Goal: Create result.txt containi…│
@@ -32,8 +32,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Implement · passed · <t>                                          │
 │✗ Verify · failed · <t> · build · executed                          │
 │  Check build failed (exit 101)                                     │
-│↶ Verify → Repair · Check build failed (exit 101) · test demo::adds │
-│... FAILED                                                          │
+│↶ Verify → Repair round 1 · Verify check build failed. Repair       │
+│summary pending. See the log.                                       │
 │▶ Repair · active · <t>                                             │
 │                                                                    │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                                     │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push                      │
-│Why: Check build failed (exit 101) · test demo::adds ... FAILED                                                                           │
+│Verify check build failed. Repair summary pending. See the log.                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Verify                                                    ││Goal: Create result.txt containing verified                         │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                                     │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push                      │
-│Why: Check build failed (exit 101) · test demo::adds ... FAILED                                                                           │
+│Verify check build failed. Repair summary pending. See the log.                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Verify                                                    ││Goal: Create result.txt containing verified                         │
@@ -105,8 +105,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │✓ Implement · passed · <t>                                                  │                              │
 │                              │✗ Verify · failed · <t> · build · executed                                  │                              │
 │                              │  Check build failed (exit 101)                                             │                              │
-│                              │↶ Verify → Repair · Check build failed (exit 101) · test demo::adds ...     │                              │
-│                              │FAILED                                                                      │                              │
+│                              │↶ Verify → Repair round 1 · Verify check build failed. Repair summary       │                              │
+│                              │pending. See the log.                                                       │                              │
 │                              │▶ Repair · active · <t>                                                     │                              │
 │                              │                                                                            │                              │
 │                              │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                              │

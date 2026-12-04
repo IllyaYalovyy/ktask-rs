@@ -298,6 +298,14 @@ pub struct Step {
     pub session: Option<i64>,
     pub provider_session: Option<String>,
 }
+
+pub(crate) enum AssessmentNote<'a> {
+    Review(&'a str),
+    Repair {
+        claim: &'a str,
+        summary: Option<&'a str>,
+    },
+}
 pub struct PendingControl {
     pub task: i64,
     pub attempt: i64,
@@ -1919,12 +1927,18 @@ impl Service {
     }
     pub fn finish_step(&mut self, step: &Step, success: bool, report: &str) -> Result<()> {
         let state = if success { "succeeded" } else { "failed" };
-        self.complete_step(step, state, state, report, None)
+        self.complete_step(step, state, state, report, None, None)
     }
     pub(crate) fn interrupt_step(&mut self, step: &Step, report: &str) -> Result<()> {
-        self.complete_step(step, "interrupted", "interrupted", report, None)
+        self.complete_step(step, "interrupted", "interrupted", report, None, None)
     }
-    pub fn finish_assessment(&mut self, step: &Step, needs_work: bool, report: &str) -> Result<()> {
+    pub(crate) fn finish_assessment(
+        &mut self,
+        step: &Step,
+        needs_work: bool,
+        report: &str,
+        note: Option<AssessmentNote<'_>>,
+    ) -> Result<()> {
         self.complete_step(
             step,
             if needs_work {
@@ -1935,6 +1949,7 @@ impl Service {
             "succeeded",
             report,
             None,
+            note,
         )
     }
     pub(crate) fn finish_supervisor_repair_assessment(
@@ -1950,6 +1965,7 @@ impl Service {
             "succeeded",
             report,
             Some((prompt, preparation_tree)),
+            None,
         )
     }
 
@@ -1973,6 +1989,7 @@ impl Service {
         call_state: &str,
         report: &str,
         supervisor_repair: Option<(&str, Option<&str>)>,
+        note: Option<AssessmentNote<'_>>,
     ) -> Result<()> {
         let tx = self
             .db
@@ -1997,7 +2014,15 @@ impl Service {
                 )?;
             }
         }
-        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms()])?;
+        let review_summary = match note {
+            Some(AssessmentNote::Review(summary)) => Some(summary),
+            Some(AssessmentNote::Repair { claim, summary }) => {
+                super::repair_round::finish_worker(&tx, step, claim, summary)?;
+                None
+            }
+            None => None,
+        };
+        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4,repair_summary=?5 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms(),review_summary])?;
         let success = call_state == "succeeded";
         tx.execute("UPDATE model_calls SET state=?2,finished_at_ms=?3,error=?4 WHERE step_id=?1 AND state='running'", params![step.id,call_state,now_ms(),if success {None} else {Some(report)}])?;
         if success {

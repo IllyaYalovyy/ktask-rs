@@ -111,6 +111,8 @@ pub enum Event {
     Usage(TokenUsage, Option<i64>),
     /// Tool activity and other progress, shown as written.
     Text(String),
+    /// A provider's separate assistant progress message, before its final structured result.
+    Narration(String),
     /// The agent's own reply; a structured assessment is summarized for display.
     Message(String),
 }

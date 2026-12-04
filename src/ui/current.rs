@@ -383,10 +383,19 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
         _ => {}
     }
     if let Some(explanation) = &app.current_explanation {
-        return Some(match &explanation.message {
-            Message::Repair(message) | Message::Provider(message) => message.clone(),
-            Message::Dependency(message) => dependency_reason(message, columns.saturating_sub(5)),
-        });
+        return match &explanation.message {
+            Message::Repair(_)
+                if attempt
+                    .and_then(|a| a.workflow.as_ref())
+                    .is_some_and(|path| path.live_repair.is_some()) =>
+            {
+                None
+            }
+            Message::Repair(message) | Message::Provider(message) => Some(message.clone()),
+            Message::Dependency(message) => {
+                Some(dependency_reason(message, columns.saturating_sub(5)))
+            }
+        };
     }
     if status == "Needs dependency" {
         return Some("A project prerequisite needs setup".into());
