@@ -99,10 +99,9 @@ pub enum DialogKind {
         proposal: crate::runner::agent::BreakdownProposal,
     },
     Models(usize),
-    RevisionDecision {
+    RejectRevision {
         task: usize,
         revision: usize,
-        approve: bool,
         has_ready: bool,
         remaining_draft: Option<usize>,
     },

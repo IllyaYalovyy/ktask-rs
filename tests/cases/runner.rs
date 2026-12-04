@@ -15151,14 +15151,9 @@ fn readiness_approval_action_is_available_with_mouse_and_keyboard() -> Result {
         } else {
             t.send("v")?;
         }
-        let preview = t.screen("draft-only approval preview", |s| {
-            s.contains("[Approve revision 1]")
-                && s.contains("Proposed revision 1 · Approval readiness")
-                && s.contains("No ready revision")
+        let ready = t.screen("approved current", |s| {
+            s.contains("│Ready") && s.contains("#1 revision 1 approved")
         })?;
-        crate::support::record("READINESS APPROVAL PREVIEW", mouse, &preview);
-        press(&mut t, mouse, "Approve revision 1", "\r")?;
-        let ready = t.screen("approved current", |s| s.contains("│Ready"))?;
         crate::support::record("READINESS APPROVED", mouse, &ready);
         assert!(
             f.ok(&["show", "1"])?["attempts"]
@@ -15643,10 +15638,8 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                 mark_done(&mut t, mouse, "#2 Owner gate")?;
             } else if mouse {
                 t.click_action("v Approve")?;
-                t.screen("approval preview", |s| s.contains("[Approve revision 1]"))?;
-                t.click("Approve revision 1")?;
             } else {
-                t.send("v\r")?;
+                t.send("v")?;
             }
             let finished = |s: &str| crate::support::finished(s) && s.contains("Queue complete.");
             t.screen("automatic continuation", finished)?;

@@ -35,43 +35,6 @@
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ READINESS APPROVAL PREVIEW · 120x36 · keyboard+mouse
- project : ! #1 Approval readiness
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Pending revision 1                                                                                               │
-╰────────────────────╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮────────────────────╯
-╭ Activity ──────────│Proposed revision 1 · Approval readiness                                    │─────[Enter Details]╮
-│• Task created      │Goal: Create result.txt                                                     │                    │
-│                    │Acceptance criteria                                                         │                    │
-│                    │1. result.txt contains verified                                             │                    │
-│                    │                                                                            │                    │
-│                    │No ready revision                                                           │                    │
-│                    │                                                                            │                    │
-│                    │Proposed execution settings                                                 │                    │
-│                    │Kind: ai                                                                    │                    │
-│                    │Work category: code (built-in, checks apply)                                │                    │
-│                    │Review lenses: none                                                         │                    │
-│                    │Execution: codex/execution / none                                           │                    │
-│                    │Review: codex/review / none                                                 │                    │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │                    │
-│                    │Attempt limit: 3                                                            │                    │
-│                    │Task limit: Off                                                             │                    │
-│                    │Stage limit: Off                                                            │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
-│                    │                                                                            │                    │
-│                    │[Approve revision 1] [Cancel] [Up] [Down] [Copy]                            │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS APPROVED · 120x36 · keyboard+mouse
  project : ○ #1 Approval readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
@@ -107,5 +70,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
-Saved
+#1 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

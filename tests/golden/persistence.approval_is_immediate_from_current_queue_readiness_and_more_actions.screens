@@ -1,0 +1,928 @@
+@@ Current before approving revision 1 · 70x22 · keyboard+mouse
+ project : ! #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Needs approval                                                      │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Pending revision 1                                             │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Persist a real task        │
+│                                 ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current approved revision 1 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 1 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current before approving revision 2 · 70x22 · keyboard+mouse
+ project : ! #1 Effective ready task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Needs approval                                                      │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Pending revision 2 · Draft to approve                          │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 saved               ││Goal: Persist a real task        │
+│• Task created                   ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current approved revision 2 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue before approving revision 1 · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
+│  #1   Pending        Other current task                            │
+│› #2   Needs approval Draft to approve                              │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue approved revision 1 · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  Other current task                                  │
+│› #2   Pending  Draft to approve                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+#2 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue before approving revision 2 · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮
+│  #1   Pending        Other current task                            │
+│› #2   Needs approval Rev 2 · Draft to approve                      │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue approved revision 2 · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  Other current task                                  │
+│› #2   Pending  Draft to approve                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+#2 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness before approving revision 1 · 70x22 · keyboard+mouse
+ project : ! #1 Draft to approve
+╭ Execution readiness ───────────────────────────────────────────────╮
+│Run blocked · 11 blocker(s)                                         │
+│                                                                    │
+│BLOCK · Execution state: Approve a revision before Run → v Approve  │
+│/ w Answer / r Run                                                  │
+│BLOCK · Project checks: No enabled check → c Checks                 │
+│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject  │
+│OK · Task                                                           │
+│BLOCK · execution model: No model selected → m Models               │
+│BLOCK · review model: No model selected → m Models                  │
+│BLOCK · validation model: No model selected → m Models              │
+│BLOCK · remediation model: No model selected → m Models             │
+│OK · Writable workers (execution and repair) · Agent network On ·   │
+│provider unset                                                      │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness approved revision 1 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 1 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness before approving revision 2 · 70x22 · keyboard+mouse
+ project : ! #1 Effective ready task
+╭ Execution readiness ───────────────────────────────────────────────╮
+│Run blocked · 10 blocker(s)                                         │
+│                                                                    │
+│BLOCK · Execution state: Approve a revision before Run → v Approve  │
+│/ w Answer / r Run                                                  │
+│BLOCK · Project checks: No enabled check → c Checks                 │
+│Ready revision 1 · Revision 2 needs approval                        │
+│Draft: Draft to approve                                             │
+│OK · Task                                                           │
+│BLOCK · execution model: No model selected → m Models               │
+│BLOCK · review model: No model selected → m Models                  │
+│BLOCK · validation model: No model selected → m Models              │
+│BLOCK · remediation model: No model selected → m Models             │
+│OK · Writable workers (execution and repair) · Agent network On ·   │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness approved revision 2 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions before approving revision 1 · 70x22 · keyboard+mouse
+ project : ! #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Needs approval                                                      │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
+│Why: Pending revision 1                           │ Current         │
+╰──────────────────────────────────────────────────│› v  Approve     │
+╭ Activity ─────────────[l Events]╮╭ Task brief ───│  c  Models      │
+│• Task created                   ││Goal: Persist a│  d  Discussion  │
+│                                 ││Proof: Survives│  u  Readiness   │
+│                                 ││               │  a  Add         │
+│                                 ││               │  i  Investigate │
+│                                 ││               │  f  Fix         │
+│                                 ││               │ ktask           │
+│                                 ││               │  S  Stats       │
+│                                 ││               │  ?  Help        │
+│                                 ││               │  q  Quit        │
+╰─────────────────────────────────╯╰───────────────╰─────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions approved revision 1 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 1 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions before approving revision 2 · 70x22 · keyboard+mouse
+ project : ! #1 Effective ready task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Needs approval                                                      │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
+│Why: Pending revision 2 · Draft to approve        │ Current         │
+╰──────────────────────────────────────────────────│› v  Approve     │
+╭ Activity ─────────────[l Events]╮╭ Task brief ───│  c  Models      │
+│• revision 2 saved               ││Goal: Persist a│  d  Discussion  │
+│• Task created                   ││Proof: Survives│  u  Readiness   │
+│                                 ││               │  a  Add         │
+│                                 ││               │  i  Investigate │
+│                                 ││               │  f  Fix         │
+│                                 ││               │ ktask           │
+│                                 ││               │  S  Stats       │
+│                                 ││               │  ?  Help        │
+│                                 ││               │  q  Quit        │
+╰─────────────────────────────────╯╰───────────────╰─────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions approved revision 2 · 70x22 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 approved by human:  ││Goal: Persist a real task        │
+│  owner                          ││Proof: Survives restart          │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current before approving revision 1 · 120x34 · keyboard+mouse
+ project : ! #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revision 1                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current approved revision 1 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current before approving revision 2 · 120x34 · keyboard+mouse
+ project : ! #1 Effective ready task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revision 2 · Draft to approve                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Current approved revision 2 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• revision 2 saved                                        ││Proof: Survives restart                                   │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue before approving revision 1 · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending        Other current task                              unconfigured││Draft to approve                  │
+│› #2   Needs approval Draft to approve                                unconfigured││#2 · Needs approval · AI          │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue approved revision 1 · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  Other current task                                    unconfigured││Draft to approve                  │
+│› #2   Pending  Draft to approve                                      unconfigured││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Run] [u Readiness] [F8 More]
+#2 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue before approving revision 2 · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending        Other current task                              unconfigured││Draft to approve                  │
+│› #2   Needs approval Rev 2 · Draft to approve                        unconfigured││#2 · Needs approval · AI          │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue approved revision 2 · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  Other current task                                    unconfigured││Draft to approve                  │
+│› #2   Pending  Draft to approve                                      unconfigured││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││Review: unconfigured / none       │
+│                                                                                  ││Validation: unconfigured / none   │
+│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Run] [u Readiness] [F8 More]
+#2 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness before approving revision 1 · 120x34 · keyboard+mouse
+ project : ! #1 Draft to approve
+ 1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Run blocked · 11 blocker(s)                                                 │────────────────────╮
+│Needs approval      │                                                                            │                    │
+│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
+│Why: Pending revisio│Answer / r Run                                                              │                    │
+╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
+╭ Activity ──────────│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │─────[Enter Details]╮
+│• Task created      │OK · Task                                                                   │                    │
+│                    │BLOCK · execution model: No model selected → m Models                       │                    │
+│                    │BLOCK · review model: No model selected → m Models                          │                    │
+│                    │BLOCK · validation model: No model selected → m Models                      │                    │
+│                    │BLOCK · remediation model: No model selected → m Models                     │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network On · provider  │                    │
+│                    │unset                                                                       │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
+│                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
+│                    │configured for this project → git config user.name 'Your Name' && git       │                    │
+│                    │config user.email 'you@example.com'                                         │                    │
+│                    │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
+│                    │inspect Git worktree                                                        │                    │
+│                    │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
+│                    │Git worktree                                                                │                    │
+│                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
+│                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │
+╰────────────────────│                                                                            │────────────────────╯
+[v Approve] [n Reject│                                                                            │] [a Add] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness approved revision 1 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness before approving revision 2 · 120x34 · keyboard+mouse
+ project : ! #1 Effective ready task
+ 1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Run blocked · 10 blocker(s)                                                 │────────────────────╮
+│Needs approval      │                                                                            │                    │
+│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
+│Why: Pending revisio│Answer / r Run                                                              │                    │
+╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
+╭ Activity ──────────│Ready revision 1 · Revision 2 needs approval                                │─────[Enter Details]╮
+│• revision 2 saved  │Draft: Draft to approve                                                     │                    │
+│• Task created      │OK · Task                                                                   │                    │
+│                    │BLOCK · execution model: No model selected → m Models                       │                    │
+│                    │BLOCK · review model: No model selected → m Models                          │                    │
+│                    │BLOCK · validation model: No model selected → m Models                      │                    │
+│                    │BLOCK · remediation model: No model selected → m Models                     │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network On · provider  │                    │
+│                    │unset                                                                       │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
+│                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
+│                    │configured for this project → git config user.name 'Your Name' && git       │                    │
+│                    │config user.email 'you@example.com'                                         │                    │
+│                    │BLOCK · Supervisor ownership: Registered folder has no Git checkout →       │                    │
+│                    │inspect Git worktree                                                        │                    │
+│                    │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
+│                    │Git worktree                                                                │                    │
+│                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
+│                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │
+╰────────────────────│                                                                            │────────────────────╯
+[v Approve] [n Reject│                                                                            │] [a Add] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness approved revision 2 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• revision 2 saved                                        ││Proof: Survives restart                                   │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions before approving revision 1 · 120x34 · keyboard+mouse
+ project : ! #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revision 1                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                        ╭ More actions ───╮
+│                                                          ││                                        │ Current         │
+│                                                          ││                                        │› v  Approve     │
+│                                                          ││                                        │  i  Investigate │
+│                                                          ││                                        │  f  Fix         │
+│                                                          ││                                        │ ktask           │
+│                                                          ││                                        │  S  Stats       │
+│                                                          ││                                        │  ?  Help        │
+│                                                          ││                                        │  q  Quit        │
+╰──────────────────────────────────────────────────────────╯╰────────────────────────────────────────╰─────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions approved revision 1 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 1 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions before approving revision 2 · 120x34 · keyboard+mouse
+ project : ! #1 Effective ready task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revision 2 · Draft to approve                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                        ╭ More actions ───╮
+│                                                          ││                                        │ Current         │
+│                                                          ││                                        │› v  Approve     │
+│                                                          ││                                        │  i  Investigate │
+│                                                          ││                                        │  f  Fix         │
+│                                                          ││                                        │ ktask           │
+│                                                          ││                                        │  S  Stats       │
+│                                                          ││                                        │  ?  Help        │
+│                                                          ││                                        │  q  Quit        │
+╰──────────────────────────────────────────────────────────╯╰────────────────────────────────────────╰─────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ More actions approved revision 2 · 120x34 · keyboard+mouse
+ project : ○ #1 Draft to approve
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                           │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Missing check and role models                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
+│• revision 2 saved                                        ││Proof: Survives restart                                   │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+#1 revision 2 approved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

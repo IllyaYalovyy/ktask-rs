@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS AI DRAFT REVISION · 70x22 · keyboard+mouse
  project : ○ #1 Export CSV
-╭ Approve revision 2 · task #4 ──────────────────────────────────────╮
+╭ Reject revision 2 · task #4 ───────────────────────────────────────╮
 │Proposed revision 2 · Clean up cancelled work                       │
 │Revised draft · queue planner codex/queue-planner                   │
 │Cancellation leaves the worker scratch path.                        │
@@ -105,34 +105,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Proposed execution settings                                         │
 │Kind: ai                                                            │
 │Work category: code (built-in, checks apply)                        │
-│Review lenses: concurrency (built-in)                               │
-│Execution: codex/execution / none                                   │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │↓ More below                                                        │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS PLANNER CHOSEN LENSES · 70x22 · keyboard+mouse
  project : ○ #1 Export CSV
-╭ Approve revision 2 · task #4 ──────────────────────────────────────╮
-│Proposed revision 2 · Clean up cancelled work                       │
-│Revised draft · queue planner codex/queue-planner                   │
-│Cancellation leaves the worker scratch path.                        │
-│Goal: Remove worker scratch after cancellation                      │
-│Acceptance criteria                                                 │
-│1. Cancel a worker and verify its scratch path disappears           │
-│                                                                    │
-│No ready revision                                                   │
+╭ Reject revision 2 · task #4 ───────────────────────────────────────╮
 │                                                                    │
 │Proposed execution settings                                         │
 │Kind: ai                                                            │
 │Work category: code (built-in, checks apply)                        │
 │Review lenses: concurrency (built-in)                               │
 │Execution: codex/execution / none                                   │
+│Review: codex/review / none                                         │
+│Validation: codex/validation / none                                 │
+│Remediation: codex/remediation / none                               │
+│Attempt limit: 3                                                    │
+│Task limit: Off                                                     │
+│Stage limit: Off                                                    │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
-│↓ More below                                                        │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│                                                                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -262,63 +262,63 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS AI DRAFT REVISION · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
- Queue · 5 shown / 5 ╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
-[f Filter: All] [/ Se│Proposed revision 2 · Clean up cancelled work                               │
-╭ Queue · 2 / 5 · Mod│Revised draft · queue planner codex/queue-planner                           │────────────────────╮
-│  #1   Pending      │Cancellation leaves the worker scratch path.                                │lled work           │
-│› #4   Needs approva│Goal: Remove worker scratch after cancellation                              │roval · AI          │
-│  #3   Pending      │Acceptance criteria                                                         │                    │
-│  #2   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │orker scratch after │
-│  #5   Needs approva│                                                                            │                    │
-│                    │No ready revision                                                           │                    │
-│                    │                                                                            │a worker and verify │
-│                    │Proposed execution settings                                                 │th disappears       │
-│                    │Kind: ai                                                                    │                    │
-│                    │Work category: code (built-in, checks apply)                                │none yet            │
-│                    │Review lenses: concurrency (built-in)                                       │                    │
+ 1 Current  2 Queue  ╭ Reject revision 2 · task #4 ───────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 5 shown / 5 │Proposed revision 2 · Clean up cancelled work                               │
+[f Filter: All] [/ Se│Revised draft · queue planner codex/queue-planner                           │
+╭ Queue · 2 / 5 · Mod│Cancellation leaves the worker scratch path.                                │────────────────────╮
+│  #1   Pending      │Goal: Remove worker scratch after cancellation                              │lled work           │
+│› #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
+│  #3   Pending      │1. Cancel a worker and verify its scratch path disappears                   │                    │
+│  #2   Needs approva│                                                                            │orker scratch after │
+│  #5   Needs approva│No ready revision                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Proposed execution settings                                                 │a worker and verify │
+│                    │Kind: ai                                                                    │th disappears       │
+│                    │Work category: code (built-in, checks apply)                                │                    │
+│                    │Review lenses: concurrency (built-in)                                       │none yet            │
 │                    │Execution: codex/execution / none                                           │                    │
-│                    │Review: codex/review / none                                                 │ex/execution / none │
-│                    │Validation: codex/validation / none                                         │review / none       │
-│                    │Remediation: codex/remediation / none                                       │dex/validation /    │
-│                    │Attempt limit: 3                                                            │                    │
-│                    │Task limit: Off                                                             │odex/remediation /  │
-│                    │Stage limit: Off                                                            │                    │
+│                    │Review: codex/review / none                                                 │                    │
+│                    │Validation: codex/validation / none                                         │ex/execution / none │
+│                    │Remediation: codex/remediation / none                                       │review / none       │
+│                    │Attempt limit: 3                                                            │dex/validation /    │
+│                    │Task limit: Off                                                             │                    │
+│                    │Stage limit: Off                                                            │odex/remediation /  │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
+│                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
-│                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯ [r Run] [F8 More]
-
+╰────────────────────│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │────────────────────╯
+#4 [v Approve] [n Rej│                                                                            │ [r Run] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER REVIEWS PLANNER CHOSEN LENSES · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
- Queue · 5 shown / 5 ╭ Approve revision 2 · task #4 ──────────────────────────────────────────────╮
-[f Filter: All] [/ Se│Proposed revision 2 · Clean up cancelled work                               │
-╭ Queue · 2 / 5 · Mod│Revised draft · queue planner codex/queue-planner                           │────────────────────╮
-│  #1   Pending      │Cancellation leaves the worker scratch path.                                │lled work           │
-│› #4   Needs approva│Goal: Remove worker scratch after cancellation                              │roval · AI          │
-│  #3   Pending      │Acceptance criteria                                                         │                    │
-│  #2   Needs approva│1. Cancel a worker and verify its scratch path disappears                   │orker scratch after │
-│  #5   Needs approva│                                                                            │                    │
-│                    │No ready revision                                                           │                    │
-│                    │                                                                            │a worker and verify │
-│                    │Proposed execution settings                                                 │th disappears       │
-│                    │Kind: ai                                                                    │                    │
-│                    │Work category: code (built-in, checks apply)                                │none yet            │
-│                    │Review lenses: concurrency (built-in)                                       │                    │
+ 1 Current  2 Queue  ╭ Reject revision 2 · task #4 ───────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 5 shown / 5 │Proposed revision 2 · Clean up cancelled work                               │
+[f Filter: All] [/ Se│Revised draft · queue planner codex/queue-planner                           │
+╭ Queue · 2 / 5 · Mod│Cancellation leaves the worker scratch path.                                │────────────────────╮
+│  #1   Pending      │Goal: Remove worker scratch after cancellation                              │lled work           │
+│› #4   Needs approva│Acceptance criteria                                                         │roval · AI          │
+│  #3   Pending      │1. Cancel a worker and verify its scratch path disappears                   │                    │
+│  #2   Needs approva│                                                                            │orker scratch after │
+│  #5   Needs approva│No ready revision                                                           │                    │
+│                    │                                                                            │                    │
+│                    │Proposed execution settings                                                 │a worker and verify │
+│                    │Kind: ai                                                                    │th disappears       │
+│                    │Work category: code (built-in, checks apply)                                │                    │
+│                    │Review lenses: concurrency (built-in)                                       │none yet            │
 │                    │Execution: codex/execution / none                                           │                    │
-│                    │Review: codex/review / none                                                 │ex/execution / none │
-│                    │Validation: codex/validation / none                                         │review / none       │
-│                    │Remediation: codex/remediation / none                                       │dex/validation /    │
-│                    │Attempt limit: 3                                                            │                    │
-│                    │Task limit: Off                                                             │odex/remediation /  │
-│                    │Stage limit: Off                                                            │                    │
+│                    │Review: codex/review / none                                                 │                    │
+│                    │Validation: codex/validation / none                                         │ex/execution / none │
+│                    │Remediation: codex/remediation / none                                       │review / none       │
+│                    │Attempt limit: 3                                                            │dex/validation /    │
+│                    │Task limit: Off                                                             │                    │
+│                    │Stage limit: Off                                                            │odex/remediation /  │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
+│                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
-│                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
-╰────────────────────│                                                                            │────────────────────╯
-#4 [v Approve] [n Rej╰────────────────────────────────────────────────────────────────────────────╯ [r Run] [F8 More]
-
+╰────────────────────│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │────────────────────╯
+#4 [v Approve] [n Rej│                                                                            │ [r Run] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

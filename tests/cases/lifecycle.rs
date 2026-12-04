@@ -10,7 +10,7 @@ fn planner_subtasks_need_approval_only_by_policy() -> Result {
     // Breakdown replaces pending work, so the failed current is stopped first.
     key(&mut t, "s\r", " : ○ #1 ")?;
     key(&mut t, "b\r", " : ! #241 ")?;
-    key(&mut t, "v\r", "approved by Human")?;
+    key(&mut t, "v", "approved by Human")?;
     key(&mut t, "j", "› #242 ")?;
     key(&mut t, "nDiscard duplicate\r", "revision 1 rejected")?;
     current(&mut t, "1", " : ○ #241 ")?;
@@ -150,8 +150,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
     let new = t.screen("new current", |s| s.contains(" : ! #1 "))?;
     crate::support::record("NEEDS APPROVAL", false, &new);
     key(&mut t, "r", "Approve a revision first")?;
-    click(&mut t, "v Approve", "╭ Approve revision 1")?;
-    click(&mut t, "Approve revision 1", "approved by Human")?;
+    click(&mut t, "v Approve", "approved by Human")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("failure", |s| s.contains(" : ✗ #1 "))?;
     quit(&mut t)?;
@@ -201,7 +200,7 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
         ],
     )?;
     t.screen("external draft", |s| s.contains(" : ! #1 "))?;
-    key(&mut t, "v\r", "#1 Second draft")?;
+    key(&mut t, "v", "#1 Second draft")?;
     t.screen("approved", |s| s.contains(" : ○ #1 "))?;
     quit(&mut t)?;
     let shown = ktask(root, &["show", "1"])?;
@@ -366,9 +365,9 @@ fn demo_revision_decision_shows_numbered_criteria() -> Result {
         t.screen("demo startup", |s| s.contains(" : ✗ #1 "))?;
         dataset(&mut t, "     ", "< Approvals >")?;
         let screen = if mouse {
-            click(&mut t, "v Approve", "1. All 240 tasks are reachable.")?
+            click(&mut t, "n Reject", "1. All 240 tasks are reachable.")?
         } else {
-            key(&mut t, "v", "1. All 240 tasks are reachable.")?
+            key(&mut t, "n", "1. All 240 tasks are reachable.")?
         };
         assert!(
             screen.contains("Proposed revision 1 · Review planned work"),
@@ -378,7 +377,7 @@ fn demo_revision_decision_shows_numbered_criteria() -> Result {
             screen.contains("Goal: Include every task on the final queue page."),
             "{screen}"
         );
-        crate::support::record("DEMO REVISION APPROVAL", mouse, &screen);
+        crate::support::record("DEMO REVISION REJECTION", mouse, &screen);
         quit(&mut t)?;
     }
     Ok(())

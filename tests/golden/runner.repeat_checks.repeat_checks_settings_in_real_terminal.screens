@@ -40,13 +40,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Needs approval                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Pending revision 3                                                                                               │
+│Why: Pending revision 3 · Repeat verification                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• revision 3 saved  ╭ Approve revision 3 · task #1 ──────────────────────────────────────────────╮ified               │
-│• revision 2 saved  │Proposed revision 3 · Repeat verification                                   │                    │
-│• Task created      │Goal: Create result.txt containing verified                                 │                    │
-│                    │Acceptance criteria                                                         │                    │
+╭ Activity ──────────╭ Reject revision 3 · task #1 ───────────────────────────────────────────────╮─────[Enter Details]╮
+│• revision 3 saved  │Proposed revision 3 · Repeat verification                                   │ified               │
+│• revision 2 saved  │Goal: Create result.txt containing verified                                 │                    │
+│• Task created      │Acceptance criteria                                                         │                    │
 │                    │1. result.txt contains verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │Effective ready revision 2 · Repeat verification                            │                    │
@@ -56,12 +55,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │Full-suite check runs: 3 → 1                                                │                    │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
-│                    │[Approve revision 3] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │[Reject revision 3] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -95,8 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROPOSED CHECK COUNT · 70x22 · keyboard+mouse
  project : ! #1 Repeat verification
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Approve revision 3 · task #1 ──────────────────────────────────────╮
+╭ Reject revision 3 · task #1 ───────────────────────────────────────╮
 │Proposed revision 3 · Repeat verification                           │
 │Goal: Create result.txt containing verified                         │
 │Acceptance criteria                                                 │
@@ -109,10 +108,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
 │Full-suite check runs: 3 → 1                                        │
+│Reason · Rejecting keeps the ready revision.                        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
-│[Approve revision 3] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 3] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

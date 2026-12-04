@@ -827,9 +827,9 @@ fn queue_review_pty_prepares_merges_and_changes_lenses_for_owner_approval() -> R
                 terminal.send("kk")?;
             }
             terminal.screen("revised draft selected", |s| s.contains("› #4 "))?;
-            press(&mut terminal, mouse, "v Approve", "v")?;
+            press(&mut terminal, mouse, "n Reject", "n")?;
             let draft = terminal.screen("revised goal in owner review", |s| {
-                s.contains("Approve revision 2 · task #4")
+                s.contains("Reject revision 2 · task #4")
                     && s.contains("Cancellation leaves the worker scratch path.")
                     && s.contains("Remove worker scratch after cancellation")
             })?;
@@ -846,10 +846,10 @@ fn queue_review_pty_prepares_merges_and_changes_lenses_for_owner_approval() -> R
             })?;
             support::record("OWNER REVIEWS PLANNER CHOSEN LENSES", mouse, &lenses);
             assert_eq!(f.ok(&["show", "4"])?["state"], "needs_approval");
-            press(&mut terminal, mouse, "Approve revision 2", "\r")?;
-            terminal.screen("owner approved the revision", |s| {
-                s.contains("Saved") && !s.contains("Approve revision 2")
-            })?;
+            press(&mut terminal, mouse, "Cancel", "\x1b")?;
+            terminal.screen("preview closed", |s| !s.contains("Reject revision 2"))?;
+            press(&mut terminal, mouse, "v Approve", "v")?;
+            terminal.screen("approved", |s| s.contains("#4 revision 2 approved"))?;
             let approved = f.ok(&["show", "4"])?;
             assert_eq!(approved["state"], "pending");
             assert_eq!(approved["definition"]["lenses"], json!(["concurrency"]));

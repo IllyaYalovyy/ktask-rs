@@ -248,6 +248,10 @@ impl Task {
     pub fn draft(&self) -> Option<&Revision> {
         self.drafts().next()
     }
+    pub(crate) fn approvable_draft(&self) -> Option<&Revision> {
+        self.draft()
+            .filter(|_| self.status().allows(TaskAction::Approve))
+    }
     pub(crate) fn drafts(&self) -> impl Iterator<Item = &Revision> {
         let ready = self.ready().map_or(0, |r| r.number);
         self.revisions

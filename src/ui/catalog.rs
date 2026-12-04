@@ -7,7 +7,7 @@ use crate::{
     app::{Action, App, View},
     application::situation::Situation,
     backend::Column,
-    presentation::{Kind, Status, Task, model_summary, role_models},
+    presentation::{Kind, Revision, Status, Task, model_summary, role_models},
 };
 use ratatui::{
     Frame,
@@ -103,10 +103,13 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
 }
 
 /// AI is the default kind; every other kind is tagged so the row shows it.
-fn tagged(task: &Task) -> String {
-    let title = match task.definition().kind {
-        Kind::Ai => task.definition().title.clone(),
-        kind => format!("[{}] {}", kind.label(), task.definition().title),
+fn tagged(task: &Task, revision: &Revision) -> String {
+    let mut title = match revision.kind {
+        Kind::Ai => revision.title.clone(),
+        kind => format!("[{}] {}", kind.label(), revision.title),
+    };
+    if revision.number > 1 && revision.state == crate::presentation::RevisionState::Draft {
+        title = format!("Rev {} · {title}", revision.number);
     };
     if task.stop_after_completion {
         format!("[Stop after] {title}")
@@ -127,6 +130,7 @@ fn queue_situation<'a>(app: &'a App, task: &Task) -> Option<&'a Situation> {
 }
 
 fn details(app: &App, task: &Task) -> String {
+    let revision = app.catalog_revision(task);
     let links = format!(
         "{}{}",
         task.origin
@@ -169,20 +173,20 @@ fn details(app: &App, task: &Task) -> String {
     };
     format!(
         "{}{marker}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
-        task.definition().title,
+        revision.title,
         task.id,
         status,
-        task.definition().kind.label(),
+        revision.kind.label(),
         task.closed_at_ms.map_or(String::new(), |at| format!(
             " · finished {}",
             crate::presentation::finished_label(Some(at), crate::application::now_ms())
         )),
-        task.definition().goal,
-        task.definition().check,
+        revision.goal,
+        revision.check,
         task.attempts.len(),
         app.backend.task_cost(task),
         links,
-        role_models(&task.definition().settings),
+        role_models(&revision.settings),
         app.backend.attempt_lines(task),
     )
 }
@@ -330,18 +334,19 @@ pub(super) fn draw(
         let entries: Vec<_> = visible
             .iter()
             .filter_map(|id| app.task(*id))
-            .map(|task| Entry {
-                id: task.id,
-                status: task.status(),
-                title: tagged(task),
-                cells: match app.view {
-                    _ if columns.is_empty() => Vec::new(),
-                    View::History => app.backend.history_cells(task),
-                    _ => vec![shortened(
-                        &model_summary(&task.definition().settings),
-                        model_width,
-                    )],
-                },
+            .map(|task| {
+                let status = task.status();
+                let revision = app.catalog_revision(task);
+                Entry {
+                    id: task.id,
+                    status,
+                    title: tagged(task, revision),
+                    cells: match app.view {
+                        _ if columns.is_empty() => Vec::new(),
+                        View::History => app.backend.history_cells(task),
+                        _ => vec![shortened(&model_summary(&revision.settings), model_width)],
+                    },
+                }
             })
             .collect();
         let items: Vec<_> = rows(&entries, columns, row_width)

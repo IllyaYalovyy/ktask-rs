@@ -4,7 +4,7 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Needs approval                ╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
 │‖ Setup → ○ Baseline → ○ Imple│#1 v3 · Needs approval · ai                                                 │                              │
-│Why: Pending revision 3       │Current ready revision                                                      │                              │
+│Why: Pending revision 3 · Unap│Current ready revision                                                      │                              │
 ╰──────────────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╯
 ╭ Activity ────────────────────│completion                                                                  │───────────────[Enter Details]╮
 │• revision 3 saved            │Current Revision 2 · Current ready revision                                 │                              │

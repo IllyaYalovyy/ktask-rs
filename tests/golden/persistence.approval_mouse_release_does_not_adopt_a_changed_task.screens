@@ -1,0 +1,23 @@
+@@ APPROVAL CLICK REFUSED AFTER REDRAW · 70x22 · mouse
+ project : ! #1 Replacement draft
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Needs approval                                                      │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Pending revision 2                                             │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 saved               ││Goal: Persist a real task        │
+│• Task created                   ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+Approval refused: task changed since the click began
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

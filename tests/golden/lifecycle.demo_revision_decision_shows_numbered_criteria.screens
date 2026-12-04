@@ -1,7 +1,6 @@
-@@ DEMO REVISION APPROVAL · 70x22 · keyboard+mouse
+@@ DEMO REVISION REJECTION · 70x22 · keyboard+mouse
  demo workspace : ! #1 Review planned work
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Approve revision 1 · task #1 ──────────────────────────────────────╮
+╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
 │Proposed revision 1 · Review planned work                           │
 │Goal: Include every task on the final queue page.                   │
 │Acceptance criteria                                                 │
@@ -14,14 +13,15 @@
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
 │                                                                    │
 │No ready revision                                                   │
+│Reason · Rejecting cancels the task and moves it to History.        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
-│[Approve revision 1] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 1] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ DEMO REVISION APPROVAL · 120x34 · keyboard+mouse
+@@ DEMO REVISION REJECTION · 120x34 · keyboard+mouse
  demo workspace : ! #1 Review planned work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -29,10 +29,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                             │
 │Why: Pending revision 1                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Configuration appl╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮queue page.         │
-│• Mock workspace res│Proposed revision 1 · Review planned work                                   │                    │
-│                    │Goal: Include every task on the final queue page.                           │                    │
+╭ Activity ──────────╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮─────[Enter Details]╮
+│• Configuration appl│Proposed revision 1 · Review planned work                                   │queue page.         │
+│• Mock workspace res│Goal: Include every task on the final queue page.                           │                    │
 │                    │Acceptance criteria                                                         │                    │
 │                    │1. All 240 tasks are reachable.                                             │                    │
 │                    │AI · Revision 1 · Needs approval                                            │                    │
@@ -43,12 +42,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Attempt limit: 3 · task limit: Off · stage limit: Off                       │                    │
 │                    │                                                                            │                    │
 │                    │No ready revision                                                           │                    │
+│                    │Reason · Rejecting cancels the task and moves it to History.                │                    │
+│                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
 │                    │                                                                            │                    │
-│                    │[Approve revision 1] [Cancel] [Up] [Down] [Copy]                            │                    │
+│                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

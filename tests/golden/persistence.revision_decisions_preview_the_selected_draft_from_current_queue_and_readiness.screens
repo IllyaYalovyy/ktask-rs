@@ -5,11 +5,11 @@
 │Needs approval                                                      │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Pending revision 2                                             │
+│Why: Pending revision 2 · Draft title                               │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 2 saved               ││Goal: Use the ready goal         │
-│• Task created                   ││Proof: Confirm the ready behavior│
+│• revision 2 saved               ││Goal: Use the proposed goal      │
+│• Task created                   ││Proof: Confirm the proposed beha…│
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
@@ -21,9 +21,9 @@
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Current Approve definition · 70x22 · keyboard+mouse
+@@ Current Reject definition · 70x22 · keyboard+mouse
  project : ! #1 Ready title
-╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
+╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · Draft title                                   │
 │Goal: Use the proposed goal                                         │
 │Acceptance criteria                                                 │
@@ -36,19 +36,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1. Confirm the ready behavior                                       │
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
-│Execution: codex/ready-model / low → codex/draft-model / high       │
-│Attempt limit: 3 → 5                                                │
+│Reason · Rejecting keeps the ready revision.                        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │↓ More below                                                        │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Current Approve settings · 70x22 · keyboard+mouse
+@@ Current Reject settings · 70x22 · keyboard+mouse
  project : ! #1 Ready title
-╭ Approve revision 2 · task #1 ──────────────────────────────────────╮
-│Acceptance criteria                                                 │
-│1. Confirm the proposed behavior                                    │
+╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │2. Keep the result                                                  │
 │                                                                    │
 │Effective ready revision 1 · Ready title                            │
@@ -61,15 +59,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt limit: 3 → 5                                                │
 │Task limit: 10 min → 20 min                                         │
 │Stage limit: Off → 2 min                                            │
+│Reason · Rejecting keeps the ready revision.                        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Queue Approve definition · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
-╭ Approve revision 2 · task #2 ──────────────────────────────────────╮
+@@ Current Ready revision rejection confirmation · 70x22 · keyboard+mouse
+ project : ! #1 Ready title
+╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · Draft title                                   │
 │Goal: Use the proposed goal                                         │
 │Acceptance criteria                                                 │
@@ -82,19 +82,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │1. Confirm the ready behavior                                       │
 │                                                                    │
 │Execution setting changes (ready → proposed)                        │
-│Execution: codex/ready-model / low → codex/draft-model / high       │
-│Attempt limit: 3 → 5                                                │
+│Reason · Rejecting keeps the ready revision.                        │
+│Keep ready▏                                                         │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │↓ More below                                                        │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Queue Approve settings · 70x22 · keyboard+mouse
+@@ Queue Reject definition · 70x22 · keyboard+mouse
  project : ○ #1 Other current task
-╭ Approve revision 2 · task #2 ──────────────────────────────────────╮
+╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
+│Proposed revision 2 · Draft title                                   │
+│Goal: Use the proposed goal                                         │
 │Acceptance criteria                                                 │
 │1. Confirm the proposed behavior                                    │
+│2. Keep the result                                                  │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Use the ready goal                                            │
+│Acceptance criteria                                                 │
+│1. Confirm the ready behavior                                       │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│Reason · Rejecting keeps the ready revision.                        │
+│▏                                                                   │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│↓ More below                                                        │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue Reject settings · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
 │2. Keep the result                                                  │
 │                                                                    │
 │Effective ready revision 1 · Ready title                            │
@@ -107,9 +128,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt limit: 3 → 5                                                │
 │Task limit: 10 min → 20 min                                         │
 │Stage limit: Off → 2 min                                            │
+│Reason · Rejecting keeps the ready revision.                        │
+│▏                                                                   │
 │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
 │                                                                    │
-│[Approve revision 2] [Cancel] [Up] [Down] [Copy]                    │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue Ready revision rejection confirmation · 70x22 · keyboard+mouse
+ project : ○ #1 Other current task
+╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
+│Proposed revision 2 · Draft title                                   │
+│Goal: Use the proposed goal                                         │
+│Acceptance criteria                                                 │
+│1. Confirm the proposed behavior                                    │
+│2. Keep the result                                                  │
+│                                                                    │
+│Effective ready revision 1 · Ready title                            │
+│Goal: Use the ready goal                                            │
+│Acceptance criteria                                                 │
+│1. Confirm the ready behavior                                       │
+│                                                                    │
+│Execution setting changes (ready → proposed)                        │
+│Reason · Rejecting keeps the ready revision.                        │
+│Keep ready▏                                                         │
+│Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel │
+│↓ More below                                                        │
+│[Reject revision 2] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -159,7 +205,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ READY REVISION REJECTION CONFIRMATION · 70x22 · keyboard+mouse
+@@ Readiness Ready revision rejection confirmation · 70x22 · keyboard+mouse
  project : ! #1 Ready title
 ╭ Reject revision 2 · task #1 ───────────────────────────────────────╮
 │Proposed revision 2 · Draft title                                   │
@@ -188,11 +234,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Why: Pending revision 2                                                                                               │
+│Why: Pending revision 2 · Draft title                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• revision 2 saved                                        ││Goal: Use the ready goal                                  │
-│• Task created                                            ││Proof: Confirm the ready behavior                         │
+│• revision 2 saved                                        ││Goal: Use the proposed goal                               │
+│• Task created                                            ││Proof: Confirm the proposed behavior; Keep the result     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -217,77 +263,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Current Approve definition · 120x34 · keyboard+mouse
- project : ! #1 Ready title
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs approval                                                                                                        │
-│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Why: Pending revision 2                                                                                               │
-╰────────────────────╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮────────────────────╯
-╭ Activity ──────────│Proposed revision 2 · Draft title                                           │─────[Enter Details]╮
-│• revision 2 saved  │Goal: Use the proposed goal                                                 │                    │
-│• Task created      │Acceptance criteria                                                         │                    │
-│                    │1. Confirm the proposed behavior                                            │                    │
-│                    │2. Keep the result                                                          │                    │
-│                    │                                                                            │                    │
-│                    │Effective ready revision 1 · Ready title                                    │                    │
-│                    │Goal: Use the ready goal                                                    │                    │
-│                    │Acceptance criteria                                                         │                    │
-│                    │1. Confirm the ready behavior                                               │                    │
-│                    │                                                                            │                    │
-│                    │Execution setting changes (ready → proposed)                                │                    │
-│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
-│                    │Attempt limit: 3 → 5                                                        │                    │
-│                    │Task limit: 10 min → 20 min                                                 │                    │
-│                    │Stage limit: Off → 2 min                                                    │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
-│                    │                                                                            │                    │
-│                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Queue Approve definition · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
- Queue · 2 shown / 2 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending        Other current task                           unconfigured   ││Ready title                       │
-│› #2   Needs approva╭ Approve revision 2 · task #2 ──────────────────────────────────────────────╮roval · AI          │
-│                    │Proposed revision 2 · Draft title                                           │                    │
-│                    │Goal: Use the proposed goal                                                 │ready goal          │
-│                    │Acceptance criteria                                                         │                    │
-│                    │1. Confirm the proposed behavior                                            │ the ready behavior │
-│                    │2. Keep the result                                                          │                    │
-│                    │                                                                            │none yet            │
-│                    │Effective ready revision 1 · Ready title                                    │                    │
-│                    │Goal: Use the ready goal                                                    │                    │
-│                    │Acceptance criteria                                                         │ex/ready-model / low│
-│                    │1. Confirm the ready behavior                                               │igured / none       │
-│                    │                                                                            │configured / none   │
-│                    │Execution setting changes (ready → proposed)                                │nconfigured / none  │
-│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
-│                    │Attempt limit: 3 → 5                                                        │                    │
-│                    │Task limit: 10 min → 20 min                                                 │                    │
-│                    │Stage limit: Off → 2 min                                                    │                    │
-│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
-│                    │                                                                            │                    │
-│                    │[Approve revision 2] [Cancel] [Up] [Down] [Copy]                            │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││                                  │
-│                                                                                  ││                                  │
-╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Readiness Reject definition · 120x34 · keyboard+mouse
+@@ Current Reject definition · 120x34 · keyboard+mouse
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -297,7 +273,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
 ╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
 │• revision 2 saved  │Acceptance criteria                                                         │                    │
-│• Task created      │1. Confirm the proposed behavior                                            │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │Keep the result     │
 │                    │2. Keep the result                                                          │                    │
 │                    │                                                                            │                    │
 │                    │Effective ready revision 1 · Ready title                                    │                    │
@@ -322,7 +298,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ READY REVISION REJECTION CONFIRMATION · 120x34 · keyboard+mouse
+@@ Current Ready revision rejection confirmation · 120x34 · keyboard+mouse
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -332,7 +308,147 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
 ╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
 │• revision 2 saved  │Acceptance criteria                                                         │                    │
-│• Task created      │1. Confirm the proposed behavior                                            │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │Keep the result     │
+│                    │2. Keep the result                                                          │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Use the ready goal                                                    │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. Confirm the ready behavior                                               │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
+│                    │Attempt limit: 3 → 5                                                        │                    │
+│                    │Task limit: 10 min → 20 min                                                 │                    │
+│                    │Stage limit: Off → 2 min                                                    │                    │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │Keep ready▏                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue Reject definition · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending      ╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
+│› #2   Needs approva│Proposed revision 2 · Draft title                                           │roval · AI          │
+│                    │Goal: Use the proposed goal                                                 │                    │
+│                    │Acceptance criteria                                                         │proposed goal       │
+│                    │1. Confirm the proposed behavior                                            │                    │
+│                    │2. Keep the result                                                          │ the proposed       │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │t                   │
+│                    │Goal: Use the ready goal                                                    │                    │
+│                    │Acceptance criteria                                                         │none yet            │
+│                    │1. Confirm the ready behavior                                               │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │ex/draft-model /    │
+│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
+│                    │Attempt limit: 3 → 5                                                        │igured / none       │
+│                    │Task limit: 10 min → 20 min                                                 │configured / none   │
+│                    │Stage limit: Off → 2 min                                                    │nconfigured / none  │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │▏                                                                           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Queue Ready revision rejection confirmation · 120x34 · keyboard+mouse
+ project : ○ #1 Other current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending      ╭ Reject revision 2 · task #2 ───────────────────────────────────────────────╮                    │
+│› #2   Needs approva│Proposed revision 2 · Draft title                                           │roval · AI          │
+│                    │Goal: Use the proposed goal                                                 │                    │
+│                    │Acceptance criteria                                                         │proposed goal       │
+│                    │1. Confirm the proposed behavior                                            │                    │
+│                    │2. Keep the result                                                          │ the proposed       │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │t                   │
+│                    │Goal: Use the ready goal                                                    │                    │
+│                    │Acceptance criteria                                                         │none yet            │
+│                    │1. Confirm the ready behavior                                               │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │ex/draft-model /    │
+│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
+│                    │Attempt limit: 3 → 5                                                        │igured / none       │
+│                    │Task limit: 10 min → 20 min                                                 │configured / none   │
+│                    │Stage limit: Off → 2 min                                                    │nconfigured / none  │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │Keep ready▏                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness Reject definition · 120x34 · keyboard+mouse
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
+╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
+│• revision 2 saved  │Acceptance criteria                                                         │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │Keep the result     │
+│                    │2. Keep the result                                                          │                    │
+│                    │                                                                            │                    │
+│                    │Effective ready revision 1 · Ready title                                    │                    │
+│                    │Goal: Use the ready goal                                                    │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. Confirm the ready behavior                                               │                    │
+│                    │                                                                            │                    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
+│                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
+│                    │Attempt limit: 3 → 5                                                        │                    │
+│                    │Task limit: 10 min → 20 min                                                 │                    │
+│                    │Stage limit: Off → 2 min                                                    │                    │
+│                    │Reason · Rejecting keeps the ready revision.                                │                    │
+│                    │▏                                                                           │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
+│                    │                                                                            │                    │
+│                    │[Reject revision 2] [Cancel] [Up] [Down] [Copy]                             │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Readiness Ready revision rejection confirmation · 120x34 · keyboard+mouse
+ project : ! #1 Ready title
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Needs approval                                                                                                        │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
+╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
+│• revision 2 saved  │Acceptance criteria                                                         │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │Keep the result     │
 │                    │2. Keep the result                                                          │                    │
 │                    │                                                                            │                    │
 │                    │Effective ready revision 1 · Ready title                                    │                    │

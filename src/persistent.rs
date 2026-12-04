@@ -193,7 +193,7 @@ impl StoredWorkspace {
             .ok_or_else(|| "Task no longer exists in this view".into())
     }
 
-    fn revision_decision(&self, id: usize, approve: bool) -> Result<Dialog, String> {
+    fn reject_revision(&self, id: usize) -> Result<Dialog, String> {
         let task = self
             .stored
             .get(&id)
@@ -202,10 +202,9 @@ impl StoredWorkspace {
         let draft = drafts.next().ok_or("No pending revision")?;
         let ready = task.ready_revision();
         let preview = model::task_text::revision_decision(draft, ready);
-        let mut dialog = forms::revision_decision(
+        let mut dialog = forms::reject_revision(
             id,
             draft.number as usize,
-            approve,
             ready.is_some(),
             drafts.next().map(|draft| draft.number as usize),
             &preview,
@@ -214,10 +213,27 @@ impl StoredWorkspace {
         Ok(dialog)
     }
 
+    fn approve_revision(&mut self, screen: &mut Screen) -> Result<(), String> {
+        let task = screen.target(Action::Approve).ok_or("No selected task")?;
+        let revision = task.draft().ok_or("No pending revision")?.number;
+        let id = task.id;
+        let current = screen.current().is_some_and(|task| task.id == id);
+        // Use the version from the rendered snapshot. The transaction checks it
+        // and the pending revision before making any changes.
+        self.service
+            .decide_revision(self.target(id)?, revision as i64, true, "Approved by owner")
+            .map_err(crate::storage::Error::into_message)?;
+        self.committed(screen, &format!("#{id} revision {revision} approved"));
+        if current {
+            self.continue_execution(screen, crate::runner::continue_after_intervention);
+        }
+        Ok(())
+    }
+
     pub(crate) fn committed(&mut self, screen: &mut Screen, message: &str) {
         match self.reload(screen) {
             Ok(()) => screen.message(message),
-            Err(error) => screen.message(format!("Saved, but refresh failed: {error}")),
+            Err(error) => screen.message(format!("{message} · refresh failed: {error}")),
         }
     }
 
@@ -282,10 +298,15 @@ impl StoredWorkspace {
             // its progress whichever supervisor claimed the continuation.
             Ok(_) => {
                 if let Err(error) = self.reload(screen) {
-                    screen.message(format!("Saved, but refresh failed: {error}"));
+                    screen.message(format!("{} · refresh failed: {error}", screen.notice));
                 }
             }
-            Err(error) => self.committed(screen, &format!("Saved · queue waiting: {error}")),
+            Err(error) => {
+                self.committed(
+                    screen,
+                    &format!("{} · queue waiting: {error}", screen.notice),
+                );
+            }
         }
     }
 
@@ -1011,16 +1032,10 @@ impl StoredWorkspace {
                     .move_between(target()?, after.map(|id| id as i64), before.map(|id| id as i64))
                     .map_err(|e| e.to_string())?;
             }
-            DialogKind::RevisionDecision { revision, approve, .. } => {
-                let reason = if approve {
-                    "Approved by owner"
-                } else {
-                    dialog.get(forms::REJECT_REASON)
-                };
-                self.service
-                    .decide_revision(target()?, revision as i64, approve, reason)
-                    .map_err(|e| e.to_string())?;
-            }
+            DialogKind::RejectRevision { revision, .. } => self
+                .service
+                .decide_revision(target()?, revision as i64, false, dialog.get(forms::REJECT_REASON))
+                .map_err(|e| e.to_string())?,
             DialogKind::Import
             | DialogKind::StoredImport(_)
             | DialogKind::Export
@@ -1211,6 +1226,11 @@ impl Backend for StoredWorkspace {
             Action::Run => {
                 self.run(screen);
             }
+            Action::Approve => {
+                if let Err(error) = self.approve_revision(screen) {
+                    screen.message(format!("Approval refused: {error}"));
+                }
+            }
             Action::Pause => {
                 self.pending_queue_launch = None;
                 match self.pause(screen) {
@@ -1295,8 +1315,8 @@ impl Backend for StoredWorkspace {
                     task.id,
                 )
             }),
-            Action::Approve | Action::Reject => target
-                .map(|task| self.revision_decision(task.id, action == Action::Approve))
+            Action::Reject => target
+                .map(|task| self.reject_revision(task.id))
                 .transpose()?,
             Action::Models => target.map(|task| self.models_form(task)).transpose()?,
             Action::Stop
@@ -1419,11 +1439,6 @@ impl Backend for StoredWorkspace {
             dialog.kind,
             DialogKind::Export | DialogKind::FileOverwrite { .. }
         );
-        let approval_continues_queue = matches!(
-            dialog.kind,
-            DialogKind::RevisionDecision { task, approve: true, .. }
-                if screen.current().is_some_and(|current| current.id == task)
-        );
         let result = self.execute_form(screen, dialog)?;
         if result
             && !readonly
@@ -1442,8 +1457,7 @@ impl Backend for StoredWorkspace {
             }
             if matches!(dialog.kind, DialogKind::DeclineDependency(_)) {
                 self.continue_execution(screen, crate::runner::continue_pending_session);
-            } else if approval_continues_queue
-                || matches!(dialog.kind, DialogKind::Answer(_))
+            } else if matches!(dialog.kind, DialogKind::Answer(_))
                 || (matches!(dialog.kind, DialogKind::MarkDone(_))
                     && self.pending_control.is_none())
             {
@@ -1502,6 +1516,13 @@ impl Backend for StoredWorkspace {
     }
 
     fn refresh_readiness(&mut self, screen: &mut Screen) {
+        // An open report keeps its snapshot until Refresh or Close.
+        if matches!(
+            screen.dialog.as_ref().map(|dialog| &dialog.kind),
+            Some(DialogKind::Readiness)
+        ) {
+            return;
+        }
         if let Err(error) = self.reload(screen) {
             screen.message(error);
         }

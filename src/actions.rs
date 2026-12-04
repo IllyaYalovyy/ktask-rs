@@ -97,9 +97,7 @@ impl App {
                 self.view == View::History && allows(selected, TaskAction::CopyToQueue)
             }
             Action::Approve | Action::Reject => {
-                queue_or_current
-                    && allows(selected, TaskAction::Approve)
-                    && selected.is_some_and(|t| t.draft().is_some())
+                queue_or_current && selected.is_some_and(|t| t.approvable_draft().is_some())
             }
             Action::Models | Action::Edit => queue_or_current && allows(selected, TaskAction::Edit),
             Action::Move => self.view == View::Queue && allows(selected, TaskAction::Move),
@@ -458,7 +456,7 @@ impl App {
                 }
                 self.backend.act(&mut self.screen, action);
             }
-            Action::Run | Action::Pause | Action::SetStopAfter => {
+            Action::Run | Action::Pause | Action::SetStopAfter | Action::Approve => {
                 self.backend.act(&mut self.screen, action);
             }
             Action::Stats => match self.backend.stats(&self.screen) {
@@ -475,7 +473,6 @@ impl App {
             | Action::Answer
             | Action::DeclineDependency
             | Action::Models
-            | Action::Approve
             | Action::Reject
             | Action::Stop
             | Action::Restart

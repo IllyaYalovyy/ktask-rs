@@ -143,31 +143,23 @@ pub fn move_task(queue: &[Task], task: &Task) -> Dialog {
     )
 }
 
-pub fn revision_decision(
+pub fn reject_revision(
     task: usize,
     revision: usize,
-    approve: bool,
     has_ready: bool,
     remaining_draft: Option<usize>,
     preview: &str,
 ) -> Dialog {
-    let verb = if approve { "Approve" } else { "Reject" };
-    let fields = if approve {
-        vec![]
-    } else {
-        vec![Field::text(REJECT_REASON, "")]
-    };
     Dialog::new(
-        DialogKind::RevisionDecision {
+        DialogKind::RejectRevision {
             task,
             revision,
-            approve,
             has_ready,
             remaining_draft,
         },
-        &format!("{verb} revision {revision} · task #{task}"),
+        &format!("Reject revision {revision} · task #{task}"),
         preview,
-        fields,
+        vec![Field::text(REJECT_REASON, "")],
     )
 }
 

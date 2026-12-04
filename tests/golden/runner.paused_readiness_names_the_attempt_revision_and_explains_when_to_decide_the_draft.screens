@@ -97,10 +97,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Needs approval                                                      │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Why: Pending revision 4                                             │
+│Why: Pending revision 4 · Paused with a newer proposal              │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Back to Pending; the next Run  ││Goal: Ready for the next attempt │
+│• Back to Pending; the next Run  ││Goal: New proposed revision      │
 │  starts fresh                   ││Proof: result.txt contains verif…│
 │• Stopped by owner               ││                                 │
 │• Uncommitted changes saved as   ││                                 │
@@ -259,10 +259,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Needs approval                                                                                                        │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
-│Why: Pending revision 4                                                                                               │
+│Why: Pending revision 4 · Paused with a newer proposal                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Back to Pending; the next Run starts fresh              ││Goal: Ready for the next attempt                          │
+│• Back to Pending; the next Run starts fresh              ││Goal: New proposed revision                               │
 │• Stopped by owner                                        ││Proof: result.txt contains verified                       │
 │• Uncommitted changes saved as git stash "ktask: task #1  ││                                                          │
 │  attempt #1"                                             ││                                                          │

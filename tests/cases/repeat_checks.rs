@@ -261,9 +261,9 @@ fn repeat_checks_settings_in_real_terminal() -> Result {
             terminal.screen("draft ready to inspect", |s| {
                 s.contains("Pending revision 3")
             })?;
-            press(&mut terminal, mouse, "v Approve", "v")?;
+            press(&mut terminal, mouse, "n Reject", "n")?;
             let approval =
-                terminal.screen("approval preview", |s| s.contains("Approve revision 3"))?;
+                terminal.screen("revision preview", |s| s.contains("Reject revision 3"))?;
             let changed_count = |s: &str| s.contains("Full-suite check runs: 3 → 1");
             if !changed_count(&approval) {
                 if mouse {
@@ -274,8 +274,10 @@ fn repeat_checks_settings_in_real_terminal() -> Result {
             }
             let approval = terminal.screen("proposed run count change", changed_count)?;
             support::record("PROPOSED CHECK COUNT", mouse, &approval);
-            press(&mut terminal, mouse, "Approve revision 3", "\r")?;
-            terminal.screen("approved", |s| !s.contains("Approve revision 3"))?;
+            press(&mut terminal, mouse, "Cancel", "\x1b")?;
+            terminal.screen("preview closed", |s| !s.contains("Reject revision 3"))?;
+            press(&mut terminal, mouse, "v Approve", "v")?;
+            terminal.screen("approved", |s| s.contains("#1 revision 3 approved"))?;
             assert_eq!(f.ok(&["show", "1"])?["definition"]["check_runs"], 1);
             terminal.send("q")?;
             terminal.finish()?;

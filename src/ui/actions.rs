@@ -414,7 +414,7 @@ pub(crate) struct ActionMenu {
 
 impl ActionMenu {
     pub fn open(app: &App) -> Option<Self> {
-        let controls = bar(app, app.action_bar.width).overflow;
+        let controls = Self::commands(app);
         if controls.is_empty() {
             return None;
         }
@@ -440,8 +440,21 @@ impl ActionMenu {
     }
 
     pub fn is_current(&self, app: &App) -> bool {
-        self.selected_project == selected_project(app)
-            && self.controls == bar(app, app.action_bar.width).overflow
+        self.selected_project == selected_project(app) && self.controls == Self::commands(app)
+    }
+
+    fn commands(app: &App) -> Vec<Control> {
+        let bar = bar(app, app.action_bar.width);
+        let mut controls = bar.overflow;
+        if !controls.is_empty()
+            && let Some(approve) = bar
+                .visible
+                .into_iter()
+                .find(|c| c.action == Action::Approve)
+        {
+            controls.insert(0, approve);
+        }
+        controls
     }
 
     pub fn layout(&mut self, body: Rect) -> Rect {

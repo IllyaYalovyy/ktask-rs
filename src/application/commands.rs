@@ -661,7 +661,7 @@ impl Service {
         self.decide_pending(target, None, approve, reason)
     }
 
-    /// A preview can only decide the revision it showed, at the task version it read.
+    /// A screen can only decide the revision it showed, at the task version it read.
     pub(crate) fn decide_revision(
         &mut self,
         target: VersionedTask,
@@ -688,7 +688,7 @@ impl Service {
         } else {
             Action::Reject
         };
-        let stale = if expected_revision.is_some() {
+        let stale = if expected_revision.is_some() && !approve {
             REOPEN_FORM
         } else {
             REFRESH_TASK
@@ -701,9 +701,12 @@ impl Service {
         )?;
         let revision = revision.ok_or_else(|| Error::Conflict("No pending revision".into()))?;
         if expected_revision.is_some_and(|expected| expected != revision) {
-            return Err(Error::Conflict(
-                "Pending revision changed; cancel and reopen this form".into(),
-            ));
+            let message = if approve {
+                "Pending revision changed; review the current draft"
+            } else {
+                "Pending revision changed; cancel and reopen this form"
+            };
+            return Err(Error::Conflict(message.into()));
         }
         require(approve || !reason.trim().is_empty(), "A reason is required")?;
         let now = now_ms();

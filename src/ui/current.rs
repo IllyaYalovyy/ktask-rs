@@ -97,14 +97,15 @@ pub(super) fn has_panel_action(app: &App, action: Action) -> bool {
 }
 
 fn brief(task: &Task, width: u16) -> Vec<Line<'static>> {
+    let revision = task.approvable_draft().unwrap_or_else(|| task.definition());
     vec![
         Line::raw(shortened(
-            &format!("Goal: {}", task.definition().goal),
+            &format!("Goal: {}", revision.goal),
             width.saturating_sub(2) as usize,
         )),
         Line::raw(shortened(
             // Criteria are stored one per line; the one-line brief separates them.
-            &format!("Proof: {}", task.definition().check.replace('\n', "; ")),
+            &format!("Proof: {}", revision.check.replace('\n', "; ")),
             width.saturating_sub(2) as usize,
         )),
     ]
@@ -322,9 +323,13 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
         "Needs input" => return Some("The worker is waiting for your answer".into()),
         "Your task" => return Some("This task is assigned to you".into()),
         "Needs approval" => {
-            return task
-                .draft()
-                .map(|draft| format!("Pending revision {}", draft.number));
+            return task.draft().map(|draft| {
+                if task.ready().is_some() {
+                    format!("Pending revision {} · {}", draft.number, draft.title)
+                } else {
+                    format!("Pending revision {}", draft.number)
+                }
+            });
         }
         "Capacity limit" => return Some(capacity_reason(app, task)),
         "Run blocked" | "Queued" | "Ready" => {

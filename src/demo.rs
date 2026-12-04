@@ -184,15 +184,15 @@ impl DemoWorkspace {
         let revision = Self::decision_target(task, number)?;
         revision.state = RevisionState::Ready;
         revision.actor = "Human: owner".into();
-        screen.record(format!(
-            "#{id} revision {number} approved by Human · ready for execution"
-        ));
+        let notice = format!("#{id} revision {number} approved by Human · ready for execution");
+        screen.record(&notice);
         if self.queue_running
             && screen
                 .current()
                 .is_some_and(|t| t.id == id && t.definition().kind.runs_ai())
         {
             self.start_current(screen, false);
+            screen.message(notice);
         }
         Ok(())
     }
@@ -211,7 +211,7 @@ impl DemoWorkspace {
             .expect("draft"))
     }
 
-    fn revision_decision(task: &Task, approve: bool) -> Result<Dialog, String> {
+    fn reject_form(task: &Task) -> Result<Dialog, String> {
         let mut drafts = task.drafts();
         let draft = drafts.next().ok_or("No pending revision")?;
         let ready = task.ready();
@@ -234,10 +234,9 @@ impl DemoWorkspace {
             |revision| section("Effective ready", revision),
         );
         let preview = format!("{}\n\n{comparison}", section("Proposed", draft));
-        Ok(forms::revision_decision(
+        Ok(forms::reject_revision(
             task.id,
             draft.number,
-            approve,
             ready.is_some(),
             drafts.next().map(|draft| draft.number),
             &preview,
@@ -839,6 +838,13 @@ impl Backend for DemoWorkspace {
                 screen.dialog = Self::answer_form(screen);
             }
             Action::Run => self.start_current(screen, true),
+            Action::Approve => {
+                let task = screen.target(action).expect("enabled task");
+                let number = task.draft().expect("enabled draft").number;
+                if let Err(error) = self.approve_revision(screen, task.id, number) {
+                    screen.message(format!("Approval refused: {error}"));
+                }
+            }
             Action::SetStopAfter => {
                 let id = screen.selected_task().expect("enabled task").id;
                 let task = screen
@@ -894,9 +900,7 @@ impl Backend for DemoWorkspace {
                 Some(dialog)
             }
             Action::Move => target.map(|task| forms::move_task(&screen.queue, task)),
-            Action::Approve | Action::Reject => target
-                .map(|task| Self::revision_decision(task, action == Action::Approve))
-                .transpose()?,
+            Action::Reject => target.map(Self::reject_form).transpose()?,
             Action::Models => target.map(Self::models_form),
             Action::Stop
             | Action::Restart
@@ -987,17 +991,8 @@ impl Backend for DemoWorkspace {
                 screen.record(format!("#{id} moved · execution order updated"));
             }
             DialogKind::Models(id) => Self::save_models(screen, dialog, id)?,
-            DialogKind::RevisionDecision {
-                task,
-                revision,
-                approve,
-                ..
-            } => {
-                if approve {
-                    self.approve_revision(screen, task, revision)?;
-                } else {
-                    Self::reject_revision(screen, dialog, task, revision)?;
-                }
+            DialogKind::RejectRevision { task, revision, .. } => {
+                Self::reject_revision(screen, dialog, task, revision)?;
             }
             DialogKind::Breakdown(id) => self.accept_breakdown(screen, dialog, id)?,
             DialogKind::Answer(id) => Self::answer(screen, dialog, id)?,

@@ -303,8 +303,8 @@ pub(crate) fn inspect(
     match (task.ready_revision(), task.pending_revision()) {
         (Some(ready), Some(draft)) if state.allows(TaskAction::Approve) => {
             report.lines.push(format!(
-                "Ready revision {} · Revision {} needs approval",
-                ready.number, draft.number
+                "Ready revision {} · Revision {} needs approval\nDraft: {}",
+                ready.number, draft.number, draft.definition.title
             ))
         }
         (Some(ready), Some(draft)) => {

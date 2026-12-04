@@ -2,11 +2,11 @@ use crate::{
     backend::Backend,
     dialog::Dialog,
     instance::Instance,
-    presentation::{Kind, Status, Task},
+    presentation::{Kind, Revision, Status, Task},
 };
 use ratatui::{
     crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind},
-    layout::Rect,
+    layout::{Position, Rect},
     widgets::ListState,
 };
 use std::{collections::BTreeMap, time::Instant};
@@ -329,6 +329,7 @@ pub struct Screen {
     pub inspected_attempts: BTreeMap<(View, usize), i64>,
     pub copy_pending: Option<String>,
     bar_pressed: Option<(Rect, Action)>,
+    approval_pressed: Option<(Rect, ApprovalTarget)>,
     pub page_size: usize,
     pub log_offset: usize,
     pub log_rows: usize,
@@ -339,6 +340,13 @@ pub struct Screen {
     pub(crate) workflow_config: crate::application::workflow::Config,
     pub quit: bool,
     pub last_tick: Instant,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct ApprovalTarget {
+    task: usize,
+    revision: usize,
+    version: Option<i64>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -457,6 +465,7 @@ impl Screen {
             inspected_attempts: BTreeMap::new(),
             copy_pending: None,
             bar_pressed: None,
+            approval_pressed: None,
             page_size: 1,
             log_offset: 0,
             log_rows: 0,
@@ -513,19 +522,28 @@ impl Screen {
         self.source()
             .iter()
             .filter(|task| {
+                let revision = self.catalog_revision(task);
                 (catalog.filter == 0
-                    || (catalog.filter == 1 && task.definition().kind == Kind::Ai)
-                    || (catalog.filter == 2 && task.definition().kind == Kind::Human)
-                    || (catalog.filter == 3 && task.definition().kind == Kind::Docs))
+                    || (catalog.filter == 1 && revision.kind == Kind::Ai)
+                    || (catalog.filter == 2 && revision.kind == Kind::Human)
+                    || (catalog.filter == 3 && revision.kind == Kind::Docs))
                     && crate::application::search::matches(
                         task.id,
                         task.status(),
-                        &task.definition().title,
+                        &revision.title,
                         &catalog.query,
                     )
             })
             .map(|task| task.id)
             .collect()
+    }
+    pub(crate) fn catalog_revision<'a>(&self, task: &'a Task) -> &'a Revision {
+        if self.view == View::Queue
+            && let Some(draft) = task.approvable_draft()
+        {
+            return draft;
+        }
+        task.definition()
     }
     pub fn task(&self, id: usize) -> Option<&Task> {
         self.queue.iter().chain(&self.history).find(|t| t.id == id)
@@ -1130,11 +1148,58 @@ impl App {
             self.catalog_mut().selected = ids.get(next).copied();
         }
     }
+    fn approval_target(&self) -> Option<ApprovalTarget> {
+        let task = self.target(Action::Approve)?;
+        Some(ApprovalTarget {
+            task: task.id,
+            revision: task.draft()?.number,
+            version: self.backend.stored_task(task.id).map(|task| task.version),
+        })
+    }
+
+    fn approval_click(&mut self, kind: MouseEventKind, point: Position) -> bool {
+        // A refresh between press and release can put a different draft or
+        // task under the same button, even when its label has not changed.
+        match kind {
+            MouseEventKind::Down(MouseButton::Left) => {
+                self.screen.approval_pressed = None;
+                if let Some(&(rect, Action::Approve)) = self
+                    .hits
+                    .iter()
+                    .rev()
+                    .find(|(rect, _)| rect.contains(point))
+                    && let Some(target) = self.approval_target()
+                {
+                    self.screen.approval_pressed = Some((rect, target));
+                    return true;
+                }
+            }
+            MouseEventKind::Up(MouseButton::Left) => {
+                if let Some((rect, target)) = self.screen.approval_pressed.take() {
+                    if rect.contains(point) {
+                        if self.approval_target() != Some(target) {
+                            self.message("Approval refused: task changed since the click began");
+                        } else if self.hits.contains(&(rect, Action::Approve)) {
+                            self.act(Action::Approve);
+                        }
+                    }
+                    return true;
+                }
+            }
+            _ => {}
+        }
+        false
+    }
+
     pub fn mouse(&mut self, event: MouseEvent, fits: bool) {
         if !self.mouse_enabled || !fits {
+            self.screen.approval_pressed = None;
             return;
         }
         let point = (event.column, event.row).into();
+        if self.approval_click(event.kind, point) {
+            return;
+        }
         if self.action_menu.is_some() || self.menu_press {
             let hit = self
                 .hits
@@ -1235,7 +1300,7 @@ impl App {
                         if let Some(dialog) = &mut self.dialog {
                             dialog.click_editor(field, row, usize::from(event.column - rect.x));
                         }
-                    } else {
+                    } else if action != Action::Approve {
                         self.act(action);
                     }
                 }

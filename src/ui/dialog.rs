@@ -72,7 +72,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
         }
         DialogKind::Quit => "Enter: quit · Esc: cancel",
         DialogKind::FixConfirm(_) => "Enter / Ctrl-S: start the fix · Esc: cancel",
-        DialogKind::RevisionDecision { .. } => {
+        DialogKind::RejectRevision { .. } => {
             "Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel"
         }
         DialogKind::StorageConfirm(_) => "Enter / Ctrl-S: delete evidence · Esc: cancel",
@@ -172,7 +172,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         hint(&dialog, position.is_some())
     };
     let hint = wrapped(help.trim_end(), width);
-    let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RevisionDecision { .. }));
+    let overflow_rows = usize::from(matches!(dialog.kind, DialogKind::RejectRevision { .. }));
     let hint_rows = if history_inspect {
         hint.len().max(1)
     } else if matches!(dialog.kind, DialogKind::Inspect { .. }) && dialog.error.is_empty() {
@@ -270,12 +270,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         error,
     );
     let decision_label = match dialog.kind {
-        DialogKind::RevisionDecision {
-            revision, approve, ..
-        } => {
-            let verb = if approve { "Approve" } else { "Reject" };
-            Some(format!("{verb} revision {revision}"))
-        }
+        DialogKind::RejectRevision { revision, .. } => Some(format!("Reject revision {revision}")),
         _ => None,
     };
     let controls = if let Some(label) = decision_label.as_deref() {
@@ -634,23 +629,18 @@ fn draw_fields(
     editor_height: usize,
 ) {
     let rejection_effect = match dialog.kind {
-        DialogKind::RevisionDecision {
-            approve: false,
+        DialogKind::RejectRevision {
             has_ready: true,
             remaining_draft: Some(revision),
             ..
         } => Cow::Owned(format!(
             " · Keeps the ready revision. Revision {revision} then needs approval."
         )),
-        DialogKind::RevisionDecision {
-            approve: false,
-            has_ready: true,
-            ..
+        DialogKind::RejectRevision {
+            has_ready: true, ..
         } => Cow::Borrowed(" · Rejecting keeps the ready revision."),
-        DialogKind::RevisionDecision {
-            approve: false,
-            has_ready: false,
-            ..
+        DialogKind::RejectRevision {
+            has_ready: false, ..
         } => Cow::Borrowed(" · Rejecting cancels the task and moves it to History."),
         _ => Cow::Borrowed(""),
     };
