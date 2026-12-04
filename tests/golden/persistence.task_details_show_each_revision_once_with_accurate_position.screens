@@ -2,16 +2,16 @@
  project : ! #1 Current ready revision
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attem╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
+│Needs approval                ╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
 │‖ Setup → ○ Baseline → ○ Imple│#1 v3 · Needs approval · ai                                                 │                              │
-│Pending revision 3 · needs app│Current ready revision                                                      │                              │
-│Run blocked (10) · u Readiness│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                              │
-│Budget 0 of 3 used            │completion                                                                  │                              │
-╰──────────────────────────────│Current Revision 2 · Current ready revision                                 │──────────────────────────────╯
-╭ Activity · #1 ───────────────│Approval: ready · human: owner · Category: code (built-in, checks apply)    │───────────────[Enter Details]╮
-│• #1 revision 3 saved         │Goal: Approved goal                                                         │                              │
-│• #1 revision 2 saved         │Acceptance: 1: Survives restart                                             │                              │
-│• #1 created: Original revisio│execution: unconfigured                                                     │                              │
+│Why: Pending revision 3       │Current ready revision                                                      │                              │
+╰──────────────────────────────│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │──────────────────────────────╯
+╭ Activity ────────────────────│completion                                                                  │───────────────[Enter Details]╮
+│• revision 3 saved            │Current Revision 2 · Current ready revision                                 │                              │
+│• revision 2 saved            │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│• Task created                │Goal: Approved goal                                                         │                              │
+│                              │Acceptance: 1: Survives restart                                             │                              │
+│                              │execution: unconfigured                                                     │                              │
 │                              │review: unconfigured                                                        │                              │
 │                              │validation: unconfigured                                                    │                              │
 │                              │remediation: unconfigured                                                   │                              │
@@ -44,6 +44,6 @@
 │                              │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                              │
 │                              │[Refresh] [Up] [Down] [Close] [Copy]                                        │                              │
 ╰──────────────────────────────╰────────────────────────────────────────────────────────────────────────────╯──────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

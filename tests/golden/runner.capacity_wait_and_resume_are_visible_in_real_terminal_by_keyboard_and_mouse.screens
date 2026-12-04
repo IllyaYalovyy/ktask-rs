@@ -2,16 +2,16 @@
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Capacity limit                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Capacity limit · u Readiness · r Run after reclaiming space                                                           │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories p…│
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories projected at the│
+│pause                                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -38,23 +38,23 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RAISE PROPOSAL · 120x42 · keyboard+mouse
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Capacity limit                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Capacity limit · u Readiness · r Run after reclaiming space                                                           │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories p…│
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories projected at the│
+│pause                                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Wait for shared capacity                    ││Goal: Create result.txt containing verified               │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
@@ -81,8 +81,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RESUMED · 120x42 · keyboard+mouse
  project : No current task
@@ -125,21 +125,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY WAIT · 105x32 · keyboard+mouse
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                  │
+│Capacity limit                                                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
-│Capacity limit · u Readiness · r Run after reclaiming space                                            │
-│Can run · u Readiness                                                                                  │
-│Budget 0 of 3 used                                                                                     │
-│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 file…│
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories  │
+│projected at the pause                                                                                 │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
-│• #1 created: Wait for shared capacity             ││Goal: Create result.txt containing verified       │
+╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Task created                                     ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -156,23 +154,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RAISE PROPOSAL · 105x32 · keyboard+mouse
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                  │
+│Capacity limit                                                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
-│Capacity limit · u Readiness · r Run after reclaiming space                                            │
-│Can run · u Readiness                                                                                  │
-│Budget 0 of 3 used                                                                                     │
-│Queue run · waiting · Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 file…│
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories  │
+│projected at the pause                                                                                 │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · ╭ Raise and resume ──────────────────────────────────────────────────────────╮nter Details]╮
-│• #1 created│Storage capacity reserve reached. 0000000 of 1048576 bytes and 17 of 100000 │rified       │
+╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+│• Task created                                     ││Goal: Create result.txt containing verified       │
+│            ╭ Raise and resume ──────────────────────────────────────────────────────────╮             │
+│            │Storage capacity reserve reached. 0000000 of 1048576 bytes and 17 of 100000 │             │
 │            │files/directories projected at the pause.                                   │             │
 │            │                                                                            │             │
 │            │Raise storage_max_bytes from 1048576 bytes to 00000000 bytes                │             │
@@ -190,8 +190,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [p Pause] [D Mark done] [B Stop after] [x Cancel] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CAPACITY RESUMED · 105x32 · keyboard+mouse
  project : No current task
@@ -224,5 +224,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                       │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

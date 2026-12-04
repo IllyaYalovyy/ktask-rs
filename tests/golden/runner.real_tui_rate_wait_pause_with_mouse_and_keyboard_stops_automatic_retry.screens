@@ -2,19 +2,19 @@
  project : ◷ #1 Rate limited
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Supervisor · Attempt 1                                                          │
+│Waiting for provider reset · <t> · attempt 1 of 3                                                 │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
-│Codex limit · Until <date> · continues automatically                                              │
-│Resumes in <t>                                                                                    │
-│Budget 0 of 3 used                                                                                │
+│Why: Codex limit · Until <date> · continues automatically                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Provider rate limited; retrying <date>        ││Goal: Create result.txt containing verified     │
-│  with the same attempt and session             ││Proof: result.txt contains verified             │
-│• Workflow · Implement · repair round 0/10      ││                                                │
-│• Supervisor started                            ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• #1 created: Rate limited                      ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Current task attempt recorded                 ││Goal: Create result.txt containing verified     │
+│• Task created                                  ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -26,30 +26,30 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RATE WAIT PAUSED · 100x30 · keyboard+mouse
  project : ‖ #1 Rate limited
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                               │
+│Paused · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
-│Budget 0 of 3 used                                                                                │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                    │
+│Why: Paused during a provider limit wait; Resume tries again now                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
-│• Paused during a provider limit wait; Resume   ││Proof: result.txt contains verified             │
-│  tries again now                               ││                                                │
-│• Pause requested; stopping worker              ││                                                │
+│• Pause requested; stopping worker              ││Proof: result.txt contains verified             │
 │• Provider rate limited; retrying <date>        ││                                                │
 │  with the same attempt and session             ││                                                │
-│• Workflow · Implement · repair round 0/10      ││                                                │
-│• Supervisor started                            ││                                                │
 │• Current task attempt recorded                 ││                                                │
-│• #1 created: Rate limited                      ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

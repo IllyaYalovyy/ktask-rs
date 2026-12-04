@@ -19,7 +19,7 @@
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS IN THE SIMULATOR · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check

@@ -2,14 +2,14 @@
  project : ○ #1 Offline Claude
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                     │
+│Run blocked                                                                                                                               │
 │‖ Setup → – Baseline → ○ Imple╭ Execution readiness ───────────────────────────────────────────────────────╮                              │
-│Run blocked · Writable workers│Run blocked · 1 blocker(s)                                                  │laude Code cannot enforce Age…│
-│Run blocked (1) · u Readiness │                                                                            │                              │
-│Budget 0 of 3 used            │OK · Execution state                                                        │                              │
-╰──────────────────────────────│OK · Project checks                                                         │──────────────────────────────╯
-╭ Activity · #1 ───────────────│OK · Approval                                                               │───────────────[Enter Details]╮
-│• #1 created: Offline Claude  │OK · Task                                                                   │ified                         │
+│Why: Writable workers (executi│Run blocked · 1 blocker(s)                                                  │e cannot enforce Agent        │
+│network Off for writable worke│                                                                            │                              │
+╰──────────────────────────────│OK · Execution state                                                        │──────────────────────────────╯
+╭ Activity ────────────────────│OK · Project checks                                                         │───────────────[Enter Details]╮
+│• Task created                │OK · Approval                                                               │ified                         │
+│                              │OK · Task                                                                   │                              │
 │                              │OK · execution model                                                        │                              │
 │                              │OK · review model                                                           │                              │
 │                              │OK · validation model                                                       │                              │
@@ -36,8 +36,8 @@
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OFFLINE CONFIGURATION · 140x40 · keyboard+mouse
  project : ○ #1 Offline Claude
@@ -78,5 +78,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [L Review lenses] [? Help] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

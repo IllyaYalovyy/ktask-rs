@@ -19,5 +19,5 @@
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

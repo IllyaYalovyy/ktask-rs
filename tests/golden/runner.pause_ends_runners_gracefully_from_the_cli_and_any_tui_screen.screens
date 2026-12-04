@@ -29,7 +29,7 @@
 │                                                                           ││write unknown · output unknown │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED FROM QUEUE · 110x32 · keyboard+mouse
  project : ‖ #1 Pause from Queue

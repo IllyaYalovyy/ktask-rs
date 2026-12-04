@@ -2,147 +2,147 @@
  project : ✗ #1 Archive worker evidence
  1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
 ╭ Workflow ──│Attempt 3 / 3 · #3 · revision 2 · failed                                    │h]─[o Report]╮
-│Repair · Nex│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │             │
+│Failed · <t>│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │             │
 │✓ Setup <t> │value at line 1 column 0                                                    │ → ○ Commit  │
 │→ – Push    │Supervisor check transcripts · 1 artifact(s)                                │             │
-│command conf│Artifact 1 / 1 · capture.txt · 24 bytes                                     │             │
-│Failed · r R│Chunk 1 / 1                                                                 │             │
-│↶ Repair → R│CAPTURE FROM FIRST TURN                                                     │at line 1 co…│
-│Budget 0 of │                                                                            │             │
-│Single run ·│                                                                            │ent: EOF whi…│
-╰────────────│Attempt inputs: revision 2 · session 1                                      │─────────────╯
-┏ ■ EXECUTION│Revision 2 · Archive worker evidence                                        │━━━━━━━━━━━━━┓
-┃Reason: comm│Approval: ready · human: owner · Category: code (built-in, checks apply)    │lumn 0       ┃
-┃Not resolved│Goal: Create result.txt containing verified                                 │r retry would┃
-┃fail the sam│Acceptance: 1: result.txt contains verified                                 │             ┃
-┃Next: Fix th│execution: codex/execution / none                                           │             ┃
-┗━━━━━━━━━━━━│review: codex/review / none                                                 │━━━━━━━━━━━━━┛
-╭ Activity · │validation: codex/validation / none                                         │nter Details]╮
-│• command co│remediation: codex/remediation / none                                       │rified       │
-│  while pars│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │             │
-│• Workflow ·│Active <t> · waiting <t>                                                    │             │
-│  Why: comma│Find transcript                                                             │             │
-│• Workflow ·│▏                                                                           │             │
-│  Why: comma│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
-│• Current ta│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+│Why: command│Artifact 1 / 1 · capture.txt · 24 bytes                                     │n 0 · The    │
+│provider or │Chunk 1 / 1                                                                 │             │
+╰────────────│CAPTURE FROM FIRST TURN                                                     │─────────────╯
+╭ Activity ──│                                                                            │nter Details]╮
+│• Current ta│                                                                            │rified       │
+│• command co│Attempt inputs: revision 2 · session 1                                      │             │
+│  while pars│Revision 2 · Archive worker evidence                                        │             │
+│• Entered Re│Approval: ready · human: owner · Category: code (built-in, checks apply)    │             │
+│• Entered Re│Goal: Create result.txt containing verified                                 │             │
+│• Current ta│Acceptance: 1: result.txt contains verified                                 │             │
+│• command co│execution: codex/execution / none                                           │             │
+│  while pars│review: codex/review / none                                                 │             │
+│• Entered Im│validation: codex/validation / none                                         │             │
+│• Current ta│remediation: codex/remediation / none                                       │             │
+│• revision 2│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │             │
+│• Task creat│Active <t> · waiting <t>                                                    │             │
+│            │Find transcript                                                             │             │
+│            │▏                                                                           │             │
+│            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │─────────────╯
-#1 [r Retry] │[Find] [Up] [Down] [Close] [Copy]                                           │dit] [F8 More]
-Runs happen i╰────────────────────────────────────────────────────────────────────────────╯
+[r Retry] [s │[Find] [Up] [Down] [Close] [Copy]                                           │on] [F8 More]
+             ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Nex╭ Task details / attempts ───────────────────────────────────────────────────╮             │
+│Failed · <t>╭ Task details / attempts ───────────────────────────────────────────────────╮             │
 │✓ Setup <t> │#1 Archive worker evidence                                                  │ → ○ Commit  │
 │→ – Push    │Attempt 3 / 3 · #3 · revision 2 · failed                                    │             │
-│command conf│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │             │
-│Failed · r R│value at line 1 column 0                                                    │             │
-│↶ Repair → R│                                                                            │at line 1 co…│
-│Budget 0 of │Recorded steps (select Failures for findings)                               │             │
-│Single run ·│Step 1 · remediation · succeeded · codex/remediation                        │ent: EOF whi…│
-╰────────────│Step 2 · execution · failed · codex/execution                               │─────────────╯
-┏ ■ EXECUTION│Step 3 · execution · failed · codex/execution                               │━━━━━━━━━━━━━┓
-┃Reason: comm│Step 4 · execution · failed · codex/execution                               │lumn 0       ┃
-┃Not resolved│Step 5 · remediation · succeeded · codex/remediation                        │r retry would┃
-┃fail the sam│                                                                            │             ┃
-┃Next: Fix th│Artifacts (open text in Transcripts)                                        │             ┃
-┗━━━━━━━━━━━━│#3 capture.txt · text/plain · 24 bytes                                      │━━━━━━━━━━━━━┛
-╭ Activity · │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │nter Details]╮
-│• command co│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │rified       │
-│  while pars│                                                                            │             │
-│• Workflow ·│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
-│  Why: comma│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-│• Workflow ·│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
-│  Why: comma│                                                                            │             │
-│• Current ta╰────────────────────────────────────────────────────────────────────────────╯             │
+│Why: command│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │n 0 · The    │
+│provider or │value at line 1 column 0                                                    │             │
+╰────────────│                                                                            │─────────────╯
+╭ Activity ──│Recorded steps (select Failures for findings)                               │nter Details]╮
+│• Current ta│Step 1 · remediation · succeeded · codex/remediation                        │rified       │
+│• command co│Step 2 · execution · failed · codex/execution                               │             │
+│  while pars│Step 3 · execution · failed · codex/execution                               │             │
+│• Entered Re│Step 4 · execution · failed · codex/execution                               │             │
+│• Entered Re│Step 5 · remediation · succeeded · codex/remediation                        │             │
+│• Current ta│                                                                            │             │
+│• command co│Artifacts (open text in Transcripts)                                        │             │
+│  while pars│#3 capture.txt · text/plain · 24 bytes                                      │             │
+│• Entered Im│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │             │
+│• Current ta│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │             │
+│• revision 2│                                                                            │             │
+│• Task creat│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
+│            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
+│            │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │             │
+│            │                                                                            │             │
+│            ╰────────────────────────────────────────────────────────────────────────────╯             │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT OPEN · 125x42 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 ╭ Task details / attempts ───────────────────────────────────────────────────╮   9 Config  0 Projects
 ╭ Workflow ────────────│Attempt 3 / 3 · #3 · revision 2 · failed                                    │────[g Path]─[o Report]╮
-│Repair · Next: Owner ·│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       │
+│Failed · <t> · attempt│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       │
 │✓ Setup <t> → – Baseli│value at line 1 column 0                                                    │t → – Push             │
-│command conflict: Inva│Supervisor check transcripts · 1 artifact(s)                                │                       │
-│Failed · r Retry keeps│Artifact 1 / 1 · capture.txt · 24 bytes                                     │                       │
-│↶ Repair → Repair · co│Chunk 1 / 1                                                                 │column 0               │
-│Budget 0 of 1 used    │CAPTURE FROM FIRST TURN                                                     │                       │
-│Single run · stopped ·│                                                                            │hile parsing a value a…│
-╰──────────────────────│                                                                            │───────────────────────╯
-┏ ■ EXECUTION STOPPED ━│Attempt inputs: revision 2 · session 1                                      │━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: command confli│Revision 2 · Archive worker evidence                                        │                       ┃
-┃Not resolved automatic│Approval: ready · human: owner · Category: code (built-in, checks apply)    │uld fail the same way. ┃
-┃Next: Fix the cause ab│Goal: Create result.txt containing verified                                 │                       ┃
-┗━━━━━━━━━━━━━━━━━━━━━━│Acceptance: 1: result.txt contains verified                                 │━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ───────│execution: codex/execution / none                                           │────────[Enter Details]╮
-│• command conflict: In│review: codex/review / none                                                 │rified                 │
-│  parsing a value at l│validation: codex/validation / none                                         │                       │
-│• Workflow · Fix · rep│remediation: codex/remediation / none                                       │                       │
-│  Why: command conflic│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │                       │
-│• Workflow · Remediate│Active <t> · waiting <t>                                                    │                       │
-│  Why: command conflic│Usage: 5 calls · uncached 0 · cache read 0 · cache write 0 · output 0 (+4   │                       │
-│• Current task attempt│call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │                       │
-│• command conflict: In│remediation: codex/remediation / none · 2 calls · uncached 0 · cache read 0 │                       │
-│  parsing a value at l│· cache write 0 · output 0 (+1 call(s) unreported) · 0 new tokens + 1       │                       │
-│• Workflow · Fix · rep│call(s) unreported · provider time <t>                                      │                       │
-│  Why: command conflic│execution: codex/execution / none · 3 calls · uncached unknown · cache read │                       │
-│• Workflow · Remediate│unknown · cache write 0 · output unknown · ? new tokens · provider time <t> │                       │
-│  Why: command conflic│                                                                            │                       │
-│• Current task attempt│#1 v8 · Failed · ai                                                         │                       │
-│• command conflict: In│Archive worker evidence                                                     │                       │
-│  parsing a value at l│Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
-│• Workflow · Implement│completion                                                                  │                       │
-│• Current task attempt│Find transcript                                                             │                       │
-│• #1 revision 2 saved │▏                                                                           │                       │
-│• #1 created: Archive │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
+│Why: command conflict:│Supervisor check transcripts · 1 artifact(s)                                │provider or            │
+│environment failed 3 a│Artifact 1 / 1 · capture.txt · 24 bytes                                     │                       │
+╰──────────────────────│Chunk 1 / 1                                                                 │───────────────────────╯
+╭ Activity ────────────│CAPTURE FROM FIRST TURN                                                     │────────[Enter Details]╮
+│• Current task attempt│                                                                            │rified                 │
+│• command conflict: In│                                                                            │                       │
+│  parsing a value at l│Attempt inputs: revision 2 · session 1                                      │                       │
+│• Entered Repair      │Revision 2 · Archive worker evidence                                        │                       │
+│• Entered Repair      │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                       │
+│• Current task attempt│Goal: Create result.txt containing verified                                 │                       │
+│• command conflict: In│Acceptance: 1: result.txt contains verified                                 │                       │
+│  parsing a value at l│execution: codex/execution / none                                           │                       │
+│• Entered Implement   │review: codex/review / none                                                 │                       │
+│• Current task attempt│validation: codex/validation / none                                         │                       │
+│• revision 2 saved    │remediation: codex/remediation / none                                       │                       │
+│• Task created        │Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │                       │
+│                      │Active <t> · waiting <t>                                                    │                       │
+│                      │Usage: 5 calls · uncached 0 · cache read 0 · cache write 0 · output 0 (+4   │                       │
+│                      │call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │                       │
+│                      │remediation: codex/remediation / none · 2 calls · uncached 0 · cache read 0 │                       │
+│                      │· cache write 0 · output 0 (+1 call(s) unreported) · 0 new tokens + 1       │                       │
+│                      │call(s) unreported · provider time <t>                                      │                       │
+│                      │execution: codex/execution / none · 3 calls · uncached unknown · cache read │                       │
+│                      │unknown · cache write 0 · output unknown · ? new tokens · provider time <t> │                       │
+│                      │                                                                            │                       │
+│                      │#1 v8 · Failed · ai                                                         │                       │
+│                      │Archive worker evidence                                                     │                       │
+│                      │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
+│                      │completion                                                                  │                       │
+│                      │Find transcript                                                             │                       │
+│                      │▏                                                                           │                       │
+│                      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
 │                      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
 ╰──────────────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │───────────────────────╯
-#1 [r Retry] [Enter Det│[Find] [Up] [Down] [Close] [Copy]                                           │ Models] [F8 More]
-Runs happen in a backgr╰────────────────────────────────────────────────────────────────────────────╯
+[r Retry] [s Stop] [D M│[Find] [Up] [Down] [Close] [Copy]                                           │diness] [F8 More]
+                       ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 History                                                                          9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 3                                                                                           │
+│Failed · <t> · attempt 1 of 1                                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair×2 <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push             │
-│command conflict: Invalid agent assessment: EOF while parsing a value at line 1 column 0                                   │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                             │
-│↶ Repair → Repair · command conflict: Invalid agent assessment: EOF while parsing a value at line 1 column 0               │
-│Budget 0 of 1 used                                                                                                         │
-│Single run · stopped ·╭ Task details / attempts ───────────────────────────────────────────────────╮hile parsing a value a…│
-╰──────────────────────│#1 Archive worker evidence                                                  │───────────────────────╯
-┏ ■ EXECUTION STOPPED ━│Attempt 3 / 3 · #3 · revision 2 · failed                                    │━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: command confli│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       ┃
-┃Not resolved automatic│value at line 1 column 0                                                    │uld fail the same way. ┃
-┃Next: Fix the cause ab│                                                                            │                       ┃
-┗━━━━━━━━━━━━━━━━━━━━━━│Recorded steps (select Failures for findings)                               │━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ───────│Step 1 · remediation · succeeded · codex/remediation                        │────────[Enter Details]╮
-│• command conflict: In│Step 2 · execution · failed · codex/execution                               │rified                 │
-│  parsing a value at l│Step 3 · execution · failed · codex/execution                               │                       │
-│• Workflow · Fix · rep│Step 4 · execution · failed · codex/execution                               │                       │
-│  Why: command conflic│Step 5 · remediation · succeeded · codex/remediation                        │                       │
-│• Workflow · Remediate│                                                                            │                       │
-│  Why: command conflic│Artifacts (open text in Transcripts)                                        │                       │
-│• Current task attempt│#3 capture.txt · text/plain · 24 bytes                                      │                       │
-│• command conflict: In│  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                       │
-│  parsing a value at l│tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                       │
-│• Workflow · Fix · rep│                                                                            │                       │
-│  Why: command conflic│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
-│• Workflow · Remediate│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
-│  Why: command conflic│[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                       │
+│Why: command conflict: Invalid agent assessment: EOF while parsing a value at line 1 column 0 · The provider or            │
+│environment failed 3 attempts in a row; another retry would fail the same way.                                             │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────[Enter Details]╮
+│• Current task attempt╭ Task details / attempts ───────────────────────────────────────────────────╮rified                 │
+│• command conflict: In│#1 Archive worker evidence                                                  │                       │
+│  parsing a value at l│Attempt 3 / 3 · #3 · revision 2 · failed                                    │                       │
+│• Entered Repair      │Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       │
+│• Entered Repair      │value at line 1 column 0                                                    │                       │
 │• Current task attempt│                                                                            │                       │
-│• command conflict: In╰────────────────────────────────────────────────────────────────────────────╯                       │
-│  parsing a value at line 1 column 0                         ││                                                            │
-│• Workflow · Implement · repair round 0/10                   ││                                                            │
-│• Current task attempt recorded                              ││                                                            │
-│• #1 revision 2 saved                                        ││                                                            │
-│• #1 created: Archive worker evidence                        ││                                                            │
+│• command conflict: In│Recorded steps (select Failures for findings)                               │                       │
+│  parsing a value at l│Step 1 · remediation · succeeded · codex/remediation                        │                       │
+│• Entered Implement   │Step 2 · execution · failed · codex/execution                               │                       │
+│• Current task attempt│Step 3 · execution · failed · codex/execution                               │                       │
+│• revision 2 saved    │Step 4 · execution · failed · codex/execution                               │                       │
+│• Task created        │Step 5 · remediation · succeeded · codex/remediation                        │                       │
+│                      │                                                                            │                       │
+│                      │Artifacts (open text in Transcripts)                                        │                       │
+│                      │#3 capture.txt · text/plain · 24 bytes                                      │                       │
+│                      │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                       │
+│                      │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                       │
+│                      │                                                                            │                       │
+│                      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
+│                      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
+│                      │[Prev attempt] [Next attempt] [Up] [Down] [Close] [Copy]                    │                       │
+│                      │                                                                            │                       │
+│                      ╰────────────────────────────────────────────────────────────────────────────╯                       │
+│                                                             ││                                                            │
+│                                                             ││                                                            │
+│                                                             ││                                                            │
+│                                                             ││                                                            │
+│                                                             ││                                                            │
 │                                                             ││                                                            │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

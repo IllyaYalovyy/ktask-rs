@@ -139,8 +139,6 @@ pub struct Attempt {
     pub resume_at_ms: Option<i64>,
     pub logs: Vec<String>,
     pub outcome: String,
-    /// Supervisor-owned status, kept outside rendered worker claims.
-    pub supervisor_status: String,
     /// Rendered claim, check and verdict sections. Empty while unknown.
     pub report: String,
     /// Question the worker is waiting on, while open.
@@ -149,8 +147,6 @@ pub struct Attempt {
     pub resource: Option<crate::application::resource_limits::ResourcePause>,
     /// Set when some of the attempt's evidence was not archived.
     pub truncated: Option<crate::application::collection::Truncated>,
-    /// Supervisor steps in order: (role label, state).
-    pub steps: Vec<(String, String)>,
     pub(crate) workflow: Option<crate::application::workflow::Workflow>,
     pub step: usize,
     pub cost_cents: usize,
@@ -174,12 +170,10 @@ impl Attempt {
             resume_at: None,
             resume_at_ms: None,
             outcome: "Running".into(),
-            supervisor_status: String::new(),
             report: String::new(),
             question: None,
             resource: None,
             truncated: None,
-            steps: Vec::new(),
             workflow: None,
             step: 0,
             cost_cents: 0,
@@ -195,13 +189,14 @@ pub struct Task {
     // SQLite mode: the stored state, never written back as a task payload. Demo mode: a
     // stopped failure is Pending while its failed attempt stays as recorded.
     pub stored_status: Option<Status>,
-    pub stored_budget: Option<usize>,
     pub stop_after_completion: bool,
     pub id: usize,
     pub origin: Option<(usize, usize)>,
     pub follow_ups: Vec<(usize, String)>,
     pub revisions: Vec<Revision>,
     pub attempts: Vec<Attempt>,
+    /// The latest attempt's position in this run's coding budget.
+    pub(crate) attempt_number: usize,
     pub resolution: Option<Status>,
     pub resolution_reason: String,
     pub answer: String,
@@ -217,7 +212,6 @@ impl Task {
     pub fn pending(id: usize, title: &str) -> Self {
         Self {
             stored_status: None,
-            stored_budget: None,
             stop_after_completion: false,
             id,
             origin: None,
@@ -234,6 +228,7 @@ impl Task {
                 repaired: false,
             }],
             attempts: Vec::new(),
+            attempt_number: 1,
             resolution: None,
             resolution_reason: String::new(),
             answer: String::new(),
@@ -288,15 +283,6 @@ impl Task {
                 .last()
                 .is_some_and(|a| a.resume_at.is_some() || a.resume_at_ms.is_some())
     }
-    pub fn used(&self) -> usize {
-        if let Some(used) = self.stored_budget {
-            return used;
-        }
-        self.attempts
-            .iter()
-            .filter(|a| matches!(a.state, Status::Failed | Status::Done))
-            .count()
-    }
     pub fn revise(&mut self, mut revision: Revision) {
         revision.number = self.revisions.last().map_or(1, |r| r.number + 1);
         self.revisions.push(revision);
@@ -309,15 +295,6 @@ impl Task {
         self.attempts.iter().fold(0_u64, |total, attempt| {
             total.saturating_add(attempt.elapsed_ms.saturating_add(attempt.waiting_ms))
         })
-    }
-}
-
-/// "Budget 1 of 3 used", or "Budget 1 used · no limit" when the attempt limit is off (0).
-pub fn budget(used: usize, limit: usize) -> String {
-    if limit == 0 {
-        format!("Budget {used} used · no limit")
-    } else {
-        format!("Budget {used} of {limit} used")
     }
 }
 
@@ -404,52 +381,9 @@ pub fn attempt_time(attempt: &Attempt) -> String {
     }
 }
 
-/// What the supervisor is doing on a running task, in the owner's words.
-pub fn active_phase(task: &Task) -> String {
-    if let Some(line) = task
-        .attempts
-        .last()
-        .and_then(|a| a.supervisor_status.lines().next())
-        && (line.starts_with("Workflow ·") || line.starts_with("Git delivery ·"))
-    {
-        return line.to_owned();
-    }
-    if let Some(message) = task.attempts.last().and_then(|attempt| attempt.logs.last())
-        && message.starts_with("Provider connection failed")
-    {
-        return "Provider connection retry · work and session retained".into();
-    }
-    match running_step(task) {
-        Some("Execution") => "AI implementing the task".into(),
-        Some("Remediation") => "AI planning or applying fixes".into(),
-        Some("Review") => "Independent review of the changes".into(),
-        Some("Validation") => "Independent validation of the evidence".into(),
-        Some(label) => format!("Checking: {label}"),
-        None => "Supervisor preparing the next step".into(),
-    }
-}
-
-/// The label of the latest attempt's running step.
-pub fn running_step(task: &Task) -> Option<&str> {
-    task.attempts
-        .last()
-        .and_then(|a| a.steps.iter().rev().find(|(_, state)| state == "running"))
-        .map(|(label, _)| label.as_str())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn attempt(steps: &[(&str, &str)], status: &str) -> Attempt {
-        let mut attempt = Attempt::start(Task::pending(1, "t").revisions[0].clone(), 1);
-        attempt.steps = steps
-            .iter()
-            .map(|(label, state)| ((*label).into(), (*state).into()))
-            .collect();
-        attempt.supervisor_status = status.into();
-        attempt
-    }
 
     #[test]
     fn role_and_model_lines_share_one_format() {
@@ -491,17 +425,12 @@ mod tests {
             duration(u64::MAX),
             crate::application::limits::elapsed(i64::MAX)
         );
-        let mut run = attempt(&[], "");
+        let task = Task::pending(1, "t");
+        let mut run = Attempt::start(task.definition().clone(), 1);
         run.elapsed_ms = 2_352_000;
         assert_eq!(attempt_time(&run), "Active 39m 12s");
         run.waiting_ms = 61_000;
         assert_eq!(attempt_time(&run), "Active 39m 12s · waited 1m 01s");
-    }
-
-    #[test]
-    fn budget_names_the_limit_only_when_there_is_one() {
-        assert_eq!(budget(1, 3), "Budget 1 of 3 used");
-        assert_eq!(budget(2, 0), "Budget 2 used · no limit");
     }
 
     #[test]
@@ -510,22 +439,5 @@ mod tests {
         let at = crate::clock::local_ms(2026, 10, 26, 23, 32).unwrap();
         assert_eq!(finished_label(Some(at), now), "Oct 26 23:32");
         assert_eq!(finished_label(None, now), "-");
-    }
-
-    #[test]
-    fn active_phase_follows_the_running_step() {
-        let mut task = Task::pending(1, "t");
-        task.attempts.push(attempt(
-            &[("Execution", "succeeded"), ("Review", "running")],
-            "",
-        ));
-        assert_eq!(active_phase(&task), "Independent review of the changes");
-        task.attempts.push(attempt(
-            &[("Execution", "succeeded")],
-            "Workflow · Remediate · round 2",
-        ));
-        assert_eq!(active_phase(&task), "Workflow · Remediate · round 2");
-        task.attempts.push(attempt(&[("Checks", "running")], ""));
-        assert_eq!(active_phase(&task), "Checking: Checks");
     }
 }

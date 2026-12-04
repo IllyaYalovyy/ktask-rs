@@ -1,9 +1,9 @@
-@@ Set up this project first · 110x44 · keyboard+mouse
+@@ Project setup is required · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -41,7 +41,7 @@
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue · 0 shown · 110x44 · keyboard+mouse
  project : No current task
@@ -86,14 +86,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 [a Add] [u Readiness] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [l Events] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Set up this project first #2 · 110x44 · keyboard+mouse
+@@ Project setup is required #2 · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -131,14 +131,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCK · Project check · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -176,14 +176,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ No checks configured · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -221,14 +221,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Command suggested from Makefile · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -266,14 +266,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 110x44 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -318,7 +318,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -363,7 +363,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
 ╭ Ready ────────│Effective models for tasks defined now, and where each comes from (user     │───────────────╮
 │No current task│defaults, then the selected profile, then these overrides):                 │               │
-│Set up this pro│planning: unconfigured [unset]                                              │               │
+│Project setup i│planning: unconfigured [unset]                                              │               │
 │               │execution: unconfigured [unset]                                             │               │
 │               │review: unconfigured [unset]                                                │               │
 │               │validation: unconfigured [unset]                                            │               │
@@ -408,7 +408,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
 ╭ Ready ────────│Effective models for tasks defined now, and where each comes from (user     │───────────────╮
 │No current task│defaults, then the selected profile, then these overrides):                 │               │
-│Set up this pro│planning: unconfigured [unset]                                              │               │
+│Project setup i│planning: unconfigured [unset]                                              │               │
 │               │execution: unconfigured [unset]                                             │               │
 │               │review: unconfigured [unset]                                                │               │
 │               │validation: unconfigured [unset]                                            │               │
@@ -453,7 +453,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

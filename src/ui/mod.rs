@@ -66,13 +66,14 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         );
         return;
     }
-    let [header, tabs, toolbar, body, actions, footer] = Layout::vertical([
+    let [header, tabs, toolbar, body, actions, notice, footer] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
         Constraint::Length(if app.view == View::Current { 0 } else { 2 }),
         Constraint::Min(0),
         Constraint::Length(1),
-        Constraint::Length(2),
+        Constraint::Length(1),
+        Constraint::Length(1),
     ])
     .areas(area);
     if app.action_bar.width != actions.width {
@@ -97,21 +98,26 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         View::Projects => projects::draw(frame, app, toolbar, body),
     }
     actions::draw_bar(frame, app, actions);
+    frame.render_widget(
+        Paragraph::new(shortened(&app.notice, notice.width as usize)),
+        notice,
+    );
     let version = app.instance.version();
     frame.render_widget(
-        Paragraph::new(vec![
-            Line::raw(shortened(&app.notice, footer.width as usize)),
-            Line::styled(
-                format!(
-                    "{:<width$}{version}",
-                    "F2 select · F6 copy · F7 mouse",
-                    width = (footer.width as usize).saturating_sub(version.len())
-                ),
-                Style::new().fg(MUTED),
+        Paragraph::new(Line::styled(
+            format!(
+                "{:<width$}{version}",
+                "F2 select · F6 copy · F7 mouse",
+                width = (footer.width as usize).saturating_sub(version.len())
             ),
-        ]),
+            Style::new().fg(MUTED),
+        )),
         footer,
     );
+    if app.view == View::Current && app.selection.text().is_some() {
+        let copy = Rect::new(footer.x + 12, footer.y, 7, 1);
+        app.hits.push((copy, Action::Copy));
+    }
     if app.action_menu.is_some() {
         app.selection.finish_frame(frame.buffer_mut());
         actions::draw_menu(frame, app);

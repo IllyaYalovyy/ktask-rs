@@ -2,30 +2,30 @@
  project : ‖ #1 Verify a local text file without Android
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner · Attempt 1                                                                   │
+│Paused · <t> · attempt 1 of 3                                                                     │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                           │
-│Budget 0 of 3 used                                                                                │
+│Why: Unverified worker dependency request.                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Unverified worker dependency request. Resume  ││Goal: Create result.txt containing verified     │
 │  to verify it against the task                 ││Proof: result.txt contains verified             │
-│• Unverified worker dependency request. Resume  ││                                                │
-│  to verify it against the task                 ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• All prerequisites verified; Run resumes the   ││                                                │
 │  task                                          ││                                                │
 │• executable /bin/sh required for baseline: The ││                                                │
 │  owner explicitly requires a shell for this…   ││                                                │
-│• #1 created: Verify a local text file without  ││                                                │
-│  Android                                       ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency completed · 100x28 · keyboard+mouse
  project : No current task
@@ -54,27 +54,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency paused · 140x45 · keyboard+mouse
  project : ‖ #1 Verify a local text file without Android
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner · Attempt 1                                                                                                           │
+│Paused · <t> · attempt 1 of 3                                                                                                             │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                             │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                                   │
-│Budget 0 of 3 used                                                                                                                        │
+│Why: Unverified worker dependency request.                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Unverified worker dependency request. Resume to verify it against ││Goal: Create result.txt containing verified                         │
 │  the task                                                          ││Proof: result.txt contains verified                                 │
-│• Unverified worker dependency request. Resume to verify it against ││                                                                    │
-│  the task                                                          ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• All prerequisites verified; Run resumes the task                  ││                                                                    │
 │• executable /bin/sh required for baseline: The owner explicitly    ││                                                                    │
 │  requires a shell for this task                                    ││                                                                    │
-│• #1 created: Verify a local text file without Android              ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -99,8 +99,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ legacy dependency completed · 140x45 · keyboard+mouse
  project : No current task
@@ -146,5 +146,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

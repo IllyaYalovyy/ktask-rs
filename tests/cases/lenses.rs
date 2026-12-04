@@ -573,17 +573,15 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            t.screen("current repair visible", |s| {
-                s.contains("Repair · Next: Worker")
-            })?;
+            t.screen("current repair visible", |s| s.contains("▶ Repair"))?;
             press(&mut t, mouse, "2 Queue", "2")?;
             t.screen("queue visible", |s| shows_view(s, "Queue"))?;
             press(&mut t, mouse, "1 Current", "1")?;
             let screen = t.screen("review failed despite the last lens passing", |s| {
-                s.contains("Repair · Next: Worker") && s.contains("✗ Review ")
+                s.contains("▶ Repair") && s.contains("✗ Review ")
             })?;
             crate::support::record("MIXED LENS VERDICTS", mouse, &screen);
-            t.send("q")?;
+            t.send("q\r")?;
             t.finish()?;
         }
     }
@@ -790,10 +788,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             "LENS REVIEW ACTIVE",
             mouse,
             &t.screen("review phase", |s| {
-                s.contains("Workflow · Review")
-                    && s.contains("Review · Next:")
-                    && s.contains("▶ Review ")
-                    && !s.contains("Review×")
+                s.contains("│Running ·") && s.contains("▶ Review ") && !s.contains("Review×")
             })?,
         );
         if mouse {
@@ -831,6 +826,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         assert!(log.iter().all(|l| l.ends_with("resumed=")), "{log:?}");
 
         // Task details list each lens verdict and its findings.
+        t.screen("completed lens task", |s| s.contains("Queue complete."))?;
         t.send("q")?;
         t.finish()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;

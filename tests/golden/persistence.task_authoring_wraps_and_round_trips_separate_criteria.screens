@@ -19,7 +19,7 @@
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PASTED CRITERIA · 70x22 · keyboard+mouse
  project : No current task
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
  project : No current task
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 70x22 · keyboard+mouse
  project : ○ #1 Readable report
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 70x22 · keyboard+mouse
  project : ○ #1 Readable report
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel] [Up] [Down]                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 70x22 · keyboard+mouse
  project : ○ #1 Readable report
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
  project : ○ #1 Readable report
@@ -210,7 +210,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                                      │
-│Set up this project ╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
+│Project setup is req╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
 │                    │Needs review saves a draft.                                                 │                    │
 │                    │Title                                                                       │                    │
 │                    │Readable report                                                             │                    │
@@ -234,14 +234,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PASTED CRITERIA · 120x30 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                                      │
-│Set up this project ╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
+│Project setup is req╭ Add task ──────────────────────────────────────────────────────────────────╮                    │
 │                    │Needs review saves a draft.                                                 │                    │
 │                    │Title                                                                       │                    │
 │                    │Readable report                                                             │                    │
@@ -265,14 +265,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Ready ─────────────│Default execution: codex/author / high                                      │────────────────────╮
 │No current task.    │Blank model uses the project default. Entered effort overrides any default. │                    │
-│Set up this project │With a custom model, blank effort means none.                               │                    │
+│Project setup is req│With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
 │                    │Default review lenses: none (ordinary single review)                        │                    │
 │                    │Execution provider/model                                                    │                    │
@@ -296,21 +296,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Back] [Copy] [Apply]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 [u Readiness] [a Add]╰────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 120x30 · keyboard+mouse
  project : ○ #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
-│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
-│Run blocked (7) · u │Title                                                                       │                    │
-│Budget 0 of 3 used  │Readable report▏                                                            │                    │
-╰────────────────────│Goal ↓                                                                      │────────────────────╯
-╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
-│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
-│                    │Preserve the original labels.                                               │ headings are prese…│
+│Why: Missing project│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+╰────────────────────│Title                                                                       │────────────────────╯
+╭ Activity ──────────│Readable report▏                                                            │─────[Enter Details]╮
+│• Task created      │Goal ↓                                                                      │he input spans more…│
+│                    │!Keep the report readable when the input spans more than one terminal row   │ headings are prese…│
+│                    │and all headings have long names.                                           │                    │
+│                    │Preserve the original labels.                                               │                    │
 │                    │Acceptance criteria (one per line) · 2                                      │                    │
 │                    │Export matches the fixture                                                  │                    │
 │                    │All headings are present                                                    │                    │
@@ -326,22 +326,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 120x30 · keyboard+mouse
  project : ○ #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
-│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
-│Run blocked (7) · u │Title                                                                       │                    │
-│Budget 0 of 3 used  │Readable report                                                             │                    │
-╰────────────────────│Goal ↑ ↓                                                                    │────────────────────╯
-╭ Activity · #1 ─────│and all headings have long names.                                           │─────[Enter Details]╮
-│• #1 created: Readab│Preserve the original labels.                                               │he input spans more…│
-│                    │▏Goal middle one                                                            │ headings are prese…│
+│Why: Missing project│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+╰────────────────────│Title                                                                       │────────────────────╯
+╭ Activity ──────────│Readable report                                                             │─────[Enter Details]╮
+│• Task created      │Goal ↑ ↓                                                                    │he input spans more…│
+│                    │and all headings have long names.                                           │ headings are prese…│
+│                    │Preserve the original labels.                                               │                    │
+│                    │▏Goal middle one                                                            │                    │
 │                    │Acceptance criteria (one per line) · 2                                      │                    │
 │                    │Export matches the fixture                                                  │                    │
 │                    │All headings are present                                                    │                    │
@@ -357,22 +357,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 120x30 · keyboard+mouse
  project : ○ #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
-│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
-│Run blocked (7) · u │Title                                                                       │                    │
-│Budget 0 of 3 used  │Readable report                                                             │                    │
-╰────────────────────│Goal ↓                                                                      │────────────────────╯
-╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
-│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
-│                    │Preserve the original labels.                                               │ headings are prese…│
+│Why: Missing project│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+╰────────────────────│Title                                                                       │────────────────────╯
+╭ Activity ──────────│Readable report                                                             │─────[Enter Details]╮
+│• Task created      │Goal ↓                                                                      │he input spans more…│
+│                    │!Keep the report readable when the input spans more than one terminal row   │ headings are prese…│
+│                    │and all headings have long names.                                           │                    │
+│                    │Preserve the original labels.                                               │                    │
 │                    │Acceptance criteria (one per line) · 3 ↑                                    │                    │
 │                    │Verify: All headings are present                                            │                    │
 │                    │Keep the report readable when the input spans more than one terminal row    │                    │
@@ -388,22 +388,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 120x30 · keyboard+mouse
  project : ○ #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline╭ Edit task ─────────────────────────────────────────────────────────────────╮                    │
-│Run blocked · Missin│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
-│Run blocked (7) · u │Title                                                                       │                    │
-│Budget 0 of 3 used  │Readable report                                                             │                    │
-╰────────────────────│Goal ↓                                                                      │────────────────────╯
-╭ Activity · #1 ─────│!Keep the report readable when the input spans more than one terminal row   │─────[Enter Details]╮
-│• #1 created: Readab│and all headings have long names.                                           │he input spans more…│
-│                    │Preserve the original labels.                                               │ headings are prese…│
+│Why: Missing project│Needs review saves a draft. Previous ready revisions stay usable.           │                    │
+╰────────────────────│Title                                                                       │────────────────────╯
+╭ Activity ──────────│Readable report                                                             │─────[Enter Details]╮
+│• Task created      │Goal ↓                                                                      │he input spans more…│
+│                    │!Keep the report readable when the input spans more than one terminal row   │ headings are prese…│
+│                    │and all headings have long names.                                           │                    │
+│                    │Preserve the original labels.                                               │                    │
 │                    │Acceptance criteria (one per line) · 3 ↑                                    │                    │
 │                    │Verify: All headings are present                                            │                    │
 │                    │Keep the report readable when the input spans more than one terminal row    │                    │
@@ -419,22 +419,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
  project : ○ #1 Readable report
  1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Default execution: codex/revised-default / medium                           │────────────────────╮
-│Setup · Next: Owner │Blank model uses the project default. Entered effort overrides any default. │                    │
+│Run blocked         │Blank model uses the project default. Entered effort overrides any default. │                    │
 │‖ Setup → ○ Baseline│With a custom model, blank effort means none.                               │                    │
-│Run blocked · Missin│Default category: AI → code, Docs → documents, Human → none                 │                    │
-│Run blocked (7) · u │Default review lenses: none (ordinary single review)                        │                    │
-│Budget 0 of 3 used  │Execution provider/model                                                    │                    │
-╰────────────────────│codex/author▏                                                               │────────────────────╯
-╭ Activity · #1 ─────│Execution effort (optional)                                                 │─────[Enter Details]╮
-│• #1 created: Readab│high                                                                        │he input spans more…│
-│                    │Work category                                                               │ headings are prese…│
+│Why: Missing project│Default category: AI → code, Docs → documents, Human → none                 │                    │
+╰────────────────────│Default review lenses: none (ordinary single review)                        │────────────────────╯
+╭ Activity ──────────│Execution provider/model                                                    │─────[Enter Details]╮
+│• Task created      │codex/author▏                                                               │he input spans more…│
+│                    │Execution effort (optional)                                                 │ headings are prese…│
+│                    │high                                                                        │                    │
+│                    │Work category                                                               │                    │
 │                    │< Default >   click / Space to change                                       │                    │
 │                    │Review lens 1                                                               │                    │
 │                    │< None (ordinary review) >   click / Space to change                        │                    │
@@ -450,6 +450,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Tab: field · Space: choice · Ctrl-A: clear                                  │                    │
 │                    │[Back] [Copy] [Apply]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [u Readiness] [r R╰────────────────────────────────────────────────────────────────────────────╯odels] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run]╰────────────────────────────────────────────────────────────────────────────╯Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

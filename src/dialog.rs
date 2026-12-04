@@ -66,6 +66,7 @@ impl QueueMove {
 #[derive(Clone)]
 pub enum DialogKind {
     About,
+    Quit,
     Discussion {
         task: i64,
         topic: Option<i64>,

@@ -2,13 +2,11 @@
  project : ▶ #1 Visible check counts
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Review · Next: Reviewer · Attempt 1                                                                                   │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
-│Workflow · Review · repair round 0/10 · p Pause · s Stop                                                              │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · running · Run requested                                                                                  │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -30,21 +28,21 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED COUNT REPORT · 120x35 · keyboard
  project : ‖ #1 Visible check counts
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · Paused; worker stopped, Resume continues the same attempt                                       │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Report ───────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Outcome: paused                                                                                                       │
 │                                                                                                                      │
 │Worker claim (unverified):                                                                                            │
@@ -66,21 +64,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED COUNT REPORT MOUSE · 120x35 · mouse
  project : ‖ #1 Visible check counts
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · Paused; worker stopped, Resume continues the same attempt                                       │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Report ───────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Outcome: paused                                                                                                       │
 │                                                                                                                      │
 │Worker claim (unverified):                                                                                            │
@@ -102,7 +100,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

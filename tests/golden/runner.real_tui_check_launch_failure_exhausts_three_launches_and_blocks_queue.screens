@@ -2,13 +2,11 @@
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│storage: Permission denied (os error 13)                                                                              │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -29,21 +27,21 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PERSISTENT retry=2 · 120x34 · keyboard+mouse
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│storage: Permission denied (os error 13)                                                                              │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -64,77 +62,79 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH EXHAUSTED · 120x34 · keyboard+mouse
  project : ✗ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 3                                                                                      │
+│Failed · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
-│storage: Permission denied (os error 13)                                                                              │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│↶ Prior attempt → Repair · storage: Permission denied (os error 13)                                                   │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (environment): storage: Permission denied (os error 13) The provider or environ…│
+│Why: storage: Permission denied (os error 13) · The provider or environment failed 3 attempts in a row; another retry │
+│would fail the same way.                                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: storage: Permission denied (os error 13)                                                                      ┃
-┃Not resolved automatically: The provider or environment failed 3 attempts in a row; another retry would fail the same ┃
-┃way.                                                                                                                  ┃
-┃Next: Fix the cause above, then r Retry                                                                               ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
 │  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
-│• storage: Permission denied (os error 13)                ││                                                          │
-│  Supervisor diagnosis unavailable (environment):…        ││                                                          │
-│• Workflow · Remediate · repair round 0/10                ││                                                          │
-│  Why: storage: Permission denied (os error 13)           ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• storage: Permission denied (os error 13)                ││                                                          │
-│• Workflow · Remediate · repair round 0/10                ││                                                          │
-│  Why: storage: Permission denied (os error 13)           ││                                                          │
+│• Entered Repair                                          ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• storage: Permission denied (os error 13)                ││                                                          │
+│  Full log:…                                              ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Implement                                       ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• revision 2 saved                                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH FAILURE RETAINED · 120x34 · keyboard+mouse
  project : ✗ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 3                                                                                      │
+│Failed · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
-│storage: Permission denied (os error 13)                                                                              │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│↶ Prior attempt → Repair · storage: Permission denied (os error 13)                                                   │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (environment): storage: Permission denied (os error 13) The provider or environ…│
+│Why: storage: Permission denied (os error 13) · The provider or environment failed 3 attempts in a row; another retry │
+│would fail the same way.                                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: storage: Permission denied (os error 13)                                                                      ┃
-┃Not resolved automatically: The provider or environment failed 3 attempts in a row; another retry would fail the same ┃
-┃way.                                                                                                                  ┃
-┃Next: Fix the cause above, then r Retry                                                                               ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
 │  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
-│• storage: Permission denied (os error 13)                ││                                                          │
-│  Supervisor diagnosis unavailable (environment):…        ││                                                          │
-│• Workflow · Remediate · repair round 0/10                ││                                                          │
-│  Why: storage: Permission denied (os error 13)           ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• storage: Permission denied (os error 13)                ││                                                          │
-│• Workflow · Remediate · repair round 0/10                ││                                                          │
-│  Why: storage: Permission denied (os error 13)           ││                                                          │
+│• Entered Repair                                          ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• storage: Permission denied (os error 13)                ││                                                          │
+│  Full log:…                                              ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Implement                                       ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• revision 2 saved                                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

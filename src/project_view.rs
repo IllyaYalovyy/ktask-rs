@@ -24,8 +24,8 @@ pub(crate) struct ProjectData {
     pub launch_storage_pause: Option<domain::retention::LaunchStoragePause>,
     pub queue: Vec<domain::Task>,
     pub history: Vec<domain::Task>,
-    /// Newest first: (task id, message).
-    pub events: Vec<(Option<i64>, String)>,
+    /// Newest first.
+    pub events: Vec<domain::Event>,
     pub supervisor_alive: bool,
     pub observer_alive: bool,
     pub runner_registered: bool,
@@ -113,18 +113,21 @@ pub(crate) fn show(
     screen.supervisor_alive = Some(data.supervisor_alive);
     screen.queue = queue;
     screen.history = history;
-    let current = screen.current().map(|t| t.id as i64);
-    screen.task_events = data
-        .events
-        .iter()
-        .filter(|(task, _)| current.is_some() && (*task == current || task.is_none()))
-        .map(|(_, message)| message.clone())
-        .collect();
-    screen.events = data
-        .events
-        .into_iter()
-        .map(|(_, message)| message)
-        .collect();
+    screen.task_events = screen
+        .current()
+        .map_or_else(Vec::new, |task| activity(task, &data.events));
+    if let Some(task) = screen
+        .execution_session
+        .as_ref()
+        .filter(|session| session.state == "stopped")
+        .and_then(|session| session.stopped_after_task)
+        && screen.current().is_some()
+    {
+        screen
+            .task_events
+            .insert(0, format!("Stopped after task #{task} completed"));
+    }
+    screen.events = data.events.into_iter().map(|event| event.message).collect();
     if screen.current().map(|t| t.id) != previous {
         screen.follow = true;
         screen.output = crate::app::Output::Hidden;
@@ -132,6 +135,81 @@ pub(crate) fn show(
     }
     screen.reconcile();
     Ok(stored)
+}
+
+fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<String> {
+    let attempt = task.attempts.last();
+    let id = attempt.and_then(|a| a.id);
+    let path = attempt.and_then(|a| a.workflow.as_ref());
+    let current = path
+        .and_then(|path| path.current)
+        .map(|current| current.stage);
+    let task_prefix = format!("#{} ", task.id);
+    let mut truncated = attempt.and_then(|a| a.truncated.as_ref());
+    events
+        .iter()
+        .filter(|event| {
+            event
+                .task_id
+                .is_none_or(|task_id| task_id == task.id as i64)
+                || event.kind == "task.created"
+                    && task
+                        .follow_ups
+                        .iter()
+                        .any(|(id, _)| Some(*id as i64) == event.task_id)
+        })
+        .filter_map(|event| {
+            let live = event.attempt_id.is_some() && event.attempt_id == id;
+            match event.kind.as_str() {
+                "workflow.progress" => {
+                    let (label, _) = event
+                        .message
+                        .strip_prefix("Workflow · ")?
+                        .split_once(" · repair round ")?;
+                    let stage = domain::workflow::event_stage(label)?;
+                    (Some(stage) != current || !live).then(|| format!("Entered {}", stage.label()))
+                }
+                "launch" if event.level == "info" => None,
+                "task.created" => event.task_id.map(|id| {
+                    if id == task.id as i64 {
+                        "Task created".into()
+                    } else {
+                        format!("Follow-up #{id} filed")
+                    }
+                }),
+                "attempt.waiting"
+                    if live
+                        && attempt.and_then(|a| a.question.as_deref())
+                            == Some(event.message.as_str()) =>
+                {
+                    None
+                }
+                "attempt.waiting" if live && task.waiting_for_limit() => None,
+                kind if kind.starts_with("dependency.")
+                    && task.status() == model::Status::NeedsDependency =>
+                {
+                    None
+                }
+                "attempt.failed" if live && task.status() == model::Status::Failed => None,
+                "attempt.paused" if live && task.status() == model::Status::Paused => None,
+                "evidence.truncated" if live => truncated.take().map(|evidence| {
+                    format!(
+                        "Truncated evidence {}/{}",
+                        evidence.archived_files, evidence.total_files
+                    )
+                }),
+                _ => Some(if event.task_id.is_some() {
+                    event
+                        .message
+                        .strip_prefix(&task_prefix)
+                        .unwrap_or(&event.message)
+                        .to_owned()
+                } else {
+                    event.message.clone()
+                }),
+            }
+        })
+        .collect()
 }
 
 /// The Readiness dialog for the report on screen.

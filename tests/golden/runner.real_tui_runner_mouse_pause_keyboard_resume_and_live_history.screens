@@ -2,17 +2,17 @@
  project : ▶ #1 Observed execution
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Worker · Attempt 1                                                                        │
+│Running · <t> · attempt 1 of 3                                                                              │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                 │
-│Budget 0 of 3 used                                                                                          │
-│Queue run · running · Run requested                                                                         │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
-│• Supervisor started                                 ││Proof: result.txt contains verified                  │
-│• Current task attempt recorded                      ││                                                     │
-│• #1 created: Observed execution                     ││                                                     │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
+│• Task created                                       ││Proof: result.txt contains verified                  │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -28,27 +28,27 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED · 110x32 · mouse
  project : ‖ #1 Observed execution
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                         │
+│Paused · <t> · attempt 1 of 3                                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                     │
-│Budget 0 of 3 used                                                                                          │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume         ││Goal: Create result.txt containing verified          │
-│• Paused; useful work and session retained           ││Proof: result.txt contains verified                  │
-│• Pause requested; stopping worker                   ││                                                     │
-│• Workflow · Implement · repair round 0/10           ││                                                     │
-│• Supervisor started                                 ││                                                     │
+│• Pause requested; stopping worker                   ││Proof: result.txt contains verified                  │
 │• Current task attempt recorded                      ││                                                     │
-│• #1 created: Observed execution                     ││                                                     │
+│• Task created                                       ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COMPLETE · 110x32 · mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY · 110x32 · mouse
  project : No current task
@@ -128,5 +128,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││call(s) unreported) · 210 new tokens│
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

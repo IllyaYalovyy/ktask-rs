@@ -2,15 +2,15 @@
  project : ○ #1 Blocked setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Run blocked · Missin╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Run blocked (3) · u │Run blocked · 3 blocker(s)                                                  │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-╰────────────────────│OK · Execution state                                                        │────────────────────╯
-╭ Activity · #1 ─────│BLOCK · Project checks: No enabled check → c Checks                         │─────[Enter Details]╮
-│• #1 revision 2 save│OK · Approval                                                               │ified               │
-│• #1 created: Blocke│OK · Task                                                                   │                    │
+│Why: Missing check a╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+╰────────────────────│Run blocked · 3 blocker(s)                                                  │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• revision 2 saved  │OK · Execution state                                                        │ified               │
+│• Task created      │BLOCK · Project checks: No enabled check → c Checks                         │                    │
+│                    │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │BLOCK · validation model: No model selected → m Models                      │                    │
@@ -34,22 +34,22 @@
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS CHECK ACTION · 120x38 · mouse
  project : ○ #1 Blocked setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Run blocked · Missing check and role models · u Readiness                                                             │
-│Run blocked (3) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Missing check and role models                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
-│• #1 created: Blocked setup                               ││Proof: result.txt contains verified                       │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
 │                    │Select a check, then Apply to edit or enable/disable.                       │                    │
@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

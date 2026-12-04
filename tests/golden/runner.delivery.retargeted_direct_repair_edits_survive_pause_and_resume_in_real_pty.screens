@@ -2,74 +2,74 @@
  project : ▶ #1 Retain verified checkpoint
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Repair · Next: Worker · Attempt 2                                                                                               │
-│✓ Setup <t> → – Baseline → ○ Implement → × Sync <t> → ▶ Repair <t> → ✓ Verify ↺ → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t>  │
-│→ × Push <t>                                                                                                                    │
-│Round 1/10 · ktask is fixing · Remote rebase conflict. Preserve work and resolve conflicting files without committin… · l Events│
-│↶ Sync → Repair · Remote rebase conflict. Preserve work and resolve conflicting files without committing. Supervisor will conti…│
-│Verify reused from task #1 · build                                                                                              │
-│Budget 0 of 3 used                                                                                                              │
-│Queue run · running · Run requested                                                                                             │
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                           │
+│✓ Setup <t> → – Baseline → ○ Implement → × Sync <t> → ▶ Repair <t> → ✓ Verify (reused from #1) → ✓ Review <t> → ✓ Validate <t>  │
+│→ ✓ Commit <t> → × Push <t>                                                                                                     │
+│Why: Remote rebase conflict. Preserve work and resolve conflicting files without committing. Supervisor will continue the       │
+│rebase. Git reported: Rebasing (1/1) error: could not apply xxxxxxx... ktask: task #1, attempt #1                               │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
-│• Workflow · Fix · repair round 1/10                           ││Goal: Create result.txt containing verified                    │
-│  Why: Remote rebase conflict. Preserve work and resolve…      ││Proof: result.txt contains verified                            │
-│• Workflow · Fix · repair round 1/10                           ││                                                               │
-│  Why: Remote rebase conflict. Preserve work and resolve…      ││                                                               │
-│• Workflow · Complete · repair round 0/10                      ││                                                               │
-│• Workflow · Validate · repair round 0/10                      ││                                                               │
-│• Workflow · Review · repair round 0/10                        ││                                                               │
-│• Workflow · Check · repair round 0/10                         ││                                                               │
-│• Supervisor started                                           ││                                                               │
+╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+│• Entered Validate                                             ││Goal: Create result.txt containing verified                    │
+│• Entered Review                                               ││Proof: result.txt contains verified                            │
+│• Entered Verify                                               ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Back to Pending; the next Run starts fresh                   ││                                                               │
 │• Stopped: Change delivery settings                            ││                                                               │
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
-│• Workflow · Complete · repair round 0/10                      ││                                                               │
-│• Workflow · Validate · repair round 0/10                      ││                                                               │
-│• Workflow · Review · repair round 0/10                        ││                                                               │
-│• Workflow · Check · repair round 0/10                         ││                                                               │
+│• Entered Validate                                             ││                                                               │
+│• Entered Review                                               ││                                                               │
+│• Entered Verify                                               ││                                                               │
+│• Entered Implement                                            ││                                                               │
+│• Current task attempt recorded                                ││                                                               │
+│• Task created                                                 ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted repair paused · 130x36 · keyboard
  project : ‖ #1 Retain verified checkpoint
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Repair · Next: Owner · Attempt 2                                                                                                │
-│✓ Setup <t> → – Baseline → ○ Implement → × Sync <t> → ‖ Repair <t> → ✓ Verify ↺ → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t>  │
-│→ × Push <t>                                                                                                                    │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                         │
-│↶ Sync → Repair · Remote rebase conflict. Preserve work and resolve conflicting files without committing. Supervisor will conti…│
-│Verify reused from task #1 · build                                                                                              │
-│Budget 0 of 3 used                                                                                                              │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                                  │
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                                                                            │
+│✓ Setup <t> → – Baseline → ○ Implement → × Sync <t> → ‖ Repair <t> → ✓ Verify (reused from #1) → ✓ Review <t> → ✓ Validate <t>  │
+│→ ✓ Commit <t> → × Push <t>                                                                                                     │
+│Why: Remote rebase conflict. Preserve work and resolve conflicting files without committing. Supervisor will continue the       │
+│rebase. Git reported: Rebasing (1/1) error: could not apply xxxxxxx... ktask: task #1, attempt #1                               │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                   ││Goal: Create result.txt containing verified                    │
-│• Paused; useful work and session retained                     ││Proof: result.txt contains verified                            │
-│• Pause requested; stopping worker                             ││                                                               │
-│• Workflow · Fix · repair round 1/10                           ││                                                               │
-│  Why: Remote rebase conflict. Preserve work and resolve…      ││                                                               │
-│• Workflow · Fix · repair round 1/10                           ││                                                               │
-│  Why: Remote rebase conflict. Preserve work and resolve…      ││                                                               │
-│• Workflow · Complete · repair round 0/10                      ││                                                               │
-│• Workflow · Validate · repair round 0/10                      ││                                                               │
-│• Workflow · Review · repair round 0/10                        ││                                                               │
-│• Workflow · Check · repair round 0/10                         ││                                                               │
-│• Supervisor started                                           ││                                                               │
+│• Pause requested; stopping worker                             ││Proof: result.txt contains verified                            │
+│• Entered Validate                                             ││                                                               │
+│• Entered Review                                               ││                                                               │
+│• Entered Verify                                               ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Back to Pending; the next Run starts fresh                   ││                                                               │
 │• Stopped: Change delivery settings                            ││                                                               │
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
-│• Workflow · Complete · repair round 0/10                      ││                                                               │
+│• Entered Validate                                             ││                                                               │
+│• Entered Review                                               ││                                                               │
+│• Entered Verify                                               ││                                                               │
+│• Entered Implement                                            ││                                                               │
+│• Current task attempt recorded                                ││                                                               │
+│• Task created                                                 ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted repair resumed · 130x36 · keyboard
@@ -107,5 +107,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

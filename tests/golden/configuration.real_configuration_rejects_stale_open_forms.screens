@@ -3,7 +3,7 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │No current task.                                                    │
-│Set up this project first: u Readiness lists what is missing.       │
+│Project setup is required.                                          │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -19,7 +19,7 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 70x22 · keyboard
  run-000000 : No current task
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Edit project check · 70x22 · keyboard
  run-000000 : No current task
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project preferences · 70x22 · keyboard
  run-000000 : No current task
@@ -226,5 +226,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

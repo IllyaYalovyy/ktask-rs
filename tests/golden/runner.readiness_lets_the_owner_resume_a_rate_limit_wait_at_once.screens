@@ -2,18 +2,18 @@
  project : ◷ #1 Readiness rate wait
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Supervisor · Attempt 1                                                                              │
+│Waiting for provider reset · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
-│Codex limit · Until <date> · continues automatically                                                                  │
-│Resumes in <t>                                                                                                        │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Codex limit · Until <date> · continues automatically                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Provider rate limited; retrying <date> with the         ││Goal: Create result.txt containing verified               │
-│  same attempt and session                                ││Proof: result.txt contains verified                       │
-│• Workflow · Impleme╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│• Current task attem│Waiting for provider reset · Codex limit · Until <date> · continues         │                    │
-│• #1 created: Readin│automatically                                                               │                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Current task attempt recorded                           ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│                    │Waiting for provider reset · Codex limit · Until <date> · continues         │                    │
+│                    │automatically                                                               │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -32,29 +32,29 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE WAIT · 120x36 · keyboard+mouse
  project : ‖ #1 Readiness rate wait
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Ow╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Paused · <t> · attemp╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │✓ Setup <t> → – Base│Can run · 0 blocker(s)                                                      │                    │
-│Paused · r Resume co│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-│Single run · paused │OK · Project checks                                                         │                    │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
-│• Supervisor yielded│OK · execution model                                                        │ified               │
-│• Paused during a pr│OK · review model                                                           │                    │
-│  now               │OK · validation model                                                       │                    │
-│• Pause requested; s│OK · remediation model                                                      │                    │
-│• Provider rate limi│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
-│  same attempt and s│OK · Codex CLI                                                              │                    │
-│• Workflow · Impleme│OK · Read-only sandbox                                                      │                    │
-│• Current task attem│OK · Commit identity: Project Author <project@example.com>                  │                    │
-│• #1 created: Readin│OK · Supervisor ownership                                                   │                    │
+│Why: Paused during a│                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+│• Supervisor yielded│OK · Approval                                                               │ified               │
+│• Pause requested; s│OK · Task                                                                   │                    │
+│• Provider rate limi│OK · execution model                                                        │                    │
+│  same attempt and s│OK · review model                                                           │                    │
+│• Current task attem│OK · validation model                                                       │                    │
+│• Task created      │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
+│                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
+│                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RATE RESUMED · 120x36 · keyboard+mouse
@@ -107,5 +107,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

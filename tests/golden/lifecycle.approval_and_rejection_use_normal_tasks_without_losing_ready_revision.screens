@@ -2,11 +2,10 @@
  demo workspace : ! #1 Review planned work
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Needs approval                                                      │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → – Commit → – Push                                    │
-│Pending revision 1 · needs approval · v Approve / n Reject          │
-│Budget 0 of 3 used                                                  │
+│Why: Pending revision 1                                             │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Configuration applied ·        ││Goal: Include every task on the …│
@@ -17,8 +16,9 @@
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [F8 More]
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECT REVISION · 70x22 · mouse

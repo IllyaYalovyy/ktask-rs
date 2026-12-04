@@ -94,14 +94,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Draft only
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
-│Pending revision 1 ·│Proposed revision 1 · Draft only                                            │                    │
-│Run blocked (11) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Draft │No ready revision                                                           │                    │
+│Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
+╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯
+╭ Activity ──────────│Acceptance criteria                                                         │─────[Enter Details]╮
+│• Task created      │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │No ready revision                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Proposed execution settings                                                 │                    │
 │                    │Kind: ai                                                                    │                    │
@@ -122,21 +122,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT-ONLY REJECTION CONFIRMATION · 120x34 · keyboard+mouse
  project : ! #1 Draft only
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
-│Pending revision 1 ·│Proposed revision 1 · Draft only                                            │                    │
-│Run blocked (11) · u│Goal: Persist a real task                                                   │                    │
-│Budget 0 of 3 used  │Acceptance criteria                                                         │                    │
-╰────────────────────│1. Survives restart                                                         │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Draft │No ready revision                                                           │                    │
+│Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
+╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯
+╭ Activity ──────────│Acceptance criteria                                                         │─────[Enter Details]╮
+│• Task created      │1. Survives restart                                                         │                    │
+│                    │                                                                            │                    │
+│                    │No ready revision                                                           │                    │
 │                    │                                                                            │                    │
 │                    │Proposed execution settings                                                 │                    │
 │                    │Kind: ai                                                                    │                    │
@@ -157,8 +157,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REJECTED DRAFT · 120x34 · keyboard+mouse
  project : ○ #2 Next ready

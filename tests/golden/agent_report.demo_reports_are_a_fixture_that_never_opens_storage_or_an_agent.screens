@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [s Stop] [Older] [Newer] [b Reports] [Up] [Down] [Close]     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 70x22 · keyboard+mouse
@@ -140,17 +140,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
-╰────────────────────╭ Agent reports · demo workspace ────────────────────────────────────────────╮────────────────────╯
-╭ Activity ──────────│A read-only agent investigates this project on this host and reports what   │─────[Enter Details]╮
-│• Check failed · #1 │happened and how to fix it. It changes nothing.                             │queue page.         │
-│• Execution stopped │Model: codex/demo-operator · 15 min · $2.00                                 │                    │
-│• Stopped for a deci│2 report(s):                                                                │                    │
+│Why: Failed: final row omitted                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed                                            ││Goal: Include every task on the final queue page.         │
+│• Execution stopped ╭ Agent reports · demo workspace ────────────────────────────────────────────╮                    │
+│• Stopped for a deci│A read-only agent investigates this project on this host and reports what   │                    │
+│                    │happened and how to fix it. It changes nothing.                             │                    │
+│                    │Model: codex/demo-operator · 15 min · $2.00                                 │                    │
+│                    │2 report(s):                                                                │                    │
 │                    │#2 · Stopped · <date> · Explain the current state                           │                    │
 │                    │#1 · Finished · <date> · Why did the demo check fail?                       │                    │
 │                    │Report                                                                      │                    │
@@ -170,24 +170,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO RUNNING · 120x36 · keyboard+mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
-╰────────────────────╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮────────────────────╯
-╭ Activity ──────────│Agent report #3 · Running                                                   │─────[Enter Details]╮
-│• Check failed · #1 │Question: Explain the current state                                         │queue page.         │
-│• Execution stopped │Task: the current task                                                      │                    │
-│• Stopped for a deci│Requested by human: owner                                                   │                    │
+│Why: Failed: final row omitted                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed                                            ││Goal: Include every task on the final queue page.         │
+│• Execution stopped ╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
+│• Stopped for a deci│Agent report #3 · Running                                                   │                    │
+│                    │Question: Explain the current state                                         │                    │
+│                    │Task: the current task                                                      │                    │
+│                    │Requested by human: owner                                                   │                    │
 │                    │Model: codex/demo-operator                                                  │                    │
 │                    │Started <date> · running for <t>                                            │                    │
 │                    │Usage: tokens not reported                                                  │                    │
@@ -207,24 +207,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROGRESS · 120x36 · keyboard+mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used  ╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮                    │
-╰────────────────────│Agent report #3 · Running                                                   │────────────────────╯
-╭ Activity ──────────│Question: Explain the current state                                         │─────[Enter Details]╮
-│• Check failed · #1 │Task: the current task                                                      │queue page.         │
-│• Execution stopped │Requested by human: owner                                                   │                    │
-│• Stopped for a deci│Model: codex/demo-operator                                                  │                    │
+│Why: Failed: final row omitted                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed      ╭ Agent report #3 · Running · demo workspace ────────────────────────────────╮queue page.         │
+│• Execution stopped │Agent report #3 · Running                                                   │                    │
+│• Stopped for a deci│Question: Explain the current state                                         │                    │
+│                    │Task: the current task                                                      │                    │
+│                    │Requested by human: owner                                                   │                    │
+│                    │Model: codex/demo-operator                                                  │                    │
 │                    │Started <date> · running for <t>                                            │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
@@ -244,24 +244,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO FINISHED · 120x36 · keyboard+mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  ╭ Agent report #3 · Finished · demo workspace ───────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #3 · Finished                                                  │────[g Path]─[o Log]╮
-│Verify · Next: Owner│                                                                            │                    │
+│Failed · <t> · attemp│                                                                            │                    │
 │○ Setup → – Baseline│WHAT HAPPENED                                                               │                    │
-│Failed: final row om│The demo check failed and the demo task stopped.                            │                    │
-│Failed · r Retry kee│                                                                            │                    │
-│Simulation · step 6/│CAUSE                                                                       │                    │
-│Budget 1 of 3 used  │A simulated assertion no longer matches the simulated output.               │                    │
+│Why: Failed: final r│The demo check failed and the demo task stopped.                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│Shown by:                                                                   │─────[Enter Details]╮
-│• Check failed · #1 │- log runner.log:12: The simulated check output                             │queue page.         │
+╭ Activity ──────────│CAUSE                                                                       │─────[Enter Details]╮
+│• Check failed      │A simulated assertion no longer matches the simulated output.               │queue page.         │
 │• Execution stopped │                                                                            │                    │
-│• Stopped for a deci│PROPOSED FIX (nothing was applied)                                          │                    │
+│• Stopped for a deci│Shown by:                                                                   │                    │
+│                    │- log runner.log:12: The simulated check output                             │                    │
+│                    │                                                                            │                    │
+│                    │PROPOSED FIX (nothing was applied)                                          │                    │
 │                    │1. [repository change] Update the simulated assertion                       │                    │
 │                    │2. [ktask action] Retry the demo task                                       │                    │
 │                    │                                                                            │                    │
@@ -281,24 +281,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Retry] [Enter D│                                                                            │Models] [F8 More]
+[r Retry] [s Stop] [D│                                                                            │d] [f Fix] [F8 More]
 Agent report #3 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO STOPPED · 120x36 · keyboard+mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used  ╭ Agent report #2 · Stopped · demo workspace ────────────────────────────────╮                    │
-╰────────────────────│Agent report #2 · Stopped                                                   │────────────────────╯
-╭ Activity ──────────│NOT A FINISHED REPORT: Stopped by owner                                     │─────[Enter Details]╮
-│• Check failed · #1 │                                                                            │queue page.         │
-│• Execution stopped │Question: Explain the current state                                         │                    │
-│• Stopped for a deci│Task: the current task                                                      │                    │
+│Why: Failed: final row omitted                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed      ╭ Agent report #2 · Stopped · demo workspace ────────────────────────────────╮queue page.         │
+│• Execution stopped │Agent report #2 · Stopped                                                   │                    │
+│• Stopped for a deci│NOT A FINISHED REPORT: Stopped by owner                                     │                    │
+│                    │                                                                            │                    │
+│                    │Question: Explain the current state                                         │                    │
+│                    │Task: the current task                                                      │                    │
 │                    │Requested by human: owner                                                   │                    │
 │                    │Model: codex/demo-operator                                                  │                    │
 │                    │Started <date> · took <t>                                                   │                    │
@@ -318,7 +318,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Agent report #3 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO PROJECTS FORM · 120x36 · keyboard+mouse

@@ -1,0 +1,54 @@
+@@ REUSED BASELINE · 70x22 · keyboard+mouse
+ project : ▶ #2 Reuse the verified baseline
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1                                           │
+│✓ Setup <t> → ✓ Baseline (reused from #1) → ▶ Implement <t>         │
+│→ ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Entered Baseline               ││Goal: Create result.txt containi…│
+│• Current task attempt recorded  ││Proof: result.txt contains verif…│
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REUSED BASELINE · 120x30 · keyboard+mouse
+ project : ▶ #2 Reuse the verified baseline
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1                                                                                             │
+│✓ Setup <t> → ✓ Baseline (reused from #1) → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Baseline                                        ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• revision 2 saved                                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

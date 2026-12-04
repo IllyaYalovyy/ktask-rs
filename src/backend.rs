@@ -119,17 +119,6 @@ pub(crate) trait Backend {
     }
     /// Buttons on the Config screen; their keys work only when listed.
     fn config_controls(&self) -> Vec<(&'static str, Action)>;
-    /// What a running task is doing, before its Pause/Stop hint.
-    fn running_situation(&self, task: &Task) -> String {
-        model::active_phase(task)
-    }
-    /// The situation of a pending current task that can run.
-    fn ready_situation(&self) -> &'static str {
-        "Ready · r Run; checks and repair run automatically"
-    }
-    fn activity_title(&self, task: usize) -> String {
-        format!(" Activity · #{task} ")
-    }
     /// History's toolbar description.
     fn history_scope(&self) -> &'static str {
         "closed tasks"

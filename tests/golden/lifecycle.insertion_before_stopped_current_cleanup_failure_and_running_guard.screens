@@ -2,11 +2,9 @@
  demo workspace : ○ #241 Repair first
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Supervisor · No attempts yet                          │
+│Pending                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → – Commit → – Push                                    │
-│Ready · r Run starts a simulated attempt                            │
-│Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Cleanup blocked (mock) · work  ││Goal: Goal                       │
@@ -16,9 +14,11 @@
 │• #241 saved · mock workspace    ││                                 │
 │• Configuration applied ·        ││                                 │
 │  session only                   ││                                 │
-│• Check failed · #1              ││                                 │
+│• Check failed                   ││                                 │
+│• Execution stopped              ││                                 │
+│• Stopped for a decision         ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#241 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HANDOFF EVENTS · 70x22 · keyboard
@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │retained                                                            │
 │#241 saved · mock workspace                                         │
 │Configuration applied · session only                                │
-│Check failed · #1                                                   │
+│Check failed                                                        │
 │Execution stopped                                                   │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │

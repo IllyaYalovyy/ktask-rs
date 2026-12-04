@@ -2,23 +2,23 @@
  project : ○ #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing check and role models · u Readiness           │
-│Run blocked (9) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #3 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #3 created: Cancel and copy    ││Goal: Persist a real task        │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Persist a real task        │
 │                                 ││Proof: Survives restart          │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#3 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 2 Queue · 70x22 · mouse

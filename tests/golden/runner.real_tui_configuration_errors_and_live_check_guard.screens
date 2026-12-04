@@ -2,46 +2,46 @@
  project : ○ #1 Configuration preflight
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Run blocked · Missing check and role models · u Readiness           │
-│Run blocked (2) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: Configure an ││Goal: Create result.txt containi…│
 │  enabled check in Configuration…││Proof: result.txt contains verif…│
-│• #1 revision 2 saved            ││                                 │
-│• #1 created: Configuration      ││                                 │
-│  preflight                      ││                                 │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 command conflict: Configure an enabled check in Configuration > Check…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING MODELS · 70x22 · keyboard
  project : ○ #1 Configuration preflight
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Run blocked · Missing execution model · u Readiness                 │
-│Run blocked (1) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing execution model                                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: Configure    ││Goal: Create result.txt containi…│
 │  all four task roles in Models… ││Proof: result.txt contains verif…│
 │• command conflict: Configure an ││                                 │
 │  enabled check in Configuration…││                                 │
-│• #1 revision 2 saved            ││                                 │
-│• #1 created: Configuration      ││                                 │
-│  preflight                      ││                                 │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 command conflict: Configure all four task roles in Models (codex, cla…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHECK GUARD · 70x22 · keyboard

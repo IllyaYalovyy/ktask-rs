@@ -27,7 +27,7 @@
 │                                                                    ││Attempt 1 · Needs input ·   │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Answer] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT AFTER QUEUE ANSWER · 100x30 · keyboard
  project : No current task
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
-│Single run · complete · Checks, independent review and validation passed after 0 repair rounds    │
+│Single run · complete                                                                             │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -58,5 +58,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

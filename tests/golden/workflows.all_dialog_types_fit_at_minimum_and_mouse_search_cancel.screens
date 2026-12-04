@@ -2,7 +2,7 @@
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Stop #1 Recover a failed check ────────────────────────────────────╮
 │The worker stops and this attempt ends. Its uncommitted changes are │
@@ -18,14 +18,14 @@
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Mark done #1 Recover a failed check · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Mark done #1 Recover a failed check ───────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Edit task · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Add task · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Project statistics · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Keyboard help · 70x22 · mouse

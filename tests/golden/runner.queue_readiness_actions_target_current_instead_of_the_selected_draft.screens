@@ -19,7 +19,7 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 70x22 · keyboard+mouse
  project : ○ #1 Current needs an execution model
@@ -48,23 +48,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Current needs an execution model
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Ready                                                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Ready · r Run; checks and repair run automatically                  │
-│Can run · u Readiness                                               │
-│Budget 0 of 3 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 revision 3 saved            ││Goal: Create result.txt containi…│
-│• #1 revision 2 saved            ││Proof: result.txt contains verif…│
-│• #1 created: Current needs an   ││                                 │
-│  execution model                ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 3 saved               ││Goal: Create result.txt containi…│
+│• revision 2 saved               ││Proof: result.txt contains verif…│
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LATER DRAFT SELECTED · 120x30 · keyboard+mouse
@@ -96,21 +96,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 120x30 · keyboard+mouse
  project : ○ #1 Current needs an execution model
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Run blocked         │                                                                            │                    │
 │‖ Setup → – Baseline│OK · Execution state                                                        │                    │
-│Run blocked · Missin│OK · Project checks                                                         │                    │
-│Run blocked (1) · u │OK · Approval                                                               │                    │
-│Budget 0 of 3 used  │OK · Task                                                                   │                    │
-╰────────────────────│BLOCK · execution model: No model selected → m Models                       │────────────────────╯
-╭ Activity · #1 ─────│OK · review model                                                           │─────[Enter Details]╮
-│• #1 revision 2 save│OK · validation model                                                       │ified               │
-│• #1 created: Curren│OK · remediation model                                                      │                    │
+│Why: Missing executi│OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity ──────────│OK · Task                                                                   │─────[Enter Details]╮
+│• revision 2 saved  │BLOCK · execution model: No model selected → m Models                       │ified               │
+│• Task created      │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · provider │                    │
 │                    │unset                                                                       │                    │
 │                    │OK · Codex CLI                                                              │                    │
@@ -126,23 +126,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [u Readiness] [r R│                                                                            │odels] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+[u Readiness] [r Run]│                                                                            │Break down] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MODEL REPAIRED · 120x30 · keyboard+mouse
  project : ○ #1 Current needs an execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 3 saved                                     ││Goal: Create result.txt containing verified               │
-│• #1 revision 2 saved                                     ││Proof: result.txt contains verified                       │
-│• #1 created: Current needs an execution model            ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 3 saved                                        ││Goal: Create result.txt containing verified               │
+│• revision 2 saved                                        ││Proof: result.txt contains verified                       │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -2,14 +2,12 @@
  run-000000 : ○ #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Run blocked                                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Run blocked · Missing check and role models · u Readiness                                         │
-│Run blocked (9) · u Readiness                                                                     │
-│Budget 0 of 3 used                                                                                │
+│Why: Missing check and role models                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #1 created: Existing                          ││Goal: Goal with {{context}} kept literally      │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Goal with {{context}} kept literally      │
 │                                                ││Proof: First; Second                            │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -65,9 +63,11 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -138,7 +138,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -209,7 +209,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -280,7 +280,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -351,7 +351,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -422,7 +422,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
 [Enter Edit│                                                                            │ore]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -493,7 +493,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
 [Enter Edit│                                                                            │ore]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -564,7 +564,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
 [Enter Edit│                                                                            │ore]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing
@@ -635,7 +635,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 ╰──────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │──────────╯
 [Enter Edit│                                                                            │ore]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
  run-000000 : ○ #1 Existing

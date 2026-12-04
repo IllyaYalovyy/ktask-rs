@@ -2,17 +2,17 @@
  project : ! #111 Dependency fixture 111
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Needs dependency                                                                                  │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Make fixture-rg 14.1.1 executable · r Recheck · u Readiness                                       │
-│Budget 0 of 3 used                                                                                │
+│Why: Make fixture-rg 14.1.1 executable                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #111 ─────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Prerequisite probe did not pass: executable   ││Goal: Persist a real task                       │
-│  /tmp/ktask-screens-----------------------/kta…││Proof: Survives restart                         │
-│• executable                                    ││                                                │
-│  /tmp/ktask-screens-----------------------/kta…││                                                │
-│• #111 created: Dependency fixture 111          ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Persist a real task                       │
+│                                                ││Proof: Survives restart                         │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -24,24 +24,24 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#111 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
  1 Current ╭ Execution readiness ───────────────────────────────────────────────────────╮0 Projects
 ╭ Workflow │Run blocked · 10 blocker(s)                                                 │──────────╮
-│Setup · Ne│                                                                            │          │
+│Needs depe│                                                                            │          │
 │‖ Setup → │BLOCK · executable                                                          │h         │
-│Make fixtu│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│          │
-│Budget 0 o│ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │          │
-╰──────────│rg: command not found → install/configure externally, then r Recheck        │──────────╯
-╭ Activity │OK · Execution state                                                        │r Details]╮
-│• Prerequi│BLOCK · Project checks: No enabled check → c Checks                         │          │
-│  /tmp/kta│OK · Approval                                                               │          │
-│• executab│OK · Task                                                                   │          │
-│  /tmp/kta│BLOCK · execution model: No model selected → m Models                       │          │
-│• #111 cre│BLOCK · review model: No model selected → m Models                          │          │
+│Why: Make │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│          │
+╰──────────│ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │──────────╯
+╭ Activity │rg: command not found → install/configure externally, then r Recheck        │r Details]╮
+│• Task cre│OK · Execution state                                                        │          │
+│          │BLOCK · Project checks: No enabled check → c Checks                         │          │
+│          │OK · Approval                                                               │          │
+│          │OK · Task                                                                   │          │
+│          │BLOCK · execution model: No model selected → m Models                       │          │
+│          │BLOCK · review model: No model selected → m Models                          │          │
 │          │BLOCK · validation model: No model selected → m Models                      │          │
 │          │BLOCK · remediation model: No model selected → m Models                     │          │
 │          │OK · Writable workers (execution and repair) · Agent network On · provider  │          │
@@ -53,8 +53,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │          │
 ╰──────────│                                                                            │──────────╯
-#111 [r Rec│                                                                            │] [F8 More]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+[r Recheck]│                                                                            │] [F8 More]
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency config · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
@@ -83,7 +83,7 @@ Dependency setup required · r Recheck                                          
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] #111 [r Recheck] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY QUEUE · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111

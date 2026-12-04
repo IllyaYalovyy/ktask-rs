@@ -2,59 +2,58 @@
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                  │
+│Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
-│Failed check with review finding                                    │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│Budget 1 of 3 used                                                  │
+│Why: Failed check with review finding                               │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Failed check with review       ││Goal: Persist a real task        │
-│  finding                        ││Proof: Survives restart          │
-│• Current task attempt recorded  ││                                 │
-│• #1 created: Failed current     ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Current task attempt recorded  ││Goal: Persist a real task        │
+│• Task created                   ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                  │
+│Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
-│Failed check with review finding                                    │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│Budget 1 of 3 used                                                  │
+│Why: Failed check with review finding                               │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Failed check with review       ││Goal: Persist a real task        │
-│  finding                        ││Proof: Survives restart          │
-│• Current task attempt recorded  ││                                 │
-│• #1 created: Failed current     ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Current task attempt recorded  ││Goal: Persist a real task        │
+│• Task created                   ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [Copy] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT RAW LOG · 70x22 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                  │
+│Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
-│Failed check with review finding                                    │
-│Budget 1 of 3 used                                                  │
+│Why: Failed check with review finding                               │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Check failed: transcript evidence                                   │
 │                                                                    │
 │                                                                    │
@@ -63,8 +62,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Sent 15 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse

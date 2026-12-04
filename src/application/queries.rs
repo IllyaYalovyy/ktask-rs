@@ -16,14 +16,20 @@ pub struct Event {
 
 impl Event {
     fn from_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
+        let kind: String = row.get(4)?;
+        let message: String = row.get(6)?;
         Ok(Self {
             id: row.get(0)?,
             task_id: row.get(1)?,
             attempt_id: row.get(2)?,
             occurred_at_ms: row.get(3)?,
-            kind: row.get(4)?,
+            message: if kind == "workflow.progress" {
+                super::progress::display_label(&message).into_owned()
+            } else {
+                message
+            },
+            kind,
             level: row.get(5)?,
-            message: row.get(6)?,
         })
     }
 }
@@ -944,10 +950,10 @@ impl Service {
         }
         let events = {
             let mut stmt = tx.prepare(
-                "SELECT task_id, message FROM events WHERE project_id = ?1
+                "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events WHERE project_id = ?1
                    AND kind NOT IN ('recovery.preparation_tree','workflow.delivery','workflow.recheck','workflow.publish') ORDER BY id DESC LIMIT 500",
             )?;
-            stmt.query_map([self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            stmt.query_map([self.project_id], Event::from_row)?
                 .collect::<rusqlite::Result<Vec<_>>>()?
         };
         // A marked completion moves the task to History and stops the session together.
@@ -1189,7 +1195,9 @@ fn attempts(
                 output_pruned: r.get(11)?,
                 output_pruning_bytes: r.get(13)?,
                 output_pruning_records: r.get(14)?,
-                report: r.get(9)?,
+                report: r
+                    .get::<_, Option<String>>(9)?
+                    .map(|report| super::progress::display_label(&report).into_owned()),
                 repair: None,
                 observer_handoff: r.get(15)?,
                 observer_blocker: r.get(16)?,

@@ -18,8 +18,8 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=Automatic APPLIED · 70x22 · keyboard+mouse
  project : ○ #2 Plan the implementation
@@ -64,8 +64,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=ReviewRequired APPLIED · 70x22 · keyboard+mouse
  project : ! #2 Plan the implementation

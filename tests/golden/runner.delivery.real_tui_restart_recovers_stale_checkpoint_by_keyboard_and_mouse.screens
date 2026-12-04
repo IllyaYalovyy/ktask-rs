@@ -2,15 +2,15 @@
  project : ‖ #1 Recover stale checkpoint intent
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Commit · Next: Owner · Attempt 1                                                                                                │
+│Paused · <t> · attempt 1 of 3                                                                                                   │
 │× Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Commit → – Push                                   │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                         │
-│Budget 0 of 3 used                                                                                                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Fixture handoff                                              ││Goal: Create result.txt containing verified                    │
 │• Current task attempt recorded                                ││Proof: result.txt contains verified                            │
-│• #1 created: Recover stale checkpoint intent                  ││                                                               │
+│• Task created                                                 ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
@@ -32,22 +32,22 @@
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ restart confirm · 130x36 · keyboard+mouse
  project : ‖ #1 Recover stale checkpoint intent
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Commit · Next: Owner · Attempt 1                                                                                                │
+│Paused · <t> · attempt 1 of 3                                                                                                   │
 │× Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Commit → – Push                                   │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                                         │
-│Budget 0 of 3 used                                                                                                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Fixture handoff                                              ││Goal: Create result.txt containing verified                    │
 │• Current task attempt recorded                                ││Proof: result.txt contains verified                            │
-│• #1 created: Recover stale checkpoint intent                  ││                                                               │
+│• Task created                                                 ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 │                         ╭ Restart #1 Recover stale checkpoint intent ────────────────────────────────╮                         │
 │                         │The worker stops and this attempt ends. Uncommitted changes are saved as a  │                         │
 │                         │named git stash. The task then starts fresh from the current HEAD with      │                         │
@@ -69,8 +69,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ restart outcome · 130x36 · keyboard+mouse
  project : No current task
@@ -107,5 +107,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

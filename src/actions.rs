@@ -323,7 +323,7 @@ impl App {
                 let previous = self.previous;
                 self.switch(previous)
             }
-            Action::Quit => self.quit = true,
+            Action::Quit => self.request_quit(),
             Action::Cancel => {
                 self.save_evidence_position();
                 self.dialog = None;
@@ -1126,6 +1126,26 @@ impl App {
         self.refresh_inspect_body();
     }
 
+    fn request_quit(&mut self) {
+        use crate::application::situation::Next;
+
+        if self.supervisor_alive == Some(true)
+            && self
+                .current_situation
+                .as_ref()
+                .is_some_and(|state| state.next() == Next::Automatic)
+        {
+            self.dialog = Some(Dialog::new(
+                DialogKind::Quit,
+                "Quit ktask?",
+                "The background supervisor keeps running after you quit.",
+                vec![],
+            ));
+        } else {
+            self.quit = true;
+        }
+    }
+
     fn submit_dialog(&mut self) {
         let Some(mut dialog) = self.dialog.take() else {
             return;
@@ -1149,6 +1169,10 @@ impl App {
             return;
         }
         let applied = match dialog.kind {
+            DialogKind::Quit => {
+                self.quit = true;
+                Ok(true)
+            }
             DialogKind::RegisterProject => self.register_project(&dialog).map(|()| true),
             DialogKind::MoveProject => self.move_project(&dialog).map(|()| true),
             DialogKind::DeleteProject => self.delete_project(&dialog).map(|()| true),

@@ -2,46 +2,46 @@
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Failed: final row omitted                                           │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│Why: Failed: final row omitted                                      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Check failed · #1              ││Goal: Include every task on the …│
+│• Check failed                   ││Goal: Include every task on the …│
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Failed: final row omitted                                           │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│Why: Failed: final row omitted                                      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Check failed · #1              ││Goal: Include every task on the …│
+│• Check failed                   ││Goal: Include every task on the …│
 │• Execution stopped              ││Proof: All 240 tasks are reachab…│
 │• Stopped for a decision         ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [a Add] [Copy] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 70x22 · mouse
@@ -71,10 +71,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 ╭ Project events ────────────────────────────────────────────────────╮
-│Check failed · #1                                                   │
+│Check failed                                                        │
 │Execution stopped                                                   │
 │Stopped for a decision                                              │
 │                                                                    │
@@ -87,22 +87,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Sent 5 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EXPLICIT CONTROLS · 120x30 · keyboard
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│Why: Failed: final row omitted                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Check failed · #1                                       ││Goal: Include every task on the final queue page.         │
+│• Check failed                                            ││Goal: Include every task on the final queue page.         │
 │• Execution stopped                                       ││Proof: All 240 tasks are reachable.                       │
 │• Stopped for a decision                                  ││                                                          │
 │                                                          ││                                                          │
@@ -117,23 +114,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BRIEF TEXT SELECTED · 120x30 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│Why: Failed: final row omitted                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Check failed · #1                                       ││Goal: Include every task on the final queue page.         │
+│• Check failed                                            ││Goal: Include every task on the final queue page.         │
 │• Execution stopped                                       ││Proof: All 240 tasks are reachable.                       │
 │• Stopped for a decision                                  ││                                                          │
 │                                                          ││                                                          │
@@ -148,25 +145,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [Copy] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT DETAILS BUTTON · 120x30 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│#1 Recover a failed check                                                   │────[g Path]─[o Log]╮
-│Verify · Next: Owner│Failed · AI                                                                 │                    │
+│Failed · <t> · attemp│Failed · AI                                                                 │                    │
 │○ Setup → – Baseline│                                                                            │                    │
-│Failed: final row om│Goal: Include every task on the final queue page.                           │                    │
-│Failed · r Retry kee│Acceptance check: All 240 tasks are reachable.                              │                    │
-│Simulation · step 6/│Total cost: <cost> (simulated)                                              │                    │
-│Budget 1 of 3 used  │Answer: None                                                                │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│Attempt 1 / 1                                                               │─────[Enter Details]╮
-│• Check failed · #1 │Failed: final row omitted                                                   │queue page.         │
-│• Execution stopped │PASS  queue fixture 01                                                      │                    │
-│• Stopped for a deci│PASS  queue fixture 02                                                      │                    │
+│Why: Failed: final r│Goal: Include every task on the final queue page.                           │                    │
+╰────────────────────│Acceptance check: All 240 tasks are reachable.                              │────────────────────╯
+╭ Activity ──────────│Total cost: <cost> (simulated)                                              │─────[Enter Details]╮
+│• Check failed      │Answer: None                                                                │queue page.         │
+│• Execution stopped │                                                                            │                    │
+│• Stopped for a deci│Attempt 1 / 1                                                               │                    │
+│                    │Failed: final row omitted                                                   │                    │
+│                    │PASS  queue fixture 01                                                      │                    │
+│                    │PASS  queue fixture 02                                                      │                    │
 │                    │PASS  queue fixture 03                                                      │                    │
 │                    │PASS  queue fixture 04                                                      │                    │
 │                    │PASS  queue fixture 05                                                      │                    │
@@ -180,24 +180,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#1 [r Retry] [Enter D│[Refresh] [Up] [Down] [Close] [Copy]                                        │Models] [F8 More]
+[r Retry] [s Stop] [D│[Refresh] [Up] [Down] [Close] [Copy]                                        │d] [f Fix] [F8 More]
 Sent 5 characters via╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT EVENTS BUTTON · 120x30 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Failed: final row omitted                                                                                             │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
-╰────────────────────╭ Project events ────────────────────────────────────────────────────────────╮────────────────────╯
-╭ Activity ──────────│Check failed · #1                                                           │─────[Enter Details]╮
-│• Check failed · #1 │Execution stopped                                                           │queue page.         │
-│• Execution stopped │Stopped for a decision                                                      │                    │
-│• Stopped for a deci│                                                                            │                    │
+│Why: Failed: final row omitted                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Check failed                                            ││Goal: Include every task on the final queue page.         │
+│• Execution stopped ╭ Project events ────────────────────────────────────────────────────────────╮                    │
+│• Stopped for a deci│Check failed                                                                │                    │
+│                    │Execution stopped                                                           │                    │
+│                    │Stopped for a decision                                                      │                    │
+│                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
@@ -211,6 +211,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [a Add] [f Fix] [F8 More]
 Sent 5 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

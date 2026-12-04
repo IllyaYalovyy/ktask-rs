@@ -315,10 +315,7 @@ fn would_stop(service: &mut Service, run: &Run, category: &str, message: &str) -
     attempt.state = "failed".into();
     attempt.failure_category = Some(category.into());
     attempt.outcome = Some(message.into());
-    if matches!(
-        category,
-        "check" | "review" | "validation" | "agent" | "unknown"
-    ) {
+    if attempt.spends_coding_attempt() {
         task.attempts_used += 1;
     }
     Ok(unresolvable(&task).is_some())

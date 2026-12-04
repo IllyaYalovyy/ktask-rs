@@ -2,24 +2,24 @@
  project : ! #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Needs approval                                                      │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Pending revision 1 · needs approval · v Approve / n Reject          │
-│Run blocked (2) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
-│Queue run · waiting · Stopped: task #2 needs approval               │
+│Why: Pending revision 1                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Queue review left drafts       ││Goal: Confirm direction          │
 │  unchanged: command conflict:…  ││Proof: Direction confirmed       │
 │• Preparing 1 draft with the     ││                                 │
 │  planning model.                ││                                 │
-│• #2 created: Owner gate         ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [v Approve] [n Reject] [Enter Details] [p Pause] [e Edit] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[v Approve] [n Reject] [p Pause] [D Mark done] [c Models] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=false · 70x22 · keyboard+mouse
  project : No current task
@@ -42,36 +42,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
  project : ○ #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Your task                                                           │
 │○ Setup → – Baseline → – Implement → – Verify → – Review            │
 │→ – Validate → – Commit → – Push                                    │
-│Human task · D Mark done when it is done                            │
-│Run blocked (1) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
-│Queue run · waiting · Human task #2 needs Mark done                 │
+│Why: This task is assigned to you                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Owner gate         ││Goal: Confirm direction          │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Confirm direction          │
 │                                 ││Proof: Direction confirmed       │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [p Pause] [D Mark done] [Enter Details] [B Stop after] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE DIALOG · 70x22 · keyboard+mouse
  project : ○ #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Your task                                                           │
 │○ Setup → – Baseline → – Implement → – Verify → – Review            │
 ╭ Mark done #2 Owner gate ───────────────────────────────────────────╮
 │Records the task as done by your decision and moves it to History.  │
@@ -87,8 +87,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [p Pause] [D Mark done] [Enter Details] [B Stop after] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GATE CLEARED human=true · 70x22 · keyboard+mouse
  project : No current task
@@ -111,5 +111,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

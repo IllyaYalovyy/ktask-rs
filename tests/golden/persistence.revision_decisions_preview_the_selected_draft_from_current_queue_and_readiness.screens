@@ -2,24 +2,24 @@
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Needs approval                                                      │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Pending revision 2 · needs approval · v Approve / n Reject          │
-│Run blocked (10) · u Readiness                                      │
-│Budget 0 of 3 used                                                  │
+│Why: Pending revision 2                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 revision 2 saved            ││Goal: Use the ready goal         │
-│• #1 created: Ready title        ││Proof: Confirm the ready behavior│
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 saved               ││Goal: Use the ready goal         │
+│• Task created                   ││Proof: Confirm the ready behavior│
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current Approve definition · 70x22 · keyboard+mouse
  project : ! #1 Ready title
@@ -186,15 +186,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
-│Run blocked (10) · u Readiness                                                                                        │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Pending revision 2                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 2 saved                                     ││Goal: Use the ready goal                                  │
-│• #1 created: Ready title                                 ││Proof: Confirm the ready behavior                         │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Use the ready goal                                  │
+│• Task created                                            ││Proof: Confirm the ready behavior                         │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -214,22 +214,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current Approve definition · 120x34 · keyboard+mouse
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Pending revision 2 · needs approval · v Approve / n Reject                                                            │
-│Run blocked (10) · u╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Proposed revision 2 · Draft title                                           │                    │
-╰────────────────────│Goal: Use the proposed goal                                                 │────────────────────╯
-╭ Activity · #1 ─────│Acceptance criteria                                                         │─────[Enter Details]╮
-│• #1 revision 2 save│1. Confirm the proposed behavior                                            │                    │
-│• #1 created: Ready │2. Keep the result                                                          │                    │
+│Why: Pending revision 2                                                                                               │
+╰────────────────────╭ Approve revision 2 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Proposed revision 2 · Draft title                                           │─────[Enter Details]╮
+│• revision 2 saved  │Goal: Use the proposed goal                                                 │                    │
+│• Task created      │Acceptance criteria                                                         │                    │
+│                    │1. Confirm the proposed behavior                                            │                    │
+│                    │2. Keep the result                                                          │                    │
 │                    │                                                                            │                    │
 │                    │Effective ready revision 1 · Ready title                                    │                    │
 │                    │Goal: Use the ready goal                                                    │                    │
@@ -249,8 +249,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Approve definition · 120x34 · keyboard+mouse
  project : ○ #1 Other current task
@@ -285,21 +285,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness Reject definition · 120x34 · keyboard+mouse
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Pending revision 2 ·╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
-│Run blocked (10) · u│Proposed revision 2 · Draft title                                           │                    │
-│Budget 0 of 3 used  │Goal: Use the proposed goal                                                 │                    │
-╰────────────────────│Acceptance criteria                                                         │────────────────────╯
-╭ Activity · #1 ─────│1. Confirm the proposed behavior                                            │─────[Enter Details]╮
-│• #1 revision 2 save│2. Keep the result                                                          │                    │
-│• #1 created: Ready │                                                                            │                    │
+│Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
+╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
+│• revision 2 saved  │Acceptance criteria                                                         │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │                    │
+│                    │2. Keep the result                                                          │                    │
+│                    │                                                                            │                    │
 │                    │Effective ready revision 1 · Ready title                                    │                    │
 │                    │Goal: Use the ready goal                                                    │                    │
 │                    │Acceptance criteria                                                         │                    │
@@ -319,22 +319,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READY REVISION REJECTION CONFIRMATION · 120x34 · keyboard+mouse
  project : ! #1 Ready title
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Pending revision 2 ·╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
-│Run blocked (10) · u│Proposed revision 2 · Draft title                                           │                    │
-│Budget 0 of 3 used  │Goal: Use the proposed goal                                                 │                    │
-╰────────────────────│Acceptance criteria                                                         │────────────────────╯
-╭ Activity · #1 ─────│1. Confirm the proposed behavior                                            │─────[Enter Details]╮
-│• #1 revision 2 save│2. Keep the result                                                          │                    │
-│• #1 created: Ready │                                                                            │                    │
+│Why: Pending revisio╭ Reject revision 2 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 2 · Draft title                                           │────────────────────╯
+╭ Activity ──────────│Goal: Use the proposed goal                                                 │─────[Enter Details]╮
+│• revision 2 saved  │Acceptance criteria                                                         │                    │
+│• Task created      │1. Confirm the proposed behavior                                            │                    │
+│                    │2. Keep the result                                                          │                    │
+│                    │                                                                            │                    │
 │                    │Effective ready revision 1 · Ready title                                    │                    │
 │                    │Goal: Use the ready goal                                                    │                    │
 │                    │Acceptance criteria                                                         │                    │
@@ -354,6 +354,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

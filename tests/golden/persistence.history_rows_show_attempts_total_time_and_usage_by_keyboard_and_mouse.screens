@@ -21,7 +21,7 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY STATISTICS · 100x24 · keyboard+mouse
  project : No current task
@@ -46,5 +46,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││Remediation: unconfigured / none │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

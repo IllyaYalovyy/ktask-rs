@@ -18,8 +18,8 @@
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 70x22 · keyboard+mouse
  project : ○ #1 Explain me
@@ -416,14 +416,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Explain me
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Explai╭ Agent reports · project ───────────────────────────────────────────────────╮                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Be investigated                                     │
+│                                                          ││Proof: Reported                                           │
+│                                                          ││                                                          │
+│                    ╭ Agent reports · project ───────────────────────────────────────────────────╮                    │
 │                    │A read-only agent investigates this project on this host and reports what   │                    │
 │                    │happened and how to fix it. It changes nothing.                             │                    │
 │                    │Model: codex/operator · 15 min · $2.00                                      │                    │
@@ -446,21 +446,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE PROGRESS · 120x36 · keyboard
  project : ○ #1 Explain me
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮                    │
-│Can run · u Readines│Agent report #1 · Running                                                   │                    │
-│Budget 0 of 3 used  │Question: Why is it waiting?                                                │                    │
-╰────────────────────│Task: the current task                                                      │────────────────────╯
-╭ Activity · #1 ─────│Requested by human: owner                                                   │─────[Enter Details]╮
-│• #1 created: Explai│Model: codex/operator                                                       │                    │
+╰────────────────────╭ Agent report #1 · Running · project ───────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
+│• Task created      │Question: Why is it waiting?                                                │                    │
+│                    │Task: the current task                                                      │                    │
+│                    │Requested by human: owner                                                   │                    │
+│                    │Model: codex/operator                                                       │                    │
 │                    │Started <date> · running for <t>                                            │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
@@ -483,21 +483,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED REPORT · 120x36 · keyboard
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -520,21 +520,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CAUSE · 120x36 · keyboard
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -557,21 +557,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO [owner only] · 120x36 · keyboard
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -594,7 +594,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OTHER PROJECT SELECTED · 120x36 · keyboard+mouse
@@ -1008,14 +1008,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Explain me
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; check╭ Agent report #1 · Running · project ───────────────────────────────────────╮                    │
-│Can run · u Readines│Agent report #1 · Running                                                   │                    │
-│Budget 0 of 3 used  │Question: Explain the current state                                         │                    │
-╰────────────────────│Task: the current task                                                      │────────────────────╯
-╭ Activity · #1 ─────│Requested by human: owner                                                   │─────[Enter Details]╮
-│• #1 created: Explai│Model: codex/operator                                                       │                    │
+╰────────────────────╭ Agent report #1 · Running · project ───────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Agent report #1 · Running                                                   │─────[Enter Details]╮
+│• Task created      │Question: Explain the current state                                         │                    │
+│                    │Task: the current task                                                      │                    │
+│                    │Requested by human: owner                                                   │                    │
+│                    │Model: codex/operator                                                       │                    │
 │                    │Started <date> · running for <t>                                            │                    │
 │                    │Usage: tokens not reported                                                  │                    │
 │                    │Cost: not reported (limit $2.00) · time limit 15m 00s                       │                    │
@@ -1038,21 +1038,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
 Agent report #1 started · closing keeps it running
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED REPORT · 120x36 · mouse
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -1075,21 +1075,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO CAUSE · 120x36 · mouse
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -1112,21 +1112,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCROLLED TO [owner only] · 120x36 · mouse
  project : ○ #1 Explain me
  1 Current  2 Queue  ╭ Agent report #1 · Finished · project ──────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Agent report #1 · Finished                                                  │────────────────────╮
-│Setup · Next: Owner │                                                                            │                    │
+│Ready               │                                                                            │                    │
 │○ Setup → ○ Baseline│WHAT HAPPENED                                                               │                    │
-│Ready · r Run; check│Fixture account of what happened.                                           │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │CAUSE                                                                       │                    │
-╰────────────────────│Fixture cause from the records.                                             │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• #1 created: Explai│Shown by:                                                                   │                    │
+╰────────────────────│Fixture account of what happened.                                           │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │CAUSE                                                                       │                    │
+│                    │Fixture cause from the records.                                             │                    │
+│                    │                                                                            │                    │
+│                    │Shown by:                                                                   │                    │
 │                    │- event 1: The latest recorded event                                        │                    │
 │                    │- command df -h .: The disk has room                                        │                    │
 │                    │- attempt 987654: An attempt that does not exist [not found in ktask        │                    │
@@ -1149,7 +1149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc        │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [f Fix] [Older] [Newer] [b Reports] [Up] [Down] [Close]              │────────────────────╯
-#1 [r Run] [Enter Det│                                                                            │] [a Add] [F8 More]
+[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
 Agent report #1 start╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAST REPORTS · 120x36 · mouse

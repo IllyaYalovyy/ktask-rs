@@ -2,16 +2,16 @@
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                                                                    │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit → ○ Push                 │
-│Failed check with review finding                                                                                      │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Budget 1 of 3 used                                                                                                    │
+│Why: Failed check with review finding                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Failed check with review finding                        ││Goal: Persist a real task                                 │
-│• Current task attem╭ Mark done #1 Failed current ───────────────────────────────────────────────╮                    │
-│• #1 created: Failed│Records the task as done by your decision and moves it to History.          │                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Current task attempt recorded                           ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
+│                    ╭ Mark done #1 Failed current ───────────────────────────────────────────────╮                    │
+│                    │Records the task as done by your decision and moves it to History.          │                    │
 │                    │A live attempt stops first and its uncommitted changes are stashed; commit  │                    │
 │                    │them first to keep them in the tree.                                        │                    │
 │                    │                                                                            │                    │
@@ -30,21 +30,19 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED FAILED DONE · 120x34 · keyboard+mouse
  project : ○ #2 Pending done
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Run blocked · Missing check and role models · u Readiness                                                             │
-│Run blocked (5) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Missing check and role models                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #2 created: Pending done                                ││Goal: Persist a real task                                 │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -64,8 +62,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#2 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 #1 marked done
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARKED DONE HISTORY · 120x34 · keyboard+mouse

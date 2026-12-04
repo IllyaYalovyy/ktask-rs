@@ -42,7 +42,7 @@ impl DemoWorkspace {
         screen.history_catalog.selected = screen.history.first().map(|t| t.id);
         if !screen.queue.is_empty() {
             screen.events = vec![
-                "Check failed · #1".into(),
+                "Check failed".into(),
                 "Execution stopped".into(),
                 "Stopped for a decision".into(),
             ];
@@ -60,7 +60,7 @@ impl DemoWorkspace {
         }
     }
 
-    fn start_current(&mut self, screen: &mut Screen) {
+    fn start_current(&mut self, screen: &mut Screen, restart_limits: bool) {
         let Some(task) = screen.current() else { return };
         if task.ready().is_none() {
             screen.message("Approve a revision before execution");
@@ -96,6 +96,11 @@ impl DemoWorkspace {
                 attempt.logs.push("Resumed same attempt and session".into());
             }
         } else {
+            if restart_limits {
+                task.attempt_number = 1;
+            } else if task.status() == Status::Failed {
+                task.attempt_number += 1;
+            }
             task.stored_status = None;
             let session = task.attempts.last().and_then(|a| a.session).unwrap_or(id);
             task.attempts
@@ -153,7 +158,7 @@ impl DemoWorkspace {
                         || (repaired.is_some() && t.status() == Status::Failed))
             })
         {
-            self.start_current(screen);
+            self.start_current(screen, false);
         }
     }
 
@@ -187,7 +192,7 @@ impl DemoWorkspace {
                 .current()
                 .is_some_and(|t| t.id == id && t.definition().kind.runs_ai())
         {
-            self.start_current(screen);
+            self.start_current(screen, false);
         }
         Ok(())
     }
@@ -833,7 +838,7 @@ impl Backend for DemoWorkspace {
             {
                 screen.dialog = Self::answer_form(screen);
             }
-            Action::Run => self.start_current(screen),
+            Action::Run => self.start_current(screen, true),
             Action::SetStopAfter => {
                 let id = screen.selected_task().expect("enabled task").id;
                 let task = screen
@@ -961,7 +966,7 @@ impl Backend for DemoWorkspace {
                 let restart = matches!(dialog.kind, DialogKind::Restart(_));
                 self.apply_control(screen, dialog)?;
                 if restart {
-                    self.start_current(screen);
+                    self.start_current(screen, true);
                 }
             }
             DialogKind::Move(proposal) => {
@@ -1038,6 +1043,7 @@ impl Backend for DemoWorkspace {
             }
             DialogKind::Config | DialogKind::ResetConfig => return self.configure(screen, dialog),
             DialogKind::Readiness
+            | DialogKind::Quit
             | DialogKind::About
             | DialogKind::Help
             | DialogKind::Stats
@@ -1300,18 +1306,6 @@ impl Backend for DemoWorkspace {
             ("Esc Back", Action::Back),
             ("S Stats", Action::Stats),
         ]
-    }
-
-    fn running_situation(&self, _task: &Task) -> String {
-        "Running (simulated)".into()
-    }
-
-    fn ready_situation(&self) -> &'static str {
-        "Ready · r Run starts a simulated attempt"
-    }
-
-    fn activity_title(&self, _task: usize) -> String {
-        " Activity ".into()
     }
 
     fn history_scope(&self) -> &'static str {

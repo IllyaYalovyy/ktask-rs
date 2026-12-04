@@ -19,7 +19,7 @@
 │                                        ││This project is open ·    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UPDATED READINESS · 70x22 · keyboard+mouse
  alpha : No current task
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││This project is open ·    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS WHILE INSPECTION RUNS · 110x30 · keyboard+mouse
  alpha : No current task
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ UPDATED READINESS · 110x30 · keyboard+mouse
  alpha : No current task
@@ -104,5 +104,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

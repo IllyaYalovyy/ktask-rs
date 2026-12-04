@@ -2,23 +2,23 @@
  project : ‖ #1 Survive a killed runner
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
+│Runner stopped · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review   ? → ○ Validate → ○ Commit → – Push             │
-│Supervisor missing · Resume continues the attempt                                                                     │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · The supervisor stopped unexpectedly; Resume continues this attempt                              │
+│Why: The runner exited before the attempt finished                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume continues   ││Goal: Create result.txt containing verified               │
 │  this attempt                                            ││Proof: result.txt contains verified                       │
-│• The supervisor stopped unexpectedly; Resume continues   ││                                                          │
-│  this attempt                                            ││                                                          │
-│• Workflow · Review · repair round 0/10                   ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Survive a killed runner                     ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -26,30 +26,30 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KILLED SUPERVISOR PATH · 120x30 · keyboard+mouse
  project : ‖ #1 Survive a killed runner
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
+│Runner stopped · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review   ? → ○ Validate → ○ Commit → – Push             │
-│Supervisor missing · Resume continues the attempt                                                                     │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused ╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
-╰────────────────────│#1 Survive a killed runner                                                  │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• The supervisor sto│Attempt 1 · Paused                                                          │ified               │
-│  this attempt      │Current · Review · waiting                                                  │                    │
-│• The supervisor sto│✓ Setup · passed · <t>                                                      │                    │
-│  this attempt      │✓ Implement · passed · <t>                                                  │                    │
-│• Workflow · Review │✓ Verify · passed · <t> · build · executed                                  │                    │
-│• Workflow · Check ·│× Review · interrupted · time unknown                                       │                    │
-│• Workflow · Impleme│                                                                            │                    │
-│• Supervisor started│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-│• Current task attem│                                                                            │                    │
-│• #1 created: Surviv│[Copy] [Close] [Up] [Down]                                                  │                    │
+│Why: The runner exited before the attempt finished                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────╭ Attempt workflow ──────────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• The supervisor sto│#1 Survive a killed runner                                                  │ified               │
+│  this attempt      │                                                                            │                    │
+│• Entered Verify    │Attempt 1 · Paused                                                          │                    │
+│• Entered Implement │Current · Review · waiting                                                  │                    │
+│• Current task attem│✓ Setup · passed · <t>                                                      │                    │
+│• Task created      │✓ Implement · passed · <t>                                                  │                    │
+│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │× Review · interrupted · time unknown                                       │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
@@ -57,8 +57,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KILLED SUPERVISOR RESUMED · 120x30 · keyboard+mouse
  project : No current task
@@ -89,30 +89,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KILLED SUPERVISOR SETTLED · 70x22 · keyboard+mouse
  project : ‖ #1 Survive a killed runner
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                    │
+│Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ‖ Review   ? → ○ Validate → ○ Commit → – Push                     │
-│Supervisor missing · Resume continues the attempt                   │
-│Budget 0 of 3 used                                                  │
-│Single run · paused · The supervisor stopped unexpectedly; Resume c…│
+│Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• The supervisor stopped         ││Goal: Create result.txt containi…│
 │  unexpectedly; Resume continues…││Proof: result.txt contains verif…│
-│• The supervisor stopped         ││                                 │
-│  unexpectedly; Resume continues…││                                 │
-│• Workflow · Review · repair     ││                                 │
-│  round 0/10                     ││                                 │
-│• Workflow · Check · repair      ││                                 │
+│• Entered Verify                 ││                                 │
+│• Entered Implement              ││                                 │
+│• Current task attempt recorded  ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KILLED SUPERVISOR PATH · 70x22 · keyboard+mouse
  project : ‖ #1 Survive a killed runner
@@ -134,8 +134,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KILLED SUPERVISOR RESUMED · 70x22 · keyboard+mouse
  project : No current task
@@ -158,5 +158,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

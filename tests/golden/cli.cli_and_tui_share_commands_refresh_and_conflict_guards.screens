@@ -2,24 +2,24 @@
  run-000000 : ○ #1 Added through CLI
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing project check · u Readiness                   │
-│Run blocked (6) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 created: Added through CLI  ││Goal: Goal                       │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Goal                       │
 │                                 ││Proof: Check                     │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFLICT · 70x22 · mouse
  run-000000 : ○ #1 Added through CLI
@@ -42,5 +42,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Task settings] [Copy] [Apply] [Cancel]                             │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -33,7 +33,7 @@
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 120x36 · keyboard+mouse
  project : No current task
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Overview] [Summary] [Reviews] [Results] [Output] [Transcript +] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report in attempt summary · 80x24 · keyboard+mouse
  project : No current task
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] ││
 ╰│                                                                            │╯
 #│                                                                            │
-R╰────────────────────────────────────────────────────────────────────────────╯
+ ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ changed screens report text · 80x24 · keyboard+mouse
  project : No current task
@@ -120,5 +120,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││[Overview] [Summary] [Reviews] [Results] [Output] [Transcript +] [Find]     ││
 ╰│[Down] [Close] [Copy]                                                       │╯
 #│                                                                            │
-R╰────────────────────────────────────────────────────────────────────────────╯
+ ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

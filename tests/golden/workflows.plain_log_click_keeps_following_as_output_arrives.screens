@@ -2,14 +2,12 @@
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Supervisor · Attempt 2                               │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
@@ -17,22 +15,22 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER PLAIN CLICK · 70x22 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Supervisor · Attempt 2                               │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
@@ -40,22 +38,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG FOLLOWING AFTER OUTPUT · 70x22 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Review · Next: Reviewer · Attempt 2                                 │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ▶ Review   ?│
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
@@ -63,21 +61,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review: checking the result                                         │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG BEFORE PLAIN CLICK · 120x30 · keyboard
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Supervisor · Attempt 2                                                                                 │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
 │Executor: inspected the task                                                                                          │
 │Executor: implementing                                                                                                │
@@ -94,21 +92,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER PLAIN CLICK · 120x30 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Supervisor · Attempt 2                                                                                 │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │○ Setup → – Baseline → ✓ Implement   ? → ▶ Verify   ? → ○ Review → ○ Validate → – Commit → – Push                     │
-│Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
 │Executor: inspected the task                                                                                          │
 │Executor: implementing                                                                                                │
@@ -125,21 +123,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG FOLLOWING AFTER OUTPUT · 120x30 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
-│Review · Next: Reviewer · Attempt 2                                                                                   │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ▶ Review   ? → ○ Validate → – Commit → – Push                 │
-│Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
 │Executor: inspected the task                                                                                          │
 │Executor: implementing                                                                                                │
@@ -156,7 +154,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

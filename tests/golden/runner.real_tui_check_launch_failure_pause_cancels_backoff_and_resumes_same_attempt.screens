@@ -2,13 +2,11 @@
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│storage: Permission denied (os error 13)                                                                              │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -29,21 +27,21 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · keyboard
  project : ‖ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -64,8 +62,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH RESUMED · 120x34 · keyboard+mouse
@@ -101,19 +101,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH BEFORE PAUSE · 120x34 · mouse
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Supervisor · Attempt 1                                                                                 │
+│Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│storage: Permission denied (os error 13)                                                                              │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -134,21 +132,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · mouse
  project : ‖ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 1 used                                                                                                    │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
@@ -169,7 +167,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

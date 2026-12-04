@@ -2,26 +2,26 @@
  project : ○ #1 Retain verified checkpoint
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt 1                                                                                                 │
+│Ready                                                                                                                           │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → × Push <t>           │
-│Ready · r Run; checks and repair run automatically                                                                              │
-│Can run · u Readiness                                                                                                           │
-│Budget 0 of 3 used                                                                                                              │
-│Single run · stopped · Stopped: Change delivery settings                                                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
+╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                   ││Goal: Create result.txt containing verified                    │
 │• Stopped: Change delivery settings                            ││Proof: result.txt contains verified                            │
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
-│• Workflow · Complete · repair round 0/10                      ││                                                               │
-│• Workflow · Validate · repair round 0/10                      ││                                                               │
-│• Workflow · Review · repair round 0/10                        ││                                                               │
-│• Workflow · Check · repair round 0/10                         ││                                                               │
-│• Workflow · Implement · repair round 0/10                     ││                                                               │
+│• Entered Validate                                             ││                                                               │
+│• Entered Review                                               ││                                                               │
+│• Entered Verify                                               ││                                                               │
+│• Entered Implement                                            ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
-│• #1 created: Retain verified checkpoint                       ││                                                               │
+│• Task created                                                 ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
+│                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
@@ -32,8 +32,8 @@
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [o Report] [g Path] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue after run · 130x36 · keyboard
  project : No current task
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue history · 130x36 · keyboard
  project : No current task
@@ -107,5 +107,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                   ││                                           │
 ╰───────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

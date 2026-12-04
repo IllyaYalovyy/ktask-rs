@@ -2,18 +2,18 @@
  project : ‖ #1 Lost supervisor
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                         │
+│Paused · <t> · attempt 1 of 3                                                                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                     │
-│Budget 0 of 3 used                                                                                          │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• Paused; useful work and session retained           ││Goal: Create result.txt containing verified          │
-│• Pause requested; stopping worker                   ││Proof: result.txt contains verified                  │
-│• Workflow · Implement · repair round 0/10           ││                                                     │
-│• Current task attempt recorded                      ││                                                     │
-│• #1 created: Lost supervisor                        ││                                                     │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Pause requested; stopping worker                   ││Goal: Create result.txt containing verified          │
+│• Current task attempt recorded                      ││Proof: result.txt contains verified                  │
+│• Task created                                       ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -28,8 +28,8 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Queue · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -62,7 +62,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││cache read unknown · cache     │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused History · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 [/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused Config · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ paused About · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -161,7 +161,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED paused · 110x32 · keyboard
  project : No current task
@@ -194,24 +194,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE WAIT · 110x32 · keyboard
  project : ◷ #1 Lost supervisor
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Supervisor · Attempt 1                                                                    │
+│Waiting for provider reset · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Codex limit · Until <date> · continues automatically                                                        │
-│Resumes in <t>                                                                                              │
-│Budget 0 of 3 used                                                                                          │
+│Why: Codex limit · Until <date> · continues automatically                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• Provider rate limited; retrying <date> with        ││Goal: Create result.txt containing verified          │
-│  the same attempt and session                       ││Proof: result.txt contains verified                  │
-│• Workflow · Implement · repair round 0/10           ││                                                     │
-│• Current task attempt recorded                      ││                                                     │
-│• #1 created: Lost supervisor                        ││                                                     │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
+│• Task created                                       ││Proof: result.txt contains verified                  │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -226,29 +226,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOST waiting · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                         │
+│Runner stopped · <t> · attempt 1 of 3                                                                       │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Supervisor missing · Resume continues the attempt                                                           │
-│Budget 0 of 3 used                                                                                          │
-│Single run · paused · The supervisor stopped unexpectedly; Resume continues this attempt                    │
+│Why: The runner exited before the attempt finished                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
 │  continues this attempt                             ││Proof: result.txt contains verified                  │
-│• The supervisor stopped unexpectedly; Resume        ││                                                     │
-│  continues this attempt                             ││                                                     │
 │• Provider rate limited; retrying <date> with        ││                                                     │
 │  the same attempt and session                       ││                                                     │
-│• Workflow · Implement · repair round 0/10           ││                                                     │
 │• Current task attempt recorded                      ││                                                     │
-│• #1 created: Lost supervisor                        ││                                                     │
+│• Task created                                       ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -259,8 +259,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Queue · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -293,7 +293,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││cache read unknown · cache     │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Resume] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting History · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -326,7 +326,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 [/ Search] [f Filter] [E Export] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting Config · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -359,7 +359,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting About · 110x32 · keyboard
  project : ‖ #1 Lost supervisor
@@ -392,7 +392,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT SUPERVISOR MISSING · 110x32 · mouse
  project : ‖ #1 Lost supervisor
@@ -425,7 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUMED waiting · 110x32 · mouse
  project : No current task
@@ -458,5 +458,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

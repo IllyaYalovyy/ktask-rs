@@ -2,13 +2,13 @@
  project : ○ #1 Live ownership
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Run blocked         ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │‖ Setup → – Baseline│Run blocked · 2 blocker(s)                                                  │                    │
-│Run blocked · Superv│                                                                            │diness              │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 created: Live o│OK · Task                                                                   │ified               │
+│Why: Supervisor owne│                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+│• Task created      │OK · Approval                                                               │ified               │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
@@ -32,21 +32,21 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS CHECKS LINK · 120x36 · keyboard+mouse
  project : ○ #1 Live ownership
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Run blocked · Supervisor ownership: A live supervisor owns the workspace; wait for release · u Readiness              │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Supervisor ownership: A live supervisor owns the workspace; wait for release                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Live ownership                              ││Goal: Create result.txt containing verified               │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
 │                    │Select a check, then Apply to edit or enable/disable.                       │                    │
@@ -69,21 +69,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS OWNERS RELEASED · 120x36 · keyboard+mouse
  project : ○ #1 Live ownership
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Ready · r Run; check│Can run · 0 blocker(s)                                                      │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 created: Live o│OK · Task                                                                   │ified               │
+╰────────────────────│Can run · 0 blocker(s)                                                      │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │OK · Execution state                                                        │ified               │
+│                    │OK · Project checks                                                         │                    │
+│                    │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
@@ -106,8 +106,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS OWNERS LAUNCHED · 120x36 · keyboard+mouse
  project : No current task
@@ -144,5 +144,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

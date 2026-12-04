@@ -19,7 +19,7 @@ Search: done▏
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Apply search] [Esc Cancel search]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TUI SEARCH cancelled · 70x22 · keyboard
  project : ○ #3 Charlie waiting
@@ -42,5 +42,5 @@ Search: cancelled▏
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Apply search] [Esc Cancel search]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

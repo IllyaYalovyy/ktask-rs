@@ -2,38 +2,38 @@
  project : ✗ #1 Failed with stale worker
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮─[g Path]─[o Report]╮
-│Repair · Next: Owner│Can run · 0 blocker(s)                                                      │                    │
+│Failed · <t> · attemp│Can run · 0 blocker(s)                                                      │                    │
 │✓ Setup <t> → – Base│                                                                            │mit → – Push        │
-│command conflict: In│OK · Execution state                                                        │                    │
-│Failed · r Retry kee│OK · Project checks                                                         │                    │
-│↶ Repair → Repair · │OK · Approval                                                               │1 column 0          │
-│Budget 0 of 3 used  │OK · Task                                                                   │                    │
-│Single run · stopped│OK · execution model                                                        │ while parsing a va…│
-╰────────────────────│OK · review model                                                           │────────────────────╯
-┏ ■ EXECUTION STOPPED│OK · validation model                                                       │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: command conf│OK · remediation model                                                      │                    ┃
-┃Not resolved automat│OK · Writable workers (execution and repair) · Agent network Off · Codex    │would fail the same ┃
-┃way.                │OK · Codex CLI                                                              │                    ┃
-┃Next: Fix the cause │OK · Read-only sandbox                                                      │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · Commit identity: Project Author <project@example.com>                  │━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────│OK · Supervisor ownership                                                   │─────[Enter Details]╮
-│• command conflict: │OK · Worker ownership                                                       │ified               │
-│  parsing a value at│OK · Workspace baseline                                                     │                    │
-│• Workflow · Fix · r│                                                                            │                    │
-│  Why: command confl│Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
-│• Workflow · Remedia│conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
-│  Why: command confl│column 0 The provider or environment failed 3 attempts in a row; another    │                    │
-│• Current task attem│retry would fail the same way.                                              │                    │
-│• command conflict: │                                                                            │                    │
-│  parsing a value at│After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│• Workflow · Fix · r│no attempt.                                                                 │                    │
-│  Why: command confl│Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
-│• Workflow · Remedia│                                                                            │                    │
-│  Why: command confl│[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
-│• Current task attem│                                                                            │                    │
+│Why: command conflic│OK · Execution state                                                        │e provider or       │
+│environment failed 3│OK · Project checks                                                         │                    │
+╰────────────────────│OK · Approval                                                               │────────────────────╯
+╭ Activity ──────────│OK · Task                                                                   │─────[Enter Details]╮
+│• Current task attem│OK · execution model                                                        │ified               │
+│• command conflict: │OK · review model                                                           │                    │
+│  parsing a value at│OK · validation model                                                       │                    │
+│• Entered Repair    │OK · remediation model                                                      │                    │
+│• Entered Repair    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│• Current task attem│OK · Codex CLI                                                              │                    │
+│• command conflict: │OK · Read-only sandbox                                                      │                    │
+│  parsing a value at│OK · Commit identity: Project Author <project@example.com>                  │                    │
+│• Entered Implement │OK · Supervisor ownership                                                   │                    │
+│• Current task attem│OK · Worker ownership                                                       │                    │
+│• Task created      │OK · Workspace baseline                                                     │                    │
+│                    │                                                                            │                    │
+│                    │Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
+│                    │conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
+│                    │column 0 The provider or environment failed 3 attempts in a row; another    │                    │
+│                    │retry would fail the same way.                                              │                    │
+│                    │                                                                            │                    │
+│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
+│                    │no attempt.                                                                 │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
+│                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-#1 [r Retry] [Enter D╰────────────────────────────────────────────────────────────────────────────╯[c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D╰────────────────────────────────────────────────────────────────────────────╯eadiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse
  project : No current task
@@ -70,5 +70,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

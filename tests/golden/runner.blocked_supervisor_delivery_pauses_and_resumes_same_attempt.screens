@@ -2,20 +2,20 @@
  project : ‖ #1 Keep blocked outcome
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                                   │
+│Paused · <t> · attempt 1 of 3 · stops after this task                                                                 │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · Paused: Resource limit: managed scratch exceeded; worker stopped and its scratch deleted, and c…│
+│Why: Resource limit: managed scratch exceeded; worker stopped and its scratch deleted, and captured evidence          │
+│retained, but guardian output delivery was incomplete.                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Stop after completion set                               ││Stop after completion                                     │
-│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Resource limit: managed scratch exceeded; worker        ││Proof: result.txt contains verified                       │
-│  stopped and its scratch deleted, and captured evidence… ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Goal: Create result.txt containing verified               │
+│• Supervisor yielded this attempt for resume              ││Proof: result.txt contains verified                       │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Keep blocked outcome                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -32,8 +32,8 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Clear stop after] [T Restart] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKED SUPERVISOR PTY recovered · 120x36 · keyboard+mouse
  project : ○ #2 Do not advance the queue
@@ -70,5 +70,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -2,14 +2,12 @@
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Worker · Attempt 2                                │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │                                                                    │
 │                                                                    │
@@ -17,22 +15,22 @@
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM PAUSED · 70x22 · mouse
  demo workspace : ‖ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Owner · Attempt 2                                 │
+│Paused · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │Paused by user; progress retained                                   │
 │                                                                    │
@@ -40,19 +38,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Close output] [g Path] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM HUMAN · 70x22 · mouse
  demo workspace : ○ #2 Approve the queue interaction
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Your task                                                           │
 │○ Setup → – Baseline → – Implement → – Verify → – Review            │
 │→ – Validate → – Commit → – Push                                    │
-│Human task · D Mark done when it is done                            │
-│Budget 0 of 3 used                                                  │
+│Why: This task is assigned to you                                   │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• #1 done · Marked done by owner ││Goal: Inspect the queue and mark…│
@@ -63,22 +62,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Workspace #1: retained for     ││                                 │
 │  same-task retry/resume (mock)  ││                                 │
 │• #1 stopped · changes stashed   ││                                 │
+│  (mock) · Run starts it fresh   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [D Mark done] [Enter Details] [B Stop after] [x Cancel] [F8 More]
+[D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 #1 done · Marked done by owner
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION SELECTED · 70x22 · mouse
  demo workspace : ! #3 Choose the export format
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                 │
+│Needs input · <t> · attempt 1 of 3                                  │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│The worker needs your answer · r Answer · s Stop returns it to Pend…│
-│Simulation · step <n>/6                                             │
-│Budget 0 of 3 used                                                  │
+│Why: The worker is waiting for your answer                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Question from the work[w Answer]╮
+╭ Activity ─────────────[l Events]╮╭ Question from the worker ───────╮
 │• Current task needs your answer ││Which export format should be    │
 │• Current running · simulation   ││used?                            │
 │  only                           ││                                 │
@@ -86,15 +84,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  cleaned (mock)                 ││                                 │
 │• Workspace #3: useful work      ││                                 │
 │  checkpointed (mock); existing… ││                                 │
+│• #2 done · Marked done by owner ││                                 │
+│• #1 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#3 [r Answer] [Enter Details] [o Log] [g Path] [Copy] [F8 More]
+[r Answer] [Enter Details] [s Stop] [D Mark done] [c Models] [F8 More]
 Current task needs your answer
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
  demo workspace : ! #3 Choose the export format
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                 │
+│Needs input · <t> · attempt 1 of 3                                  │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 ╭ Answer AI question ────────────────────────────────────────────────╮
 │Which export format should be used?                                 │
@@ -108,9 +108,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│  checkpointed (mock); existing… ││                                 │
+│• #1 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#3 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Answer] [Enter Details] [s Stop] [D Mark done] [c Models] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse

@@ -2,15 +2,15 @@
  project : ○ #1 External setup repair
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Run blocked · Missin│Run blocked · 1 blocker(s)                                                  │                    │
-│Run blocked (1) · u │                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 revision 2 save│OK · Task                                                                   │ified               │
-│• #1 created: Extern│OK · execution model                                                        │                    │
+│Why: Missing review │Run blocked · 1 blocker(s)                                                  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
+│• revision 2 saved  │OK · Project checks                                                         │ified               │
+│• Task created      │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
 │                    │BLOCK · review model: No model selected → m Models                          │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
@@ -32,23 +32,23 @@
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS EXTERNAL MODEL REFRESHED · 120x36 · keyboard+mouse
  project : ○ #1 External setup repair
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Ready · r Run; check│Can run · 0 blocker(s)                                                      │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 revision 3 save│OK · Task                                                                   │ified               │
-│• #1 revision 2 save│OK · execution model                                                        │                    │
-│• #1 created: Extern│OK · review model                                                           │                    │
+╰────────────────────│Can run · 0 blocker(s)                                                      │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• revision 3 saved  │OK · Execution state                                                        │ified               │
+│• revision 2 saved  │OK · Project checks                                                         │                    │
+│• Task created      │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
@@ -69,23 +69,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REFRESH ERROR · 120x36 · keyboard+mouse
  project : ○ #1 External setup repair
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: — · No attempts yet                                                                                     │
+│Queued                                                                                                                │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Queued · u Readiness                                                                                                  │
-│Run blocked (1) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 3 saved                                     ││Goal: Create result.txt containing verified               │
-│• #1 revision 2 save╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│• #1 created: Extern│Run blocked · 1 blocker(s)                                                  │                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 3 saved                                        ││Goal: Create result.txt containing verified               │
+│• revision 2 saved                                        ││Proof: result.txt contains verified                       │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│                    │Run blocked · 1 blocker(s)                                                  │                    │
 │                    │                                                                            │                    │
 │                    │BLOCK · Refresh failed: database: no such table: execution_sessions →       │                    │
 │                    │Refresh before running                                                      │                    │
@@ -106,8 +106,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS EXTERNAL MODEL COMPLETE · 120x36 · keyboard+mouse
  project : No current task
@@ -144,5 +144,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

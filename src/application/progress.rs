@@ -41,7 +41,7 @@ impl Phase {
             Self::Baseline => "Starting checks",
             Self::Implement => "Implement",
             Self::Judge | Self::FinalJudge => "Remediate",
-            Self::Fix => "Fix",
+            Self::Fix => "Repair",
             Self::Integrate => "Integrate remote changes",
             Self::Check => "Check",
             Self::Review => "Review",
@@ -49,6 +49,15 @@ impl Phase {
             Self::VerifyFix => "Check the remediator's fix",
             Self::Replanned | Self::Complete => "Complete",
         }
+    }
+}
+
+pub(crate) fn display_label(message: &str) -> std::borrow::Cow<'_, str> {
+    const LEGACY: &str = "Workflow · Fix · repair round ";
+    if let Some(rest) = message.strip_prefix(LEGACY) {
+        format!("Workflow · Repair · repair round {rest}").into()
+    } else {
+        message.into()
     }
 }
 

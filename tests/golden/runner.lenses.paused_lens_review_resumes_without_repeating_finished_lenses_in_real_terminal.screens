@@ -2,19 +2,19 @@
  project : ▶ #1 Pause between lenses
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Reviewer · Attempt 1                                                                                   │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
-│Workflow · Review · repair round 0/10 · p Pause · s Stop                                                              │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Workflow · Review · repair round 0/10                   ││Goal: Create result.txt containing verified               │
-│• Workflow · Check · repair round 0/10                    ││Proof: result.txt contains verified                       │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Verify                                          ││Goal: Create result.txt containing verified               │
+│• Entered Implement                                       ││Proof: result.txt contains verified                       │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Pause between lenses                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -30,29 +30,29 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS REVIEW PAUSED · 120x34 · keyboard+mouse
  project : ‖ #1 Pause between lenses
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ‖ Review <t> → ○ Validate → ○ Commit → – Push             │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
-│• Pause requested; stopping worker                        ││                                                          │
-│• Workflow · Review · repair round 0/10                   ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
+│• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Entered Verify                                          ││                                                          │
+│• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Pause between lenses                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS WORKFLOW AFTER RESUME · 120x34 · keyboard+mouse
@@ -101,7 +101,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS RESULTS · 120x34 · keyboard+mouse
  project : No current task
@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Overview] [Summary] [Reviews] [Failures] [Output] [Transcripts] [Find]     │                    │
 ╰────────────────────│[Down] [Close] [Copy]                                                       │────────────────────╯
 #1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LENS SUMMARY · 120x34 · keyboard+mouse
  project : No current task
@@ -171,5 +171,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Copy]                                                                      │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C╰────────────────────────────────────────────────────────────────────────────╯[E Export] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

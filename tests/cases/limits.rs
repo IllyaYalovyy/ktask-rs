@@ -287,16 +287,18 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                 "8388608",
             ])?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            let resumed_bar = "#1 [r Resume] [+ Raise and resume] [Enter Details]";
+            let resumed_bar = "[r Resume] [+ Raise and resume]";
             let raised = t.screen("Resume leads after an external increase", |s| {
-                s.contains("+ Raise to 8388608")
+                s.contains("│Why: Limit scratch_bytes")
                     && s.lines()
                         .nth(usize::from(rows - 3))
                         .is_some_and(|line| line.starts_with(resumed_bar))
             })?;
             crate::support::record("RESUME AND OPTIONAL RAISE", mouse, &raised);
             press(&mut t, mouse, "+ Raise and resume", "+")?;
-            t.screen("Optional raise opens", |s| s.contains("╭ Raise and resume"))?;
+            t.screen("Optional raise opens", |s| {
+                s.contains("╭ Raise and resume") && s.contains("8388608")
+            })?;
             t.send("\x1b")?;
             t.screen("Optional raise closes", |s| {
                 !s.contains("╭ Raise and resume")
@@ -304,7 +306,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
 
             f.ok(&["limits", "scratch_bytes", "--ceiling", "4194304"])?;
             let capped = t.screen("Raise still offers its explanation at the ceiling", |s| {
-                s.contains("Cannot raise · + explains")
+                s.contains("│Why: Limit scratch_bytes")
                     && s.lines()
                         .nth(usize::from(rows - 3))
                         .is_some_and(|line| line.starts_with(resumed_bar))
@@ -325,6 +327,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
             assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
             assert_eq!(finished["attempts"][0]["id"], attempt);
             f.supervisor_stopped()?;
+            t.screen("resumed task completed", |s| s.contains("Queue complete."))?;
             t.send("q")?;
             t.finish()?;
             f.no_scratch()?;
@@ -338,10 +341,7 @@ fn assert_raise_leads(screen: &str, rows: u16) {
         .lines()
         .nth(usize::from(rows - 3))
         .unwrap_or_default();
-    assert!(
-        bar.starts_with("#1 [+ Raise and resume] [Enter Details]"),
-        "{screen}"
-    );
+    assert!(bar.starts_with("[+ Raise and resume]"), "{screen}");
 }
 
 #[test]
@@ -358,9 +358,8 @@ fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> 
             }
             let paused = t.screen("pause with its limit", |s| {
                 s.contains("Limit scratch_bytes")
-                    && s.contains("Now 1048576 · needed")
-                    && s.contains("#1 [+ Raise and resume]")
-                    && s.contains("+ Raise to 4194304")
+                    && s.contains("now 1048576 · needed")
+                    && s.contains("[+ Raise and resume]")
             })?;
             assert_raise_leads(&paused, rows);
             crate::support::record("resource-pause", mouse, &paused);
@@ -1202,20 +1201,14 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
                 t.send("r")?;
             }
             let paused = t.screen("storage pause", |s| {
-                s.contains("Queue run · paused")
-                    && s.contains("Limit storage_max_bytes")
-                    && s.contains("Now 1048576")
+                s.contains("│Capacity limit")
+                    && s.contains("Why: Limit storage_max_bytes")
+                    && s.contains("now 1048576")
                     && s.contains("needed ")
-                    && s.contains("#1 [+ Raise and resume]")
-                    && s.contains("+ Raise to ")
+                    && s.contains("[+ Raise and resume]")
             })?;
             f.supervisor_stopped()?;
             let pause = storage_pause(&f)?;
-            let proposal = pause["proposal"].as_u64().unwrap();
-            assert!(
-                paused.contains(&format!("+ Raise to {proposal}")),
-                "{paused}"
-            );
             let reason: String = f.db()?.connection().query_row(
                 "SELECT reason FROM execution_sessions WHERE project_id=1 AND state='paused'",
                 [],
@@ -1236,7 +1229,7 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             );
             if cols == 120 {
                 assert!(
-                    paused.contains(&format!("(projected {projected} / {limit}")),
+                    paused.contains(&format!("needed {}", pause["measured"])),
                     "{paused}"
                 );
             }
@@ -1264,6 +1257,13 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             let dialog = t.screen("raise dialog", |s| {
                 s.contains("New value") && s.contains("[Raise and resume]")
             })?;
+            let body = support::dialog_text(&dialog, "Raise and resume", None);
+            let proposed: u64 = body
+                .split_once("New value ")
+                .and_then(|(_, field)| field.split_whitespace().next())
+                .ok_or("Missing proposed storage maximum")?
+                .trim_end_matches('▏')
+                .parse()?;
             crate::support::record("storage-raise", mouse, &dialog);
             if mouse {
                 t.click("Raise and resume")?;
@@ -1272,7 +1272,7 @@ fn storage_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> R
             }
             f.state("succeeded")?;
             assert_eq!(check_runs(&f), "xx");
-            assert!(storage_budget(&f)? > 1_048_576);
+            assert_eq!(storage_budget(&f)?, proposed);
             f.supervisor_stopped()?;
             let done = t.screen("queue complete", |s| {
                 s.contains("Queue complete") && s.contains("Queue run · complete")

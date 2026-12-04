@@ -17,8 +17,8 @@ use ratatui::{
     Frame,
     layout::{Constraint, Layout, Rect},
     style::{Color, Style},
-    text::{Line, Span},
-    widgets::{Block, BorderType, Paragraph, Wrap},
+    text::Line,
+    widgets::{Paragraph, Wrap},
 };
 
 /// Current Task commands, with the task's next step first.
@@ -47,12 +47,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         controls.extend(pause);
     }
     controls.extend(manual.then_some(done));
-    controls.extend([
-        ("Enter Details", Inspect),
-        (output_label(app), Output),
-        ("End Follow", Follow),
-        ("g Path", Workflow),
-    ]);
+    controls.extend([("Enter Details", Inspect), ("End Follow", Follow)]);
     // A queue waiting for the owner can still be paused, but its next action leads.
     if has_forward {
         controls.extend(pause);
@@ -90,8 +85,19 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     controls
 }
 
+pub(super) fn has_panel_action(app: &App, action: Action) -> bool {
+    let Some(task) = app.current() else {
+        return false;
+    };
+    match action {
+        Action::Inspect => task.attempts.last().is_none_or(|a| a.question.is_none()),
+        Action::Events => task.attempts.is_empty() || app.output == Output::Hidden,
+        _ => false,
+    }
+}
+
 fn brief(task: &Task, width: u16) -> Vec<Line<'static>> {
-    let mut lines = vec![
+    vec![
         Line::raw(shortened(
             &format!("Goal: {}", task.definition().goal),
             width.saturating_sub(2) as usize,
@@ -101,134 +107,31 @@ fn brief(task: &Task, width: u16) -> Vec<Line<'static>> {
             &format!("Proof: {}", task.definition().check.replace('\n', "; ")),
             width.saturating_sub(2) as usize,
         )),
-    ];
-    if task.stop_after_completion {
-        lines.insert(
-            0,
-            Line::styled("Stop after completion", Style::new().fg(WARN)),
-        );
-    }
-    if !task.follow_ups.is_empty() {
-        lines.push(Line::raw(shortened(
-            &format!(
-                "Follow-ups: {} · Queue for details",
-                task.follow_ups
-                    .iter()
-                    .map(|(id, _)| format!("#{id}"))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            ),
-            width.saturating_sub(2) as usize,
-        )));
-    }
-    lines
+    ]
 }
 
-/// The limit a paused task waits on, and evidence the latest attempt did not archive.
-fn resource_lines(task: &Task, width: usize) -> Vec<Line<'static>> {
-    let Some(attempt) = task.attempts.last() else {
-        return Vec::new();
-    };
-    let mut lines = Vec::new();
-    if let Some(pause) = attempt
-        .resource
+fn capacity_reason(app: &App, task: &Task) -> String {
+    if let Some(pause) = app
+        .launch_storage_pause
         .as_ref()
-        .filter(|_| task.status() == Status::Paused)
+        .filter(|pause| pause.task == task.id as i64)
     {
-        lines.push(format!("Limit {}", pause.limit));
-        lines.push(format!(
-            "Now {}{}",
-            pause.current,
-            pause
-                .measured
-                .map_or_else(String::new, |need| format!(" · needed {need}"))
-        ));
-        lines.push(match pause.proposal {
-            Some(to) => format!("+ Raise to {to} and resume"),
-            None => "Cannot raise · + explains".to_owned(),
-        });
-    }
-    if let Some(truncated) = &attempt.truncated {
-        lines.push(format!(
-            "Truncated evidence {}/{}",
-            truncated.archived_files, truncated.total_files
-        ));
-    }
-    // A byte budget's value and need are long numbers: wrap rather than cut them off.
-    lines
-        .into_iter()
-        .flat_map(|line| wrapped(&line, width.max(1)))
-        .map(|line| Line::styled(line, Style::new().fg(WARN)))
-        .collect()
-}
-
-/// The run's scope and recorded disposition, independent of the current task's phase.
-fn run_summary(app: &App) -> Option<String> {
-    let session = app.execution_session.as_ref()?;
-    if matches!(app.current_situation, Some(Situation::Provider(_))) {
-        return None;
-    }
-    if session.stopped_after_task.is_some() && session.state == "stopped" {
-        return Some(session.reason.clone());
-    }
-    let mode = if session.mode == "queue" {
-        "Queue run"
-    } else {
-        "Single run"
-    };
-    let alive = app.supervisor_alive == Some(true);
-    let (state, reason) = match session.state.as_str() {
-        "running" | "resume_requested" if !alive => (
-            "supervisor absent",
-            if session
-                .reason
-                .starts_with("Continuation could not be confirmed:")
-            {
-                session.reason.as_str()
-            } else {
-                "Supervisor absent; the next refresh pauses current, then r Resume"
-            },
-        ),
-        "running" => ("running", session.reason.as_str()),
-        "resume_requested" => ("continuing", session.reason.as_str()),
-        "waiting" if session.reason.starts_with("Waiting for answer:") => {
-            ("waiting", "Awaiting answer to current task")
+        if !pause.can_raise() {
+            return pause.offer();
         }
-        "waiting" => ("waiting", session.reason.as_str()),
-        "paused"
-            if alive
-                && app
-                    .current()
-                    .is_some_and(|task| task.status() == Status::Paused) =>
-        {
-            ("pausing", session.reason.as_str())
-        }
-        "paused"
-            if app
-                .readiness
-                .as_ref()
-                .is_some_and(|r| r.revision_adoption_blocked) =>
-        {
-            ("paused", "s Stop to decide the draft")
-        }
-        "paused" => ("paused", session.reason.as_str()),
-        "completed" if session.reason.starts_with("Queue complete") => ("complete", ""),
-        "completed" => ("complete", session.reason.as_str()),
-        _ => ("stopped", session.reason.as_str()),
-    };
-    let reason = super::stop_error(reason).unwrap_or(reason);
-    let mut summary = format!("{mode} · {state}");
-    if !reason.is_empty() {
-        summary.push_str(" · ");
-        summary.push_str(reason);
+        return format!("Storage capacity reserve reached: {}", pause.usage());
     }
-    Some(summary)
+    if let Some(pause) = task.attempts.last().and_then(|a| a.resource.as_ref()) {
+        let needed = pause
+            .measured
+            .map_or_else(String::new, |need| format!(" · needed {need}"));
+        return format!("Limit {} · now {}{needed}", pause.limit, pause.current);
+    }
+    "The project has reached a resource limit".into()
 }
 
 pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     let columns = usize::from(area.width.saturating_sub(2));
-    let run = run_summary(app)
-        .map(|summary| Line::styled(shortened(&summary, columns), Style::new().fg(ACCENT)));
     let Some(task) = app.current() else {
         let (first, second) = if !app.history.is_empty() {
             (
@@ -236,22 +139,35 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
                 "Inspect results in History, or add more work.",
             )
         } else if app.needs_initial_setup() {
-            (
-                "No current task.",
-                "Set up this project first: u Readiness lists what is missing.",
-            )
+            ("No current task.", "Project setup is required.")
         } else {
             ("No current task.", "Add or import work to begin.")
         };
         let mut lines = vec![Line::raw(first), Line::raw(second)];
-        lines.extend(run);
+        if let Some(session) = &app.execution_session {
+            if let Some(task) = session
+                .stopped_after_task
+                .filter(|_| session.state == "stopped")
+            {
+                lines.push(Line::raw(format!("Stopped after task #{task} completed")));
+            } else if session.state == "completed" {
+                let mode = if session.mode == "queue" {
+                    "Queue"
+                } else {
+                    "Single"
+                };
+                lines.push(Line::styled(
+                    format!("{mode} run · complete"),
+                    Style::new().fg(ACCENT),
+                ));
+            }
+        }
         frame.render_widget(Paragraph::new(lines).block(panel(" Ready ")), area);
         return;
     };
-    let (situation, tone) = situation(app, task, columns);
-    let mut lines = super::workflow::lines(app, task, columns, &situation, tone);
-    lines.extend(run);
-    lines.extend(resource_lines(task, columns));
+    let (status, tone) = status(app, task);
+    let reason = reason(app, task, status, columns);
+    let lines = super::workflow::lines(app, task, columns, status, tone, reason);
     let [workflow, body] = Layout::vertical([
         Constraint::Length((lines.len() as u16 + 2).min(area.height)),
         Constraint::Min(0),
@@ -259,13 +175,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     .areas(area);
     frame.render_widget(Paragraph::new(lines).block(panel(" Workflow ")), workflow);
     let question = task.attempts.last().and_then(|a| a.question.clone());
-    let activity_title = app.backend.activity_title(task.id);
     let output_visible = !task.attempts.is_empty() && app.output != Output::Hidden;
-    let body = if output_visible {
-        body
-    } else {
-        draw_stop_banner(frame, app, task, body)
-    };
     app.selection.zone(content(workflow));
     let output_label = output_label(app);
     if app.enabled(Action::Output) {
@@ -302,7 +212,6 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
                 .block(panel(" Question from the worker ").border_style(Style::new().fg(WARN))),
             right,
         );
-        panel_button(frame, app, right, "w Answer", Action::Answer);
     } else {
         frame.render_widget(
             Paragraph::new(brief(app.current().expect("current task"), right.width))
@@ -324,7 +233,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             } else {
                 activity
             })
-            .block(panel(activity_title)),
+            .block(panel(" Activity ")),
             left,
         );
         panel_button(frame, app, left, "l Events", Action::Events);
@@ -360,232 +269,151 @@ fn activity_lines(messages: &[String], width: usize, height: usize) -> Vec<Line<
     lines
 }
 
-/// The banner, when there is one, above the rest of Current; returns the remaining area.
-fn draw_stop_banner(frame: &mut Frame, app: &App, task: &Task, area: Rect) -> Rect {
-    let Some(body) = stop_banner(app, task) else {
-        return area;
-    };
-    // Every line wraps to the inner width; the banner grows to show all of it.
-    let inner = area.width.saturating_sub(2).max(1) as usize;
-    let rows: usize = body
-        .iter()
-        .map(|line| line.width().div_ceil(inner).max(1))
-        .sum();
-    let available = if area.height >= 6 {
-        area.height - 3
-    } else {
-        area.height
-    };
-    let height = (rows as u16 + 2).min(available);
-    if height < 3 {
-        return area;
-    }
-    let [banner, rest] =
-        Layout::vertical([Constraint::Length(height), Constraint::Min(0)]).areas(area);
-    frame.render_widget(
-        Paragraph::new(body).wrap(Wrap { trim: true }).block(
-            Block::bordered()
-                .border_type(BorderType::Thick)
-                .border_style(Style::new().fg(BAD))
-                .title(Line::styled(
-                    " ■ EXECUTION STOPPED ",
-                    Style::new().fg(Color::Black).bg(BAD).bold(),
-                )),
-        ),
-        banner,
-    );
-    rest
-}
-
-/// Why execution stopped on this task when its supervisor is not running: the reason, why
-/// the supervisor did not resolve it, and what the owner can do.
-fn stop_banner(app: &App, task: &Task) -> Option<Vec<Line<'static>>> {
-    if app.supervisor_alive != Some(false) {
-        return None;
-    }
-    if let Some(pause) = app
-        .launch_storage_pause
+fn launch_error(app: &App) -> Option<&str> {
+    app.execution_session
         .as_ref()
-        .filter(|pause| pause.task == task.id as i64 && !pause.can_raise())
+        .filter(|session| matches!(session.state.as_str(), "stopped" | "waiting"))
+        .and_then(|session| super::stop_error(&session.reason))
+}
+
+fn status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
+    let label = match &app.current_situation {
+        Some(Situation::Setup(_)) => "Run blocked",
+        Some(Situation::Starting) => "Starting",
+        Some(Situation::SupervisorMissing) => "Runner stopped",
+        _ if task.status() == Status::Running
+            && app.supervisor_alive == Some(false)
+            && !matches!(app.current_situation, Some(Situation::Provider(_))) =>
+        {
+            "Runner stopped"
+        }
+        _ if task.status() == Status::Pending && launch_error(app).is_some() => "Run blocked",
+        Some(situation) => situation.label(),
+        None if task.waiting_for_limit() => "Waiting for provider reset",
+        None if task.awaits_answer() => "Needs input",
+        None if task.status() == Status::NeedsInput => "Answer saved",
+        None if task.status() == Status::Pending && task.definition().kind == Kind::Human => {
+            "Your task"
+        }
+        None => task.status().label(),
+    };
+    let tone = match label {
+        "Starting" | "Running" => ACCENT,
+        "Failed" | "Runner stopped" => BAD,
+        "Ready" | "Pending" | "Queued" | "Your task" => MUTED,
+        _ => WARN,
+    };
+    (label, tone)
+}
+
+fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String> {
+    if app.supervisor_alive == Some(false)
+        && let Some(session) = &app.execution_session
+        && session.state == "resume_requested"
+        && session
+            .reason
+            .starts_with("Continuation could not be confirmed:")
     {
-        return Some(
-            std::iter::once(Line::raw(format!(
-                "Storage reserve wait: {}.",
-                pause.usage()
-            )))
-            .chain(pause.offer().lines().map(|line| Line::raw(line.to_owned())))
-            .collect(),
-        );
+        return Some(session.reason.clone());
     }
-    let lines = |reason: String, unresolved: String, next: String| {
-        vec![
-            Line::from(vec![
-                Span::styled("Reason: ", Style::new().bold()),
-                Span::raw(reason),
-            ]),
-            Line::from(vec![
-                Span::styled("Not resolved automatically: ", Style::new().bold()),
-                Span::raw(unresolved),
-            ]),
-            Line::from(vec![
-                Span::styled("Next: ", Style::new().bold()),
-                Span::raw(next),
-            ]),
-        ]
-    };
-    if task.status() == Status::Failed {
-        // A repairable failure is the supervisor's job; only a real stop gets the banner.
-        let stop = task.unresolved.clone()?;
-        return Some(lines(stop.reason, stop.unresolved, stop.next.into()));
-    }
-    let session = app.execution_session.as_ref()?;
-    let error = super::stop_error(&session.reason)?;
-    matches!(session.state.as_str(), "stopped" | "waiting").then(|| {
-        lines(
-            error.into(),
-            "The supervisor could not start or continue this task.".into(),
-            "Fix the cause, then r Run (u Readiness lists each blocker)".into(),
-        )
-    })
-}
-
-/// " until Oct 26 23:33" for a waiting attempt with a scheduled resume.
-fn until(task: &Task) -> String {
-    let Some(attempt) = task.attempts.last() else {
-        return String::new();
-    };
-    let now = crate::application::now_ms();
-    let at = match (attempt.resume_at_ms, attempt.resume_at) {
-        (Some(at), _) => at,
-        (None, Some(at)) => {
-            let remaining = at.saturating_duration_since(std::time::Instant::now());
-            now + i64::try_from(remaining.as_millis()).unwrap_or(i64::MAX / 2)
+    let attempt = task.attempts.last();
+    match status {
+        "Runner stopped" => return Some("The runner exited before the attempt finished".into()),
+        "Needs input" => return Some("The worker is waiting for your answer".into()),
+        "Your task" => return Some("This task is assigned to you".into()),
+        "Needs approval" => {
+            return task
+                .draft()
+                .map(|draft| format!("Pending revision {}", draft.number));
         }
-        (None, None) => return String::new(),
-    };
-    format!(" until {}", crate::clock::format_local(at, now))
-}
-
-/// One line that says what is happening and what the owner can do about it.
-fn situation(app: &App, task: &Task, columns: usize) -> (String, Color) {
-    if let Some(explanation) = &app.current_explanation {
-        return match &explanation.message {
-            Message::Repair(message) => {
-                let controls = " · l Events";
-                let message = shortened(message, columns.saturating_sub(width(controls)));
-                (format!("{message}{controls}"), ACCENT)
-            }
-            Message::Dependency(message) => (dependency_situation(message, columns), WARN),
-            Message::Provider(message) => (shortened(message, columns), WARN),
-        };
-    }
-    if let Some(state) = &app.current_situation {
-        match state {
-            Situation::Provider(wait) => {
-                return (format!("{} · {}", wait.label(), wait.detail()), WARN);
-            }
-            Situation::SupervisorMissing => {
-                return (
-                    "Supervisor missing · Resume continues the attempt".into(),
-                    WARN,
-                );
-            }
-            Situation::Capacity if task.status() == Status::Paused => {
-                return (
-                    "Capacity limit · resolve it, then r Resume · s Stop returns it to Pending"
-                        .into(),
-                    WARN,
-                );
-            }
-            Situation::Setup(reason) => {
-                return (format!("Run blocked · {reason} · u Readiness"), WARN);
-            }
-            Situation::Queued => return ("Queued · u Readiness".into(), MUTED),
-            Situation::Starting if task.status() == Status::Pending => {
-                return (
-                    "Supervisor preparing the next task · p Pause stops the queue".into(),
-                    ACCENT,
-                );
-            }
-            _ => {}
-        }
-    }
-    if let Some(draft) = task.draft() {
-        return (
-            format!(
-                "Pending revision {} · needs approval · v Approve / n Reject",
-                draft.number
-            ),
-            WARN,
-        );
-    }
-    let human = task.definition().kind == Kind::Human;
-    match task.status() {
-        Status::NeedsDependency => (
-            "Dependency setup needed · r Recheck after setup · u Readiness · s Stop".into(),
-            WARN,
-        ),
-        Status::NeedsInput if task.awaits_answer() => (
-            "The worker needs your answer · r Answer · s Stop returns it to Pending".into(),
-            WARN,
-        ),
-        Status::NeedsInput => (
-            "Answer saved · r Resume continues the attempt · s Stop returns it to Pending".into(),
-            WARN,
-        ),
-        Status::Running if app.current_situation.is_none() && task.waiting_for_limit() => (
-            format!(
-                "Provider limit{} · resumes by itself · p Pause · s Stop",
-                until(task)
-            ),
-            WARN,
-        ),
-        Status::Running => (
-            format!("{} · p Pause · s Stop", app.backend.running_situation(task)),
-            ACCENT,
-        ),
-        Status::Paused => (
-            "Paused · r Resume continues this attempt · s Stop returns it to Pending".into(),
-            WARN,
-        ),
-        Status::Failed => (
-            "Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done".into(),
-            BAD,
-        ),
-        Status::Pending if human => ("Human task · D Mark done when it is done".into(), MUTED),
-        Status::Pending
-            if app
+        "Capacity limit" => return Some(capacity_reason(app, task)),
+        "Run blocked" | "Queued" | "Ready" => {
+            let launch_error = app
                 .execution_session
                 .as_ref()
-                .is_some_and(|session| session.state == "paused") =>
-        {
-            ("Queue paused before the next task".into(), WARN)
+                .filter(|session| {
+                    session.state == "waiting" || status != "Ready" && session.state == "stopped"
+                })
+                .map(|session| super::stop_error(&session.reason).unwrap_or(&session.reason))
+                .filter(|reason| !reason.starts_with("Stopped after task #"));
+            if let Some(issue) = launch_error {
+                return Some(issue.into());
+            }
+            if let Some(Situation::Setup(reason)) = &app.current_situation {
+                return Some(reason.clone());
+            }
         }
-        Status::Pending if app.supervisor_alive == Some(true) => (
-            "Supervisor preparing the next task · p Pause stops the queue".into(),
-            ACCENT,
-        ),
-        Status::Pending if app.readiness.as_ref().is_some_and(|r| r.blockers > 0) => (
-            "Run blocked · u Readiness shows causes and actions".into(),
-            WARN,
-        ),
-        Status::Pending if app.current_situation == Some(Situation::Capacity) => (
-            "Capacity limit · u Readiness · r Run after reclaiming space".into(),
-            WARN,
-        ),
-        Status::Pending => (app.backend.ready_situation().into(), MUTED),
-        Status::NeedsApproval => ("Draft · v Approve / n Reject".into(), WARN),
-        Status::Done | Status::Cancelled | Status::Superseded => ("Finished".into(), MUTED),
+        "Failed" => {
+            return task
+                .unresolved
+                .as_ref()
+                .map(|stop| format!("{} · {}", stop.reason, stop.unresolved))
+                .or_else(|| attempt.map(|a| a.outcome.clone()));
+        }
+        "Paused" => {
+            if let Some(issue) = launch_error(app) {
+                return Some(issue.into());
+            }
+            let draft = app
+                .readiness
+                .as_ref()
+                .is_some_and(|r| r.revision_adoption_blocked);
+            if draft && let Some(revision) = task.draft() {
+                return Some(format!(
+                    "Pending revision {} can be decided after this attempt stops",
+                    revision.number
+                ));
+            }
+            if let Some(report) = app
+                .backend
+                .stored_task(task.id)
+                .and_then(|task| task.attempts.last())
+                .filter(|attempt| attempt.state == "paused")
+                .and_then(|attempt| attempt.report.as_deref())
+                .filter(|report| !report.starts_with("Paused;") && *report != "Paused")
+            {
+                let headline = report.lines().next().unwrap_or_default();
+                return Some(
+                    headline
+                        .split_once(". ")
+                        .map_or_else(|| headline.to_owned(), |(cause, _)| format!("{cause}.")),
+                );
+            }
+        }
+        _ => {}
     }
+    if let Some(explanation) = &app.current_explanation {
+        return Some(match &explanation.message {
+            Message::Repair(message) | Message::Provider(message) => message.clone(),
+            Message::Dependency(message) => dependency_reason(message, columns.saturating_sub(5)),
+        });
+    }
+    if status == "Needs dependency" {
+        return Some("A project prerequisite needs setup".into());
+    }
+    if status == "Waiting for provider reset" {
+        let resumed = attempt.and_then(|a| a.resume_at).map(|at| {
+            let seconds = at
+                .saturating_duration_since(std::time::Instant::now())
+                .as_millis()
+                .div_ceil(1000);
+            crate::clock::format_remaining(seconds.try_into().unwrap_or(i64::MAX))
+        });
+        return Some(resumed.map_or_else(
+            || "The provider has reached its limit".into(),
+            |time| format!("Provider limit · resumes in {time}"),
+        ));
+    }
+    None
 }
 
-fn dependency_situation(message: &DependencyMessage, columns: usize) -> String {
-    let controls = if message.additional > 0 {
-        format!(" · r Recheck · u Readiness (+{})", message.additional)
+fn dependency_reason(message: &DependencyMessage, columns: usize) -> String {
+    let more = if message.additional > 0 {
+        format!(" · +{} in Readiness", message.additional)
     } else {
-        " · r Recheck · u Readiness".to_owned()
+        String::new()
     };
-    let available = columns.saturating_sub(width(&controls));
+    let available = columns.saturating_sub(width(&more));
     let action = match &message.setup_item {
         Some(item) if width(&message.action) > available => {
             let directions = format!(" · {FOLLOW_PROJECT_SETUP}");
@@ -601,7 +429,7 @@ fn dependency_situation(message: &DependencyMessage, columns: usize) -> String {
         }
         _ => shortened(&message.action, available),
     };
-    format!("{action}{controls}")
+    format!("{action}{more}")
 }
 
 pub(crate) fn next_output(app: &App) -> Output {
@@ -640,7 +468,7 @@ fn draw_output(frame: &mut Frame, app: &mut App, output: Rect) {
         .expect("output only opens for an attempt");
     let (title, text, warn_prefixes): (String, String, &[&str]) = if showing_report {
         (
-            format!(" Report · attempt {} ", task.attempts.len()),
+            " Report ".to_owned(),
             format!(
                 "Outcome: {}\n\n{}",
                 a.outcome.lines().next().unwrap_or_default(),
@@ -653,14 +481,8 @@ fn draw_output(frame: &mut Frame, app: &mut App, output: Rect) {
     } else {
         (
             format!(
-                " Log · {} · attempt {}{} ",
-                if app.follow { "following" } else { "scrolled" },
-                task.attempts.len(),
-                if a.report.is_empty() {
-                    ""
-                } else {
-                    " · o: report"
-                }
+                " Log · {} ",
+                if app.follow { "following" } else { "scrolled" }
             ),
             a.logs.join("\n"),
             &["FAIL", "Expected", "QUESTION", "Failed", "Error"],

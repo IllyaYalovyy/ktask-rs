@@ -1,16 +1,17 @@
 //! Current Task's workflow rail and the scrollable path of each recorded attempt.
 use super::{
     ACCENT, BAD, MUTED, OK, WARN,
-    text::{shortened, width},
+    text::{shortened, width, wrapped},
 };
 use crate::{
     app::{App, Output},
     application::{
         limits,
-        situation::{Next, Situation},
+        progress::REPAIR_ROUNDS,
+        situation::Situation,
         workflow::{Current, Delivery, Stage, State, Visit, Workflow},
     },
-    presentation::{Attempt, Kind, Status, Task, budget},
+    presentation::{Attempt, Kind, Status, Task, duration},
 };
 use ratatui::{
     style::{Color, Style},
@@ -108,55 +109,25 @@ fn attempt_path(attempt: &Attempt) -> Cow<'_, Workflow> {
                 .find(|v| v.stage == stage)
                 .map_or(State::Active, |v| v.state),
         }),
-        remediator: false,
+        repair_round: 0,
+        repair_reason: None,
         visits,
         loops: Vec::new(),
     })
-}
-
-fn next_actor(app: &App, task: &Task, current: Stage, remediator: bool) -> &'static str {
-    if matches!(app.current_situation, Some(Situation::Provider(_))) {
-        return "Supervisor";
-    }
-    match app.current_situation.as_ref().map(Situation::next) {
-        Some(Next::Owner) => return "Owner",
-        Some(Next::None) => return "—",
-        Some(Next::Automatic) | None => {}
-    }
-    if matches!(
-        task.status(),
-        Status::NeedsInput
-            | Status::NeedsDependency
-            | Status::NeedsApproval
-            | Status::Paused
-            | Status::Failed
-    ) || task.definition().kind == Kind::Human
-    {
-        return "Owner";
-    }
-    match current {
-        Stage::Build => "Worker",
-        Stage::Repair if remediator => "Remediator",
-        Stage::Repair => "Worker",
-        Stage::Review => "Reviewer",
-        Stage::Validate => "Final judge",
-        _ => "Supervisor",
-    }
 }
 
 struct Pass {
     id: Option<i64>,
     state: State,
     failed: bool,
-    reused: bool,
+    reused_from: Option<i64>,
     elapsed_ms: Option<i64>,
 }
 
 fn passes(visits: &[Visit], stage: Stage) -> Vec<Pass> {
     let mut passes: Vec<Pass> = Vec::new();
     for visit in visits.iter().filter(|v| v.stage == stage) {
-        let reused = visit.reused_from_task.is_some();
-        let elapsed = if reused || visit.state == State::Skipped {
+        let elapsed = if visit.reused_from_task.is_some() || visit.state == State::Skipped {
             Some(0)
         } else {
             visit.elapsed_ms
@@ -171,14 +142,16 @@ fn passes(visits: &[Visit], stage: Stage) -> Vec<Pass> {
                 pass.state = visit.state;
             }
             pass.failed |= visit.state.is_failure();
-            pass.reused &= reused;
+            if pass.reused_from != visit.reused_from_task {
+                pass.reused_from = None;
+            }
             pass.elapsed_ms = pass.elapsed_ms.zip(elapsed).map(|(a, b)| a + b);
         } else {
             passes.push(Pass {
                 id: visit.pass,
                 state: visit.state,
                 failed: visit.state.is_failure(),
-                reused,
+                reused_from: visit.reused_from_task,
                 elapsed_ms: elapsed,
             });
         }
@@ -216,8 +189,8 @@ fn rail(
         if repeats > 1 {
             label.push_str(&format!("×{repeats}"));
         }
-        if last.is_some_and(|pass| pass.reused) {
-            label.push_str(" ↺");
+        if let Some(source) = last.and_then(|pass| pass.reused_from) {
+            label.push_str(&format!(" (reused from #{source})"));
         } else if last.is_some_and(|v| v.state != State::Skipped) {
             label.push_str(&format!(
                 " {}",
@@ -243,8 +216,9 @@ pub(super) fn lines(
     app: &App,
     task: &Task,
     columns: usize,
-    situation: &str,
+    status: &str,
     tone: Color,
+    reason: Option<String>,
 ) -> Vec<Line<'static>> {
     let attempt = task.attempts.last();
     let path = attempt.map(attempt_path);
@@ -286,7 +260,6 @@ pub(super) fn lines(
     if delivery == Delivery::Pr {
         stages.push((Stage::Pr, !human));
     }
-    let repair = path.and_then(|p| p.loops.last());
     if current == Stage::Repair || visits.iter().any(|v| v.stage == Stage::Repair) {
         // A hand-over inside the repair (remediator to worker) keeps Repair where it entered.
         let from = path
@@ -305,6 +278,7 @@ pub(super) fn lines(
         stages.insert(position + 1, (Stage::Repair, true));
     }
     let overlay = match app.current_situation.as_ref() {
+        _ if status == "Runner stopped" => Some(State::Waiting),
         Some(
             Situation::Dependency
             | Situation::Answer
@@ -318,18 +292,32 @@ pub(super) fn lines(
         Some(Situation::Starting) if attempt.is_none() => Some(State::Active),
         _ => None,
     };
-    let next = next_actor(app, task, current, path.is_some_and(|p| p.remediator));
-    let mut lines = vec![Line::styled(
-        format!(
-            "{} · Next: {next} · {}",
-            current.label(),
-            attempt.map_or_else(
-                || "No attempts yet".to_owned(),
-                |_| format!("Attempt {}", task.attempts.len())
-            )
-        ),
-        Style::new().bold(),
-    )];
+    use std::fmt::Write as _;
+    let mut summary = status.to_owned();
+    if let Some(attempt) =
+        attempt.filter(|_| !matches!(task.status(), Status::Pending | Status::NeedsApproval))
+    {
+        let _ = write!(
+            summary,
+            " · {} · attempt {}",
+            duration(attempt.elapsed_ms),
+            task.attempt_number
+        );
+        let limit = attempt.revision.settings.attempt_limit;
+        if limit > 0 {
+            let _ = write!(summary, " of {limit}");
+        }
+        if let Some(round) = path.map(|p| p.repair_round).filter(|&round| round > 0) {
+            let _ = write!(summary, " · repair round {round} of {REPAIR_ROUNDS}");
+        }
+    }
+    if task.stop_after_completion {
+        summary.push_str(" · stops after this task");
+    }
+    let mut lines = wrapped(&summary, columns.max(1))
+        .into_iter()
+        .map(|line| Line::styled(line, Style::new().fg(tone).bold()))
+        .collect::<Vec<_>>();
     lines.extend(rail(
         &stages,
         visits,
@@ -337,84 +325,46 @@ pub(super) fn lines(
         overlay.or(recorded_current.map(|c| c.state)),
         columns,
     ));
-    let failure = task
-        .unresolved
-        .as_ref()
-        .map(|stop| stop.reason.as_str())
-        .or_else(|| visits.last().and_then(|v| v.trigger.as_deref()))
-        .or_else(|| {
-            attempt
-                .filter(|a| a.state == Status::Failed)
-                .and_then(|a| a.outcome.lines().next().filter(|s| !s.is_empty()))
-        });
-    let reason = if repair.is_none() || overlay.is_some() || task.status() == Status::Failed {
-        failure.filter(|_| overlay.is_none()).unwrap_or(situation)
-    } else {
-        ""
-    };
-    if !reason.is_empty() && reason != situation {
-        lines.push(Line::raw(shortened(reason, columns)));
-    }
-    // With output open, use the recorded reason in place of repeated controls.
-    // A new reason should not move the log while its output is being selected.
-    if reason.is_empty()
-        || reason == situation
-        || app.output == Output::Hidden
-        || app.current_explanation.is_some()
-    {
-        lines.push(Line::styled(
-            shortened(situation, columns),
-            Style::new().fg(tone),
-        ));
-    }
-    if let Some(repair) = repair {
-        lines.push(Line::styled(
-            shortened(&loop_label(repair), columns),
-            Style::new().fg(WARN),
-        ));
-    }
-    if let Some(reused) = visits.iter().rev().find(|v| v.reused_from_task.is_some()) {
-        lines.push(Line::styled(
-            shortened(
-                &format!("{} {}", reused.stage.label(), reuse_label(reused)),
-                columns,
-            ),
-            Style::new().fg(ACCENT),
-        ));
-    }
-    if let Some(a) = attempt.filter(|a| a.id.is_none()) {
-        lines.push(Line::raw(format!("Simulation · step {}/6", a.step)));
-    } else if let Some(at) = attempt.and_then(|a| a.resume_at) {
-        let seconds = at
-            .saturating_duration_since(std::time::Instant::now())
-            .as_millis()
-            .div_ceil(1000);
-        lines.push(Line::styled(
-            format!(
-                "Resumes in {}",
-                crate::clock::format_remaining(seconds.try_into().unwrap_or(i64::MAX))
-            ),
-            Style::new().fg(WARN),
-        ));
-    } else if let Some(readiness) = app
-        .readiness
-        .as_ref()
-        .filter(|r| !r.live && app.supervisor_alive != Some(true))
-    {
-        let text = if readiness.blockers == 0 {
-            "Can run · u Readiness".to_owned()
-        } else {
-            format!("Run blocked ({}) · u Readiness", readiness.blockers)
-        };
-        if matches!(task.status(), Status::Pending | Status::NeedsApproval) {
-            lines.push(Line::raw(text));
+    let reason = reason.or_else(|| {
+        if current != Stage::Repair {
+            return None;
+        }
+        let path = path?;
+        path.repair_reason.clone().or_else(|| {
+            path.loops
+                .iter()
+                .rev()
+                .find(|turn| turn.to == Stage::Repair)
+                .map(|turn| turn.reason.clone())
+        })
+    });
+    let reason = reason.map(|reason| {
+        format!(
+            "Why: {}",
+            reason.split_whitespace().collect::<Vec<_>>().join(" ")
+        )
+    });
+    if app.output != Output::Hidden {
+        // A changing cause must not move the open log and its selected cells.
+        lines.push(reason.map_or_else(Line::default, |reason| {
+            Line::styled(shortened(&reason, columns), Style::new().fg(tone))
+        }));
+    } else if let Some(reason) = reason {
+        let mut rows = wrapped(&reason, columns.max(1)).into_iter();
+        lines.extend(
+            rows.by_ref()
+                .take(2)
+                .map(|line| Line::styled(line, Style::new().fg(tone))),
+        );
+        if rows.next().is_some()
+            && let Some(line) = lines.last_mut()
+        {
+            *line = Line::styled(
+                shortened(&format!("{line}…"), columns),
+                Style::new().fg(tone),
+            );
         }
     }
-    let settings = attempt.map_or_else(|| &task.definition().settings, |a| &a.revision.settings);
-    lines.push(Line::styled(
-        budget(task.used(), settings.attempt_limit),
-        Style::new().fg(MUTED),
-    ));
     lines
 }
 
@@ -514,8 +464,8 @@ mod tests {
         assert_eq!(passes[0].state, State::Passed);
         assert!(passes[0].failed);
         assert_eq!(passes[0].elapsed_ms, Some(6_000));
-        assert!(!passes[0].reused);
-        assert!(passes[1].reused);
+        assert_eq!(passes[0].reused_from, None);
+        assert_eq!(passes[1].reused_from, Some(5));
     }
 
     #[test]

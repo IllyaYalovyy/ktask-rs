@@ -67,16 +67,13 @@ fn select(
     input(t)?;
     t.still("highlight changed", |_| done(&highlighted(t)))
 }
-/// The simulated attempt's progress, from "step N/6" in its status.
-fn step(screen: &str) -> Option<u32> {
-    screen
-        .split_once("· step ")?
-        .1
-        .split('/')
-        .next()?
-        .parse()
-        .ok()
+/// Active time in the simulated attempt's Workflow summary, which advances with output.
+fn active_time(screen: &str) -> Option<&str> {
+    let summary = screen.lines().nth(3)?;
+    let (_, rest) = summary.split_once(" · ")?;
+    rest.split_once(" · attempt ").map(|(time, _)| time)
 }
+
 /// Sends keys that the task's state must refuse with `refusal`. An earlier refusal's message
 /// may still show, so a copy with nothing selected, which only shows a hint, replaces it first.
 fn refused(t: &mut Terminal, keys: &str, refusal: &str) -> Result<String> {
@@ -150,7 +147,7 @@ fn text_selection_copy_and_native_fallback_in_real_terminals() -> Result {
             "drag did not highlight the text"
         );
         crate::support::record("SELECTED QUEUE", true, &selected);
-        assert!(selected.contains("[Copy]"));
+        assert!(selected.lines().last().unwrap().contains("F6 copy"));
         let text = mouse_copy(&mut t)?;
         assert!(text.contains(first_text), "copied {text:?}");
         if !compact {
@@ -266,9 +263,9 @@ fn live_log_selection_stays_put_as_output_arrives() -> Result {
         |h| h.contains(&start),
     )?;
     crate::support::record("LIVE LOG SELECTED", true, &marked);
-    let selected_step = step(&marked).ok_or("no step in selected log")?;
+    let selected_time = active_time(&marked).ok_or("no active time in selected log")?;
     let after = t.screen("new output while selected", |s| {
-        step(s).is_some_and(|n| n > selected_step) && s.contains("Checks: running")
+        active_time(s).is_some_and(|time| time != selected_time) && s.contains("Checks: running")
     })?;
     assert!(
         t.selected_at(start.0, start.1),
@@ -291,9 +288,11 @@ fn plain_log_click_keeps_following_as_output_arrives() -> Result {
         key(&mut t, "9e", "Step delay (ms)")?;
         key(&mut t, "\t\x012000\x13", "Configuration applied")?;
         key(&mut t, "1ro", "Log · following")?;
-        t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
+        t.screen("log approaches capacity", |s| {
+            s.contains("Executor: implementing")
+        })?;
         let before = t.screen("following before click", |s| {
-            s.contains("step 3/6") && s.contains("Log · following")
+            s.contains("Checks: running") && s.contains("Log · following")
         })?;
         assert!(before.contains("Checks: running"), "{before}");
         crate::support::record("LOG BEFORE PLAIN CLICK", false, &before);
@@ -304,9 +303,9 @@ fn plain_log_click_keeps_following_as_output_arrives() -> Result {
             "plain click stopped following:\n{clicked}"
         );
         crate::support::record("LOG AFTER PLAIN CLICK", true, &clicked);
-        let clicked_step = step(&clicked).ok_or("no step after click")?;
+        let clicked_time = active_time(&clicked).ok_or("no active time after click")?;
         let updated = t.screen("following receives new output", |s| {
-            step(s).is_some_and(|n| n > clicked_step)
+            active_time(s).is_some_and(|time| time != clicked_time)
                 && s.contains("Log · following")
                 && s.contains("Review: checking the result")
         })?;
@@ -375,15 +374,16 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     key(&mut t, "9e", "Step delay (ms)")?;
     key(&mut t, "\t\x012000\x13", "Configuration applied")?;
     key(&mut t, "1ro", "Log · following")?;
-    t.screen("log approaches capacity", |s| s.contains("step 2/6"))?;
-    // The shorter header gives output more room. Pause and resume add two log
-    // entries to the same attempt so following still reaches the pane's edge.
-    key(&mut t, "p", " : ‖ #1 ")?;
-    key(&mut t, "r", " : ▶ #1 ")?;
+    t.screen("log approaches capacity", |s| {
+        s.contains("Executor: implementing")
+    })?;
+    // Pause and resume add entries to the same attempt so the log fills the pane.
+    for _ in 0..2 {
+        key(&mut t, "p", " : ‖ #1 ")?;
+        key(&mut t, "r", " : ▶ #1 ")?;
+    }
     let full = t.screen("full following log", |s| {
-        s.contains("step 5/6")
-            && s.contains("Validation: checking the goal")
-            && s.contains("Log · following")
+        s.contains("Validation: checking the goal") && s.contains("Log · following")
     })?;
     let start = location(&full, "Checks: running")?;
     let last = location(&full, "Validation: checking the goal")?;
@@ -400,9 +400,9 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     let frozen = t.screen("mouse down freezes log", |s| s.contains("Log · scrolled"))?;
     assert_eq!(location(&frozen, "Checks: running")?, start);
     crate::support::record("FULL LOG FROZEN ON MOUSE DOWN", true, &frozen);
-    let frozen_step = step(&frozen).ok_or("no step in frozen log")?;
+    let frozen_time = active_time(&frozen).ok_or("no active time in frozen log")?;
     let updated = t.screen("new output before drag", |s| {
-        step(s).is_some_and(|n| n > frozen_step) && s.contains("Log · scrolled")
+        active_time(s).is_some_and(|time| time != frozen_time) && s.contains("Log · scrolled")
     })?;
     assert_eq!(location(&updated, "Checks: running")?, start);
     assert_eq!(location(&updated, "Validation: checking the goal")?, last);
@@ -646,7 +646,7 @@ fn current_panels_are_selectable_and_only_buttons_open_actions() -> Result {
         support::record("CURRENT EXPLICIT CONTROLS", false, &current);
         for text in [
             "╭ Workflow",
-            "Verify · Next: Owner",
+            "✗ Verify",
             "╭ Task brief",
             "Goal:",
             "╭ Activity",
@@ -767,7 +767,7 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     closed(&t, "Keyboard help", " : ‖ #1 ")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("unrepaired retry fails", |s| {
-        s.contains(" : ✗ #1 ") && s.contains("Attempt 2")
+        s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
     key(&mut t, "r", " : ▶ #1 ")?;
     key(&mut t, "p", " : ‖ #1 ")?;
@@ -778,7 +778,7 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     key(&mut t, "s\r", " : ○ #1 ")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("a fresh run fails again", |s| {
-        s.contains(" : ✗ #1 ") && s.contains("Attempt 4")
+        s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
     key(&mut t, "D\r", " : ○ #2 ")?;
     key(&mut t, "D\r", " : ○ #3 ")?;
@@ -808,7 +808,10 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     t.wheel(false, col as u16, row as u16 + 1)?;
     t.screen("mouse output scroll", |s| s.contains("Log · scrolled"))?;
     key(&mut t, "\x1b[H", "PASS  queue fixture 01")?;
-    key(&mut t, "\x1b[6~", "PASS  queue fixture 08")?;
+    t.send("\x1b[6~")?;
+    t.screen("next page advances the log", |s| {
+        s.contains("Log · scrolled") && !s.contains("PASS  queue fixture 01")
+    })?;
     key(&mut t, "\x1b[5~", "PASS  queue fixture 01")?;
     click(&mut t, "End Follow", "Log · following")?;
     crate::support::record(
@@ -830,7 +833,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     click(&mut t, "Apply", " : ○ #1 ")?;
     click(&mut t, "r Run", " : ▶ #1 ")?;
     t.screen("fresh run failed", |s| {
-        s.contains(" : ✗ #1 ") && s.contains("Attempt 3")
+        s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
     click(&mut t, "D Mark done", "Mark done #1 Recover a failed check")?;
     let marked = click(&mut t, "Apply", " : ○ #2 ")?;

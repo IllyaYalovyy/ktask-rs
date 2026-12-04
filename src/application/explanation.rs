@@ -2,7 +2,7 @@
 use super::{
     Task,
     dependency::{Dependency, LocalProbe},
-    progress::{Phase, REPAIR_ROUNDS, Repair},
+    progress::Repair,
     situation::{Situation, Wait},
 };
 use std::path::{Path, PathBuf};
@@ -80,7 +80,8 @@ impl Message {
                 };
                 format!("{} · {recheck}{more}", dependency.action)
             }
-            Self::Provider(summary) | Self::Repair(summary) => summary.clone(),
+            Self::Provider(summary) => summary.clone(),
+            Self::Repair(reason) => format!("Repair · {reason}"),
         }
     }
 }
@@ -114,21 +115,7 @@ impl Explanation {
                 (Message::Dependency(message), setup)
             }
             Cause::Provider(wait) => (Message::Provider(wait.detail()), None),
-            Cause::Repair(repair) => {
-                let action = match repair.phase {
-                    Phase::Judge | Phase::FinalJudge => "ktask is remediating",
-                    Phase::VerifyFix => "ktask is checking the fix",
-                    _ => "ktask is fixing",
-                };
-                (
-                    Message::Repair(format!(
-                        "Round {}/{REPAIR_ROUNDS} · {action} · {}",
-                        repair.round,
-                        one_line(&repair.why)
-                    )),
-                    None,
-                )
-            }
+            Cause::Repair(repair) => (Message::Repair(one_line(&repair.why)), None),
         };
         *cached = Some(Self {
             task: task.id,

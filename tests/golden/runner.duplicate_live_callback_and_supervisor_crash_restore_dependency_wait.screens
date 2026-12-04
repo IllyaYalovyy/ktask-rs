@@ -2,28 +2,28 @@
  project : ! #1 Recover committed prerequisite request
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 1                                                                  │
+│Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
-│Make fixture-rg executable on PATH · r Recheck · u Readiness                                      │
-│↶ Repair → Repair · Check build failed (exit 127) · The starting checks fail before any work began│
-│Budget 0 of 3 used                                                                                │
-│Single run · waiting · executable fixture-rg: fixture tool: command not found                     │
+│Why: Make fixture-rg executable on PATH                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
 │  not found                                     ││Proof: result.txt contains verified             │
-│• executable fixture-rg: The supervisor's       ││                                                │
-│  direct check reported the executable missing  ││                                                │
-│• executable fixture-rg required for baseline:  ││                                                │
-│  fixture tool: command not found               ││                                                │
-│• Workflow · Fix · repair round 0/10            ││                                                │
-│  Why: Check build failed (exit 127) · The…     ││                                                │
-│• Workflow · Remediate · repair round 0/10      ││                                                │
-│  Why: Check build failed (exit 127) · The…     ││                                                │
-│• Workflow · Starting checks · repair round 0/10││                                                │
+│• Entered Baseline                              ││                                                │
 │• Current task attempt recorded                 ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [X Decline] [s Stop] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

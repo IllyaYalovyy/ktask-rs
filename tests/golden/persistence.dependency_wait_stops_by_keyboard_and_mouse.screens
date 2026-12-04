@@ -2,63 +2,63 @@
  project : ! #1 Stop missing dependency
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Needs dependency                                                    │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Make missing-tool executable · r Recheck · u Readiness              │
-│Budget 0 of 3 used                                                  │
+│Why: Make missing-tool executable                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Prerequisite probe did not     ││Goal: Persist a real task        │
-│  pass: executable…              ││Proof: Survives restart          │
-│• executable                     ││                                 │
-│  /tmp/ktask-screens------------…││                                 │
-│• #1 created: Stop missing       ││                                 │
-│  dependency                     ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Persist a real task        │
+│                                 ││Proof: Survives restart          │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Recheck] [X Decline] [s Stop] [D Mark done] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency stop · 70x22 · keyboard+mouse
  project : ○ #1 Stop missing dependency
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing check and role models · u Readiness           │
-│Run blocked (6) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Back to Pending; the next Run  ││Goal: Persist a real task        │
 │  starts fresh                   ││Proof: Survives restart          │
 │• Prerequisite probe did not     ││                                 │
 │  pass: executable…              ││                                 │
 │• executable                     ││                                 │
 │  /tmp/ktask-screens------------…││                                 │
-│• #1 created: Stop missing       ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY WORKFLOW WAIT · 100x28 · keyboard+mouse
  project : ! #1 Stop missing dependency
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Needs dependency                                                                                  │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Make missing-tool executable · r Recheck · u Readiness                                            │
-│Budget 0 of 3 used                                                                                │
+│Why: Make missing-tool executable                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Prerequisite probe did not pass: executable   ││Goal: Persist a real task                       │
-│  /tmp/ktask-screens-----------------------/kta…││Proof: Survives restart                         │
-│• executable                                    ││                                                │
-│  /tmp/ktask-screens-----------------------/kta…││                                                │
-│• #1 created: Stop missing dependency           ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Persist a real task                       │
+│                                                ││Proof: Survives restart                         │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -70,26 +70,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [X Decline] [s Stop] [D Mark done] [B Stop after] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency stop · 100x28 · keyboard+mouse
  project : ○ #1 Stop missing dependency
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Run blocked                                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Run blocked · Missing check and role models · u Readiness                                         │
-│Run blocked (6) · u Readiness                                                                     │
-│Budget 0 of 3 used                                                                                │
+│Why: Missing check and role models                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh    ││Goal: Persist a real task                       │
 │• Prerequisite probe did not pass: executable   ││Proof: Survives restart                         │
 │  /tmp/ktask-screens-----------------------/kta…││                                                │
 │• executable                                    ││                                                │
 │  /tmp/ktask-screens-----------------------/kta…││                                                │
-│• #1 created: Stop missing dependency           ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -99,6 +99,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [e Edit] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

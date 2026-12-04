@@ -2,15 +2,12 @@
  project : ✗ #1 Show claim separately
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Log]╮
-│Repair · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 1 · repair round 10 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×23 <t> → ✗ Repair×25 <t> → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                              │
-│Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                         │
-│↶ Verify → Repair · Check build failed (exit 1) · Checks still fail after 10 repair rounds                            │
-│Budget 1 of 1 used                                                                                                    │
-│Single run · stopped · Task #1 stopped (check): Remediation did not finish the task after 3 remediator turns. Work an…│
+│Why: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained. · The worker's rou…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Report · attempt 1 ───────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Report ───────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Outcome: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                │
 │                                                                                                                      │
 │Worker claim (unverified):                                                                                            │
@@ -35,23 +32,26 @@
 │Supervisor outcome: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.     │
 │The normal loop stopped: Checks still fail after 10 repair rounds. Work and evidence are retained.                    │
 │Latest evidence (verify it against the current worktree):                                                             │
+│Check build failed (exit 1)                                                                                           │
+│Full log:                                                                                                             │
+│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/state/ktask-dev/evidence/attempt-1/step-49.log│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RAW LOG · 120x40 · keyboard+mouse
  project : ✗ #1 Show claim separately
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 1 · repair round 10 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×23 <t> → ✗ Repair×25 <t> → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                              │
-│Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                         │
-│↶ Verify → Repair · Check build failed (exit 1) · Checks still fail after 10 repair rounds                            │
-│Budget 1 of 1 used                                                                                                    │
-│Single run · stopped · Task #1 stopped (check): Remediation did not finish the task after 3 remediator turns. Work an…│
+│Why: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained. · The worker's rou…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Check build: test ! -f wrong.txt (timeout 3600000 ms)                                                                 │
+│Checks still fail after 10 repair rounds · the remediator takes over                                                  │
+│Remediation: codex/remediation                                                                                        │
 │{"judgment":{"action":"repair","plan":"Rerun the check after writing result.txt","reason":"The check failed on a      │
 │missing file"}}                                                                                                       │
 │Remediator: back to the worker · The check failed on a missing file                                                   │
@@ -77,22 +77,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail after 10 repair rounds · the remediator takes over                                                  │
 │Attempt failed (check); evaluating automatic recovery                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM ATTEMPT OUTPUT · 120x40 · keyboard+mouse
  project : ✗ #1 Show claim separately
  1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Attempt 1 / 1 · #1 · revision 2 · failed                                    │─[g Path]─[o Report]╮
-│Repair · Next: Owner│Outcome: Remediation did not finish the task after 3 remediator turns. Work │                    │
+│Failed · <t> · attem│Outcome: Remediation did not finish the task after 3 remediator turns. Work │                    │
 │✓ Setup <t> → – Base│and evidence are retained.                                                  │date → ○ Commit     │
 │→ – Push            │Output page 1 / 2 · chunk 1 / 1 · 103 records · newest first · snapshot #103│                    │
-│Remediation did not │                                                                            │                    │
-│↶ Verify → Repair · │#103 [system] Attempt failed (check); evaluating automatic recovery         │                    │
-│Budget 1 of 1 used  │#102 [system] Checks still fail after 10 repair rounds · the remediator     │                    │
-│Single run · stopped│takes over                                                                  │ator turns. Work an…│
-╰────────────────────│#101 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)         │────────────────────╯
-╭ Log · following · a│#100 [stdout] Worker claim (unverified) · complete: all checks pass         │─────[Enter Details]╮
+│Why: Remediation did│                                                                            │ · The worker's rou…│
+╰────────────────────│#103 [system] Attempt failed (check); evaluating automatic recovery         │────────────────────╯
+╭ Log · following ───│#102 [system] Checks still fail after 10 repair rounds · the remediator     │─────[Enter Details]╮
+│Check build: test ! │takes over                                                                  │                    │
+│Checks still fail af│#101 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)         │                    │
+│Remediation: codex/r│#100 [stdout] Worker claim (unverified) · complete: all checks pass         │                    │
 │{"judgment":{"action│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │ck failed on a      │
 │missing file"}}     │#99 [system] repair: codex/execution · resume session                       │                    │
 │Remediator: back to │#98 [system] Check build failed (exit 1) · worker fixing, round 10/10       │                    │
@@ -118,22 +118,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#1 [r Retry] [Enter D│[Refresh] [Up] [Down] [Close] [Copy]                                        │[c Models] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+[r Retry] [s Stop] [D│[Refresh] [Up] [Down] [Close] [Copy]                                        │eadiness] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RESULTS · 120x40 · keyboard+mouse
  project : ✗ #1 Show claim separately
  1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Attempt 1 / 1 · #1 · revision 2 · failed                                    │─[g Path]─[o Report]╮
-│Repair · Next: Owner│Outcome: Remediation did not finish the task after 3 remediator turns. Work │                    │
+│Failed · <t> · attem│Outcome: Remediation did not finish the task after 3 remediator turns. Work │                    │
 │✓ Setup <t> → – Base│and evidence are retained.                                                  │date → ○ Commit     │
 │→ – Push            │Role steps, findings and acceptance results                                 │                    │
-│Remediation did not │                                                                            │                    │
-│↶ Verify → Repair · │Step 1 · execution · codex/execution · succeeded                            │                    │
-│Budget 1 of 1 used  │Worker claim (unverified): all checks pass                                  │                    │
-│Single run · stopped│Criterion 1 · passed: worker says so                                        │ator turns. Work an…│
-╰────────────────────│                                                                            │────────────────────╯
-╭ Log · following · a│Step 2 · check · build · failed                                             │─────[Enter Details]╮
+│Why: Remediation did│                                                                            │ · The worker's rou…│
+╰────────────────────│Step 1 · execution · codex/execution · succeeded                            │────────────────────╯
+╭ Log · following ───│Worker claim (unverified): all checks pass                                  │─────[Enter Details]╮
+│Check build: test ! │Criterion 1 · passed: worker says so                                        │                    │
+│Checks still fail af│                                                                            │                    │
+│Remediation: codex/r│Step 2 · check · build · failed                                             │                    │
 │{"judgment":{"action│Supervisor check result: Check build failed (exit 1)                        │ck failed on a      │
 │missing file"}}     │Command: test ! -f wrong.txt                                                │                    │
 │Remediator: back to │Exit code: 1                                                                │                    │
@@ -159,8 +159,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
-#1 [r Retry] [Enter D│                                                                            │[c Models] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+[r Retry] [s Stop] [D│                                                                            │eadiness] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM HISTORY · 120x40 · keyboard
  project : No current task
@@ -201,5 +201,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Overview] [Failures] [Results] [Output] [Transcripts] [Down] [Close] [Copy]│                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │S Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

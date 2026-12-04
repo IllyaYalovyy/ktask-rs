@@ -2,36 +2,36 @@
  project : ✗ #1 Keep supervisor checks bounded
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build (400 ms). The …│
+│Why: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision. ·     │
+│Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust the named check before…    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
-┃Not resolved automatically: Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust┃
-┃the named check before retrying.                                                                                      ┃
-┃Next: Configuration > Checks or check-set: adjust the named check, then r Retry                                       ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Supervisor check timeout needs attention: build (400    ││Goal: Create result.txt containing verified               │
-│  ms). The integration fixture needs an owner decision.…  ││Proof: result.txt contains verified                       │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• #1 created: Keep supervisor checks bounded              ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Implement                                       ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK TIMEOUT MANUAL RETRY · 120x34 · keyboard+mouse
  project : No current task
@@ -66,40 +66,40 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INDIVIDUAL CHECK TIMEOUT · 120x34 · mouse
  project : ✗ #1 Keep supervisor checks bounded
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ✗ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.            │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (check_timeout): Supervisor check timeout needs attention: build (400 ms). The …│
+│Why: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision. ·     │
+│Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust the named check before…    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Supervisor check timeout needs attention: build (400 ms). The integration fixture needs an owner decision.    ┃
-┃Not resolved automatically: Automatic recovery stopped. Read the transcript and decision, then use check-set to adjust┃
-┃the named check before retrying.                                                                                      ┃
-┃Next: Configuration > Checks or check-set: adjust the named check, then r Retry                                       ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Supervisor check timeout needs attention: build (400    ││Goal: Create result.txt containing verified               │
-│  ms). The integration fixture needs an owner decision.…  ││Proof: result.txt contains verified                       │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• #1 revision 2 saved                                     ││                                                          │
-│• #1 created: Keep supervisor checks bounded              ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Implement                                       ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• revision 2 saved                                        ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

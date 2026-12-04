@@ -2,42 +2,42 @@
  project : ✗ #1 Original at its coding limit
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 1                                                                  │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺ → ✗ Review×23 <t> → ✗ Validate×23 <t>  │
-│→ ✗ Repair×25 <t> → ○ Commit → – Push                                                             │
-│Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.     │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
-│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it · Blockers…│
-│Verify reused from task #1 · build                                                                │
-│Budget 1 of 1 used                                                                                │
-│Single run · stopped · Task #1 stopped (review): Remediation did not finish the task after 3 reme…│
+│Failed · <t> · attempt 1 of 1 · repair round 10 of 10                                             │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 (reused from #1) → ✗ Review×23 <t>       │
+│→ ✗ Validate×23 <t> → ✗ Repair×25 <t> → ○ Commit → – Push                                         │
+│Why: Remediation did not finish the task after 3 remediator turns. Work and evidence are          │
+│retained. · The worker's rounds and the remediator's turns are used up; what to accept or change… │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are       ┃
-┃retained.                                                                                         ┃
-┃Not resolved automatically: The worker's rounds and the remediator's turns are used up; what to   ┃
-┃accept or change is your decision.                                                                ┃
-┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done      ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Remediation did not finish the task after 3   ││Goal: Create result.txt containing verified     │
-│  remediator turns. Work and evidence are…      ││Proof: result.txt contains verified             │
-│• Workflow · Remediate · repair round 10/10     ││                                                │
-│  Why: result.txt:1: the reviewers finding is…  ││                                                │
-│• Workflow · Validate · repair round 10/10      ││                                                │
-│• Workflow · Review · repair round 10/10        ││                                                │
-│• Workflow · Check · repair round 10/10         ││                                                │
-│  Why: result.txt:1: the reviewers finding is…  ││                                                │
-│• Workflow · Fix · repair round 10/10           ││                                                │
-│  Why: result.txt:1: the reviewers finding is…  ││                                                │
-│• Workflow · Validate · repair round 9/10       ││                                                │
-│• Workflow · Review · repair round 9/10         ││                                                │
-│• Workflow · Check · repair round 9/10          ││                                                │
-│  Why: result.txt:1: the reviewers finding is…  ││                                                │
-│• Workflow · Fix · repair round 9/10            ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Entered Validate                              ││Goal: Create result.txt containing verified     │
+│• Entered Review                                ││Proof: result.txt contains verified             │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRIED CURRENT · 100x40 · keyboard+mouse
  project : No current task
@@ -78,5 +78,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

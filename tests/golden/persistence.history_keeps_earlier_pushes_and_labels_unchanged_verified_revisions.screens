@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFIED REVISION · 120x34 · keyboard
  project : No current task
@@ -286,7 +286,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Results] [Down] [Close] [Copy]                                   │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #3 [Enter Details] [C│                                                                            │vents] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATION ONLY SUMMARY · 120x34 · mouse
  project : No current task
@@ -321,7 +321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FRESH RETRY RECEIPT · 120x34 · mouse
  project : No current task
@@ -356,7 +356,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │vents] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NO RETRY RECEIPT · 120x34 · mouse
  project : No current task
@@ -391,5 +391,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │vents] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,25 +1,25 @@
 @@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[╭ More actions ───╮
-│Validate · Next: Owner · Attempt 1                │ Task #2         │
-│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify │› D  Mark done   │
-│→ ✗ Validate <t> → ○ Commit → ○ Push              │  B  Stop after  │
-│Failed check with review finding                  │  T  Restart     │
-│Failed · r Retry keeps the code and restarts the l│  c  Models      │
-│Budget 1 of 3 used                                │  e  Edit        │
-╰──────────────────────────────────────────────────│  d  Discussion  │
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ───│  u  Readiness   │
-│• Failed check with review       ││Goal: Persist a│ Current         │
-│  finding                        ││Proof: Survives│  a  Add         │
-│• Current task attempt recorded  ││               │  i  Investigate │
-│• #2 created: Failed current     ││               │  f  Fix         │
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Failed · <t> · attempt 1 of 3                                       │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
+│→ ✗ Validate <t> → ○ Commit → ○ Push              ╭ More actions ───╮
+│Why: Failed check with review finding             │ Current         │
+╰──────────────────────────────────────────────────│› c  Models      │
+╭ Activity ─────────────[l Events]╮╭ Task brief ───│  e  Edit        │
+│• Current task attempt recorded  ││Goal: Persist a│  d  Discussion  │
+│• Task created                   ││Proof: Survives│  u  Readiness   │
+│                                 ││               │  a  Add         │
+│                                 ││               │  i  Investigate │
+│                                 ││               │  f  Fix         │
 │                                 ││               │ ktask           │
 │                                 ││               │  S  Stats       │
-│                                 ││               │  l  Events      │
-╰─────────────────────────────────╯╰───────────────╰ 1–12 of 14 ─────╯
-#2 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+│                                 ││               │  ?  Help        │
+│                                 ││               │  q  Quit        │
+╰─────────────────────────────────╯╰───────────────╰─────────────────╯
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  f  Filter       │
 ╰───────────────────────────────────────────────╯ ╰ 1–10 of 17 ──────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS SCROLLED · 70x22 · keyboard
  project : ✗ #2 Failed current
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │› q  Quit         │
 ╰───────────────────────────────────────────────╯ ╰ 7–17 of 17 ──────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                 │ │  q  Quit       │
 ╰─────────────────────────────────────────────────╯ ╰────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MORE ACTIONS WITH CLEAR · 70x22 · keyboard
  project : ✗ #2 Failed current
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  q    Quit       │
 ╰───────────────────────────────────────────────╯ ╰──────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                             ││  o  Import settings │
 ╰─────────────────────────────────────────────╯╰ 1–12 of 15 ─────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS SCROLLED · 70x22 · mouse
  project : ✗ #2 Failed current
@@ -157,38 +157,38 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  w  Review queue │
 ╰───────────────────────────────────────────────╯ ╰ 3–13 of 17 ──────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                                                │
+│Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
-│Failed check with review finding                                                                  │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
-│Budget 1 of 3 used                                                                                │
+│Why: Failed check with review finding                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ───────────────────────[l Events]╮╭ Task brief ──────────────────╭ More actions ───╮
-│• Failed check with review finding              ││Goal: Persist a real task     │ Task #2         │
-│• Current task attempt recorded                 ││Proof: Survives restart       │› T  Restart     │
-│• #2 created: Failed current                    ││                              │  c  Models      │
-│                                                ││                              │  e  Edit        │
-│                                                ││                              │  d  Discussion  │
-│                                                ││                              │  u  Readiness   │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Current task attempt recorded                 ││Goal: Persist a real task                       │
+│• Task created                                  ││Proof: Survives restart                         │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                              ╭ More actions ───╮
 │                                                ││                              │ Current         │
-│                                                ││                              │  a  Add         │
+│                                                ││                              │› d  Discussion  │
+│                                                ││                              │  u  Readiness   │
 │                                                ││                              │  i  Investigate │
 │                                                ││                              │  f  Fix         │
 │                                                ││                              │ ktask           │
 │                                                ││                              │  S  Stats       │
-│                                                ││                              │  l  Events      │
 │                                                ││                              │  ?  Help        │
 │                                                ││                              │  q  Quit        │
 ╰────────────────────────────────────────────────╯╰──────────────────────────────╰─────────────────╯
-#2 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -219,7 +219,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │          │  q  Quit         │
 ╰────────────────────────────────────────────────────────────────────╯          ╰──────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #2 [r Retry] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -250,7 +250,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               │                   │  q  Quit     │
 ╰───────────────────────────────────────────────────────────────╯                   ╰──────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
@@ -281,5 +281,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││  q  Quit            │
 ╰───────────────────────────────────────────────────────────────────────────╯╰─────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

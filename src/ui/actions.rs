@@ -146,7 +146,10 @@ fn available(app: &App) -> Vec<Control> {
     commands.extend([("? Help", Help), ("q Quit", Quit)]);
     commands
         .into_iter()
-        .filter(|&(_, action)| offered(app, action))
+        .filter(|&(_, action)| {
+            offered(app, action)
+                && (app.view != ScreenView::Current || !current::has_panel_action(app, action))
+        })
         .map(|(label, action)| {
             let task = match action {
                 Run | Answer | Pause | RaiseResume | Readiness | Output | Follow
@@ -159,7 +162,9 @@ fn available(app: &App) -> Vec<Control> {
             Control {
                 label,
                 action,
-                task: task.map(|t| t.id),
+                task: task
+                    .filter(|_| app.view != ScreenView::Current)
+                    .map(|t| t.id),
             }
         })
         .collect()
@@ -253,7 +258,7 @@ fn fit(commands: &[Control], mut remaining: usize) -> Bar {
 fn bar(app: &App, columns: u16) -> Bar {
     let commands = available(app);
     let mut pinned = project_navigation(app);
-    if app.dialog.is_none() && app.selection.text().is_some() {
+    if app.view != ScreenView::Current && app.dialog.is_none() && app.selection.text().is_some() {
         pinned.push(COPY);
     }
     let pinned_width: usize = pinned.iter().map(|c| width(&c.drawn_label(None)) + 1).sum();

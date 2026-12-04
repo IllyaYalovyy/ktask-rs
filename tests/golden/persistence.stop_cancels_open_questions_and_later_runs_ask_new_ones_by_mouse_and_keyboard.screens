@@ -2,16 +2,16 @@
  project : ! #2 Other asking task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner · Attempt 1                                                                                       │
+│Needs input · <t> · attempt 1 of 3                                                                                    │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│The worker needs your answer · r Answer · s Stop returns it to Pending                                                │
-│Budget 0 of 3 used                                                                                                    │
+│Why: The worker is waiting for your answer                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────[w Answer]╮
-│• Keep the other task question open?                      ││Keep the other task question open?                        │
-│• Current task attempt recorded                           ││                                                          │
-│• #2 moved                                                ││                                                          │
-│• #2 created: Other asking task                           ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Question from the worker ────────────────────────────────╮
+│• Current task attempt recorded                           ││Keep the other task question open?                        │
+│• moved                                                   ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -30,24 +30,24 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#2 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OTHER QUESTION ANSWERED · 120x34 · mouse
  project : ‖ #2 Other asking task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt 1                                                                                       │
+│Answer saved · <t> · attempt 1 of 3                                                                                   │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│Answer saved · r Resume continues the attempt · s Stop returns it to Pending                                          │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Answer saved; the task continues                        ││Goal: Persist a real task                                 │
 │• Keep the other task question open?                      ││Proof: Survives restart                                   │
 │• Current task attempt recorded                           ││                                                          │
-│• #2 moved                                                ││                                                          │
-│• #2 created: Other asking task                           ││                                                          │
+│• moved                                                   ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#2 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK PENDING · 120x34 · mouse
@@ -107,14 +107,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Asks the owner
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner · Attempt 2                                                                                       │
+│Needs input · <t> · attempt 1 of 3                                                                                    │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│The worker needs your answer · r Answer · s Stop returns it to Pending                                                │
-│Budget 0 of 3 used                                                                                                    │
+│Why: The worker is waiting for your answer                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────[w Answer]╮
-│• Which behavior should the new attempt use?              ││Which behavior should the new attempt use?                │
-│• Current task attempt recorded                           ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Question from the worker ────────────────────────────────╮
+│• Current task attempt recorded                           ││Which behavior should the new attempt use?                │
 │• Back to Pending; the next Run starts fresh              ││                                                          │
 │• Stopped: Start over                                     ││                                                          │
 │• Which behavior should the first attempt use?            ││                                                          │
@@ -122,7 +120,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Answer saved; the task continues                        ││                                                          │
 │• What was the earlier owner decision?                    ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Asks the owner                              ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -135,19 +135,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Answer] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEW QUESTION ANSWERED · 120x34 · keyboard
  project : ‖ #1 Asks the owner
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt 2                                                                                       │
+│Answer saved · <t> · attempt 1 of 3                                                                                   │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│Answer saved · r Resume continues the attempt · s Stop returns it to Pending                                          │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Answer saved; the task continues                        ││Goal: Persist a real task                                 │
 │• Which behavior should the new attempt use?              ││Proof: Survives restart                                   │
 │• Current task attempt recorded                           ││                                                          │
@@ -158,7 +156,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Answer saved; the task continues                        ││                                                          │
 │• What was the earlier owner decision?                    ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Asks the owner                              ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -170,6 +170,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

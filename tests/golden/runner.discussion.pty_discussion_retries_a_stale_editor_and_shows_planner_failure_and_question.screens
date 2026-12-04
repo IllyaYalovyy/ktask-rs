@@ -2,14 +2,14 @@
  project : ○ #1 Plan the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Ready · r Run; checks and repair run automatically                                                │
-│Can run · ╭ New topic ─────────────────────────────────────────────────────────────────╮          │
-│Budget 0 o│Start an independent discussion.                                            │          │
-╰──────────│Topic title                                                                 │──────────╯
-╭ Activity │Output paths                                                                │r Details]╮
-│• #1 creat│Message kind                                                                │ified     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ New topic ─────────────────────────────────────────────────────────────────╮r Details]╮
+│• Task cre│Start an independent discussion.                                            │ified     │
+│          │Topic title                                                                 │          │
+│          │Output paths                                                                │          │
+│          │Message kind                                                                │          │
 │          │< comment >   click / Space to change                                       │          │
 │          │Message                                                                     │          │
 │          │Keep the existing paths▏                                                    │          │
@@ -24,21 +24,21 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner failure with recovery action · 100x28 · keyboard+mouse
  project : ○ #1 Plan the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Ready · r ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│Can run · │Topic #1 · Output paths                                                     │          │
-│Budget 0 o│                                                                            │          │
-╰──────────│#1 · v2 · human owner · comment                                             │──────────╯
-╭ Activity │Keep the existing paths                                                     │r Details]╮
-│• #1 creat│                                                                            │ified     │
+╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │Topic #1 · Output paths                                                     │r Details]╮
+│• Task cre│                                                                            │ified     │
+│          │#1 · v2 · human owner · comment                                             │          │
+│          │Keep the existing paths                                                     │          │
+│          │                                                                            │          │
 │          │#2 · v2 · human owner · question · unanswered · planner failed · next       │          │
 │          │attempt only                                                                │          │
 │          │Where should the output go?                                                 │          │
@@ -53,22 +53,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ unanswered planner question · 100x28 · keyboard+mouse
  project : ○ #1 Revise the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Ready · r Run; checks and repair run automatically                                                │
-│Can run · ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│Budget 0 o│Topic #2 · Fallback paths                                                   │          │
-╰──────────│                                                                            │──────────╯
-╭ Activity │#3 · v2 · human owner · comment · planner replied · next attempt only       │r Details]╮
-│• #1 revis│Ask what is unresolved                                                      │ified     │
-│• #1 creat│                                                                            │          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮r Details]╮
+│• revision│Topic #2 · Fallback paths                                                   │ified     │
+│• Task cre│                                                                            │          │
+│          │#3 · v2 · human owner · comment · planner replied · next attempt only       │          │
+│          │Ask what is unresolved                                                      │          │
+│          │                                                                            │          │
 │          │#4 · v2 · ai planner codex/planning · question · unanswered · reply to #3   │          │
 │          │What is the fallback directory?                                             │          │
 │          │Action                                                                      │          │
@@ -82,22 +82,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ stale editor retains text · 140x45 · keyboard+mouse
  project : ○ #1 Plan the result
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                     │
+│Ready                                                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repair run automatically                                                                                        │
-│Can run · u Readiness                                                                                                                     │
-│Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -128,22 +128,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner failure with recovery action · 140x45 · keyboard+mouse
  project : ○ #1 Plan the result
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                     │
+│Ready                                                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repair run automatically                                                                                        │
-│Can run · u Readiness                                                                                                                     │
-│Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 created: Plan the result                                       ││Goal: Create result.txt containing verified                         │
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Topic #1 · Output paths                                                     │                              │
@@ -174,22 +174,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ unanswered planner question · 140x45 · keyboard+mouse
  project : ○ #1 Revise the result
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                     │
+│Ready                                                                                                                                     │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Ready · r Run; checks and repair run automatically                                                                                        │
-│Can run · u Readiness                                                                                                                     │
-│Budget 0 of 3 used                                                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• #1 revision 2 saved                                               ││Goal: Create result.txt containing verified                         │
-│• #1 created: Plan the result                                       ││Proof: result.txt contains verified                                 │
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• revision 2 saved                                                  ││Goal: Create result.txt containing verified                         │
+│• Task created                                                      ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -220,6 +220,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

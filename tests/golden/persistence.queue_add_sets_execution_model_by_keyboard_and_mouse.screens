@@ -3,7 +3,7 @@
  1 Current ╭ Task settings ─────────────────────────────────────────────────────────────╮0 Projects
 ╭ Ready ───│Default execution: claude/sonnet / high                                     │──────────╮
 │No current│Blank model uses the project default. Entered effort overrides any default. │          │
-│Set up thi│With a custom model, blank effort means none.                               │          │
+│Project se│With a custom model, blank effort means none.                               │          │
 │          │Default category: AI → code, Docs → documents, Human → none                 │          │
 │          │Default review lenses: none (ordinary single review)                        │          │
 │          │Execution provider/model                                                    │          │
@@ -27,7 +27,7 @@
 │          │[Back] [Copy] [Apply]                                                       │          │
 ╰──────────│                                                                            │──────────╯
 [u Readines╰────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD MODEL SAVED · 100x30 · keyboard
  project : ○ #1 Keyboard model task

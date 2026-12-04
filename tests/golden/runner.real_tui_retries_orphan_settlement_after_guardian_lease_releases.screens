@@ -1,17 +1,40 @@
-@@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard
+@@ WAITING FOR GUARDIAN LEASE · 70x22 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Runner stopped · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: The runner exited before the attempt finished                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Current task attempt recorded  ││Goal: Create result.txt containi…│
+│• Task created                   ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard+mouse
  project : ‖ #1 Settle after guardian cleanup
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                         │
+│Runner stopped · <t> · attempt 1 of 3                                                                       │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Supervisor missing · Resume continues the attempt                                                           │
-│Budget 0 of 3 used                                                                                          │
-│Single run · supervisor absent · Supervisor absent; the next refresh pauses current, then r Resume          │
+│Why: The runner exited before the attempt finished                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• Workflow · Implement · repair round 0/10           ││Goal: Create result.txt containing verified          │
-│• Current task attempt recorded                      ││Proof: result.txt contains verified                  │
-│• #1 created: Settle after guardian cleanup          ││                                                     │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
+│• Task created                                       ││Proof: result.txt contains verified                  │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -28,27 +51,50 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ SETTLED AFTER GUARDIAN LEASE · 110x32 · keyboard
+@@ SETTLED AFTER GUARDIAN LEASE · 70x22 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Runner stopped · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: The runner exited before the attempt finished                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• The supervisor stopped         ││Goal: Create result.txt containi…│
+│  unexpectedly; Resume continues…││Proof: result.txt contains verif…│
+│• Current task attempt recorded  ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ SETTLED AFTER GUARDIAN LEASE · 110x32 · keyboard+mouse
  project : ‖ #1 Settle after guardian cleanup
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                                                         │
+│Runner stopped · <t> · attempt 1 of 3                                                                       │
 │✓ Setup <t> → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Supervisor missing · Resume continues the attempt                                                           │
-│Budget 0 of 3 used                                                                                          │
-│Single run · paused · The supervisor stopped unexpectedly; Resume continues this attempt                    │
+│Why: The runner exited before the attempt finished                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
 │  continues this attempt                             ││Proof: result.txt contains verified                  │
-│• The supervisor stopped unexpectedly; Resume        ││                                                     │
-│  continues this attempt                             ││                                                     │
-│• Workflow · Implement · repair round 0/10           ││                                                     │
 │• Current task attempt recorded                      ││                                                     │
-│• #1 created: Settle after guardian cleanup          ││                                                     │
+│• Task created                                       ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -61,6 +107,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

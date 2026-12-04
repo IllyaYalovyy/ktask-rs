@@ -142,7 +142,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 120x30 · keyboard+mouse
  project : ○ #1 Existing task
@@ -173,7 +173,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Back] [Copy] [Apply]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [e╰────────────────────────────────────────────────────────────────────────────╯diness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PASTE LIMIT · 120x30 · keyboard+mouse
  project : ○ #1 Existing task
@@ -204,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTINGS REFUSAL FROM TASK TEXT · 120x30 · keyboard+mouse
  project : ○ #1 Existing task
@@ -235,5 +235,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

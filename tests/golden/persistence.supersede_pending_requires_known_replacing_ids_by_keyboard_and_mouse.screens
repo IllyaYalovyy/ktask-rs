@@ -2,14 +2,14 @@
  project : ○ #1 Replaced work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Run blocked · Missing check and role models · u Readiness                                                             │
-│Run blocked (9) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Missing check and role models                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Replaced work                               ││Goal: Persist a real task                                 │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │
@@ -30,21 +30,21 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SUPERSEDE BLANK · 120x34 · keyboard+mouse
  project : ○ #1 Replaced work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Run blocked · Missing check and role models · u Readiness                                                             │
-│Run blocked (9) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Missing check and role models                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Replaced work                               ││Goal: Persist a real task                                 │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │
@@ -65,21 +65,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SUPERSEDE UNKNOWN · 120x34 · keyboard+mouse
  project : ○ #1 Replaced work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
-│Run blocked · Missing check and role models · u Readiness                                                             │
-│Run blocked (9) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Missing check and role models                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Replaced work                               ││Goal: Persist a real task                                 │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Persist a real task                                 │
+│                                                          ││Proof: Survives restart                                   │
+│                                                          ││                                                          │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │
@@ -100,8 +100,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SUPERSEDED HISTORY · 120x34 · keyboard+mouse
  project : ○ #2 Replacement one

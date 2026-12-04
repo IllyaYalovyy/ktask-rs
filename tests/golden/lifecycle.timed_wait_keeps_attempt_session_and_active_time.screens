@@ -2,12 +2,10 @@
  demo workspace : ◷ #1 Resume after provider rate limit
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Worker · Attempt 1                                │
+│Waiting for provider reset · <t> · attempt 1 of 3                   │
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Provider limit until <date> · resumes by itself · p Pause · s…      │
-│Simulation · step <n>/6                                             │
-│Budget 0 of 3 used                                                  │
+│Why: Provider limit · resumes in <t>                                │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Provider rate limit ·          ││Goal: Include every task on the …│
@@ -17,8 +15,10 @@
 │• Workspace #1: retained for     ││                                 │
 │  same-task retry/resume (mock)  ││                                 │
 │• Configuration applied ·        ││                                 │
+│  session only                   ││                                 │
+│• Mock workspace reset           ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Provider rate limit · scheduled resume in 3 seconds (mock)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAIT NOT CHARGED · 70x22 · keyboard
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

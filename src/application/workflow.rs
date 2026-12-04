@@ -126,7 +126,6 @@ pub(crate) struct Visit {
     pub trigger: Option<String>,
     pub at: Option<i64>,
     pub pass: Option<i64>,
-    remediator: bool,
 }
 
 impl Visit {
@@ -140,7 +139,6 @@ impl Visit {
             reused_from_task: None,
             trigger: None,
             pass: None,
-            remediator: false,
         }
     }
 }
@@ -157,7 +155,8 @@ pub(crate) struct Loop {
 pub(crate) struct Workflow {
     pub delivery: Option<Delivery>,
     pub current: Option<Current>,
-    pub remediator: bool,
+    pub repair_round: i64,
+    pub repair_reason: Option<String>,
     pub visits: Vec<Visit>,
     pub loops: Vec<Loop>,
 }
@@ -250,7 +249,7 @@ fn legacy_phase(label: &str) -> Option<Phase> {
         "Starting checks" => Phase::Baseline,
         "Implement" => Phase::Implement,
         "Remediate" => Phase::Judge,
-        "Fix" => Phase::Fix,
+        "Fix" | "Repair" => Phase::Fix,
         "Integrate remote changes" => Phase::Integrate,
         "Check" => Phase::Check,
         "Review" => Phase::Review,
@@ -261,6 +260,10 @@ fn legacy_phase(label: &str) -> Option<Phase> {
         "Complete" => Phase::Complete,
         _ => return None,
     })
+}
+
+pub(crate) fn event_stage(label: &str) -> Option<Stage> {
+    legacy_phase(label).and_then(Stage::phase)
 }
 
 fn step_stage(role: &str, phase: Option<Phase>) -> Stage {
@@ -283,6 +286,8 @@ struct AttemptRow {
     mode: Option<String>,
     delivery_stage: Option<delivery::Stage>,
     outcome: Option<String>,
+    repair_round: Option<i64>,
+    repair_reason: Option<String>,
 }
 
 struct DeliveryVisit {
@@ -544,8 +549,10 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
         mode,
         delivery_stage,
         outcome,
+        repair_round,
+        repair_reason,
     } = db.query_row(
-        "SELECT a.state,a.started_at_ms,a.finished_at_ms,p.phase,d.mode,d.stage,a.outcome
+        "SELECT a.state,a.started_at_ms,a.finished_at_ms,p.phase,d.mode,d.stage,a.outcome,p.repair_round,nullif(p.why,'')
          FROM attempts a LEFT JOIN attempt_progress p ON p.attempt_id=a.id
          LEFT JOIN attempt_delivery d ON d.attempt_id=a.id WHERE a.id=?1",
         [attempt],
@@ -558,6 +565,8 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
                 mode: r.get(4)?,
                 delivery_stage: r.get(5)?,
                 outcome: r.get(6)?,
+                repair_round: r.get(7)?,
+                repair_reason: r.get(8)?,
             })
         },
     )?;
@@ -582,10 +591,6 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
     };
     let mut visits = steps(db, attempt, &phase_events, clock)?;
     let producer = visits.iter().rfind(|visit| visit.state == State::Active);
-    let remediator = producer.map_or(
-        matches!(phase, Some(Phase::Judge | Phase::FinalJudge)),
-        |visit| visit.remediator,
-    );
     let producer = producer.map(|visit| visit.stage);
     let proof = stages.open().or_else(|| {
         stages
@@ -734,7 +739,10 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Workflow> {
             stage,
             state: current_state,
         }),
-        remediator,
+        repair_round: repair_round
+            .or_else(|| phase_events.last().and_then(|event| event.round))
+            .unwrap_or(0),
+        repair_reason,
         visits,
         loops,
     })
@@ -784,7 +792,6 @@ fn steps(
                 })
                 .flatten();
             let mut visit = Visit::new(step_stage(&role, phase), state, elapsed);
-            visit.remediator = role == "remediation";
             visit.at = Some(start);
             visit.check = r.get(5)?;
             visit.reused_from_task = reused;

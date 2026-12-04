@@ -215,7 +215,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR OPEN · 120x34 · keyboard+mouse
  project : No current task
@@ -250,7 +250,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR CLOSED · 120x34 · keyboard+mouse
  project : No current task
@@ -285,7 +285,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR REOPENED · 120x34 · keyboard+mouse
  project : No current task
@@ -320,7 +320,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED · 120x34 · keyboard+mouse
  project : No current task
@@ -355,7 +355,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR MERGED OFFLINE · 120x34 · keyboard+mouse
  project : No current task
@@ -390,7 +390,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR CHECK PENDING AFTER REOPEN · 120x34 · keyboard+mouse
  project : No current task
@@ -425,7 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PR FAILURE WITH DETAILS CLOSED · 120x34 · keyboard+mouse
  project : No current task

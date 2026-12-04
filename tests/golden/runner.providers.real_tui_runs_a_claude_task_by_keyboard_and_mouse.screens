@@ -2,14 +2,14 @@
  project : ○ #1 Claude in the TUI
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Ready · r Run; check│Can run · 0 blocker(s)                                                      │                    │
-│Can run · u Readines│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 created: Claude│OK · Task                                                                   │ified               │
+╰────────────────────│Can run · 0 blocker(s)                                                      │────────────────────╯
+╭ Activity ──────────│                                                                            │─────[Enter Details]╮
+│• Task created      │OK · Execution state                                                        │ified               │
+│                    │OK · Project checks                                                         │                    │
+│                    │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
@@ -32,8 +32,8 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAUDE COMPLETE · 120x36 · keyboard+mouse
  project : No current task
@@ -70,5 +70,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

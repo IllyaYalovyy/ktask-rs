@@ -2,18 +2,18 @@
  project : ▶ #2 Reuse check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Worker · Attempt 1                                                                                  │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → ✓ Baseline <t> → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                 │
-│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                                           │
-│Baseline reused from task #1 · verify                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · running · Run requested                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Workflow · Implement · repair round 0/10                ││Goal: Create result.txt containing verified               │
-│• Workflow · Starting checks · repair round 0/10          ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• #2 created: Reuse check                                 ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Baseline                                        ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -31,31 +31,31 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#2 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MIXED BASELINE · 70x22 · keyboard
  project : ▶ #2 Reuse check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Worker · Attempt 1                                │
+│Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → ✓ Baseline <t> → ▶ Implement <t> → ○ Verify → ○ Review│
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Workflow · Implement · repair round 0/10 · p Pause · s Stop         │
-│Baseline reused from task #1 · verify                               │
-│Budget 0 of 3 used                                                  │
-│Single run · running · Run requested                                │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Workflow · Implement · repair  ││Goal: Create result.txt containi…│
-│  round 0/10                     ││Proof: result.txt contains verif…│
-│• Workflow · Starting checks ·   ││                                 │
-│  repair round 0/10              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• #2 created: Reuse check        ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Entered Baseline               ││Goal: Create result.txt containi…│
+│• Current task attempt recorded  ││Proof: result.txt contains verif…│
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXECUTED AND REUSED CHECKS · 120x35 · keyboard+mouse
  project : No current task
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REUSED BASELINE STEP · 120x35 · keyboard+mouse
  project : No current task
@@ -127,7 +127,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Overview] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy] │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │ Stats] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXECUTED AND REUSED CHECKS · 70x22 · keyboard+mouse
  project : No current task
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REUSED BASELINE STEP · 70x22 · keyboard+mouse
  project : No current task

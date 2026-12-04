@@ -19,7 +19,7 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CANCELLED · 70x22 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE PLANNING · 70x22 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW PENDING · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -188,7 +188,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CANCELLED · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -219,7 +219,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE PLANNING · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -250,7 +250,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW RECOMMENDATIONS · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -281,7 +281,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW PROPOSED ORDER AND QUESTION · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -312,7 +312,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW CHANGED WHILE OPEN · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -343,7 +343,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │recommendations.                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
 #1 [Enter Details] [e│                                                                            │diness] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW QUESTION IN TASK DISCUSSION · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
@@ -374,5 +374,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Run] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

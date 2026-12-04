@@ -2,88 +2,88 @@
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                               │
+│Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness     │
-│Budget 0 of 3 used                                                                                │
-│Queue run · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool…│
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
 │• sdk_component rust-std for                    ││Proof: result.txt contains verified             │
 │  x86_64-pc-windows-gnu: Rust target standard…  ││                                                │
-│• sdk_component rust-std for                    ││                                                │
-│  x86_64-pc-windows-gnu: The Windows target was…││                                                │
-│• sdk_component rust-std for                    ││                                                │
-│  x86_64-pc-windows-gnu: Rust target standard…  ││                                                │
-│• Workflow · Implement · repair round 0/10      ││                                                │
 │• Current task attempt recorded                 ││                                                │
-│• #1 created: Build RetroWork for Linux         ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 100x28 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                               │
+│Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness     │
-│Budget 0 of 3 used                                                                                │
-│Queue run ╭ Decline dependency ────────────────────────────────────────────────────────╮ture tool…│
-╰──────────│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• Supervis│The worker will receive your reason and continue without this prerequisite. │ified     │
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Decline dependency ────────────────────────────────────────────────────────╮r Details]╮
+│• Supervis│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │ified     │
 │• sdk_comp│                                                                            │          │
-│  x86_64-p│Reason                                                                      │          │
-│• sdk_comp│▏                                                                           │          │
-│  x86_64-p│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│• sdk_comp│                                                                            │          │
-│  x86_64-p│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Workflow│                                                                            │          │
-│• Current ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• #1 created: Build RetroWork for Linux         ││                                                │
+│  x86_64-p│The worker will receive your reason and continue without this prerequisite. │          │
+│• Current │                                                                            │          │
+│• Task cre│Reason                                                                      │          │
+│          │▏                                                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 100x28 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                               │
+│Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness     │
-│Budget 0 of 3 used                                                                                │
-│Queue run ╭ Decline dependency ────────────────────────────────────────────────────────╮ture tool…│
-╰──────────│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• Supervis│The worker will receive your reason and continue without this prerequisite. │ified     │
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Decline dependency ────────────────────────────────────────────────────────╮r Details]╮
+│• Supervis│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │ified     │
 │• sdk_comp│                                                                            │          │
-│  x86_64-p│Reason                                                                      │          │
-│• sdk_comp│▏                                                                           │          │
-│  x86_64-p│command conflict: Decline reason is required and must be at most 2048       │          │
-│• sdk_comp│characters                                                                  │          │
-│  x86_64-p│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│• Workflow│                                                                            │          │
-│• Current ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• #1 created: Build RetroWork for Linux         ││                                                │
+│  x86_64-p│The worker will receive your reason and continue without this prerequisite. │          │
+│• Current │                                                                            │          │
+│• Task cre│Reason                                                                      │          │
+│          │▏                                                                           │          │
+│          │command conflict: Decline reason is required and must be at most 2048       │          │
+│          │characters                                                                  │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 100x28 · keyboard+mouse
  project : No current task
@@ -118,23 +118,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                                                                       │
+│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness                                             │
-│Budget 0 of 3 used                                                                                                                        │
-│Queue run · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: command not found                      │
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││Proof: result.txt contains verified                                 │
 │  standard library unavailable                                      ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: The Windows     ││                                                                    │
-│  target was confirmed as necessary                                 ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││                                                                    │
-│  standard library unavailable                                      ││                                                                    │
-│• Workflow · Implement · repair round 0/10                          ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
-│• #1 created: Build RetroWork for Linux                             ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -157,30 +157,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 140x45 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                                                                       │
+│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness                                             │
-│Budget 0 of 3 used                                                                                                                        │
-│Queue run · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: command not found                      │
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││Proof: result.txt contains verified                                 │
 │  standard library unavailable                                      ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: The Windows     ││                                                                    │
-│  target was confirmed as necessary                                 ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││                                                                    │
-│  standard library unavailable╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
-│• Workflow · Implement · repai│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• #1 created: Build RetroWork │The worker will receive your reason and continue without this prerequisite. │                              │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
+│                              │Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
+│                              │                                                                            │                              │
+│                              │The worker will receive your reason and continue without this prerequisite. │                              │
 │                              │                                                                            │                              │
 │                              │Reason                                                                      │                              │
 │                              │▏                                                                           │                              │
@@ -203,30 +203,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 140x45 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                                                                       │
+│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│sdk_component rust-std for x86_64-pc-windows-gnu has no local probe · r Recheck · u Readiness                                             │
-│Budget 0 of 3 used                                                                                                                        │
-│Queue run · waiting · Waiting for dependency: executable missing-runtime-tool 1.2.3: fixture tool: command not found                      │
+│Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││Proof: result.txt contains verified                                 │
 │  standard library unavailable                                      ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: The Windows     ││                                                                    │
-│  target was confirmed as necessary                                 ││                                                                    │
-│• sdk_component rust-std for x86_64-pc-windows-gnu: Rust target     ││                                                                    │
-│  standard library unavailable╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
-│• Workflow · Implement · repai│Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• #1 created: Build RetroWork │The worker will receive your reason and continue without this prerequisite. │                              │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
+│                              │Dependency #1 sdk_component rust-std for x86_64-pc-windows-gnu              │                              │
+│                              │                                                                            │                              │
+│                              │The worker will receive your reason and continue without this prerequisite. │                              │
 │                              │                                                                            │                              │
 │                              │Reason                                                                      │                              │
 │                              │▏                                                                           │                              │
@@ -249,8 +249,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-#1 [r Recheck] [Enter Details] [o Report] [g Path] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 140x45 · keyboard+mouse
  project : No current task

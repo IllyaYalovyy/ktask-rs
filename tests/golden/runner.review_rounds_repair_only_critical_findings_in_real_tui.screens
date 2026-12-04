@@ -2,24 +2,24 @@
  project : ○ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Ready                                                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Ready · r Run; checks and repair run automatically                  │
-│Can run · u Readiness                                               │
-│Budget 0 of 1 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 revision 2 saved            ││Goal: Create result.txt containi…│
-│• #1 created: Normal review and  ││Proof: result.txt contains verif…│
-│  fix cycle                      ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 saved               ││Goal: Create result.txt containi…│
+│• Task created                   ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=false · 70x22 · keyboard
  project : No current task
@@ -42,67 +42,67 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 70x22 · keyboard
  project : ○ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Ready                                                               │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Ready · r Run; checks and repair run automatically                  │
-│Can run · u Readiness                                               │
-│Budget 0 of 1 used                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 revision 2 saved            ││Goal: Create result.txt containi…│
-│• #1 created: Normal review and  ││Proof: result.txt contains verif…│
-│  fix cycle                      ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• revision 2 saved               ││Goal: Create result.txt containi…│
+│• Task created                   ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 70x22 · keyboard
  project : ✗ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 1                                    │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺          │
-│→ ✗ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t> → ○ Commit  │
-│→ – Push                                                            │
-│Remediation did not finish the task after 3 remediator turns. Work …│
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│↶ Validate → Repair · result.txt:1: the reviewers finding is real a…│
-│Verify reused from task #1 · build                                  │
-│Budget 1 of 1 used                                                  │
-│Queue run · waiting · Task #1 stopped (review): Remediation did not…│
+│Failed · <t> · attempt 1 of 1 · repair round 10 of 10               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t>                          │
+│→ ✓ Verify×23 (reused from #1) → ✗ Review×23 <t> → ✗ Validate×23 <t>│
+│→ ✗ Repair×25 <t> → ○ Commit → – Push                               │
+│Why: Remediation did not finish the task after 3 remediator turns.  │
+│Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Remediation did not finish the task after 3 remediator      ┃
-┃turns. Work and evidence are retained.                              ┃
-┃Not resolved automatically: The worker's rounds and the remediator's┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Entered Validate               ││Goal: Create result.txt containi…│
+│• Entered Review                 ││Proof: result.txt contains verif…│
+│• Entered Verify                 ││                                 │
+│• Entered Validate               ││                                 │
+│• Entered Review                 ││                                 │
+│• Entered Verify                 ││                                 │
+│• Entered Validate               ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=false · 120x30 · mouse
  project : ○ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 1 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
-│• #1 created: Normal review and fix cycle                 ││Proof: result.txt contains verified                       │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -118,8 +118,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=false · 120x30 · mouse
  project : No current task
@@ -150,21 +150,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 120x30 · mouse
  project : ○ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 1 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 2 saved                                     ││Goal: Create result.txt containing verified               │
-│• #1 created: Normal review and fix cycle                 ││Proof: result.txt contains verified                       │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -180,37 +180,37 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 120x30 · mouse
  project : ✗ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Repair · Next: Owner · Attempt 1                                                                                      │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 ↺ → ✗ Review×23 <t> → ✗ Validate×23 <t> → ✗ Repair×25 <t>    │
-│→ ○ Commit → – Push                                                                                                   │
-│Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                         │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it · Blockers remain after 10 rep…│
-│Verify reused from task #1 · build                                                                                    │
-│Budget 1 of 1 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (review): Remediation did not finish the task after 3 remediator turns. Work an…│
+│Failed · <t> · attempt 1 of 1 · repair round 10 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 (reused from #1) → ✗ Review×23 <t> → ✗ Validate×23 <t>       │
+│→ ✗ Repair×25 <t> → ○ Commit → – Push                                                                                 │
+│Why: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained. · The worker's     │
+│rounds and the remediator's turns are used up; what to accept or change is your decision.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained.                 ┃
-┃Not resolved automatically: The worker's rounds and the remediator's turns are used up; what to accept or change is   ┃
-┃your decision.                                                                                                        ┃
-┃Next: Read the latest findings, then e Edit the task or c Models and r Retry, or D Mark done                          ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Remediation did not finish the task after 3 remediator  ││Goal: Create result.txt containing verified               │
-│  turns. Work and evidence are retained.…                 ││Proof: result.txt contains verified                       │
-│• Workflow · Remediate · repair round 10/10               ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Validate · repair round 10/10                ││                                                          │
-│• Workflow · Review · repair round 10/10                  ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Validate                                        ││Goal: Create result.txt containing verified               │
+│• Entered Review                                          ││Proof: result.txt contains verified                       │
+│• Entered Verify                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Review                                          ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Review                                          ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Review                                          ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Review                                          ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

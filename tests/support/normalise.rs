@@ -347,6 +347,14 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(r"(?P<v>(?:\b[0-3]\d )?\b[0-2]\d:[0-5]\d\b)", "<date>"),
         rule(&format!(r"(?P<v>\b{MONTH}) *(?:│|$)"), "<mon>"),
         rule(r"(?P<v>\b1[6-9]\d{11}\b)", "<epoch>"),
+        // Active time in the Current Workflow summary changes with the supervisor's heartbeat.
+        // A modal can cover part or all of the following attempt label.
+        rule(
+            &format!(
+                r"^│(?:Running|Starting|Runner stopped|Paused|Needs input|Needs dependency|Waiting for provider(?: reset)?|Answer saved|Failed|Capacity limit) · (?P<v>{DURATION})(?: · attempt |(?: · [a-z]{{0,7}}| )?[│╭╮╰╯])"
+            ),
+            "<t>",
+        ),
         // durations, named by what comes before them
         rule(&format!(r"{RUNTIME} +(?P<v>{DURATION})\b"), "<t>"),
         // "Active" ends a pane line, and its duration begins the next.
@@ -445,7 +453,7 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
 /// bytes, file counts and any numbers in neighbouring panes are separate fields.
 static LAUNCH_STORAGE_BYTE_LABEL: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
-        r"[│┃] *(?:Storage capacity reserve reached\.|Storage reserve wait:",
+        r"[│┃] *(?:Storage capacity reserve reached\.|Why: Storage capacity reserve reached:|Storage reserve wait:",
         r"|Raise storage_max_bytes from [0-9]+ bytes to",
         r"|Another project's storage_max_bytes caps the shared budget at [0-9]+ bytes\. Raise it there to at least)"
     ))

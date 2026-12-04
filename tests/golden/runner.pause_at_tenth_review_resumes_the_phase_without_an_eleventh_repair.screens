@@ -2,62 +2,62 @@
  project : ▶ #1 Preserve tenth round across resume
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Reviewer · Attempt 1                                                                                   │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×11 ↺ → ▶ Review!×11 <t> → ✗ Validate×10 <t> → ✓ Repair×10 <t>   │
-│→ ○ Commit → – Push                                                                                                   │
-│Workflow · Review · repair round 10/10 · p Pause · s Stop                                                             │
-│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it                                │
-│Verify reused from task #1 · build                                                                                    │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · running · Run requested                                                                                   │
+│Running · <t> · attempt 1 of 3 · repair round 10 of 10                                                                │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×11 (reused from #1) → ▶ Review!×11 <t> → ✗ Validate×10 <t>      │
+│→ ✓ Repair×10 <t> → ○ Commit → – Push                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Workflow · Review · repair round 10/10                  ││Goal: Create result.txt containing verified               │
-│• Workflow · Check · repair round 10/10                   ││Proof: result.txt contains verified                       │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Fix · repair round 10/10                     ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Validate · repair round 9/10                 ││                                                          │
-│• Workflow · Review · repair round 9/10                   ││                                                          │
-│• Workflow · Check · repair round 9/10                    ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Fix · repair round 9/10                      ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Validate · repair round 8/10                 ││                                                          │
-│• Workflow · Review · repair round 8/10                   ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Verify                                          ││Goal: Create result.txt containing verified               │
+│• Entered Repair                                          ││Proof: result.txt contains verified                       │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TENTH REVIEW PAUSED · 120x30 · keyboard+mouse
  project : ‖ #1 Preserve tenth round across resume
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Review · Next: Owner · Attempt 1                                                                                      │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×11 ↺ → ‖ Review!×11 <t> → ✗ Validate×10 <t> → ✓ Repair×10 <t>   │
-│→ ○ Commit → – Push                                                                                                   │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│↶ Validate → Repair · result.txt:1: the reviewers finding is real and in scope; fix it                                │
-│Verify reused from task #1 · build                                                                                    │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · paused · Paused; worker stopped, Resume continues the same attempt                                        │
+│Paused · <t> · attempt 1 of 3 · repair round 10 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×11 (reused from #1) → ‖ Review!×11 <t> → ✗ Validate×10 <t>      │
+│→ ✓ Repair×10 <t> → ○ Commit → – Push                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
-│• Pause requested; stopping worker                        ││                                                          │
-│• Workflow · Review · repair round 10/10                  ││                                                          │
-│• Workflow · Check · repair round 10/10                   ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Fix · repair round 10/10                     ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Validate · repair round 9/10                 ││                                                          │
-│• Workflow · Review · repair round 9/10                   ││                                                          │
-│• Workflow · Check · repair round 9/10                    ││                                                          │
-│  Why: result.txt:1: the reviewers finding is real and in…││                                                          │
-│• Workflow · Fix · repair round 9/10                      ││                                                          │
+│• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Repair                                          ││                                                          │
+│• Entered Validate                                        ││                                                          │
+│• Entered Verify                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TENTH REVIEW RESUMED · 120x30 · keyboard+mouse
@@ -89,5 +89,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │No current task.                                                                                            │
-│Set up this project first: u Readiness lists what is missing.                                               │
+│Project setup is required.                                                                                  │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

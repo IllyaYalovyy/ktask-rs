@@ -38,7 +38,7 @@ pub const REFRESH_INTERVAL: Duration = Duration::from_millis(500);
 const PROJECT_DEFAULTS: &str = "Project defaults";
 const APPLY_DEFAULTS: &str = "Apply current project defaults";
 const CHECK_RUNS: &str = "Full-suite check runs";
-const SUPERVISOR_STARTED: &str = "Supervisor started · close TUI safely · Pause stops execution";
+const RUN_STARTED: &str = "Run started";
 const QUEUE_CONTINUATION_PENDING: &str = "Queue continuation pending";
 const DEPENDENCY: &str = "Dependency";
 const DEPENDENCY_LABEL_PREFIX: &str = "Dependency #";
@@ -117,9 +117,6 @@ impl StoredWorkspace {
         };
         workspace.load_preferences(screen)?;
         workspace.reload(screen)?;
-        screen.message(
-            "Runs happen in a background supervisor; quitting this screen does not stop them",
-        );
         Ok(workspace)
     }
 
@@ -473,7 +470,7 @@ impl StoredWorkspace {
                     );
                     return;
                 }
-                self.committed(screen, SUPERVISOR_STARTED);
+                self.committed(screen, RUN_STARTED);
             }
             Ok(TerminalLaunch::Pending) => {
                 self.pending_queue_launch = screen.execution_session.clone();
@@ -509,7 +506,7 @@ impl StoredWorkspace {
             });
         let message = match status {
             Ok(Some(TerminalLaunch::Pending)) => return false,
-            Ok(Some(TerminalLaunch::Admitted)) => SUPERVISOR_STARTED.to_owned(),
+            Ok(Some(TerminalLaunch::Admitted)) => RUN_STARTED.to_owned(),
             Ok(None) => "Queue continuation ended before a supervisor started".into(),
             Err(error) => error,
         };
@@ -1029,6 +1026,7 @@ impl StoredWorkspace {
             | DialogKind::Export
             | DialogKind::FileOverwrite { .. } => return self.transfer(screen, dialog),
             DialogKind::About
+            | DialogKind::Quit
             | DialogKind::Help
             | DialogKind::Stats
             | DialogKind::Events
@@ -1404,10 +1402,7 @@ impl Backend for StoredWorkspace {
                 },
             )
             .map_err(|e| e.to_string())?;
-            self.committed(
-                screen,
-                "Supervisor started · close TUI safely · Pause stops execution",
-            );
+            self.committed(screen, RUN_STARTED);
             return Ok(true);
         }
         if matches!(

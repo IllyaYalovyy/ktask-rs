@@ -91,7 +91,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         t.send("\x1b")?;
         t.screen("return from configuration", |s| {
             s.contains("#111 Dependency fixture 111")
-                && s.contains("Make fixture-rg 14.1.1 executable · r Recheck")
+                && s.contains("Why: Make fixture-rg 14.1.1 executable")
         })?;
         if mouse {
             t.click("2 Queue")?;
@@ -166,7 +166,6 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
             let mut t = terminal_at(root, cols, rows)?;
             let waiting = t.screen("setup dependency in the workflow", |s| {
                 s.contains(" : ! #1 ")
-                    && s.contains("Setup · Next: Owner")
                     && s.contains("‖ Setup")
                     && s.contains("Make missing-tool executable")
             })?;
@@ -696,12 +695,12 @@ fn inspect_current_draft_actions(
     current: &str,
 ) -> Result {
     let bar = current.lines().nth(usize::from(rows - 3)).unwrap();
-    assert!(
-        bar.starts_with("#1 [v Approve] [n Reject] [Enter Details]"),
-        "{current}"
-    );
+    assert!(bar.starts_with("[v Approve] [n Reject]"), "{current}");
     if cols == 120 {
-        assert!(bar.contains("[e Edit] [d Discussion]"), "{current}");
+        assert!(
+            bar.contains("[e Edit]") && bar.contains("[d Discussion]"),
+            "{current}"
+        );
     }
     support::record("Current draft actions", mouse, current);
     if bar.contains("[d Discussion]") {
@@ -947,7 +946,7 @@ fn revision_decisions_refuse_a_new_draft_until_the_preview_is_reopened() -> Resu
             t.screen("replacement decision saved", |s| {
                 !s.contains(&button)
                     && s.contains("Saved")
-                    && (approve || s.contains("Pending revision 2 · needs approval"))
+                    && (approve || s.contains("Why: Pending revision 2"))
             })?;
             let decided = writer.task(id)?.unwrap();
             assert_eq!(decided.definition().number, if approve { 3 } else { 1 });
@@ -1021,7 +1020,7 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
         })?;
         t.send("\x1b")?;
         t.screen("current after keyboard events", |screen| {
-            !screen.contains("Project events") && screen.contains("Activity · #1")
+            !screen.contains("Project events") && screen.contains("╭ Activity ")
         })?;
         t.click("l Events")?;
         t.screen("mouse opens all events", |screen| {
@@ -1049,8 +1048,8 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
 
     let mut t = terminal(root)?;
     let stopped = t.screen("stopped current keeps activity visible", |screen| {
-        screen.contains("EXECUTION STOPPED")
-            && screen.contains("Activity · #1")
+        screen.contains("│Failed")
+            && screen.contains("╭ Activity ")
             && screen.contains("Stop event visible")
     })?;
     crate::support::record("STOPPED CURRENT ACTIVITY", false, &stopped);
@@ -1061,7 +1060,7 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
     t.send("\x1b")?;
     t.screen("stopped current after keyboard events", |screen| {
         !screen.contains("Project events")
-            && screen.contains("Activity · #1")
+            && screen.contains("╭ Activity ")
             && screen.contains("Stop event visible")
     })?;
     t.click("l Events")?;
@@ -1691,7 +1690,7 @@ fn running_step_and_token_expansion_stay_visible_at_minimum_size() -> Result {
         let mut t = terminal(root)?;
         let screen = t.screen("minimum running step and exact token path", |s| {
             s.contains(" : ‖ #1 ")
-                && s.contains("Implement · Next:")
+                && s.contains("‖ Implement")
                 && !s.contains("in 123G, cache 186G, out 76G")
                 && s.contains("Run")
         })?;
@@ -2786,8 +2785,10 @@ fn live_sqlite_log_selection_survives_new_output_and_mouse_copy() -> Result {
                 anchor.0 + 1,
                 anchor.1 + 1,
             ))?;
-            let dragging = t.screen("Copy appears during drag", |s| s.contains("[Copy]"))?;
-            let (col, row) = location(&dragging, "[Copy]")?;
+            let dragging = t.still("selection spans the output", |_| {
+                t.selected_at(anchor.0, anchor.1)
+            })?;
+            let (col, row) = location(&dragging, "F6 copy")?;
             t.send(&format!("\x1b[<0;{};{}m", col + 1, row + 1))?;
         } else {
             drag(&mut t, anchor, end)?;
@@ -5856,11 +5857,7 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     // Use text specific to each destination.
     let anywhere: fn(&str) -> bool = |_| true;
     for (tab, view, text) in [
-        (
-            "1 Current",
-            on_current as fn(&str) -> bool,
-            "No attempts yet",
-        ),
+        ("1 Current", on_current as fn(&str) -> bool, "│Run blocked"),
         ("2 Queue", on_queue, "Cancel and copy"),
         ("3 History", on_history, "Human approv"),
         ("9 Config", anywhere, "Storage: task output"),
@@ -6254,7 +6251,7 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
             let original = order(&mut writer)?;
             let mut t = terminal_at(root, cols, rows)?;
             t.screen("first task awaits reconciliation", |s| {
-                s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
+                s.contains(" : ‖ #1 ") && s.contains("│Runner stopped")
             })?;
             tab(&mut t, mouse, "2 Queue")?;
             let queue = t.screen("both distinct titles fit", |s| {
@@ -7788,6 +7785,22 @@ fn about_from_configuration(t: &mut Terminal, mouse: bool) -> Result {
     Ok(())
 }
 
+fn open_and_close_current_details(t: &mut Terminal, mouse: bool) -> Result {
+    if mouse {
+        t.click("Enter Details")?;
+    } else {
+        t.send("\r")?;
+    }
+    t.screen("Current details open", |s| {
+        s.contains("Task details / attempts")
+    })?;
+    t.send("\x1b")?;
+    t.screen("Current details close", |s| {
+        !s.contains("Task details / attempts")
+    })?;
+    Ok(())
+}
+
 #[test]
 fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result {
     for (cols, rows) in [(70, 22), (100, 30)] {
@@ -7795,6 +7808,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
             let sandbox = support::sandbox()?;
             let root = sandbox.path();
             let (mut writer, run) = running_fixture(root, "Active first")?;
+            writer.active_time(&run, 440_000)?;
             writer.create(&[runnable("Ready second")], None, true)?;
             writer.create(&[runnable("Draft third")], None, false)?;
             let id = writer.create(&[runnable("Closed fourth")], None, true)?[0];
@@ -7804,21 +7818,11 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
             let mut t = terminal_at(root, cols, rows)?;
             let bar = |s: &str| s.lines().nth(usize::from(rows - 3)).unwrap().to_owned();
             let current = t.screen("unreconciled attempt", |s| {
-                s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
+                s.contains(" : ‖ #1 ") && s.contains("│Runner stopped · 7m 20s · attempt 1")
             })?;
-            assert!(
-                bar(&current).starts_with("#1 [p Pause] [Enter Details] [o Log]"),
-                "{current}"
-            );
+            assert!(bar(&current).starts_with("[p Pause] [s Stop]"), "{current}");
             support::record("CURRENT RUNNING", mouse, &current);
-            action_line_command(&mut t, mouse, &current, rows, "Enter Details", "\r")?;
-            t.screen("running Current details open", |s| {
-                s.contains("Task details / attempts")
-            })?;
-            t.send("\x1b")?;
-            t.screen("running Current details close", |s| {
-                !s.contains("Task details / attempts")
-            })?;
+            open_and_close_current_details(&mut t, mouse)?;
             for running in [true, false] {
                 if !running {
                     // Advance the same persisted attempt while the TUI is open.
@@ -7901,17 +7905,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
 
             tab(&mut t, mouse, "1 Current")?;
             let paused = t.screen("paused Current", |s| {
-                bar(s).starts_with("#1 [r Resume] [Enter Details]")
+                bar(s).starts_with("[r Resume]") && s.contains("│Paused · 7m 20s · attempt 1")
             })?;
             support::record("CURRENT PAUSED", mouse, &paused);
-            action_line_command(&mut t, mouse, &paused, rows, "Enter Details", "\r")?;
-            t.screen("paused Current details open", |s| {
-                s.contains("Task details / attempts")
-            })?;
-            t.send("\x1b")?;
-            t.screen("paused Current details close", |s| {
-                !s.contains("Task details / attempts")
-            })?;
+            open_and_close_current_details(&mut t, mouse)?;
 
             let current = target(&mut writer, run.task)?;
             let resumed = writer.begin_run(current, "resume-token", "test-base", false)?;
@@ -7924,17 +7921,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                 None,
             )?;
             let failed = t.screen("failed Current", |s| {
-                bar(s).starts_with("#1 [r Retry] [Enter Details]")
+                bar(s).starts_with("[r Retry]") && s.contains("│Failed · 7m 20s · attempt 1")
             })?;
             support::record("CURRENT FAILED", mouse, &failed);
-            action_line_command(&mut t, mouse, &failed, rows, "Enter Details", "\r")?;
-            t.screen("failed Current details open", |s| {
-                s.contains("Task details / attempts")
-            })?;
-            t.send("\x1b")?;
-            t.screen("failed Current details close", |s| {
-                !s.contains("Task details / attempts")
-            })?;
+            open_and_close_current_details(&mut t, mouse)?;
 
             tab(&mut t, mouse, "3 History")?;
             let history = t.screen("History action line", on_history)?;
@@ -8161,7 +8151,7 @@ fn running_session_pending_queue_selection_shows_every_enabled_control_at_both_s
         )?;
         let mut t = terminal_at(root, cols, rows)?;
         t.screen("current awaits reconciliation", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("Supervisor missing")
+            s.contains(" : ‖ #1 ") && s.contains("│Runner stopped")
         })?;
         key(&mut t, "2", "Queue · 3 shown")?;
         let screen = key(&mut t, "j", "› #2 ")?;

@@ -2,18 +2,18 @@
  project : ! #1 Answer then resume
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Ow╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Needs input · <t> · a╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │✓ Setup <t> → – Base│Needs input · answer to continue                                            │ommit → – Push      │
-│The worker needs you│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-│Single run · waiting│OK · Project checks                                                         │                    │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-╭ Activity · #1 ─────│OK · Task                                                                   │──────────[w Answer]╮
-│• Supervisor yielded│OK · execution model                                                        │                    │
-│• Which content?    │OK · review model                                                           │                    │
-│• Workflow · Impleme│OK · validation model                                                       │                    │
-│• Current task attem│OK · remediation model                                                      │                    │
-│• #1 created: Answer│OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│Why: The worker is w│                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │────────────────────╮
+│• Supervisor yielded│OK · Approval                                                               │                    │
+│• Current task attem│OK · Task                                                                   │                    │
+│• Task created      │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
@@ -32,6 +32,6 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Answer] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

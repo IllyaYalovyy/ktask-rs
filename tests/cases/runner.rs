@@ -1373,11 +1373,9 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
         let wait_screen = t.screen("dependency Current wait", |s| {
-            s.contains(" : ! #1 ")
+            s.contains("│Needs dependency ·")
                 && s.contains("[r Recheck]")
-                && s.contains(
-                    "missing-runtime-tool 1.2.3 · Install script ./setup-runtime · r Recheck · u Readiness",
-                )
+                && s.contains("Why: missing-runtime-tool 1.2.3 · Install script ./setup-runtime")
         })?;
         crate::support::record("dependency live wait", mouse, &wait_screen);
         t.resize(70, 22)?;
@@ -1387,9 +1385,9 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
             &t.screen("dependency message at minimum size", |s| {
                 s.lines().count() == 22
                     && s.contains(
-                        "missing-runtime-tool · See project setup · r Recheck · u Readiness",
+                        "Why: missing-runtime-tool 1.2.3 · Install script ./setup-runtime",
                     )
-                    && !s.contains("./setup-runtime")
+                    && s.contains("│Needs dependency ·")
             })?,
         );
         t.resize(100, 28)?;
@@ -1474,7 +1472,7 @@ fn live_dependency_wait_stops_and_stashes_by_mouse_and_keyboard() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
         t.screen("live dependency Stop offered", |s| {
             s.contains(" : ! #1 ")
-                && s.contains("Make missing-runtime-tool 1.2.3 executable on PATH · r Recheck")
+                && s.contains("Why: Make missing-runtime-tool 1.2.3 executable on PATH")
         })?;
         press(&mut t, mouse, "s Stop", "s")?;
         t.screen("live dependency Stop dialog", |s| {
@@ -2273,7 +2271,7 @@ fn collide_with_observed_capacity_resume(
     let pending = terminal.screen("Run acknowledges the inflight queue continuation", |s| {
         s.contains("Queue continuation pending")
     })?;
-    assert!(!pending.contains("Supervisor started"), "{pending}");
+    assert!(!pending.contains("Run started"), "{pending}");
     assert!(!pending.contains("Workspace is already owned"), "{pending}");
     Ok(pending)
 }
@@ -2364,7 +2362,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
         let resumed = terminal.screen("capacity run resumed", |s| {
             s.contains("Queue run · complete")
                 && s.contains("Queue complete.")
-                && s.contains("Supervisor started")
+                && s.contains("Run started")
         })?;
         crate::support::record("CAPACITY RESUMED", mouse, &resumed);
         terminal.send("q")?;
@@ -2430,16 +2428,16 @@ fn stop_after_completion_survives_a_storage_wait() -> Result {
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("waiting Queue session", |screen| {
-            screen.contains("Queue run · waiting") && screen.contains("[+ Raise and resume]")
+            screen.contains("│Capacity limit") && screen.contains("[+ Raise and resume]")
         })?;
         press(&mut terminal, mouse, "B Stop after", "B")?;
         terminal.screen("marked during the storage wait", |screen| {
-            screen.contains("Stop after completion")
+            screen.contains("stops after this task")
         })?;
         f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
         let ready = terminal.screen("Marked task has room to run", |screen| {
-            screen.contains("Queue run · waiting")
-                && screen.contains("Stop after completion")
+            screen.contains("│Capacity limit")
+                && screen.contains("stops after this task")
                 && screen.contains("Storage has room again. Run to continue.")
         })?;
         crate::support::record("MARKER AFTER QUEUE STORAGE WAIT", mouse, &ready);
@@ -2594,7 +2592,8 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
         assert!(!blocked.contains("[+ Raise and resume]"), "{blocked}");
         let banner = blocked
             .lines()
-            .filter_map(|line| line.strip_prefix('┃')?.strip_suffix('┃'))
+            .skip_while(|line| !line.starts_with("│Why:"))
+            .map_while(|line| line.strip_prefix('│')?.strip_suffix('│'))
             .map(str::trim)
             .collect::<Vec<_>>()
             .join(" ");
@@ -2896,15 +2895,18 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
         f.supervisor_stopped()?;
         let stopped = terminal.screen("the handoff ended without starting a worker", |s| {
             if pause {
-                s.contains("Paused; no later task started")
+                s.contains("│Paused") && !s.contains("[p Pause]")
             } else {
                 s.contains("Queue continuation ended before a supervisor started")
             }
         })?;
-        assert!(!stopped.contains("Supervisor started"), "{stopped}");
+        assert!(!stopped.contains("Run started"), "{stopped}");
         if !pause {
             assert!(stopped.contains("Git commit identity"), "{stopped}");
-            assert!(!stopped.contains("Storage reserve wait"), "{stopped}");
+            assert!(
+                !stopped.contains("Why: Storage capacity reserve reached"),
+                "{stopped}"
+            );
         }
         let step = if pause {
             "OWNER PAUSED"
@@ -2925,7 +2927,7 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
                 terminal.send("r")?;
             }
             let completed = terminal.screen("explicit retry starts the task", |s| {
-                s.contains("Queue complete.") && s.contains("Supervisor started")
+                s.contains("Queue complete.") && s.contains("Run started")
             })?;
             crate::support::record("RETRY COMPLETED", mouse, &completed);
         }
@@ -2945,7 +2947,7 @@ fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
         let resumed = terminal.screen("joined queue run completed", |s| {
             s.contains("Queue run · complete")
                 && s.contains("Queue complete.")
-                && s.contains("Supervisor started")
+                && s.contains("Run started")
         })?;
         crate::support::record("JOINED QUEUE COMPLETED", mouse, &resumed);
         terminal.send("q")?;
@@ -3004,7 +3006,7 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         // real scan pages again so only the recorded owner Pause ends reconciliation.
         let held = pause_when_db_idle(&f, supervisor.0.id().try_into()?)?;
         let running = terminal.screen("bounded accounting active", |s| {
-            s.contains("Queue run · running") && s.contains("p Pause")
+            s.contains("│Starting") && s.contains("p Pause")
         })?;
         if !crash {
             crate::support::record("BOUNDED ACCOUNTING RUNNING", mouse, &running);
@@ -3043,7 +3045,7 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         drop(worker);
         drop(held);
         let paused = terminal.screen("bounded accounting paused", |s| {
-            s.contains("Paused; no later task started") && s.contains("Queue run · paused")
+            s.contains("│Paused") && !s.contains("[p Pause]") && s.contains("[r Run]")
         })?;
         let settlement = settling.elapsed();
         assert!(
@@ -3107,7 +3109,7 @@ fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result
         let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("the queue can still be paused", |s| {
-            s.contains("Queue run · waiting")
+            s.contains("│Capacity limit")
         })?;
         if mouse {
             terminal.click_action("p Pause")?;
@@ -3115,7 +3117,8 @@ fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result
             terminal.send("p")?;
         }
         let screen = terminal.screen("idle queue settled despite missing Git directory", |s| {
-            s.contains("Queue run · paused · Paused; no later task started")
+            s.contains("│Capacity limit")
+                && !s.contains("[p Pause]")
                 && s.contains(" : ! #1 Wait for shared capacity")
         })?;
         crate::support::record("MISSING GIT DIRECTORY PAUSED", mouse, &screen);
@@ -3979,10 +3982,10 @@ fn a_repeated_breach_can_switch_to_a_new_remedy_and_finish() -> Result {
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
     let db = f.db()?;
     let repair_progress: Vec<String> = db.connection()
-        .prepare("SELECT message FROM events WHERE attempt_id=1 AND kind='workflow.progress' AND message LIKE 'Workflow · Fix ·%' ORDER BY id")?
+        .prepare("SELECT message FROM events WHERE attempt_id=1 AND kind='workflow.progress' AND message LIKE 'Workflow · Repair ·%' ORDER BY id")?
         .query_map([], |row| row.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    let trigger = "Workflow · Fix · repair round 1/10\nWhy: scratch_bytes limit exceeded · Stop the redundant copy";
+    let trigger = "Workflow · Repair · repair round 1/10\nWhy: scratch_bytes limit exceeded · Stop the redundant copy";
     assert_eq!(
         repair_progress,
         [trigger, trigger],
@@ -4606,9 +4609,9 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
             t.send("r")?;
         }
         let paused = t.screen("startup resource pause", |s| {
-            s.contains("Queue run · paused") && {
-                s.contains("[r Resume]") && s.contains("Resource limit: attempt output")
-            }
+            s.contains("│Capacity limit")
+                && s.contains("[r Resume]")
+                && s.contains("│Why: Limit output_bytes")
         })?;
         crate::support::record("STARTUP RESOURCE PTY first", mouse, &paused);
         f.supervisor_stopped()?;
@@ -5223,7 +5226,7 @@ fn start_and_pause_worker(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result<
             .then_some(()))
     })?;
     let running = t.screen("execution and checks reached review", |s| {
-        s.contains(" : ▶ #1 ") && s.contains("Review · Next:") && s.contains("▶ Review")
+        s.contains(" : ▶ #1 ") && s.contains("▶ Review")
     })?;
     crate::support::record("STOP REAL WORK BEFORE PAUSE", mouse, &running);
     assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
@@ -5739,6 +5742,7 @@ fn stop_mouse_control_applies_without_starting_work() -> Result {
         "later user change\n"
     );
     assert_eq!(f.git(&["status", "--porcelain"])?, "?? unrelated.txt\n");
+    t.screen("fresh run completed", |s| s.contains("Queue complete."))?;
     t.send("q")?;
     t.finish()?;
     f.no_scratch()?;
@@ -6903,12 +6907,12 @@ fn observer_queue_can_pause_during_an_owner_wait_in_the_terminal() -> Result {
             terminal.send("p")?;
         }
         let paused = terminal.screen("Pause disables automatic scheduling", |screen| {
-            screen.contains("Queue run · paused") && !screen.contains("[p Pause]")
+            screen.contains("│Needs input") && !screen.contains("[p Pause]")
         })?;
         support::record("QUEUE PAUSED WHILE WAITING", mouse, &paused);
         f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
         let answered = terminal.screen("answer is kept without starting a run", |screen| {
-            screen.contains("Queue run · paused") && screen.contains("Answer saved · r Resume")
+            screen.contains("│Answer saved")
         })?;
         support::record("ANSWER DOES NOT RESTART PAUSED QUEUE", mouse, &answered);
         assert_eq!(f.ok(&["show", "1"])?["status"], "waiting");
@@ -7141,7 +7145,7 @@ fn control_request_survives_cli_or_tui_exit_and_finishes_once() -> Result {
                     issuer == "mouse",
                     &intent,
                 );
-                t.send("q")?;
+                t.send("q\r")?;
                 t.finish()?;
             }
             let pending: String = f.db()?.connection().query_row(
@@ -7311,7 +7315,7 @@ fn control_during_provider_wait(action: &str, issuer: &str) -> Result {
             issuer == "mouse",
             &screen,
         );
-        t.send("q")?;
+        t.send("q\r")?;
         t.finish()?;
     }
     drop(paused_supervisor);
@@ -7951,11 +7955,7 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
                 }
                 let screen = terminal.screen("invalid model run blocked", |s| {
                     !s.contains("Execution readiness")
-                        && s.contains(if resume {
-                            "EXECUTION STOPPED"
-                        } else {
-                            "Run blocked"
-                        })
+                        && s.contains(if resume { "│Paused" } else { "Run blocked" })
                         && s.contains(role)
                         && s.contains("typo-model")
                 })?;
@@ -8039,8 +8039,8 @@ exit 1
     let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
     let screen = terminal.screen("provider model failure on Current", |s| {
         s.contains("Rejected provider model")
-            && s.contains("configuration")
-            && s.contains(&format!("execution {setting}"))
+            && s.contains("│Failed ·")
+            && s.contains(&format!("│Why: execution {setting}"))
             && s.contains("codex/execution")
     })?;
     crate::support::record(
@@ -8155,9 +8155,8 @@ exit 2
     let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 90, 28)?;
     let screen = terminal.screen("configuration failure on Current", |s| {
         s.contains("Reject bad settings")
-            && s.contains("configuration")
-            && s.contains("execution")
-            && s.contains("effort")
+            && s.contains("│Failed ·")
+            && s.contains("│Why: execution effort rejected")
     })?;
     crate::support::record("CURRENT CONFIGURATION FAILURE", false, &screen);
     terminal.send("q")?;
@@ -10090,7 +10089,9 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
                 "FOLLOW-UP RUNNING CURRENT",
                 false,
                 &t.screen("running source with both follow-ups", |s| {
-                    s.contains(" : ▶ #1 ") && s.contains("Follow-ups: #3, #4")
+                    s.contains(" : ▶ #1 ")
+                        && s.contains("Follow-up #3 filed")
+                        && s.contains("Follow-up #4 filed")
                 })?,
             );
             if mouse {
@@ -10114,7 +10115,9 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
                 t.send("1")?;
             }
             t.screen("running current retained", |s| {
-                s.contains(" : ▶ #1 ") && s.contains("Follow-ups: #3, #4")
+                s.contains(" : ▶ #1 ")
+                    && s.contains("Follow-up #3 filed")
+                    && s.contains("Follow-up #4 filed")
             })?;
             if mouse {
                 t.click_action("Enter Details")?;
@@ -10135,9 +10138,11 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
             );
             t.send("\x1b")?;
             t.screen("running source details closed", |s| {
-                s.contains("Follow-ups: #3, #4") && !s.contains("Task details / attempts")
+                s.contains("Follow-up #3 filed")
+                    && s.contains("Follow-up #4 filed")
+                    && !s.contains("Task details / attempts")
             })?;
-            t.send("q")?;
+            t.send("q\r")?;
             t.finish()?;
         }
         Ok(())
@@ -10226,7 +10231,7 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
         })?,
     );
     t.send("\x1b")?;
-    t.send("q")?;
+    t.send("q\r")?;
     t.kill()?;
     f.no_scratch()?;
     Ok(())
@@ -10260,7 +10265,7 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                 &format!("REVIEW LOOP DECISION critical={critical}"),
                 mouse,
                 &t.screen("decision", |s| {
-                    (!critical || s.contains("Queue run · waiting"))
+                    (!critical || s.contains("│Failed ·"))
                         && (critical || crate::support::finished(s))
                         && {
                             if critical {
@@ -10471,9 +10476,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
             "TENTH REVIEW ACTIVE",
             mouse,
             &t.screen("tenth review", |s| {
-                s.contains("Workflow · Review · repair round 10/10")
-                    && s.contains("Review · Next:")
-                    && s.contains("▶ Review")
+                s.contains("repair round 10 of 10") && s.contains("▶ Review")
             })?,
         );
         if mouse {
@@ -10689,9 +10692,7 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
         "PROVEN SOURCE BEFORE PAUSE",
         false,
         &t.screen("review", |s| {
-            s.contains("Workflow · Review")
-                && s.contains("Review · Next:")
-                && s.contains("▶ Review")
+            s.contains("│Running ·") && s.contains("▶ Review")
         })?,
     );
     assert!(
@@ -11257,7 +11258,7 @@ fn worker_workflow_markers_cannot_change_supervisor_phase_or_model() -> Result {
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 40)?;
         let workflow = terminal
             .screen("real check phase despite forged worker markers", |screen| {
-                screen.contains("Verify · Next: Supervisor") && screen.contains("▶ Verify")
+                screen.contains("│Running") && screen.contains("▶ Verify")
             })?;
         assert!(
             !workflow.contains("Why: fabricated") && !workflow.contains("codex/execution"),
@@ -11265,7 +11266,7 @@ fn worker_workflow_markers_cannot_change_supervisor_phase_or_model() -> Result {
         );
         terminal.send("o")?;
         let screen = terminal.screen("worker markers appear only in the log", |screen| {
-            screen.contains("Verify · Next: Supervisor") && screen.contains("Workflow · Validate")
+            screen.contains("│Running") && screen.contains("Workflow · Validate")
         })?;
         terminal.send("q")?;
         terminal.kill()?;
@@ -11722,9 +11723,7 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
             .then_some(()))
     })?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
-    t.screen("review on Current", |s| {
-        s.contains("Review · Next: Reviewer")
-    })?;
+    t.screen("review on Current", |s| s.contains("▶ Review"))?;
     t.send("o")?;
     let screen = t.screen("current check counts", |s| {
         s.contains("Check build: 3 passed, 0 failed, 1 ignored")
@@ -11736,16 +11735,16 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     t.screen("paused current", |s| s.contains(" : ‖ #1 "))?;
     t.send("o")?;
     let report = t.screen("paused current count report", |s| {
-        s.contains("Report · attempt 1") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
+        s.contains("╭ Report ") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
     })?;
     crate::support::record("PAUSED COUNT REPORT", false, &report);
     t.click_action("o Log")?;
     t.screen("mouse switches counts report to log", |s| {
-        s.contains("Log ·") && s.contains("attempt 1") && !s.contains("Report · attempt 1")
+        s.contains("╭ Log ·") && !s.contains("╭ Report ")
     })?;
     t.click_action("o Report")?;
     let report = t.screen("mouse reopens paused current count report", |s| {
-        s.contains("Report · attempt 1") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
+        s.contains("╭ Report ") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
     })?;
     crate::support::record("PAUSED COUNT REPORT MOUSE", true, &report);
     t.send("q")?;
@@ -11910,33 +11909,35 @@ fn record_current_protocol_error(f: &Fixture) -> Result {
     for (cols, rows) in [(120, 35), (70, 22)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            t.screen("repair on Current", |s| s.contains("Repair · Next: Worker"))?;
+            t.screen("repair on Current", |s| s.contains("▶ Repair"))?;
             press(&mut t, mouse, "o Log", "o")?;
             t.screen("check output on Current", |s| s.contains("Log ·"))?;
             press(&mut t, mouse, "o Report", "o")?;
-            let initial = t.screen("check report on Current", |s| {
-                s.contains("Report · attempt 1")
-            })?;
-            if rows == 22 {
+            let initial = t.screen("check report on Current", |s| s.contains("╭ Report "))?;
+            let contains_results = |s: &str| {
+                s.contains("╭ Report ")
+                    && s.contains("│Check build: Missing check completion record")
+                    && s.contains("│Suite unit · passed")
+            };
+            let screen = if rows == 22 && !contains_results(&initial) {
                 if mouse {
-                    let (_, top) = support::location(&initial, "╭ Report · attempt 1")?;
+                    let (_, top) = support::location(&initial, "╭ Report ")?;
                     t.wheel(true, 2, (top + 2) as u16)?;
                     t.wheel(true, 2, (top + 2) as u16)?;
                 } else {
                     t.send(&"\x1b[B".repeat(6))?;
                 }
-            }
-            let screen = t.screen("protocol error and suite on Current", |s| {
-                s.contains("Report · attempt 1")
-                    && s.contains("│Check build: Missing check completion record")
-                    && s.contains("│Suite unit · passed")
-            })?;
+                t.screen("protocol error and suite on Current", contains_results)?
+            } else {
+                assert!(contains_results(&initial), "{initial}");
+                initial
+            };
             assert!(
                 !screen.contains("│Missing check completion record"),
                 "{screen}"
             );
             crate::support::record("CURRENT INCOMPLETE PROJECT REPORT", mouse, &screen);
-            t.send("q")?;
+            t.send("q\r")?;
             t.finish()?;
         }
     }
@@ -12283,11 +12284,16 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Checks keep failing"))?;
         press(&mut t, mouse, "r Run", "r")?;
-        let waiting = t.screen("remediator question", |s| {
-            s.contains(" : ! #1 ") && s.contains("[r Answer]")
-        })?;
+        let needs_answer = |s: &str| {
+            s.contains("│Needs input ·") && s.contains("[r Answer]") && s.contains(QUESTION)
+        };
+        let waiting = t.screen("remediator question", needs_answer)?;
         crate::support::record("REMEDIATOR QUESTION", mouse, &waiting);
-        assert!(waiting.contains(QUESTION), "{waiting}");
+        t.resize(70, 22)?;
+        let small = t.screen("remediator question at minimum size", needs_answer)?;
+        crate::support::record("REMEDIATOR QUESTION", mouse, &small);
+        t.resize(100, 30)?;
+        t.screen("remediator question after resize", needs_answer)?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "waiting");
         let attempts = task["attempts"].as_array().unwrap();
@@ -12379,34 +12385,22 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
                 .exists()
                 .then_some(()))
         })?;
-        let running = t.screen("repair running", |s| {
-            s.contains(" : ▶ #1 ")
-                && s.contains("p Pause")
-                && s.contains("Attempt 1")
-                && s.contains("Repair · Next:")
+        let repair_visible = |s: &str| {
+            s.contains("│Running ·")
+                && s.contains("attempt 1 of 3")
+                && s.contains("repair round 1 of 10")
                 && s.contains("▶ Repair")
-                && s.lines().any(|line| {
-                    line.starts_with("│Round 1/10 · ktask is fixing · result.txt:1:")
-                        && line
-                            .trim_end_matches('│')
-                            .trim_end()
-                            .ends_with("… · l Events")
-                })
-        })?;
+                && s.contains("│Why: result.txt:1:")
+                && s.contains("[l Events]")
+        };
+        let running = t.screen("repair running", repair_visible)?;
         crate::support::record("REPAIR RUNNING", mouse, &running);
         t.resize(70, 22)?;
         crate::support::record(
             "REPAIR RUNNING",
             mouse,
             &t.screen("repair cause at minimum size", |s| {
-                s.lines().count() == 22
-                    && s.lines().any(|line| {
-                        line.starts_with("│Round 1/10 · ktask is fixing · result.txt:1:")
-                            && line
-                                .trim_end_matches('│')
-                                .trim_end()
-                                .ends_with("… · l Events")
-                    })
+                s.lines().count() == 22 && repair_visible(s)
             })?,
         );
         t.resize(100, 30)?;
@@ -12419,9 +12413,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
             "REPAIR PAUSED",
             mouse,
             &t.screen("repair paused", |s| {
-                s.contains("[r Resume]")
-                    && s.contains(" : ‖ #")
-                    && s.contains("Paused; worker stopped, Resume continues")
+                s.contains("[r Resume]") && s.contains(" : ‖ #") && s.contains("│Paused ·")
             })?,
         );
         let before = f.ok(&["show", "1"])?;
@@ -12689,17 +12681,17 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
             s.contains("Question from the worker") && s.contains("Which content?")
         })?;
         crate::support::record("QUESTION SCREEN", mouse, &waiting);
-        assert!(waiting.contains("The worker needs your answer"));
-        assert!(waiting.contains("Attempt 1"));
-        assert!(waiting.contains("Implement · Next: Owner"));
-        assert!(waiting.contains("Activity · #1"));
+        assert!(waiting.contains("Why: The worker is waiting for your answer"));
+        assert!(waiting.contains("attempt 1"));
+        assert!(waiting.contains("‖ Implement"));
+        assert!(waiting.contains("╭ Activity "));
         assert!(waiting.contains("[r Answer]"));
         if mouse {
             t.click("Which content?")?;
             t.still("question remains on Current", |s| {
                 s.contains("Which content?") && !s.contains("Answer AI question")
             })?;
-            t.click("w Answer")?;
+            t.click_action("r Answer")?;
             t.screen("answer button opens the form", |s| {
                 s.contains("Answer AI question")
             })?;
@@ -12732,14 +12724,12 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
             crate::support::record("ATTEMPT STOPPED", mouse, &stopped);
             t.send("o")?;
             t.screen("stopped report", |s| {
-                s.contains("╭ Report · attempt 1") && s.contains("Stopped: Not worth answering")
+                s.contains("╭ Report ") && s.contains("Stopped: Not worth answering")
             })?;
             assert!(stopped.contains("[r Run]"));
             assert!(!stopped.contains("Question from the worker"));
             t.send("o")?;
-            t.screen("raw log", |s| {
-                s.contains("Log · following · attempt 1 · o: report")
-            })?;
+            t.screen("raw log", |s| s.contains("╭ Log · following"))?;
             // Queue's Cancel on the stopped task moves it to History.
             t.send("2")?;
             t.screen("queue", |s| shows_view(s, "Queue"))?;
@@ -12919,16 +12909,40 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
         .write(true)
         .open(f.root.join(".git/ktask-worker.lock"))?;
     worker.try_lock()?;
-    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
-    let waiting = t.screen("guardian lease still held", |s| s.contains(" : ‖ #1 "))?;
-    crate::support::record("WAITING FOR GUARDIAN LEASE", false, &waiting);
+    for (cols, rows) in [(70, 22), (110, 32)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("Current is visible", |s| s.contains("╭ Workflow"))?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("Queue opens", |s| shows_view(s, "Queue"))?;
+            press(&mut t, mouse, "1 Current", "1")?;
+            let waiting = t.screen("guardian lease still held", |s| {
+                s.contains(" : ‖ #1 ") && s.contains("│Runner stopped ·")
+            })?;
+            assert!(!waiting.contains("│Running"), "{waiting}");
+            crate::support::record("WAITING FOR GUARDIAN LEASE", mouse, &waiting);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     drop(worker);
-    let settled = t.screen("orphan settled after guardian lease", |s| {
-        s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
-    })?;
-    crate::support::record("SETTLED AFTER GUARDIAN LEASE", false, &settled);
-    t.send("q")?;
-    t.finish()?;
+    for (cols, rows) in [(70, 22), (110, 32)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("Current is visible after recovery", |s| {
+                s.contains("╭ Workflow")
+            })?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("Queue opens after recovery", |s| shows_view(s, "Queue"))?;
+            press(&mut t, mouse, "1 Current", "1")?;
+            let settled = t.screen("orphan settled after guardian lease", |s| {
+                s.contains("│Runner stopped ·") && s.contains("[r Resume]")
+            })?;
+            crate::support::record("SETTLED AFTER GUARDIAN LEASE", mouse, &settled);
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
     f.no_scratch()?;
     Ok(())
 }
@@ -12970,7 +12984,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
                 false,
                 &live.screen("waiting supervisor alive", |s| s.contains(" : ◷ #1 "))?,
             );
-            live.send("q")?;
+            live.send("q\r")?;
             live.finish()?;
             run.0.kill()?;
             run.0.wait()?;
@@ -13088,7 +13102,7 @@ fn real_tui_lost_question_handoff_keeps_the_question_and_rejects_a_stale_stop() 
     t.send("\x1b")?;
     // The view refreshes once the dialog closes; the answered question then resumes.
     t.screen("refreshed after the answer", |s| {
-        s.contains("Answer saved · r Resume") && !s.contains("Stop #1 Unanswered question")
+        s.contains("│Answer saved") && !s.contains("Stop #1 Unanswered question")
     })?;
     t.send("s")?;
     t.screen("fresh stop dialog", |s| {
@@ -13388,10 +13402,10 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
             t.send("r")?;
         }
         let stopped = t.screen("time limit banner", |s| {
-            s.contains("EXECUTION STOPPED")
-                && s.contains("Reason: Active time limit reached")
-                && s.contains("Not resolved automatically: The task time limit (200 ms")
-                && s.contains("Next: r Retry restarts the time limit")
+            s.contains("│Failed")
+                && s.contains("Why: Active time limit reached")
+                && s.contains("The task time limit (200 ms")
+                && s.contains("[r Retry]")
         })?;
         crate::support::record("STOP BANNER", mouse, &stopped);
         assert_eq!(
@@ -13833,6 +13847,52 @@ fn check_runs_once_for_unchanged_repair_and_again_for_changed_repair() -> Result
 }
 
 #[test]
+fn current_marks_a_fully_reused_baseline_on_its_step() -> Result {
+    let f = Fixture::new()?;
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.ok(&["check-set", "build", "--command", "true"])?;
+    f.add("Create the verified baseline")?;
+    f.add("Reuse the verified baseline")?;
+    f.ok(&["run", "--one"])?;
+    f.ok(&["edit", "2", "--attempt-limit", "unlimited"])?;
+    f.provider("overlap")?;
+    let mut run = Running(
+        f.process()
+            .args(["run", "--one"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("Current is visible", |s| s.contains("╭ Workflow"))?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("Queue opens", |s| shows_view(s, "Queue"))?;
+            press(&mut t, mouse, "1 Current", "1")?;
+            let rail = t.screen("reused baseline on the workflow rail", |s| {
+                s.contains("▶ Implement") && s.contains("✓ Baseline (reused from #1)")
+            })?;
+            let status = rail.lines().nth(3).unwrap();
+            assert!(
+                status.starts_with("│Running ·") && status.contains(" · attempt 1"),
+                "{rail}"
+            );
+            assert!(!status.contains("attempt 1 of"), "{rail}");
+            assert_eq!(rail.matches("reused from #1").count(), 1, "{rail}");
+            support::record("REUSED BASELINE", mouse, &rail);
+            press(&mut t, mouse, "q Quit", "q")?;
+            t.screen("confirm live quit", |s| s.contains("Quit ktask?"))?;
+            press(&mut t, mouse, "Quit", "\r")?;
+            t.finish()?;
+        }
+    }
+    fs::write(f.scratch.path().join("release"), "")?;
+    assert!(run.0.wait()?.success());
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Result {
     let f = Fixture::new()?;
     f.provider("sequential-pr")?;
@@ -13873,10 +13933,10 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
             s.contains("▶ Implement")
                 && s.contains("✓ Baseline ")
                 && !s.contains("Baseline ↺")
-                && s.contains("Baseline reused from task #1 · verify")
+                && !s.contains("Baseline (reused from")
         })?;
         crate::support::record("MIXED BASELINE", false, &rail);
-        terminal.send("q")?;
+        terminal.send("q\r")?;
         terminal.finish()?;
     }
     fs::write(f.scratch.path().join("release"), "")?;
@@ -14134,6 +14194,10 @@ fn closing_tui_does_not_stop_supervisor() -> Result {
         "detached supervisor has a controlling terminal"
     );
     t.send("q")?;
+    t.screen("quit confirmation explains the detached run", |s| {
+        s.contains("Quit ktask?") && s.contains("The background supervisor keeps running")
+    })?;
+    t.send("\r")?;
     t.finish()?;
     fs::write(f.scratch.path().join("release"), "")?;
     f.state("succeeded")?;
@@ -14150,7 +14214,7 @@ fn live_usage_keeps_step_and_pause_visible_at_minimum_size() -> Result {
         let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
         t.screen("live execution", |s| {
-            s.contains(" : ▶ #1 ") && s.contains("Implement · Next:")
+            s.contains(" : ▶ #1 ") && s.contains("▶ Implement")
         })?;
         let db = f.db()?;
         let changed = db.connection().execute(
@@ -14160,10 +14224,7 @@ fn live_usage_keeps_step_and_pause_visible_at_minimum_size() -> Result {
         assert_eq!(changed, 1);
         drop(db);
         let screen = t.still("live execution keeps controls visible", |s| {
-            s.contains(" : ▶ #1 ")
-                && s.contains("Implement · Next: Worker")
-                && s.contains("▶ Implement")
-                && s.contains("p Pause")
+            s.contains(" : ▶ #1 ") && s.contains("▶ Implement") && s.contains("p Pause")
         })?;
         assert!(!screen.contains("123G"), "{screen}");
         crate::support::record("LIVE USAGE", mouse, &screen);
@@ -14234,7 +14295,7 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
             "RATE WAIT",
             mouse,
             &t.screen("waiting", |s| {
-                s.contains(" : ◷ #1 ") && s.contains("Resumes in")
+                s.contains(" : ◷ #1 ") && s.contains("Why: Codex limit")
             })?,
         );
         if mouse {
@@ -14246,8 +14307,7 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
             "RATE WAIT PAUSED",
             mouse,
             &t.screen("scheduler stopped", |s| {
-                s.contains("Paused during a provider limit wait")
-                    && s.contains("Queue run · paused · Paused; worker stopped")
+                s.contains("Paused during a provider limit wait") && s.contains("│Paused")
             })?,
         );
         t.send("q")?;
@@ -14427,7 +14487,7 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
         fs::remove_file(f.scratch.path().join("bin/codex"))?;
         let original = fs::read(f.root.join("README.md"))?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-        let initial = t.screen("readiness before launch", |s| s.contains("Run blocked (1)"))?;
+        let initial = t.screen("readiness before launch", |s| s.contains("│Run blocked"))?;
         crate::support::record("READINESS CURRENT", mouse, &initial);
         if mouse {
             t.click_action("u Readiness")?;
@@ -14851,7 +14911,7 @@ fn open_projects_follows_changes_to_checks_models_and_checkout() -> Result {
     projects(&t, "State: Ready")?;
     t.send("1")?;
     t.screen("Current follows the restored checkout", |s| {
-        s.contains("Task brief") && s.contains("Ready · r Run")
+        s.contains("Task brief") && s.contains("│Ready")
     })?;
     t.click("2 Queue")?;
     t.screen("Queue follows the restored checkout", |s| {
@@ -14889,7 +14949,7 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
             t.send("r")?;
         }
         let stopped = t.screen("next task preflight stopped", |s| {
-            s.contains("Queue run · stopped · Configure all four task roles")
+            s.contains("Why: Configure all four task roles")
                 && s.contains("Second task needs review model")
                 && s.contains("Run blocked")
         })?;
@@ -14997,7 +15057,7 @@ fn queue_readiness_actions_target_current_instead_of_the_selected_draft() -> Res
 
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("current blocked on setup", |s| {
-                s.contains("#1 [u Readiness]")
+                s.contains("│Why: Missing execution model") && s.contains("[u Readiness]")
             })?;
             press(&mut t, mouse, "2 Queue", "2")?;
             t.screen("Queue open", |s| shows_view(s, "Queue"))?;
@@ -15035,7 +15095,10 @@ fn queue_readiness_actions_target_current_instead_of_the_selected_draft() -> Res
             })?;
             press(&mut t, mouse, "Apply", "\x13")?;
             let ready = t.screen("current model repaired", |s| {
-                s.contains("Saved") && s.contains("#1 [r Run]") && !shows_view(s, "Queue")
+                s.contains("Saved")
+                    && s.contains("[r Run]")
+                    && s.contains("│Ready")
+                    && !shows_view(s, "Queue")
             })?;
             crate::support::record("CURRENT MODEL REPAIRED", mouse, &ready);
             assert_eq!(
@@ -15095,7 +15158,7 @@ fn readiness_approval_action_is_available_with_mouse_and_keyboard() -> Result {
         })?;
         crate::support::record("READINESS APPROVAL PREVIEW", mouse, &preview);
         press(&mut t, mouse, "Approve revision 1", "\r")?;
-        let ready = t.screen("approved current", |s| s.contains("Can run · u Readiness"))?;
+        let ready = t.screen("approved current", |s| s.contains("│Ready"))?;
         crate::support::record("READINESS APPROVED", mouse, &ready);
         assert!(
             f.ok(&["show", "1"])?["attempts"]
@@ -15199,9 +15262,7 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         )?;
         let refusal = "Revision 4 needs approval. Stop to decide it first.";
         let refused = t.screen("Resume refuses without interrupting the attempt", |s| {
-            s.contains(" : ‖ #1 ")
-                && s.contains("Queue run · paused · s Stop to decide the draft")
-                && s.contains(refusal)
+            s.contains(" : ‖ #1 ") && s.contains("Why: Pending revision 4") && s.contains(refusal)
         })?;
         crate::support::record("RESUME BLOCKED BY THE NEWER DRAFT", mouse, &refused);
 
@@ -15563,11 +15624,8 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                 t.send("r")?;
             }
             let gate = t.screen("owner gate", |s| {
-                s.contains(if human {
-                    "needs Mark done"
-                } else {
-                    "needs approval"
-                }) && s.contains("#2 ")
+                s.contains(if human { "Your task" } else { "Needs approval" })
+                    && s.contains("#2 ")
                     && s.contains("Owner gate")
                     && (human || s.contains("Queue review left drafts"))
             })?;
@@ -15576,7 +15634,7 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
                     gate.lines()
                         .nth(19)
                         .unwrap()
-                        .starts_with("#2 [v Approve] [n Reject] [Enter Details] [p Pause]"),
+                        .starts_with("[v Approve] [n Reject] [p Pause]"),
                     "{gate}"
                 );
             }
@@ -15652,7 +15710,11 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
                 && s.contains("Owner gate")
                 && (human || s.contains("Queue review left drafts unchanged"))
                 && s.contains(if queue {
-                    "Queue run · waiting"
+                    if human {
+                        "│Your task"
+                    } else {
+                        "│Needs approval"
+                    }
                 } else {
                     "Stopped after task #1 completed"
                 })
@@ -15702,17 +15764,14 @@ fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     first.screen("ready", |s| s.contains("r Run"))?;
     first.send("r")?;
     let live = second.screen("shared live session", |s| {
-        s.contains(" : ▶ #1 ")
-            && s.contains("Queue run · running")
-            && s.contains("Implement · Next: Worker")
-            && s.contains("▶ Implement")
+        s.contains(" : ▶ #1 ") && s.contains("│Running") && s.contains("▶ Implement")
     })?;
     crate::support::record("SECOND WINDOW LIVE", false, &live);
     let duplicate = f.process().args(["run", "--background"]).output()?;
     assert_eq!(duplicate.status.code(), Some(4));
     second.click_action("p Pause")?;
     let paused = first.screen("cross window pause", |s| {
-        s.contains(" : ‖ #1 ") && s.contains("Queue run · paused")
+        s.contains(" : ‖ #1 ") && s.contains("│Paused")
     })?;
     crate::support::record("FIRST WINDOW PAUSED", false, &paused);
     assert!(
@@ -15726,7 +15785,7 @@ fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     second.send("q")?;
     second.finish()?;
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-    let restored = reopened.screen("pause retained", |s| s.contains("Queue run · paused"))?;
+    let restored = reopened.screen("pause retained", |s| s.contains("│Paused"))?;
     crate::support::record("REOPENED PAUSE", false, &restored);
     reopened.send("q")?;
     reopened.finish()?;
@@ -15754,7 +15813,7 @@ fn queue_leads_with_details_for_ai_waiting_behind_a_human_task() -> Result {
             ])?;
             f.add("AI work waiting behind the owner")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            let current = t.screen("human current", |s| s.contains("#1 [D Mark done]"))?;
+            let current = t.screen("human current", |s| s.contains("[D Mark done]"))?;
             crate::support::record("HUMAN COMPLETION LEADS", mouse, &current);
 
             press(&mut t, mouse, "2 Queue", "2")?;
@@ -15824,19 +15883,15 @@ exec /usr/bin/git "$@"
     // and the screen may already be final. Wait for it first.
     support::eventually("handoff held at Git", || Ok(marker.exists().then_some(())))?;
     let handoff = t.screen("ready handoff", |s| {
-        s.contains(" : ▶ #2 ") && s.contains("Queue run · running") && s.contains("p Pause")
+        s.contains(" : ▶ #2 ") && s.contains("│Starting") && s.contains("p Pause")
     })?;
     crate::support::record("READY HANDOFF", false, &handoff);
     t.click_action("p Pause")?;
-    let paused = t.screen("handoff paused", |s| {
-        s.contains("Queue run · paused")
-            && s.contains("Queue paused before the next task")
-            && !s.contains("Supervisor preparing the next task")
-    })?;
+    let paused = t.screen("handoff paused", |s| s.contains("│Paused"))?;
     assert!(
         paused
             .lines()
-            .any(|line| line.starts_with("#2 [Enter Details]")),
+            .any(|line| line.contains("╭ Task brief") && line.contains("[Enter Details]")),
         "{paused}"
     );
     crate::support::record("PAUSED AT HANDOFF", true, &paused);
@@ -15863,7 +15918,7 @@ fn cli_answer_after_tui_exit_resumes_the_same_queue_attempt() -> Result {
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.send("r")?;
     let question = t.screen("question waiting", |s| {
-        s.contains(" : ! #1 ") && s.contains("[r Answer]") && s.contains("Queue run · waiting")
+        s.contains(" : ! #1 ") && s.contains("[r Answer]") && s.contains("│Needs input ·")
     })?;
     crate::support::record("QUESTION BEFORE EXIT", false, &question);
     let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
@@ -16000,7 +16055,7 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
             t.send("r")?;
         }
         t.screen("final owner gate", |s| {
-            s.contains("#2 ") && s.contains("Queue run · waiting")
+            s.contains("#2 ") && (s.contains("│Your task") || s.contains("│Run blocked"))
         })?;
         mark_done(&mut t, mouse, "#2 Final owner gate")?;
         let complete = t.screen("final human mark done", |s| {
@@ -16029,7 +16084,7 @@ fn run_one_answer_continues_that_task_and_never_the_next() -> Result {
     f.ok(&["run", "--one", "--background"])?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
     t.screen("run one question", |s| {
-        s.contains(" : ! #1 ") && s.contains("Single run · waiting")
+        s.contains(" : ! #1 ") && s.contains("│Needs input")
     })?;
     t.send("q")?;
     t.finish()?;
@@ -16039,7 +16094,7 @@ fn run_one_answer_continues_that_task_and_never_the_next() -> Result {
     f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
     let next = reopened.screen("answered task finished; Run one stops", |s| {
-        s.contains("Single run · stopped") && s.contains(" : ○ #2 ")
+        s.contains("│Ready") && s.contains(" : ○ #2 ")
     })?;
     crate::support::record("RUN ONE ANSWER CONTINUED", false, &next);
     let done = f.ok(&["show", "1"])?;
@@ -16078,7 +16133,7 @@ fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Res
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
     t.send("r")?;
     t.screen("gate before CLI error", |s| {
-        s.contains("#2 ") && s.contains("Queue run · waiting")
+        s.contains("#2 ") && (s.contains("│Your task") || s.contains("│Run blocked"))
     })?;
     t.send("q")?;
     t.finish()?;
@@ -16107,9 +16162,7 @@ fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Res
 
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
     let screen = reopened.screen("retained continuation error", |s| {
-        s.contains("Queue run · supervisor absent")
-            && s.contains("Continuation could not be confirmed")
-            && s.contains("#3 Work after gate")
+        s.contains("│Why: Continuation could not be confirmed") && s.contains("#3 Work after gate")
     })?;
     crate::support::record("CONTINUATION ERROR AFTER REOPEN", false, &screen);
     admission.unlock()?;
@@ -16423,7 +16476,7 @@ fn observer_recovers_interrupted_marked_task_and_stops_before_successor() -> Res
 
 #[test]
 fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
-    let marked = |s: &str| s.contains("│Stop after completion");
+    let marked = |s: &str| s.contains("stops after this task");
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
             let f = Fixture::new()?;
@@ -16436,21 +16489,58 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
             let marked_current = t.screen("marked Current", marked)?;
             crate::support::record("CURRENT MARKED", mouse, &marked_current);
             press(&mut t, mouse, "r Run", "r")?;
-            t.screen("running", |s| s.contains(" : ▶ #1 ") && marked(s))?;
+            t.screen("running", |s| s.contains("│Running ·") && marked(s))?;
             press(&mut t, mouse, "B Clear stop after", "B")?;
             let cleared = t.screen("cleared while running", |s| {
-                s.contains(" : ▶ #1 ") && !marked(s) && !s.contains("╭ More actions ")
+                s.contains("│Running ·")
+                    && s.contains("▶ Implement")
+                    && !marked(s)
+                    && !s.contains("╭ More actions ")
             })?;
             crate::support::record("RUNNING CLEARED", mouse, &cleared);
             assert_eq!(f.ok(&["current"])?["stop_after_completion"], false);
             press(&mut t, mouse, "B Stop after", "B")?;
             let running = t.screen("marked while running", |s| {
-                s.contains(" : ▶ #1 ") && marked(s)
+                s.contains("│Running ·") && marked(s)
             })?;
             crate::support::record("RUNNING MARKED", mouse, &running);
+            let workflow = running
+                .lines()
+                .skip(3)
+                .take_while(|line| !line.starts_with('╰'))
+                .collect::<Vec<_>>()
+                .join("\n");
+            for duplicate in [
+                "#1",
+                "Next:",
+                "Budget",
+                "[p Pause]",
+                "[s Stop]",
+                "repair round",
+            ] {
+                assert!(!workflow.contains(duplicate), "{running}");
+            }
+            let actions = running.lines().nth(usize::from(rows - 3)).unwrap();
+            for duplicate in ["#1", "[Enter Details]", "[o Log]", "[g Path]", "[l Events]"] {
+                assert!(!actions.contains(duplicate), "{running}");
+            }
+            assert!(
+                actions.contains("[p Pause]") && actions.contains("[s Stop]"),
+                "{running}"
+            );
+            assert!(!running.contains("background supervisor"), "{running}");
+            press(&mut t, mouse, "q Quit", "q")?;
+            let confirm = t.screen("quit explains the background run", |s| {
+                s.contains("Quit ktask?") && s.contains("The background supervisor keeps running")
+            })?;
+            crate::support::record("QUIT CONFIRMATION", mouse, &confirm);
+            press(&mut t, mouse, "Cancel", "\x1b")?;
+            t.screen("quit cancelled", |s| {
+                !s.contains("Quit ktask?") && s.contains("│Running ·")
+            })?;
             press(&mut t, mouse, "p Pause", "p")?;
             let paused = t.screen("paused while marked", |s| {
-                s.contains(" : ‖ #1 ") && marked(s)
+                s.contains("│Paused ·") && marked(s)
             })?;
             crate::support::record("PAUSED MARKED", mouse, &paused);
             t.send("q")?;
@@ -16550,9 +16640,9 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
             "EXHAUSTED CURRENT",
             mouse,
             &t.screen("failed current", |s| {
-                s.contains("EXECUTION STOPPED")
+                s.contains("│Failed")
                     && s.contains("the remediator's turns are used up")
-                    && s.contains("Budget 1 of 1 used")
+                    && s.contains("attempt 1 of 1")
             })?,
         );
         if mouse {
@@ -16697,7 +16787,7 @@ fn real_tui_individual_check_timeout_remains_separate_from_task_deadline() -> Re
             "INDIVIDUAL CHECK TIMEOUT",
             mouse,
             &t.screen("individual check timeout", |s| {
-                s.contains("EXECUTION STOPPED")
+                s.contains("│Failed")
                     && s.contains("Supervisor check timeout needs attention")
                     && s.contains("Retry")
             })?,
@@ -16795,9 +16885,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
         t.screen("supervisor diagnosing timeout", |s| s.contains("p Pause"))?;
         press(&mut t, mouse, "p Pause", "p")?;
         let paused = t.screen("timeout diagnosis paused", |s| {
-            s.contains(" : ‖ #")
-                && s.contains("Paused; worker stopped, Resume continues the same attempt")
-                && s.contains("[r Resume]")
+            s.contains(" : ‖ #") && s.contains("│Paused ·") && s.contains("[r Resume]")
         })?;
         f.supervisor_stopped()?;
         crate::support::record("CHECK TIMEOUT REMEDIATION PAUSED", mouse, &paused);
@@ -16924,7 +17012,7 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
         assert_eq!(
             before["explanation"],
             format!(
-                "Round 1/10 · ktask is fixing · Check build timed out after {LIMIT_MS} ms · The suite is blocked waiting for setup."
+                "Repair · Check build timed out after {LIMIT_MS} ms · The suite is blocked waiting for setup."
             )
         );
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
@@ -16936,23 +17024,15 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
             if columns == 70 {
                 terminal.resize(columns, rows)?;
             }
-            let screen = terminal.screen(
-                "timeout repair names the check and its details control",
-                |s| {
-                    s.lines().count() == usize::from(rows)
-                        && s.lines().any(|line| {
-                            line.starts_with(
-                                "│Round 1/10 · ktask is fixing · Check build timed out",
-                            ) && line
-                                .trim_end_matches('│')
-                                .trim_end()
-                                .ends_with("· l Events")
-                        })
-                },
-            )?;
+            let screen = terminal.screen("timeout repair names the check", |s| {
+                s.lines().count() == usize::from(rows)
+                    && s.contains("repair round 1 of 10")
+                    && s.contains("│Why: Check build timed out")
+                    && s.contains("[l Events]")
+            })?;
             crate::support::record("REPAIR TIMED-OUT CHECK", changed, &screen);
         }
-        terminal.send("q")?;
+        terminal.send("q\r")?;
         terminal.finish()?;
 
         f.ok(&["pause"])?;
@@ -17418,14 +17498,10 @@ fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
     let current = t.screen("usage limit current", |s| {
         s.contains(" : ◷ #1 ")
             && s.contains("Codex limit · Until Oct 26 2099 23:33 · continues automatically")
-            && s.contains("Resumes in 2")
+            && s.contains("│Waiting for provider reset ·")
     })?;
     crate::support::record("USAGE LIMIT CURRENT", mouse, &current);
-    let resets = current.split("Resumes in ").nth(1).unwrap_or_default();
-    assert!(
-        resets.split(' ').next().is_some_and(|n| n.ends_with('d')),
-        "status shows days, not raw seconds"
-    );
+    assert_eq!(current.matches("Oct 26 2099 23:33").count(), 1, "{current}");
     if mouse {
         t.click("2 Queue")?;
     } else {
@@ -18026,7 +18102,8 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
             "CHECK LAUNCH EXHAUSTED",
             mouse,
             &t.screen("launch retries exhausted", |s| {
-                s.contains("EXECUTION STOPPED")
+                s.contains("│Failed")
+                    && s.contains("· attempt 1 of 1")
                     && s.contains("Permission denied")
                     && s.contains("failed 3 attempts in a row")
                     && s.contains("Instance observer assessment unavailable:")
@@ -18071,7 +18148,8 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
             "CHECK LAUNCH FAILURE RETAINED",
             mouse,
             &reopened.screen("retained environment failure", |s| {
-                s.contains("EXECUTION STOPPED")
+                s.contains("│Failed")
+                    && s.contains("· attempt 1 of 1")
                     && s.contains("Permission denied")
                     && s.contains("Instance observer assessment unavailable:")
             })?,
@@ -18120,7 +18198,6 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
             &t.screen("paused launch retries", |s| {
                 s.contains("Check infrastructure failed · automatic retry")
                     && s.contains(" : ‖ #1 ")
-                    && s.contains("r Resume")
                     && s.contains("r Resume")
             })?,
         );
@@ -18400,9 +18477,7 @@ fn readiness_refreshes_external_models_and_reports_reload_errors() -> Result {
         assert!(!error.contains("Can run · 0 blocker"));
         assert!(!error.contains("[r Run]"));
         assert!(
-            error
-                .lines()
-                .any(|line| line.starts_with("#1 [u Readiness]")),
+            error.lines().any(|line| line.starts_with("[u Readiness]")),
             "{error}"
         );
         crate::support::record("READINESS REFRESH ERROR", mouse, &error);
@@ -18793,9 +18868,7 @@ fn two_projects_run_at_once_and_stay_separate() -> Result {
         "SECOND PAUSED",
         true,
         &b.screen("second paused", |s| {
-            s.contains(" : ‖ #")
-                && s.contains("r Resume")
-                && s.contains("Paused; worker stopped, Resume continues the same attempt")
+            s.contains(" : ‖ #") && s.contains("r Resume") && s.contains("│Paused ·")
         })?,
     );
     assert_eq!(f.ok(&["current"])?["status"], "running");
@@ -19047,8 +19120,7 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     let before = f.ok(&["current"])?;
     let explanation = before["explanation"].as_str().unwrap_or_default();
     assert!(
-        explanation
-            .starts_with("Round 10/10 · ktask is checking the fix · Check build failed (exit 1)"),
+        explanation.starts_with("Repair · Check build failed (exit 1)"),
         "{before}"
     );
     f.ok(&["pause"])?;
@@ -19360,15 +19432,10 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
                 .exists()
                 .then_some(()))
         })?;
-        let working = t.screen("remediator at work", |s| {
-            s.lines().any(|line| {
-                line.starts_with("│Round 10/10 · ktask is remediating · Check build failed")
-                    && line
-                        .trim_end_matches('│')
-                        .trim_end()
-                        .ends_with("… · l Events")
-            }) && s.contains("Repair · Next: Remediator")
-                && s.contains("Checks still fail after 10 repair rounds")
+        let working = t.screen("remediator working", |s| {
+            s.contains("repair round 10 of 10")
+                && s.contains("▶ Repair")
+                && s.contains("│Why: Check build failed")
         })?;
         crate::support::record("REMEDIATOR AT WORK", mouse, &working);
         fs::remove_file(&repair_released)?;
@@ -19378,13 +19445,9 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
             Ok(repair_started.exists().then_some(()))
         })?;
         let applying = t.screen("worker applying the remediator's plan", |s| {
-            s.lines().any(|line| {
-                line.starts_with("│Round 7/10 · ktask is fixing · Check build failed (exit 7)")
-                    && line
-                        .trim_end_matches('│')
-                        .trim_end()
-                        .ends_with("· l Events")
-            }) && s.contains("Repair · Next:")
+            s.contains("repair round 7 of 10")
+                && s.contains("▶ Repair")
+                && s.contains("│Why: Check build failed (exit 7)")
         })?;
         crate::support::record("WORKER APPLYING REMEDIATION PLAN", mouse, &applying);
         fs::write(&repair_released, "")?;
@@ -19599,7 +19662,7 @@ fn failing_checks_return_to_the_worker_with_their_errors_and_no_judge() -> Resul
         |r| r.get(0),
     )?;
     assert!(
-        why.contains("Workflow · Fix · repair round 1/10\nWhy: Check build failed (exit 101)"),
+        why.contains("Workflow · Repair · repair round 1/10\nWhy: Check build failed (exit 101)"),
         "{why}"
     );
     f.no_scratch()?;
@@ -19607,7 +19670,7 @@ fn failing_checks_return_to_the_worker_with_their_errors_and_no_judge() -> Resul
 }
 
 #[test]
-fn a_running_fix_round_shows_why_in_status_and_activity() -> Result {
+fn a_running_repair_round_shows_why_once() -> Result {
     let f = Fixture::new()?;
     f.provider("hold-repair")?;
     // The external printf writes once, so the log shows these lines the same way each run.
@@ -19626,16 +19689,44 @@ fn a_running_fix_round_shows_why_in_status_and_activity() -> Result {
             .exists()
             .then_some(()))
     })?;
+    // Simulate an older record with the persisted phase name absent. The path reader
+    // still locates the repair and the Events and CLI render the current label.
+    let db = f.db()?;
+    assert!(db.connection().execute(
+        "UPDATE events SET workflow_key=NULL, message=replace(message,'Workflow · Repair ·','Workflow · Fix ·')
+         WHERE kind='workflow.progress' AND workflow_key='fix'",
+        [],
+    )? > 0);
+    let events = f.process().args(["events"]).output()?;
+    let text = String::from_utf8(events.stdout)?;
+    assert!(
+        events.status.success() && text.contains("Workflow · Repair · repair round 1/10"),
+        "{text}"
+    );
+    assert!(!text.contains("Workflow · Fix ·"), "{text}");
     for (cols, rows) in [(70, 22), (140, 40)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let screen = t.screen("workflow shows why the worker is fixing", |s| {
-                s.contains("Repair · Next: Worker")
+                s.contains("▶ Repair")
                     && s.contains("✗ Verify")
-                    && s.contains("↶ Verify → Repair · Check build failed (exit 101)")
+                    && s.contains("│Why: Check build failed (exit 101)")
+                    && s.contains("repair round 1 of 10")
             })?;
-            assert!(!screen.contains("codex/execution"), "{screen}");
+            assert_eq!(
+                screen.matches("Check build failed (exit 101)").count(),
+                1,
+                "{screen}"
+            );
+            assert!(!screen.contains("Entered Repair"), "{screen}");
             crate::support::record("WHY ON CURRENT", mouse, &screen);
+            press(&mut t, mouse, "l Events", "l")?;
+            let events = t.screen("legacy repair in Events", |s| {
+                s.contains("Project events") && s.contains("Workflow · Repair")
+            })?;
+            assert!(!events.contains("Workflow · Fix"), "{events}");
+            t.send("\x1b")?;
+            t.screen("events closed", |s| !s.contains("Project events"))?;
             press(&mut t, mouse, "g Path", "g")?;
             let path = t.screen("failed check remains in the path", |s| {
                 s.contains("✗ Verify · failed") && s.contains("Check build failed (exit 101)")
@@ -19643,7 +19734,7 @@ fn a_running_fix_round_shows_why_in_status_and_activity() -> Result {
             crate::support::record("REPAIR PATH", mouse, &path);
             t.send("\x1b")?;
             t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
-            t.send("q")?;
+            t.send("q\r")?;
             t.finish()?;
         }
     }

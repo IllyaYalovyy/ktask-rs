@@ -2,14 +2,12 @@
  alpha-app : ○ #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                       │
+│Run blocked                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
-│Run blocked · Missing check and role models · u Readiness                                                   │
-│Run blocked (9) · u Readiness                                                                               │
-│Budget 0 of 3 used                                                                                          │
+│Why: Missing check and role models                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #111 ──────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #111 created: Projects fixture 111                 ││Goal: Show this project among the others             │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -25,9 +23,11 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#111 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS · 110x30 · keyboard+mouse
  alpha-app : ○ #111 Projects fixture 111
@@ -58,7 +58,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
  alpha-app : ○ #111 Projects fixture 111
@@ -89,7 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
  alpha-app : ○ #111 Projects fixture 111
@@ -120,20 +120,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPENED ANOTHER PROJECT · 110x30 · keyboard+mouse
  beta-lib : ! #221 Approve the beta plan
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                       │
+│Needs approval                                                                                              │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
-│Pending revision 1 · needs approval · v Approve / n Reject                                                  │
-│Run blocked (11) · u Readiness                                                                              │
-│Budget 0 of 3 used                                                                                          │
+│Why: Pending revision 1                                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #221 ──────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #221 created: Approve the beta plan                ││Goal: Show this project among the others             │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -149,8 +147,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#221 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING FOLDER · 110x30 · keyboard+mouse

@@ -25,14 +25,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Worker · Attempt 2                                │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │                                                                    │
 │                                                                    │
@@ -40,22 +38,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL KEYBOARD CLOSED · 70x22 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Worker · Attempt 2                                │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)          │
 │                                                                    │
 │                                                                    │
@@ -63,22 +61,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE SELECTED · 120x30 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│1 Current  2 Queue  3 History  9 Config  0 Projects                         │th]─[o Close output]╮
-│Implement · Next: Wo│Tab / Shift-Tab: next / previous screen                                     │                    │
+│Running · <t> · attem│Tab / Shift-Tab: next / previous screen                                     │                    │
 │○ Setup → – Baseline│Config: h About                                                             │                    │
-│Running (simulated) │Click tabs, rows, buttons, and fields; wheel scrolls.                       │                    │
-│Simulation · step 0/│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │                    │
-│Budget 1 of 3 used  │Drag body text to select; click Copy or press F6 for OSC 52.                │                    │
-╰────────────────────│Ctrl-Shift-C copies selection when terminal reports modifiers.              │────────────────────╯
-╭ Log · following · a│F2 selects a text pane; F2 again moves to the next pane.                    │─────[Enter Details]╮
-│Executor: economy / │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
+│                    │Click tabs, rows, buttons, and fields; wheel scrolls.                       │                    │
+╰────────────────────│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │────────────────────╯
+╭ Log · following ───│Drag body text to select; click Copy or press F6 for OSC 52.                │─────[Enter Details]╮
+│Executor: economy / │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
+│                    │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
+│                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
 │                    │F7 releases mouse capture for native terminal selection.                    │                    │
 │                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
 │                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
@@ -95,20 +95,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-#1 [p Pause] [Enter D│                                                                            │tart] [F8 More]
+[p Pause] [s Stop] [D│                                                                            │f Fix] [F8 More]
 Current running · sim╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE CLOSED · 120x30 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Worker · Attempt 2                                                                                  │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
-│Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -125,21 +123,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL KEYBOARD CLOSED · 120x30 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────────────────────────────────────────────────[g Path]─[o Close output]╮
-│Implement · Next: Worker · Attempt 2                                                                                  │
+│Running · <t> · attempt 1 of 3                                                                                        │
 │○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
-│Running (simulated) · p Pause · s Stop                                                                                │
-│Simulation · step <n>/6                                                                                               │
-│Budget 1 of 3 used                                                                                                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ──────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Executor: economy / medium · revision 1 · session 1 (mock)                                                            │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -156,7 +154,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

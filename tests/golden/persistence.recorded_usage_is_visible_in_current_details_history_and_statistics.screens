@@ -2,18 +2,18 @@
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                                                │
+│Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
-│Failed check with review finding                                                                  │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
-│Budget 1 of 3 used                                                                                │
+│Why: Failed check with review finding                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #1 revision 2 saved                           ││Goal: Persist a real task                       │
-│• Failed check with review finding              ││Proof: Survives restart                         │
-│• Current task attempt recorded                 ││                                                │
-│• #1 created: Failed current                    ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• revision 2 saved                              ││Goal: Persist a real task                       │
+│• Current task attempt recorded                 ││Proof: Survives restart                         │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -41,25 +41,25 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE DETAILS · 100x45 · keyboard
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
 ╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
-│Validate ·│Outcome: Failed check with review finding                                   │          │
+│Failed · 0│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │
-│Failed che│#1 [stderr] Check failed: transcript evidence                               │          │
-│Failed · r│                                                                            │          │
-│Budget 1 o│Attempt inputs: revision 1 · session not recorded                           │          │
-╰──────────│Revision 1 · Failed current                                                 │──────────╯
-╭ Activity │Approval: ready · human: owner · Category: code (built-in, checks apply)    │r Details]╮
-│• #1 revis│Goal: Persist a real task                                                   │          │
-│• Failed c│Acceptance: 1: Survives restart                                             │          │
-│• Current │execution: codex/fixture-model / high                                       │          │
-│• #1 creat│review: codex/fixture-judge-1 / high                                        │          │
+│Why: Faile│#1 [stderr] Check failed: transcript evidence                               │          │
+╰──────────│                                                                            │──────────╯
+╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
+│• revision│Revision 1 · Failed current                                                 │          │
+│• Current │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Goal: Persist a real task                                                   │          │
+│          │Acceptance: 1: Survives restart                                             │          │
+│          │execution: codex/fixture-model / high                                       │          │
+│          │review: codex/fixture-judge-1 / high                                        │          │
 │          │validation: codex/fixture-judge-2 / high                                    │          │
 │          │remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
@@ -87,25 +87,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-#1 [r Retry│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+[r Retry] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │F8 More]
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE STATS · 100x45 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Validate · Next: Owner · Attempt 1                                                                │
+│Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
-│Failed check with review finding                                                                  │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                    │
-│Budget 1 of 3 used                                                                                │
+│Why: Failed check with review finding                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #1 revision 2 saved                           ││Goal: Persist a real task                       │
-│• Failed check with review finding              ││Proof: Survives restart                         │
-│• Current task attempt recorded                 ││                                                │
-│• #1 created: Failed current                    ││                                                │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• revision 2 saved                              ││Goal: Persist a real task                       │
+│• Current task attempt recorded                 ││Proof: Survives restart                         │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │          ╭ Project statistics ────────────────────────────────────────────────────────╮          │
 │          │Queue: 1                                                                    │          │
 │          │History: 0                                                                  │          │
@@ -133,8 +133,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 70x45 · keyboard+mouse
  project : No current task
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 70x45 · keyboard+mouse
  project : No current task
@@ -272,7 +272,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 100x45 · keyboard+mouse
  project : No current task
@@ -318,5 +318,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │          │
 ╰──────────│                                                                            │──────────╯
 #1 [Enter D│                                                                            │F8 More]
-Runs happen╰────────────────────────────────────────────────────────────────────────────╯
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

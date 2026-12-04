@@ -2,91 +2,91 @@
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Validate · Next: Final judge · Attempt 2                            │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
 │→ ▶ Validate   ? → – Commit → – Push                                │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 2 ────────────────────────[Enter Details]╮
+╭ Log · following ────────────────────────────────────[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Paused by user; progress retained                                   │
 │Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [g Path] [F8 More]
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG FROZEN ON MOUSE DOWN · 70x22 · mouse
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Validate · Next: Final judge · Attempt 2                            │
+│Running · <t> · attempt 1 of 3                                      │
 │○ Setup → – Baseline → ✓ Implement   ? → ✓ Verify   ? → ✓ Review   ?│
 │→ ▶ Validate   ? → – Commit → – Push                                │
-│Running (simulated) · p Pause · s Stop                              │
-│Simulation · step <n>/6                                             │
-│Budget 1 of 3 used                                                  │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Paused by user; progress retained                                   │
 │Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Close output] [End Follow] [F8 More]
+[p Pause] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG UPDATED BEFORE DRAG · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Owner · Attempt 2                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Failed: boundary error                                              │
-│Simulation · step <n>/6                                             │
-│Budget 2 of 3 used                                                  │
+│Why: Failed: boundary error                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Paused by user; progress retained                                   │
 │Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Close output] [End Follow] [F8 More]
+[r Retry] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FULL LOG SELECTED AFTER UPDATE · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────[g Path]─[o Close output]╮
-│Verify · Next: Owner · Attempt 2                                    │
+│Failed · <t> · attempt 1 of 3                                       │
 │○ Setup → – Baseline → ✓ Implement   ? → ✗ Verify   ? → ○ Review    │
 │→ ○ Validate → – Commit → – Push                                    │
-│Failed: boundary error                                              │
-│Simulation · step <n>/6                                             │
-│Budget 2 of 3 used                                                  │
+│Why: Failed: boundary error                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled · attempt 2 ─────────────────────────[Enter Details]╮
+╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
+│Paused by user; progress retained                                   │
+│Resumed same attempt and session                                    │
 │Paused by user; progress retained                                   │
 │Resumed same attempt and session                                    │
 │Checks: running                                                     │
 │Review: checking the result                                         │
 │Validation: checking the goal                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Close output] [a Add] [Copy] [F8 More]
+[r Retry] [End Follow] [s Stop] [D Mark done] [B Stop after] [F8 More]
 Check failed · later tasks remain pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

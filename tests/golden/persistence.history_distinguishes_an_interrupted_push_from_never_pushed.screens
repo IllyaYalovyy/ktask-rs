@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │vents] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PUSH ACKNOWLEDGEMENT MISSING · 120x34 · keyboard+mouse
  project : No current task
@@ -112,5 +112,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │vents] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

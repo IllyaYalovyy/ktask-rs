@@ -604,7 +604,7 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
             "build:\n\tcc x.c\ncheck:\n\t./t\n",
         )?;
         let mut t = Terminal::open_project(BIN, root, &project, 110, 44)?;
-        let startup = screen(&t, mouse, "Set up this project first")?;
+        let startup = screen(&t, mouse, "Project setup is required")?;
         assert!(
             startup
                 .lines()
@@ -623,7 +623,7 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
                 .starts_with("[a Add] [u Readiness]"),
             "{setup_queue}"
         );
-        open(&mut t, mouse, "1", "1 Current", "Set up this project first")?;
+        open(&mut t, mouse, "1", "1 Current", "Project setup is required")?;
         open(&mut t, mouse, "u", "u Readiness", "BLOCK · Project check")?;
         // The first check starts from the command the project's Makefile defines.
         open(&mut t, mouse, "c", "c Checks", "No checks configured")?;

@@ -149,17 +149,9 @@ pub fn eventually<T>(what: &str, mut probe: impl FnMut() -> Result<Option<T>>) -
 
 /// Current can show a task that has stopped before its supervisor exits.
 fn leaving(screen: &str) -> bool {
-    let identity = screen.lines().next().unwrap_or_default();
-    let active = identity.contains(" : ▶ #")
-        || identity.contains(" : ○ #")
-        || screen.contains("No attempts yet");
-    screen.lines().any(|line| {
-        line.starts_with("│Queue run · pausing")
-            || line.starts_with("│Single run · pausing")
-            || !active
-                && (line.starts_with("│Queue run · running")
-                    || line.starts_with("│Single run · running"))
-    })
+    let status = screen.lines().nth(3).unwrap_or_default();
+    (status.starts_with("│Starting") || status.starts_with("│Running"))
+        && !screen.lines().next().unwrap_or_default().contains(" : ▶ #")
 }
 
 pub fn finished(screen: &str) -> bool {
@@ -285,6 +277,12 @@ pub fn mouse_copy(t: &mut Terminal) -> Result<String> {
                     .map(|byte| (row, line[..byte].chars().count()))
             })
             .last()
+            .or_else(|| {
+                let row = screen.lines().count().checked_sub(1)?;
+                let footer = screen.lines().last()?;
+                let byte = footer.find("F6 copy")?;
+                Some((row, footer[..byte].chars().count()))
+            })
             .ok_or("Copy button missing")?;
         t.send(&format!(
             "\x1b[<0;{};{}M\x1b[<0;{};{}m",

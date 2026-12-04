@@ -1125,14 +1125,11 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
         .then_some(()))
     })?;
     let running = t.screen("repair running", |s| {
-        s.contains("▶ Repair")
-            && s.contains("p Pause")
-            && s.contains("Repair · Next:")
-            && s.contains("↶ Sync → Repair · Remote rebase conflict")
+        s.contains("▶ Repair") && s.contains("p Pause") && s.contains("Why: Remote rebase conflict")
     })?;
     t.send("p")?;
     let paused = t.screen("repair paused", |s| {
-        s.contains("Paused; worker stopped, Resume continues")
+        s.contains("│Paused ·")
             && s.contains(" : ‖ #")
             && s.contains("r Resume")
             && s.contains("‖ Repair ")
@@ -1355,7 +1352,9 @@ exec /usr/bin/git "$@"
         } else {
             t.send("r")?;
         }
-        let preparing = t.screen("preparing", |s| s.contains("Git delivery · preparing"))?;
+        let preparing = t.screen("preparing", |s| {
+            s.contains("│Running ·") && s.contains("▶ Setup")
+        })?;
         assert!(!preparing.contains("Run blocked"), "{preparing}");
         crate::support::record("DELIVERY PREPARING", mouse, &preparing);
         if mouse {
@@ -1673,7 +1672,7 @@ exec /usr/bin/git "$@"
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let screen = t.screen("paused push still shows its PR workflow", |s| {
-                s.contains("Push · Next: Owner") && s.contains("‖ Push") && s.contains("○ PR")
+                s.contains("│Paused") && s.contains("‖ Push") && s.contains("○ PR")
             })?;
             support::record("PAUSED PR PUSH", mouse, &screen);
             press(&mut t, mouse, "g Path", "g")?;
@@ -2529,8 +2528,8 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
             for mouse in [false, true] {
                 let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
                 let rail = t.screen("failed delivery leads to repair on the rail", |s| {
-                    s.contains("Repair · Next: Worker")
-                        && s.contains(&turn)
+                    s.contains("▶ Repair")
+                        && s.contains("Why: The checked release manifest is missing")
                         && s.find(&format!("✗ {stage}"))
                             .zip(s.find("▶ Repair"))
                             .is_some_and(|(failed, repair)| failed < repair)
@@ -2545,7 +2544,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
                 support::record(&format!("{stage} REPAIR PATH"), mouse, &path);
                 t.send("\x1b")?;
                 t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
-                t.send("q")?;
+                t.send("q\r")?;
                 t.finish()?;
             }
         }
@@ -2645,10 +2644,20 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     for (cols, rows) in [(70, 22), (120, 35)] {
         let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
         t.screen("rail shows verification after supervisor repair", |s| {
-            s.contains("▶ Verify")
+            s.contains("▶ Verify") && s.contains("✓ Repair")
+        })?;
+        t.send("g")?;
+        t.screen("path explains verification after supervisor repair", |s| {
+            s.contains("Attempt workflow")
                 && s.contains("↶ Repair → Verify · Worktree changed since verification")
         })?;
+        t.send("\x1b")?;
+        t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
         t.send("q")?;
+        t.screen("quit confirmation during verification", |s| {
+            s.contains("Quit ktask?") && s.contains("The background supervisor keeps running")
+        })?;
+        t.send("\r")?;
         t.finish()?;
     }
     supervisor.0.kill()?;

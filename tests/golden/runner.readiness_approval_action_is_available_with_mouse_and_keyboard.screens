@@ -2,14 +2,14 @@
  project : ! #1 Approval readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Pending revision 1 ·│Run blocked · 2 blocker(s)                                                  │                    │
-│Run blocked (2) · u │                                                                            │                    │
-│Budget 0 of 3 used  │BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
-╰────────────────────│Answer / r Run                                                              │────────────────────╯
-╭ Activity · #1 ─────│OK · Project checks                                                         │─────[Enter Details]╮
-│• #1 created: Approv│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │                    │
+│Why: Pending revisio│Run blocked · 2 blocker(s)                                                  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │─────[Enter Details]╮
+│• Task created      │Answer / r Run                                                              │                    │
+│                    │OK · Project checks                                                         │                    │
+│                    │BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │                    │
 │                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
@@ -32,21 +32,21 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS APPROVAL PREVIEW · 120x36 · keyboard+mouse
  project : ! #1 Approval readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Pending revision 1 · needs approval · v Approve / n Reject                                                            │
-│Run blocked (2) · u ╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮                    │
-│Budget 0 of 3 used  │Proposed revision 1 · Approval readiness                                    │                    │
-╰────────────────────│Goal: Create result.txt                                                     │────────────────────╯
-╭ Activity · #1 ─────│Acceptance criteria                                                         │─────[Enter Details]╮
-│• #1 created: Approv│1. result.txt contains verified                                             │                    │
+│Why: Pending revision 1                                                                                               │
+╰────────────────────╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮────────────────────╯
+╭ Activity ──────────│Proposed revision 1 · Approval readiness                                    │─────[Enter Details]╮
+│• Task created      │Goal: Create result.txt                                                     │                    │
+│                    │Acceptance criteria                                                         │                    │
+│                    │1. result.txt contains verified                                             │                    │
 │                    │                                                                            │                    │
 │                    │No ready revision                                                           │                    │
 │                    │                                                                            │                    │
@@ -69,22 +69,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS APPROVED · 120x36 · keyboard+mouse
  project : ○ #1 Approval readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Ready                                                                                                                 │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Ready · r Run; checks and repair run automatically                                                                    │
-│Can run · u Readiness                                                                                                 │
-│Budget 0 of 3 used                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 revision 1 approved by human: owner                  ││Goal: Create result.txt                                   │
-│• #1 created: Approval readiness                          ││Proof: result.txt contains verified                       │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 1 approved by human: owner                     ││Goal: Create result.txt                                   │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -106,6 +106,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

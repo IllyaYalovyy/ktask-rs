@@ -2,15 +2,15 @@
  project : ○ #1 Recover connection and failed check
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Ready · r Run; checks and repair run automatically                                                │
-│Can run · u Readiness                                                                             │
-│Budget 0 of 3 used                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• #1 created: Recover connection and failed     ││Goal: Create result.txt containing verified     │
-│  check                                         ││Proof: result.txt contains verified             │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Create result.txt containing verified     │
+│                                                ││Proof: result.txt contains verified             │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -26,20 +26,18 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONNECTION RECOVERY · 100x30 · keyboard+mouse
  project : ▶ #1 Recover connection and failed check
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
-│Implement · Next: Worker · Attempt 1                                                              │
+│Running · <t> · attempt 1 of 3                                                                    │
 │✓ Setup <t> → – Baseline → ▶ Implement! <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push│
-│Workflow · Implement · repair round 0/10 · p Pause · s Stop                                       │
-│Budget 0 of 3 used                                                                                │
-│Queue run · running · Run requested                                                               │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · following · attempt 1 · o: report ──────────────────────────────────────────[Enter Details]╮
+╭ Log · following ──────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                  │
 │execution: codex/execution · new session                                                          │
 │{"error":{"message":"connection reset"},"type":"turn.failed"}                                     │
@@ -56,9 +54,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AUTONOMOUS RESULT · 100x30 · keyboard+mouse
  project : No current task
@@ -89,5 +89,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

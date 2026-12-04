@@ -2,15 +2,15 @@
  project : ‖ #1 Running usage
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Implement · Next: Owner · Attempt 1                                 │
+│Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Supervisor missing · Resume continues the attempt                   │
-│Budget 0 of 3 used                                                  │
+│Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Current task attempt recorded  ││Goal: Persist a real task        │
-│• #1 created: Running usage      ││Proof: Survives restart          │
+│• Task created                   ││Proof: Survives restart          │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
@@ -18,8 +18,8 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE DETAILS MINIMUM · 70x22 · keyboard+mouse
  project : ‖ #1 Running usage

@@ -33,32 +33,32 @@
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP BANNER · 120x36 · keyboard+mouse
  project : ✗ #1 Too little time
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                                                   │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✗ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
-│Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit          │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Budget 1 of 3 used                                                                                                    │
-│Queue run · waiting · Task #1 stopped (agent): Active time limit reached (configured task-wide limit); work and evide…│
+│Why: Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit ·   │
+│The task time limit (200 ms) is used up; the supervisor never extends it by itself.                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Active time limit reached (configured task-wide limit); work and evidence retained. Retry restarts the limit  ┃
-┃Not resolved automatically: The task time limit (200 ms) is used up; the supervisor never extends it by itself.       ┃
-┃Next: r Retry restarts the time limit; c Models raises or switches it off                                             ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Active time limit reached (configured task-wide limit); ││Goal: Create result.txt containing verified               │
-│  work and evidence retained. Retry restarts the limit    ││Proof: result.txt contains verified                       │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• #1 revision 2 saved                                     ││                                                          │
-│• #1 created: Too little time                             ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Current task attempt recorded                           ││Goal: Create result.txt containing verified               │
+│• revision 2 saved                                        ││Proof: result.txt contains verified                       │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -69,6 +69,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -2,27 +2,17 @@
  project : ‖ #1 Raise and resume the pause
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guardian s…│
-│Limit scratch_bytes                                                                                                   │
-│Now 1048576 · needed 3002368                                                                                          │
-│+ Raise to 4194304 and resume                                                                                         │
+│Why: Limit scratch_bytes · now 1048576 · needed 3002368                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Resource limit: managed scratch exceeded 1048576 bytes  ││Proof: result.txt contains verified                       │
-│  or 200000 entries; the guardian stopped the worker and… ││                                                          │
-│• Resource limit scratch_bytes: measured 3002368 against  ││                                                          │
+│• Resource limit scratch_bytes: measured 3002368 against  ││Proof: result.txt contains verified                       │
 │  1048576; decision escalate: The use is not something a… ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Supervisor started                                      ││                                                          │
+│• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Raise and resume the pause                  ││                                                          │
+│• Task created                                            ││                                                          │
 │• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
 │  with ceiling inherited by human owner                   ││                                                          │
 │                                                          ││                                                          │
@@ -31,45 +21,55 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-refused · 120x36 · keyboard+mouse
  project : ‖ #1 Raise and resume the pause
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guardian s…│
-│Limit scratch_bytes                                                                                                   │
-│Now 1048576 · needed 3002368                                                                                          │
-│+ Raise to 4194304 and resume                                                                                         │
-╰────────────────────╭ Raise and resume ──────────────────────────────────────────────────────────╮────────────────────╯
-╭ Activity · #1 ─────│Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and    │─────[Enter Details]╮
-│• command conflict: │nothing that caused the pause has changed, so the same work would pause     │ified               │
-│  1048576 bytes, nee│again. Raise and resume sets scratch_bytes to 4194304 bytes (TUI + on       │                    │
-│• Supervisor yielded│Current, or ktask run --raise)                                              │                    │
-│• Resource limit: ma│Raise this project's scratch_bytes (ceiling 4194304) and resume the same    │                    │
-│  or 200000 entries;│attempt. Recorded results are not repeated.                                 │                    │
-│• Resource limit scr│New value                                                                   │                    │
-│  1048576; decision │4194304▏                                                                    │                    │
-│• Workflow · Check ·│Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
-│• Workflow · Check ·│                                                                            │                    │
-│• Workflow · Impleme│[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│• Supervisor started│                                                                            │                    │
-│• Current task attem╰────────────────────────────────────────────────────────────────────────────╯                    │
-│• #1 created: Raise and resume the pause                  ││                                                          │
-│• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
-│  with ceiling inherited by human owner                   ││                                                          │
+│Why: Limit scratch_bytes · now 1048576 · needed 3002368                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• command conflict: Resume refused: scratch_bytes is      ││Goal: Create result.txt containing verified               │
+│  1048576 bytes, needed 3002368 bytes and nothing that…   ││Proof: result.txt contains verified                       │
+│• Supervisor yielded this attempt for resume              ││                                                          │
+│• Resource limit scr╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
+│  1048576; decision │Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and    │                    │
+│• Entered Implement │nothing that caused the pause has changed, so the same work would pause     │                    │
+│• Current task attem│again. Raise and resume sets scratch_bytes to 4194304 bytes (TUI + on       │                    │
+│• Task created      │Current, or ktask run --raise)                                              │                    │
+│• Resource limit scr│Raise this project's scratch_bytes (ceiling 4194304) and resume the same    │                    │
+│  with ceiling inher│attempt. Recorded results are not repeated.                                 │                    │
+│                    │New value                                                                   │                    │
+│                    │4194304▏                                                                    │                    │
+│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and nothing that caused the paus…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause-queue · 120x36 · keyboard+mouse
@@ -181,56 +181,56 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause · 80x24 · keyboard+mouse
  project : ‖ #1 Raise and resume the pause
  1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                              │
+│Capacity limit · <t> · attempt 1 of 3                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
 │→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
-│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
-│Budget 0 of 3 used                                                            │
-│Queue run · paused · Paused: Resource limit: managed scratch exceeded 1048576…│
-│Limit scratch_bytes                                                           │
-│Now 1048576 · needed 3002368                                                  │
-│+ Raise to 4194304 and resume                                                 │
+│Why: Limit scratch_bytes · now 1048576 · needed 3002368                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ──────────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
-│• Resource limit: managed scratch     ││                                      │
-│  exceeded 1048576 bytes or 200000…   ││                                      │
 │• Resource limit scratch_bytes:       ││                                      │
 │  measured 3002368 against 1048576;…  ││                                      │
+│• Entered Implement                   ││                                      │
+│• Current task attempt recorded       ││                                      │
+│• Task created                        ││                                      │
+│• Resource limit scratch_bytes        ││                                      │
+│  (project) set to 1048576 with…      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-refused · 80x24 · keyboard+mouse
  project : ‖ #1 Raise and resume the pause
  1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                              │
+│Capacity limit · <t> · attempt 1 of 3                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
 │╭ Raise and resume ──────────────────────────────────────────────────────────╮│
 ││Resume refused: scratch_bytes is 1048576 bytes, needed 3002368 bytes and    ││
-││nothing that caused the pause has changed, so the same work would pause     ││
-││again. Raise and resume sets scratch_bytes to 4194304 bytes (TUI + on       ││
+╰│nothing that caused the pause has changed, so the same work would pause     │╯
+╭│again. Raise and resume sets scratch_bytes to 4194304 bytes (TUI + on       │╮
 ││Current, or ktask run --raise)                                              ││
 ││Raise this project's scratch_bytes (ceiling 4194304) and resume the same    ││
 ││attempt. Recorded results are not repeated.                                 ││
-╰│New value                                                                   │╯
-╭│4194304▏                                                                    │╮
+││New value                                                                   ││
+││4194304▏                                                                    ││
 ││Enter / Ctrl-S: raise and resume · Esc: cancel                              ││
 ││                                                                            ││
 ││[Copy] [Raise and resume] [Cancel] [Up] [Down]                              ││
 ││                                                                            ││
 │╰────────────────────────────────────────────────────────────────────────────╯│
-│  exceeded 1048576 bytes or 200000…   ││                                      │
+│  (project) set to 1048576 with…      ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
 command conflict: Resume refused: scratch_bytes is 1048576 bytes, needed 300236…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause-queue · 80x24 · keyboard+mouse
@@ -306,5 +306,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -3,7 +3,7 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Ready ─────────────────────────────────────────────────────────────╮
 │No current task.                                                    │
-│Set up this project first: u Readiness lists what is missing.       │
+│Project setup is required.                                          │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -19,7 +19,7 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL ADD · 70x22 · keyboard
  project : ○ #1 Real durable task
@@ -48,45 +48,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing project check · u Readiness                   │
-│Run blocked (7) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: git          ││Goal: Goal                       │
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
-│• #1 revision 2 saved            ││                                 │
-│• #1 created: Real durable task  ││                                 │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
  project : ○ #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing project check · u Readiness                   │
-│Run blocked (7) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: git          ││Goal: Goal                       │
 │  rev-parse --show-toplevel:…    ││Proof: Check                     │
-│• #1 revision 2 saved            ││                                 │
-│• #1 created: Real durable task  ││                                 │
+│• revision 2 saved               ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -2,14 +2,12 @@
  project : ○ #1 Activity visibility
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing project check · u Readiness                   │
-│Run blocked (6) · u Readiness                                       │
-│Budget 0 of 1 used                                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Latest event detailed context  ││Goal: Persist a real task        │
 │  continues here                 ││Proof: Survives restart          │
 │• Event 8                        ││                                 │
@@ -17,21 +15,21 @@
 │• Event 6                        ││                                 │
 │• Event 5                        ││                                 │
 │• Event 4                        ││                                 │
+│• Event 3                        ││                                 │
+│• Event 2                        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT ACTIVITY · 100x30 · keyboard
  project : ○ #1 Activity visibility
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Run blocked                                                                                       │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Run blocked · Missing project check · u Readiness                                                 │
-│Run blocked (6) · u Readiness                                                                     │
-│Budget 0 of 1 used                                                                                │
+│Why: Missing project check                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ───────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Latest event detailed context continues here  ││Goal: Persist a real task                       │
 │• Event 8                                       ││Proof: Survives restart                         │
 │• Event 7                                       ││                                                │
@@ -41,7 +39,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Event 3                                       ││                                                │
 │• Event 2                                       ││                                                │
 │• Event 1                                       ││                                                │
-│• #1 created: Activity visibility               ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -49,29 +49,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [e Edit] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED CURRENT ACTIVITY · 70x22 · keyboard
  project : ✗ #1 Activity visibility
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
-│Setup · Next: Owner · Attempt 1                                     │
+│Failed · <t> · attempt 1 of 1                                       │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Recorded failure                                                    │
-│Failed · r Retry keeps the code and restarts the limits · s Stop · …│
-│Budget 1 of 1 used                                                  │
+│Why: Recorded failure · All 1 coding attempts are used.             │
 ╰────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: Recorded failure                                            ┃
-┃Not resolved automatically: All 1 coding attempts are used.         ┃
-┃Next: r Retry restarts the attempt count; c Models raises the limit ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Stop event visible             ││Goal: Persist a real task        │
-│• Recorded failure               ││Proof: Survives restart          │
+│• Current task attempt recorded  ││Proof: Survives restart          │
+│• Latest event detailed context  ││                                 │
+│  continues here                 ││                                 │
+│• Event 8                        ││                                 │
+│• Event 7                        ││                                 │
+│• Event 6                        ││                                 │
+│• Event 5                        ││                                 │
+│• Event 4                        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

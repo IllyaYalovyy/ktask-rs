@@ -2,14 +2,14 @@
  project : ○ #1 Needs a commit identity
  1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                                         │
+│Run blocked                                                                                                                                                   │
 │‖ Setup → – Baseline → ○ Implement → ○ V╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
-│Run blocked · Git commit identity: Git u│Run blocked · 1 blocker(s)                                                  │                                        │
-│Run blocked (1) · u Readiness           │                                                                            │                                        │
-│Budget 0 of 3 used                      │OK · Execution state                                                        │                                        │
-╰────────────────────────────────────────│OK · Project checks                                                         │────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────│OK · Approval                                                               │─────────────────────────[Enter Details]╮
-│• #1 created: Needs a commit identity   │OK · Task                                                                   │ified                                   │
+│Why: Git commit identity: Git user.name │Run blocked · 1 blocker(s)                                                  │                                        │
+╰────────────────────────────────────────│                                                                            │────────────────────────────────────────╯
+╭ Activity ──────────────────────────────│OK · Execution state                                                        │─────────────────────────[Enter Details]╮
+│• Task created                          │OK · Project checks                                                         │ified                                   │
+│                                        │OK · Approval                                                               │                                        │
+│                                        │OK · Task                                                                   │                                        │
 │                                        │OK · execution model                                                        │                                        │
 │                                        │OK · review model                                                           │                                        │
 │                                        │OK · validation model                                                       │                                        │
@@ -34,21 +34,21 @@
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
 │                                                                              ││                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
  project : ○ #1 Needs a commit identity
  1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                                                         │
+│Ready                                                                                                                                                         │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                                     │
-│Ready · r Run; checks and repair run aut╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
-│Can run · u Readiness                   │Can run · 0 blocker(s)                                                      │                                        │
-│Budget 0 of 3 used                      │                                                                            │                                        │
-╰────────────────────────────────────────│OK · Execution state                                                        │────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────│OK · Project checks                                                         │─────────────────────────[Enter Details]╮
-│• #1 created: Needs a commit identity   │OK · Approval                                                               │ified                                   │
+╰────────────────────────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮────────────────────────────────────────╯
+╭ Activity ──────────────────────────────│Can run · 0 blocker(s)                                                      │─────────────────────────[Enter Details]╮
+│• Task created                          │                                                                            │ified                                   │
+│                                        │OK · Execution state                                                        │                                        │
+│                                        │OK · Project checks                                                         │                                        │
+│                                        │OK · Approval                                                               │                                        │
 │                                        │OK · Task                                                                   │                                        │
 │                                        │OK · execution model                                                        │                                        │
 │                                        │OK · review model                                                           │                                        │
@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              ││                                                                              │
 │                                                                              ││                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

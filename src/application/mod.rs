@@ -349,6 +349,17 @@ pub struct Attempt {
     #[serde(default)]
     pub truncated_evidence: Option<collection::Truncated>,
 }
+impl Attempt {
+    /// Keep in step with the `attempts_used` predicate in the task_details view.
+    pub(crate) fn spends_coding_attempt(&self) -> bool {
+        self.state == "succeeded"
+            || self.state == "failed"
+                && matches!(
+                    self.failure_category.as_deref(),
+                    Some("check" | "review" | "validation" | "agent" | "unknown")
+                )
+    }
+}
 #[derive(Clone, Debug, Serialize)]
 pub struct Artifact {
     pub id: i64,
@@ -489,8 +500,8 @@ pub struct Snapshot {
     pub(crate) workflow_config: workflow::Config,
     pub queue: Vec<Task>,
     pub history: Vec<Task>,
-    /// Newest first: (task id, message).
-    pub events: Vec<(Option<i64>, String)>,
+    /// Newest first.
+    pub events: Vec<queries::Event>,
 }
 #[derive(Clone, Copy, Debug)]
 pub struct VersionedTask {

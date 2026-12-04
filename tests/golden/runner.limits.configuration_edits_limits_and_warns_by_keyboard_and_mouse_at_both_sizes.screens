@@ -19,7 +19,7 @@
 │Limit warnings: 1 · see This project                                │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared save shows project limit warning count · 70x22 · keyboard+mouse
  project : No current task
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Limit warnings: 1 · see This project                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared save shows project limit warning count · 120x36 · keyboard+mouse
  project : No current task
@@ -153,7 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Limit warnings: 2 · ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · keyboard
  project : No current task
@@ -190,7 +190,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · keyboard
  project : No current task
@@ -264,7 +264,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Limit warnings: 2 · ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 120x36 · mouse
  project : No current task
@@ -301,7 +301,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Limit warnings: 2 · Select a marked limit for details                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 120x36 · mouse
  project : No current task
@@ -363,7 +363,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││                                                                            ││
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
 [│                                                                            │]
-R╰────────────────────────────────────────────────────────────────────────────╯
+ ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · keyboard
  project : No current task
@@ -388,7 +388,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · keyboard
  project : No current task
@@ -438,7 +438,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││                                                                            ││
 ╰│[Copy] [Apply] [Cancel] [Up] [Down]                                         │╯
 [│                                                                            │]
-R╰────────────────────────────────────────────────────────────────────────────╯
+ ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-form · 80x24 · mouse
  project : No current task
@@ -463,7 +463,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │╰────────────────────────────────────────────────────────────────────────────╯│
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 80x24 · mouse
  project : No current task
@@ -534,7 +534,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · keyboard
  project : No current task
@@ -649,7 +649,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ limits-saved · 70x22 · mouse
  project : No current task

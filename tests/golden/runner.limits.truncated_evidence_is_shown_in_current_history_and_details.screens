@@ -2,38 +2,38 @@
  project : ‖ #1 Show what was left out
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                                                                      │
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
-│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending                                             │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · Paused: Resource limit: managed scratch exceeded 1048576 bytes or 200000 entries; the guardian …│
-│Limit scratch_bytes                                                                                                   │
-│Now 1048576 · needed 3022848                                                                                          │
-│+ Raise to 4194304 and resume                                                                                         │
-│Truncated evidence 2/5                                                                                                │
+│Why: Limit scratch_bytes · now 1048576 · needed 3022848                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Resource limit: managed scratch exceeded 1048576 bytes  ││Proof: result.txt contains verified                       │
-│  or 200000 entries; the guardian stopped the worker and… ││                                                          │
-│• Resource limit scratch_bytes: measured 3022848 against  ││                                                          │
+│• Resource limit scratch_bytes: measured 3022848 against  ││Proof: result.txt contains verified                       │
 │  1048576; decision escalate: The use is not something a… ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Evidence truncated: 2 of 5 files archived, 3 not        ││                                                          │
-│  archived. Not archived from proof-3.txt: over…          ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Truncated evidence 2/5                                  ││                                                          │
+│• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• Resource limit artifact_attempt_files (project) set to  ││                                                          │
 │  2 with ceiling 2 by human owner                         ││                                                          │
-│• #1 created: Show what was left out                      ││                                                          │
+│• Task created                                            ││                                                          │
 │• Resource limit scratch_bytes (project) set to 1048576   ││                                                          │
 │  with ceiling inherited by human owner                   ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 120x36 · keyboard+mouse
  project : No current task
@@ -70,32 +70,32 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
 #1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
-Runs happen in a back╰────────────────────────────────────────────────────────────────────────────╯
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-current · 80x24 · keyboard+mouse
  project : ‖ #1 Show what was left out
  1 Current  2 Queue  3 History                             9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Verify · Next: Owner · Attempt 1                                              │
+│Capacity limit · <t> · attempt 1 of 3                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t>      │
 │→ ○ Review → ○ Validate → ○ Commit → – Push                                   │
-│Capacity limit · resolve it, then r Resume · s Stop returns it to Pending     │
-│Budget 0 of 3 used                                                            │
-│Single run · paused · Paused: Resource limit: managed scratch exceeded 104857…│
-│Limit scratch_bytes                                                           │
-│Now 1048576 · needed 3022848                                                  │
-│+ Raise to 4194304 and resume                                                 │
-│Truncated evidence 2/5                                                        │
+│Why: Limit scratch_bytes · now 1048576 · needed 3022848                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ──────────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
-│• Resource limit: managed scratch     ││                                      │
-│  exceeded 1048576 bytes or 200000…   ││                                      │
 │• Resource limit scratch_bytes:       ││                                      │
+│  measured 3022848 against 1048576;…  ││                                      │
+│• Truncated evidence 2/5              ││                                      │
+│• Entered Implement                   ││                                      │
+│• Current task attempt recorded       ││                                      │
+│• Resource limit                      ││                                      │
+│  artifact_attempt_files (project)…   ││                                      │
+│• Task created                        ││                                      │
+│• Resource limit scratch_bytes        ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[+ Raise and resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ evidence-history · 80x24 · keyboard+mouse
  project : No current task
@@ -120,5 +120,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      ││
 ╰│[Close] [Copy]                                                              │╯
 #│                                                                            │]
-R╰────────────────────────────────────────────────────────────────────────────╯
+ ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

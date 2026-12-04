@@ -19,7 +19,7 @@
 │  #13  Pending  Durable task 13                                     │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FILTERED QUEUE · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -42,7 +42,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #14  Pending  Durable task 14                                     │
 ╰────────────────────────────────────────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT QUEUE DETAILS · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it     │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE DESTINATION AT END · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it     │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW MOVE ACROSS FILTERED TASK · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -134,7 +134,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it     │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANNOT PROPOSE BEFORE RUNNING · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it     │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE CANCELLED · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #14  Pending  Durable task 14                                     │
 ╰────────────────────────────────────────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DESTINATION CHANGED ELSEWHERE · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │command conflict: Queue position changed elsewhere; cancel and reop…│
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY PREVIEWS NEW NEIGHBORS · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -226,7 +226,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it     │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]   │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE APPLIED AND SELECTED · 70x22 · keyboard+mouse
  project : ‖ #1 Running first
@@ -280,7 +280,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #21  Pending  Durable task 21                               unconfigured        ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FILTERED QUEUE · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -311,7 +311,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #22  Pending  Durable task 22                               unconfigured        ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPLICIT QUEUE DETAILS · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -342,7 +342,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #22  Pending  Dura│[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ENTER MOVE MODE · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -373,7 +373,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it                                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE DESTINATION AT END · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -404,7 +404,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it                                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW MOVE ACROSS FILTERED TASK · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -435,7 +435,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it                                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANNOT PROPOSE BEFORE RUNNING · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -466,7 +466,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it                                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE CANCELLED · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -497,7 +497,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #22  Pending  Durable task 22                               unconfigured        ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DESTINATION CHANGED ELSEWHERE · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -528,7 +528,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │command conflict: Queue position changed elsewhere; cancel and reopen Move mode                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY PREVIEWS NEW NEIGHBORS · 120x30 · keyboard+mouse
  project : ‖ #1 Running first
@@ -559,7 +559,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │↑↓ or wheel moves the proposal · click a row to place before it                                                       │
 │[Enter Apply move] [Esc Cancel] [↑ Earlier] [↓ Later] [Top] [End]                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVE APPLIED AND SELECTED · 120x30 · keyboard+mouse
  project : ‖ #1 Running first

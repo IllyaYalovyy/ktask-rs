@@ -2,21 +2,21 @@
  project : ‖ #1 Pinned settings
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Paused · <t> · attemp╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │‖ Setup   ? → – Base│Run blocked · 1 blocker(s)                                                  │                    │
-│Paused · r Resume co│                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-│Single run · stopped│OK · Project checks                                                         │, xhigh, max, ultr… │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-┏ ■ EXECUTION STOPPED│OK · Task                                                                   │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: review effor│OK · execution model                                                        │ltraModel           ┃
-┃codex/review        │BLOCK · review model: command conflict: review effort "hight" is invalid    │                    ┃
-┃Not resolved automat│accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    ┃
-┃Next: Fix the cause,│Model codex/review → m Models                                               │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · validation model                                                       │━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────│OK · remediation model                                                      │─────[Enter Details]╮
-│• Current task attem│OK · Writable workers (execution and repair) · Agent network Off · Codex    │ified               │
-│• #1 created: Pinned│OK · Codex CLI                                                              │                    │
+│Why: review effort "│                                                                            │ra Model            │
+│codex/review        │OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity ──────────│OK · Approval                                                               │─────[Enter Details]╮
+│• Current task attem│OK · Task                                                                   │ified               │
+│• Task created      │OK · execution model                                                        │                    │
+│                    │BLOCK · review model: command conflict: review effort "hight" is invalid    │                    │
+│                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
+│                    │Model codex/review → m Models                                               │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
@@ -36,28 +36,28 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITED REVISION READINESS · 120x40 · keyboard
  project : ‖ #1 Pinned settings
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Setup · Next: Owner · Attempt 1                                                                                       │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │‖ Setup   ? → – Base╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Paused · r Resume co│Can run · 0 blocker(s)                                                      │                    │
-│Budget 0 of 3 used  │                                                                            │                    │
-│Single run · stopped│OK · Execution state                                                        │, xhigh, max, ultr… │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-┏ ■ EXECUTION STOPPED│OK · Approval                                                               │━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: review effor│OK · Task                                                                   │ltraModel           ┃
-┃codex/review        │OK · execution model                                                        │                    ┃
-┃Not resolved automat│OK · review model                                                           │                    ┃
-┃Next: Fix the cause,│OK · validation model                                                       │                    ┃
-┗━━━━━━━━━━━━━━━━━━━━│OK · remediation model                                                      │━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────│OK · Writable workers (execution and repair) · Agent network Off · Codex    │─────[Enter Details]╮
-│• Current task attem│OK · Codex CLI                                                              │ified               │
-│• #1 created: Pinned│OK · Read-only sandbox                                                      │                    │
+│Why: review effort "│Can run · 0 blocker(s)                                                      │ra Model            │
+│codex/review        │                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+│• Current task attem│OK · Approval                                                               │ified               │
+│• Task created      │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Codex CLI                                                              │                    │
+│                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
 │                    │OK · Supervisor ownership                                                   │                    │
 │                    │OK · Worker ownership                                                       │                    │
@@ -77,6 +77,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

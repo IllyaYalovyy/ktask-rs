@@ -70,6 +70,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
         DialogKind::FixView { .. } => {
             "[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close"
         }
+        DialogKind::Quit => "Enter: quit · Esc: cancel",
         DialogKind::FixConfirm(_) => "Enter / Ctrl-S: start the fix · Esc: cancel",
         DialogKind::RevisionDecision { .. } => {
             "Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel"
@@ -400,6 +401,7 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
         FixConfirm(_) => "Start fix",
+        Quit => "Quit",
         RaiseLimit(_) | RaiseStorage(_) => "Raise and resume",
         _ => "Apply",
     };

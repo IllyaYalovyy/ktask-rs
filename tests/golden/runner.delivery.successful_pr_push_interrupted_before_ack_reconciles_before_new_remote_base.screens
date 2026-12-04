@@ -2,24 +2,24 @@
  project : ‖ #1 Reconcile pushed checkpoint
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Push · Next: Owner · Attempt 1                                      │
+│Paused · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ‖ Push <t> → ○ PR  │
-│Paused · r Resume continues this attempt · s Stop returns it to Pen…│
-│Budget 0 of 3 used                                                  │
-│Single run · paused · Paused; worker stopped, Resume continues the …│
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Supervisor yielded this        ││Goal: Create result.txt containi…│
 │  attempt for resume             ││Proof: result.txt contains verif…│
-│• Paused; useful work and        ││                                 │
-│  session retained               ││                                 │
 │• Pause requested; stopping      ││                                 │
 │  worker                         ││                                 │
-│• Workflow · Complete · repair   ││                                 │
+│• Entered Validate               ││                                 │
+│• Entered Review                 ││                                 │
+│• Entered Verify                 ││                                 │
+│• Entered Implement              ││                                 │
+│• Current task attempt recorded  ││                                 │
+│• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED PR PATH · 70x22 · keyboard+mouse
  project : ‖ #1 Reconcile pushed checkpoint
@@ -42,30 +42,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED PR PUSH · 120x35 · keyboard+mouse
  project : ‖ #1 Reconcile pushed checkpoint
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Push · Next: Owner · Attempt 1                                                                                        │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ‖ Push <t> │
 │→ ○ PR                                                                                                                │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused · Paused; worker stopped, Resume continues the same attempt                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
-│• Paused; useful work and session retained                ││Proof: result.txt contains verified                       │
-│• Pause requested; stopping worker                        ││                                                          │
-│• Workflow · Complete · repair round 0/10                 ││                                                          │
-│• Workflow · Validate · repair round 0/10                 ││                                                          │
-│• Workflow · Review · repair round 0/10                   ││                                                          │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
+│• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Entered Validate                                        ││                                                          │
+│• Entered Review                                          ││                                                          │
+│• Entered Verify                                          ││                                                          │
+│• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Reconcile pushed checkpoint                 ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -77,31 +77,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED PR PATH · 120x35 · keyboard+mouse
  project : ‖ #1 Reconcile pushed checkpoint
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Push · Next: Owner · Attempt 1                                                                                        │
+│Paused · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ‖ Push <t> │
 │→ ○ PR                                                                                                                │
-│Paused · r Resume continues this attempt · s Stop returns it to Pending                                               │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · paused ╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
-╰────────────────────│#1 Reconcile pushed checkpoint                                              │────────────────────╯
-╭ Activity · #1 ─────│                                                                            │─────[Enter Details]╮
-│• Supervisor yielded│Attempt 1 · Paused                                                          │ified               │
-│• Paused; useful wor│Current · Push · waiting                                                    │                    │
-│• Pause requested; s│✓ Setup · passed · <t>                                                      │                    │
-│• Workflow · Complet│✓ Implement · passed · <t>                                                  │                    │
-│• Workflow · Validat│✓ Verify · passed · <t> · build · executed                                  │                    │
-│• Workflow · Review │✓ Review · passed · <t>                                                     │                    │
-│• Workflow · Check ·│✓ Validate · passed · <t>                                                   │                    │
-│• Workflow · Impleme│✓ Commit · passed · <t>                                                     │                    │
-│• Current task attem│× Push · interrupted · <t>                                                  │                    │
-│• #1 created: Reconc│                                                                            │                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded╭ Attempt workflow ──────────────────────────────────────────────────────────╮ified               │
+│• Pause requested; s│#1 Reconcile pushed checkpoint                                              │                    │
+│• Entered Validate  │                                                                            │                    │
+│• Entered Review    │Attempt 1 · Paused                                                          │                    │
+│• Entered Verify    │Current · Push · waiting                                                    │                    │
+│• Entered Implement │✓ Setup · passed · <t>                                                      │                    │
+│• Current task attem│✓ Implement · passed · <t>                                                  │                    │
+│• Task created      │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │× Push · interrupted · <t>                                                  │                    │
+│                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
@@ -113,8 +113,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Resume] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINISHED PR PATH · 70x22 · keyboard+mouse
  project : No current task
@@ -173,5 +173,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

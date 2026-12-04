@@ -2,26 +2,26 @@
  project : ✗ #1 Rejected provider model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Implement · Next: Owner · Attempt 1                                                                                   │
+│Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✗ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push      │
-│execution model rejected by Codex for codex/execution (exit 1): {"error":{"code":"model_not_found","message":"The mod…│
-│Failed · r Retry keeps the code and restarts the limits · s Stop · D Mark done                                        │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · stopped · Task #1 stopped (configuration): execution model rejected by Codex for codex/execution (exit 1…│
+│Why: execution model rejected by Codex for codex/execution (exit 1):                                                  │
+│{"error":{"code":"model_not_found","message":"The model `execution` does not exist or you do not have access to…      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-┏ ■ EXECUTION STOPPED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃Reason: execution model rejected by Codex for codex/execution (exit 1):                                               ┃
-┃{"error":{"code":"model_not_found","message":"The model `execution` does not exist or you do not have access to       ┃
-┃it","param":"model","status":404},"type":"turn.failed"}. Fix the model setting before retrying                        ┃
-┃Not resolved automatically: The provider rejected a role's model or effort setting; automatic retry is stopped.       ┃
-┃Next: c Models: correct the named role and setting, then r Retry                                                      ┃
-┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• execution model rejected by Codex for codex/execution   ││Goal: Create result.txt containing verified               │
-│  (exit 1):…                                              ││Proof: result.txt contains verified                       │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• #1 created: Rejected provider model                     ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Current task attempt recorded                           ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -32,6 +32,6 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Retry] [Enter Details] [o Report] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

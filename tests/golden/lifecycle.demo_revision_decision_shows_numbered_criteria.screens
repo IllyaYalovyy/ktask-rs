@@ -25,14 +25,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ! #1 Review planned work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Needs approval                                                                                                        │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                             │
-│Pending revision 1 · needs approval · v Approve / n Reject                                                            │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Pending revision 1                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮─────[Enter Details]╮
-│• Configuration appl│Proposed revision 1 · Review planned work                                   │queue page.         │
-│• Mock workspace res│Goal: Include every task on the final queue page.                           │                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Configuration appl╭ Approve revision 1 · task #1 ──────────────────────────────────────────────╮queue page.         │
+│• Mock workspace res│Proposed revision 1 · Review planned work                                   │                    │
+│                    │Goal: Include every task on the final queue page.                           │                    │
 │                    │Acceptance criteria                                                         │                    │
 │                    │1. All 240 tasks are reachable.                                             │                    │
 │                    │AI · Revision 1 · Needs approval                                            │                    │
@@ -53,6 +53,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [F8 More]
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [a Add] [i Investigate] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

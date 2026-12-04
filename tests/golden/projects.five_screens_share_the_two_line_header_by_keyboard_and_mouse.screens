@@ -2,15 +2,15 @@
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                       │
+│Run blocked                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
-│Run blocked · Missing check and role models · u Readiness                                                   │
-│Run blocked (9) · u Readiness                                                                               │
-│Budget 0 of 3 used                                                                                          │
+│Why: Missing check and role models                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #2 created: Run the test at the cursor and rerun   ││Goal: Show this project among the others             │
-│  the last action with a longer title                ││Proof: Listed on Projects                            │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -26,8 +26,8 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#2 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -58,21 +58,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                       │
+│Run blocked                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
-│Run blocked · Missing check and role models · u Readiness                                                   │
-│Run blocked (9) · u Readiness                                                                               │
-│Budget 0 of 3 used                                                                                          │
+│Why: Missing check and role models                                                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
-│• #2 created: Run the test at the cursor and rerun   ││Goal: Show this project among the others             │
-│  the last action with a longer title                ││Proof: Listed on Projects                            │
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -88,8 +88,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-#2 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -120,7 +120,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] [r Run] [u Readiness] [? Help] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -151,7 +151,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 9 Config · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -182,7 +182,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ About from Config · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -213,7 +213,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -244,7 +244,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 110x30 · keyboard
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -275,7 +275,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -306,7 +306,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
 [Enter Open] [m │                                                                            │
-Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
+                ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
@@ -337,30 +337,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
 [Enter Open] [m │                                                                            │
-Runs happen in a╰────────────────────────────────────────────────────────────────────────────╯
+                ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing check and role models · u Readiness           │
-│Run blocked (9) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Run the test at    ││Goal: Show this project among th…│
-│  the cursor and rerun the last… ││Proof: Listed on Projects        │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Show this project among th…│
+│                                 ││Proof: Listed on Projects        │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -383,30 +383,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                               │
+│Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Run blocked · Missing check and role models · u Readiness           │
-│Run blocked (9) · u Readiness                                       │
-│Budget 0 of 3 used                                                  │
+│Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #2 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #2 created: Run the test at    ││Goal: Show this project among th…│
-│  the cursor and rerun the last… ││Proof: Listed on Projects        │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Task created                   ││Goal: Show this project among th…│
+│                                 ││Proof: Listed on Projects        │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#2 [u Readiness] [r Run] [Enter Details] [D Mark done] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -429,7 +429,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -452,7 +452,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [d Discussion] [? Help] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 9 Config · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -475,7 +475,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ About from Config · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -498,7 +498,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -521,7 +521,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 70x22 · keyboard
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
@@ -544,7 +544,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
 [Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…

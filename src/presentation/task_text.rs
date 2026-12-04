@@ -282,6 +282,13 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
             "Follow-up from task #{origin}, attempt #{attempt}\n"
         ));
     }
+    if let Some(stop) = crate::application::stop::unresolvable(task) {
+        let _ = writeln!(
+            text,
+            "\nExecution stopped\n{}\n{}\n{}",
+            stop.reason, stop.unresolved, stop.next
+        );
+    }
     for (id, title) in &task.follow_ups {
         text.push_str(&format!("Follow-up #{id}: {}\n", escape(title)));
     }
@@ -527,6 +534,42 @@ mod tests {
             counted_from: 0,
             closed_at_ms: None,
         }
+    }
+
+    #[test]
+    fn current_attempt_number_follows_the_coding_budget() {
+        let mut task = sample();
+        let number = |task: &Task| {
+            crate::projection::project_task(task)
+                .unwrap()
+                .attempt_number
+        };
+        assert_eq!(number(&task), 1);
+
+        // An infrastructure failure leaves the same coding attempt available.
+        let mut environment = task.attempts[0].clone();
+        environment.id += 1;
+        environment.failure_category = Some("environment".into());
+        task.attempts.push(environment.clone());
+        assert_eq!(number(&task), 2);
+        environment.id += 1;
+        task.attempts.push(environment.clone());
+        assert_eq!(number(&task), 2);
+
+        // Retry resets the stored budget while retaining the earlier attempts.
+        task.status = "running".into();
+        task.counted_from = 3;
+        task.attempts_used = 0;
+        environment.id += 1;
+        environment.state = "running".into();
+        environment.failure_category = None;
+        task.attempts.push(environment);
+        assert_eq!(number(&task), 1);
+
+        task.attempts.last_mut().unwrap().state = "succeeded".into();
+        task.status = "succeeded".into();
+        task.attempts_used = 1;
+        assert_eq!(number(&task), 1);
     }
 
     #[test]

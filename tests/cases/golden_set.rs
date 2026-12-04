@@ -447,6 +447,35 @@ fn two_runs_of_one_screen_normalise_to_the_same_bytes() {
     }
 }
 
+#[test]
+fn workflow_active_time_normalises_when_a_modal_covers_the_attempt_label() {
+    let volatile = Volatile {
+        paths: &[],
+        checkout: "/test/project",
+        version: "test-version",
+    };
+    for (before, after, normalised) in [
+        (
+            "│Failed · 13s · attemp│Outcome: failure│\n",
+            "│Failed · 14s · attemp│Outcome: failure│\n",
+            "│Failed · <t> · attemp│Outcome: failure│\n",
+        ),
+        (
+            "│Running · 1s╭ Task details ╮\n",
+            "│Running · 2s╭ Task details ╮\n",
+            "│Running · <t>╭ Task details ╮\n",
+        ),
+        (
+            "│Failed · 9s │Outcome: failure│\n",
+            "│Failed · 14s│Outcome: failure│\n",
+            "│Failed · <t>│Outcome: failure│\n",
+        ),
+    ] {
+        assert_eq!(normalise::normalise(before, &volatile), normalised);
+        assert_eq!(normalise::normalise(after, &volatile), normalised);
+    }
+}
+
 /// A project folder in a sandbox, wrapped by a pane `width` wide of which a dialog covers
 /// the first `covered` columns and a scrolled pane hides the first `scrolled` lines.
 fn wrapped_path(path: &str, width: usize, covered: usize, scrolled: usize) -> String {

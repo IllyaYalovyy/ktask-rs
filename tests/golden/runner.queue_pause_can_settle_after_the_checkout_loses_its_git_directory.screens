@@ -2,16 +2,16 @@
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                  │
+│Capacity limit                                                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
-│Queue paused before the next task                                                                      │
-│Run blocked (4) · u Readiness                                                                          │
-│Budget 0 of 3 used                                                                                     │
-│Queue run · paused · Paused; no later task started                                                     │
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories  │
+│projected at the pause                                                                                 │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ──────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
+╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
-│• #1 created: Wait for shared capacity             ││Proof: result.txt contains verified               │
+│• Task created                                     ││Proof: result.txt contains verified               │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -28,23 +28,23 @@
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
+[+ Raise and resume] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 105x32 · keyboard
  project : ! #1 Wait for shared capacity
  1 Current  2╭ Execution readiness ───────────────────────────────────────────────────────╮g  0 Projects
 ╭ Workflow ──│Capacity limit                                                              │─────────────╮
-│Setup · Next│                                                                            │             │
+│Capacity lim│                                                                            │             │
 │‖ Setup → – │OK · Execution state                                                        │             │
-│Queue paused│OK · Project checks                                                         │             │
-│Run blocked │OK · Approval                                                               │             │
-│Budget 0 of │OK · Task                                                                   │             │
-│Queue run · │OK · execution model                                                        │             │
-╰────────────│OK · review model                                                           │─────────────╯
-╭ Activity · │OK · validation model                                                       │nter Details]╮
-│• Pause requ│OK · remediation model                                                      │rified       │
-│• #1 created│OK · Writable workers (execution and repair) · Agent network Off · Codex    │             │
+│Why: Storage│OK · Project checks                                                         │ectories     │
+│projected at│OK · Approval                                                               │             │
+╰────────────│OK · Task                                                                   │─────────────╯
+╭ Activity ──│OK · execution model                                                        │nter Details]╮
+│• Pause requ│OK · review model                                                           │rified       │
+│• Task creat│OK · validation model                                                       │             │
+│            │OK · remediation model                                                      │             │
+│            │OK · Writable workers (execution and repair) · Agent network Off · Codex    │             │
 │            │OK · Codex CLI                                                              │             │
 │            │OK · Read-only sandbox                                                      │             │
 │            │BLOCK · Git commit identity: Git user.name and user.email must be           │             │
@@ -61,23 +61,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │                                                                            │             │
 │            │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │             │
 ╰────────────│                                                                            │─────────────╯
-#1 [+ Raise a│                                                                            │e] [F8 More]
+[+ Raise and │                                                                            │it] [F8 More]
 Pause request╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY PAUSED · 120x42 · mouse
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Capacity limit                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Queue paused before the next task                                                                                     │
-│Run blocked (4) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
-│Queue run · paused · Paused; no later task started                                                                    │
+│Why: Storage capacity reserve reached: <used> of 1048576 bytes and <used> of 100000 files/directories projected at the│
+│pause                                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
-│• #1 created: Wait for shared capacity                    ││Proof: result.txt contains verified                       │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -104,23 +104,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[+ Raise and resume] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING GIT DIRECTORY READINESS · 120x42 · mouse
  project : ! #1 Wait for shared capacity
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Capacity limit                                                                                                        │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Queue paused before │Capacity limit                                                              │                    │
-│Run blocked (4) · u │                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-│Queue run · paused ·│OK · Project checks                                                         │                    │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
-│• Pause requested; n│OK · execution model                                                        │ified               │
-│• #1 created: Wait f│OK · review model                                                           │                    │
+│Why: Storage capacit│Capacity limit                                                              │ projected at the   │
+│pause               │                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+│• Pause requested; n│OK · Approval                                                               │ified               │
+│• Task created      │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
@@ -147,6 +147,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [+ Raise and resume] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[+ Raise and resume] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -28,7 +28,10 @@ fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
     current(&mut t, "1", " : ○ #1 ")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("human blocks automatic queue", |s| {
-        s.contains(" : ○ #2 ") && s.contains("Human task")
+        s.contains(" : ○ #2 ")
+            && s.contains("│Your task")
+            && s.contains("│Why: This task is assigned to you")
+            && s.contains("[D Mark done]")
     })?;
     // Marking Human work done does not start the next task; Run does.
     key(&mut t, "D\r", " : ○ #3 ")?;
@@ -279,7 +282,7 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
     crate::support::record(
         "CLEANUP BLOCKED",
         false,
-        &t.screen("blocked start", |s| s.contains("No attempts yet"))?,
+        &t.screen("blocked start", |s| s.contains("│Pending"))?,
     );
     key(&mut t, "r", " : ▶ #241 ")?;
     key(
@@ -315,11 +318,11 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
         "RATE WAIT",
         false,
         &t.screen("rate wait", |s| {
-            s.contains(" : ◷ #1 ") && s.contains("resumes by itself")
+            s.contains(" : ◷ #1 ") && s.contains("resumes in")
         })?,
     );
     t.screen("same attempt resumes", |s| {
-        s.contains(" : ▶ #1 ") && s.contains("Attempt 1") && !s.contains("resumes by itself")
+        s.contains(" : ▶ #1 ") && s.contains("attempt 1") && !s.contains("resumes in")
     })?;
     key(&mut t, "p", " : ‖ #1 ")?;
     // Each simulated step adds 0.4 s of execution time; the 3 s wait must add none.

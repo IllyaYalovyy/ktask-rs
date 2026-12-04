@@ -2,15 +2,15 @@
  project : ○ #2 Final owner gate
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                             │
+│Your task                                                                                         │
 │○ Setup → – Baseline → – Implement → – Verify → – Review → – Validate → – Commit → – Push         │
-│Human task · D Mark done when it is done                                                          │
-│Run blocked (1) · u Readiness                                                                     │
-│Budget 0 of 3 used                                                                                │
-│Queue run · waiting · Human task #2 needs Mark done                                               │
-╰──────────╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮──────────╯
-╭ Activity │Records the task as done by your decision and moves it to History.          │r Details]╮
-│• #2 creat│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
+│Why: This task is assigned to you                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Acknowledge completion                    │
+│          ╭ Mark done #2 Final owner gate ─────────────────────────────────────────────╮          │
+│          │Records the task as done by your decision and moves it to History.          │          │
+│          │A live attempt stops first and its uncommitted changes are stashed; commit  │          │
 │          │them first to keep them in the tree.                                        │          │
 │          │                                                                            │          │
 │          │Reason (optional)                                                           │          │
@@ -26,8 +26,8 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-#2 [p Pause] [D Mark done] [Enter Details] [B Stop after] [x Cancel] [R Supersede] [a Add] [F8 More]
-Supervisor started · close TUI safely · Pause stops execution
+[p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FINAL HUMAN ACK · 100x30 · keyboard+mouse
  project : No current task
@@ -89,5 +89,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Runs happen in a background supervisor; quitting this screen does not stop them
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

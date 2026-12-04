@@ -2,20 +2,20 @@
  project : ▶ #1 Repair a stuck verification
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Repair · Next: Worker · Attempt 1                                                                                     │
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
-│Round 1/10 · ktask is fixing · Check build timed out after 400 ms · The suite is blocked waiting for setup. · l Events│
-│↶ Verify → Repair · Check build timed out after 400 ms · The suite is blocked waiting for setup.                      │
-│Budget 0 of 3 used                                                                                                    │
-│Single run · running · Run requested                                                                                  │
+│Why: Check build timed out after 400 ms · The suite is blocked waiting for setup.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Workflow · Fix · repair round 1/10                      ││Goal: Create result.txt containing verified               │
-│  Why: Check build timed out after 400 ms · The suite is… ││Proof: result.txt contains verified                       │
-│• Workflow · Check · repair round 0/10                    ││                                                          │
-│• Workflow · Implement · repair round 0/10                ││                                                          │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Verify                                          ││Goal: Create result.txt containing verified               │
+│• Entered Implement                                       ││Proof: result.txt contains verified                       │
 │• Current task attempt recorded                           ││                                                          │
-│• #1 created: Repair a stuck verification                 ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -30,29 +30,29 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPAIR TIMED-OUT CHECK · 70x22 · keyboard+mouse
  project : ▶ #1 Repair a stuck verification
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Repair · Next: Worker · Attempt 1                                   │
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
-│Round 1/10 · ktask is fixing · Check build timed out aft… · l Events│
-│↶ Verify → Repair · Check build timed out after 400 ms · The suite …│
-│Budget 0 of 3 used                                                  │
-│Single run · running · Run requested                                │
+│Why: Check build timed out after 400 ms · The suite is blocked      │
+│waiting for setup.                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Workflow · Fix · repair round  ││Goal: Create result.txt containi…│
-│  1/10…                          ││Proof: result.txt contains verif…│
-│• Workflow · Check · repair      ││                                 │
-│  round 0/10                     ││                                 │
-│• Workflow · Implement · repair  ││                                 │
-│  round 0/10                     ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Entered Verify                 ││Goal: Create result.txt containi…│
+│• Entered Implement              ││Proof: result.txt contains verif…│
+│• Current task attempt recorded  ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-#1 [p Pause] [Enter Details] [o Log] [g Path] [s Stop] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not…
+[p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

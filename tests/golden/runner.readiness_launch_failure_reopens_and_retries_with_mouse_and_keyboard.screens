@@ -2,14 +2,12 @@
  project : ○ #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness                           │
-│Run blocked (1) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Codex CLI: command conflict: codex executable not found on PATH                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• #1 created: Readiness recovery                          ││Goal: Create result.txt containing verified               │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -31,22 +29,24 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS DETAILS · 120x36 · keyboard+mouse
  project : ○ #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Run blocked · Codex │Run blocked · 1 blocker(s)                                                  │                    │
-│Run blocked (1) · u │                                                                            │                    │
-│Budget 0 of 3 used  │OK · Execution state                                                        │                    │
-╰────────────────────│OK · Project checks                                                         │────────────────────╯
-╭ Activity · #1 ─────│OK · Approval                                                               │─────[Enter Details]╮
-│• #1 created: Readin│OK · Task                                                                   │ified               │
+│Why: Codex CLI: comm│Run blocked · 1 blocker(s)                                                  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
+│• Task created      │OK · Project checks                                                         │ified               │
+│                    │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
@@ -69,22 +69,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS LAUNCH FAILED · 120x36 · keyboard+mouse
  project : ○ #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner · No attempts yet                                                                                 │
+│Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Run blocked · Codex CLI: command conflict: codex executable not found on PATH · u Readiness                           │
-│Run blocked (1) · u Readiness                                                                                         │
-│Budget 0 of 3 used                                                                                                    │
+│Why: Codex CLI: command conflict: codex executable not found on PATH                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity · #1 ─────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: codex executable not found on PATH    ││Goal: Create result.txt containing verified               │
-│• #1 created: Readiness recovery                          ││Proof: result.txt contains verified                       │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -106,22 +106,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 command conflict: codex executable not found on PATH
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
  project : ○ #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Run blocked         ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │‖ Setup → – Baseline│Run blocked · 1 blocker(s)                                                  │                    │
-│Run blocked · Codex │                                                                            │                    │
-│Run blocked (1) · u │OK · Execution state                                                        │                    │
-│Budget 0 of 3 used  │OK · Project checks                                                         │                    │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
-│• command conflict: │OK · execution model                                                        │ified               │
-│• #1 created: Readin│OK · review model                                                           │                    │
+│Why: Codex CLI: comm│                                                                            │                    │
+╰────────────────────│OK · Execution state                                                        │────────────────────╯
+╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+│• command conflict: │OK · Approval                                                               │ified               │
+│• Task created      │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
@@ -143,22 +143,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-#1 [u Readiness] [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
  project : ○ #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Setup · Next: Owner ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Ready               ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │○ Setup → – Baseline│Can run · 0 blocker(s)                                                      │                    │
-│Ready · r Run; check│                                                                            │                    │
-│Can run · u Readines│OK · Execution state                                                        │                    │
-│Budget 0 of 3 used  │OK · Project checks                                                         │                    │
-╰────────────────────│OK · Approval                                                               │────────────────────╯
-╭ Activity · #1 ─────│OK · Task                                                                   │─────[Enter Details]╮
-│• command conflict: │OK · execution model                                                        │ified               │
-│• #1 created: Readin│OK · review model                                                           │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
+│• command conflict: │OK · Project checks                                                         │ified               │
+│• Task created      │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
+│                    │OK · execution model                                                        │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
@@ -180,8 +180,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-#1 [r Run] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-Runs happen in a background supervisor; quitting this screen does not stop them
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse
  project : No current task
@@ -218,5 +218,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Supervisor started · close TUI safely · Pause stops execution
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

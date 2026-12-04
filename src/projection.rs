@@ -212,25 +212,10 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
                     "waiting" => "Waiting".to_owned(),
                     state => state.to_owned(),
                 }),
-                supervisor_status: a.report.clone().unwrap_or_default(),
                 report: report_text(a),
                 question: a.question.clone(),
                 resource: a.resource_pause.clone(),
                 truncated: a.truncated_evidence.clone(),
-                steps: a
-                    .steps
-                    .iter()
-                    .enumerate()
-                    .map(|(i, s)| {
-                        // A waiting attempt resumes its last step; it has not failed.
-                        let state = if a.state == "waiting" && i + 1 == a.steps.len() {
-                            "waiting".to_owned()
-                        } else {
-                            s.state.clone()
-                        };
-                        (step_label(&a.steps, i), state)
-                    })
-                    .collect(),
                 workflow: a.workflow.clone(),
                 step: 0,
                 cost_cents: a.cost_microusd.unwrap_or(0) as usize / 10_000,
@@ -241,6 +226,10 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
         })
         .collect::<Result<Vec<_>, String>>()?;
     let stored_status = task.state();
+    let latest_spent_slot = task
+        .counted_attempts()
+        .last()
+        .is_some_and(domain::Attempt::spends_coding_attempt);
     Ok(model::Task {
         id: task.id as usize,
         stop_after_completion: task.stop_after_completion,
@@ -254,9 +243,9 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
             .map(|(id, title)| (*id as usize, title.clone()))
             .collect(),
         stored_status: Some(stored_status),
-        stored_budget: Some(task.attempts_used as usize),
         revisions,
         attempts,
+        attempt_number: task.attempts_used as usize + usize::from(!latest_spent_slot),
         resolution: None,
         resolution_reason: task
             .resolution_reason
