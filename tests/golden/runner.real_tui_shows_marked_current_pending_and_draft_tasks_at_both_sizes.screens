@@ -1,0 +1,162 @@
+@@ CURRENT WORKFLOW MARKER · 70x22 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Ready · stops after this task                                       │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stop after completion set      ││Goal: Create result.txt containi…│
+│• Task created                   ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Run] [D Mark done] [B Clear stop after] [x Cancel] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MARKED Pending ROW · 70x22 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ────────────────────────────────────────────╮
+│  #1   Pending  [Stop after] Current configured task                │
+│› #2   Pending  [Stop after] Later pending task with a title long e…│
+│  #3   Draft    Draft awaiting approval with a title long enough to…│
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MARKED Draft ROW · 70x22 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ─────────────────────────────────────────────────────╮
+│  #1   Pending  [Stop after] Current configured task                │
+│  #2   Pending  [Stop after] Later pending task with a title long e…│
+│› #3   Draft    [Stop after] Draft awaiting approval with a title l…│
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT WORKFLOW MARKER · 120x30 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready · stops after this task                                                                                         │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stop after completion set                               ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Clear stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MARKED Pending ROW · 120x30 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  [Stop after] Current configured task               codex/execution││Stop after completion             │
+│› #2   Pending  [Stop after] Later pending task with a title long… codex/execution││Later pending task with a title   │
+│  #3   Draft    Draft awaiting approval with a title long enough … codex/execution││long enough to be shortened in    │
+│                                                                                  ││every queue row                   │
+│                                                                                  ││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Create result.txt containing│
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: result.txt contains        │
+│                                                                                  ││verified                          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Clear stop after] [a Add] #1 [r Run] [? Help] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MARKED Draft ROW · 120x30 · keyboard+mouse
+ project : ○ #1 Current configured task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Pending  [Stop after] Current configured task               codex/execution││Stop after completion             │
+│  #2   Pending  [Stop after] Later pending task with a title long… codex/execution││Draft awaiting approval with a    │
+│› #3   Draft    [Stop after] Draft awaiting approval with a title… codex/execution││title long enough to be shortened │
+│                                                                                  ││in every queue row                │
+│                                                                                  ││#3 · Draft · AI                   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Review first                │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Approved by the owner      │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Models:                           │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││Review: codex/review / none       │
+│                                                                                  ││Validation: codex/validation /    │
+│                                                                                  ││none                              │
+│                                                                                  ││Remediation: codex/remediation /  │
+│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] #1 [r Run] [i Insert] [F8 More]
+Stop after completion set
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

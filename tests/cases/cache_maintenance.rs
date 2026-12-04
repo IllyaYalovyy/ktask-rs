@@ -46,7 +46,7 @@ fn opted_out_runs_leave_missing_empty_and_populated_ignored_targets_alone() -> R
     let live = Scratch::new(&cache.join("workers"))?;
     fs::write(live.path().join("output"), "live")?;
     f.add("Missing target")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert!(!target.exists());
     assert!(!scratch_root.join("run-abandoned").exists());
@@ -54,7 +54,7 @@ fn opted_out_runs_leave_missing_empty_and_populated_ignored_targets_alone() -> R
 
     fs::create_dir(&target)?;
     f.add("Empty ignored target")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     assert_eq!(fs::read_dir(&target)?.count(), 0);
 
@@ -75,7 +75,7 @@ fn opted_out_runs_leave_missing_empty_and_populated_ignored_targets_alone() -> R
     let old_cleanup = f.process().args(["cache", "clean", "--apply"]).output()?;
     assert_eq!(old_cleanup.status.code(), Some(2));
     f.add("Populated claimed target")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "3"])?["status"], "succeeded");
     assert_eq!(f.ok(&["cache"])?, default);
     assert_eq!(
@@ -141,7 +141,7 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
     )?;
     let mut other_run = Running(
         f.process_in(&other)
-            .args(["run", "--one"])
+            .args(["run"])
             .stdout(Stdio::null())
             .spawn()?,
     );
@@ -155,7 +155,7 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
     fs::create_dir(&lock)?;
     f.add("First project while both builds are active")?;
     let blocked = f.bounded_output(
-        f.process().args(["run", "--one"]),
+        f.process().args(["run"]),
         "first project before other build finishes",
     )?;
     assert!(blocked.status.success(), "{blocked:?}");
@@ -197,7 +197,7 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
         "test -f result.txt && test ! -e target/obsolete && test -f target/current",
     ])?;
     f.add("First project after its toolchain lock is released")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "3"])?["status"], "succeeded");
     assert_eq!(
         fs::read_to_string(f.root.join("target/maintenance"))?,
@@ -256,10 +256,7 @@ fn maintenance_timeout(
         "--timeout-ms",
         task_timeout,
     ])?;
-    let output = f.bounded_output(
-        f.process().args(["run", "--one"]),
-        "task after maintenance timeout",
-    )?;
+    let output = f.bounded_output(f.process().args(["run"]), "task after maintenance timeout")?;
     assert!(output.status.success(), "{output:?}");
     let finished = f.ok(&["show", "1"])?;
     assert_eq!(finished["status"], "succeeded", "{finished}");
@@ -309,7 +306,7 @@ fn raised_timeout_lets_maintenance_run_past_ten_seconds() -> Result {
     assert_eq!(saved["maintenance"]["command"], command);
     assert_eq!(saved["maintenance"]["timeout_ms"], 20_000);
     f.add("Task after long maintenance")?;
-    let output = f.bounded_output(f.process().args(["run", "--one"]), "long maintenance")?;
+    let output = f.bounded_output(f.process().args(["run"]), "long maintenance")?;
     assert!(output.status.success(), "{output:?}");
     assert!(f.root.join("target/maintenance-finished").is_file());
     let task = f.ok(&["show", "1"])?;
@@ -349,7 +346,7 @@ fn dirty_maintenance_pauses_before_work_and_resume_requires_cleanup() -> Result 
     f.add("Never deliver maintenance changes")?;
     let head = f.git(&["rev-parse", "HEAD"])?;
     for _ in 0..2 {
-        let report = f.ok(&["run", "--one"])?;
+        let report = f.ok(&["run"])?;
         let message = report.to_string();
         for detail in [
             "Build cache maintenance changed the worktree",
@@ -397,7 +394,7 @@ fn dirty_maintenance_pauses_before_work_and_resume_requires_cleanup() -> Result 
         "README.md",
     ])?;
     fs::remove_file(f.root.join("stray-cache/output"))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let finished = f.ok(&["show", "1"])?;
     assert_eq!(finished["status"], "succeeded", "{finished}");
     assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
@@ -421,6 +418,7 @@ fn lost_runner_reaps_maintenance_and_resume_checks_its_worktree() -> Result {
 
 fn interrupt_maintenance(kill: bool) -> Result {
     let f = Fixture::new()?;
+    let _observer = super::hold_fixture_observer(&f)?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
     fs::write(f.root.join("target/current"), "warm")?;
@@ -431,12 +429,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
     command.push_str(r#"sleep 60 & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#);
     f.ok(&["cache", "set", "--command", &command])?;
     f.add("Resume after interrupted maintenance")?;
-    let mut runner = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut runner = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     let ready = f.root.join("target/started");
     support::eventually("maintenance starts", || Ok(ready.is_file().then_some(())))?;
     let started = fs::read_to_string(ready)?;
@@ -477,7 +470,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
     assert!(!Path::new(scratch).exists());
     f.ok(&["cache", "set", "--timeout-ms", "30000"])?;
     if kill {
-        let report = f.ok(&["run", "--one"])?;
+        let report = f.ok(&["run"])?;
         assert!(report.to_string().contains("recovery-stray"), "{report}");
         assert!(!f.root.join("result.txt").exists());
         fs::remove_file(f.root.join("recovery-stray"))?;
@@ -487,7 +480,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
     assert_eq!(paused["attempts"][0]["id"], attempt);
     assert_eq!(paused["attempts"][0]["active_ms"], 0);
     f.bounded_output(
-        f.process().args(["run", "--one"]),
+        f.process().args(["run"]),
         "resume after maintenance interruption",
     )?;
     let finished = f.ok(&["show", "1"])?;

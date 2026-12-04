@@ -534,7 +534,7 @@ impl Service {
         )?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key) VALUES (?1,?2,?3,?4,'attempt.paused','warning',?5,?6)", params![self.project_id,task,attempt,now,report,ORPHANED_PAUSE])?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'supervisor.released','info',?5)", params![self.project_id,task,attempt,now,report])?;
-        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=coalesce(observer_enabled,mode='queue') WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')", params![self.project_id,report,now])?;
+        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3,observer_enabled=coalesce(observer_enabled,1) WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')", params![self.project_id,report,now])?;
         tx.commit()?;
         Ok(true)
     }

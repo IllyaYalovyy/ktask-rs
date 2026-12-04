@@ -742,7 +742,7 @@ fn normalise_launch_storage_bytes(lines: &mut [String]) {
 /// Preserve the visible width when a measurement is shortened in the Workflow panel.
 fn normalise_storage_projection(line: &str) -> String {
     let replaced = replace_token(line, &PROJECTED_STORAGE_BYTES);
-    if (line.starts_with("│Queue run · ") || line.starts_with("│Single run · "))
+    if line.starts_with("│Queue run · ")
         && let Some((visible, _)) = line.split_once('…')
         && let Some((expanded, suffix)) = replaced.split_once('…')
         && expanded.chars().count() > visible.chars().count()

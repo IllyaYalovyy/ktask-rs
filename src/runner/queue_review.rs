@@ -130,9 +130,9 @@ impl BetweenTasks {
         let can_continue = |service: &Service| {
             Ok::<_, Error>(
                 !stop.load(Ordering::Relaxed)
-                    && !service
-                        .execution_session()?
-                        .is_some_and(|session| session.state == "paused"),
+                    && !service.execution_session()?.is_some_and(|session| {
+                        session.state == "paused" || session.stopped_after_task.is_some()
+                    }),
             )
         };
         if !can_continue(service)? {

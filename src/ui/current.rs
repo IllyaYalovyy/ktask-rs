@@ -152,13 +152,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
             {
                 lines.push(Line::raw(format!("Stopped after task #{task} completed")));
             } else if session.state == "completed" {
-                let mode = if session.mode == "queue" {
-                    "Queue"
-                } else {
-                    "Single"
-                };
                 lines.push(Line::styled(
-                    format!("{mode} run · complete"),
+                    "Queue run · complete",
                     Style::new().fg(ACCENT),
                 ));
             }

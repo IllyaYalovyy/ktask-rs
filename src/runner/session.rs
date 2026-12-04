@@ -9,9 +9,7 @@ use super::{
 use crate::resource::Limit;
 use crate::{
     application::{
-        Service, Task,
-        lifecycle::State,
-        now_ms, require,
+        Service, Task, now_ms, require,
         session::{ExecutionSession, ObservedLaunch, ObservedQueueStart},
     },
     instance::Paths,
@@ -63,26 +61,15 @@ fn continue_session_inner(
     if session.completion_stop_applied() {
         return Ok(false);
     }
-    if session.mode == "one" {
-        if session.state == "resume_requested" {
-            return resume_declined(service, paths);
-        }
-        if !intervention {
-            return Ok(false);
-        }
-        service.single_intervention_resolved()?;
-        return resume_answered(service, paths);
-    }
-    if session.mode != "queue"
-        || if intervention {
-            !matches!(
-                session.state.as_str(),
-                "running" | "waiting" | "resume_requested"
-            )
-        } else {
-            session.state != "resume_requested"
-        }
-    {
+    let can_continue = if intervention {
+        matches!(
+            session.state.as_str(),
+            "running" | "waiting" | "resume_requested"
+        )
+    } else {
+        session.state == "resume_requested"
+    };
+    if !can_continue {
         return Ok(false);
     }
     let Some(task) = service.current_task()? else {
@@ -119,7 +106,7 @@ fn continue_session_inner(
     if !service.resume_execution_session()? {
         return Ok(false);
     }
-    if let Err(error) = background(service, paths, true, true) {
+    if let Err(error) = background(service, paths, true) {
         if !supervisor_alive(service)? {
             service
                 .continuation_launch_failed(&format!("Continuation could not start: {error}"))?;
@@ -129,50 +116,12 @@ fn continue_session_inner(
     Ok(true)
 }
 
-/// Run one continues only the attempt whose dependency intervention was recorded.
-fn resume_declined(service: &mut Service, paths: &Paths) -> Result<bool> {
-    if supervisor_alive(service)? {
-        return Ok(false);
-    }
-    match background(service, paths, false, true) {
-        Ok(()) => Ok(true),
-        Err(Error::Conflict(message)) if message == WORKSPACE_BUSY => Ok(false),
-        Err(error) => Err(error),
-    }
-}
-
-/// Run one: an answer is the owner's go-ahead for the same task, so its attempt continues
-/// at once. Run one still never moves on to another task.
-fn resume_answered(service: &mut Service, paths: &Paths) -> Result<bool> {
-    let Some(task) = service.current_task()? else {
-        return Ok(false);
-    };
-    if task.state() != State::NeedsInput
-        || service.open_question(task.id)?.is_some()
-        || supervisor_alive(service)?
-        || match task.attempts.last() {
-            Some(attempt) => !service.supervisor_released(attempt.id)?,
-            None => true,
-        }
-    {
-        return Ok(false);
-    }
-    background(service, paths, false, true)?;
-    Ok(true)
-}
-
 /// Launch the exact supervisor executable, never a PATH-selected ktask or a rebuild target.
-pub fn background(
-    service: &mut Service,
-    paths: &Paths,
-    queue: bool,
-    continue_session: bool,
-) -> Result<()> {
+pub fn background(service: &mut Service, paths: &Paths, continue_session: bool) -> Result<()> {
     background_run(
         service,
         paths,
         &Options {
-            queue,
             continue_session,
             ..Options::default()
         },
@@ -194,7 +143,7 @@ pub(crate) fn background_from_terminal(
     {
         return Ok(launch);
     }
-    match background(service, paths, true, false) {
+    match background(service, paths, false) {
         Ok(()) => Ok(TerminalLaunch::Admitted),
         Err(error) => {
             if matches!(&error, Error::Conflict(message) if message == WORKSPACE_BUSY)
@@ -241,7 +190,6 @@ pub(super) fn background_observed(
         service,
         paths,
         &Options {
-            queue: true,
             continue_session: true,
             observed_launch: Some(claim.clone()),
             ..Options::default()
@@ -327,7 +275,6 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::from(log_pipe));
-    command.arg(if options.queue { "--queue" } else { "--one" });
     if options.continue_session {
         command.arg("--continue-session");
     }

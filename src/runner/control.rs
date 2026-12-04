@@ -464,11 +464,11 @@ mod tests {
             executable: root.join("ktask"),
         };
         let mut service = Service::open(Database::open_in(&paths.state)?, root, None)?;
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         let old = service.request_current_pause()?.generation.unwrap();
 
         let _registration = registration::claim(&paths, service.project_id)?.unwrap();
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         let new = service.request_current_pause()?.generation.unwrap();
         assert!(new > old);
         let pending = service.execution_session()?.unwrap();

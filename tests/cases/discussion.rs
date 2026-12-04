@@ -221,7 +221,7 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
         restarted[2]["messages"][0]["body"],
         "Use the workspace fallback"
     );
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
     for needle in [
         "Task conversation briefing · revision 1",
@@ -925,7 +925,7 @@ touch "$HOME/committing"
 while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
 "#,
             )?;
-            f.ok(&["run", "--one", "--background"])?;
+            f.ok(&["run", "--background"])?;
             marker(&f, "initial-started")?;
             assert_eq!(live_constraint(&f)?["posted"]["attempt"], 1);
             marker(&f, "planning-constraint")?;
@@ -1034,7 +1034,7 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
     ])?;
     fs::write(file(&f, "hold-review"), "")?;
     fs::write(file(&f, "allow-live-plan"), "")?;
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     marker(&f, "review-started")?;
     let earlier = f.ok(&[
         "--actor",
@@ -1074,7 +1074,7 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
     );
 
     fs::remove_file(file(&f, "no-relay-receipt"))?;
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     let delivered = status(&f, 3, "delivery", "delivered")?;
     assert_eq!(delivered[0]["messages"][3]["author"], "Mira");
     assert_eq!(
@@ -1096,7 +1096,7 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
     // The same replacement session keeps both acknowledged inputs over another pause.
     f.ok(&["pause"])?;
     fs::write(file(&f, "allow-relay"), "")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(discussion(&f)?, delivered);
     let resumed_prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
     assert!(!resumed_prompt.contains("EARLIER-MARKER"));
@@ -1140,7 +1140,7 @@ fn failed_constraint_retries_if_paused_before_executor_acknowledgement() -> Resu
     for hold in ["hold-initial", "hold-fallback", "no-fallback-receipt"] {
         fs::write(file(&f, hold), "")?;
     }
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     marker(&f, "initial-started")?;
     let posted = live_constraint(&f)?;
     assert_eq!(posted["posted"]["attempt"], 1);
@@ -1153,7 +1153,7 @@ fn failed_constraint_retries_if_paused_before_executor_acknowledgement() -> Resu
     assert_eq!(discussion(&f)?, failed);
     fs::remove_file(file(&f, "no-fallback-receipt"))?;
     fs::remove_file(file(&f, "hold-fallback"))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
     assert!(prompt.contains("Discussion input for the executor · revision 1 · attempt #1"));
     assert!(prompt.contains(
@@ -1204,12 +1204,12 @@ fn briefing_planner_wait_ends_on_pause_and_is_recorded_again_on_resume() -> Resu
             Ok((wait_events()?.len() == count).then_some(()))
         })
     };
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     wait_count(1)?;
     assert!(!file(&f, "initial-started").exists());
     f.ok(&["pause"])?;
     wait_count(2)?;
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     wait_count(3)?;
     fs::write(file(&f, "allow-live-plan"), "")?;
     marker(&f, "initial-started")?;
@@ -1285,7 +1285,7 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
         2
     );
 
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let prompt = fs::read_to_string(file(&f, "discussion-prompt-execution"))?;
     assert!(prompt.contains("Task conversation briefing · revision 2"));
     assert!(prompt.contains("Revision-two constraint"));

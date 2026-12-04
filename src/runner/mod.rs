@@ -63,31 +63,18 @@ use context::Context;
 use std::{os::unix::fs::PermissionsExt, path::PathBuf};
 use workspace::Workspace;
 
+#[derive(Default)]
 pub struct Options {
-    pub queue: bool,
     pub notify: bool,
     pub continue_session: bool,
     pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
 }
 
-impl Default for Options {
-    fn default() -> Self {
-        Self {
-            queue: true,
-            notify: false,
-            continue_session: false,
-            observed_launch: None,
-            storage_resume: None,
-        }
-    }
-}
-
 #[derive(serde::Serialize, serde::Deserialize)]
 pub struct StorageResume {
     pub pause: LaunchStoragePause,
     pub value: Option<u64>,
-    pub queue_override: Option<bool>,
 }
 
 enum Outcome {

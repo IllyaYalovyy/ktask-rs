@@ -194,10 +194,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Confirm direction                         │
-│• Queue review left drafts unchanged: command   ││Proof: Direction confirmed                      │
-│  conflict: queue review provider failed:…      ││                                                │
-│• Preparing 1 draft with the planning model.    ││                                                │
-│• Task created                                  ││                                                │
+│• Task created                                  ││Proof: Direction confirmed                      │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -225,10 +225,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Confirm direction                         │
 │• revision 1 approved by human: owner           ││Proof: Direction confirmed                      │
-│• Queue review left drafts unchanged: command   ││                                                │
-│  conflict: queue review provider failed:…      ││                                                │
-│• Preparing 1 draft with the planning model.    ││                                                │
 │• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

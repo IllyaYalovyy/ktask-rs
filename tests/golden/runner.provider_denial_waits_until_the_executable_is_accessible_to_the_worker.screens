@@ -26,9 +26,9 @@
 │               │OK · Supervisor ownership                                                   │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
-│               │[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │               │
+│               │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │               │
 ╰───────────────│                                                                            │───────────────╯
-[r Recheck] [X D│                                                                            │Add] [F8 More]
+[r Recheck] [p P│                                                                            │iness] [F8 More]
 Dependency not v╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
@@ -61,6 +61,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 Dependency wait cleared · r continues the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

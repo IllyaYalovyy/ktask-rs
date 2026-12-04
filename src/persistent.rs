@@ -1416,7 +1416,6 @@ impl Backend for StoredWorkspace {
                     storage_resume: Some(crate::runner::StorageResume {
                         pause: (**pause).clone(),
                         value: None,
-                        queue_override: Some(true),
                     }),
                     ..Default::default()
                 },

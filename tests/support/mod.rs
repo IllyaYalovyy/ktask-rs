@@ -155,7 +155,7 @@ fn leaving(screen: &str) -> bool {
 }
 
 pub fn finished(screen: &str) -> bool {
-    screen.contains("Queue run · complete") || screen.contains("Single run · complete")
+    screen.contains("Queue run · complete")
 }
 
 pub fn location(screen: &str, needle: &str) -> Result<(usize, usize)> {

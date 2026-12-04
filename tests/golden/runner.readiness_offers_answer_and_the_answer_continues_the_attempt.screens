@@ -27,11 +27,11 @@
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [s Stop] [r Answer] [u Refresh] [Close]               │                    │
+│                    │[c Checks] [m Models] [p Pause] [s Stop] [r Answer] [u Refresh] [Close]     │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
+[r Answer] [Enter Details] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

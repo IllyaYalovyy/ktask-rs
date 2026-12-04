@@ -29,8 +29,6 @@ pub(super) struct Launch<'a> {
     pub(super) paths: &'a Paths,
     pub(super) workspace: &'a Workspace,
     pub(super) stop: &'a Arc<AtomicBool>,
-    /// Run the queue: a passed attempt goes on to the next task.
-    pub(super) queue: bool,
 }
 
 /// What the queue does once an attempt has settled.
@@ -277,11 +275,6 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         Ok(Outcome::Failed("transport", _) | Outcome::DiagnosisUnavailable(_, "transport", _))
     ) && service.rate_waits(&run)? > 0;
     let outcome = settle_result(result, had_rate_wait);
-    if !launch.queue
-        && let Outcome::Passed(report) = &outcome
-    {
-        return Ok(Then::Return(report.clone()));
-    }
     let outcome = if matches!(outcome, Outcome::Passed(_)) && context.interrupted(service, &run)? {
         Outcome::Paused
     } else {

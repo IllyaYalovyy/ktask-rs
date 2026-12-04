@@ -29,7 +29,7 @@ fn repeat_checks_execute_each_suite_even_after_an_unchanged_repair() -> Result {
         "--check-runs",
         "3",
     ])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     // One baseline pair and two fresh series, even though the repair leaves the tree alone.
     assert_eq!(
@@ -97,7 +97,7 @@ echo build transcript
         ])?;
         f.add("Resume repeat checks")?;
         f.ok(&["edit", "1", "--check-runs", "2"])?;
-        let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+        let mut runner = Running(f.process().args(["run"]).spawn()?);
         support::eventually("the second suite run began", || {
             Ok(f.scratch
                 .path()
@@ -161,7 +161,7 @@ echo 'passed'
     ])?;
     f.add("Require consecutive passes")?;
     f.ok(&["edit", "1", "--check-runs", "3"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     let db = f.db()?;
     let checks: Vec<(i64, i64, String)> = db

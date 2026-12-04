@@ -15,7 +15,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
-│                    │Storage capacity reserve reached. 0000000 of 1048576 bytes and 9 of 100000  │                    │
+│                    │Storage capacity reserve reached. 0000000 of 1048576 bytes and 10 of 100000 │                    │
 │                    │files/directories projected at the pause.                                   │                    │
 │                    │                                                                            │                    │
 │                    │Raise storage_max_bytes from 1048576 bytes to 00000000 bytes                │                    │
@@ -38,7 +38,7 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[+ Raise and resume] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RECOVERED STORAGE PROPOSAL · 105x32 · keyboard+mouse
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Create result.txt containing verified       │
 │            ╭ Raise and resume ──────────────────────────────────────────────────────────╮             │
-│            │Storage capacity reserve reached. 0000000 of 1048576 bytes and 9 of 100000  │             │
+│            │Storage capacity reserve reached. 0000000 of 1048576 bytes and 10 of 100000 │             │
 │            │files/directories projected at the pause.                                   │             │
 │            │                                                                            │             │
 │            │Raise storage_max_bytes from 1048576 bytes to 00000000 bytes                │             │
@@ -71,6 +71,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-[+ Raise and resume] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+[+ Raise and resume] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

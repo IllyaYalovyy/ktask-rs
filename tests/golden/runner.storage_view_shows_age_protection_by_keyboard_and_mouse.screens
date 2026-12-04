@@ -10,7 +10,7 @@
 │  Check before task: Off ╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
 │  Delivery: Local        │Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │  Storage: task output · │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│  Project checks: 1 enabl│Allocated: 2072576 bytes in 21 files/directories · eligible files: 0 ·      │                         │
+│  Project checks: 1 enabl│Allocated: 2072576 bytes in 22 files/directories · eligible files: 0 ·      │                         │
 │  Project profile: None  │reusable SQLite: 0 · protected: 2072576 bytes · WORK PAUSED AT CAPACITY     │                         │
 │  Default review lenses: │RESERVE                                                                     │                         │
 │  Planning model: claude/│SQLite: 991232 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
@@ -50,7 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E╭ Storage retention ─────────────────────────────────────────────────────────╮          │
 │  Planner │Retained: 2097744 logical bytes · eligible: 0 bytes in 0 attempt(s)         │          │
 │  Agent ne│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│  Check be│Allocated: 2072576 bytes in 21 files/directories · eligible files: 0 ·      │          │
+│  Check be│Allocated: 2072576 bytes in 22 files/directories · eligible files: 0 ·      │          │
 │  Delivery│reusable SQLite: 0 · protected: 2072576 bytes · WORK PAUSED AT CAPACITY     │          │
 │  Storage:│RESERVE                                                                     │          │
 │  Project │SQLite: 991232 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │

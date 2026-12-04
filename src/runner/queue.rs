@@ -67,12 +67,12 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             return Ok(STOPPED.into());
         }
     }
-    let queue = open_session(service, options)?;
+    open_session(service, options)?;
     let generation = service
         .execution_session()?
         .map(|session| session.generation);
     registration.admitted();
-    if options.observed_launch.is_none() && (queue || service.instance_needs_observer()?) {
+    if options.observed_launch.is_none() {
         super::observer::ensure(paths);
     }
     let result = run_inner(
@@ -83,7 +83,6 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             paths,
             workspace: &workspace,
             stop: &stop,
-            queue,
         },
     );
     if stop.load(Ordering::Relaxed) {
@@ -192,21 +191,17 @@ fn settle_session(service: &mut Service, result: &Result<String>) -> Result<bool
     if session.state == "paused" || session.completion_stop_applied() {
         return Ok(false);
     }
-    let (state, reason) = session_end(service, &session, result)?;
+    let (state, reason) = session_end(service, result)?;
     service.settle_execution_session(state, &reason)
 }
 
 /// The session state a run leaves, and why.
-fn session_end(
-    service: &mut Service,
-    session: &ExecutionSession,
-    result: &Result<String>,
-) -> Result<(&'static str, String)> {
+fn session_end(service: &mut Service, result: &Result<String>) -> Result<(&'static str, String)> {
     let current = service.current_task()?;
     let message = match result {
         Err(error) => {
             let failed = current.is_some_and(|t| t.status == "failed");
-            return Ok(if session.mode == "queue" && failed {
+            return Ok(if failed {
                 ("waiting", error.to_string())
             } else {
                 ("stopped", error.to_string())
@@ -219,9 +214,6 @@ fn session_end(
         Some(_) if service.launch_storage_pause()?.is_some() => ("waiting", message),
         Some(task) if task.state() == State::NeedsDependency => ("waiting", message),
         Some(task) if task.status == "paused" => ("paused", message),
-        Some(task) if session.mode == "one" && task.status != "waiting" => {
-            ("stopped", "Run one completed the current task".into())
-        }
         Some(task)
             if task.status == "waiting"
                 || task.status == "failed"
@@ -341,11 +333,7 @@ fn run_inner(
         expected = None;
         observed_target = None;
         let announce = options.notify && !notified;
-        if launch.queue {
-            service.supervisor_continuing_queue_with_launch(announce.then_some(task.id))?;
-        } else if announce {
-            service.record_launch_result(task.id, "")?;
-        }
+        service.supervisor_continuing_queue_with_launch(announce.then_some(task.id))?;
         if announce {
             // The durable receipt always precedes confirmation to the launcher.
             // The launcher may have closed its end of this pipe already: a detached
@@ -404,32 +392,24 @@ pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -
 }
 
 /// A continuation joins the running queue session; any other run starts its own.
-fn open_session(service: &mut Service, options: &Options) -> Result<bool> {
+fn open_session(service: &mut Service, options: &Options) -> Result<()> {
     if let Some(request) = &options.storage_resume {
-        service.resume_with_storage_budget(&request.pause, request.value, request.queue_override)
-    } else if options.observed_launch.is_some() {
+        return service.resume_with_storage_budget(&request.pause, request.value);
+    }
+    if options.observed_launch.is_some() {
         // The observer reservation was adopted under the leases before preflight.
-        service.clear_launch_storage_pause()?;
-        Ok(true)
-    } else if options.continue_session && !options.queue {
-        require(
-            service.resume_single_intervention()?,
-            "The answered task no longer has an active single-task handoff",
-        )?;
-        Ok(false)
-    } else if options.continue_session {
+        return service.clear_launch_storage_pause();
+    }
+    if options.continue_session {
         require(
             service
                 .execution_session()?
-                .is_some_and(|s| s.mode == "queue" && s.state == "running"),
+                .is_some_and(|s| s.state == "running" && !s.completion_stop_applied()),
             "Queue session is no longer active; use Run to start again",
         )?;
-        service.clear_launch_storage_pause()?;
-        Ok(options.queue)
-    } else {
-        service.start_execution_session(options.queue)?;
-        Ok(options.queue)
+        return service.clear_launch_storage_pause();
     }
+    service.start_execution_session()
 }
 
 const PAUSED: &str = "Paused; no later task started";

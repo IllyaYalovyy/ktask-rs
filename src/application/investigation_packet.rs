@@ -193,7 +193,7 @@ impl Service {
         let mut index = String::new();
         let session = self
             .execution_session()?
-            .map(|s| json!({"mode":s.mode,"state":s.state,"reason":s.reason}));
+            .map(|s| json!({"state":s.state,"reason":s.reason}));
         pretty(
             &folder.join("overview.json"),
             &json!({

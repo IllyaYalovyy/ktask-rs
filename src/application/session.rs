@@ -7,7 +7,6 @@ use super::{
 use sha2::{Digest, Sha256};
 
 const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
-const LEGACY_INTERVENTION: &str = "Intervention resolved; Run one awaits explicit Run or Resume";
 
 pub(super) fn request_dependency_continuation(
     tx: &Transaction<'_>,
@@ -50,7 +49,6 @@ pub struct ObservedLaunch {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ExecutionSession {
     pub generation: i64,
-    pub mode: String,
     pub state: String,
     pub reason: String,
     pub(crate) stopped_after_task: Option<i64>,
@@ -84,8 +82,9 @@ pub(crate) struct ObserverAssessment<'a> {
     pub(crate) retry_at_ms: Option<i64>,
 }
 
-pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool) -> Result<()> {
-    let mode = if queue { "queue" } else { "one" };
+pub(super) fn start_session(db: &rusqlite::Connection, project: i64) -> Result<()> {
+    // An approved plan can survive a failed launch. Explicit Pause and Stop
+    // revoke the plan in the same transaction that withdraws run intent.
     db.execute(
         "WITH retained_plan AS MATERIALIZED (
              SELECT s.observer_diagnosis_key,s.observer_plan,s.observer_repair_key,
@@ -95,30 +94,29 @@ pub(super) fn start_session(db: &rusqlite::Connection, project: i64, queue: bool
                  AND t.revision=s.observer_plan_revision AND t.attempt_revision=t.revision
              JOIN attempts a ON a.id=t.latest_attempt_id
              WHERE s.project_id=?1 AND s.observer_plan IS NOT NULL AND s.observer_diagnosis_key IS NOT NULL
-               AND s.state<>'completed' AND (s.mode='one' OR
-                   coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+               AND s.state<>'completed'
                AND t.revision_lifecycle='ready' AND t.status IN ('failed','paused','waiting')
                AND (a.observer_handoff IS NULL OR a.observer_handoff IN ('reconsider','reconsider_before_workflow')
-                   OR (a.state='paused' AND a.report=?4))
+                   OR (a.state='paused' AND a.report=?3))
                AND NOT EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open')
                AND NOT EXISTS(SELECT 1 FROM recovery_repairs r WHERE r.task_id=t.id
                    AND r.revision=t.revision AND r.repair_key=s.observer_repair_key)
          )
-         INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms,observer_enabled,
+         INSERT INTO execution_sessions(project_id,state,reason,updated_at_ms,observer_enabled,
              observer_diagnosis_key,observer_plan,observer_repair_key,observer_repair_before_workflow,
              observer_plan_task,observer_plan_revision)
-         SELECT ?1,?2,'running','Run requested',?3,?2='queue',
+         SELECT ?1,'running','Run requested',?2,1,
              p.observer_diagnosis_key,p.observer_plan,p.observer_repair_key,p.observer_repair_before_workflow,
              p.observer_plan_task,p.observer_plan_revision
          FROM (SELECT 1) LEFT JOIN retained_plan p ON true WHERE true
-         ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,mode=excluded.mode,
+         ON CONFLICT(project_id) DO UPDATE SET generation=generation+1,
          state='running',reason='Run requested',updated_at_ms=excluded.updated_at_ms,
          stopped_after_task=NULL,completion_continuation_task=NULL,
          observer_enabled=excluded.observer_enabled,observer_key=NULL,observer_retry_at_ms=NULL,observer_claimed_at_ms=NULL,
          observer_diagnosis_key=excluded.observer_diagnosis_key,observer_plan=excluded.observer_plan,
          observer_repair_key=excluded.observer_repair_key,observer_repair_before_workflow=excluded.observer_repair_before_workflow,
          observer_plan_task=excluded.observer_plan_task,observer_plan_revision=excluded.observer_plan_revision",
-        params![project, mode, now_ms(), ORPHANED],
+        params![project, now_ms(), ORPHANED],
     )?;
     Ok(())
 }
@@ -157,14 +155,13 @@ pub(super) fn stop_after_completion(
         tx.execute(
             "UPDATE execution_sessions
              SET completion_continuation_task=CASE WHEN stopped_after_task IS NULL
-                 AND (state IN ('running','waiting','resume_requested') OR observer_enabled=1
-                      OR (mode='one' AND state='stopped' AND reason=?4))
+                 AND (state IN ('running','waiting','resume_requested') OR observer_enabled=1)
                  THEN (SELECT id FROM current_tasks WHERE project_id=?1 AND id<>?2
                        AND status IN ('running','waiting','failed','paused'))
                  ELSE completion_continuation_task END,
                  stopped_after_task=?2, updated_at_ms=?3
              WHERE project_id=?1",
-            params![project, task, now, LEGACY_INTERVENTION],
+            params![project, task, now],
         )?;
     }
     settle_completion_stop(tx, project, Some(task), consumed == 1, now)
@@ -217,8 +214,8 @@ pub(super) fn read_session(
     project: i64,
 ) -> Result<Option<ExecutionSession>> {
     Ok(db.query_row(
-        "SELECT generation,mode,state,reason,
-            mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested')),
+        "SELECT generation,state,reason,
+            coalesce(observer_enabled,state IN ('running','waiting','resume_requested')),
             state='running' AND reason='Intervention resolved; continuing queue' AND updated_at_ms>?2,
             (SELECT coalesce(max(id),0) FROM events WHERE project_id=s.project_id), stopped_after_task,
             completion_continuation_task
@@ -227,14 +224,13 @@ pub(super) fn read_session(
         |row| {
             Ok(ExecutionSession {
                 generation: row.get(0)?,
-                mode: row.get(1)?,
-                state: row.get(2)?,
-                reason: row.get(3)?,
-                observer_enabled: row.get(4)?,
-                intervention_launch_reserved: row.get(5)?,
-                event_cursor: row.get(6)?,
-                stopped_after_task: row.get(7)?,
-                completion_continuation_task: row.get(8)?,
+                state: row.get(1)?,
+                reason: row.get(2)?,
+                observer_enabled: row.get(3)?,
+                intervention_launch_reserved: row.get(4)?,
+                event_cursor: row.get(5)?,
+                stopped_after_task: row.get(6)?,
+                completion_continuation_task: row.get(7)?,
             })
         },
     ).optional()?)
@@ -285,7 +281,7 @@ impl Service {
                       (observer_claimed_at_ms>?4 OR (state='running' AND reason='Instance observer is continuing the queue')), EXISTS (
                 SELECT 1 FROM events WHERE project_id=s.project_id AND id>?3 AND kind='launch' AND level='info'
              ) FROM execution_sessions s
-             WHERE project_id=?1 AND generation=?2 AND mode='queue' AND observer_key IS NOT NULL
+             WHERE project_id=?1 AND generation=?2 AND observer_key IS NOT NULL
                AND state<>'paused' AND (state='completed' OR
                    coalesce(observer_enabled,state IN ('running','waiting','resume_requested')))",
             params![self.project_id, previous.generation, previous.event_cursor, now_ms() - LAUNCH_CLAIM_GRACE_MS],
@@ -304,7 +300,7 @@ impl Service {
                SELECT p.id,p.name,
                  EXISTS (SELECT 1 FROM discussion_requests r WHERE r.project_id=p.id AND r.state='queued') AS planning,
                  (s.project_id IS NOT NULL AND (
-                    (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+                    coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested'))
                     OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                     OR EXISTS (SELECT 1 FROM pending_controls c WHERE c.project_id=p.id AND c.state='requested')
                     OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')
@@ -334,7 +330,7 @@ impl Service {
         let now = now_ms();
         let claimed = self.db.connection().execute(
             "UPDATE execution_sessions SET observer_key=?5,observer_retry_at_ms=?6,observer_claimed_at_ms=?7
-             WHERE project_id=?1 AND generation=?2 AND mode='queue'
+             WHERE project_id=?1 AND generation=?2
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND (stopped_after_task IS NULL OR completion_continuation_task=?3)
                AND (observer_key IS NOT ?5 OR observer_retry_at_ms<=?7 OR observer_claimed_at_ms<=?8
@@ -363,7 +359,7 @@ impl Service {
         self.db.connection().execute(
             "UPDATE execution_sessions SET observer_retry_at_ms=?5
              WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms=?3 AND observer_key=?4
-               AND mode='queue' AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
+               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
             params![
                 self.project_id,
                 claim.generation,
@@ -380,7 +376,7 @@ impl Service {
     pub(crate) fn start_observed_launch(&mut self, claim: &ObservedLaunch) -> Result<()> {
         require(self.db.connection().execute(
             "UPDATE execution_sessions SET state='running',reason='Instance observer is continuing the queue',updated_at_ms=?3
-             WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms=?4 AND observer_key=?5 AND mode='queue'
+             WHERE project_id=?1 AND generation=?2 AND observer_claimed_at_ms=?4 AND observer_key=?5
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND (stopped_after_task IS NULL OR completion_continuation_task=?6)
                AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?6 AND row_version=?7)",
@@ -397,7 +393,7 @@ impl Service {
         self.db.connection().execute(
             "UPDATE execution_sessions SET state='waiting',reason=?3,updated_at_ms=?4,observer_claimed_at_ms=NULL,
              observer_retry_at_ms=coalesce(?9,observer_retry_at_ms)
-             WHERE project_id=?1 AND generation=?2 AND mode='queue'
+             WHERE project_id=?1 AND generation=?2
                AND observer_claimed_at_ms=?5 AND observer_key=?6
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND (stopped_after_task IS NULL OR completion_continuation_task=?7)
@@ -417,7 +413,7 @@ impl Service {
     ) -> Result<bool> {
         Ok(self.db.connection().query_row(
             "SELECT EXISTS (
-               SELECT 1 FROM execution_sessions WHERE project_id=?1 AND generation=?2 AND mode='queue'
+               SELECT 1 FROM execution_sessions WHERE project_id=?1 AND generation=?2
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND (stopped_after_task IS NULL OR completion_continuation_task=?3)
                AND observer_diagnosis_key IS NOT ?4
@@ -449,7 +445,7 @@ impl Service {
              SET observer_plan=?4,observer_plan_task=?3,observer_plan_revision=?6,
                  observer_diagnosis_key=?7,observer_retry_at_ms=?8,observer_repair_key=?10,
                  observer_repair_before_workflow=?11
-             WHERE project_id=?1 AND generation=?2 AND mode='queue'
+             WHERE project_id=?1 AND generation=?2
              AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
              AND (stopped_after_task IS NULL OR completion_continuation_task=?3)
              AND (observer_diagnosis_key IS NOT ?7 OR observer_retry_at_ms<=?9)
@@ -484,8 +480,7 @@ impl Service {
                 "SELECT observer_diagnosis_key FROM execution_sessions
              WHERE project_id=?1 AND observer_plan IS NOT NULL
                 AND observer_plan_task=?2 AND observer_plan_revision=?3
-                AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
-                     OR (mode='one' AND state='running'))",
+                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
                 params![self.project_id, task, revision],
                 |r| r.get(0),
             )
@@ -573,8 +568,7 @@ impl Service {
              FROM execution_sessions
              WHERE project_id=?1 AND observer_plan IS NOT NULL AND observer_plan_task=?2
                AND observer_plan_revision=?3
-               AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
-                    OR (mode='one' AND state='running'))",
+               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
                 params![self.project_id, run.task, run.revision, run.attempt],
                 |r| {
                     Ok(ObserverPlan {
@@ -606,7 +600,7 @@ impl Service {
         Ok(self.db.connection().query_row(
             "SELECT EXISTS (
                 SELECT 1 FROM execution_sessions s
-                WHERE (s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')))
+                WHERE coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested'))
                    OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 UNION ALL
                 SELECT 1 FROM pending_controls WHERE state='requested'
@@ -622,8 +616,8 @@ impl Service {
 
     /// Explicit Run begins a new execution session. The caller must already own the
     /// workspace lease, so another window cannot replace a live supervisor's policy.
-    pub fn start_execution_session(&mut self, queue: bool) -> Result<()> {
-        start_session(self.db.connection(), self.project_id, queue)
+    pub fn start_execution_session(&mut self) -> Result<()> {
+        start_session(self.db.connection(), self.project_id)
     }
 
     /// Claim an intervention marker exactly once. A paused session must receive
@@ -633,7 +627,7 @@ impl Service {
         Ok(self.db.connection().execute(
             "UPDATE execution_sessions SET state='running',reason='Intervention resolved; continuing queue',
                 updated_at_ms=?2,observer_claimed_at_ms=NULL
-             WHERE project_id=?1 AND mode='queue' AND state='resume_requested'
+             WHERE project_id=?1 AND state='resume_requested'
                 AND (stopped_after_task IS NULL OR EXISTS (
                     SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=completion_continuation_task))
                 AND (observer_claimed_at_ms IS NULL OR observer_claimed_at_ms<=?3)",
@@ -647,7 +641,7 @@ impl Service {
     pub fn request_execution_continuation(&mut self) -> Result<()> {
         self.db.connection().execute(
             "UPDATE execution_sessions SET state='resume_requested',reason='Intervention resolved; waiting for supervisor handoff',updated_at_ms=?2
-             WHERE project_id=?1 AND mode='queue' AND state IN ('running','waiting')
+             WHERE project_id=?1 AND state IN ('running','waiting')
                AND reason!='Intervention resolved; continuing queue'
                AND EXISTS (SELECT 1 FROM current_tasks current
                    WHERE current.project_id=?1 AND current.kind IN ('ai','docs')
@@ -681,7 +675,7 @@ impl Service {
         tx.execute(
             "UPDATE execution_sessions SET state='running',reason='Queue supervisor active',updated_at_ms=?2,
                  observer_claimed_at_ms=NULL
-             WHERE project_id=?1 AND mode='queue'
+             WHERE project_id=?1
                AND (state='resume_requested' OR (state='running' AND
                   (reason='Intervention resolved; continuing queue' OR observer_claimed_at_ms IS NOT NULL)))",
             params![self.project_id, now_ms()],
@@ -698,7 +692,7 @@ impl Service {
         require(!reason.trim().is_empty(), "Continuation error is required")?;
         self.db.connection().execute(
             "UPDATE execution_sessions SET reason=?2,updated_at_ms=?3
-             WHERE project_id=?1 AND mode='queue'
+             WHERE project_id=?1
                AND (state IN ('waiting','resume_requested')
                     OR (state='running' AND reason='Intervention resolved; continuing queue'))",
             params![self.project_id, reason, now_ms()],
@@ -711,7 +705,7 @@ impl Service {
     pub fn complete_execution_session_if_empty(&mut self) -> Result<()> {
         self.db.connection().execute(
             "UPDATE execution_sessions SET state='completed',reason='Queue complete',updated_at_ms=?2,observer_enabled=0
-             WHERE project_id=?1 AND mode='queue'
+             WHERE project_id=?1
                AND stopped_after_task IS NULL
                AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
                AND NOT EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1)",
@@ -720,61 +714,12 @@ impl Service {
         Ok(())
     }
 
-    /// Answering a Run one question never authorizes another automatic run.
-    pub fn single_intervention_resolved(&mut self) -> Result<()> {
-        self.db.connection().execute(
-            "UPDATE execution_sessions
-             SET state=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1)
-                            THEN 'stopped' ELSE 'completed' END,
-                 reason=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1)
-                             THEN ?3
-                             ELSE 'Queue complete' END,
-                 updated_at_ms=?2
-             WHERE project_id=?1 AND mode='one'
-               AND (stopped_after_task IS NULL OR EXISTS (
-                   SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
-                   WHERE t.project_id=?1 AND t.id=completion_continuation_task
-                     AND t.wait_reason='question' AND q.state='answered'
-                     AND NOT EXISTS (SELECT 1 FROM questions open
-                                     WHERE open.attempt_id=t.latest_attempt_id AND open.state='open')))
-               AND (state IN ('waiting','stopped')
-                    OR (state='running' AND EXISTS (
-                        SELECT 1 FROM current_tasks current
-                        JOIN questions question ON question.attempt_id=current.latest_attempt_id
-                        WHERE current.project_id=?1 AND current.status='waiting'
-                          AND question.state='answered'))) ",
-            params![self.project_id, now_ms(), LEGACY_INTERVENTION],
-        )?;
-        Ok(())
-    }
-
-    /// Adopt a Run one intervention without opening a new session or clearing a stop.
-    pub(crate) fn resume_single_intervention(&mut self) -> Result<bool> {
-        Ok(self.db.connection().execute(
-            "UPDATE execution_sessions SET state='running',reason='Intervention resolved; continuing task',
-                updated_at_ms=?2
-             WHERE project_id=?1 AND mode='one'
-               AND (stopped_after_task IS NULL OR EXISTS (
-                   SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=completion_continuation_task))
-               AND (state='resume_requested' AND EXISTS (
-                   SELECT 1 FROM current_tasks t JOIN attempts a ON a.id=t.latest_attempt_id
-                   WHERE t.project_id=?1 AND t.status='paused' AND a.report=?4
-               ) OR state='stopped' AND reason=?3 AND EXISTS (
-                   SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
-                   WHERE t.project_id=?1 AND t.status='waiting' AND q.state='answered'
-                       AND NOT EXISTS (
-                           SELECT 1 FROM questions open WHERE open.attempt_id=t.latest_attempt_id AND open.state='open'
-                       )))",
-            params![self.project_id, now_ms(), LEGACY_INTERVENTION, super::dependency::DECLINED_RESUME],
-        )? == 1)
-    }
-
     /// A failed launch may only return its own reservation to waiting. A
     /// concurrent explicit Run can replace it while the child starts.
     pub fn continuation_launch_failed(&mut self, reason: &str) -> Result<()> {
         self.db.connection().execute(
             "UPDATE execution_sessions SET state='waiting',reason=?2,updated_at_ms=?3
-             WHERE project_id=?1 AND mode='queue' AND state='running'
+             WHERE project_id=?1 AND state='running'
                AND reason='Intervention resolved; continuing queue'",
             params![self.project_id, reason, now_ms()],
         )?;
@@ -830,24 +775,18 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let before: Option<(String, String)> = tx
+        let before: Option<String> = tx
             .query_row(
-                "SELECT state,reason FROM execution_sessions WHERE project_id=?1",
+                "SELECT state FROM execution_sessions WHERE project_id=?1",
                 [self.project_id],
-                |r| Ok((r.get(0)?, r.get(1)?)),
+                |r| r.get(0),
             )
             .optional()?;
-        let requested = before
-            .as_ref()
-            .is_some_and(|(state, _)| state == "resume_requested");
-        let intervention_stopped = before
-            .as_ref()
-            .is_some_and(|(state, reason)| state == "stopped" && reason == LEGACY_INTERVENTION);
+        let requested = before.as_deref() == Some("resume_requested");
         if !matches!(
-            before.as_ref().map(|(state, _)| state.as_str()),
+            before.as_deref(),
             Some("paused" | "resume_requested" | "completed")
-        ) && !intervention_stopped
-        {
+        ) {
             tx.execute("UPDATE execution_sessions SET state=?2,reason=?3,updated_at_ms=?4,observer_claimed_at_ms=NULL,
                 observer_enabled=CASE WHEN ?2='completed' THEN 0 ELSE observer_enabled END
                 WHERE project_id=?1 AND (stopped_after_task IS NULL OR completion_continuation_task IS NOT NULL)", params![self.project_id,state,reason,now_ms()])?;
@@ -872,8 +811,7 @@ impl Decision for ObserverPlan {
              WHERE project_id=(SELECT project_id FROM attempts WHERE id=?1)
                AND generation=?2 AND observer_plan_task=?3 AND observer_plan_revision=?4
                AND observer_plan=?5 AND observer_repair_key IS ?6
-               AND (coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))
-                    OR (mode='one' AND state='running'))",
+               AND coalesce(observer_enabled,state IN ('running','waiting','resume_requested'))",
                 params![
                     run.attempt,
                     self.generation,
@@ -965,7 +903,7 @@ mod tests {
         };
         let first = current(&mut runner)?;
         runner.set_stop_after(first, true)?;
-        runner.start_execution_session(true)?;
+        runner.start_execution_session()?;
         let observer = open()?;
         let generation = observer.execution_session()?.unwrap().generation;
         let old_claim = observer
@@ -1017,7 +955,7 @@ mod tests {
         assert!(error.to_string().contains("paused or stopped"), "{error}");
         assert!(observer.task(next.id)?.unwrap().attempts.is_empty());
 
-        observer.start_execution_session(true)?;
+        observer.start_execution_session()?;
         assert!(
             observer
                 .execution_session()?
@@ -1046,7 +984,7 @@ mod tests {
         let [first, next, marked] = ids[..] else {
             panic!("expected three tasks")
         };
-        runner.start_execution_session(true)?;
+        runner.start_execution_session()?;
         let run = runner.begin_run(target(&runner, first)?, "first", "base", true)?;
         let mut owner = open()?;
         owner.set_stop_after(target(&owner, marked)?, true)?;
@@ -1099,7 +1037,7 @@ mod tests {
                 .begin_run(target(&owner, next)?, "stale runner", "base", true)
                 .is_err()
         );
-        owner.start_execution_session(true)?;
+        owner.start_execution_session()?;
         owner.begin_run(target(&owner, next)?, "owner Run", "base", true)?;
         Ok(())
     }
@@ -1116,7 +1054,7 @@ mod tests {
         let ids = runner.create(&[queue_stop_task(), queue_stop_task()], None, true)?;
         let first = ids[0];
         runner.set_stop_after(target(&runner, first)?, true)?;
-        runner.start_execution_session(true)?;
+        runner.start_execution_session()?;
         let run = runner.begin_run(target(&runner, first)?, "first", "base", true)?;
         let mut owner = open()?;
         owner.request_current_pause()?;
@@ -1142,7 +1080,7 @@ mod tests {
         assert!(!paused.pause_pending());
         assert_eq!(paused.state, "paused");
         assert_eq!(paused.stopped_after_task, Some(first));
-        owner.start_execution_session(true)?;
+        owner.start_execution_session()?;
         owner.begin_run(next, "owner Run", "base", true)?;
         Ok(())
     }
@@ -1158,7 +1096,7 @@ mod tests {
         let mut runner = open()?;
         let ids = runner.create(&[queue_stop_task(), queue_stop_task()], None, true)?;
         let first = ids[0];
-        runner.start_execution_session(true)?;
+        runner.start_execution_session()?;
         let run = runner.begin_run(target(&runner, first)?, "first", "base", true)?;
         let mut owner = open()?;
         owner.request_current_pause()?;
@@ -1187,7 +1125,7 @@ mod tests {
         assert_eq!(owner.task(first)?.unwrap().attempts[0].state, "interrupted");
         let next = target(&owner, ids[1])?;
         assert!(owner.begin_run(next, "stale runner", "base", true).is_err());
-        owner.start_execution_session(true)?;
+        owner.start_execution_session()?;
         owner.begin_run(next, "owner Run", "base", true)?;
         Ok(())
     }
@@ -1225,7 +1163,7 @@ mod tests {
             id: task.id,
             version: task.version,
         };
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         let terminal_snapshot = service.execution_session()?.expect("queue intent");
         let generation = terminal_snapshot.generation;
         let key = "unchanged-ready-task";
@@ -1291,7 +1229,7 @@ mod tests {
                 .is_some()
         );
 
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         let generation = service
             .execution_session()?
             .expect("queue intent")
@@ -1311,7 +1249,7 @@ mod tests {
 
         // A late observer child and its error both belong to the task version
         // seen by its parent. Another decision can win before the child starts.
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         let generation = service.execution_session()?.unwrap().generation;
         let stale = service
             .claim_observed_launch(generation, target, key, None, None)?

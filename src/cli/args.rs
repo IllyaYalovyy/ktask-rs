@@ -462,20 +462,15 @@ pub enum Command {
     /// agent works, and checks, review and validation follow, with up to ten repair rounds.
     /// Retry keeps the failed attempt's changes and continues from the checks. Run and
     /// Retry restart the task's attempt and time limits. Success commits the change and
-    /// moves on to the next task. Without --background it blocks until the queue is done
-    /// or the owner is needed, then prints why it stopped. resume and retry are aliases.
+    /// moves on to the next task unless the completed task was marked with stop-after.
+    /// Without --background it blocks until the run stops, then prints why.
+    /// resume and retry are aliases.
     ///
     /// Needs a Git repository with a commit, at least one check (check-set) and a
     /// model for all four roles. For a fresh task, ktask preserves unrelated
     /// checkout changes in a named Git stash before starting work.
     #[command(visible_aliases = ["resume", "retry"])]
     Run {
-        /// Compatibility alias for ordinary Run.
-        #[arg(long, hide = true)]
-        queue: bool,
-        /// Stop after current succeeds; failures still receive bounded remediation.
-        #[arg(long, hide = true, conflicts_with = "queue")]
-        one: bool,
         /// Start a detached supervisor and return once it is running.
         #[arg(long)]
         background: bool,
@@ -484,7 +479,7 @@ pub enum Command {
         /// Internal handoff after an intervention in an existing queue session.
         #[arg(long, hide = true)]
         continue_session: bool,
-        #[arg(long, hide = true, requires_all = ["notify", "continue_session", "queue"], conflicts_with_all = ["raise", "background", "storage_resume"], value_parser = parse_observed_launch)]
+        #[arg(long, hide = true, requires_all = ["notify", "continue_session"], conflicts_with_all = ["raise", "background", "storage_resume"], value_parser = parse_observed_launch)]
         observed_launch: Option<crate::application::session::ObservedLaunch>,
         /// Accepted storage offer passed to the detached supervisor.
         #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session"])]

@@ -1,4 +1,4 @@
-@@ RUN ONE ANSWER CONTINUED · 120x30 · keyboard
+@@ MARKED TASK ANSWER CONTINUED · 120x30 · keyboard
  project : ○ #2 Must wait for another Run
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -6,8 +6,8 @@
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Task created                                            ││Goal: Create result.txt containing verified               │
-│                                                          ││Proof: result.txt contains verified                       │
+│• Stopped after task #1 completed                         ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

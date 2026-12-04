@@ -646,7 +646,7 @@ fn finish(fixing: &mut Fixing, hold: FixHold, ended: Ended) -> Result<()> {
 /// The owner's `--resume`: the same detached runner `ktask run` starts.
 fn resume(fixing: &mut Fixing) -> Result<()> {
     fixing.service.set_actor(fixing.request.requester.clone())?;
-    let started = super::background(&mut fixing.service, &fixing.paths, true, false);
+    let started = super::background(&mut fixing.service, &fixing.paths, false);
     fixing.service.set_actor(fix_actor(fixing.id))?;
     started
 }

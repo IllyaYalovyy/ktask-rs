@@ -447,13 +447,17 @@ fn stop_was_delegated(
     category: Option<&str>,
     evidence: &str,
 ) -> bool {
+    // The owner resolves a provider configuration rejection.
+    if category == Some("configuration") {
+        return false;
+    }
     if let Some(handoff) = handoff {
         return matches!(
             handoff,
             ObserverHandoff::Reconsider | ObserverHandoff::ReconsiderBeforeWorkflow
         );
     }
-    if matches!(category, Some("check_timeout" | "configuration"))
+    if category == Some("check_timeout")
         || evidence.starts_with("Critical findings remain after")
         || evidence.starts_with(crate::application::stop::REMEDIATION_EXHAUSTED)
         || evidence.starts_with("Automatic recovery exhausted")
@@ -512,7 +516,13 @@ fn eligible(service: &Service, task: &Task) -> Result<Option<Candidate>> {
     let actionable = match state {
         State::Pending => true,
         State::Paused => orphan || changed_revision || network,
-        State::NeedsInput => service.open_question(task.id)?.is_none(),
+        State::NeedsInput => match attempt {
+            Some(attempt) => {
+                service.open_question(task.id)?.is_none()
+                    && service.supervisor_released(attempt.id)?
+            }
+            None => false,
+        },
         State::Failed => {
             changed_revision
                 || attempt.is_some_and(|a| a.observer_handoff != Some(ObserverHandoff::Final))
@@ -617,6 +627,11 @@ mod tests {
             Some(ObserverHandoff::Reconsider),
             Some("check"),
             "A real stop with no diagnostic marker",
+        ));
+        assert!(!stop_was_delegated(
+            Some(ObserverHandoff::Reconsider),
+            Some("configuration"),
+            transcript,
         ));
         assert!(stop_was_delegated(
             Some(ObserverHandoff::ReconsiderBeforeWorkflow),

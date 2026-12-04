@@ -31,12 +31,12 @@
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [s Stop] [r Resume] [u Refresh] [Close]               │                    │
+│                    │[c Checks] [m Models] [p Pause] [s Stop] [r Resume] [u Refresh] [Close]     │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDITED REVISION READINESS · 120x40 · keyboard
@@ -71,12 +71,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [s Stop] [r Resume] [u Refresh] [Close]               │                    │
+│                    │[c Checks] [m Models] [p Pause] [s Stop] [r Resume] [u Refresh] [Close]     │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

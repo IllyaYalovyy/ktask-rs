@@ -48,7 +48,7 @@ fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> R
                 forbidden.display()
             ),
         )?;
-        let run = f.process().args(["run", "--one"]).output()?;
+        let run = f.process().args(["run"]).output()?;
         assert!(
             run.status.success(),
             "{}",
@@ -107,7 +107,7 @@ fn unrelated_dependency_is_dismissed_and_the_same_attempt_finishes() -> Result {
     f.ok(&["check-set", "build", "--command", "test -f README.md"])?;
     f.ok(&["init", "--check-before-task", "on"])?;
 
-    let completed = f.process().args(["run", "--one"]).output()?;
+    let completed = f.process().args(["run"]).output()?;
     assert!(
         completed.status.success(),
         "{}",
@@ -167,7 +167,7 @@ fn unrelated_dependency_is_dismissed_and_the_same_attempt_finishes() -> Result {
         "--criterion",
         "The fixture plugin version 7 starts",
     ])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let waiting = f.ok(&["show", "2"])?;
     assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-remediation"))?;
@@ -286,7 +286,7 @@ fn an_available_dependency_does_not_create_an_external_wait() -> Result {
         &f.scratch.path().join("bin/missing-runtime-tool"),
         b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
     )?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -302,7 +302,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Resume after missing tool")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -355,7 +355,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
             .exists()
     );
     let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
-    let restart = f.process().args(["run", "--one"]).output()?;
+    let restart = f.process().args(["run"]).output()?;
     assert!(
         restart.status.success(),
         "{}",
@@ -370,7 +370,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
     let tool = f.scratch.path().join("bin/missing-runtime-tool");
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -386,10 +386,10 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
 const RETRO_REQUIREMENT: &str = "rust-std for x86_64-pc-windows-gnu";
 const RETRO_REASON: &str = "This project only targets Linux.";
 
-fn retro_work_dependency_wait(f: &Fixture, mode: &str) -> Result<(i64, String)> {
+fn retro_work_dependency_wait(f: &Fixture) -> Result<(i64, String)> {
     f.provider("dependency-request")?;
     f.add("Build RetroWork for Linux")?;
-    f.ok(&["run", mode])?;
+    f.ok(&["run"])?;
     let waiting = f.ok(&["current"])?;
     assert_eq!(waiting["state"], "needs_dependency");
     let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
@@ -429,7 +429,7 @@ fn finished_declined_attempt(f: &Fixture, attempt: i64) -> Result<Value> {
 #[test]
 fn sdk_dependency_decline_resumes_the_same_attempt_and_records_the_actor() -> Result {
     let f = Fixture::new()?;
-    let (attempt, id) = retro_work_dependency_wait(&f, "--one")?;
+    let (attempt, id) = retro_work_dependency_wait(&f)?;
     let waiting = f.ok(&["current"])?;
     let observed = waiting["dependencies"][0]["observed"].as_str().unwrap();
     assert!(observed.contains(&format!("sdk_component {RETRO_REQUIREMENT}")));
@@ -506,7 +506,7 @@ fn changed_dependency_request_after_interrupted_decline_routes_repeat_to_remedia
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Continue without the missing runtime tool")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let waiting = f.ok(&["current"])?;
     assert_eq!(waiting["state"], "needs_dependency");
     let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
@@ -528,7 +528,7 @@ fn changed_dependency_request_after_interrupted_decline_routes_repeat_to_remedia
     drop(service);
     assert_eq!(f.ok(&["current"])?["state"], "paused");
     f.provider("repeat-declined-dependency")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = finished_declined_attempt(&f, attempt)?;
     assert_eq!(task["dependencies"].as_array().unwrap().len(), 1);
     assert_eq!(task["dependencies"][0]["id"], id);
@@ -590,7 +590,7 @@ fn wait_for_two_declared_dependencies(f: &Fixture) -> Result {
             "Tool is unavailable",
         ])?;
     }
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     Ok(())
 }
 
@@ -628,7 +628,7 @@ fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
             );
         }
     }
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
     assert!(prompt.contains("fixture-tool-one: Use the existing command"));
     assert!(prompt.contains("fixture-tool-two: Use the existing libraries"));
@@ -642,7 +642,7 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
         f.provider("unsupported-dependency")?;
         fs::write(f.scratch.path().join("unsupported-dependency-kind"), kind)?;
         f.add("Reject an unsupported prerequisite")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "succeeded", "{task}");
         let events = f.ok(&["events", "--after", "0"])?;
@@ -663,7 +663,7 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
         )));
     }
     let f = Fixture::new()?;
-    retro_work_dependency_wait(&f, "--one")?;
+    retro_work_dependency_wait(&f)?;
     let observation = format!("sdk_component {RETRO_REQUIREMENT}: no supported local probe");
     let reason = format!("The Windows target was confirmed as necessary\n{observation}");
     for _ in 0..2 {
@@ -689,7 +689,7 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
     }
     assert_eq!(f.ok(&["current"])?["state"], "paused");
     f.provider("normal")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
     assert!(prompt.contains(&reason), "{prompt}");
@@ -701,7 +701,7 @@ fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
             let f = Fixture::new()?;
-            let (attempt, id) = retro_work_dependency_wait(&f, "--queue")?;
+            let (attempt, id) = retro_work_dependency_wait(&f)?;
             f.provider("normal")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             let waiting = t.screen("SDK wait shows the kind and Decline", |s| {
@@ -794,7 +794,7 @@ fn satisfied_requirements_allow_failed_rate_wait_and_answered_question_continuat
         let f = Fixture::new()?;
         f.provider("dependency-request")?;
         f.add("Continue after verified prerequisite")?;
-        let first = f.process().args(["run", "--one"]).output()?;
+        let first = f.process().args(["run"]).output()?;
         assert!(
             first.status.success(),
             "{continuation}: {}",
@@ -816,7 +816,7 @@ fn satisfied_requirements_allow_failed_rate_wait_and_answered_question_continuat
             }
         }
         drop(db);
-        let resumed = f.process().args(["run", "--one"]).output()?;
+        let resumed = f.process().args(["run"]).output()?;
         assert!(
             resumed.status.success(),
             "{continuation}: {}",
@@ -934,7 +934,7 @@ fn declaration_after_a_successful_probe_invalidates_only_that_launch() -> Result
         &root.join("bin/late-prerequisite"),
         b"#!/bin/sh\necho 'late-prerequisite 1.2.3'\n",
     )?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     f.no_scratch()?;
     Ok(())
@@ -967,7 +967,7 @@ fn launch_rechecks_a_previously_satisfied_path_before_the_first_attempt() -> Res
     let missing = f
         .process()
         .env("PATH", "/usr/bin:/bin")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert!(
         missing.status.success(),
@@ -984,12 +984,12 @@ fn launch_rechecks_a_previously_satisfied_path_before_the_first_attempt() -> Res
             .starts_with("MISSING:")
     );
     assert!(!f.scratch.path().join("provider-invocations").exists());
-    f.process().args(["run", "--one"]).output()?;
+    f.process().args(["run"]).output()?;
     assert_eq!(f.ok(&["current"])?["state"], "needs_dependency");
     assert!(!f.scratch.path().join("provider-invocations").exists());
 
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1008,7 +1008,7 @@ fn launch_rechecks_a_replaced_version_before_resuming_the_same_attempt() -> Resu
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Resume after local tool replacement")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1021,7 +1021,7 @@ fn launch_rechecks_a_replaced_version_before_resuming_the_same_attempt() -> Resu
     let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
 
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 9.9.9'\n")?;
-    let changed = f.process().args(["run", "--one"]).output()?;
+    let changed = f.process().args(["run"]).output()?;
     assert!(
         changed.status.success(),
         "{}",
@@ -1044,7 +1044,7 @@ fn launch_rechecks_a_replaced_version_before_resuming_the_same_attempt() -> Resu
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], false);
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1062,7 +1062,7 @@ fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() 
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Retry after a failed attempt")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1074,7 +1074,7 @@ fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() 
     f.db()?.connection().execute("UPDATE attempts SET state='failed',finished_at_ms=started_at_ms,outcome='fixture failure',failure_category='protocol' WHERE task_id=1", [])?;
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 9.9.9'\n")?;
     let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
-    let retry = f.process().args(["run", "--one"]).output()?;
+    let retry = f.process().args(["run"]).output()?;
     assert!(
         retry.status.success(),
         "{}",
@@ -1090,7 +1090,7 @@ fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() 
     );
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1116,7 +1116,7 @@ fn compound_check_does_not_confirm_its_optional_first_executable() -> Result {
     ])?;
     f.ok(&["init", "--check-before-task", "on"])?;
 
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -1150,7 +1150,7 @@ fn unknown_baseline_tool_discovery_waits_without_spending_repair_round() -> Resu
     f.add("Baseline needs ripgrep")?;
     f.ok(&["check-set", "build", "--command", "fixture-rg --version"])?;
     f.ok(&["init", "--check-before-task", "on"])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -1182,7 +1182,7 @@ fn unknown_baseline_tool_discovery_waits_without_spending_repair_round() -> Resu
         b"#!/bin/sh\necho 'ripgrep 14.1.1'\n",
     )?;
     assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1205,11 +1205,12 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
     f.provider("dependency-crash")?;
     f.add("Recover committed prerequisite request")?;
     f.add("Later task must stay queued")?;
+    f.ok(&["stop-after", "1"])?;
     f.ok(&["check-set", "build", "--command", "fixture-rg --version"])?;
     f.ok(&["init", "--check-before-task", "on"])?;
     let mut supervisor = Running(
         f.process()
-            .args(["run", "--one"])
+            .args(["run"])
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()?,
@@ -1260,7 +1261,7 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
     crate::support::record("dependency crash restored", false, &restored);
     terminal.send("q")?;
     terminal.finish()?;
-    let recovery = f.process().args(["run", "--one"]).output()?;
+    let recovery = f.process().args(["run"]).output()?;
     assert!(
         recovery.status.success(),
         "{}",
@@ -1309,7 +1310,7 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
         |r| r.get::<_, Option<i64>>(0)
     )?, Some(session));
     drop(db);
-    let repeated = f.process().args(["run", "--one"]).output()?;
+    let repeated = f.process().args(["run"]).output()?;
     assert!(repeated.status.success());
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
@@ -1329,7 +1330,7 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
     )?;
     let rechecked = f.ok(&["dependency-recheck", "1"])?;
     assert_eq!(rechecked["passed"], true, "{rechecked}");
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1358,7 +1359,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         f.git(&["add", "ktask-dependencies.json", "setup-runtime"])?;
         f.git(&["commit", "-qm", "Record owner setup instructions"])?;
         f.add("Resume dependency in Current")?;
-        let run = f.process().args(["run", "--one"]).output()?;
+        let run = f.process().args(["run"]).output()?;
         assert!(
             run.status.success(),
             "{}",
@@ -1462,7 +1463,7 @@ fn live_dependency_wait_stops_and_stashes_by_mouse_and_keyboard() -> Result {
         let f = Fixture::new()?;
         f.provider("dependency-request")?;
         f.add("Stop live dependency wait")?;
-        let run = f.process().args(["run", "--one"]).output()?;
+        let run = f.process().args(["run"]).output()?;
         assert!(
             run.status.success(),
             "{}",
@@ -1499,7 +1500,7 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Stop after dependency discovery")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -1544,7 +1545,7 @@ fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Resul
     );
     f.ok(&["edit", "1", "--goal", "Verify the revised goal after Stop"])?;
     f.provider("normal")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 3);
@@ -1578,7 +1579,7 @@ fn declared_rg_waits_before_any_attempt_and_blocks_queue() -> Result {
         "--reproduction",
         "baseline: rg: command not found",
     ])?;
-    let first = f.process().args(["run", "--queue"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1629,7 +1630,7 @@ fn storage_capacity_waits_before_launch_and_resumes_after_policy_change() -> Res
     f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
     let log = f.scratch.path().join("state/ktask-dev/runner.log");
     fs::write(&log, vec![b'x'; 2 * 1024 * 1024])?;
-    let stopped = f.process().args(["run", "--one"]).output()?;
+    let stopped = f.process().args(["run"]).output()?;
     assert!(
         stopped.status.success(),
         "{}",
@@ -1648,7 +1649,7 @@ fn storage_capacity_waits_before_launch_and_resumes_after_policy_change() -> Res
     assert!(usage["preview"]["over_capacity"].as_bool().unwrap());
     assert!(usage["preview"]["runner_log_bytes"].as_i64().unwrap() >= 2 * 1024 * 1024);
     f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(
         resumed.status.success(),
         "{}",
@@ -1690,12 +1691,7 @@ fn queue_settles_storage_scan_before_launch_with_publication_locked() -> Result 
         projected_files()? < 128,
         "the old projection permits launch"
     );
-    let mut runner = Running(
-        f.process()
-            .args(["run", "--queue"])
-            .stdout(Stdio::piped())
-            .spawn()?,
-    );
+    let mut runner = Running(f.process().args(["run"]).stdout(Stdio::piped()).spawn()?);
     support::eventually(
         "queue settles a multi-page allocation scan with the lock held",
         || {
@@ -1738,7 +1734,7 @@ fn queue_settles_storage_scan_before_launch_with_publication_locked() -> Result 
 fn worker_launches_before_oversized_legacy_archive_compaction() -> Result {
     let f = Fixture::new()?;
     f.add("Create retained history")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1781,7 +1777,7 @@ fn worker_launches_before_oversized_legacy_archive_compaction() -> Result {
         fs::metadata(dir.join("step-901.log"))?.ino()
     );
     f.add("Run before archive maintenance")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -1805,7 +1801,7 @@ fn worker_launches_before_oversized_legacy_archive_compaction() -> Result {
 fn queued_run_uses_space_recovered_by_multiple_sqlite_vacuum_batches() -> Result {
     let f = Fixture::new()?;
     f.add("Create closed history")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1840,7 +1836,7 @@ fn queued_run_uses_space_recovered_by_multiple_sqlite_vacuum_batches() -> Result
             .as_bool()
             .unwrap()
     );
-    let result = f.process().args(["run", "--queue"]).output()?;
+    let result = f.process().args(["run"]).output()?;
     assert!(
         result.status.success(),
         "{}",
@@ -1860,8 +1856,10 @@ fn queued_run_uses_space_recovered_by_multiple_sqlite_vacuum_batches() -> Result
 /// over its launch reserve: nothing may be deleted and the runner must say why it stops.
 fn young_evidence_fixture() -> Result<(Fixture, PathBuf, PathBuf)> {
     let f = Fixture::new()?;
+    // Keep the observer's SQLite connection out of the retained allocation measurement.
+    let observer = hold_fixture_observer(&f)?;
     f.add("Produce young evidence")?;
-    let first = f.process().args(["run", "--one"]).output()?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
         first.status.success(),
         "{}",
@@ -1903,6 +1901,7 @@ fn young_evidence_fixture() -> Result<(Fixture, PathBuf, PathBuf)> {
         &(allocated + 65_536).to_string(),
     ])?;
     f.add("Must wait for the minimum age")?;
+    drop(observer);
     Ok((f, state, proof))
 }
 
@@ -1936,7 +1935,7 @@ fn capacity_pressure_never_deletes_evidence_younger_than_the_minimum_age() -> Re
         assert_eq!(applied["cleanup"]["attempts"], 0, "{applied}");
         assert_eq!(fs::metadata(&proof)?.len(), 1024 * 1024);
     }
-    let result = f.process().args(["run", "--queue"]).output()?;
+    let result = f.process().args(["run"]).output()?;
     assert!(
         result.status.success(),
         "{}",
@@ -2026,7 +2025,7 @@ fn runner_converts_a_legacy_database_to_incremental_vacuum_without_blocking_work
     assert_eq!(mode(&f)?, 0);
     let note = f.ok(&["storage"])?["preview"]["vacuum_note"].clone();
     assert!(note.as_str().unwrap().contains("auto_vacuum off"), "{note}");
-    let result = f.process().args(["run", "--one"]).output()?;
+    let result = f.process().args(["run"]).output()?;
     assert!(
         result.status.success(),
         "{}",
@@ -2048,7 +2047,7 @@ fn protected_only_capacity_reaches_waiting_without_restarting_cleanup() -> Resul
     fs::write(&evidence, vec![b'p'; 2 * 1024 * 1024])?;
     for restart in 0..2 {
         let started = Instant::now();
-        let result = f.process().args(["run", "--queue"]).output()?;
+        let result = f.process().args(["run"]).output()?;
         assert!(
             result.status.success(),
             "{}",
@@ -2119,7 +2118,7 @@ fn protected_closed_attempt_directories_settle_after_bounded_sweep() -> Result {
     f.ok(&["retention", "0", "--max-bytes", "1048576"])?;
     for restart in 0..2 {
         let started = Instant::now();
-        let result = f.process().args(["run", "--queue"]).output()?;
+        let result = f.process().args(["run"]).output()?;
         assert!(
             result.status.success(),
             "{}",
@@ -2424,7 +2423,7 @@ fn stop_after_completion_survives_a_storage_wait() -> Result {
         let f = launch_capacity_fixture()?;
         let _observer = hold_fixture_observer(&f)?;
         f.add("Successor stays ready")?;
-        assert_eq!(f.ok(&["run", "--queue"])?["storage_pause"]["task"], 1);
+        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("waiting Queue session", |screen| {
@@ -2490,7 +2489,8 @@ fn use_baseline_storage_wait_schema(f: &Fixture) -> Result {
 fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_cli() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
         let f = launch_capacity_fixture()?;
-        assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+        let _observer = hold_fixture_observer(&f)?;
+        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
         use_baseline_storage_wait_schema(&f)?;
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
@@ -2535,7 +2535,7 @@ fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_c
 fn upgrading_does_not_recover_an_unrelated_or_relieved_storage_wait() -> Result {
     for relieved in [false, true] {
         let f = launch_capacity_fixture()?;
-        assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
         if relieved {
             f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
         } else {
@@ -2630,7 +2630,7 @@ fn cli_raise_resumes_launch_storage_wait_and_applies_both_budgets() -> Result {
     for i in 0..24 {
         fs::write(evidence.join(format!("held-{i}")), [])?;
     }
-    let waiting = f.ok(&["run", "--one"])?;
+    let waiting = f.ok(&["run"])?;
     let pause = &waiting["storage_pause"];
     assert_eq!(pause["task"], 1, "{waiting}");
     assert_eq!(pause["bytes"]["limit"], 1048576, "{pause}");
@@ -2670,58 +2670,49 @@ fn cli_raise_resumes_launch_storage_wait_and_applies_both_budgets() -> Result {
 }
 
 #[test]
-fn cli_storage_raise_honors_explicit_mode_including_a_detached_run() -> Result {
-    for (saved, explicit, detached) in [("--queue", "--one", false), ("--one", "--queue", true)] {
+fn cli_storage_raise_honors_the_marker_including_a_detached_run() -> Result {
+    for (marked, detached) in [(true, false), (false, true)] {
         let f = Fixture::new()?;
         f.add("Wait for capacity")?;
-        f.add("Run only in queue mode")?;
+        f.add("Successor")?;
+        if marked {
+            f.ok(&["stop-after", "1"])?;
+        }
         f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
         fs::write(
             f.scratch.path().join("state/ktask-dev/runner.log"),
             vec![b'x'; 2 * 1024 * 1024],
         )?;
-        assert_eq!(f.ok(&["run", saved])?["storage_pause"]["task"], 1);
-        let mut args = vec!["run", "--raise", explicit];
+        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
+        let mut args = vec!["run", "--raise"];
         if detached {
             args.push("--background");
         }
         f.ok(&args)?;
-        let wanted_mode = if explicit == "--queue" {
-            "queue"
-        } else {
-            "one"
-        };
-        let wanted_state = if explicit == "--queue" {
-            "completed"
-        } else {
-            "stopped"
-        };
+        let wanted_state = if marked { "stopped" } else { "completed" };
         let mut service = Service::open(f.db()?, &f.root, None)?;
         support::eventually("storage resume session finished", || {
-            let done = service.execution_session()?.is_some_and(|session| {
-                session.mode == wanted_mode && session.state == wanted_state
-            }) && !ktask_rs_mk3::runner::supervisor_alive(&service)?;
+            let done = service
+                .execution_session()?
+                .is_some_and(|session| session.state == wanted_state)
+                && !ktask_rs_mk3::runner::supervisor_alive(&service)?;
             Ok(done.then_some(()))
         })?;
         assert_eq!(service.task(1)?.unwrap().status, "succeeded");
         let successor = service.task(2)?.unwrap();
-        if explicit == "--one" {
-            assert_eq!(successor.status, "ready");
-            assert!(successor.attempts.is_empty());
-        } else {
-            assert_eq!(successor.status, "succeeded");
-            assert_eq!(successor.attempts.len(), 1);
-        }
+        assert_eq!(successor.status, if marked { "ready" } else { "succeeded" });
+        assert_eq!(successor.attempts.len(), usize::from(!marked));
         f.no_scratch()?;
     }
     Ok(())
 }
 
 #[test]
-fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -> Result {
+fn detached_storage_raise_cannot_follow_a_competing_run_to_the_next_task() -> Result {
     let f = Fixture::new()?;
     f.add("Original storage target")?;
     f.add("Leave this successor queued")?;
+    f.ok(&["stop-after", "1"])?;
     f.ok(&[
         "retention",
         "30",
@@ -2734,7 +2725,7 @@ fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -
         f.scratch.path().join("state/ktask-dev/runner.log"),
         vec![b'x'; 2 * 1024 * 1024],
     )?;
-    let waiting = f.ok(&["run", "--one"])?;
+    let waiting = f.ok(&["run"])?;
     let pause = &waiting["storage_pause"];
     assert_eq!(pause["task"], 1);
     // The terminal accepted the offer but its detached child has not entered admission.
@@ -2747,7 +2738,7 @@ fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -
         "--max-files",
         "512",
     ])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let before = f.ok(&["storage"])?["preview"]["policy"].clone();
 
@@ -2769,7 +2760,7 @@ fn detached_storage_raise_cannot_follow_a_competing_run_one_to_the_next_task() -
 #[test]
 fn storage_raise_revalidates_owner_pause_before_changing_budgets() -> Result {
     let f = launch_capacity_fixture()?;
-    assert_eq!(f.ok(&["run", "--one"])?["storage_pause"]["task"], 1);
+    assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
     let initial_policy = f.ok(&["storage"])?["preview"]["policy"].clone();
     let root = f.scratch.path();
     support::write_executable(&root.join("bin/git"), br#"#!/bin/sh
@@ -2818,7 +2809,7 @@ exec /usr/bin/git "$@"
     assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
     assert!(!root.join("provider-invocations").exists());
 
-    f.ok(&["run", "--raise", "--one"])?;
+    f.ok(&["run", "--raise"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     f.no_scratch()?;
     Ok(())
@@ -2848,7 +2839,7 @@ fn queue_reports_the_owner_action_when_storage_is_full_after_the_previous_task()
             &f.root.join(".git/hooks/post-commit"),
             b"#!/bin/sh\ndd if=/dev/zero bs=1048576 count=4 of=\"$HOME/state/ktask-dev/runner.log\" status=none\n",
         )?;
-        let result = f.ok(&["run", "--queue"])?;
+        let result = f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         assert_eq!(
             result["message"],
@@ -2985,12 +2976,7 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         terminal.screen("task ready before bounded accounting", |s| {
             s.contains("Pause while protected storage is counted")
         })?;
-        let mut supervisor = Running(
-            f.process()
-                .args(["run", "--queue"])
-                .stdout(Stdio::null())
-                .spawn()?,
-        );
+        let mut supervisor = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
         let visited: i64 = support::eventually(
             "a bounded allocation page counted evidence",
             || {
@@ -3087,7 +3073,7 @@ fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result
     for (mouse, nested) in [(false, false), (true, true)] {
         let f = launch_capacity_fixture()?;
         let _observer = hold_fixture_observer(&f)?;
-        assert!(f.ok(&["run", "--queue"])?["storage_pause"].is_object());
+        assert!(f.ok(&["run"])?["storage_pause"].is_object());
         let parent = f.scratch.path().join(".git");
         let _parent_supervisor = if nested {
             f.git_in(f.scratch.path(), &["init", "-q"])?;
@@ -3211,7 +3197,7 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
     };
     let foreground = first_batch.recv_timeout(support::PATIENCE).map(|()| {
         let started = Instant::now();
-        let result = f.process().args(["run", "--one"]).output();
+        let result = f.process().args(["run"]).output();
         (result, started, Instant::now())
     });
     stop.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -3228,13 +3214,13 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
     // Task IDs are instance-wide: the neighbour's task is #1.
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     println!(
-        "CHATTY NEIGHBOUR entries=20000 output_rows={rows} emitting_ms={} run_one_ms={}",
+        "CHATTY NEIGHBOUR entries=20000 output_rows={rows} emitting_ms={} run_ms={}",
         emitting.as_millis(),
         elapsed.as_millis()
     );
     assert!(
         emission_end >= run_end,
-        "the neighbour stopped before run --one finished"
+        "the neighbour stopped before run finished"
     );
     assert!(
         rows as u128 >= elapsed.as_millis() / 100,
@@ -3244,7 +3230,7 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
     // the run takes about 10 s; the margin absorbs a loaded full suite (observed up to 46 s).
     assert!(
         elapsed < NEIGHBOUR_EMITS * 3 / 4,
-        "run --one waited {elapsed:?} beside a chatty project"
+        "run waited {elapsed:?} beside a chatty project"
     );
     f.no_scratch()?;
     Ok(())
@@ -3304,7 +3290,7 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
     service.set_storage_policy(policy, 0, budget, 100_000)?;
     drop(service);
     let started = Instant::now();
-    let run = f.process().args(["run", "--queue"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -3377,7 +3363,7 @@ fn pause_interrupts_live_storage_reclamation_between_pages() -> Result {
             other.display()
         ),
     ])?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("producer is stopped without draining the archive", || {
         Ok(runner.0.try_wait()?)
     })?;
@@ -3405,7 +3391,7 @@ fn live_output_capacity_pause_reaps_worker_and_resumes_same_attempt() -> Result 
     let allocated = before["preview"]["allocated_bytes"].as_i64().unwrap();
     let budget = (allocated + 2 * 1024 * 1024).max(1_048_576).to_string();
     f.ok(&["retention", "30", "--max-bytes", &budget])?;
-    let paused = f.process().args(["run", "--one"]).output()?;
+    let paused = f.process().args(["run"]).output()?;
     assert!(paused.status.success(), "{paused:?}");
     assert!(
         String::from_utf8_lossy(&paused.stdout).contains("Resource limit: shared storage"),
@@ -3423,7 +3409,7 @@ fn live_output_capacity_pause_reaps_worker_and_resumes_same_attempt() -> Result 
     f.guardian_finished()?;
     f.no_scratch()?;
     f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(resumed.status.success(), "{resumed:?}");
     let completed = f.ok(&["show", "1"])?;
     assert_eq!(completed["status"], "succeeded", "{completed}");
@@ -3443,7 +3429,7 @@ fn storage_pressure_leaves_worker_evidence_out_with_a_note_instead_of_pausing() 
     let budget = (allocated + 256 * 1024) * 2;
     assert!(allocated + STORAGE_PRESSURE_PROOF_BYTES >= budget - budget / 4);
     f.ok(&["retention", "30", "--max-bytes", &budget.to_string()])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     let task = f.ok(&["show", "1", "--manifest"])?;
     assert_eq!(
@@ -3505,7 +3491,7 @@ fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Res
         "printf 'CHECK CAPTURE\\n' > \"$KTASK_ARTIFACT_DIR/check.txt\"; test -f result.txt",
     ])?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    let first_run = f.process().args(["run", "--one"]).output()?;
+    let first_run = f.process().args(["run"]).output()?;
     assert_eq!(
         first_run.status.code(),
         Some(4),
@@ -3556,6 +3542,7 @@ fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Res
             .unwrap()
             .is_empty()
     );
+    f.ok(&["retention", "30"])?;
     for (columns, rows, mouse) in [
         (105, 30, false),
         (105, 30, true),
@@ -3596,7 +3583,7 @@ fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Res
         terminal.kill()?;
     }
     f.provider("normal")?;
-    let second_run = f.process().args(["run", "--one"]).output()?;
+    let second_run = f.process().args(["run"]).output()?;
     assert!(
         second_run.status.success(),
         "{}",
@@ -3633,6 +3620,7 @@ fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Res
     }
     assert!(f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len() > 3);
     f.no_scratch()?;
+    f.ok(&["retention", "0"])?;
     f.ok(&["storage", "--apply"])?;
     assert!(!stored_path.exists());
     assert_eq!(
@@ -3650,7 +3638,7 @@ fn oversized_worker_artifact_is_listed_and_does_not_stop_the_task() -> Result {
     let run = f
         .process()
         .env("KTASK_ARTIFACT_FILE_BYTES", "8388608")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(run.status.code(), Some(0), "{run:?}");
     let task = f.ok(&["show", "1", "--manifest"])?;
@@ -3684,7 +3672,7 @@ fn many_empty_artifacts_and_a_nested_entry_are_all_listed_with_bounded_records()
     let output = f
         .process()
         .env("KTASK_ARTIFACT_ATTEMPT_FILES", "128")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(
@@ -3728,7 +3716,7 @@ fn nested_scratch_entry_pressure_reaps_worker_and_preserves_attempt() -> Result 
     let output = f
         .process()
         .env("KTASK_SCRATCH_ENTRIES", "50")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(
@@ -3749,7 +3737,7 @@ fn scratch_byte_pressure_reaps_worker_and_preserves_attempt() -> Result {
     let output = f
         .process()
         .env("KTASK_SCRATCH_BYTES", "65536")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(String::from_utf8_lossy(&output.stdout).contains("managed scratch exceeded"));
@@ -3860,7 +3848,7 @@ fn breach_fixture_with(
     for (name, value) in env {
         run.env(name, value);
     }
-    let output = run.args(["run", "--one"]).output()?;
+    let output = run.args(["run"]).output()?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     f.guardian_finished()?;
     f.no_scratch()?;
@@ -4085,7 +4073,7 @@ fn steady_artifact_growth_is_extended_and_a_flood_truncated_without_a_model_turn
             &limit.to_string(),
         ])?;
         f.add("Keep many proof files")?;
-        let run = f.process().args(["run", "--one"]).output()?;
+        let run = f.process().args(["run"]).output()?;
         assert_eq!(run.status.code(), Some(0), "{run:?}");
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "succeeded", "{task}");
@@ -4128,7 +4116,7 @@ fn a_detached_runner_survives_the_launcher_closing_its_stdout_pipe() -> Result {
     drop(reader);
     let output = f
         .process()
-        .args(["run", "--one", "--notify"])
+        .args(["run", "--notify"])
         .stdout(writer)
         .stderr(Stdio::piped())
         .output()?;
@@ -4170,9 +4158,7 @@ fn continuing_scratch_pressure(
     f.provider(mode)?;
     f.add("Monitor a continuing scratch writer")?;
     let output = f.bounded_output(
-        f.process()
-            .env(variable, limit.to_string())
-            .args(["run", "--one"]),
+        f.process().env(variable, limit.to_string()).args(["run"]),
         "runner finishes after scratch pressure",
     )?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
@@ -4307,7 +4293,7 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         let mut supervisor = f
             .process()
             .env("KTASK_SCRATCH_BYTES", BLOCKED_SCRATCH_BYTES.to_string())
-            .args(["run", "--one"])
+            .args(["run"])
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .spawn()?;
@@ -4485,7 +4471,7 @@ fn continuous_check_output_pauses_without_losing_captured_bytes() -> Result {
     let output = f
         .process()
         .env("KTASK_OUTPUT_BYTES", "65536")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(
@@ -4529,7 +4515,7 @@ fn startup_output_limits_pause_and_resume_same_attempt_without_repair() -> Resul
         let paused = f
             .process()
             .env(variable, exhausted)
-            .args(["run", "--one"])
+            .args(["run"])
             .output()?;
         assert_eq!(paused.status.code(), Some(0), "{paused:?}");
         let first_report = String::from_utf8(paused.stdout)?;
@@ -4548,7 +4534,7 @@ fn startup_output_limits_pause_and_resume_same_attempt_without_repair() -> Resul
         let refused = f
             .process()
             .env(variable, exhausted)
-            .args(["run", "--one"])
+            .args(["run"])
             .output()?;
         assert_eq!(refused.status.code(), Some(4), "{refused:?}");
         let error = String::from_utf8(refused.stderr)?;
@@ -4576,7 +4562,7 @@ fn startup_output_limits_pause_and_resume_same_attempt_without_repair() -> Resul
         println!(
             "STARTUP LIMIT variable={variable} saved_bytes={bytes} saved_rows={rows} first={first_report:?}"
         );
-        let resumed = f.process().args(["run", "--one"]).output()?;
+        let resumed = f.process().args(["run"]).output()?;
         assert!(resumed.status.success(), "{resumed:?}");
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "succeeded", "{task}");
@@ -4683,7 +4669,7 @@ fn fifo_artifact_is_skipped_without_hanging_guardian_or_leaving_scratch() -> Res
     f.add("Skip a named pipe")?;
     let mut child = f
         .process()
-        .args(["run", "--one"])
+        .args(["run"])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()?;
@@ -4725,7 +4711,7 @@ fn mixed_artifacts_keep_valid_siblings_and_omit_oversize_without_orphans() -> Re
     let output = f
         .process()
         .env("KTASK_ARTIFACT_FILE_BYTES", "8388608")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(output.status.code(), Some(0));
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
@@ -4759,7 +4745,7 @@ fn mixed_artifacts_keep_valid_siblings_and_omit_oversize_without_orphans() -> Re
 fn guardian_retains_evidence_after_sqlite_busy_timeout() -> Result {
     let f = Fixture::new()?;
     f.add("Recover evidence after a database lock")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let (project, attempt, token, step): (i64, i64, String, i64) = f.db()?.connection().query_row(
         "SELECT a.project_id,a.id,a.execution_token,s.id FROM attempts a
              JOIN attempt_steps s ON s.attempt_id=a.id WHERE s.role='execution'",
@@ -4816,13 +4802,13 @@ fn guardian_retains_evidence_after_sqlite_busy_timeout() -> Result {
     );
     lock.execute_batch("ROLLBACK")?;
 
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     // Simulate a runner that archived the collection, moved it out of the import
     // namespace, and died during recursive deletion after removing the manifest.
     let leftover = workers.join(format!("evidence-project-{project}/cleanup-interrupted"));
     fs::create_dir_all(&leftover)?;
     fs::write(leftover.join("remaining"), b"partially deleted staging")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert!(
         !leftover.exists(),
         "runner should finish interrupted cleanup"
@@ -4968,7 +4954,7 @@ fn cross_turn_budget_omits_new_file_without_retaining_untracked_bytes() -> Resul
     let run = f
         .process()
         .env("KTASK_ARTIFACT_ATTEMPT_BYTES", "67108864")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(run.status.code(), Some(0));
     let task = f.ok(&["show", "1", "--manifest"])?;
@@ -5045,7 +5031,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
     let f = Fixture::new()?;
     f.ok(&["check-set", "build", "--command", "printf 'shared proof\n'"])?;
     f.add("Publish the original payload")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let db = f.db()?;
     let archived: String = db.connection().query_row(
         "SELECT relative_path FROM artifacts WHERE name='build'",
@@ -5078,7 +5064,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
         Ok((step.id, relative))
     };
     let (oldest, _) = defer(&"x".repeat(2400))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let cursor = || {
         db.connection().query_row(
             "SELECT transcript_recovery_cursor FROM projects WHERE id=1",
@@ -5095,7 +5081,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
         "touch \"$HOME/holding-check\"; until test -f \"$HOME/release-check\"; do sleep 0.05; done",
     ])?;
     f.add("Launch ahead of historical recovery")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("new check launched before historical recovery", || {
         Ok(f.scratch
             .path()
@@ -5110,7 +5096,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
     let state = f.scratch.path().join("state/ktask-dev");
     assert!(!state.join(&relative).exists());
     fs::write(f.scratch.path().join("release-check"), "")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let pending: Vec<i64> = db
         .connection()
         .prepare("SELECT step_id FROM pending_transcripts ORDER BY step_id")?
@@ -5141,7 +5127,7 @@ fn oversized_check_transcript_is_rejected_without_state_file() -> Result {
     let run = f
         .process()
         .env("KTASK_ARTIFACT_FILE_BYTES", "8388608")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     assert_eq!(run.status.code(), Some(0));
     assert!(
@@ -5735,7 +5721,7 @@ fn stop_mouse_control_applies_without_starting_work() -> Result {
     );
     assert_eq!(f.git(&["stash", "list"])?, "", "nothing to stash");
     fs::write(f.root.join("unrelated.txt"), "later user change\n")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         fs::read_to_string(f.root.join("unrelated.txt"))?,
@@ -5939,7 +5925,7 @@ fn run_after_stop_preserves_unrelated_edits_with_a_retained_delivery_checkpoint(
     drop(db);
     f.ok(&["stop", "1", "--reason", "Rethink"])?;
     fs::write(f.root.join("unrelated.txt"), "owner edit\n")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.git(&["status", "--porcelain"])?, "?? unrelated.txt\n");
     assert_eq!(
@@ -6030,7 +6016,7 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
     f.add("Interrupted current")?;
     f.add("Continue later work")?;
     f.provider("slow-interrupt")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("execution worker is live", || {
         Ok(f.scratch
             .path()
@@ -6104,7 +6090,7 @@ fn observer_rechecks_launch_prerequisites_without_commissioning_an_agent() -> Re
     f.add("Continue when Git identity is restored")?;
     f.git(&["config", "--unset", "user.name"])?;
     let mut service = ktask_rs_mk3::application::Service::open(f.db()?, &f.root, None)?;
-    service.start_execution_session(true)?;
+    service.start_execution_session()?;
     f.ok(&["show", "1"])?; // Reopen the instance once. The remaining observations use SQLite.
     let db = f.db()?;
     support::eventually(
@@ -6181,7 +6167,7 @@ exec /usr/bin/git "$@"
 "#,
     )?;
     f.add("Run once the owner's Git operation is complete")?;
-    Service::open(f.db()?, &f.root, None)?.start_execution_session(true)?;
+    Service::open(f.db()?, &f.root, None)?.start_execution_session()?;
     f.ok(&["show", "1"])?;
     let db = f.db()?;
     support::eventually("observed child settles before its first attempt", || {
@@ -6242,7 +6228,7 @@ exec /usr/bin/git "$@"
 #[test]
 fn observer_continues_a_consumed_startup_after_storage_capacity_is_raised() -> Result {
     let (f, _state, proof) = young_evidence_fixture()?;
-    Service::open(f.db()?, &f.root, None)?.start_execution_session(true)?;
+    Service::open(f.db()?, &f.root, None)?.start_execution_session()?;
     f.ok(&["show", "2"])?;
     let db = f.db()?;
     support::eventually("observer's first launch waits for capacity", || {
@@ -6347,7 +6333,7 @@ exec /usr/bin/git "$@"
         f.scratch.path().join("state/ktask-dev/runner.log"),
         vec![b'x'; 2 * 1024 * 1024],
     )?;
-    assert_eq!(f.ok(&["run", "--queue"])?["storage_pause"]["task"], 1);
+    assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
     // Restore the read-only judge's persisted authorization at the blocked
     // scheduler gate. The real Run above records the storage pause and generation.
     db.connection().execute(
@@ -6365,17 +6351,18 @@ exec /usr/bin/git "$@"
 }
 
 #[test]
-fn owner_storage_resume_adopts_the_approved_repair_once_in_run_one() -> Result {
+fn owner_storage_resume_adopts_the_approved_repair_once_with_a_marker() -> Result {
     for raise in [false, true] {
         let (f, observer) = observer_plan_at_storage_wait(raise)?;
+        f.ok(&["stop-after", "1"])?;
         if raise {
-            f.ok(&["run", "--raise", "--one"])?;
+            f.ok(&["run", "--raise"])?;
         } else {
             f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
             let db = f.db()?;
             db.connection()
                 .execute("UPDATE project_checks SET enabled=0", [])?;
-            let refused = f.process().args(["run", "--one"]).output()?;
+            let refused = f.process().args(["run"]).output()?;
             let error = String::from_utf8_lossy(&refused.stderr);
             assert_eq!(refused.status.code(), Some(4), "{error}");
             assert!(
@@ -6383,35 +6370,28 @@ fn owner_storage_resume_adopts_the_approved_repair_once_in_run_one() -> Result {
                 "{error}"
             );
             assert!(db.connection().query_row(
-                "SELECT state='stopped' AND mode='one' AND observer_enabled=0 AND observer_plan IS NOT NULL
+                "SELECT state='waiting' AND observer_enabled=1 AND observer_plan IS NOT NULL
                         AND (SELECT count(*) FROM attempts WHERE task_id=1)=1
                         AND NOT EXISTS(SELECT 1 FROM recovery_repairs)
                  FROM execution_sessions WHERE project_id=1",
-                [], |r| r.get::<_, bool>(0),
+                [],
+                |r| r.get::<_, bool>(0),
             )?);
             db.connection()
                 .execute("UPDATE project_checks SET enabled=1", [])?;
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
         }
         let db = f.db()?;
-        let receipt: (i64, i64, i64, String, String, bool) = db.connection().query_row(
+        let receipt: (i64, i64, i64, String, bool) = db.connection().query_row(
             "SELECT (SELECT count(*) FROM attempts WHERE task_id=1),
                     (SELECT counted_from FROM tasks WHERE id=1),
                     (SELECT repair_round FROM attempt_progress ORDER BY attempt_id DESC LIMIT 1),
-                    (SELECT repair_key FROM recovery_repairs),observer_diagnosis_key,
-                    observer_plan IS NULL AND mode='one' AND observer_enabled=0
+                    (SELECT repair_key FROM recovery_repairs),
+                    observer_diagnosis_key IS NULL AND observer_plan IS NULL
+                    AND state='stopped' AND stopped_after_task=1 AND observer_enabled=0
              FROM execution_sessions WHERE project_id=1",
             [],
-            |r| {
-                Ok((
-                    r.get(0)?,
-                    r.get(1)?,
-                    r.get(2)?,
-                    r.get(3)?,
-                    r.get(4)?,
-                    r.get(5)?,
-                ))
-            },
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
         )?;
         assert_eq!(
             receipt,
@@ -6420,7 +6400,6 @@ fn owner_storage_resume_adopts_the_approved_repair_once_in_run_one() -> Result {
                 0,
                 3,
                 STORAGE_REPAIR_KEY.into(),
-                "retained-evidence".into(),
                 true
             )
         );
@@ -6477,7 +6456,7 @@ fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> 
         } else {
             f.git(&["config", "status.showUntrackedFiles", "no"])?;
         }
-        f.ok(&["run", "--raise", "--one"])?;
+        f.ok(&["run", "--raise"])?;
         let db = f.db()?;
         let (state, report, receipts): (String, String, i64) = db.connection().query_row(
             "SELECT state,report,(SELECT count(*) FROM events WHERE kind='recovery.preparation_tree')
@@ -6509,6 +6488,7 @@ fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> 
 fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> Result {
     for control in ["revision", "pause", "stop"] {
         let (f, observer) = observer_plan_at_storage_wait(false)?;
+        f.ok(&["stop-after", "1"])?;
         match control {
             "revision" => f.ok(&["edit", "1", "--goal", "Finish the revised work"]),
             "pause" => f.ok(&["pause"]),
@@ -6523,7 +6503,7 @@ fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> R
         }
         f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
         f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert!(db.connection().query_row(
             "SELECT observer_plan IS NULL AND observer_diagnosis_key IS NULL AND observer_repair_key IS NULL
                     AND observer_repair_before_workflow IS NULL AND NOT EXISTS(SELECT 1 FROM recovery_repairs)
@@ -6556,7 +6536,7 @@ fn observer_recovers_after_remediator_escalates() -> Result {
     let hold_repair = f.scratch.path().join("hold-observer-repair");
     fs::write(&hold_opinion, "")?;
     fs::write(&hold_repair, "")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("independent assessment starts", || {
         Ok(f.scratch
             .path()
@@ -6625,7 +6605,7 @@ fn delivery_supervisor_and_observer_share_repair_history() -> Result {
         fs::write(f.scratch.path().join("shared-repair-scenario"), scenario)?;
         f.add("Repair the project without bypassing the delivery hook")?;
         f.observer_hook()?;
-        f.ok(&["run", "--queue", "--background"])?;
+        f.ok(&["run", "--background"])?;
         let db = f.db()?;
         let assessment: String = support::eventually(
             "observer assessment of the Git hook",
@@ -6703,6 +6683,8 @@ fn delivery_supervisor_and_observer_share_repair_history() -> Result {
 #[test]
 fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
     let f = Fixture::new()?;
+    // Keep the paused fixture under test control until the explicit retry owns it.
+    let observer = hold_fixture_observer(&f)?;
     f.provider("shared-delivery-repair")?;
     fs::write(
         f.scratch.path().join("shared-repair-scenario"),
@@ -6710,13 +6692,14 @@ fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
     )?;
     f.add("Use the last recovery round on a required hook")?;
     f.observer_hook()?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("paused")?;
     let db = f.db()?;
     db.connection()
         .execute("UPDATE attempt_progress SET repair_round=9", [])?;
     fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
+    drop(observer);
     support::eventually("remediator sees all ten repair rounds consumed", || {
         Ok(f.scratch
             .path()
@@ -6750,7 +6733,7 @@ fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
     )?;
     f.add("Retain an old observer repair decision after upgrading")?;
     f.observer_hook()?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("paused")?;
     let db = f.db()?;
     db.connection().execute(
@@ -6759,7 +6742,7 @@ fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
         ["Instance observer approves an in-scope recovery: old decision\nConfirm the hook can see the required marker."],
     )?;
     fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("supervisor rejects the historical observer plan", || {
         Ok(f.scratch
             .path()
@@ -6800,7 +6783,7 @@ fn owner_pause_cancels_observer_second_look() -> Result {
         ],
     )?;
     fs::write(f.scratch.path().join("hold-observer-opinion"), "")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("observer starts its second look", || {
         Ok(f.scratch
             .path()
@@ -6809,7 +6792,7 @@ fn owner_pause_cancels_observer_second_look() -> Result {
             .then_some(()))
     })?;
     f.provider("slow-interrupt")?;
-    f.ok_in(&other, &["run", "--queue", "--background"])?;
+    f.ok_in(&other, &["run", "--background"])?;
     support::eventually("other project's execution worker", || {
         Ok(f.scratch
             .path()
@@ -6858,7 +6841,7 @@ fn pause_settles_a_released_owner_question_even_after_git_is_removed() -> Result
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Keep the question after losing Git metadata")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     f.state("waiting")?;
     f.supervisor_stopped()?;
     fs::rename(f.root.join(".git"), f.scratch.path().join("saved-git"))?;
@@ -6893,7 +6876,7 @@ fn observer_queue_can_pause_during_an_owner_wait_in_the_terminal() -> Result {
         let f = Fixture::new()?;
         f.provider("question")?;
         f.add("Pause before an owner answer")?;
-        f.ok(&["run", "--queue", "--background"])?;
+        f.ok(&["run", "--background"])?;
         f.state("waiting")?;
         f.supervisor_stopped()?;
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
@@ -7401,8 +7384,9 @@ fn paused_a_after_completed_b() -> Result<(Fixture, Value, Value, String)> {
         "--before",
         "1",
     ])?;
+    f.ok(&["stop-after", "2"])?;
     f.provider("normal")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["state"], "done");
     let b_head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
@@ -7668,9 +7652,10 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         (70, 22, true),
     ] {
         let f = Fixture::new()?;
+        let _observer = hold_fixture_observer(&f)?;
         f.provider("slow-review")?;
         f.add("Survive a killed runner")?;
-        f.ok(&["run", "--one", "--background"])?;
+        f.ok(&["run", "--background"])?;
         support::eventually("review worker entered", || {
             Ok(f.scratch
                 .path()
@@ -7885,7 +7870,7 @@ fn an_arbitrary_model_name_reaches_the_provider_command_line_unchanged() -> Resu
     f.provider_roles_from_prompt()?;
     f.add("Honor any model name")?;
     f.ok(&["edit", "1", "--model", "review=codex/execution-alias"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["state"], "done");
     assert_eq!(
@@ -7924,7 +7909,7 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
                 }
                 db.connection().execute("UPDATE revision_models SET model='typo-model', effort='hight' WHERE task_id=1 AND revision=1 AND role=?1", [role])?;
                 drop(db);
-                let rejected = f.process().args(["--json", "run", "--one"]).output()?;
+                let rejected = f.process().args(["--json", "run"]).output()?;
                 assert_eq!(rejected.status.code(), Some(4));
                 let message = String::from_utf8_lossy(&rejected.stderr);
                 assert!(
@@ -8016,7 +8001,7 @@ cat "$HOME/rejected-settings.json"
 exit 1
 "#,
     )?;
-    let rejected = f.process().args(["--json", "run", "--one"]).output()?;
+    let rejected = f.process().args(["--json", "run"]).output()?;
     assert_eq!(rejected.status.code(), Some(4));
     let message = String::from_utf8_lossy(&rejected.stderr);
     assert!(
@@ -8089,7 +8074,7 @@ fn invalid_effort_is_rejected_at_save_preflight_and_provider_failure_on_current(
         "UPDATE revision_models SET effort='hight' WHERE task_id=1 AND role='execution'",
         [],
     )?;
-    let rejected = f.process().args(["--json", "run", "--one"]).output()?;
+    let rejected = f.process().args(["--json", "run"]).output()?;
     assert!(!rejected.status.success());
     let error = String::from_utf8_lossy(&rejected.stderr);
     assert!(
@@ -8118,7 +8103,7 @@ printf '%s\n' called >> "$HOME/provider-invocations"
 exit 2
 "#,
     )?;
-    let failed = f.process().args(["--json", "run", "--one"]).output()?;
+    let failed = f.process().args(["--json", "run"]).output()?;
     assert!(
         !failed.status.success(),
         "{}",
@@ -8168,6 +8153,7 @@ exit 2
 fn resume_preflights_the_revision_it_will_run() -> Result {
     use ktask_rs_mk3::storage::execution::StartAttempt;
     let f = Fixture::new()?;
+    let _observer = hold_fixture_observer(&f)?;
     f.add("Pinned settings")?;
     let mut db = f.db()?;
     let attempt = db.start_attempt(StartAttempt {
@@ -8183,7 +8169,7 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
     // Simulate a definition written by an older binary.
     db.connection().execute("UPDATE revision_models SET effort='hight' WHERE task_id=1 AND revision=1 AND role='review'", [])?;
     drop(db);
-    let rejected = f.process().args(["--json", "run", "--one"]).output()?;
+    let rejected = f.process().args(["--json", "run"]).output()?;
     assert!(!rejected.status.success());
     let error = String::from_utf8_lossy(&rejected.stderr);
     assert!(
@@ -8258,7 +8244,7 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
     })?;
     terminal.send("q")?;
     terminal.finish()?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     let after = attempts(&f)?;
     assert_eq!(after[1], ("succeeded".to_owned(), 2), "{after:?}");
@@ -8282,7 +8268,7 @@ fn direct_delivery_pushes_only_verified_checkpoint_to_bare_remote() -> Result {
     let config = f.ok(&["delivery", "--mode", "direct"])?;
     assert_eq!(config["delivery"]["mode"], "direct");
     f.add("Deliver verified work")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let local = f.git(&["rev-parse", "HEAD"])?;
     let pushed = Command::new("git")
         .arg("--git-dir")
@@ -8649,7 +8635,7 @@ exec /usr/bin/git "$@"
         .process()
         .env("GIT_AUTHOR_NAME", "Inherited Author")
         .env("GIT_AUTHOR_EMAIL", "inherited@example.com")
-        .args(["run", "--one"])
+        .args(["run"])
         .output()?;
     if !run.status.success() {
         let db = f.db()?;
@@ -8733,7 +8719,7 @@ if [ ! -f "$HOME/remote-advanced" ]; then
 fi"#,
     ])?;
     f.add("Resolve remote conflict")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -8801,7 +8787,7 @@ if [ ! -f "$HOME/remote-advanced" ]; then
 fi"#,
     ])?;
     f.add("Pause during conflict")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("conflict repair worker", || {
         Ok(f.scratch
             .path()
@@ -8814,7 +8800,7 @@ fi"#,
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     assert!(f.root.join(".git/rebase-merge").exists());
     f.provider("resolve-conflict")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(f.root.join("result.txt"))?,
         "remote\nverified\n"
@@ -8853,7 +8839,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Retry transient push")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert!(f.scratch.path().join("push-failed-once").exists());
     let attempts: i64 = f.db()?.connection().query_row(
         "SELECT count(*) FROM attempts WHERE task_id=1",
@@ -9535,17 +9521,17 @@ case '{mode}' in
    eval "$callback --title 'Discovered follow-up' --goal 'Investigate discovered work' --criterion 'Review the discovery'" > "$HOME/follow-up-receipt" || exit 13
    eval "$callback --title 'Second discovery' --goal 'Check second issue' --criterion 'Review second issue'" > "$HOME/second-follow-up-receipt" || exit 14
    prefix=$(printf '%s' "$callback" | sed 's/ follow-up$//')
-   for forbidden in 'run --one' 'approve 1' 'ack 1' 'resolve 1 --outcome failed-skipped --reason denied' 'delete 1' 'edit 1 --title denied'; do
+   for forbidden in 'run' 'approve 1' 'ack 1' 'resolve 1 --outcome failed-skipped --reason denied' 'delete 1' 'edit 1 --title denied'; do
     eval "$prefix $forbidden" > "$HOME/forbidden-out" 2>&1
     printf '%s\n' "$?" >> "$HOME/forbidden-statuses"
    done
    no_token=$(printf '%s' "$prefix" | sed "s/ --worker-token '[^']*'//")
-   eval "$no_token run --one" > "$HOME/forbidden-out" 2>&1
+   eval "$no_token run" > "$HOME/forbidden-out" 2>&1
    printf '%s\n' "$?" >> "$HOME/forbidden-statuses"
    bad=$(printf '%s' "$callback" | sed "s/--worker-token '[^']*'/--worker-token 'wrong'/")
    eval "$bad --title 'Denied' --goal 'No access' --criterion 'No change'" > "$HOME/forbidden-out" 2>&1
    printf '%s\n' "$?" >> "$HOME/forbidden-statuses"
-   env -u KTASK_WORKER_CALLBACK -u KTASK_CALLBACK_DIR sh -c "eval \"$no_token run --one\"" > "$HOME/forbidden-out" 2>&1
+   env -u KTASK_WORKER_CALLBACK -u KTASK_CALLBACK_DIR sh -c "eval \"$no_token run\"" > "$HOME/forbidden-out" 2>&1
    printf '%s\n' "$?" >> "$HOME/forbidden-statuses"
    touch "$HOME/follow-up-created"
    until [ -f "$HOME/release-follow-up" ]; do sleep 0.02; done
@@ -9742,7 +9728,7 @@ esac"#,
     /// provider fails three attempts in a row.
     fn fail_provider(&self) -> Result {
         self.provider("malformed-work")?;
-        let output = self.process().args(["run", "--one"]).output()?;
+        let output = self.process().args(["run"]).output()?;
         assert_eq!(output.status.code(), Some(4));
         self.provider("normal")?;
         Ok(())
@@ -9915,15 +9901,10 @@ esac"#,
         let fields = stat[stat.rfind(')').ok_or("bad stat")? + 2..].split(' ');
         Ok(fields.map(String::from).collect())
     }
-    /// Starts Run one in the background and waits until its attempt records a provider-limit
+    /// Starts Run in the background and waits until its attempt records a provider-limit
     /// wait. The runner keeps waiting through the limit until the owner pauses it.
     fn limit_wait(&self) -> Result<Running> {
-        let run = Running(
-            self.process()
-                .args(["run", "--one"])
-                .stdout(Stdio::null())
-                .spawn()?,
-        );
+        let run = Running(self.process().args(["run"]).stdout(Stdio::null()).spawn()?);
         self.next_limit_wait()?;
         Ok(run)
     }
@@ -10032,7 +10013,7 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
     queue_review::refuse_runner_planning(&f)?;
     f.add("Origin task")?;
     f.add("Later task")?;
-    let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     // Release and reap the held provider even if a PTY assertion unwinds.
     let result = std::panic::catch_unwind(|| -> Result {
         let marker = f.scratch.path().join("follow-up-created");
@@ -10604,10 +10585,7 @@ fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> 
         let f = Fixture::new()?;
         f.provider(mode)?;
         f.add("Mandatory evidence cannot be waived")?;
-        assert_eq!(
-            f.process().args(["run", "--one"]).output()?.status.code(),
-            Some(4)
-        );
+        assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
         f.state("failed")?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -10753,7 +10731,7 @@ fn failed_repair_judge_is_repeated_before_a_retry_worker_runs() -> Result {
     f.provider("judge-error-once")?;
     f.fail_checks(11)?;
     f.add("Retry the failed judge before repairing")?;
-    let output = f.process().args(["run", "--one"]).output()?;
+    let output = f.process().args(["run"]).output()?;
     assert_eq!(output.status.code(), Some(0));
     let db = f.db()?;
     assert_eq!(
@@ -11000,7 +10978,7 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
     f.ok(&["check-set", "build", "--command", "test ! -f wrong.txt"])?;
     f.add("Show claim separately")?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(
         run.status.code(),
         Some(4),
@@ -11144,7 +11122,7 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
 fn accepted_history_shows_independent_verdict_models() -> Result {
     let f = Fixture::new()?;
     f.add("Show verified outcome")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     let attempt = &task["attempts"][0];
     assert_eq!(attempt["state"], "succeeded");
@@ -11189,7 +11167,7 @@ fn accepted_history_shows_independent_verdict_models() -> Result {
 fn history_still_shows_attempts_that_recorded_a_model_escalation() -> Result {
     let f = Fixture::new()?;
     f.add("Earlier escalation")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     // Attempts recorded by earlier versions may hold an escalation step and event.
     let reason =
         "Execution escalated to codex/old-strong by the failure judge: model was the limit";
@@ -11246,7 +11224,7 @@ fn worker_workflow_markers_cannot_change_supervisor_phase_or_model() -> Result {
     f.provider("claim-spoof")?;
     f.ok(&["check-set", "build", "--command", "touch \"$HOME/check-started\"; while [ ! -f \"$HOME/release-check\" ]; do sleep 0.05; done; test -f result.txt"])?;
     f.add("Ignore worker status claims")?;
-    let mut runner = f.process().args(["run", "--one"]).spawn()?;
+    let mut runner = f.process().args(["run"]).spawn()?;
     support::eventually("supervisor check started", || {
         Ok(f.scratch
             .path()
@@ -11424,7 +11402,7 @@ fn a_check_count_drop_reaches_the_final_judge_as_an_advisory_and_forces_nothing(
         "case \"$(cat result.txt)\" in 'verified 2') printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":1}\\n'; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":0}\\n';; *) printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":3,\"failed\":0,\"skipped\":0}\\n'; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":2,\"failed\":0,\"skipped\":0}\\n';; esac",
     ])?;
     f.add("Baseline counts")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let first = f.ok(&["show", "1"])?;
     let baseline = first["attempts"][0]["steps"]
         .as_array()
@@ -11441,7 +11419,7 @@ fn a_check_count_drop_reaches_the_final_judge_as_an_advisory_and_forces_nothing(
     assert!(supervisor_advisories(&f)?.is_empty());
 
     f.add("Regressed counts")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     // The supervisor reports the drop; whether it blocks is the final judge's decision, and
     // this one accepted the work.
     let second = f.ok(&["show", "2"])?;
@@ -11504,7 +11482,7 @@ fn failing_tests_block_acceptance_even_when_the_check_exits_zero() -> Result {
         "if [ ! -f \"$HOME/masked-once\" ]; then touch \"$HOME/masked-once\"; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"failed\",\"passed\":3,\"failed\":1,\"skipped\":0}\\n'; else printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":4,\"failed\":0,\"skipped\":0}\\n'; fi; true",
     ])?;
     f.add("Masked test failure")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     let steps = task["attempts"][0]["steps"].as_array().unwrap();
@@ -11547,7 +11525,7 @@ fn read_only_judges_cannot_change_source_evidence_configuration_or_supervisor() 
     )?;
     f.provider("hostile-judge")?;
     f.add("Judge tries to write")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let writes = fs::read_to_string(f.scratch.path().join("judge-writes"))?;
     let refused: Vec<_> = writes
@@ -11593,9 +11571,9 @@ fn missing_counts_after_a_counted_checkpoint_reach_the_final_judge_as_an_advisor
         "if [ ! -f \"$HOME/count-baseline\" ]; then touch \"$HOME/count-baseline\"; printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":5,\"failed\":0,\"skipped\":0}\\n'; elif [ ! -f \"$HOME/count-missing\" ]; then touch \"$HOME/count-missing\"; printf 'check succeeded without a test summary\\n'; else printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":5,\"failed\":0,\"skipped\":0}\\n'; fi; test -f result.txt",
     ])?;
     f.add("Counted checkpoint")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.add("Missing count summary")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "2"])?;
     let steps = task["attempts"][0]["steps"].as_array().unwrap();
     let first_check = steps.iter().find(|step| step["role"] == "check").unwrap();
@@ -11629,7 +11607,7 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
     ])?;
     f.ok(&["check-set", "uncounted", "--command", "true"])?;
     f.add("Persist check counts beyond log retention")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded");
     let attempt = &task["attempts"][0];
@@ -11714,7 +11692,7 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     f.provider("slow-review")?;
     f.ok(&["check-set", "build", "--command", "printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":3,\"failed\":0,\"skipped\":1}\\n'; test -f result.txt"])?;
     f.add("Visible check counts")?;
-    let mut runner = f.process().args(["run", "--one"]).spawn()?;
+    let mut runner = f.process().args(["run"]).spawn()?;
     support::eventually("review starts after the count-bearing check", || {
         Ok(f.scratch
             .path()
@@ -11817,12 +11795,7 @@ END {
         "required",
     ])?;
     f.add("Protocol check results")?;
-    let mut runner = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut runner = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     support::eventually("repair starts after the incomplete report", || {
         Ok(f.scratch
             .path()
@@ -11997,7 +11970,7 @@ fn required_report_cannot_reuse_a_historical_exit_only_result() -> Result {
     let command = "printf 'run\n' >> \"$HOME/legacy-check-runs\"";
     f.ok(&["check-set", "build", "--command", command])?;
     f.add("Record an exit-only check")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.db()?.connection().execute(
         "UPDATE attempt_steps SET check_report=NULL,passed_count=3,failed_count=0,ignored_count=1 WHERE role='check'",
         [],
@@ -12018,7 +11991,7 @@ fn required_report_cannot_reuse_a_historical_exit_only_result() -> Result {
     ])?;
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("A missing report fails on the same source")?;
-    let outcome = f.process().args(["run", "--one"]).output()?;
+    let outcome = f.process().args(["run"]).output()?;
     assert_eq!(outcome.status.code(), Some(4));
     let step: (String, String, Option<i64>) = f.db()?.connection().query_row(
         "SELECT state,report,reused_from_step_id FROM attempt_steps WHERE role='check' AND task_id=2 ORDER BY id LIMIT 1",
@@ -12100,7 +12073,7 @@ fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     f.ok(&["check-set", "build", "--command", "exit 7"])?;
     f.add("Failure")?;
     f.add("Must not start")?;
-    let failed = f.process().args(["run", "--queue"]).output()?;
+    let failed = f.process().args(["run"]).output()?;
     assert_eq!(failed.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "failed");
@@ -12751,14 +12724,10 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
 #[test]
 fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
     let f = Fixture::new()?;
+    let _observer = hold_fixture_observer(&f)?;
     f.provider("slow-interrupt")?;
     f.add("Crash")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
     let (guardian, worker) = f.interrupt_worker_started()?;
     println!("SUPERVISOR DEATH ACTIVE guardian={guardian} worker={worker}");
@@ -12800,15 +12769,11 @@ fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
 fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Result {
     for mouse in [true, false] {
         let f = Fixture::new()?;
+        let _observer = hold_fixture_observer(&f)?;
         // The turn is held, so the task still runs however long its screen takes to settle.
         f.provider("slow-interrupt")?;
         f.add("Settle orphaned attempt")?;
-        let mut run = Running(
-            f.process()
-                .args(["run", "--one"])
-                .stdout(Stdio::null())
-                .spawn()?,
-        );
+        let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
         f.state("running")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
         crate::support::record(
@@ -12881,15 +12846,11 @@ fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Re
 #[test]
 fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result {
     let f = Fixture::new()?;
+    let _observer = hold_fixture_observer(&f)?;
     // The turn is held, so the task still runs however long its screen takes to settle.
     f.provider("slow-interrupt")?;
     f.add("Settle after guardian cleanup")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
     // The turn has begun, so what the TUI shows of it does not depend on when it is killed.
     support::eventually("the execution turn", || {
@@ -12951,21 +12912,10 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
 fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
     for (state, mouse) in [("paused", false), ("waiting", true)] {
         let f = Fixture::new()?;
+        let _observer = hold_fixture_observer(&f)?;
         f.provider(if state == "paused" { "slow" } else { "rate" })?;
         f.add("Lost supervisor")?;
-        let mut run = Running(
-            f.process()
-                .args([
-                    "run",
-                    if state == "paused" {
-                        "--queue"
-                    } else {
-                        "--one"
-                    },
-                ])
-                .stdout(Stdio::null())
-                .spawn()?,
-        );
+        let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
         if state == "paused" {
             f.state("running")?;
             f.ok(&["pause"])?;
@@ -13068,7 +13018,7 @@ fn real_tui_lost_question_handoff_keeps_the_question_and_rejects_a_stale_stop() 
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Unanswered question")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("waiting")?;
     let before = f.ok(&["show", "1"])?;
     f.db()?.connection().execute(
@@ -13248,7 +13198,6 @@ fn live_codex_executes_reviews_and_validates_an_isolated_project() -> Result {
             "--actor",
             "release-validation",
             "run",
-            "--queue",
         ])
         .output()?;
     println!(
@@ -13428,7 +13377,7 @@ fn stage_limit_restarts_with_every_agent_result_and_stops_a_stalled_agent() -> R
     f.add("Three slow stages")?;
     assert!(f.ok(&["show", "1"])?["definition"]["stage_timeout_ms"].is_null());
     f.ok(&["edit", "1", "--stage-limit", "8s"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["lifecycle"], "succeeded");
     assert!(task["attempts"][0]["active_ms"].as_i64().unwrap() > 8000);
@@ -13438,7 +13387,7 @@ fn stage_limit_restarts_with_every_agent_result_and_stops_a_stalled_agent() -> R
     f.provider("slow-review")?;
     f.add("Stalled reviewer")?;
     f.ok(&["edit", "1", "--stage-limit", "1s"])?;
-    let output = f.process().args(["run", "--one"]).output()?;
+    let output = f.process().args(["run"]).output()?;
     assert_eq!(output.status.code(), Some(4));
     let stopped = String::from_utf8_lossy(&output.stderr);
     assert!(
@@ -13745,7 +13694,7 @@ fn agent_network_reaches_only_project_turns_that_change_the_project() -> Result 
     let f = Fixture::new()?;
     let network = f.scratch.path().join("provider-network");
     f.add("Offline by default")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(&network)?,
         "execution off\nreview off\nvalidation off\n"
@@ -13756,7 +13705,7 @@ fn agent_network_reaches_only_project_turns_that_change_the_project() -> Result 
         true
     );
     f.add("Implementation may install dependencies")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(&network)?,
         "execution on\nreview off\nvalidation off\n"
@@ -13776,7 +13725,7 @@ fn check_runs_once_for_unchanged_repair_and_again_for_changed_repair() -> Result
             "printf 'run\\n' >> \"$HOME/check-runs\"; printf 'source check transcript\\n'; test -f result.txt",
         ])?;
         f.add("Reuse stable check proof")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("check-runs"))?
                 .lines()
@@ -13853,15 +13802,11 @@ fn current_marks_a_fully_reused_baseline_on_its_step() -> Result {
     f.ok(&["check-set", "build", "--command", "true"])?;
     f.add("Create the verified baseline")?;
     f.add("Reuse the verified baseline")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["stop-after", "1"])?;
+    f.ok(&["run"])?;
     f.ok(&["edit", "2", "--attempt-limit", "unlimited"])?;
     f.provider("overlap")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
@@ -13906,7 +13851,8 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("First verified tree")?;
     f.add("Reuse check")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["stop-after", "1"])?;
+    f.ok(&["run"])?;
     f.ok(&["shutdown"])?;
 
     // A different ID, name and timeout leave the verification inputs identical.
@@ -13926,7 +13872,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
         "123000",
     ])?;
     f.provider("overlap")?;
-    let mut run = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut run = Running(f.process().args(["run"]).spawn()?);
     for (cols, rows) in [(120, 35), (70, 22)] {
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let rail = terminal.screen("mixed baseline is one timed pass", |s| {
@@ -14029,7 +13975,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     let edited = command.replacen("original", "edited", 1);
     f.ok(&["check-set", "verify", "--command", &edited])?;
     f.add("Run edited command")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let third = steps(3)?;
     assert_eq!(third.len(), 2);
     assert_eq!(third[0].1, second[1].1);
@@ -14046,7 +13992,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     service.save_check(&configured, &check)?;
     drop(service);
     f.add("Run in edited directory")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let fourth = steps(4)?;
     assert_eq!(fourth.len(), 2);
     assert_eq!(fourth[0].1, third[1].1);
@@ -14081,12 +14027,7 @@ until test -f "$HOME/release-check"; do sleep 0.05; done
     ])?;
     f.add("Interrupt a check before exit")?;
     let runs = f.scratch.path().join("check-runs");
-    let mut runner = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut runner = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     support::eventually("check produced a summary before exit", || {
         Ok(runs.is_file().then_some(()))
     })?;
@@ -14115,7 +14056,7 @@ until test -f "$HOME/release-check"; do sleep 0.05; done
     fs::remove_file(f.scratch.path().join("state/ktask-dev").join(transcript))?;
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Recheck after losing the transcript")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(fs::read_to_string(&runs)?, "run\nrun\nrun\n");
     let (old_tree, next_tree, reused): (String, String, Option<i64>) = db.connection().query_row(
         "SELECT previous.source_tree,baseline.source_tree,baseline.reused_from_step_id
@@ -14137,10 +14078,10 @@ fn changed_check_definition_reruns_on_the_same_tree() -> Result {
     let second = "printf 'second\\n' >> \"$HOME/check-runs\"; test -f result.txt";
     f.ok(&["check-set", "build", "--command", first])?;
     f.add("First task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.ok(&["check-set", "build", "--command", second])?;
     f.add("Second task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("check-runs"))?,
         "first\nsecond\n"
@@ -14162,7 +14103,7 @@ fn failed_check_on_unchanged_tree_is_run_again() -> Result {
     let f = Fixture::new()?;
     f.fail_first_check()?;
     f.add("Recover failed check")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let db = f.db()?;
     let steps: Vec<(String, String, Option<i64>)> = db.connection().prepare(
         "SELECT state,source_tree,reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id")?
@@ -14252,12 +14193,7 @@ fn queue_rate_wait_auto_resumes_without_counting_waiting_time() -> Result {
     let f = Fixture::new()?;
     f.provider("rate")?;
     f.add("Automatic backoff")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--queue"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("waiting")?;
     let before = f.ok(&["show", "1"])?["attempts"][0]["active_ms"].clone();
     thread::sleep(Duration::from_millis(200));
@@ -14359,6 +14295,45 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                     s.contains("› #2   Pending") && s.contains(" : ○ #1 ")
                 })?;
                 if marked {
+                    if mouse && columns == 70 {
+                        t.click("F8 More")?;
+                        let menu = t.screen("Mark the selected task in More actions", |s| {
+                            s.contains("╭ More actions ") && s.contains("B  Stop after")
+                        })?;
+                        crate::support::record("STOP AFTER IN MORE ACTIONS", mouse, &menu);
+                    } else if mouse {
+                        t.click("B Stop after")?;
+                    } else {
+                        t.send("B")?;
+                    }
+                    if mouse && columns == 70 {
+                        t.click_action("B Stop after")?;
+                    }
+                    t.screen("the selected task was marked immediately", |s| {
+                        s.contains("› #2   Pending  [Stop after]")
+                            && s.contains("Stop after completion set")
+                            && !s.contains("╭ More actions ")
+                    })?;
+                    if !mouse {
+                        t.send("B")?;
+                        t.screen("the same keystroke clears the selected task", |s| {
+                            s.contains("› #2   Pending  Selected later task")
+                                && s.contains("Stop after completion cleared")
+                        })?;
+                        assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+                        if columns == 70 {
+                            t.send("\x1b[19~")?;
+                            t.screen("More actions includes the marker shortcut", |s| {
+                                s.contains("╭ More actions ") && s.contains("B  Stop after")
+                            })?;
+                        }
+                    } else {
+                        t.click_action("B Clear stop after")?;
+                        t.screen("click cleared the selected task", |s| {
+                            s.contains("› #2   Pending  Selected later task")
+                                && s.contains("Stop after completion cleared")
+                        })?;
+                    }
                     press(&mut t, mouse, "B Stop after", "B")?;
                 }
                 let selected = t.screen("later task marker", |s| {
@@ -14382,16 +14357,22 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                 })?;
                 crate::support::record(&format!("RUN RESULT marked={marked}"), mouse, &result);
                 press(&mut t, mouse, "1 Current", "1")?;
-                t.screen("Current shows the run outcome", |s| {
+                let outcome = t.screen("Current shows the run outcome", |s| {
                     if marked {
                         s.contains("Stopped after task #2 completed")
                     } else {
                         crate::support::finished(s) && s.contains("Queue complete.")
                     }
                 })?;
+                if marked {
+                    crate::support::record("CURRENT STOP RECEIPT", mouse, &outcome);
+                }
                 assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
                 assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
                 assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+                if marked {
+                    assert_eq!(f.ok(&["show", "3"])?["attempts"], serde_json::json!([]));
+                }
                 assert_eq!(
                     f.ok(&["show", "3"])?["status"],
                     if marked { "ready" } else { "succeeded" }
@@ -14400,6 +14381,71 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                 t.finish()?;
                 f.no_scratch()?;
             }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn real_tui_shows_marked_current_pending_and_draft_tasks_at_both_sizes() -> Result {
+    for (columns, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            f.add("Current configured task")?;
+            f.add(
+                "Later pending task with a title long enough to be shortened in every queue row",
+            )?;
+            f.ok(&[
+                "add",
+                "--title",
+                "Draft awaiting approval with a title long enough to be shortened in every queue row",
+                "--goal",
+                "Review first",
+                "--criterion",
+                "Approved by the owner",
+                "--approval",
+                "draft",
+            ])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
+            t.screen("Current task ready", |s| {
+                s.contains("Current configured task")
+            })?;
+            press(&mut t, mouse, "B Stop after", "B")?;
+            let current = t.screen("visible workflow marker", |s| {
+                s.contains("╭ Workflow") && s.contains("stops after this task")
+            })?;
+            crate::support::record("CURRENT WORKFLOW MARKER", mouse, &current);
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("Queue opens on the current task", |s| {
+                shows_view(s, "Queue") && s.contains("› #1")
+            })?;
+            for (id, status) in [(2, "Pending"), (3, "Draft")] {
+                if mouse {
+                    t.click(&format!("#{id}   {status}"))?;
+                } else {
+                    t.send("j")?;
+                }
+                let selected = format!("› #{id}   {status}");
+                t.screen("later task selected", |s| s.contains(&selected))?;
+                press(&mut t, mouse, "B Stop after", "B")?;
+                let marked = t.screen("marker visible on selected row", |s| {
+                    s.lines().any(|line| {
+                        line.contains(&selected)
+                            && line.contains("[Stop after]")
+                            && line.contains('…')
+                    }) && (columns == 70 || s.contains("│Stop after completion"))
+                        && !s.contains("╭ More actions ")
+                        && (1..=id).all(|number| {
+                            s.lines().any(|line| {
+                                line.contains(&format!("#{number}   "))
+                                    && line.contains("[Stop after]")
+                            })
+                        })
+                })?;
+                crate::support::record(&format!("MARKED {status} ROW"), mouse, &marked);
+            }
+            t.send("q")?;
+            t.finish()?;
         }
     }
     Ok(())
@@ -14653,7 +14699,7 @@ fn missing_project_git_identity_blocks_init_readiness_and_run_before_attempt() -
     terminal.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
     terminal.send("q")?;
     terminal.finish()?;
-    let run = f.process().args(["--json", "run", "--one"]).output()?;
+    let run = f.process().args(["--json", "run"]).output()?;
     assert!(!run.status.success());
     assert!(
         String::from_utf8_lossy(&run.stderr).contains(fix),
@@ -14815,12 +14861,7 @@ fn project_current_and_queue_agree_on_missing_checks_and_models() -> Result {
     assert_eq!(f.ok(&["projects"])?["projects"][0]["state"], "ready");
 
     f.provider("slow-interrupt")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
     let projects = f.ok(&["projects"])?;
     assert_eq!(projects["projects"][0]["state"], "running");
@@ -15262,7 +15303,7 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         crate::support::record("RESUME BLOCKED BY THE NEWER DRAFT", mouse, &refused);
 
         // A fresh CLI invocation must reach the same decision and leave the same attempt.
-        let retry = f.bounded_output(f.process().args(["run", "--one"]), "blocked Resume retry")?;
+        let retry = f.bounded_output(f.process().args(["run"]), "blocked Resume retry")?;
         assert_eq!(retry.status.code(), Some(4), "{retry:?}");
         assert!(String::from_utf8(retry.stderr)?.contains(refusal));
         let after_resume = f.ok(&["show", "1"])?;
@@ -15385,7 +15426,7 @@ fn readiness_offers_answer_and_the_answer_continues_the_attempt() -> Result {
         let f = Fixture::new()?;
         f.provider("question")?;
         f.add("Answer then resume")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         f.state("waiting")?;
         let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
@@ -15427,7 +15468,7 @@ fn cli_answer_while_browsing_queue_continues_and_current_refreshes() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question while browsing")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("waiting")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.screen("question at Current", |s| {
@@ -15701,7 +15742,7 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
         let gate = t.screen("durable gate", |s| {
             s.contains("#2 ")
                 && s.contains("Owner gate")
-                && (human || s.contains("Queue review left drafts unchanged"))
+                && (human || !queue || s.contains("Queue review left drafts unchanged"))
                 && s.contains(if queue {
                     if human { "│Your task" } else { "│Draft" }
                 } else {
@@ -15713,6 +15754,14 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
             mouse,
             &gate,
         );
+        f.supervisor_stopped()?;
+        if !human {
+            assert_eq!(
+                f.scratch.path().join("queue-review-calls").exists(),
+                queue,
+                "Only an active queue prepares drafts at the gate"
+            );
+        }
         t.send("q")?;
         t.finish()?;
         f.ok(&[if human { "done" } else { "approve" }, "2"])?;
@@ -15951,7 +16000,7 @@ fn intervention_marker_survives_supervisor_handoff_and_is_claimed_once() -> Resu
     ])?;
     f.add("Work after gate")?;
     let mut first = Service::open(f.db()?, &f.root, None)?;
-    first.start_execution_session(true)?;
+    first.start_execution_session()?;
     let lease = OpenOptions::new()
         .read(true)
         .write(true)
@@ -15974,7 +16023,7 @@ fn intervention_marker_survives_supervisor_handoff_and_is_claimed_once() -> Resu
     assert!(first.resume_execution_session()?);
     assert!(!second.resume_execution_session()?);
     lease.unlock()?;
-    f.ok(&["run", "--queue", "--continue-session"])?;
+    f.ok(&["run", "--continue-session"])?;
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     f.no_scratch()?;
     Ok(())
@@ -15998,7 +16047,7 @@ fn live_supervisor_consumes_intervention_marker_before_next_attempt() -> Result 
     ])?;
     f.add("Work after gate")?;
     let mut service = Service::open(f.db()?, &f.root, None)?;
-    service.start_execution_session(true)?;
+    service.start_execution_session()?;
     let lease = OpenOptions::new()
         .read(true)
         .write(true)
@@ -16065,14 +16114,15 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
 }
 
 #[test]
-fn run_one_answer_continues_that_task_and_never_the_next() -> Result {
+fn marked_task_answer_continues_that_task_and_never_the_next() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
-    f.add("Question in Run one")?;
+    f.add("Question on a marked task")?;
+    f.ok(&["stop-after", "1"])?;
     f.add("Must wait for another Run")?;
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    t.screen("run one question", |s| {
+    t.screen("marked task waiting for an answer", |s| {
         s.contains(" : ! #1 ") && s.contains("│Needs input")
     })?;
     t.send("q")?;
@@ -16082,15 +16132,15 @@ fn run_one_answer_continues_that_task_and_never_the_next() -> Result {
     // An answer is the go-ahead for that task: its attempt continues at once.
     f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    let next = reopened.screen("answered task finished; Run one stops", |s| {
-        s.contains("│Ready") && s.contains(" : ○ #2 ")
+    let next = reopened.screen("answered task finished; marker stopped the run", |s| {
+        s.contains("Stopped after task #1 completed") && s.contains(" : ○ #2 ")
     })?;
-    crate::support::record("RUN ONE ANSWER CONTINUED", false, &next);
+    crate::support::record("MARKED TASK ANSWER CONTINUED", false, &next);
     let done = f.ok(&["show", "1"])?;
     assert_eq!(done["state"], "done");
     assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(done["attempts"][0]["id"], attempt);
-    // Run one never moves on to the next task by itself.
+    // The marker stops before the successor can start.
     assert!(
         f.ok(&["show", "2"])?["attempts"]
             .as_array()
@@ -16169,43 +16219,138 @@ fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Res
 }
 
 #[test]
-fn cli_run_ignores_saved_mode_and_accepts_legacy_flags() -> Result {
-    for extra in [None, Some("--queue"), Some("--one")] {
-        let f = Fixture::new()?;
-        f.add("First CLI task")?;
-        f.add("Second CLI task")?;
-        let config = f.scratch.path().join("config/ktask-dev");
-        fs::create_dir_all(&config)?;
-        fs::write(
-            config.join("project-1.json"),
-            r#"{"version":4,"mouse":true,"planner_approval":"review_required","continuation":"single"}"#,
-        )?;
-        let db = f.db()?;
-        db.connection()
-            .execute("UPDATE projects SET initial_continuation='single'", [])?;
-        let service = Service::open(db, &f.root, None)?;
-        let original = service.preferences(&config)?;
-        assert_eq!(original.version, 4);
-        service.save_preferences(&config, &original, &original)?;
-        assert!(!fs::read_to_string(config.join("project-1.json"))?.contains("continuation"));
+fn cli_run_ignores_saved_mode_and_rejects_removed_flags() -> Result {
+    let f = Fixture::new()?;
+    f.add("First CLI task")?;
+    f.add("Second CLI task")?;
+    let config = f.scratch.path().join("config/ktask-dev");
+    fs::create_dir_all(&config)?;
+    fs::write(
+        config.join("project-1.json"),
+        r#"{"version":4,"mouse":true,"planner_approval":"review_required","continuation":"single"}"#,
+    )?;
+    let db = f.db()?;
+    db.connection()
+        .execute("UPDATE projects SET initial_continuation='single'", [])?;
+    let service = Service::open(db, &f.root, None)?;
+    let original = service.preferences(&config)?;
+    assert_eq!(original.version, 4);
 
-        let mut args = vec!["run"];
-        args.extend(extra);
-        f.ok(&args)?;
-        assert_eq!(
-            f.ok(&["show", "2"])?["status"],
-            if extra == Some("--one") {
-                "ready"
-            } else {
-                "succeeded"
-            }
-        );
-        if extra == Some("--one") {
-            f.ok(&["run"])?;
-            assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    for command in ["run", "resume", "retry"] {
+        for removed in ["--one", "--queue"] {
+            let rejected = f.process().args(["--json", command, removed]).output()?;
+            assert_eq!(rejected.status.code(), Some(2), "{rejected:?}");
+            assert!(rejected.stdout.is_empty());
+            let error: Value = serde_json::from_slice(&rejected.stderr)?;
+            assert_eq!(error["error"]["code"], "usage");
+            assert!(
+                error["error"]["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains(&format!("unexpected argument '{removed}'")),
+                "{error}"
+            );
         }
-        f.no_scratch()?;
     }
+    assert!(service.execution_session()?.is_none());
+    let reply = f.ok(&["run"])?;
+    assert_eq!(reply, serde_json::json!({"message": "Queue complete"}));
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    service.save_preferences(&config, &original, &original)?;
+    assert!(!fs::read_to_string(config.join("project-1.json"))?.contains("continuation"));
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn legacy_execution_session_keeps_its_current_task_and_stops_after_resume() -> Result {
+    let f = Fixture::new()?;
+    f.add("Resume formerly single-task work")?;
+    f.add("Successor waits for a new Run")?;
+    f.provider("slow-interrupt")?;
+    f.ok(&["run", "--background"])?;
+    f.state("running")?;
+    f.ok(&["pause"])?;
+    f.supervisor_stopped()?;
+    let mut before = f.ok(&["show", "1"])?;
+    assert_eq!(before["state"], "paused");
+    before["attempts"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("waiting_ms");
+
+    // Recreate a database written by the previous schema, with the same ledger
+    // and live definition. Neither opening process can observe a half-upgrade.
+    let db = f.db()?;
+    let old_mode_column = "ALTER TABLE execution_sessions ADD COLUMN mode TEXT NOT NULL DEFAULT 'queue' CHECK(mode IN ('queue','one'));";
+    db.connection()
+        .execute_batch(&format!("BEGIN IMMEDIATE; {old_mode_column}"))?;
+    db.connection().execute(
+        "UPDATE schema_migrations SET sql=sql || char(10) || ?1",
+        [old_mode_column],
+    )?;
+    db.connection().execute_batch(
+        "PRAGMA ignore_check_constraints=ON;
+         UPDATE execution_sessions SET mode='invalid';
+         PRAGMA ignore_check_constraints=OFF;
+         COMMIT;",
+    )?;
+    let read = || f.process().args(["--json", "show", "1"]).output();
+    let refused = read()?;
+    assert_eq!(refused.status.code(), Some(1), "{refused:?}");
+    assert!(
+        String::from_utf8_lossy(&refused.stderr).contains("unrecognized execution session mode")
+    );
+    assert!(db.connection().query_row(
+        "SELECT mode='invalid' AND instr(sql,'ADD COLUMN mode')>0
+                AND NOT (SELECT stop_after_completion FROM tasks WHERE id=1)
+         FROM execution_sessions, schema_migrations",
+        [],
+        |row| row.get::<_, bool>(0),
+    )?);
+    db.connection()
+        .execute("UPDATE execution_sessions SET mode='one'", [])?;
+    let (left, right) = std::thread::scope(|scope| {
+        let left = scope.spawn(read);
+        (read(), left.join().unwrap())
+    });
+    for output in [left?, right?] {
+        assert!(output.status.success(), "{output:?}");
+        let mut reply: Value = serde_json::from_slice(&output.stdout)?;
+        let task = &mut reply["data"];
+        assert_eq!(task["stop_after_completion"], true);
+        task["attempts"][0]
+            .as_object_mut()
+            .unwrap()
+            .remove("waiting_ms");
+        assert_eq!(task["attempts"], before["attempts"]);
+    }
+    drop(db);
+    let reopened = f.db()?;
+    assert!(
+        reopened
+            .connection()
+            .prepare("SELECT mode FROM execution_sessions")
+            .is_err()
+    );
+    let service = Service::open(reopened, &f.root, None)?;
+    let session = service.execution_session()?.unwrap();
+    assert_eq!(session.generation, 1);
+    assert_eq!(session.state, "paused");
+    assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], false);
+
+    f.provider("normal")?;
+    assert_eq!(
+        f.ok(&["resume"])?["message"],
+        "Stopped after task #1 completed"
+    );
+    let after = f.ok(&["show", "1"])?;
+    assert_eq!(after["status"], "succeeded");
+    assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
+    assert_eq!(after["stop_after_completion"], false);
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+    assert_eq!(f.ok(&["run"])?["message"], "Queue complete");
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -16250,6 +16395,85 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
         t.finish()?;
         f.no_scratch()?;
     }
+    Ok(())
+}
+
+#[test]
+fn cli_sets_and_clears_stop_after_in_every_unfinished_state() -> Result {
+    let toggle = |f: &Fixture, id: &str, state: &str| -> Result {
+        for enabled in [true, false] {
+            let mut args = vec!["stop-after", id];
+            if !enabled {
+                args.push("--clear");
+            }
+            assert_eq!(f.ok(&args)?["stop_after_completion"], enabled, "{state}");
+            let task = f.ok(&["show", id])?;
+            assert_eq!(task["state"], state);
+            assert_eq!(task["stop_after_completion"], enabled, "{state}");
+        }
+        Ok(())
+    };
+    let f = Fixture::new()?;
+    f.add("Current task")?;
+    f.add("Later pending task")?;
+    f.ok(&[
+        "add",
+        "--title",
+        "Later draft",
+        "--goal",
+        "Review first",
+        "--criterion",
+        "Approved by the owner",
+        "--approval",
+        "draft",
+    ])?;
+    toggle(&f, "2", "pending")?;
+    toggle(&f, "3", "needs_approval")?;
+    f.ok(&["stop-after", "2"])?;
+    f.ok(&["stop-after", "3"])?;
+    f.provider("slow-interrupt")?;
+    f.ok(&["run", "--background"])?;
+    f.state("running")?;
+    toggle(&f, "1", "running")?;
+    f.ok(&["pause"])?;
+    f.supervisor_stopped()?;
+    toggle(&f, "1", "paused")?;
+    for id in ["2", "3"] {
+        assert_eq!(f.ok(&["show", id])?["stop_after_completion"], true);
+    }
+    f.no_scratch()?;
+
+    for (provider, state) in [
+        ("question", "needs_input"),
+        ("dependency-request", "needs_dependency"),
+    ] {
+        let f = Fixture::new()?;
+        f.provider(provider)?;
+        f.add("Wait for the owner")?;
+        f.ok(&["run"])?;
+        toggle(&f, "1", state)?;
+        f.no_scratch()?;
+    }
+
+    let f = Fixture::new()?;
+    f.add("A failed task")?;
+    let mut service = Service::open(f.db()?, &f.root, None)?;
+    let task = service.current_task()?.unwrap();
+    let run = service.begin_run(
+        VersionedTask {
+            id: task.id,
+            version: task.version,
+        },
+        "failed-task",
+        f.git(&["rev-parse", "HEAD"])?.trim(),
+        false,
+    )?;
+    service.finish_run(&run, "failed", Some("check"), "Check failed", None)?;
+    toggle(&f, "1", "failed")?;
+    f.add("Successor after retry")?;
+    assert_eq!(f.ok(&["retry"])?["message"], "Queue complete");
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -16344,12 +16568,7 @@ fn cli_marked_completion_allows_the_current_provider_wait_to_resume() -> Result 
         f.add(title)?;
     }
     f.provider("rate")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--queue"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.next_limit_wait()?;
     let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
 
@@ -16379,34 +16598,32 @@ fn cli_marked_completion_allows_the_current_provider_wait_to_resume() -> Result 
 
 #[test]
 fn cli_marked_completion_allows_an_answer_to_resume_the_current_task() -> Result {
-    for mode in ["--queue", "--one"] {
-        let f = Fixture::new()?;
-        for title in ["Waiting for answer", "Successor", "Already completed work"] {
-            f.add(title)?;
-        }
-        f.provider("question")?;
-        f.ok(&["run", mode])?;
-        f.state("waiting")?;
-        let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
-
-        f.ok(&["stop-after", "3"])?;
-        f.ok(&["done", "3"])?;
-        let service = Service::open(f.db()?, &f.root, None)?;
-        assert_eq!(service.execution_session()?.unwrap().state, "waiting");
-        let receipt = f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-        assert!(receipt["continuation_error"].is_null(), "{receipt}");
-        f.state("succeeded")?;
-        f.supervisor_stopped()?;
-
-        let completed = f.ok(&["show", "1"])?;
-        assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
-        assert_eq!(completed["attempts"][0]["id"], attempt);
-        let session = service.execution_session()?.unwrap();
-        assert_eq!(session.state, "stopped");
-        assert_eq!(session.reason, "Stopped after task #3 completed");
-        assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-        f.no_scratch()?;
+    let f = Fixture::new()?;
+    for title in ["Waiting for answer", "Successor", "Already completed work"] {
+        f.add(title)?;
     }
+    f.provider("question")?;
+    f.ok(&["run"])?;
+    f.state("waiting")?;
+    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+
+    f.ok(&["stop-after", "3"])?;
+    f.ok(&["done", "3"])?;
+    let service = Service::open(f.db()?, &f.root, None)?;
+    assert_eq!(service.execution_session()?.unwrap().state, "waiting");
+    let receipt = f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+    assert!(receipt["continuation_error"].is_null(), "{receipt}");
+    f.state("succeeded")?;
+    f.supervisor_stopped()?;
+
+    let completed = f.ok(&["show", "1"])?;
+    assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(completed["attempts"][0]["id"], attempt);
+    let session = service.execution_session()?.unwrap();
+    assert_eq!(session.state, "stopped");
+    assert_eq!(session.reason, "Stopped after task #3 completed");
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -16560,7 +16777,7 @@ fn automatic_prerequisite_preserves_work_and_original_repair_round() -> Result {
     f.add("Original with useful unfinished work")?;
     f.ok(&["edit", "1", "--timeout-ms", "unlimited"])?;
     f.provider("judge-insert")?;
-    f.ok(&["run", "--queue"])?;
+    f.ok(&["run"])?;
     let original = f.ok(&["show", "1"])?;
     let repair = f.ok(&["show", "2"])?;
     assert_eq!(original["lifecycle"], "succeeded");
@@ -16618,10 +16835,7 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
         f.provider("review-critical")?;
         f.add("Original at its coding limit")?;
         f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-        assert_eq!(
-            f.process().args(["run", "--one"]).output()?.status.code(),
-            Some(4)
-        );
+        assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
         assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 1);
         f.provider("normal")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 40)?;
@@ -16709,10 +16923,7 @@ fn configured_task_deadline_counts_earlier_repairs_and_retry_restarts_it() -> Re
     fs::write(f.root.join("result.txt"), "verified\n")?;
 
     // Resuming the repair finds the task's recorded time already used up.
-    assert_eq!(
-        f.process().args(["run", "--one"]).output()?.status.code(),
-        Some(4)
-    );
+    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "failed", "{task}");
     let attempts = task["attempts"].as_array().unwrap();
@@ -16728,7 +16939,7 @@ fn configured_task_deadline_counts_earlier_repairs_and_retry_restarts_it() -> Re
     assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
 
     // Retry restarts the limit along with the attempt count, keeping the work.
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 3);
@@ -16930,7 +17141,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
             f.git(&["add", "new-input"])?;
             f.git(&["commit", "-qm", "Change the source tree"])?;
             f.add("Use verified project check timing")?;
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
             assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
             let timing = |task: i64| {
                 db.connection().query_row(
@@ -16948,7 +17159,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
                 "1000",
             ])?;
             f.add("Recheck a changed command")?;
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
             assert_eq!(timing(3)?, 1000);
         }
         f.no_scratch()?;
@@ -16985,7 +17196,7 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
         let start = || {
             f.process()
                 .env("KTASK_TEST_CHECK_CLOCK", "1")
-                .args(["run", "--one"])
+                .args(["run"])
                 .spawn()
                 .map(Running)
         };
@@ -17084,7 +17295,7 @@ fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
         "--timeout-ms",
         "400",
     ])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(run.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
@@ -17110,7 +17321,7 @@ fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
         "--timeout-ms",
         "3000",
     ])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(run.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
@@ -17157,7 +17368,7 @@ fn a_check_that_finished_in_time_passes_however_long_ktask_takes_to_record_it() 
         "--timeout-ms",
         "2000",
     ])?;
-    let output = f.process().args(["run", "--one"]).output()?;
+    let output = f.process().args(["run"]).output()?;
     assert!(output.status.success(), "{output:?}");
     assert!(f.scratch.path().join("filter-ran").exists());
     let task = f.ok(&["show", "1"])?;
@@ -17264,7 +17475,7 @@ fn check_timeout_diagnoses_retained_output_without_pausing_for_archive_space() -
         f.process()
             .env("KTASK_TEST_CHECK_CLOCK", "1")
             .env("KTASK_ARTIFACT_FILE_BYTES", "128")
-            .args(["run", "--one"]),
+            .args(["run"]),
         "timed-out check retains its transcript",
     )?;
     assert_eq!(run.status.code(), Some(4), "{run:?}");
@@ -17313,7 +17524,7 @@ fn timed_out_check_transcript_cannot_delegate_a_second_opinion() -> Result {
     let launch = f.bounded_output(
         f.process()
             .env("KTASK_TEST_CHECK_CLOCK", "1")
-            .args(["run", "--queue", "--background"]),
+            .args(["run", "--background"]),
         "launch queue with a timed-out check",
     )?;
     assert!(launch.status.success(), "{launch:?}");
@@ -17367,7 +17578,7 @@ fn check_timeout_reports_a_rejected_remediation_model_as_configuration() -> Resu
         "--timeout-ms",
         "400",
     ])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(run.status.code(), Some(4), "{run:?}");
     assert!(
         String::from_utf8_lossy(&run.stderr).contains("remediation model rejected"),
@@ -17631,7 +17842,7 @@ fn zero_round_replan_returns_to_the_remediator_before_the_next_worker() -> Resul
     assert_eq!(script.matches(anchor).count(), 1, "provider anchor changed");
     support::write_executable(&provider, script.replace(anchor, "judge_mode=judge-revise"))?;
     f.add("Judge every replan")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
     let steps: Vec<(i64, String, String)> = f
         .db()?
@@ -17672,10 +17883,7 @@ fn retry_reservation_preserves_revision_history_and_rejects_stale_edit() -> Resu
     f.provider("review-critical")?;
     f.add("Original with exhausted limit")?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    assert_eq!(
-        f.process().args(["run", "--one"]).output()?.status.code(),
-        Some(4)
-    );
+    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
     let mut service = Service::open(f.db()?, &f.root, None)?;
     let original = service.current_task()?.unwrap();
     let target = VersionedTask {
@@ -17762,7 +17970,7 @@ fn detached_runner_survives_launching_cli_and_keeps_stderr() -> Result {
         &format!("sleep 0.3\nprintf 'detached diagnostic\\n' >&2\n{anchor}"),
     );
     support::write_executable(&provider, script)?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     f.state("succeeded")?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
     let task = f.ok(&["show", "1"])?;
@@ -17894,7 +18102,7 @@ fn review_converges_after_nine_repairs_with_a_single_attempt_budget() -> Result 
     f.add("One attempt includes normal repair rounds")?;
     f.add("Following task")?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    f.ok(&["run", "--queue"])?;
+    f.ok(&["run"])?;
     let first = f.ok(&["show", "1"])?;
     assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(first["attempts_used"], 1);
@@ -18985,7 +19193,7 @@ fn red_start_the_remediator_fixes_lets_the_worker_implement_the_task() -> Result
         "repaired start\n",
     )?;
     f.add("Implement on a start the remediator repaired")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     // The supervisor checks the fix, then the task's own work begins: implementation,
@@ -19036,7 +19244,7 @@ fn each_accepted_minor_finding_is_its_own_draft_and_one_without_a_task_is_not_fi
     f.fail_reviews(1)?;
     fs::write(f.scratch.path().join("final-judge-minors"), "")?;
     f.add("Task with small findings")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(repair_rounds(&f)?, 0);
@@ -19104,7 +19312,7 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
             Ok(started.exists().then_some(()))
         })
     };
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     wait_for_check()?;
     let before = f.ok(&["current"])?;
     let explanation = before["explanation"].as_str().unwrap_or_default();
@@ -19116,7 +19324,7 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     assert!(runner.0.wait()?.success());
     f.state("paused")?;
     fs::remove_file(&started)?;
-    let mut resumed = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut resumed = Running(f.process().args(["run"]).spawn()?);
     wait_for_check()?;
     let during_resume = f.ok(&["current"])?;
     assert_eq!(
@@ -19202,7 +19410,8 @@ fn final_judge_overrules_a_reviewers_finding_without_a_fix_round() -> Result {
     fs::write(f.scratch.path().join("final-judge-dismisses"), "")?;
     f.add("Reviewer nitpick")?;
     f.add("Queued behind it")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["stop-after", "1"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     // The reviewer advised a change; the final judge decided it does not block.
@@ -19247,7 +19456,8 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
     fs::write(f.scratch.path().join("final-judge-defers"), "")?;
     f.add("First task")?;
     f.add("Second task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["stop-after", "1"])?;
+    f.ok(&["run"])?;
     let first = f.ok(&["show", "1"])?;
     assert_eq!(first["status"], "succeeded", "{first}");
     assert_eq!(invocations(&f)?, "execution\nreview\nvalidation\n");
@@ -19291,7 +19501,7 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
 
     // The second task's final judge sees the draft in the queue; deferring the same finding
     // again files nothing.
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let second = f.ok(&["show", "2"])?;
     assert_eq!(second["status"], "succeeded", "{second}");
     assert!(
@@ -19324,7 +19534,7 @@ fn remediator_accepts_work_whose_blockers_outlast_ten_rounds() -> Result {
     f.provider("review-critical")?;
     fs::write(f.scratch.path().join("remediator-accepts"), "")?;
     f.add("Blockers that never clear")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -19369,7 +19579,7 @@ fn remediator_acceptance_while_a_check_fails_still_commits_the_work() -> Result 
     ])?;
     fs::write(f.scratch.path().join("worker-not-caused"), "")?;
     f.add("Accept despite an unrelated red check")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     // The worker reported the failure as not its task's. Nobody had reviewed the work while
@@ -19487,7 +19697,7 @@ fn checks_that_never_pass_stop_the_task_after_three_remediator_turns() -> Result
     ])?;
     f.add("Diagnose a persistent external failure")?;
     f.add("Later work must wait")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(run.status.code(), Some(4));
     let error = String::from_utf8_lossy(&run.stderr);
     assert!(
@@ -19520,7 +19730,7 @@ fn checks_that_never_pass_stop_the_task_after_three_remediator_turns() -> Result
     );
     // A deliberate retry starts a new budget, and recovered infrastructure can pass.
     f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     f.no_scratch()?;
     Ok(())
@@ -19670,7 +19880,7 @@ fn a_running_repair_round_shows_why_once() -> Result {
         r#"test -f result.txt || exit 1; [ -f "$HOME/check-failed-once" ] && exit 0; touch "$HOME/check-failed-once"; /usr/bin/printf "test demo::adds ... FAILED\nthread 'demo::adds' (7) panicked at src/demo.rs:3:5:\nexpected 2, got 3\n"; exit 101"#,
     ])?;
     f.add("Show why the round runs")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("repair worker", || {
         Ok(f.scratch
             .path()
@@ -19739,7 +19949,7 @@ fn a_workers_own_doubts_go_to_the_checks_not_a_judge() -> Result {
     let f = Fixture::new()?;
     f.provider("worker-unsure")?;
     f.add("Unsure worker")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     // The worker left its criterion to the supervisor: the checks and independent judges
     // decide, so no remediator or repair worker runs.

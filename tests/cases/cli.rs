@@ -1748,7 +1748,7 @@ fn cli_stop_and_done_leave_paused_prerequisite_index_and_worktree_alone() -> Res
             })?;
             db.connection()
                 .execute("UPDATE attempts SET state='paused' WHERE id=?1", [b])?;
-            db.connection().execute("INSERT INTO execution_sessions(project_id,mode,state,reason,updated_at_ms) VALUES (1,'queue','paused','Paused B',?1)", [later])?;
+            db.connection().execute("INSERT INTO execution_sessions(project_id,state,reason,updated_at_ms) VALUES (1,'paused','Paused B',?1)", [later])?;
             let file = root.join("b-work.txt");
             std::fs::write(&file, "staged B\n")?;
             let output = Command::new("git")

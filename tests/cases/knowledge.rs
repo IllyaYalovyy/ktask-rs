@@ -529,10 +529,7 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
                 post["posted"]["message"].to_string(),
             )?;
         }
-        let outcome = f
-            .process_in(&other)
-            .args(["--json", "run", "--one"])
-            .output()?;
+        let outcome = f.process_in(&other).args(["--json", "run"]).output()?;
         assert!(outcome.status.success(), "scenario {scenario}: {outcome:?}");
         let prompt =
             fs::read_to_string(f.scratch.path().join(format!("review-prompt-{scenario}")))?;
@@ -695,12 +692,7 @@ fi
 "#,
     )?;
     f.add("Look up a proven checkpoint fix")?;
-    let mut run = Running(
-        f.process()
-            .args(["run", "--one"])
-            .stdout(Stdio::null())
-            .spawn()?,
-    );
+    let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     support::eventually("worker completes real knowledge calls", || {
         Ok(f.scratch
             .path()

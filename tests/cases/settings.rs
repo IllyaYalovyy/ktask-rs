@@ -347,7 +347,7 @@ fn import_into_new_clone(target: &Computer, exported: &str) -> Result {
 
 /// The first imported task succeeds, running the imported check from this clone.
 fn first_task_passes_its_checks(target: &Computer) -> Result {
-    let ran = target.ok(&["run", "--one"])?;
+    let ran = target.ok(&["run"])?;
     let task = target.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{ran}\n{task}");
     let check_steps: Vec<_> = task["attempts"][0]["steps"]
@@ -534,7 +534,7 @@ fn stored_resource_limits_round_trip_and_preview_on_another_computer() -> Result
     let old = partial(
         &target,
         "old.json",
-        r#""project":{"preferences":{"mouse":true}}"#,
+        r#""project":{"preferences":{"mouse":true,"run_mode":"single"}},"shared":{"user_defaults":{"run_mode":"single"}}"#,
     )?;
     target.ok(&["settings-import", &old])?;
     assert_eq!(target.ok(&["limits"])?, after);

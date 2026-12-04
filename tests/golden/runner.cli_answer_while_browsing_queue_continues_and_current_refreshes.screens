@@ -26,7 +26,7 @@
 │                                                                    ││codex/remediation / none    │
 │                                                                    ││Attempt 1 · Needs input ·   │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [r Answer] [F8 More]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT AFTER QUEUE ANSWER · 100x30 · keyboard
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
 │Queue complete.                                                                                   │
 │Inspect results in History, or add more work.                                                     │
-│Single run · complete                                                                             │
+│Queue run · complete                                                                              │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

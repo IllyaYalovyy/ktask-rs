@@ -28,7 +28,7 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Answer] [Enter Details] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION STOP DIALOG · 110x32 · keyboard
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Answer] [Enter Details] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE STOP REFUSED · 110x32 · keyboard
@@ -94,7 +94,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Answer] [Enter Details] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED QUESTION · 110x32 · keyboard

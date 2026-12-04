@@ -593,8 +593,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         );
     }
     if let Command::Run {
-        queue: _,
-        one,
         background,
         notify,
         continue_session,
@@ -620,7 +618,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                 storage_resume = Some(crate::runner::StorageResume {
                     pause: pause.clone(),
                     value: *to,
-                    queue_override: Some(!*one),
                 });
             } else {
                 let current = service
@@ -635,7 +632,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             }
         }
         let options = crate::runner::Options {
-            queue: !*one,
             notify: *notify,
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),

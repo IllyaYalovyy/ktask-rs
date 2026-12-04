@@ -562,7 +562,7 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     set(&f, "lens-minor-simplicity", "")?;
     set(&f, "hold-repair", "")?;
     f.add("Reviewed through lenses")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("repair after the three lens verdicts", || {
         Ok(f.scratch
             .path()
@@ -624,7 +624,7 @@ fn minor_only_lens_findings_are_recorded_and_never_request_a_repair() -> Result 
         "--lens",
         "simplicity",
     ])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
         "{}",
@@ -686,7 +686,7 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
         "security",
     ])?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert_eq!(
         run.status.code(),
         Some(4),

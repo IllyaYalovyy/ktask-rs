@@ -235,6 +235,53 @@ fn same_rows(
     Ok(true)
 }
 
+/// Translate an unfinished single-task run inside the schema transaction. The existing
+/// completion receipt, if any, already limits admission and needs no second marker.
+fn restore_session_intent(transaction: &Transaction<'_>, backup: &str) -> Result<()> {
+    let invalid =
+        format!("SELECT 1 FROM temp.{backup} WHERE mode IS NULL OR mode NOT IN ('queue','one')");
+    if transaction.prepare(&invalid)?.exists([])? {
+        return Err(Error::Incompatible(
+            "unrecognized execution session mode".into(),
+        ));
+    }
+    transaction.execute_batch(&format!(
+        "UPDATE execution_sessions AS s
+         SET state='waiting', reason='Intervention resolved; waiting for supervisor handoff'
+         WHERE s.project_id IN (SELECT project_id FROM temp.{backup} WHERE mode='one')
+           AND s.state='stopped' AND s.reason='Intervention resolved; Run one awaits explicit Run or Resume'
+           AND (s.stopped_after_task IS NULL OR s.completion_continuation_task IS NOT NULL)
+           AND EXISTS (
+               SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
+               WHERE t.project_id=s.project_id AND t.status='waiting' AND t.wait_reason='question'
+                 AND q.state='answered'
+                 AND NOT EXISTS (SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open')
+           );
+         UPDATE tasks SET stop_after_completion=1
+         WHERE id IN (
+             SELECT t.id FROM current_tasks t
+             JOIN execution_sessions s ON s.project_id=t.project_id
+             JOIN temp.{backup} old ON old.project_id=s.project_id AND old.mode='one'
+             WHERE s.stopped_after_task IS NULL
+               AND (s.state IN ('running','waiting','resume_requested','paused')
+                    OR (s.state='stopped' AND t.status='failed'))
+         );
+         UPDATE execution_sessions
+         SET observer_enabled=1
+         WHERE project_id IN (SELECT project_id FROM temp.{backup} WHERE mode='one')
+           AND (stopped_after_task IS NULL OR completion_continuation_task IS NOT NULL)
+           AND state IN ('running','waiting','resume_requested');
+         UPDATE execution_sessions
+         SET reason=CASE reason
+             WHEN 'Run one completed the current task' THEN 'Run stopped'
+             WHEN 'Intervention resolved; Run one awaits explicit Run or Resume' THEN 'Intervention resolved; use Run or Resume'
+             WHEN 'Intervention resolved; continuing task' THEN 'Intervention resolved; continuing queue'
+             ELSE reason END
+         WHERE project_id IN (SELECT project_id FROM temp.{backup} WHERE mode='one');"
+    ))?;
+    Ok(())
+}
+
 fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) -> Result<()> {
     let recorded_schema = Connection::open_in_memory()?;
     recorded_schema.execute_batch(recorded)?;
@@ -251,12 +298,21 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
 
     let old_tables = tables(&recorded_schema)?;
     let new_tables = tables(&desired_schema)?;
+    let session_columns = |schema| columns(schema, "execution_sessions");
+    let remove_session_mode = session_columns(&recorded_schema)?
+        .iter()
+        .any(|name| name == "mode")
+        && !session_columns(&desired_schema)?
+            .iter()
+            .any(|name| name == "mode");
     for table in &old_tables {
         if !new_tables.contains(table) {
             return Err(Error::Incompatible(format!("table {table} was removed")));
         }
         for column in columns(&recorded_schema, table)? {
-            if !columns(&desired_schema, table)?.contains(&column) {
+            if !columns(&desired_schema, table)?.contains(&column)
+                && !(remove_session_mode && table == "execution_sessions" && column == "mode")
+            {
                 return Err(Error::Incompatible(format!(
                     "column {table}.{column} was removed"
                 )));
@@ -307,8 +363,13 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
     for sql in missing_objects(transaction, &desired_schema)? {
         transaction.execute_batch(&sql)?;
     }
+    let mut legacy_sessions = None;
     for (index, table) in changed.iter().enumerate() {
-        let names = columns(&recorded_schema, table)?;
+        let mut names = columns(&recorded_schema, table)?;
+        let retired_mode = remove_session_mode && table.as_str() == "execution_sessions";
+        if retired_mode {
+            names.retain(|name| name != "mode");
+        }
         let list = names
             .iter()
             .map(|name| quote(name))
@@ -325,7 +386,17 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
                 "retained rows changed in {table}"
             )));
         }
-        transaction.execute_batch(&format!("DROP TABLE temp.{}", quote(&backup)))?;
+        let backup = quote(&backup);
+        if retired_mode {
+            legacy_sessions = Some(backup);
+        } else {
+            transaction.execute_batch(&format!("DROP TABLE temp.{backup}"))?;
+        }
+    }
+    if let Some(backup) = legacy_sessions {
+        // The tasks table may have needed reconciliation too.
+        restore_session_intent(transaction, &backup)?;
+        transaction.execute_batch(&format!("DROP TABLE temp.{backup}"))?;
     }
     for (name, sequence) in sequences {
         transaction.execute(

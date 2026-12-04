@@ -66,7 +66,7 @@ fn a_passing_check_with_too_much_evidence_completes_with_a_full_manifest() -> Re
         "printf x >> \"$HOME/check-runs\"; d=\"$KTASK_ARTIFACT_DIR\"; printf '\\211PNG\\r\\n\\032\\n' > \"$d/a-screen.png\"; head -c 64 /dev/zero > \"$d/b.bin\"; printf 'notes\\n' > \"$d/notes.txt\"; printf 'other\\n' > \"$d/other.txt\"; printf 'ran\\n' > \"$d/z-check.log\"; i=0; while [ $i -lt 300 ]; do : > \"$d/zz-$i\"; i=$((i+1)); done; test -f result.txt",
     )?;
     f.add("Keep more check evidence than allowed")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     let task = f.ok(&["show", "1", "--manifest"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
@@ -125,7 +125,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
     )?;
     f.ok(&["limits", "scratch_bytes", "--value", "1048576"])?;
     f.add("Repeat no deterministic breach")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     let task = f.ok(&["show", "1"])?;
     let pause = &task["attempts"][0]["resource_pause"];
@@ -136,7 +136,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
     assert_eq!(pause["proposal"], 4_194_304, "the ceiling covers the need");
     assert_eq!(check_runs(&f), "x");
 
-    let refused = f.process().args(["run", "--one"]).output()?;
+    let refused = f.process().args(["run"]).output()?;
     assert_eq!(refused.status.code(), Some(4), "{refused:?}");
     let error = String::from_utf8(refused.stderr)?;
     assert!(
@@ -146,10 +146,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
     );
     assert_eq!(check_runs(&f), "x", "the check is not re-run");
     for (value, expected) in [("100", "must be above"), ("999999999", "owner ceiling")] {
-        let rejected = f
-            .process()
-            .args(["run", "--one", "--raise", value])
-            .output()?;
+        let rejected = f.process().args(["run", "--raise", value]).output()?;
         assert_eq!(rejected.status.code(), Some(4), "{rejected:?}");
         assert!(
             String::from_utf8(rejected.stderr)?.contains(expected),
@@ -157,7 +154,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
         );
     }
 
-    let raised = f.process().args(["run", "--one", "--raise"]).output()?;
+    let raised = f.process().args(["run", "--raise"]).output()?;
     assert!(raised.status.success(), "{raised:?}");
     assert!(String::from_utf8(raised.stdout)?.contains("Raised scratch_bytes from 1048576"),);
     let task = f.ok(&["show", "1"])?;
@@ -178,7 +175,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
 fn an_oversized_transcript_stays_pending_without_pausing_the_finished_check() -> Result {
     let f = pending_transcript_fixture("Archive the recorded check later")?;
     f.provider("read-pending-check")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert!(task["attempts"][0]["resource_pause"].is_null(), "{task}");
@@ -197,7 +194,7 @@ fn an_oversized_transcript_stays_pending_without_pausing_the_finished_check() ->
     assert!(f.packet_artifact("review", "build").is_err());
 
     f.ok(&["limits", "artifact_file_bytes", "--value", "8192"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(check_runs(&f), "x", "the passed check is not run again");
     assert_eq!(
@@ -274,7 +271,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
     for (cols, rows) in SIZES {
         for mouse in [false, true] {
             let f = paused_producer_fixture("Resume from the terminal")?;
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
             f.state("paused")?;
             f.supervisor_stopped()?;
             let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
@@ -421,7 +418,7 @@ fn configuration_edits_limits_and_warns_by_keyboard_and_mouse_at_both_sizes() ->
         "for n in 1 2 3; do printf p > \"$KTASK_ARTIFACT_DIR/proof-$n.txt\"; done; test -f result.txt",
     )?;
     f.add("Measure the evidence a task needs")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let second_limit = "artifact_attempt_bytes";
     let used = setting(&f, second_limit)?["high_water"].as_u64().unwrap();
     f.ok(&["limits", second_limit, "--value", &used.to_string()])?;
@@ -651,7 +648,7 @@ fn limits_command_stores_project_and_instance_values_and_warns_at_task_start() -
         "for n in 1 2 3; do printf p > \"$KTASK_ARTIFACT_DIR/proof-$n.txt\"; done; test -f result.txt",
     )?;
     f.add("Record what a task needs")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(setting(&f, "artifact_attempt_files")?["high_water"], 4);
     f.ok(&["limits", "artifact_attempt_files", "--value", "5"])?;
     let warned = setting(&f, "artifact_attempt_files")?;
@@ -663,7 +660,7 @@ fn limits_command_stores_project_and_instance_values_and_warns_at_task_start() -
         "{warned}"
     );
     f.add("Warn before the next task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert!(f.db()?.connection().query_row(
         "SELECT EXISTS(SELECT 1 FROM attempt_output WHERE attempt_id=2 AND content LIKE 'Limit warning: artifact_attempt_files%')",
         [],
@@ -679,7 +676,7 @@ fn a_stored_scratch_limit_still_stops_a_runaway_producer() -> Result {
     f.provider("scratch-continuing-bytes")?;
     f.ok(&["limits", "scratch_bytes", "--value", "65536"])?;
     f.add("Stop the runaway producer")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     assert!(String::from_utf8_lossy(&run.stdout).contains("managed scratch exceeded"));
     assert!(!f.scratch.path().join("scratch-natural-completion").exists());
@@ -694,7 +691,7 @@ fn a_stored_scratch_limit_still_stops_a_runaway_producer() -> Result {
 fn kept_evidence_is_archived_or_recorded_as_truncated_when_the_runner_continues() -> Result {
     let f = Fixture::new()?;
     f.add("Leave evidence behind")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let kept = f.scratch.path().join("kept-evidence");
     fs::create_dir(&kept)?;
     fs::write(kept.join("late.txt"), "saved after an interruption\n")?;
@@ -710,7 +707,7 @@ fn kept_evidence_is_archived_or_recorded_as_truncated_when_the_runner_continues(
         )?;
     }
     f.add("Continue the runner")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert!(!kept.exists());
     let task = f.ok(&["show", "1"])?;
     assert!(
@@ -755,7 +752,7 @@ fn truncated_evidence_in_terminal(cols: u16, rows: u16, mouse: bool) -> Result {
         &f,
         "if [ ! -f \"$HOME/proof-created\" ]; then touch \"$HOME/proof-created\"; for n in 1 2 3 4 5; do printf p > \"$KTASK_ARTIFACT_DIR/proof-$n.txt\"; done; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; sleep 1; fi; test -f result.txt",
     )?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("paused")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     if mouse {
@@ -769,7 +766,7 @@ fn truncated_evidence_in_terminal(cols: u16, rows: u16, mouse: bool) -> Result {
     t.send("q")?;
     t.finish()?;
     f.ok(&["limits", "scratch_bytes", "--value", "4194304"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.screen("started", |s| s.contains("Queue complete"))?;
@@ -831,7 +828,7 @@ fn storage_pause(f: &Fixture) -> Result<Value> {
 
 fn assert_refused_without_work(f: &Fixture) -> Result {
     let before = recorded_work(f)?;
-    let refused = f.process().args(["run", "--one"]).output()?;
+    let refused = f.process().args(["run"]).output()?;
     assert_eq!(refused.status.code(), Some(4), "{refused:?}");
     let error = String::from_utf8(refused.stderr)?;
     assert!(
@@ -846,7 +843,7 @@ fn assert_refused_without_work(f: &Fixture) -> Result {
 fn raise_and_succeed(f: &Fixture) -> Result {
     // The proposal follows the current allocation, so read it just before raising.
     let pause = storage_pause(f)?;
-    let raised = f.process().args(["run", "--one", "--raise"]).output()?;
+    let raised = f.process().args(["run", "--raise"]).output()?;
     assert!(raised.status.success(), "{raised:?}");
     assert!(String::from_utf8(raised.stdout)?.contains("Raised storage_max_bytes from"));
     let task = f.ok(&["show", "1"])?;
@@ -869,7 +866,7 @@ fn output_refused_by_the_storage_budget_offers_raise_and_resume() -> Result {
         ),
     )?;
     f.add("Pause on the storage budget")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     assert!(
         String::from_utf8_lossy(&run.stdout).contains("shared storage capacity reserve"),
@@ -899,7 +896,7 @@ fn a_launch_refused_by_the_storage_budget_records_the_same_pause() -> Result {
         "printf x >> \"$HOME/check-runs\"; head -c 8388608 /dev/zero >> \"$XDG_STATE_HOME/ktask-dev/runner-1.log\"; test -f result.txt",
     )?;
     f.add("Refuse the next launch")?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     assert!(
         String::from_utf8_lossy(&run.stdout)
@@ -949,7 +946,7 @@ fn exited_checks_keep_verdict_and_exact_output_while_transcript_publication_is_p
         );
         check(&f, &command)?;
         f.add("Keep the recorded check")?;
-        let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+        let mut runner = Running(f.process().args(["run"]).spawn()?);
         let db = f.db()?;
         support::eventually(
             "check output is retained before the capacity change",
@@ -1025,7 +1022,7 @@ fn exited_checks_keep_verdict_and_exact_output_while_transcript_publication_is_p
             "--max-files",
             "100000",
         ])?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         let relative: String = db.connection().query_row(
             "SELECT relative_path FROM artifacts WHERE attempt_id=1 AND name='build'",
             [],
@@ -1063,7 +1060,7 @@ fn a_storage_pause_another_projects_budget_governs_cannot_be_raised_here() -> Re
     )?;
     f.add("Name the governing budget")?;
     let own = storage_budget(&f)?;
-    let run = f.process().args(["run", "--one"]).output()?;
+    let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     let pause = f.ok(&["show", "1"])?["attempts"][0]["resource_pause"].clone();
     assert!(pause["proposal"].is_null(), "{pause}");
@@ -1074,10 +1071,7 @@ fn a_storage_pause_another_projects_budget_governs_cannot_be_raised_here() -> Re
             .contains("Another project's smaller storage_max_bytes"),
         "{pause}"
     );
-    for args in [
-        &["run", "--one", "--raise"][..],
-        &["run", "--one", "--raise=9000000"],
-    ] {
+    for args in [&["run", "--raise"][..], &["run", "--raise=9000000"]] {
         let rejected = f.process().args(args).output()?;
         assert_eq!(rejected.status.code(), Some(4), "{rejected:?}");
         assert!(String::from_utf8(rejected.stderr)?.contains("Another project's"));
@@ -1085,7 +1079,7 @@ fn a_storage_pause_another_projects_budget_governs_cannot_be_raised_here() -> Re
     assert_eq!(storage_budget(&f)?, own);
     // Raising the governing budget resumes without a raise here.
     f.ok_in(&other, &["retention", "30", "--max-bytes", "1073741824"])?;
-    let resumed = f.process().args(["run", "--one"]).output()?;
+    let resumed = f.process().args(["run"]).output()?;
     assert!(resumed.status.success(), "{resumed:?}");
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(check_runs(&f), "xx");
@@ -1107,7 +1101,7 @@ fn a_launch_storage_raise_also_covers_the_paused_attempts_work_claim() -> Result
         ),
     )?;
     f.add("Resume with room for both reserves")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let paused = f.ok(&["show", "1"])?;
     assert_eq!(paused["status"], "paused", "{paused}");
     assert_eq!(
@@ -1130,7 +1124,7 @@ fn a_launch_storage_raise_also_covers_the_paused_attempts_work_claim() -> Result
         "--max-bytes",
         "1048576",
     ])?;
-    let launch = f.ok(&["run", "--one"])?;
+    let launch = f.ok(&["run"])?;
     let pause = &launch["storage_pause"];
     assert!(pause["bytes"]["proposal"].is_number(), "{launch}");
     assert!(pause["files"]["proposal"].is_null(), "{launch}");
@@ -1155,11 +1149,11 @@ fn a_launch_storage_raise_also_covers_the_paused_attempts_work_claim() -> Result
             .unwrap()
             .contains("Another project's")
     );
-    let session = || -> Result<(i64, String, String)> {
+    let session = || -> Result<(i64, String)> {
         Ok(db.connection().query_row(
-            "SELECT generation,mode,state FROM execution_sessions WHERE project_id=1",
+            "SELECT generation,state FROM execution_sessions WHERE project_id=1",
             [],
-            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+            |row| Ok((row.get(0)?, row.get(1)?)),
         )?)
     };
     let before_session = session()?;
@@ -1172,7 +1166,7 @@ fn a_launch_storage_raise_also_covers_the_paused_attempts_work_claim() -> Result
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
 
     f.ok_in(&peer, &["retention", "30", "--max-files", "1024"])?;
-    let refused = f.process().args(["run", "--one"]).output()?;
+    let refused = f.process().args(["run"]).output()?;
     assert_eq!(refused.status.code(), Some(4), "{refused:?}");
     assert!(String::from_utf8_lossy(&refused.stderr).contains("Resume refused"));
     let offered = f.ok(&["current"])?["storage_pause"].clone();

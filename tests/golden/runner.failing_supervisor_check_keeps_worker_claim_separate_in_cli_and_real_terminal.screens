@@ -36,7 +36,7 @@
 │Full log:                                                                                                             │
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/state/ktask-dev/evidence/attempt-1/step-49.log│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RAW LOG · 120x40 · keyboard+mouse
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail after 10 repair rounds · the remediator takes over                                                  │
 │Attempt failed (check); evaluating automatic recovery                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM ATTEMPT OUTPUT · 120x40 · keyboard+mouse
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-[r Retry] [s Stop] [D│[Refresh] [Up] [Down] [Close] [Copy]                                        │eadiness] [F8 More]
+[r Retry] [p Pause] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │sion] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM RESULTS · 120x40 · keyboard+mouse
@@ -159,7 +159,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │Attempt failed (chec│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Find] [Up] [Down] [Close] [Copy]             │────────────────────╯
-[r Retry] [s Stop] [D│                                                                            │eadiness] [F8 More]
+[r Retry] [p Pause] [│                                                                            │sion] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CLAIM HISTORY · 120x40 · keyboard

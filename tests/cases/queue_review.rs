@@ -916,7 +916,7 @@ fn queue_review_runner_prepares_new_drafts_before_the_next_task_starts() -> Resu
     )?;
     pending_review(&f)?;
 
-    let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("between-task planner starts", || {
         Ok(file(&f, "queue-review-started").exists().then_some(()))
     })?;
@@ -969,6 +969,39 @@ fn queue_review_runner_prepares_new_drafts_before_the_next_task_starts() -> Resu
 }
 
 #[test]
+fn stop_after_leaves_later_draft_preparation_for_the_next_run() -> Result {
+    let f = setup_runner()?;
+    f.add("Finish before preparing drafts")?;
+    f.add("Later ready work")?;
+    add_draft(&f, "Later draft", "Prepare after an explicit Run")?;
+    reply(&f, review_with_decisions(vec![cleanup_revision(3)]))?;
+    f.ok(&["stop-after", "1"])?;
+
+    assert_eq!(
+        f.ok(&["run"])?["message"],
+        "Stopped after task #1 completed"
+    );
+    assert_eq!(f.ok(&["show", "2"])?["attempts"], json!([]));
+    assert_eq!(
+        f.ok(&["show", "3"])?["revisions"][0]["preparation"],
+        Value::Null
+    );
+    assert!(!file(&f, "queue-review-calls").exists());
+
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "2"])?["state"], "done");
+    assert_eq!(
+        f.ok(&["show", "3"])?["revisions"][1]["preparation"]["decision"],
+        "revise"
+    );
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-calls"))?,
+        "review\n"
+    );
+    f.no_scratch()
+}
+
+#[test]
 fn queue_review_runner_continues_after_planner_refuses_preparation() -> Result {
     let f = setup_runner()?;
     f.fail_reviews(1)?;
@@ -976,10 +1009,7 @@ fn queue_review_runner_continues_after_planner_refuses_preparation() -> Result {
     fs::write(file(&f, "refuse-queue-review"), "")?;
     f.add("First task")?;
     f.add("Later task")?;
-    let result = f.bounded_output(
-        f.process().args(["run", "--queue"]),
-        "queue after planner refusal",
-    )?;
+    let result = f.bounded_output(f.process().args(["run"]), "queue after planner refusal")?;
     assert!(result.status.success(), "{result:?}");
     assert!(String::from_utf8_lossy(&result.stderr).contains("fixture planner refused"));
     assert_eq!(f.ok(&["show", "2"])?["state"], "done");
@@ -1004,7 +1034,7 @@ fn queue_review_runner_pause_interrupts_preparation_and_owner_can_retry_it() -> 
     f.add("Later task")?;
     reply(&f, review_with_decisions(vec![cleanup_revision(3)]))?;
     pending_review(&f)?;
-    let mut runner = Running(f.process().args(["run", "--queue"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("automatic preparation waits on the planner", || {
         Ok(file(&f, "queue-review-started").exists().then_some(()))
     })?;
@@ -1025,7 +1055,7 @@ fn queue_review_runner_pause_interrupts_preparation_and_owner_can_retry_it() -> 
 
     let prepared = f.ok(&["queue-review"])?;
     assert_eq!(prepared["prepared_drafts"][0]["revision"], 2);
-    f.ok(&["run", "--queue"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["state"], "done");
     assert_eq!(
         fs::read_to_string(file(&f, "queue-review-calls"))?,

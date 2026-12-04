@@ -20,7 +20,7 @@
 │• Current task attem│OK · Worker ownership                                                       │                    │
 │• Task created      │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Queue: stopped · command conflict: Task #1 stopped (protocol): command      │                    │
+│                    │Queue: waiting · command conflict: Task #1 stopped (protocol): command      │                    │
 │                    │conflict: Invalid agent assessment: EOF while parsing a value at line 1     │                    │
 │                    │column 0 The provider or environment failed 3 attempts in a row; another    │                    │
 │                    │retry would fail the same way.                                              │                    │
@@ -29,10 +29,10 @@
 │                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [s Stop] [r Retry] [u Refresh] [Close]                │                    │
+│                    │[c Checks] [m Models] [p Pause] [s Stop] [r Retry] [u Refresh] [Close]      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Retry] [s Stop] [D╰────────────────────────────────────────────────────────────────────────────╯eadiness] [F8 More]
+[r Retry] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯sion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse

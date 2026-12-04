@@ -182,7 +182,7 @@ fn claude_and_opencode_dependency_callbacks_resume_the_same_attempt() -> Result 
         let f = Fixture::new()?;
         f.agent(provider, script, "dependency")?;
         f.add("Provider dependency wait")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         let wait = f.ok(&["current"])?;
         assert_eq!(wait["state"], "needs_dependency", "{provider}: {wait}");
         let attempt = wait["attempts"][0]["id"].as_i64().unwrap();
@@ -192,7 +192,7 @@ fn claude_and_opencode_dependency_callbacks_resume_the_same_attempt() -> Result 
             b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
         )?;
         assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{provider}: {done}");
         assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
@@ -226,7 +226,7 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "review-once")?;
     f.add("Claude task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["lifecycle"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
@@ -288,7 +288,7 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
     f.agent("claude", CLAUDE, "normal")?;
     f.fail_checks(11)?;
     f.add("Claude remediator")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
     let calls = f.calls("claude")?;
     let roles: Vec<_> = calls.iter().map(|(model, ..)| model.as_str()).collect();
@@ -381,10 +381,7 @@ fn claude_limits_wait_for_the_reset_and_failures_spend_no_budget() -> Result {
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "fail")?;
     f.add("Broken provider")?;
-    assert_eq!(
-        f.process().args(["run", "--one"]).output()?.status.code(),
-        Some(4)
-    );
+    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "failed");
     assert_eq!(task["attempts_used"], 0);
@@ -416,7 +413,7 @@ fn opencode_runs_every_role_read_only_where_required_and_sums_step_usage() -> Re
     let f = Fixture::new()?;
     f.agent("opencode", OPENCODE, "normal")?;
     f.add("OpenCode task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["lifecycle"], "succeeded", "{task}");
     let calls = f.calls("opencode")?;
@@ -550,7 +547,7 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         crate::support::record("OFFLINE CONFIGURATION", mouse, &config);
         t.send("\x03")?;
         t.finish()?;
-        let result = f.process().args(["--json", "run", "--one"]).output()?;
+        let result = f.process().args(["--json", "run"]).output()?;
         assert!(!result.status.success());
         assert!(
             String::from_utf8_lossy(&result.stderr).contains("cannot enforce Agent network Off"),

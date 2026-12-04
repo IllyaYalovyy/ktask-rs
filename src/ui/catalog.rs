@@ -167,12 +167,12 @@ fn details(app: &App, task: &Task) -> String {
         },
     );
     let marker = if task.stop_after_completion {
-        "\nStop after completion"
+        "Stop after completion\n"
     } else {
         ""
     };
     format!(
-        "{}{marker}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
+        "{marker}{}\n#{} · {} · {}{}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
         revision.title,
         task.id,
         status,

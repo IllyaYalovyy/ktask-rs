@@ -1021,8 +1021,7 @@ is removed when its attempt directory is gone.
 
 ### execution_sessions
 
-One project-scoped execution intent. Ordinary Run opens a queue session. The one mode
-retains the intent of existing sessions and the legacy CLI flag. A waiting queue resumes
+One project-scoped execution intent. Run opens a queue session. A waiting queue resumes
 after an authorized intervention. Completing marked work consumes the task marker and records
 the stop in the transaction that closes the task. When a different task already owns the
 current work, attempt admission and observer launches may continue only that task while it
@@ -1034,7 +1033,6 @@ and clears the stop.
 | --- | --- | --- | --- |
 | `project_id` | INTEGER | no | Owning project. |
 | `generation` | INTEGER | no | Increments on each explicit Run. |
-| `mode` | TEXT | no | queue or one. |
 | `state` | TEXT | no | running, waiting, resume_requested, paused, stopped, completed. |
 | `reason` | TEXT | no | Durable reason for the current scheduler state. |
 | `updated_at_ms` | INTEGER | no | Last state change time. |

@@ -389,7 +389,7 @@ fn a_failed_check_is_investigated_beside_a_live_and_then_paused_runner() -> Resu
         .command()
         .arg("--project")
         .arg(fixture.project())
-        .args(["run", "--one"])
+        .args(["run"])
         .stdin(Stdio::null())
         .stdout(log.try_clone()?)
         .stderr(log)
@@ -458,7 +458,7 @@ fn a_failed_task_with_no_runner_is_investigated_without_changes() -> Result {
     ])?;
     fs::write(fixture.root().join("worker-fails"), "")?;
     // Every task turn ends without a verdict until the runner gives up.
-    let output = fixture.run(&["run", "--one"])?;
+    let output = fixture.run(&["run"])?;
     assert_eq!(output.status.code(), Some(4), "{output:?}");
     assert_eq!(fixture.ok(&["show", "1"])?["status"], "failed");
     fixture.ok(&["agent", "list"])?;
@@ -525,7 +525,7 @@ fn a_dependency_wait_and_a_healthy_idle_project_are_investigated_without_changes
         "--reproduction",
         "ktask-fixture-missing-tool: not found",
     ])?;
-    fixture.run(&["run", "--one"])?;
+    fixture.run(&["run"])?;
     assert_eq!(fixture.ok(&["show", "1"])?["status"], "dependency_wait");
     let before = fixture.untouched()?;
     let id = fixture.report(&[])?;

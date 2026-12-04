@@ -429,7 +429,7 @@ mod tests {
         )?;
         service.finish_run(&run, "failed", Some("check"), "Failed", None)?;
         let id = service.project_id;
-        service.start_execution_session(true)?;
+        service.start_execution_session()?;
         service.db.connection().execute(
             "INSERT INTO launch_storage_pauses
              SELECT project_id,?2,generation,900000,10,1048576,100000

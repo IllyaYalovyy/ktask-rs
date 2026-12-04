@@ -2,7 +2,7 @@
  project : ! #1 Recover committed prerequisite request
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Needs dependency · <t> · attempt 1 of 3                                                           │
+│Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
 │✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
 │Why: Make fixture-rg executable on PATH                                                           │
@@ -12,6 +12,7 @@
 │  not found                                     ││Proof: result.txt contains verified             │
 │• Entered Baseline                              ││                                                │
 │• Current task attempt recorded                 ││                                                │
+│• Stop after completion set                     ││                                                │
 │• Task created                                  ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -22,8 +23,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Clear stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

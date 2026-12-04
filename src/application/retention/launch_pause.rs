@@ -260,8 +260,7 @@ impl Service {
         &mut self,
         expected: &LaunchStoragePause,
         value: Option<u64>,
-        queue_override: Option<bool>,
-    ) -> Result<bool> {
+    ) -> Result<()> {
         let project = self.project_id;
         let tx = self
             .db
@@ -320,14 +319,8 @@ impl Service {
             validate_policy(next)?;
             write_policy(&tx, project, next)?;
         }
-        let saved_queue = tx.query_row(
-            "SELECT mode='queue' FROM execution_sessions WHERE project_id=?1",
-            [project],
-            |row| row.get(0),
-        )?;
-        let queue = queue_override.unwrap_or(saved_queue);
-        session::start_session(&tx, project, queue)?;
+        session::start_session(&tx, project)?;
         tx.commit()?;
-        Ok(queue)
+        Ok(())
     }
 }

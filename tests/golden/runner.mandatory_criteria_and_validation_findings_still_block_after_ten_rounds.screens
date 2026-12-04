@@ -18,7 +18,7 @@
 │• Entered Verify                 ││                                 │
 │• Entered Validate               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS minor-required · 70x22 · keyboard
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                 ││                                 │
 │• Entered Validate               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Retry] [p Pause] [s Stop] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS validation-critical · 70x22 · mouse

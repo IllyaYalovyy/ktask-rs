@@ -695,13 +695,11 @@ attempts in a row
 do next. An unresolved failure never advances the queue. Human work/approval/questions stop
 automatic work.
 
-Use `ktask stop-after ID` to place a marker and `ktask stop-after ID --clear` to remove it.
-`current`, `show` and `list` expose it as `stop_after_completion` in JSON. `run` continues in
-queue order and `--background` detaches. `resume` and `retry` still start with current.
-For script compatibility, `run --queue` is an alias for `run` and `run --one` keeps its
-invocation-scoped single-task behavior. In-progress sessions retain their original intent.
-Plain Run always requests a queue session. Old saved run preferences and settings exports are
-read without applying their run mode, and `defaults --run-mode` has been removed.
+Use `ktask stop-after ID` to mark any unfinished task and `ktask stop-after ID --clear`
+to remove the marker. `current`, `show` and `list` expose it as `stop_after_completion` in JSON.
+`run`, `resume` and `retry` continue in queue order from the current task. Completing a
+marked task consumes its marker and ends the run before another task starts. `--background`
+detaches the supervisor.
 
 `pause` stops the runner and waits for it;
 `answer ID --text TEXT` saves an answer and the task continues. `stop ID` returns a live task to

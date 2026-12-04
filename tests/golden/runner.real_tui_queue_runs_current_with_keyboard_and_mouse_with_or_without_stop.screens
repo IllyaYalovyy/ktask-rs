@@ -136,6 +136,52 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT STOP RECEIPT · 70x22 · keyboard+mouse
+ project : ○ #3 Task after the marker
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Ready                                                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Stopped after task #2 completed││Goal: Create result.txt containi…│
+│• Task created                   ││Proof: result.txt contains verif…│
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STOP AFTER IN MORE ACTIONS · 70x22 · mouse
+ project : ○ #1 First configured task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 3 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #1   Pending  First configured task          │ │ Task #2          │
+│› #2   Pending  Selected later task            │ │› D  Mark done    │
+│  #3   Pending  Task after the marker          │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Current #1       │
+│                                               │ │  r  Run          │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+╰───────────────────────────────────────────────╯ ╰ 1–10 of 17 ──────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT BEFORE RUN marked=false · 120x30 · keyboard+mouse
  project : ○ #1 First configured task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
@@ -266,8 +312,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 3 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending  First configured task                              codex/execution││Selected later task               │
-│› #2   Pending  [Stop after] Selected later task                   codex/execution││Stop after completion             │
+│  #1   Pending  First configured task                              codex/execution││Stop after completion             │
+│› #2   Pending  [Stop after] Selected later task                   codex/execution││Selected later task               │
 │  #3   Pending  Task after the marker                              codex/execution││#2 · Queued · AI                  │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Create result.txt containing│
@@ -320,5 +366,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [i Insert] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT STOP RECEIPT · 120x30 · keyboard+mouse
+ project : ○ #3 Task after the marker
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Stopped after task #2 completed                         ││Goal: Create result.txt containing verified               │
+│• Task created                                            ││Proof: result.txt contains verified                       │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

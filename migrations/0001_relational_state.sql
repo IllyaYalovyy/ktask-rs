@@ -107,7 +107,6 @@ CREATE TABLE project_delivery (
 CREATE TABLE execution_sessions (
     project_id INTEGER PRIMARY KEY REFERENCES projects(id),
     generation INTEGER NOT NULL DEFAULT 1 CHECK (generation > 0),
-    mode TEXT NOT NULL CHECK (mode IN ('queue', 'one')),
     state TEXT NOT NULL CHECK (state IN ('running', 'waiting', 'resume_requested', 'paused', 'stopped', 'completed')),
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
     updated_at_ms INTEGER NOT NULL CHECK (updated_at_ms >= 0),

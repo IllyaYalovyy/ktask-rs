@@ -1127,7 +1127,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
     let preview = own.defaults_preview(&config)?;
 
     // A live queue session or attempt refuses without changing anything.
-    own.start_execution_session(true)?;
+    own.start_execution_session()?;
     let error = own
         .apply_user_defaults(&config, &preview)
         .unwrap_err()

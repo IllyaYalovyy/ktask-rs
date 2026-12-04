@@ -63,7 +63,7 @@ exec /usr/bin/git "$@"
 "#,
         )?;
         f.add("Restore local preparation and deliver the original work")?;
-        f.ok(&["run", "--queue", "--background"])?;
+        f.ok(&["run", "--background"])?;
         f.state("succeeded")?;
         let branch = f.git(&["branch", "--show-current"])?;
         let branch = branch.trim();
@@ -133,7 +133,7 @@ fi
 exec /usr/bin/git "$@"
 "#,
         )?;
-        f.ok(&["run", "--queue", "--background"])?;
+        f.ok(&["run", "--background"])?;
         f.state("succeeded")?;
         assert!(f.root.join("observer-repaired").is_file(), "{gate}");
         assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint, "{gate}");
@@ -176,7 +176,7 @@ fn direct_delivery_preserves_local_commits_and_publishes_only_verified_work() ->
         fs::write(f.root.join("owner-dirty.txt"), "owner untracked\n")?;
         f.ok(&["delivery", "--mode", "direct"])?;
         f.add("Check and deliver from remote main")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         assert_eq!(f.git(&["branch", "--show-current"])?.trim(), owner_branch);
         f.git(&["merge-base", "--is-ancestor", owner.trim(), "HEAD"])?;
@@ -212,7 +212,7 @@ fn conflicting_owner_commit_is_named_and_retained_while_direct_queue_finishes() 
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Publish verified result")?;
     f.add("Continue despite overlapping local history")?;
-    f.ok(&["run", "--queue", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("second task succeeds", || {
         Ok((f.ok(&["show", "2"])?["status"] == "succeeded").then_some(()))
     })?;
@@ -295,7 +295,7 @@ fn direct_delivery_preserves_ignored_files_at_incoming_path_collisions() -> Resu
     f.git_in(&peer, &["push", "origin", "main"])?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Deliver over incoming ignored-path collisions")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         f.git(&["show", "stash@{0}^3:ignored-file"])?,
@@ -365,7 +365,7 @@ fn direct_delivery_preserves_ignored_bytes_when_remote_advances_after_checks() -
     ])?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Publish after checking a changing base")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         f.git(&["show", "stash@{0}^3:ignore-me"])?,
@@ -388,7 +388,7 @@ fn direct_delivery_reviews_and_publishes_owned_prerequisite_work() -> Result {
     f.fail_checks(11)?;
     f.provider("judge-insert")?;
     f.add("Retain unfinished work for the prerequisite")?;
-    f.ok(&["run", "--queue"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     assert_eq!(
@@ -411,7 +411,7 @@ fn overlapping_owner_edit_stays_in_named_stash_while_queue_continues() -> Result
     fs::write(f.root.join("result.txt"), "owner version\n")?;
     f.add("Write reviewed version")?;
     f.add("Continue after the first task")?;
-    f.ok(&["run", "--queue"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
@@ -432,7 +432,7 @@ fn stale_checkpoint_resume_stop_run_and_restart_recover_without_losing_stash() -
     let f = Fixture::new()?;
     let (expected, current) = checkpoint_intent(&f, true)?;
     for _ in 0..2 {
-        let resumed = f.ok(&["run", "--one"])?;
+        let resumed = f.ok(&["run"])?;
         assert!(resumed["message"].to_string().contains(&expected));
         assert!(resumed["message"].to_string().contains(&current));
         assert!(resumed["message"].to_string().contains("restart 1"));
@@ -442,7 +442,7 @@ fn stale_checkpoint_resume_stop_run_and_restart_recover_without_losing_stash() -
         f.git(&["stash", "list", "--format=%gs"])?
             .contains("ktask: task #1 attempt #1")
     );
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let db = f.db()?;
     let (stage, head, target): (String, Option<String>, Option<i64>) = db.connection().query_row(
@@ -495,7 +495,6 @@ fn restart_command_recovers_stale_checkpoint_in_private_project() -> Result {
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     let service = Service::open(f.db()?, &f.root, None)?;
     let session = service.execution_session()?.expect("restart session");
-    assert_eq!(session.mode, "queue");
     assert_eq!(session.state, "completed");
     let event: String = f.db()?.connection().query_row("SELECT message FROM events WHERE kind='task.restart_requested' AND task_id=1 ORDER BY id DESC LIMIT 1",[],|r|r.get(0))?;
     assert_eq!(event, "Restart requested by ai repair-bot");
@@ -513,7 +512,7 @@ fn unpublished_checkpoint_below_owner_commit_blocks_automatic_retirement() -> Re
     f.git(&["commit", "-qm", "owner work after checkpoint"])?;
     let current = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     f.ok(&["stop", "1"])?;
-    let stopped = f.ok(&["run", "--one"])?;
+    let stopped = f.ok(&["run"])?;
     let message = stopped["message"].to_string();
     assert!(
         message.contains(&expected) && message.contains(&current) && message.contains("restart 1"),
@@ -537,7 +536,7 @@ fn created_but_unacknowledged_checkpoint_is_inherited_and_reverified() -> Result
     f.git(&["commit", "-qm", "ktask: task #1, attempt #1"])?;
     let checkpoint = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     f.ok(&["stop", "1"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let stage: String = f.db()?.connection().query_row(
         "SELECT stage FROM attempt_delivery WHERE attempt_id=1",
@@ -643,13 +642,13 @@ fn inherited_checkpoint_survives_stop_run_and_repeated_restart() -> Result {
         f.add("Leave the successor queued when stopping after the checkpoint task")?;
         interrupt_inherited_checkpoint(&f, &checkpoint, "successor")?;
         f.ok(&["stop", "1"])?;
+        f.ok(&["stop-after", "1"])?;
         if restart {
             interrupt_inherited_checkpoint(&f, &checkpoint, "next-successor")?;
-            f.ok(&["stop-after", "1"])?;
             let result = f.ok(&["restart", "1"])?;
             assert_eq!(result["message"], "Stopped after task #1 completed");
         } else {
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
         }
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         let successor = f.ok(&["show", "2"])?;
@@ -690,7 +689,7 @@ fn inherited_checkpoint_below_owner_commit_remains_tracked() -> Result {
     f.git(&["commit", "-qm", "owner work after inherited checkpoint"])?;
     let owner_head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     f.ok(&["stop", "1"])?;
-    let result = f.ok(&["run", "--one"])?;
+    let result = f.ok(&["run"])?;
     let message = result["message"].to_string();
     assert!(message.contains(&checkpoint) && message.contains(&owner_head));
     assert!(message.contains("ktask restart 1"));
@@ -730,7 +729,7 @@ fn amended_unacknowledged_checkpoint_is_preserved_and_reverified() -> Result {
     let amended = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     assert_ne!(first, amended);
     f.ok(&["stop", "1"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let head: String = f.db()?.connection().query_row(
         "SELECT checkpoint_head FROM attempt_delivery WHERE attempt_id=1",
@@ -755,7 +754,7 @@ fn recovery_record_survives_interruption_before_next_attempt() -> Result {
             .is_err()
     );
     drop(service);
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     Ok(())
 }
@@ -852,7 +851,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Retain verified checkpoint")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("checkpoint before push", || {
         Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
     })?;
@@ -896,7 +895,7 @@ fn stopped_checkpoint_uses_current_delivery_settings_in_real_remotes() -> Result
             }
             _ => Some(("origin", "main")),
         };
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded", "{change}");
         assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint, "{change}");
         if let Some((remote, branch)) = target {
@@ -938,7 +937,7 @@ fn stopped_direct_checkpoint_can_change_to_pull_request_delivery() -> Result {
     mock_pr_destination(&f, "origin")?;
     gh(&f, false)?;
     f.ok(&["delivery", "--mode", "pr"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         f.git(&["ls-remote", "origin", "refs/heads/main"])?,
@@ -972,7 +971,7 @@ case " $* " in *" push "*) touch "$HOME/push-waiting"; sleep 30;; esac
 exec /usr/bin/git "$@"
 "#,
     )?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("retargeted checkpoint before push", || {
         Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
     })?;
@@ -980,7 +979,7 @@ exec /usr/bin/git "$@"
     assert!(runner.0.wait()?.success());
     f.ok(&["stop", "1"])?;
     fs::remove_file(f.scratch.path().join("bin/git"))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert!(
         f.git(&["ls-remote", "origin", "refs/heads/alternate"])?
@@ -1032,7 +1031,7 @@ fn retargeted_direct_conflict_repairs_on_the_new_branch() -> Result {
     let checkpoint = stopped_checkpoint(&f)?;
     let main = remote_alternate_conflict(&f)?;
     f.provider("resolve-conflict")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.git(&["branch", "--show-current"])?.trim(), "alternate");
     assert_eq!(
@@ -1196,7 +1195,7 @@ fn divergent_local_destination_branch_is_preserved() -> Result {
     let divergent = f.git(&["rev-parse", "HEAD"])?;
     f.git(&["switch", "main"])?;
     f.ok(&["delivery", "--base", "alternate"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint);
     assert_eq!(f.git(&["rev-parse", "alternate"])?, divergent);
@@ -1223,7 +1222,7 @@ esac
 exec /usr/bin/git "$@"
 "#,
     )?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("branch switched before acknowledgement", || {
         Ok(f.scratch
             .path()
@@ -1241,7 +1240,7 @@ exec /usr/bin/git "$@"
     )?;
     assert_eq!(pending, 1);
     fs::remove_file(f.scratch.path().join("bin/git"))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint);
     assert_eq!(f.git(&["ls-remote", "origin", "refs/heads/main"])?, main);
@@ -1327,7 +1326,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Retry preparation fetch")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     one_attempt(&f)
 }
@@ -1406,6 +1405,7 @@ fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
 
 fn assert_push_clock(cols: u16, rows: u16, mouse: bool, crashed: bool) -> Result {
     let f = Fixture::new()?;
+    let _observer = super::hold_fixture_observer(&f)?;
     let bare = remote(&f)?;
     support::write_executable(
         &f.scratch.path().join("bin/git"),
@@ -1418,7 +1418,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Recover push timing")?;
-    f.ok(&["run", "--one", "--background"])?;
+    f.ok(&["run", "--background"])?;
     support::eventually("push held", || {
         Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
     })?;
@@ -1528,7 +1528,7 @@ fn pr_creation_ack_loss_is_reconciled_without_duplicate_and_url_is_visible() -> 
     let f = pr_fixture()?;
     gh(&f, true)?;
     f.add("Publish useful PR description")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let calls = fs::read_to_string(f.scratch.path().join("gh-calls"))?;
     assert_eq!(calls.matches("pr create").count(), 1, "{calls}");
     assert!(calls.contains("--repo github.com/owner/repo"), "{calls}");
@@ -1603,7 +1603,7 @@ exec /usr/bin/git "$@"
 "#,
     )?;
     f.add("Keep credit for the delivered commit")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("direct push landed before acknowledgement", || {
         Ok(f.scratch.path().join("push-done").exists().then_some(()))
     })?;
@@ -1622,7 +1622,7 @@ exec /usr/bin/git "$@"
     };
     assert_eq!(receipt()?, (base.clone(), Some(head.clone()), None));
 
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     one_attempt(&f)?;
     let commit = format!("Commit: {head}");
@@ -1661,7 +1661,7 @@ exec /usr/bin/git "$@"
 "#,
     )?;
     f.add("Reconcile pushed checkpoint")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("push completed before ack", || {
         Ok(f.scratch.path().join("push-done").exists().then_some(()))
     })?;
@@ -1689,7 +1689,7 @@ exec /usr/bin/git "$@"
         }
     }
     peer_commit(&f, "main", "remote.txt")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert!(f.root.join("remote.txt").exists());
     one_attempt(&f)?;
@@ -1733,12 +1733,12 @@ exec /usr/bin/git "$@"
 fn external_pr_branch_tip_is_never_overwritten() -> Result {
     let f = pr_fixture()?;
     f.add("First verified task")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let branch = f.git(&["branch", "--show-current"])?;
     peer_commit(&f, branch.trim(), "external.txt")?;
     let external = f.git_in(&f.scratch.path().join("peer"), &["rev-parse", "HEAD"])?;
     f.add("Must retain foreign PR tip")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["status"], "paused");
     let actual = f.git(&[
         "ls-remote",
@@ -1752,13 +1752,13 @@ fn external_pr_branch_tip_is_never_overwritten() -> Result {
 fn merged_deleted_pr_branch_is_safely_recreated_for_later_work() -> Result {
     let f = pr_fixture()?;
     f.add("First PR")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let branch = f.git(&["branch", "--show-current"])?;
     f.git(&["push", "origin", "HEAD:refs/heads/main"])?;
     f.git(&["push", "origin", "--delete", branch.trim()])?;
     fs::remove_file(f.scratch.path().join("pr-created"))?;
     f.add("Changes after merged PR")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     let calls = fs::read_to_string(f.scratch.path().join("gh-calls"))?;
     assert_eq!(calls.matches("pr create").count(), 2, "{calls}");
@@ -1786,7 +1786,7 @@ fn delivery_config_rejects_invalid_refs_stale_edits_and_live_changes() -> Result
     assert_eq!(f.ok(&["delivery"])?, changed);
     f.provider("slow")?;
     f.add("Lock configuration")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("live attempt", || {
         Ok((f.ok(&["show", "1"])?["status"] == "running").then_some(()))
     })?;
@@ -1841,7 +1841,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Reconcile completed rebase")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("rebase completed before save", || {
         Ok(f.scratch.path().join("rebase-done").exists().then_some(()))
     })?;
@@ -1851,7 +1851,7 @@ exec /usr/bin/git "$@"
     runner.0.wait()?;
     f.guardian_finished()?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "running");
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
     assert!(calls.matches("review").count() >= 2, "{calls}");
@@ -1915,12 +1915,12 @@ exec /usr/bin/git "$@"
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Adjust delivery deadline")?;
     f.ok(&["edit", "1", "--timeout-ms", "500"])?;
-    let out = f.process().args(["run", "--one"]).output()?;
+    let out = f.process().args(["run"]).output()?;
     assert!(!out.status.success());
     assert_eq!(f.ok(&["show", "1"])?["status"], "failed");
     fs::write(f.scratch.path().join("fetch-released"), "")?;
     f.ok(&["edit", "1", "--timeout-ms", "30000"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     Ok(())
 }
@@ -1990,7 +1990,7 @@ fn changed_delivery_policy_never_publishes_a_failed_local_tasks_unreviewed_basel
             gh(&f, false)?;
         }
         f.ok(&["delivery", "--mode", mode])?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused", "{mode}/{branch}");
         assert_eq!(f.git(&["rev-parse", "HEAD"])?, baseline);
         assert_eq!(
@@ -2011,6 +2011,7 @@ fn changed_delivery_policy_never_publishes_a_failed_local_tasks_unreviewed_basel
 #[test]
 fn repeated_remote_churn_has_a_durable_bound_and_explicit_restart() -> Result {
     let f = Fixture::new()?;
+    let _observer = super::hold_fixture_observer(&f)?;
     remote(&f)?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.ok(&[
@@ -2028,7 +2029,7 @@ if [ ! -f "$HOME/remote-settled" ]; then
 fi"#,
     ])?;
     f.add("Bound remote synchronization")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "paused");
     assert!(task.to_string().contains("six synchronization cycles"));
@@ -2042,7 +2043,7 @@ fi"#,
     let head = f.git(&["rev-parse", "HEAD"])?;
     let calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
     assert_eq!(calls.matches("review").count(), 7, "{calls}");
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, head);
     assert_eq!(
@@ -2066,7 +2067,7 @@ fi"#,
         "--reason",
         "Remote settled; explicitly restart bounded sync",
     ])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     let counts: Vec<i64> = f
         .db()?
@@ -2135,7 +2136,7 @@ fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
             ])?;
             mutating_hook(&f, change)?;
             f.add("Verify what commit hooks committed")?;
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
             let case = format!("{mode}/{change}");
             let task = f.ok(&["show", "1"])?;
             assert_eq!(task["status"], "succeeded", "{case}: {task}");
@@ -2214,7 +2215,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
         "#!/bin/sh\n[ -f \"$HOME/committed\" ] && exit 0\ntouch \"$HOME/committed\"\nsleep 30\n",
     )?;
     f.add("Recover a hook-changed checkpoint")?;
-    let mut runner = Running(f.process().args(["run", "--one"]).spawn()?);
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("hook-changed commit before it is recorded", || {
         Ok(f.scratch.path().join("committed").exists().then_some(()))
     })?;
@@ -2227,7 +2228,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
     runner.0.kill()?;
     runner.0.wait()?;
     f.guardian_finished()?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert!(
@@ -2302,8 +2303,9 @@ fn remote_ref(bare: &Path, reference: &str) -> Result<Option<String>> {
 }
 
 fn assert_hook_rejection_then_retry(f: &Fixture, bare: &Path, reference: &str) -> Result {
+    let _observer = super::hold_fixture_observer(f)?;
     let before = remote_ref(bare, reference)?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "paused", "{task}");
     assert!(
@@ -2324,7 +2326,7 @@ fn assert_hook_rejection_then_retry(f: &Fixture, bare: &Path, reference: &str) -
     assert!(f.root.join("result.txt").exists());
 
     fs::write(f.scratch.path().join("hook-open"), "")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint);
     assert_eq!(remote_ref(bare, reference)?, Some(checkpoint.trim().into()));
@@ -2348,7 +2350,7 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     rejecting_pre_push_hook(&f)?;
     f.add("PR delivery behind a hook")?;
     let branch = {
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         f.git(&["branch", "--show-current"])?
     };
     let reference = format!("refs/heads/{}", branch.trim());
@@ -2362,7 +2364,7 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     assert!(!f.scratch.path().join("pr-created").exists());
     let checkpoint = f.git(&["rev-parse", "HEAD"])?;
     fs::write(f.scratch.path().join("hook-open"), "")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         remote_ref(&bare, &reference)?,
@@ -2403,7 +2405,7 @@ fn delivery_retry_rechecks_from_the_stage_that_changed_the_worktree() -> Result 
             )?;
         }
         f.add("Verify worktree changes before retrying delivery")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded", "{mode}");
         assert_eq!(recheck_sources(&f)?, [source], "{mode}");
         assert_eq!(
@@ -2485,7 +2487,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         )?;
         let start = || {
             f.process()
-                .args(["run", "--one"])
+                .args(["run"])
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .spawn()
@@ -2552,7 +2554,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         assert!(runner.0.wait()?.success());
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
         fs::write(scratch.join("resume-repair"), "")?;
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         one_attempt(&f)?;
         let branch = f.git(&["branch", "--show-current"])?;
         assert_eq!(
@@ -2608,6 +2610,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
 #[test]
 fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     let f = Fixture::new()?;
+    let _observer = super::hold_fixture_observer(&f)?;
     let bare = delivery_repair_fixture(&f)?;
     let scratch = f.scratch.path();
     fs::write(scratch.join("count-delivery-repair"), "")?;
@@ -2622,7 +2625,7 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     f.ok(&["check-set", "build", "--command", check.to_str().unwrap()])?;
     let mut supervisor = Running(
         f.process()
-            .args(["run", "--one"])
+            .args(["run"])
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()?,
@@ -2671,7 +2674,7 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     })?;
     fs::write(scratch.join("release-repair-check"), "")?;
 
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(
@@ -2701,7 +2704,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
         if scenario == "available" {
             tool()?;
         }
-        f.ok(&["run", "--one"])?;
+        f.ok(&["run"])?;
         if scenario == "missing" {
             let waiting = f.ok(&["show", "1"])?;
             assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
@@ -2714,7 +2717,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
             assert!(pending.contains("Write the approved release manifest"));
             tool()?;
             assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-            f.ok(&["run", "--one"])?;
+            f.ok(&["run"])?;
         }
 
         let task = f.ok(&["show", "1"])?;
@@ -2754,7 +2757,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
 fn delivery_repair_rechecks_and_pushes_without_owner_resume() -> Result {
     let f = Fixture::new()?;
     let bare = delivery_repair_fixture(&f)?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(
@@ -2787,7 +2790,7 @@ fn repeated_delivery_plan_on_unchanged_evidence_is_rejected() -> Result {
     let initial = remote_ref(&bare, "refs/heads/main")?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Keep the protected remote unchanged")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "paused", "{task}");
     assert!(

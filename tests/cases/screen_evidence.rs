@@ -65,7 +65,7 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
     let reference = format!("artifact:{ARTIFACT}");
     let f = declared_project(&command, Some(&reference))?;
     let head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("check-base"))?,
@@ -160,7 +160,7 @@ fn report_required_and_the_producer_survive_export_and_import() -> Result {
             "The result exists",
         ],
     )?;
-    source.ok_in(&target, &["run", "--one"])?;
+    source.ok_in(&target, &["run"])?;
     for role in ["review", "validation"] {
         let prompt = prompt(&source, role)?;
         assert!(prompt.contains(REVIEW), "{prompt}");
@@ -192,7 +192,7 @@ fn an_unrelated_project_with_golden_files_receives_ordinary_review() -> Result {
         "test -f result.txt; printf 'unrelated' > \"$KTASK_ARTIFACT_DIR/changed-screens.txt\"",
     ])?;
     f.add("Run ordinary review")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     for role in ["review", "validation"] {
         let prompt = prompt(&f, role)?;
@@ -243,7 +243,7 @@ fn a_report_over_the_artifact_limit_is_unavailable() -> Result {
         "--ceiling",
         "1024",
     ])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     for role in ["review", "validation"] {
         assert_unavailable(
@@ -257,7 +257,7 @@ fn a_report_over_the_artifact_limit_is_unavailable() -> Result {
 #[test]
 fn missing_stale_or_pruned_artifacts_are_unavailable() -> Result {
     let f = declared_project(&artifact_command(), Some(&format!("artifact:{ARTIFACT}")))?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     assert!(packet(&f)?.contains("Retained artifact #"));
     let db = f.db()?;
@@ -288,7 +288,7 @@ fn missing_stale_or_pruned_artifacts_are_unavailable() -> Result {
 #[test]
 fn only_an_explicit_none_in_a_complete_result_is_zero_change_proof() -> Result {
     let f = declared_project("true", None)?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     assert_unavailable(&packet(&f)?, "needs an explicit artifact reference");
     let db = f.db()?;
@@ -318,7 +318,7 @@ fn a_retried_review_resolves_evidence_from_the_reused_check_step() -> Result {
     );
     let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
     f.provider("reuse-unchanged")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("check-runs"))?,
@@ -353,13 +353,13 @@ fn a_new_comparison_base_invalidates_same_tree_evidence() -> Result {
     let command = "printf '%s\\n' \"$KTASK_BASE_COMMIT\" >> \"$HOME/check-bases\"";
     let f = declared_project(command, Some("none"))?;
     let original = f.git(&["rev-parse", "HEAD"])?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     f.state("succeeded")?;
     let delivered = f.git(&["rev-parse", "HEAD"])?;
     assert_ne!(original, delivered);
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Check identical source against a new base")?;
-    f.ok(&["run", "--one"])?;
+    f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("check-bases"))?,
         format!("{original}{delivered}")

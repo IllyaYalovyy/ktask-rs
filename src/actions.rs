@@ -71,9 +71,8 @@ impl App {
                 allows(current, TaskAction::Pause)
                     || self.execution_session.as_ref().is_some_and(|session| {
                         // A dormant queue can still start after an intervention.
-                        session.mode == "queue"
-                            && (session.observer_enabled
-                                || matches!(session.state.as_str(), "running" | "resume_requested"))
+                        session.observer_enabled
+                            || matches!(session.state.as_str(), "running" | "resume_requested")
                     })
             }
             Action::Stop => queue_or_current && allows(self.stop_target(), TaskAction::Stop),

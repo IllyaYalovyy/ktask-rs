@@ -165,7 +165,7 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                 EXISTS(SELECT 1 FROM resource_pauses WHERE attempt_id=t.latest_attempt_id),
                 (SELECT report FROM attempts WHERE id=t.latest_attempt_id),
                 coalesce(s.state='paused',false),
-                s.mode='queue' AND coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')),
+                coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested')),
                 EXISTS(SELECT 1 FROM launch_storage_pauses p
                        WHERE p.project_id=t.project_id AND p.task_id=t.id AND p.generation=s.generation
                          AND (s.state IN ('running','paused') OR
