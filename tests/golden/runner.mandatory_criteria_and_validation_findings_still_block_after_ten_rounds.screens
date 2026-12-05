@@ -1,7 +1,7 @@
 @@ MANDATORY DECISION minor-required · 70x22 · keyboard
  project : ✗ #1 Mandatory evidence cannot be waived
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3 · repair round 10 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t>                          │
 │→ ✓ Verify×23 (reused from #1) → ✗ Review×23 <t> → ✗ Validate×23 <t>│
@@ -18,7 +18,7 @@
 │• Entered Verify                 ││                                 │
 │• Entered Validate               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS minor-required · 70x22 · keyboard
@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION validation-critical · 70x22 · mouse
  project : ✗ #1 Mandatory evidence cannot be waived
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3 · repair round 10 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t>                          │
 │→ ✓ Verify×23 (reused from #1) → ✓ Review×23 <t> → ✗ Validate×23 <t>│
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                 ││                                 │
 │• Entered Validate               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MANDATORY DECISION DETAILS validation-critical · 70x22 · mouse

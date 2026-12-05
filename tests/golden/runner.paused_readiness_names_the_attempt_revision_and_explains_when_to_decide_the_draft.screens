@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 70x22 · keyboard+mouse
  project : ! #1 Paused with a newer proposal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Draft                                                               │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 4 saved               ││                                 │
 │• revision 3 saved               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[v Approve] [n Reject] [o Report] [D Mark done] [c Models] [F8 More]
+[v Approve] [n Reject] [o Results] [D Mark done] [c Models] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 att…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED READINESS WITH A NEWER DRAFT · 120x34 · keyboard+mouse
@@ -256,7 +256,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT CAN BE DECIDED AFTER STOP · 120x34 · keyboard+mouse
  project : ! #1 Paused with a newer proposal
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Draft                                                                                                                 │
 │‖ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │Why: Pending revision 4 · Paused with a newer proposal                                                                │
@@ -285,6 +285,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[v Approve] [n Reject] [o Report] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
+[v Approve] [n Reject] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

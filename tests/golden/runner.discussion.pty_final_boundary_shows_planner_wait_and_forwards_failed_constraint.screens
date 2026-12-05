@@ -157,7 +157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ waiting for the planner · 140x45 · keyboard+mouse
@@ -203,7 +203,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ planner wait ended · 140x45 · keyboard+mouse
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ after the final boundary · 140x45 · keyboard+mouse
@@ -295,6 +295,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,7 +1,7 @@
 @@ SDK dependency wait · 100x28 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -24,13 +24,13 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 100x28 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -53,13 +53,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 100x28 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -82,7 +82,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 100x28 · keyboard+mouse
@@ -111,13 +111,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency declined
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SDK dependency wait · 140x45 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
 │Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
@@ -157,13 +157,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline dependency form · 140x45 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
 │Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
@@ -203,13 +203,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline requires a reason · 140x45 · keyboard+mouse
  project : ! #1 Build RetroWork for Linux
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
 │Why: sdk_component rust-std for x86_64-pc-windows-gnu has no local probe                                                                  │
@@ -249,7 +249,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Dependency declined and task complete · 140x45 · keyboard+mouse
@@ -295,6 +295,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency declined
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

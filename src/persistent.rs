@@ -1029,12 +1029,6 @@ impl StoredWorkspace {
             | DialogKind::RegisterProject
             | DialogKind::MoveProject
             | DialogKind::DeleteProject
-            | DialogKind::Reports
-            | DialogKind::Report { .. }
-            | DialogKind::ReportLimits(_)
-            | DialogKind::Fixes
-            | DialogKind::FixConfirm(_)
-            | DialogKind::FixView { .. }
             | DialogKind::QueueReview { .. }
             | DialogKind::Inspect { .. } => return Ok(true),
             DialogKind::Readiness
@@ -1711,7 +1705,6 @@ impl Backend for StoredWorkspace {
             ("k Storage", Action::Storage),
             ("R Limits", Action::ResourceLimits),
             ("b Build cache", Action::BuildCache),
-            ("i Report limits", Action::ReportLimits),
             ("E Export settings", Action::ExportSettings),
             ("o Import settings", Action::ImportSettings),
         ]

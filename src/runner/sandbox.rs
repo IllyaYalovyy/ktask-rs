@@ -55,30 +55,6 @@ impl Sandbox {
         Ok(sandbox)
     }
 
-    /// An agent fix works as the account: the host stays writable for it, but `protected`
-    /// paths are read-only (never the project's own folder inside one of them), it gains
-    /// no privileges, and it can neither see nor signal other processes.
-    pub fn for_repair(project: &Path, protected: &[PathBuf]) -> Result<Self> {
-        let project = project.canonicalize()?;
-        let mut read_only = Vec::new();
-        for path in protected.iter().filter(|path| path.exists()) {
-            read_only.push(path.canonicalize()?);
-        }
-        Ok(Self {
-            bwrap: bwrap()?,
-            read_only,
-            writable: Vec::new(),
-            read_only_root: false,
-            network: true,
-            rebound: vec![project],
-            private_processes: true,
-        })
-    }
-
-    pub fn protect(&mut self, path: &Path) -> Result<()> {
-        self.read_only.push(path.canonicalize()?);
-        Ok(())
-    }
     pub fn for_project(project: &Path, paths: &Paths) -> Result<Self> {
         // A protected directory must exist, or the turn could create it.
         for directory in [&paths.state, &paths.config] {

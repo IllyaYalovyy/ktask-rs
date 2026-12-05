@@ -6,14 +6,9 @@ use crate::{
     application::{
         ModelConfig, categories,
         configuration::{self, MODEL_ROLES, ProjectCheck},
-        fix::{read_fix_limits, validate_fix_limits},
-        investigation::{
-            InvestigationLimits, read_investigation_limits, validate_investigation_limits,
-            write_agent_limits,
-        },
         lenses,
         model_validation::check_model,
-        now_ms, profiles, require, resource_limits, retention, user_defaults,
+        now_ms, profiles, resource_limits, retention, user_defaults,
     },
     storage::{Error, Result},
 };
@@ -46,7 +41,6 @@ pub(super) fn apply(
     checks(tx, project, &values.checks)?;
     delivery(tx, project.id, &values.delivery)?;
     storage(tx, project.id, &values.retention)?;
-    agent_limits(tx, project.id, values)?;
     resource_limits::import_project_settings(tx, project.id, &values.resource_limits)
 }
 
@@ -80,10 +74,7 @@ fn merge_profile(tx: &Transaction<'_>, profile: &Profile) -> Result<()> {
         |profile| profile.models.clone(),
     );
     let models = merged(&current, &profile.models)?;
-    require(
-        models.iter().any(Option::is_some),
-        &format!("Profile {name} needs at least one role model"),
-    )?;
+    // Keep selections round-trippable even when a profile now inherits every role.
     let id = match existing {
         Some(_) if models == current => return Ok(()),
         Some(found) => {
@@ -304,30 +295,6 @@ fn storage(tx: &Transaction<'_>, project: i64, values: &Retention) -> Result<()>
     if next != current {
         next.version += 1;
         retention::write_policy(tx, project, next)?;
-    }
-    Ok(())
-}
-
-fn limits(current: &InvestigationLimits, values: &Limits) -> InvestigationLimits {
-    InvestigationLimits {
-        version: current.version,
-        time_limit_ms: values.time_limit_ms.unwrap_or(current.time_limit_ms),
-        cost_limit_microusd: values
-            .cost_limit_microusd
-            .unwrap_or(current.cost_limit_microusd),
-    }
-}
-
-/// Report and fix limits share one row and version.
-fn agent_limits(tx: &Transaction<'_>, project: i64, values: &super::file::Project) -> Result<()> {
-    let report = read_investigation_limits(tx, project)?;
-    let fix = read_fix_limits(tx, project)?;
-    let next_report = limits(&report, &values.report_limits);
-    let next_fix = limits(&fix, &values.fix_limits);
-    validate_investigation_limits(next_report.time_limit_ms, next_report.cost_limit_microusd)?;
-    validate_fix_limits(next_fix.time_limit_ms, next_fix.cost_limit_microusd)?;
-    if next_report != report || next_fix != fix {
-        write_agent_limits(tx, project, &next_report, &next_fix, report.version + 1)?;
     }
     Ok(())
 }

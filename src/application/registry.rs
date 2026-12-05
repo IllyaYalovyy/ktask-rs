@@ -3,7 +3,7 @@
 use super::{require, retention};
 use crate::{
     instance::Paths,
-    runner::{investigate, registration},
+    runner::registration,
     storage::{Database, Error, Result},
 };
 use rusqlite::{OptionalExtension, TransactionBehavior};
@@ -45,22 +45,9 @@ const BY_TASK: [&str; 8] = [
     "task_revisions",
     "task_lifecycle_events",
 ];
-/// Rows that belong to an investigation and carry no project of their own.
-const BY_INVESTIGATION: [&str; 7] = [
-    // Before the fix record: its rows name the report they carried out.
-    "agent_fix_steps",
-    "agent_fix_changes",
-    "agent_fix_probes",
-    "agent_fixes",
-    "investigation_progress",
-    "investigation_references",
-    "investigation_fix_steps",
-];
-const BY_PROJECT: [&str; 31] = [
+const BY_PROJECT: [&str; 29] = [
     "resource_limit_settings",
     "resource_high_water",
-    "investigations",
-    "project_investigation_limits",
     "pending_controls",
     "launch_storage_pauses",
     "execution_sessions",
@@ -118,21 +105,10 @@ fn named(db: &Database, id: i64) -> Result<(String, PathBuf)> {
         .ok_or_else(|| Error::Conflict(format!("Project {id} is not registered")))
 }
 
-/// Holds the project's runner and investigation locks, so nothing starts meanwhile.
-struct Idle {
-    _runner: registration::Claim,
-    _investigation: fs::File,
-}
-
-fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<Idle> {
+fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<registration::Claim> {
     let runner = registration::claim(paths, id)?.ok_or_else(|| {
         Error::Conflict(format!(
             "{name} has a live runner · pause it first (ktask pause)"
-        ))
-    })?;
-    let investigation = investigate::claim(paths, id)?.ok_or_else(|| {
-        Error::Conflict(format!(
-            "An agent report is being written for {name}, or an agent fix runs · stop it first (ktask agent stop ID)"
         ))
     })?;
     let pinned: bool = db.connection().query_row(
@@ -144,10 +120,7 @@ fn idle(db: &Database, paths: &Paths, id: i64, name: &str) -> Result<Idle> {
         !pinned,
         "An interactive AI session is still using this project · close it first",
     )?;
-    Ok(Idle {
-        _runner: runner,
-        _investigation: investigation,
-    })
+    Ok(runner)
 }
 
 /// Point a project at another existing folder. ktask moves nothing: the owner moves or
@@ -252,12 +225,6 @@ pub fn remove(db: &mut Database, paths: &Paths, id: i64, confirm: &str) -> Resul
             [id],
         )?;
     }
-    for table in BY_INVESTIGATION {
-        tx.execute(
-            &format!("DELETE FROM {table} WHERE investigation_id IN (SELECT id FROM investigations WHERE project_id = ?1)"),
-            [id],
-        )?;
-    }
     for table in BY_PROJECT {
         tx.execute(&format!("DELETE FROM {table} WHERE project_id = ?1"), [id])?;
     }
@@ -339,10 +306,7 @@ fn remove_files(paths: &Paths, id: i64, attempts: &[i64]) -> Vec<String> {
     for path in [
         paths.config.join(format!("project-{id}.json")),
         crate::runner::evidence::deferred_root(&paths.cache.join("workers"), id),
-    ]
-    .into_iter()
-    .chain(investigate::files(paths, id))
-    {
+    ] {
         discard(&path, &mut leftovers);
     }
     leftovers

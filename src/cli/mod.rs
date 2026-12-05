@@ -1,4 +1,3 @@
-mod agent;
 mod args;
 mod category;
 mod discussion;
@@ -9,7 +8,6 @@ mod lens;
 mod output;
 mod pause_all;
 mod profile;
-pub(crate) mod repair;
 
 use crate::{
     application::{self, Service},
@@ -45,14 +43,6 @@ impl Failure {
         Self {
             status: SIGPIPE_EXIT,
             code: "closed_output",
-            message: String::new(),
-        }
-    }
-    /// The command already wrote its own output; only its status is left.
-    fn silent(status: u8) -> Self {
-        Self {
-            status,
-            code: "silent",
             message: String::new(),
         }
     }
@@ -129,7 +119,7 @@ pub fn launch(instance: Instance) -> ExitCode {
 }
 
 fn report(error: Failure, json_output: bool) -> ExitCode {
-    if matches!(error.code, "closed_output" | "silent") {
+    if error.code == "closed_output" {
         return ExitCode::from(error.status);
     }
     let mut stderr = io::stderr().lock();
@@ -390,16 +380,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             cli.json,
         );
     }
-    if let Command::InFix { args } = command {
-        let token = cli.worker_token.as_deref().unwrap_or_default();
-        let output = crate::runner::callback::fix_command(token, args)?;
-        io::stdout().write_all(&output.stdout)?;
-        io::stderr().write_all(&output.stderr)?;
-        return match u8::try_from(output.code) {
-            Ok(0) => Ok(()),
-            code => Err(Failure::silent(code.unwrap_or(1))),
-        };
-    }
     if let Command::DependencyRequest { requirement } = command {
         let id = crate::runner::callback::dependency(
             cli.worker_token.as_deref().unwrap_or_default(),
@@ -505,16 +485,12 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         }
         service
     };
-    let actor = actor(cli);
-    service.set_actor(actor.clone())?;
+    service.set_actor(actor(cli))?;
     if let Command::Cache { action } = command {
         return emit(
             execute::cache_maintenance(&service, &paths, &root, action.as_ref())?,
             cli.json,
         );
-    }
-    if let Command::Agent { action } = command {
-        return emit(agent::run(&mut service, &paths, actor, action)?, cli.json);
     }
     if matches!(command, Command::QueueReview) {
         let request = crate::runner::queue_review::Request::prepare(&service)?;
@@ -892,15 +868,11 @@ fn validate(cli: &Cli) -> Result<()> {
     let callback = knowledge_lookup
         || matches!(
             cli.command,
-            Some(
-                Command::FollowUp { .. }
-                    | Command::DependencyRequest { .. }
-                    | Command::InFix { .. }
-            )
+            Some(Command::FollowUp { .. } | Command::DependencyRequest { .. })
         );
     if std::env::var_os("KTASK_WORKER_CALLBACK").is_some() && !callback {
         return Err(Failure::usage(
-            "Workers may only search project guidance, request follow-up drafts or report missing dependencies; an agent fix runs ktask commands through fix-command",
+            "Workers may only search project guidance, request follow-up drafts or report missing dependencies",
         ));
     }
     if cli.worker_token.is_some() != callback {

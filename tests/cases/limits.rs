@@ -299,12 +299,12 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                 })?;
                 press(&mut t, mouse, "o Log", "o")?;
                 let compact = t.screen("open log at minimum size", |s| {
-                    s.contains("╭ Log · following") && s.contains("[o Report]")
+                    s.contains("╭ Log · following") && s.contains("[o Results]")
                 })?;
                 let bar = compact.lines().nth(19).unwrap();
                 assert!(
                     bar.starts_with("[r Resume] [+ Raise and resume]")
-                        && bar.contains("[o Report]"),
+                        && bar.contains("[o Results]"),
                     "{compact}"
                 );
                 crate::support::record("RESUME WITH LOG OPEN", mouse, &compact);

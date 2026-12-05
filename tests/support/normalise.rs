@@ -451,16 +451,18 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
 });
 /// The fields derived from allocation in a launch storage wait. The configured
 /// bytes, file counts and any numbers in neighbouring panes are separate fields.
+/// The Workflow panel may wrap the shared ceiling's sentence before its last word.
 static LAUNCH_STORAGE_BYTE_LABEL: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"[│┃] *(?:Storage capacity reserve reached\.|Why: Storage capacity reserve reached:|Storage reserve wait:",
         r"|Raise storage_max_bytes from [0-9]+ bytes to",
-        r"|Another project's storage_max_bytes caps the shared budget at [0-9]+ bytes\. Raise it there to at least)"
+        r"|(?:Why: )?Another project's storage_max_bytes caps the shared budget at [0-9]+ bytes\. Raise it there to at(?: least)?)"
     ))
     .expect("launch storage byte labels")
 });
+/// The value after a label, or after the label's last word when the pane wrapped before it.
 static LAUNCH_STORAGE_BYTE_VALUE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^ *(?P<v>[0-9]+)(?: of | bytes\b|…| *[│┃╭╮╰╯]| *$)")
+    Regex::new(r"^ *(?:least )?(?P<v>[0-9]+)(?: of | bytes\b|…| *[│┃╭╮╰╯]| *$)")
         .expect("launch storage byte value")
 });
 static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {

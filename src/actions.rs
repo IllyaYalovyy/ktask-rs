@@ -140,12 +140,6 @@ impl App {
             Action::RegisterProject => {
                 self.view == View::Projects && self.hub.unregistered.is_some()
             }
-            Action::Investigate | Action::Fix => {
-                // From a report, "b" returns to the form of the same project.
-                self.view == View::Current
-                    || self.view == View::Projects
-                        && (self.hub.selected.is_some() || !self.hub.stored())
-            }
             _ => true,
         }
     }
@@ -380,13 +374,6 @@ impl App {
             Action::RegisterProject => self.register_form(),
             Action::MoveProject => self.move_form(),
             Action::DeleteProject => self.delete_form(),
-            Action::Investigate => self.open_reports(),
-            Action::ReportStop => self.stop_report(),
-            Action::ReportStep(delta) => self.step_report(delta),
-            Action::ReportLimits => self.report_limits_form(),
-            Action::Fix => self.open_fixes(),
-            Action::FixStop => self.stop_fix(),
-            Action::FixStep(delta) => self.step_fix(delta),
             Action::PreviousAttempt | Action::NextAttempt => {
                 self.change_attempt(matches!(action, Action::NextAttempt))
             }
@@ -1153,24 +1140,6 @@ impl App {
         let Some(mut dialog) = self.dialog.take() else {
             return;
         };
-        let follows = match &dialog.kind {
-            // The form gives way to the report it started or chose.
-            DialogKind::Reports => Some(self.apply_reports(&dialog)),
-            // The fix form asks for confirmation, which then shows the fix.
-            DialogKind::Fixes => Some(self.apply_fixes(&dialog)),
-            DialogKind::FixConfirm(request) => Some(self.confirm_fix(request)),
-            _ => None,
-        };
-        if let Some(next) = follows {
-            match next {
-                Ok(next) => self.dialog = Some(next),
-                Err(error) => {
-                    dialog.error = error;
-                    self.dialog = Some(dialog);
-                }
-            }
-            return;
-        }
         let applied = match dialog.kind {
             DialogKind::Quit => {
                 self.quit = true;
@@ -1179,9 +1148,6 @@ impl App {
             DialogKind::RegisterProject => self.register_project(&dialog).map(|()| true),
             DialogKind::MoveProject => self.move_project(&dialog).map(|()| true),
             DialogKind::DeleteProject => self.delete_project(&dialog).map(|()| true),
-            DialogKind::ReportLimits(version) => {
-                self.apply_report_limits(&dialog, version).map(|()| true)
-            }
             _ => self.backend.apply(&mut self.screen, &mut dialog),
         };
         match applied {

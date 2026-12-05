@@ -52,16 +52,15 @@ fn valid_ref_component(value: &str) -> bool {
 }
 
 /// The roles a project, profile or user default can set a model for: planning (breakdown),
-/// the four task roles and the operator, which writes agent reports.
-pub const MODEL_ROLES: [&str; 6] = [
+/// and the four task roles.
+pub const MODEL_ROLES: [&str; 5] = [
     "planning",
     "execution",
     "review",
     "validation",
     "remediation",
-    super::investigation::OPERATOR_ROLE,
 ];
-pub type Defaults = [Option<ModelConfig>; 6];
+pub type Defaults = [Option<ModelConfig>; MODEL_ROLES.len()];
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ProjectCheck {

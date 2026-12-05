@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ABOUT FROM CONFIG · 70x22 · mouse
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VIEW 1 Current · 70x22 · mouse

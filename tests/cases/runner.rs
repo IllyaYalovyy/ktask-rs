@@ -11328,7 +11328,7 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
         terminal.screen("failed Current workflow", |screen| {
             screen.contains("╭ Workflow") && screen.contains("✗ Verify")
         })?;
-        press(&mut terminal, mouse, "o Report", "o")?;
+        press(&mut terminal, mouse, "o Results", "o")?;
         let current = terminal.screen("explicit report shows claim and check", |screen| {
             screen.contains("Worker claim (unverified)")
                 && screen.contains("all checks pass")
@@ -12055,11 +12055,11 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             })?;
             assert!(
                 bar(&repair)
-                    .starts_with("[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after]"),
+                    .starts_with("[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after]"),
                 "{repair}"
             );
             crate::support::record("LOG DURING REPAIR", mouse, &repair);
-            bar_output(&mut t, &repair, "[o Report]")?;
+            bar_output(&mut t, &repair, "[o Results]")?;
             let report = t.screen("Report action switches from log to report", |s| {
                 s.contains("╭ Report ") && bar(s).contains("[o Log]")
             })?;
@@ -12139,7 +12139,7 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     t.screen("mouse switches counts report to log", |s| {
         s.contains("╭ Log ·") && !s.contains("╭ Report ")
     })?;
-    t.click_action("o Report")?;
+    t.click_action("o Results")?;
     let report = t.screen("mouse reopens paused current count report", |s| {
         s.contains("╭ Report ") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
     })?;
@@ -12304,7 +12304,7 @@ fn record_current_protocol_error(f: &Fixture) -> Result {
             t.screen("repair on Current", |s| s.contains("▶ Repair"))?;
             press(&mut t, mouse, "o Log", "o")?;
             t.screen("check output on Current", |s| s.contains("Log ·"))?;
-            press(&mut t, mouse, "o Report", "o")?;
+            press(&mut t, mouse, "o Results", "o")?;
             let initial = t.screen("check report on Current", |s| s.contains("╭ Report "))?;
             let contains_results = |s: &str| {
                 s.contains("╭ Report ")

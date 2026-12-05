@@ -1,7 +1,7 @@
 @@ PROVIDER REJECTION CURRENT setting=request settings · 120x36 · keyboard
  project : ✗ #1 Rejected provider model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                                                                         │
 │✓ Setup <t> → – Baseline → ✗ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push      │
 │Why: execution request settings rejected by Codex for codex/execution (exit 1): {"error":{"message":"max_tokens must  │
@@ -32,6 +32,6 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

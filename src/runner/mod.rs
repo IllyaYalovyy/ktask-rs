@@ -18,8 +18,6 @@ mod dependency;
 mod diagnosis;
 mod discussion;
 pub(crate) mod evidence;
-pub mod fix;
-pub(crate) mod investigate;
 mod judge;
 mod knowledge;
 mod lens;

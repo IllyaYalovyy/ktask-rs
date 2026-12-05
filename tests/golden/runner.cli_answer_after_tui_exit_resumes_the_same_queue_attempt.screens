@@ -1,7 +1,7 @@
 @@ QUESTION BEFORE EXIT · 100x30 · keyboard
  project : ! #1 Question before exit
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -26,7 +26,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [e Edit] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER AFTER EXIT · 100x30 · keyboard
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

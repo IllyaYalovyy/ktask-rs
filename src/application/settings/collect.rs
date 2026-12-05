@@ -3,8 +3,8 @@
 use super::file::*;
 use crate::{
     application::{
-        categories, configuration, fix::read_fix_limits, investigation::read_investigation_limits,
-        lenses, preferences::Preferences, profiles, resource_limits, retention, user_defaults,
+        categories, configuration, lenses, preferences::Preferences, profiles, resource_limits,
+        retention, user_defaults,
     },
     storage::Result,
 };
@@ -49,8 +49,6 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
     )?;
     let delivery = configuration::delivery(db, id)?;
     let retention = retention::policy(db, id)?;
-    let report = read_investigation_limits(db, id)?;
-    let fix = read_fix_limits(db, id)?;
     Ok(Project {
         checks: configuration::checks(db, id)?
             .into_iter()
@@ -85,14 +83,6 @@ fn project_settings(db: &Connection, id: i64, preferences: &Preferences) -> Resu
             days: Some(retention.days),
             max_bytes: Some(retention.max_bytes),
             max_files: Some(retention.max_files),
-        },
-        report_limits: Limits {
-            time_limit_ms: Some(report.time_limit_ms),
-            cost_limit_microusd: Some(report.cost_limit_microusd),
-        },
-        fix_limits: Limits {
-            time_limit_ms: Some(fix.time_limit_ms),
-            cost_limit_microusd: Some(fix.cost_limit_microusd),
         },
         resource_limits: resource_limits::project_settings(db, id)?,
     })

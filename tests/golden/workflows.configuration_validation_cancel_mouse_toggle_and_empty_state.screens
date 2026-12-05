@@ -24,7 +24,7 @@
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EMPTY WORKSPACE · 100x28 · mouse
@@ -53,6 +53,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

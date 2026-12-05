@@ -51,8 +51,6 @@ pub struct Project {
     pub lens_defaults: Option<Vec<String>>,
     pub delivery: Delivery,
     pub retention: Retention,
-    pub report_limits: Limits,
-    pub fix_limits: Limits,
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub resource_limits: BTreeMap<Limit, Stored>,
 }
@@ -190,16 +188,6 @@ pub struct Retention {
     pub max_bytes: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_files: Option<i64>,
-}
-
-/// Time and cost of one agent report or fix.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default, deny_unknown_fields)]
-pub struct Limits {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub time_limit_ms: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cost_limit_microusd: Option<i64>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -353,8 +341,6 @@ impl Project {
         }
         all.group("delivery", &self.delivery, Delivery);
         all.group("retention", &self.retention, Runner);
-        all.group("report limits", &self.report_limits, Later);
-        all.group("fix limits", &self.fix_limits, Later);
         for (limit, stored) in &self.resource_limits {
             all.add(format!("resource limit {limit}"), stored, Runner);
         }
@@ -406,6 +392,8 @@ impl SettingsFile {
         value.as_object_mut().map(|file| file.remove("tools"));
         if let Some(project) = value.get_mut("project").and_then(Value::as_object_mut) {
             project.remove("automatic_provisioning");
+            project.remove("report_limits");
+            project.remove("fix_limits");
         }
         let mut file: Self = serde_json::from_value(value).map_err(|e| malformed(e.to_string()))?;
         file.normalize()?;
@@ -420,14 +408,14 @@ impl SettingsFile {
         )?;
         for profile in &mut self.shared.profiles {
             profile.name = profile.name.trim().to_owned();
-            roles(&profile.models)?;
+            roles(&mut profile.models)?;
         }
         unique(
             "profile",
             self.shared.profiles.iter().map(|p| p.name.to_lowercase()),
         )?;
-        roles(&self.project.models)?;
-        roles(&self.shared.models)?;
+        roles(&mut self.project.models)?;
+        roles(&mut self.shared.models)?;
         for categories in [&mut self.project.categories, &mut self.shared.categories] {
             for category in categories.iter_mut() {
                 category.description = category.description.trim().to_owned();
@@ -455,7 +443,8 @@ fn unique(kind: &str, names: impl Iterator<Item = String>) -> Result<()> {
     Ok(())
 }
 
-fn roles(models: &Models) -> Result<()> {
+fn roles(models: &mut Models) -> Result<()> {
+    models.remove("operator");
     for role in models.keys() {
         require(
             MODEL_ROLES.contains(&role.as_str()),

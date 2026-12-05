@@ -145,20 +145,6 @@ pub enum Action {
     Delivery,
     Storage,
     BuildCache,
-    /// Start an agent report on this project, or read past ones.
-    Investigate,
-    /// Stop the running report on screen.
-    ReportStop,
-    /// Show the next older (positive) or newer report.
-    ReportStep(i32),
-    /// Time and cost limits of agent reports.
-    ReportLimits,
-    /// Prepare an agent fix of this project, or read past ones.
-    Fix,
-    /// Stop the running fix on screen.
-    FixStop,
-    /// Show the next older (positive) or newer fix.
-    FixStep(i32),
     /// Open the project selected on the Projects screen.
     OpenProject,
     /// Offer to add the folder the TUI started in as a project.
@@ -362,8 +348,6 @@ pub struct App {
     pub backend: Box<dyn Backend>,
     pub(crate) screen: Screen,
     pub(crate) hub: crate::projects::Hub,
-    pub(crate) reports: crate::report_ui::Reports,
-    pub(crate) fixes: crate::fix_ui::Fixes,
 }
 
 /// Screens read and change view state through `App`; workspace commands go to `backend`.
@@ -389,8 +373,6 @@ impl App {
             backend: Box::new(backend),
             screen,
             hub: crate::projects::Hub::demo(),
-            reports: crate::report_ui::Reports::new(),
-            fixes: crate::fix_ui::Fixes::new(),
         }
     }
     #[cfg(test)]
@@ -401,8 +383,6 @@ impl App {
             backend: Box::new(backend),
             screen,
             hub: crate::projects::Hub::demo(),
-            reports: crate::report_ui::Reports::new(),
-            fixes: crate::fix_ui::Fixes::new(),
         }
     }
     /// `unregistered`: the folder the TUI started in when it is not a project. It then
@@ -423,8 +403,6 @@ impl App {
             backend: Box::new(backend),
             screen,
             hub,
-            reports: crate::report_ui::Reports::new(),
-            fixes: crate::fix_ui::Fixes::new(),
         })
     }
 }
@@ -804,8 +782,6 @@ impl App {
                 KeyCode::Char('g') => Some(Action::Workflow),
                 KeyCode::Char('e') => Some(Action::Edit),
                 KeyCode::Char('b') => Some(Action::Breakdown),
-                KeyCode::Char('i') => Some(Action::Investigate),
-                KeyCode::Char('f') => Some(Action::Fix),
                 KeyCode::Enter => Some(Action::Inspect),
                 KeyCode::End | KeyCode::Char('G') => Some(Action::Follow),
                 _ => {
@@ -874,7 +850,6 @@ impl App {
                     KeyCode::Char('R') => Action::ResourceLimits,
                     KeyCode::Char('b') => Action::BuildCache,
                     KeyCode::Char('g') => Action::Delivery,
-                    KeyCode::Char('i') => Action::ReportLimits,
                     KeyCode::Char('E') => Action::ExportSettings,
                     KeyCode::Char('o') => Action::ImportSettings,
                     KeyCode::Enter | KeyCode::Char('e') => return Some(Action::Configure),
@@ -891,8 +866,6 @@ impl App {
                 KeyCode::Char('n') => Some(Action::RegisterProject),
                 KeyCode::Char('m') => Some(Action::MoveProject),
                 KeyCode::Char('D') => Some(Action::DeleteProject),
-                KeyCode::Char('i') => Some(Action::Investigate),
-                KeyCode::Char('f') => Some(Action::Fix),
                 _ => {
                     self.navigate_projects(code);
                     None
@@ -949,9 +922,6 @@ impl App {
             return;
         }
         if self.inspect_key(key) {
-            return;
-        }
-        if self.report_key(key.code) || self.fix_key(key.code) {
             return;
         }
         let settings = self.dialog.as_ref().is_some_and(Dialog::settings_open);
@@ -1351,8 +1321,6 @@ impl App {
     }
     pub fn tick(&mut self) -> bool {
         let changed = self.backend.tick(&mut self.screen);
-        let reports = self.tick_reports();
-        let fixes = self.tick_fixes();
         let projects = self.tick_projects();
         // A background refresh can replace the target of an open menu item.
         if self
@@ -1363,6 +1331,6 @@ impl App {
             self.action_menu = None;
             return true;
         }
-        projects || changed || reports || fixes
+        projects || changed
     }
 }

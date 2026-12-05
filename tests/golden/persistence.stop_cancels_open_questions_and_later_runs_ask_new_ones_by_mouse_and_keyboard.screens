@@ -36,7 +36,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OTHER QUESTION ANSWERED · 120x34 · mouse
  project : ‖ #2 Other asking task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Answer saved · <t> · attempt 1 of 3                                                                                   │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED TASK PENDING · 120x34 · mouse
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ NEW QUESTION ANSWERED · 120x34 · keyboard
  project : ‖ #1 Asks the owner
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Answer saved · <t> · attempt 1 of 3                                                                                   │
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -170,6 +170,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

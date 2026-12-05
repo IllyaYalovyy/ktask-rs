@@ -1,7 +1,7 @@
 @@ CURRENT COUNTS · 120x35 · keyboard
  project : ▶ #1 Visible check counts
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ▶ Review <t> → ○ Validate → ○ Commit → – Push             │
 │                                                                                                                      │
@@ -31,7 +31,7 @@
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PAUSED COUNT REPORT · 120x35 · keyboard

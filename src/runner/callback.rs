@@ -1,11 +1,10 @@
 //! Restricted worker requests cross the workspace sandbox through owned TMPDIR files.
-//! The guardian, outside the Codex sandbox, applies follow-up and dependency requests, and
-//! the commands of an agent fix.
+//! The guardian outside the Codex sandbox handles follow-up, dependency and knowledge requests.
 use crate::{
     application::{Actor, ActorKind, Definition, Kind, Service, dependency::Requirement},
     storage::{Database, Error, Result},
 };
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use std::{
     fs::{self, File, OpenOptions},
     io::{Read, Write},
@@ -21,10 +20,7 @@ use std::{
 };
 
 const MAX_REQUEST: u64 = 65_536;
-const MAX_OUTPUT: u64 = 64 * 1024;
-// JSON encodes each byte as at most three digits and a separator. Both streams
-// retain their 64 KiB payload limits; this only bounds the response envelope.
-const MAX_RESPONSE: u64 = 8 * MAX_OUTPUT + 4096;
+const MAX_RESPONSE: u64 = 516 * 1024;
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -34,24 +30,6 @@ pub struct Capability {
     pub task: i64,
     pub attempt: i64,
     pub token: String,
-    /// Set for an agent fix turn, which has no task or attempt of its own.
-    #[serde(default)]
-    pub fix: Option<Box<FixScope>>,
-}
-
-/// Where an agent fix's commands are applied and its verification commands run.
-#[derive(Clone, Serialize, Deserialize)]
-pub struct FixScope {
-    pub id: i64,
-    pub project_id: i64,
-    pub config: PathBuf,
-    pub cache: PathBuf,
-    pub data: PathBuf,
-    pub runtime: PathBuf,
-    pub executable: PathBuf,
-    pub sandbox: crate::runner::sandbox::Sandbox,
-    /// Longest one verification command may run.
-    pub command_limit_ms: u64,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -71,26 +49,25 @@ enum Request {
         token: String,
         lookup: crate::cli::knowledge::Lookup,
     },
-    Fix {
-        token: String,
-        args: Vec<String>,
-    },
-}
-
-/// What a fix command printed and how it ended.
-#[derive(Clone, Serialize, Deserialize)]
-pub struct Output {
-    pub code: i32,
-    pub stdout: Vec<u8>,
-    pub stderr: Vec<u8>,
 }
 
 #[derive(Serialize, Deserialize)]
 struct Response {
     id: Option<i64>,
     error: Option<String>,
-    #[serde(default)]
-    output: Option<Output>,
+    #[serde(
+        default,
+        deserialize_with = "present_data",
+        skip_serializing_if = "Option::is_none"
+    )]
+    data: Option<serde_json::Value>,
+}
+
+// An explicit null is a lookup result. Only an omitted field means no data was returned.
+fn present_data<'de, D: Deserializer<'de>>(
+    value: D,
+) -> std::result::Result<Option<serde_json::Value>, D::Error> {
+    serde_json::Value::deserialize(value).map(Some)
 }
 
 /// The CLI writes only beneath the worker's sandbox-owned TMPDIR, never SQLite.
@@ -118,31 +95,11 @@ pub fn knowledge(token: &str, lookup: crate::cli::knowledge::Lookup) -> Result<s
         },
         Duration::from_secs(15),
     )?;
-    let output = reply.output.ok_or_else(|| {
+    reply.data.ok_or_else(|| {
         Error::Conflict(
             reply
                 .error
                 .unwrap_or_else(|| "Knowledge callback returned no result".into()),
-        )
-    })?;
-    serde_json::from_slice(&output.stdout)
-        .map_err(|error| Error::Conflict(format!("Invalid knowledge callback reply: {error}")))
-}
-
-/// One command of an agent fix: a ktask command or one of the fix's own record words.
-pub fn fix_command(token: &str, args: &[String]) -> Result<Output> {
-    let reply = exchange(
-        Request::Fix {
-            token: token.into(),
-            args: args.to_vec(),
-        },
-        Duration::from_secs(900),
-    )?;
-    reply.output.ok_or_else(|| {
-        Error::Conflict(
-            reply
-                .error
-                .unwrap_or_else(|| "Fix command returned no result".into()),
         )
     })
 }
@@ -236,7 +193,7 @@ impl Server {
                 if let Ok(entries) = fs::read_dir(&directory) {
                     for entry in entries.flatten() {
                         if entry.path().extension().is_some_and(|ext| ext == "ready") {
-                            serve(&entry.path(), &capability, &stopping);
+                            serve(&entry.path(), &capability);
                         }
                     }
                 }
@@ -264,7 +221,7 @@ impl Drop for Server {
     }
 }
 
-fn serve(ready: &Path, capability: &Capability, stop: &AtomicBool) {
+fn serve(ready: &Path, capability: &Capability) {
     let processing = ready.with_extension("processing");
     if fs::rename(ready, &processing).is_err() {
         return;
@@ -274,13 +231,13 @@ fn serve(ready: &Path, capability: &Capability, stop: &AtomicBool) {
     // Reserve the response inode before changing state; a worker cannot replace
     // the file with a symlink and make the guardian write outside scratch.
     if let Ok(mut output) = new_file(&writing) {
-        let result = apply(&processing, capability, stop);
+        let result = apply(&processing, capability);
         let reply = match result {
             Ok(reply) => reply,
             Err(error) => Response {
                 id: None,
                 error: Some(error.to_string()),
-                output: None,
+                data: None,
             },
         };
         if serde_json::to_writer(&mut output, &reply).is_ok() && output.sync_all().is_ok() {
@@ -290,7 +247,7 @@ fn serve(ready: &Path, capability: &Capability, stop: &AtomicBool) {
     let _ = fs::remove_file(processing);
 }
 
-fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Response> {
+fn apply(path: &Path, capability: &Capability) -> Result<Response> {
     let mut input = OpenOptions::new()
         .read(true)
         .custom_flags(nix::libc::O_NOFOLLOW | nix::libc::O_NONBLOCK)
@@ -310,27 +267,12 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
     let token = match &request {
         Request::FollowUp { token, .. }
         | Request::Dependency { token, .. }
-        | Request::Knowledge { token, .. }
-        | Request::Fix { token, .. } => token,
+        | Request::Knowledge { token, .. } => token,
     };
     if *token != capability.token {
         return Err(Error::Conflict(
             "Worker callback token does not match this attempt".into(),
         ));
-    }
-    if let Some(scope) = &capability.fix {
-        let Request::Fix { token, args } = request else {
-            return Err(Error::Conflict(
-                "An agent fix runs only its fix commands".into(),
-            ));
-        };
-        return Ok(Response {
-            id: None,
-            error: None,
-            output: Some(crate::runner::fix::command(
-                capability, scope, &token, &args, stop,
-            )?),
-        });
     }
     let db = Database::open_in(&capability.state)?;
     let mut service = Service::find(db, &capability.project)?
@@ -367,7 +309,7 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
                     &definition,
                 )?),
                 error: None,
-                output: None,
+                data: None,
             })
         }
         Request::Dependency { token, requirement } => Ok(Response {
@@ -378,23 +320,17 @@ fn apply(path: &Path, capability: &Capability, stop: &AtomicBool) -> Result<Resp
                 &requirement,
             )?),
             error: None,
-            output: None,
+            data: None,
         }),
         Request::Knowledge { token, lookup } => {
             let result =
                 lookup.execute(&mut service, capability.task, capability.attempt, &token)?;
-            let stdout = serde_json::to_vec(&result).map_err(std::io::Error::other)?;
             Ok(Response {
                 id: None,
                 error: None,
-                output: Some(Output {
-                    code: 0,
-                    stdout,
-                    stderr: Vec::new(),
-                }),
+                data: Some(result),
             })
         }
-        Request::Fix { .. } => Err(Error::Conflict("No agent fix owns this callback".into())),
     }
 }
 
@@ -416,7 +352,6 @@ mod tests {
                 task: 1,
                 attempt: 1,
                 token: "unused".into(),
-                fix: None,
             },
         )?;
         let replacement = root.path().join("outside");

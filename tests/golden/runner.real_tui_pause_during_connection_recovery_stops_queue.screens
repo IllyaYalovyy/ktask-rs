@@ -1,7 +1,7 @@
 @@ RETRY BEFORE PAUSE · 70x22 · keyboard+mouse
  project : ▶ #1 Pause connection recovery
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement! <t> → ○ Verify → ○ Review   │
 │→ ○ Validate → ○ Commit → – Push                                    │
@@ -18,13 +18,13 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETRY PAUSED · 70x22 · keyboard+mouse
  project : ‖ #1 Pause connection recovery
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Paused · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ‖ Implement! <t> → ○ Verify → ○ Review   │
 │→ ○ Validate → ○ Commit → – Push                                    │
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

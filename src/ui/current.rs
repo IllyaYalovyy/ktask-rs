@@ -82,11 +82,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     } else {
         controls.extend([readiness, add]);
     }
-    controls.extend([
-        ("i Investigate", Investigate),
-        ("f Fix", Fix),
-        ("S Stats", Stats),
-    ]);
+    controls.extend([("S Stats", Stats)]);
     if !alternate_before_output {
         controls.extend(alternate);
     }
@@ -473,7 +469,7 @@ fn output_label(app: &App) -> &'static str {
     match next_output(app) {
         Output::Hidden => "o Close output",
         Output::Log => "o Log",
-        Output::Report => "o Report",
+        Output::Report => "o Results",
     }
 }
 

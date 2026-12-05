@@ -1830,6 +1830,8 @@ fi
 #[test]
 fn completed_rebase_interrupted_before_state_save_regenerates_proof() -> Result {
     let f = Fixture::new()?;
+    // The second Run recovers the crash here; the observer would race it for the leases.
+    let _observer = super::hold_fixture_observer(&f)?;
     remote(&f)?;
     advance_during_check(&f, false)?;
     support::write_executable(
@@ -2209,6 +2211,8 @@ fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
 #[test]
 fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resume() -> Result {
     let f = Fixture::new()?;
+    // The second Run recovers the crash here; the observer would race it for the leases.
+    let _observer = super::hold_fixture_observer(&f)?;
     mutating_hook(&f, "stamp")?;
     support::write_executable(
         &f.scratch.path().join("hooks/post-commit"),

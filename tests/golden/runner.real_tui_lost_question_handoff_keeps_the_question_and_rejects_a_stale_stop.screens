@@ -1,7 +1,7 @@
 @@ LOST QUESTION HANDOFF · 110x32 · keyboard
  project : ! #1 Unanswered question
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                          │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -28,13 +28,13 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION STOP DIALOG · 110x32 · keyboard
  project : ! #1 Unanswered question
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                          │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -61,13 +61,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STALE STOP REFUSED · 110x32 · keyboard
  project : ! #1 Unanswered question
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                          │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -94,13 +94,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED QUESTION · 110x32 · keyboard
  project : ○ #1 Unanswered question
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Ready                                                                                                       │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -127,6 +127,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

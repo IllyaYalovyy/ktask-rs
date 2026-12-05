@@ -55,23 +55,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
         DialogKind::Inspect { .. } => {
             "[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t artifacts"
         }
-        DialogKind::Report { running: true, .. } => {
-            "s stop · [ ] older/newer · b reports · Esc: close, it keeps running"
-        }
-        DialogKind::Report { finished: true, .. } => {
-            "f fix this · [ ] older/newer · b reports · Wheel / PgUp / PgDn · Esc"
-        }
-        DialogKind::Report { .. } => {
-            "[ ] older/newer · b reports · Wheel / PgUp / PgDn: scroll · Esc: close"
-        }
-        DialogKind::FixView { running: true, .. } => {
-            "s stop · [ ] older/newer · b fixes · Esc: close, it keeps running"
-        }
-        DialogKind::FixView { .. } => {
-            "[ ] older/newer · b fixes · Wheel / PgUp / PgDn: scroll · Esc: close"
-        }
         DialogKind::Quit => "Enter: quit · Esc: cancel",
-        DialogKind::FixConfirm(_) => "Enter / Ctrl-S: start the fix · Esc: cancel",
         DialogKind::RejectRevision { .. } => {
             "Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel"
         }
@@ -307,42 +291,6 @@ fn controls(
     if matches!(dialog.kind, DialogKind::Readiness) {
         return readiness_controls(app);
     }
-    if let DialogKind::FixView { running, .. } = dialog.kind {
-        let mut controls = vec![("Copy", Action::Copy)];
-        if running {
-            controls.push(("s Stop", Action::FixStop));
-        }
-        controls.extend([
-            ("Older", Action::FixStep(1)),
-            ("Newer", Action::FixStep(-1)),
-            ("b Fixes", Action::Fix),
-            ("Up", Action::Scroll(-8)),
-            ("Down", Action::Scroll(8)),
-            ("Close", Action::Cancel),
-        ]);
-        return controls;
-    }
-    if let DialogKind::Report {
-        running, finished, ..
-    } = dialog.kind
-    {
-        let mut controls = vec![("Copy", Action::Copy)];
-        if running {
-            controls.push(("s Stop", Action::ReportStop));
-        }
-        if finished {
-            controls.push(("f Fix", Action::Fix));
-        }
-        controls.extend([
-            ("Older", Action::ReportStep(1)),
-            ("Newer", Action::ReportStep(-1)),
-            ("b Reports", Action::Investigate),
-            ("Up", Action::Scroll(-8)),
-            ("Down", Action::Scroll(8)),
-            ("Close", Action::Cancel),
-        ]);
-        return controls;
-    }
     let mut controls = form_controls(dialog);
     controls.insert(0, ("Copy", Action::Copy));
     if dialog.task_settings.is_some() && dialog.editing_lines() {
@@ -395,7 +343,6 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
         Knowledge(ref session) => session.submit_label(),
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
-        FixConfirm(_) => "Start fix",
         Quit => "Quit",
         RaiseLimit(_) | RaiseStorage(_) => "Raise and resume",
         _ => "Apply",

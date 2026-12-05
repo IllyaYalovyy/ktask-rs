@@ -1,24 +1,24 @@
 @@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
-│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify ╭ More actions ───╮
-│→ ✗ Validate <t> → ○ Commit → ○ Push              │ Current         │
-│Why: Failed check with review finding             │› T  Restart     │
-╰──────────────────────────────────────────────────│  c  Models      │
-╭ Activity ─────────────[l Events]╮╭ Task brief ───│  e  Edit        │
-│• Current task attempt recorded  ││Goal: Persist a│  d  Discussion  │
-│• Task created                   ││Proof: Survives│  u  Readiness   │
-│                                 ││               │  a  Add         │
-│                                 ││               │  i  Investigate │
-│                                 ││               │  f  Fix         │
-│                                 ││               │ ktask           │
-│                                 ││               │  S  Stats       │
-│                                 ││               │  ?  Help        │
-│                                 ││               │  q  Quit        │
-╰─────────────────────────────────╯╰───────────────╰─────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
+│→ ✗ Validate <t> → ○ Commit → ○ Push                                │
+│Why: Failed check with review finding              ╭ More actions ──╮
+╰───────────────────────────────────────────────────│ Current        │
+╭ Activity ─────────────[l Events]╮╭ Task brief ────│› T  Restart    │
+│• Current task attempt recorded  ││Goal: Persist a │  c  Models     │
+│• Task created                   ││Proof: Survives │  e  Edit       │
+│                                 ││                │  d  Discussion │
+│                                 ││                │  u  Readiness  │
+│                                 ││                │  a  Add        │
+│                                 ││                │ ktask          │
+│                                 ││                │  S  Stats      │
+│                                 ││                │  ?  Help       │
+│                                 ││                │  q  Quit       │
+╰─────────────────────────────────╯╰────────────────╰────────────────╯
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
@@ -129,10 +129,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project profile: None                      ││  k  Storage         │
 │  Default review lenses: None                ││  R  Limits          │
 │  Planning model: claude/opus / high [user d…││  b  Build cache     │
-│Mouse                                        ││  i  Report limits   │
-│Enabled                                      ││  E  Export settings │
-│                                             ││  o  Import settings │
-╰─────────────────────────────────────────────╯╰ 1–12 of 15 ─────────╯
+│Mouse                                        ││  E  Export settings │
+│Enabled                                      ││  o  Import settings │
+│                                             ││ ktask               │
+╰─────────────────────────────────────────────╯╰ 1–11 of 14 ─────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -162,7 +162,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
@@ -175,19 +175,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                              ╭ More actions ───╮
-│                                                ││                              │ Current         │
-│                                                ││                              │› d  Discussion  │
-│                                                ││                              │  u  Readiness   │
-│                                                ││                              │  a  Add         │
-│                                                ││                              │  i  Investigate │
-│                                                ││                              │  f  Fix         │
-│                                                ││                              │ ktask           │
-│                                                ││                              │  S  Stats       │
-│                                                ││                              │  ?  Help        │
-│                                                ││                              │  q  Quit        │
-╰────────────────────────────────────────────────╯╰──────────────────────────────╰─────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                               ╭ More actions ──╮
+│                                                ││                               │ Current        │
+│                                                ││                               │› e  Edit       │
+│                                                ││                               │  d  Discussion │
+│                                                ││                               │  u  Readiness  │
+│                                                ││                               │ ktask          │
+│                                                ││                               │  S  Stats      │
+│                                                ││                               │  ?  Help       │
+│                                                ││                               │  q  Quit       │
+╰────────────────────────────────────────────────╯╰───────────────────────────────╰────────────────╯
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse
@@ -263,19 +263,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Agent network: On                                                        │
 │  Check before task: On                                                    │
 │  Delivery: Direct push · remote or base branch not set                    │
-│  Storage: task output · 30 days retention                                 │╭ More actions ───────╮
-│  Project checks: 0 enabled of 0                                           ││ Config              │
-│  Project profile: None                                                    ││› w  Work categories │
-│  Default review lenses: None                                              ││  L  Review lenses   │
-│  Planning model: claude/opus / high [user defaults]                       ││  c  Checks          │
-│  Execution model: claude/sonnet / high [user defaults]                    ││  g  Git delivery    │
-│  Review model: claude/opus / high [user defaults]                         ││  k  Storage         │
-│  Validation model: claude/sonnet / high [user defaults]                   ││  R  Limits          │
-│  Remediation model: claude/fable / high [user defaults]                   ││  b  Build cache     │
-│  Operator model: claude/fable / high [remediation model]                  ││  i  Report limits   │
-│  Work categories: 0 project overrides · 0 user · 3 built-in               ││  E  Export settings │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in         ││  o  Import settings │
-│  Build cache: Off                                                         ││ ktask               │
+│  Storage: task output · 30 days retention                                 │
+│  Project checks: 0 enabled of 0                                           │╭ More actions ───────╮
+│  Project profile: None                                                    ││ Config              │
+│  Default review lenses: None                                              ││› w  Work categories │
+│  Planning model: claude/opus / high [user defaults]                       ││  L  Review lenses   │
+│  Execution model: claude/sonnet / high [user defaults]                    ││  c  Checks          │
+│  Review model: claude/opus / high [user defaults]                         ││  g  Git delivery    │
+│  Validation model: claude/sonnet / high [user defaults]                   ││  k  Storage         │
+│  Remediation model: claude/fable / high [user defaults]                   ││  R  Limits          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in               ││  b  Build cache     │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in         ││  E  Export settings │
+│  Build cache: Off                                                         ││  o  Import settings │
+│  scratch_bytes: 4294967296 bytes [built-in]                               ││ ktask               │
 │Mouse                                                                      ││  l  Events          │
 │Enabled                                                                    ││  ?  Help            │
 │                                                                           ││  q  Quit            │

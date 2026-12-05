@@ -100,7 +100,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -117,7 +117,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [o Report] [a Add] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 80x24 · keyboard+mouse

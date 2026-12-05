@@ -198,7 +198,6 @@ fn configured_source() -> Result<Computer> {
     source.ok(&["retention", "7", "--max-files", "200000"])?;
     source.ok(&["init", "--agent-network", "on", "--check-before-task", "on"])?;
     source.ok(&["cache", "set", "--command", "make cache-maintenance"])?;
-    source.ok(&["agent", "limits", "--time-limit-ms", "60000"])?;
     let service = source.service()?;
     let config = source.paths().config;
     service.save_preferences(
@@ -228,7 +227,6 @@ fn observed(computer: &Computer) -> Result<Vec<(String, Value)>> {
         vec!["lens", "list"],
         vec!["lens", "show", "style"],
         vec!["lens", "defaults"],
-        vec!["agent", "limits"],
         vec!["storage"],
     ];
     commands
@@ -262,7 +260,6 @@ fn export_settings(source: &Computer, exported: &str) -> Result<Value> {
         "default lenses",
         "delivery remote",
         "retention days",
-        "report limits time_limit_ms",
         "preferences mouse",
         "shared user default check_timeout_ms",
         "shared model planning",
@@ -791,6 +788,56 @@ fn a_legacy_cache_policy_imports_other_settings_without_enabling_maintenance() -
 }
 
 #[test]
+fn an_old_settings_file_keeps_selected_profiles_and_supported_settings() -> Result {
+    let computer = Computer::new("erin", "app", None)?;
+    let file = partial(
+        &computer,
+        "legacy-agent.json",
+        r#""project":{
+                "agent_network":false,"profile":"Fallback",
+                "models":{"operator":{"provider":"codex","model":"retired"}},
+                "report_limits":{"time_limit_ms":900000},
+                "fix_limits":{"cost_limit_microusd":5000000}
+            },"shared":{
+                "models":{"operator":{"provider":"codex","model":"retired"}},
+                "profiles":[{"name":"Fallback","models":{"operator":{"provider":"codex","model":"retired"}}}]
+            }"#,
+    )?;
+    computer.ok(&["settings-import", &file])?;
+    let service = computer.service()?;
+    assert!(!service.agent_network()?);
+    let selected = service
+        .selected_profile()?
+        .expect("selected profile is kept");
+    assert_eq!(selected.name, "Fallback");
+    assert!(selected.models.iter().all(Option::is_none));
+    assert!(
+        service
+            .effective_models()?
+            .iter()
+            .all(|row| row.role != "operator")
+    );
+    computer.ok(&["profile", "edit", "Fallback", "--rename", "Inherited roles"])?;
+    assert_eq!(service.selected_profile()?.unwrap().name, "Inherited roles");
+
+    let export = computer.file("current.json");
+    computer.ok(&["settings-export", &export])?;
+    let exported = fs::read_to_string(&export)?;
+    for removed in ["report_limits", "fix_limits", "operator"] {
+        assert!(!exported.contains(removed), "{exported}");
+    }
+    let receipt = computer.ok(&["settings-import", &export])?;
+    assert!(
+        receipt["changes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|row| row["status"] == "unchanged")
+    );
+    Ok(())
+}
+
+#[test]
 fn a_preview_names_what_is_missing_here_and_changes_nothing() -> Result {
     let computer = Computer::new("erin", "app", None)?;
     computer.ok(&["check-set", "build", "--command", "true"])?;
@@ -1053,7 +1100,7 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
             );
             // The whole preview is reachable, down to the last setting.
             for page in 0..40 {
-                if t.current_screen().contains("fix limits time_limit_ms") {
+                if t.current_screen().contains("retention max_files") {
                     break;
                 }
                 assert!(
@@ -1065,7 +1112,7 @@ fn configuration_exports_and_imports_settings_by_keyboard_and_mouse() -> Result 
                 press(&mut t, mouse, "\x1b[6~", "Down")?;
                 t.screen("preview scrolls", |s| s != before)?;
             }
-            shown_still(&t, case, "PREVIEW END", "fix limits time_limit_ms")?;
+            shown_still(&t, case, "PREVIEW END", "retention max_files")?;
             press(&mut t, mouse, "\x13", "Apply")?;
             shown(&t, case, "IMPORTED", "Settings imported")?;
             let output_rows = computer.ok(&["limits", "output_rows"])?;

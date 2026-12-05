@@ -20,7 +20,7 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [F8 More]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 80x24 · keyboard+mouse

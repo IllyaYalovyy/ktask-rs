@@ -29,6 +29,37 @@
 [u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT MORE ACTIONS · 110x30 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                   │
+│Why: Missing check and role models                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Show this project among the others             │
+│                                                     ││Proof: Listed on Projects                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                    ╭ More actions ──╮
+│                                                     ││                                    │ Current        │
+│                                                     ││                                    │› b  Break down │
+│                                                     ││                                    │  d  Discussion │
+│                                                     ││                                    │  a  Add        │
+│                                                     ││                                    │ ktask          │
+│                                                     ││                                    │  S  Stats      │
+│                                                     ││                                    │  ?  Help       │
+│                                                     ││                                    │  q  Quit       │
+╰─────────────────────────────────────────────────────╯╰────────────────────────────────────╰────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 110x30 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
@@ -57,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
@@ -173,10 +204,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
-│  Operator model: claude/fable / high [remediation model]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
 │  Build cache: Off                                                                                          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -204,10 +235,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model:│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │  Validation mo│                                                                            │               │
 │  Remediation m│[Copy] [Close] [Up] [Down]                                                  │               │
-│  Operator mode│                                                                            │               │
-│  Work categori╰────────────────────────────────────────────────────────────────────────────╯               │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Work categori│                                                                            │               │
+│  Review lens o╰────────────────────────────────────────────────────────────────────────────╯               │
 │  Build cache: Off                                                                                          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -243,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 110x30 · keyboard
@@ -274,7 +305,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard+mouse
@@ -293,7 +324,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │a longer title │
 │               │Current: D mark done, x cancel pending, R supersede pending                 │               │
 │               │Current: c models/limits, e edit, b break down; v approve, n reject         │ry: 1 finished │
-│               │Current: w answer, o report / raw log, u readiness, B stop after completion │               │
+│               │Current: w answer, o results / raw log, u readiness, B stop after completion│               │
 │               │Queue: a add, i insert, e edit, m move, b break down, r run current         │r returns to   │
 │               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │               │
 │               │Queue: c models/limits, B stop after completion, v approve, n reject        │               │
@@ -320,19 +351,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Ctrl-A clears the whole field · Enter applies outside multiline editors     │               │
 │               │Esc cancels dialogs/search; Ctrl-C copies selection or quits                │le models      │
 │               │Search: Enter applies; Esc restores previous query                          │               │
-│               │Current/Projects: i agent report; in it s stop, [ ] older/newer             │ the cursor and│
-│               │Changes save immediately. r runs the current task in a background           │a longer title │
-│               │supervisor; p pauses it.                                                    │               │
-│               │r on a paused task resumes the same attempt; on a failed task it retries,   │ry: 1 finished │
-│               │keeping the code and restarting the limits.                                 │               │
-│               │s Stop returns any live task to Pending and stashes its uncommitted         │r returns to   │
-│               │changes; the next Run starts fresh. T Restart also starts it again from     │               │
+│               │Changes save immediately. r runs the current task in a background           │ the cursor and│
+│               │supervisor; p pauses it.                                                    │a longer title │
+│               │r on a paused task resumes the same attempt; on a failed task it retries,   │               │
+│               │keeping the code and restarting the limits.                                 │ry: 1 finished │
+│               │s Stop returns any live task to Pending and stashes its uncommitted         │               │
+│               │changes; the next Run starts fresh. T Restart also starts it again from     │r returns to   │
 │               │current HEAD.                                                               │               │
 │               │D marks any unfinished task done. Pending tasks can be cancelled (x) or     │               │
 │               │superseded (R); History offers C Copy to queue.                             │               │
 │               │Checks gate every result; review and validation judge it once the checks    │               │
 │               │pass.                                                                       │               │
 │               │0 Projects lists every project of this instance; Enter opens one, and each  │               │
+│               │keeps its own queue and background runner. There m points a project at      │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 ╰───────────────│[Copy] [Close] [Up] [Down]                                                  │───────────────╯
@@ -362,6 +393,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
+ alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Missing check and role models                 ╭ More actions ──╮
+╰───────────────────────────────────────────────────│ Current        │
+╭ Activity ─────────────[l Events]╮╭ Task brief ────│› x  Cancel     │
+│• Task created                   ││Goal: Show this │  R  Supersede  │
+│                                 ││Proof: Listed on│  c  Models     │
+│                                 ││                │  b  Break down │
+│                                 ││                │  d  Discussion │
+│                                 ││                │  a  Add        │
+│                                 ││                │ ktask          │
+│                                 ││                │  S  Stats      │
+│                                 ││                │  ?  Help       │
+│                                 ││                │  q  Quit       │
+╰─────────────────────────────────╯╰────────────────╰────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 70x22 · keyboard+mouse
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -382,7 +436,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
@@ -520,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 70x22 · keyboard
@@ -543,7 +597,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard+mouse

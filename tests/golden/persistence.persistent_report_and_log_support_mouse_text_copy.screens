@@ -1,7 +1,7 @@
 @@ PERSISTENT REPORT BEFORE SELECTION · 70x22 · keyboard
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
@@ -18,13 +18,13 @@
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT GOAL SELECTED · 70x22 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
@@ -41,13 +41,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT RAW LOG · 70x22 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Sent 15 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PERSISTENT EVIDENCE DIALOG · 70x22 · mouse

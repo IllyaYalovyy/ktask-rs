@@ -1,7 +1,7 @@
 @@ CHECK LAUNCH BEFORE PAUSE · 120x34 · keyboard
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
@@ -30,13 +30,13 @@
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · keyboard
  project : ‖ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH RESUMED · 120x34 · keyboard+mouse
@@ -100,13 +100,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH BEFORE PAUSE · 120x34 · mouse
  project : ▶ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
@@ -135,13 +135,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CHECK LAUNCH PAUSED · 120x34 · mouse
  project : ‖ #1 Recover check guardian launch
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
@@ -170,6 +170,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

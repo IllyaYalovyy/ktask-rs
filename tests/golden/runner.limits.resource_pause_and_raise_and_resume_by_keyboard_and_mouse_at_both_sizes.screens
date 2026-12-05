@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ resource-pause · 80x24 · keyboard+mouse
@@ -305,6 +305,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [F8 More]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

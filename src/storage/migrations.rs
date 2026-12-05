@@ -124,6 +124,20 @@ fn apply_transaction(connection: &mut Connection, migrations: &[Migration]) -> R
 
 type Object = (String, String, String);
 
+// Only these tables and model rows belonged to the retired owner-started tools.
+const RETIRED_AGENT_TABLES: &[&str] = &[
+    "agent_fix_steps",
+    "agent_fix_changes",
+    "agent_fix_probes",
+    "agent_fixes",
+    "investigation_progress",
+    "investigation_references",
+    "investigation_fix_steps",
+    "investigations",
+    "project_investigation_limits",
+];
+const MODEL_TABLES: &[&str] = &["default_models", "model_profile_roles", "project_models"];
+
 fn schema_objects(connection: &Connection) -> rusqlite::Result<Vec<Object>> {
     let mut statement = connection.prepare(
         "SELECT type, name, sql FROM sqlite_schema
@@ -307,6 +321,9 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             .any(|name| name == "mode");
     for table in &old_tables {
         if !new_tables.contains(table) {
+            if RETIRED_AGENT_TABLES.contains(&table.as_str()) {
+                continue;
+            }
             return Err(Error::Incompatible(format!("table {table} was removed")));
         }
         for column in columns(&recorded_schema, table)? {
@@ -332,6 +349,7 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
     };
     let changed: Vec<&String> = old_tables
         .iter()
+        .filter(|table| new_tables.contains(table))
         .filter(|table| {
             table_definition(&recorded_objects, table) != table_definition(&desired_objects, table)
         })
@@ -351,9 +369,24 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             transaction.execute_batch(&format!("DROP {} IF EXISTS {}", kind, quote(name)))?;
         }
     }
+    for table in RETIRED_AGENT_TABLES {
+        if old_tables.iter().any(|old| old == table) && !new_tables.iter().any(|new| new == table) {
+            transaction.execute_batch(&format!("DROP TABLE {}", quote(table)))?;
+        }
+    }
     for (index, table) in changed.iter().enumerate() {
+        let retained = if MODEL_TABLES.contains(&table.as_str())
+            && table_definition(&recorded_objects, table)
+                .is_some_and(|(_, _, sql)| sql.contains("'operator'"))
+            && table_definition(&desired_objects, table)
+                .is_some_and(|(_, _, sql)| !sql.contains("'operator'"))
+        {
+            " WHERE role <> 'operator'"
+        } else {
+            ""
+        };
         transaction.execute_batch(&format!(
-            "CREATE TEMP TABLE {} AS SELECT * FROM main.{}",
+            "CREATE TEMP TABLE {} AS SELECT * FROM main.{}{retained}",
             quote(&format!("ktask_v1_backup_{index}")),
             quote(table)
         ))?;

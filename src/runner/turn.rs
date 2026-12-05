@@ -45,8 +45,7 @@ pub(crate) fn provider_invocation(
         schema: launch.schema_file,
         sandbox: match access {
             Access::ReadOnly => Some(sandbox::Sandbox::for_project(project, paths)?),
-            // A fix turn's sandbox is the caller's own.
-            Access::Write | Access::Repair => None,
+            Access::Write => None,
         },
         ..Invocation::new(
             provider.executable()?,
@@ -454,7 +453,6 @@ impl Turn<'_> {
             task: run.task,
             attempt: run.attempt,
             token: run.token.clone(),
-            fix: None,
         });
         Ok(invocation)
     }

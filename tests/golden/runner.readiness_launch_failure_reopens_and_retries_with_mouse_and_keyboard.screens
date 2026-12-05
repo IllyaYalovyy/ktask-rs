@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS LAUNCH FAILED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
 │Why: Remediator failed: codex executable not found on PATH · Recheck asks the remediator to look again                │
@@ -106,13 +106,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [F8 More]
+[r Recheck] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Run blocked · 2 blocker(s)                                                  │─[g Path]─[o Report]╮
+╭ Workflow ──────────│Run blocked · 2 blocker(s)                                                  │[g Path]─[o Results]╮
 │Needs dependency · 0│                                                                            │                    │
 │✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
 │Why: Remediator fail│remediator to look again                                                    │gain                │
@@ -143,13 +143,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Recheck] [p Pause]│                                                                            │ [a Add] [F8 More]
+[r Recheck] [p Pause]│                                                                            │] [a Add] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │─[g Path]─[o Report]╮
+╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │[g Path]─[o Results]╮
 │Needs dependency · 0│                                                                            │                    │
 │✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
 │Why: Remediator fail│remediator to look again                                                    │gain                │
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Recheck] [p Pause]│                                                                            │ [a Add] [F8 More]
+[r Recheck] [p Pause]│                                                                            │] [a Add] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse
@@ -217,6 +217,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

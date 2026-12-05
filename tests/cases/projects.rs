@@ -599,6 +599,31 @@ fn record_about(t: &mut Terminal, mouse: bool) -> Result {
     Ok(())
 }
 
+fn current_more_actions(t: &mut Terminal, mouse: bool, started: &str) -> Result {
+    if !mouse {
+        t.send("if")?;
+        t.still("former agent shortcuts leave Current open", |s| {
+            s == started
+        })?;
+    }
+    if mouse {
+        t.click("F8 More")?;
+    } else {
+        t.send("\x1b[19~")?;
+    }
+    let more = t.screen("Current More actions", |s| s.contains("╭ More actions "))?;
+    assert!(
+        !more.contains("Investigate") && !more.contains("f Fix"),
+        "{more}"
+    );
+    crate::support::record("CURRENT MORE ACTIONS", mouse, &more);
+    t.send("\x1b")?;
+    t.screen("Current More actions closed", |s| {
+        !s.contains("╭ More actions ")
+    })?;
+    Ok(())
+}
+
 #[test]
 fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
     for (columns, rows) in [(110, 30), (70, 22)] {
@@ -624,6 +649,8 @@ fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
             let started = t.screen("startup opens Current", |s| s.contains(TABS[0].1))?;
             crate::support::record("STARTUP", mouse, &started);
             assert_tab_bar(&t, &started, columns, 0);
+
+            current_more_actions(&mut t, mouse, &started)?;
 
             for n in [4, 0, 1, 2, 3, 4] {
                 let (label, marker) = TABS[n];
@@ -654,11 +681,24 @@ fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
                 );
                 let bar = shown.lines().nth(usize::from(rows - 3)).unwrap();
                 assert!(
+                    !bar.contains("Investigate")
+                        && !bar.contains("f Fix")
+                        && !bar.contains("Report limits")
+                );
+                assert!(
                     bar.contains("[F8 More]") || bar.contains("[q Quit]"),
                     "{shown}"
                 );
                 if label == "9 Config" {
+                    if !mouse {
+                        t.send("i")?;
+                        t.still("former limits shortcut leaves Config open", |s| s == shown)?;
+                    }
                     record_about(&mut t, mouse)?;
+                }
+                if !mouse && label == "0 Projects" {
+                    t.send("if")?;
+                    t.still("former agent shortcuts leave Projects open", |s| s == shown)?;
                 }
             }
 
@@ -712,7 +752,8 @@ fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
             }
             assert!(
                 form_help.contains("Ctrl-T switches task text/settings")
-                    && form_help.contains("Enter adds a line"),
+                    && form_help.contains("Enter adds a line")
+                    && !form_help.contains("agent report"),
                 "{form_help}"
             );
             crate::support::record("TASK FORM HELP", mouse, &form_help);
@@ -744,7 +785,12 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     })?;
     crate::support::record("PROJECTS AT 70 x 22", false, &narrow);
     assert!(row(&narrow, "beta-lib").contains("* beta-lib"));
-    assert!(narrow.contains("[Enter Open]") && narrow.contains("[F8 More]"));
+    assert!(
+        narrow.contains("[Enter Open]")
+            && narrow.contains("[? Help]")
+            && narrow.contains("[q Quit]")
+    );
+    assert!(!narrow.contains("[F8 More]"), "{narrow}");
     let (column, line) = support::location(&narrow, "gamma-docs")?;
     // One notch moves three rows: from the third project to the last.
     t.wheel(true, column as u16, line as u16)?;
@@ -819,6 +865,9 @@ fn a_project_is_moved_and_deleted_from_projects_by_keyboard_and_mouse() -> Resul
 
         if mouse {
             t.click("↓ Select")?;
+            t.screen("beta is selected before the next click", |s| {
+                s.contains("Projects · 2 / 4")
+            })?;
             t.click("↓ Select")?;
         } else {
             t.send("jj")?;

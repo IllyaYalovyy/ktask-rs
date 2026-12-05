@@ -222,28 +222,6 @@ pub fn restart(service: &mut Service, target: VersionedTask, reason: &str) -> Re
     )
 }
 
-/// Stop for an agent fix, which holds the project folder for as long as it runs: it paused
-/// the runner and none can start, so no workspace is acquired.
-pub(crate) fn stop_held(
-    service: &mut Service,
-    root: &Path,
-    target: VersionedTask,
-    reason: &str,
-) -> Result<Saved> {
-    require(
-        !supervisor_alive(service)?,
-        "A runner still holds the project folder",
-    )?;
-    let task = examine(service, target)?;
-    let (target, saved) = if owns_changes(task.state()) {
-        save_task_work(service, root, task.id)?
-    } else {
-        (target, Saved { stash: None })
-    };
-    service.stop_task(target, reason)?;
-    Ok(saved)
-}
-
 /// Mark done: the owner's judgment. A live attempt is stopped and its changes stashed first;
 /// commit them before marking done to keep them in the tree.
 pub fn mark_done(service: &mut Service, target: VersionedTask, reason: &str) -> Result<Saved> {

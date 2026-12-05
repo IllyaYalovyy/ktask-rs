@@ -22,7 +22,7 @@ Limits apply per attempt or worker unless stated otherwise.
 Every limit is a stored setting with an instance default and a per-project value, each with an optional **ceiling**. The value in force is the project value, else the instance default, else the built-in default. The ceiling bounds automatic extensions, judged extensions and Raise and resume; it is the stored project or instance ceiling, else four times the configured value, and never below the limit.
 
 - Configuration → **R Limits** lists every limit with its value, ceiling, source and the most a successful task used, and edits one limit's project and instance values (blank inherits).
-- `ktask limits` lists them; `ktask limits NAME --value N [--ceiling N] [--instance]` stores a value or ceiling and `--reset` removes them. `--json` returns the same data. An agent fix may change its project's values, never instance defaults.
+- `ktask limits` lists them; `ktask limits NAME --value N [--ceiling N] [--instance]` stores a value or ceiling and `--reset` removes them. `--json` returns the same data.
 
 Settings export carries each configured project override, including its ceiling and any stored automatic extension. Import preview shows the stored settings that would change. Import replaces each limit named in the file and uses the destination's defaults for inherited fields. Changing a resource limit through settings import requires the project's runner to be paused.
 

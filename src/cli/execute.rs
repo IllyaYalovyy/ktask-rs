@@ -711,14 +711,7 @@ pub(super) fn command(
             target,
             action: Some(action),
         } => super::discussion::command(service, target, action),
-        // Fix-scoped reads print the discussion without acknowledging it for the owner.
-        Command::Discussion {
-            target,
-            action: None,
-        } => Ok(super::discussion::transcript(
-            target.id,
-            &service.discussion(target.id)?,
-        )),
+        Command::Discussion { action: None, .. } => unreachable!("discussion read dispatch"),
         Command::Delivery {
             mode,
             remote,
@@ -1066,9 +1059,8 @@ pub(super) fn command(
             }),
         },
         Command::Add(input) => add(service, input),
-        Command::Agent { .. } => unreachable!("agent report and fix dispatch"),
         Command::Evidence { .. } => unreachable!("read-only evidence dispatch"),
-        Command::FollowUp { .. } | Command::DependencyRequest { .. } | Command::InFix { .. } => {
+        Command::FollowUp { .. } | Command::DependencyRequest { .. } => {
             unreachable!("worker callback dispatch")
         }
         Command::Edit {

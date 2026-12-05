@@ -333,7 +333,7 @@ fn every_screen_recorded_before_the_golden_set_is_in_it() {
             missing.push(format!("{test} · {step}: {have} of {times}"));
         }
     }
-    assert!(rows > 890, "{rows}");
+    assert_eq!(rows, 836);
     assert!(
         missing.is_empty(),
         "screens dropped:\n{}",
@@ -712,15 +712,16 @@ fn launch_storage_waits_compare_only_the_stable_numbers_at_both_sizes() {
             screen += &full(&format!(
                 "Storage reserve wait: {used} of {limit} bytes and 17 of 100000 files/directories projected at the"
             ));
+            // The Workflow panel's Why line, wrapped where each width wraps it.
             let blocked = format!(
-                "Another project's storage_max_bytes caps the shared budget at {limit} bytes. Raise it there to at least"
+                "Why: Another project's storage_max_bytes caps the shared budget at {limit} bytes. Raise it there to at"
             );
-            let amount = format!("{minimum} bytes.");
             if cols == 105 {
                 screen += &full(&blocked);
-                screen += &full(&amount);
+                screen += &full(&format!("least {minimum} bytes."));
             } else {
-                screen += &full(&format!("{blocked} {amount}"));
+                screen += &full(&format!("{blocked} least {minimum}"));
+                screen += &full("bytes.");
             }
             screen += &format!(
                 "│{:<width$}│\n",
@@ -915,8 +916,8 @@ fn normalisation_keeps_what_a_change_could_alter() {
         version: "9.9.9",
     };
     for screen in [
-        "│Model: codex/operator · 15 min · $2.00     │\n",
-        "│time limit 30m 00s · cost limit $5.00      │\n",
+        "│Model: codex/example                      │\n",
+        "│Task time limit: 30m 00s                  │\n",
         "│automatic retry 1/2 after 1s               │\n",
         "│Check saved: build (timeout 600000 ms)     │\n",
         "│Defaults 17179869184 · #12 defaced         │\n",

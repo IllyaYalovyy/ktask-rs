@@ -1,7 +1,7 @@
 @@ dependency live wait · 70x22 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                             │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
@@ -18,7 +18,7 @@
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency version reason in Details · 70x22 · keyboard+mouse
@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency still missing after recheck · 70x22 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                             │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Existing attempt resumed       ││                                 │
 │• Supervisor yielded this        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [F8 More]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency rechecking · 70x22 · keyboard+mouse
@@ -110,13 +110,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live wait · 100x28 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -139,13 +139,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency version reason in Details · 100x28 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Prerequisites                                                               │[o Report]╮
+╭ Workflow │Prerequisites                                                               │o Results]╮
 │Needs depe│executable missing-runtime-tool ≥1.2.3 · The fixture requires the tool API  │          │
 │✓ Setup  0│in version 1.2.3                                                            │date      │
 │→ ○ Commit│                                                                            │          │
@@ -168,13 +168,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-[r Recheck]│[Refresh] [Up] [Down] [Close] [Copy]                                        │] [F8 More]
+[r Recheck]│[Refresh] [Up] [Down] [Close] [Copy]                                        │ore]
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency still missing after recheck · 100x28 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -197,7 +197,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency rechecking · 100x28 · keyboard+mouse
@@ -255,6 +255,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

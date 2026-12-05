@@ -1,7 +1,7 @@
 @@ READINESS FAILED WORKER · 120x36 · keyboard+mouse
  project : ✗ #1 Failed with stale worker
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮─[g Path]─[o Report]╮
+╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮[g Path]─[o Results]╮
 │Failed · <t> · attemp│Can run · 0 blocker(s)                                                      │                    │
 │✓ Setup <t> → – Base│                                                                            │mit → – Push        │
 │Why: command conflic│OK · Execution state                                                        │e provider or       │
@@ -32,7 +32,7 @@
 │                    │[c Checks] [m Models] [p Pause] [s Stop] [r Retry] [u Refresh] [Close]      │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[r Retry] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯] [a Add] [F8 More]
+[r Retry] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯t] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FAILED WORKER RETRIED · 120x36 · keyboard+mouse
@@ -69,6 +69,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1044,12 +1044,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::RegisterProject
             | DialogKind::MoveProject
             | DialogKind::DeleteProject
-            | DialogKind::Reports
-            | DialogKind::Report { .. }
-            | DialogKind::ReportLimits(_)
-            | DialogKind::Fixes
-            | DialogKind::FixConfirm(_)
-            | DialogKind::FixView { .. }
             | DialogKind::Inspect { .. } => {}
             DialogKind::Discussion { .. }
             | DialogKind::DiscussionEdit { .. }
@@ -1296,7 +1290,6 @@ impl Backend for DemoWorkspace {
     fn config_controls(&self) -> Vec<(&'static str, Action)> {
         vec![
             ("e Configure", Action::Configure),
-            ("i Report limits", Action::ReportLimits),
             ("E Export settings", Action::ExportSettings),
             ("o Import settings", Action::ImportSettings),
             ("Esc Back", Action::Back),

@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT FAILED · 70x22 · keyboard+mouse
  project : ✗ #1 Active first
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ACTIONS · 70x22 · keyboard+mouse
@@ -294,7 +294,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││History: 1 finished       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT RUNNING · 100x30 · keyboard+mouse
@@ -548,7 +548,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT FAILED · 100x30 · keyboard+mouse
  project : ✗ #1 Active first
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                                                     │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push     │
 │Why: Check failed for fixture                                                                     │
@@ -573,7 +573,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ACTIONS · 100x30 · keyboard+mouse
@@ -627,10 +627,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -658,10 +658,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │  Validati│                                                                            │          │
 │  Remediat│[Copy] [Close] [Up] [Down]                                                  │          │
-│  Operator│                                                                            │          │
-│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
 │  Build cache: Off                                                                                │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -697,6 +697,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                      │
 │                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

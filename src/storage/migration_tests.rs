@@ -519,6 +519,50 @@ fn v1_reconciliation_rejects_silent_row_loss_and_rolls_back() -> Result {
 }
 
 #[test]
+fn v1_retirement_rolls_back_and_can_retry() -> Result {
+    let retired = include_str!("../../tests/fixtures/retired_agent_tables.sql");
+    let old: &str = Box::leak(format!("{}\n{retired}", ALL[0].sql).into_boxed_str());
+    let db = &mut Connection::open_in_memory()?;
+    apply(
+        db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: old,
+        }],
+    )?;
+    db.execute_batch(
+        "INSERT INTO projects(name, root_path, created_at_ms) VALUES ('kept', x'2f776f726b', 1);
+         INSERT INTO project_investigation_limits(project_id,row_version,time_limit_ms,cost_limit_microusd)
+             VALUES (1,1,10000,10000);",
+    )?;
+    let incompatible =
+        Box::leak(with_project_column("required_new TEXT NOT NULL").into_boxed_str());
+    let error = apply(
+        db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: incompatible,
+        }],
+    )
+    .unwrap_err();
+    assert!(error.to_string().contains("required_new"), "{error}");
+    assert_eq!(count(db, "project_investigation_limits"), 1);
+    assert_eq!(
+        db.query_row("SELECT sql FROM schema_migrations", [], |row| row
+            .get::<_, String>(0))?,
+        old
+    );
+
+    apply(db, ALL)?;
+    assert!(
+        db.prepare("SELECT * FROM project_investigation_limits")
+            .is_err()
+    );
+    assert_eq!(count(db, "projects"), 1);
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_refuses_real_values_that_cast_to_the_same_blob() -> Result {
     let mut db = Connection::open_in_memory()?;
     let old: &'static str = Box::leak(

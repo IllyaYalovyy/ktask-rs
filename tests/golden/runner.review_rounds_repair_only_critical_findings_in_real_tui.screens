@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 70x22 · keyboard
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 70x22 · keyboard
  project : ✗ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 1 · repair round 10 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t>                          │
 │→ ✓ Verify×23 (reused from #1) → ✗ Review×23 <t> → ✗ Validate×23 <t>│
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                 ││                                 │
 │• Entered Validate               ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=false · 120x30 · mouse
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP READY critical=true · 120x30 · mouse
@@ -186,7 +186,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REVIEW LOOP DECISION critical=true · 120x30 · mouse
  project : ✗ #1 Normal review and fix cycle
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 1 · repair round 10 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify×23 (reused from #1) → ✗ Review×23 <t> → ✗ Validate×23 <t>       │
 │→ ✗ Repair×25 <t> → ○ Commit → – Push                                                                                 │
@@ -211,6 +211,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                                          ││                                                          │
 │• Entered Validate                                        ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

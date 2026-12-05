@@ -83,7 +83,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
 │                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+│                    │Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[p Pause] [s Stop] [o│                                                                            │[f Fix] [F8 More]
+[p Pause] [s Stop] [o│                                                                            │[S Stats] [F8 More]
 Current running · sim╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL MOUSE CLOSED · 120x30 · mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [S Stats] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MODAL KEYBOARD CLOSED · 120x30 · mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [S Stats] [F8 More]
 Sent 10 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -95,11 +95,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ User defaults for new projects ────────────────────────────────────╮
 │Model changes also affect existing projects that inherit those      │
 │models. Other settings are copied at project registration. Existing │
+│validation effort (optional)                                        │
+│                                                                    │
+│remediation provider/model                                          │
+│                                                                    │
 │remediation effort (optional)                                       │
-│                                                                    │
-│operator provider/model                                             │
-│                                                                    │
-│operator effort (optional)                                          │
 │                                                                    │
 │Agent network                                                       │
 │< Off >   click / Space to change                                   │
@@ -372,6 +372,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
 │  Default review lenses: None                                       │
@@ -380,7 +381,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
-│  Operator model: unconfigured [unset]                              │
 │› Work categories: 1 project override · 0 user · 2 built-in         │
 │Work categories                                                     │
 │1 project override · 0 user · 2 built-in                            │
@@ -389,12 +389,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Review lens overrides · 70x22 · keyboard+mouse
+@@ Review lens overrides · 70x22 · keyboard
  run-000000 : No current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
 │  Default review lenses: None                                       │
 │  Planning model: unconfigured [unset]                              │
@@ -402,7 +403,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
-│  Operator model: unconfigured [unset]                              │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
 │› Review lens overrides: 1 project override · 1 user · 4 built-in   │
 │Review lens overrides                                               │
@@ -412,15 +412,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved output_rows: 12345 rows in force (instance default)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Project inherits shared output limit · 70x22 · keyboard+mouse
+@@ Project inherits shared output limit · 70x22 · keyboard
  run-000000 : No current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in   │
 │  Build cache: Off                                                  │
-│  Report and fix limits: Report 15 min · fix 30 min                 │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 65000 entries [project override]                 │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -494,11 +494,57 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
-│  Operator model: unconfigured [unset]                              │
 │› Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Build cache: Off                                                  │
 │Work categories                                                     │
 │1 project override · 0 user · 2 built-in                            │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Review lens overrides · 70x22 · mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Project profile: None                                             │
+│  Default review lenses: None                                       │
+│  Planning model: unconfigured [unset]                              │
+│  Execution model: codex/own-model [project override]               │
+│  Review model: unconfigured [unset]                                │
+│  Validation model: unconfigured [unset]                            │
+│  Remediation model: unconfigured [unset]                           │
+│  Work categories: 1 project override · 0 user · 2 built-in         │
+│› Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Build cache: Off                                                  │
+│Review lens overrides                                               │
+│1 project override · 1 user · 4 built-in                            │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Saved output_rows: 12345 rows in force (instance default)
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project inherits shared output limit · 70x22 · mouse
+ run-000000 : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│  Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Build cache: Off                                                  │
+│  scratch_bytes: 4294967296 bytes [built-in]                        │
+│  scratch_entries: 65000 entries [project override]                 │
+│  artifact_file_bytes: 134217728 bytes [built-in]                   │
+│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
+│  artifact_attempt_files: 4096 files [built-in]                     │
+│  output_bytes: 67108864 bytes [built-in]                           │
+│› output_rows: 12345 rows [instance default]                        │
+│  runner_log_bytes: 45000 bytes [environment]                       │
+│output_rows                                                         │
+│Value: 12345 rows [instance default] · Ceiling: 49380 rows          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
@@ -524,16 +570,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Execution model                                                                                                       │
 │codex/inherited [user defaults]                                                                                       │
 │                                                                                                                      │
@@ -546,31 +592,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  ╭ Project model defaults ────────────────────────────────────────────────────╮9 Config  0 Projects
  This project   Defau│Effective models for tasks defined now, and where each comes from (user     │            [h About]
 ← → Scope · ↑ ↓ Setti│defaults, then the selected profile, then these overrides):                 │         [Enter Edit]
-╭ Config · This proje│planning provider/model                                                     │────────────────────╮
-│  Mouse: Enabled    │                                                                            │                    │
-│  Planner approval: │planning effort (optional)                                                  │                    │
-│  Agent network: Off│                                                                            │                    │
-│  Check before task:│execution provider/model                                                    │                    │
-│  Delivery: Local   │▏                                                                           │                    │
-│  Storage: task outp│execution effort (optional)                                                 │                    │
+╭ Config · This proje│planning: unconfigured [unset]                                              │────────────────────╮
+│  Mouse: Enabled    │execution: codex/inherited [user defaults]                                  │                    │
+│  Planner approval: │review: unconfigured [unset]                                                │                    │
+│  Agent network: Off│validation: unconfigured [unset]                                            │                    │
+│  Check before task:│planning provider/model                                                     │                    │
+│  Delivery: Local   │                                                                            │                    │
+│  Storage: task outp│planning effort (optional)                                                  │                    │
 │  Project checks: 0 │                                                                            │                    │
-│  Project profile: N│review provider/model                                                       │                    │
-│  Default review len│                                                                            │                    │
-│  Planning model: un│review effort (optional)                                                    │                    │
+│  Project profile: N│execution provider/model                                                    │                    │
+│  Default review len│▏                                                                           │                    │
+│  Planning model: un│execution effort (optional)                                                 │                    │
 │› Execution model: c│                                                                            │                    │
-│  Review model: unco│validation provider/model                                                   │                    │
+│  Review model: unco│review provider/model                                                       │                    │
 │  Validation model: │                                                                            │                    │
-│  Remediation model:│validation effort (optional)                                                │                    │
-│  Operator model: un│                                                                            │                    │
-│  Work categories: 1│remediation provider/model                                                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │remediation effort (optional)                                               │                    │
-│  Report and fix lim│                                                                            │                    │
-│  scratch_bytes: 429│operator provider/model                                                     │                    │
+│  Remediation model:│review effort (optional)                                                    │                    │
+│  Work categories: 1│                                                                            │                    │
+│  Review lens overri│validation provider/model                                                   │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429│validation effort (optional)                                                │                    │
 │  scratch_entries: 6│                                                                            │                    │
-│  artifact_file_byte│operator effort (optional)                                                  │                    │
+│  artifact_file_byte│remediation provider/model                                                  │                    │
 │  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f│New projects                                                                │                    │
+│  artifact_attempt_f│remediation effort (optional)                                               │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│New projects                                                                │                    │
 │Execution model     │< Keep their defaults >   click / Space to change                           │                    │
 │codex/inherited [use│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -598,16 +644,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Execution model                                                                                                       │
 │codex/own-model [project override]                                                                                    │
 │                                                                                                                      │
@@ -632,7 +678,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -657,25 +703,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  ╭ User defaults for new projects ────────────────────────────────────────────╮9 Config  0 Projects
  This project   Defau│Model changes also affect existing projects that inherit those models.      │            [h About]
 ← → Scope · ↑ ↓ Setti│Other settings are copied at project registration. Existing task revisions  │         [Enter Edit]
-╭ Config · Defaults f│execution provider/model                                                    │────────────────────╮
-│  Agent network: Off│codex/inherited                                                             │                    │
-│  Baseline checks: O│execution effort (optional)                                                 │                    │
+╭ Config · Defaults f│planning provider/model                                                     │────────────────────╮
+│  Agent network: Off│                                                                            │                    │
+│  Baseline checks: O│planning effort (optional)                                                  │                    │
 │› Check timeout: 600│                                                                            │                    │
-│  Planner approval: │review provider/model                                                       │                    │
-│  Git delivery mode:│                                                                            │                    │
-│  Default profile: N│review effort (optional)                                                    │                    │
+│  Planner approval: │execution provider/model                                                    │                    │
+│  Git delivery mode:│codex/inherited                                                             │                    │
+│  Default profile: N│execution effort (optional)                                                 │                    │
 │  Planning model: un│                                                                            │                    │
-│  Execution model: c│validation provider/model                                                   │                    │
+│  Execution model: c│review provider/model                                                       │                    │
 │  Review model: unco│                                                                            │                    │
-│  Validation model: │validation effort (optional)                                                │                    │
+│  Validation model: │review effort (optional)                                                    │                    │
 │  Remediation model:│                                                                            │                    │
-│  Operator model: un│remediation provider/model                                                  │                    │
+│                    │validation provider/model                                                   │                    │
+│                    │                                                                            │                    │
+│                    │validation effort (optional)                                                │                    │
+│                    │                                                                            │                    │
+│                    │remediation provider/model                                                  │                    │
 │                    │                                                                            │                    │
 │                    │remediation effort (optional)                                               │                    │
-│                    │                                                                            │                    │
-│                    │operator provider/model                                                     │                    │
-│                    │                                                                            │                    │
-│                    │operator effort (optional)                                                  │                    │
 │                    │                                                                            │                    │
 │                    │Agent network                                                               │                    │
 │                    │< Off >   click / Space to change                                           │                    │
@@ -706,7 +752,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -1039,7 +1085,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -1076,7 +1122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unco│                                                                            │                    │
 │  Validation model: │review effort (optional)                                                    │                    │
 │  Remediation model:│                                                                            │                    │
-│  Operator model: un│validation provider/model                                                   │                    │
+│                    │validation provider/model                                                   │                    │
 │                    │                                                                            │                    │
 │                    │validation effort (optional)                                                │                    │
 │                    │                                                                            │                    │
@@ -1084,12 +1130,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │remediation effort (optional)                                               │                    │
 │                    │                                                                            │                    │
-│                    │operator provider/model                                                     │                    │
-│                    │                                                                            │                    │
-│                    │operator effort (optional)                                                  │                    │
-│                    │                                                                            │                    │
-│Execution model     │Agent network                                                               │                    │
-│codex/inherited [use│< Off >   click / Space to change                                           │                    │
+│                    │Agent network                                                               │                    │
+│                    │< Off >   click / Space to change                                           │                    │
+│                    │Baseline checks                                                             │                    │
+│                    │< On >   click / Space to change                                            │                    │
+│Execution model     │Timeout (ms)                                                                │                    │
+│codex/inherited [use│45000                                                                       │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Also affects existin│                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
@@ -1116,16 +1162,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │› Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 12345 rows [instance default]                                                                          │
 │Work categories                                                                                                       │
 │1 project override · 0 user · 2 built-in                                                                              │
 │                                                                                                                      │
@@ -1153,16 +1199,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │› Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 12345 rows [instance default]                                                                          │
 │Review lens overrides                                                                                                 │
 │1 project override · 1 user · 4 built-in                                                                              │
 │                                                                                                                      │
@@ -1176,6 +1222,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance                                                    [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│  Mouse: Enabled                                                                                                      │
+│  Planner approval: Automatic                                                                                         │
 │  Agent network: Off                                                                                                  │
 │  Check before task: On                                                                                               │
 │  Delivery: Local                                                                                                     │
@@ -1188,11 +1236,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │

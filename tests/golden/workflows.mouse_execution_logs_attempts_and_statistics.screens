@@ -133,6 +133,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 #3 completed · queue complete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

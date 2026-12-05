@@ -1,7 +1,7 @@
 @@ provider denial wait · 110x32 · keyboard+mouse
  project : ! #1 Use a worker-denied tool
  1 Current  2 Qu╭ Execution readiness ───────────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│Run blocked · 1 blocker(s)                                                  │ath]─[o Report]╮
+╭ Workflow ─────│Run blocked · 1 blocker(s)                                                  │th]─[o Results]╮
 │Needs dependenc│                                                                            │               │
 │✓ Setup <t> → –│missing-runtime-tool. Worker access is still denied. The test runs this     │→ ○ Commit     │
 │→ – Push       │tool. Make the executable accessible to the worker. Acceptable versions:    │               │
@@ -28,7 +28,7 @@
 │               │                                                                            │               │
 │               │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │               │
 ╰───────────────│                                                                            │───────────────╯
-[r Recheck] [p P│                                                                            │on] [F8 More]
+[r Recheck] [p P│                                                                            │ion] [F8 More]
 Dependency reche╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ provider denial repaired · 110x32 · keyboard+mouse
@@ -61,6 +61,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [S Stats] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER PLAIN CLICK · 120x30 · mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [S Stats] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG FOLLOWING AFTER OUTPUT · 120x30 · mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [u Readiness] [a Add] [S Stats] [F8 More]
 Current running · simulation only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

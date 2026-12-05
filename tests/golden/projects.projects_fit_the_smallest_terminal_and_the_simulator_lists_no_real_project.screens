@@ -18,7 +18,7 @@
 │                                        ││History: 0 finished       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [↑ Select] [↓ Select] [F8 More]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS IN THE SIMULATOR · 70x22 · mouse
@@ -41,6 +41,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[i Investigate] [f Fix] [? Help] [q Quit]
+[? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

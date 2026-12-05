@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ABOUT · 120x30 · mouse
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 0 Projects · 70x22 · mouse
@@ -173,7 +173,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[i Investigate] [f Fix] [? Help] [q Quit]
+[? Help] [q Quit]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 1 Current · 70x22 · mouse
@@ -265,7 +265,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM ABOUT · 70x22 · mouse
@@ -288,7 +288,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
-[e Configure] [i Report limits] [E Export settings] [? Help] [F8 More]
+[e Configure] [E Export settings] [o Import settings] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 120x30 · mouse
@@ -307,7 +307,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Configure edits thes│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
 │Keyboard remains ava│Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+│                    │Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
@@ -319,7 +319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[e Configure] [i Repo│                                                                            │nts] [F8 More]
+[e Configure] [E Expo│                                                                            │uit]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 120x30 · mouse
@@ -330,7 +330,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config ────────────│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │────────────────────╮
 │Mouse: Enabled      │Current: D mark done, x cancel pending, R supersede pending                 │                    │
 │Simulation step dela│Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│Planner approval: Au│Current: w answer, o report / raw log, u readiness, B stop after completion │                    │
+│Planner approval: Au│Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
 │Same-task retry: Kee│Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │Cleanup: Success (mo│Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
@@ -350,6 +350,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[e Configure] [i Repo│                                                                            │nts] [F8 More]
+[e Configure] [E Expo│                                                                            │uit]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

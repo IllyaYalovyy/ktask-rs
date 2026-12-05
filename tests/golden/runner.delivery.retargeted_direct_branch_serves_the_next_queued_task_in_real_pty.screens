@@ -1,7 +1,7 @@
 @@ retargeted queue before run · 130x36 · keyboard
  project : ○ #1 Retain verified checkpoint
  1 Current  2 Queue  3 History                                                                               9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Ready                                                                                                                           │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → × Push <t>           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -32,7 +32,7 @@
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 ╰───────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────────────────────╯
-[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue after run · 130x36 · keyboard
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                │
 │                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ retargeted queue history · 130x36 · keyboard

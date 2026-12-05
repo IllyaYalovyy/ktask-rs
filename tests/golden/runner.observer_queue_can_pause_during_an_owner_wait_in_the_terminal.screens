@@ -1,7 +1,7 @@
 @@ WAITING QUEUE CAN PAUSE · 90x28 · keyboard+mouse
  project : ! #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                       9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                      │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                        │
@@ -24,13 +24,13 @@
 │                                           ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [c Models] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 90x28 · keyboard+mouse
  project : ! #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                       9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                      │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                        │
@@ -53,13 +53,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                           ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-[r Answer] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [e Edit] [F8 More]
+[r Answer] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 90x28 · keyboard+mouse
  project : ‖ #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                       9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Answer saved · <t> · attempt 1 of 3                                                     │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                        │
@@ -82,13 +82,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                           ││                                           │
 │                                           ││                                           │
 ╰───────────────────────────────────────────╯╰───────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [e Edit] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING QUEUE CAN PAUSE · 110x32 · keyboard+mouse
  project : ! #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                          │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -115,13 +115,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE PAUSED WHILE WAITING · 110x32 · keyboard+mouse
  project : ! #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · attempt 1 of 3                                                                          │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -148,13 +148,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Answer] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [c Models] [F8 More]
+[r Answer] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [c Models] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER DOES NOT RESTART PAUSED QUEUE · 110x32 · keyboard+mouse
  project : ‖ #1 Pause before an owner answer
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Answer saved · <t> · attempt 1 of 3                                                                         │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit     │
 │→ – Push                                                                                                    │
@@ -181,6 +181,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[r Resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

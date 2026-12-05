@@ -1,8 +1,8 @@
 use super::{Failure, Result, output};
 use crate::{
-    application::{Service, investigation::AgentKind},
+    application::Service,
     instance::{Instance, Paths, Shutdown},
-    runner::{control, investigate, registration, workspace::Workspace},
+    runner::{control, registration, workspace::Workspace},
     storage::Database,
 };
 use serde_json::json;
@@ -65,39 +65,6 @@ fn service(project: &Project<'_>) -> Result<Service> {
     let db = Database::open_existing(project.paths)?
         .ok_or_else(|| Failure::missing("Registered project database disappeared"))?;
     Ok(Service::registered(db, project.id, project.name.clone())?)
-}
-
-/// An upgrade also ends agent reports still being written and running fixes; what it
-/// ended.
-fn end_investigations(
-    projects: &[Project<'_>],
-    errors: &mut Vec<Failure>,
-) -> Vec<serde_json::Value> {
-    let mut ended = Vec::new();
-    for project in projects {
-        match end_investigation(project) {
-            Ok(Some((id, kind))) => ended.push(json!({
-                "instance": project.instance.name(),
-                "project": project.root.to_string_lossy(),
-                "id": id,
-                "kind": kind,
-            })),
-            Ok(None) => {}
-            Err(error) => errors.push(context(error, project.instance, Some(&project.root))),
-        }
-    }
-    ended
-}
-
-/// The report or fix it ended, if one was running.
-fn end_investigation(project: &Project<'_>) -> Result<Option<(i64, AgentKind)>> {
-    let mut service = service(project)?;
-    investigate::settle(&mut service, project.paths)?;
-    let Some((id, kind)) = service.running_agent()? else {
-        return Ok(None);
-    };
-    investigate::stop(&mut service, project.paths, id)?;
-    Ok(Some((id, kind)))
 }
 
 fn request<'a>(project: &'a Project<'a>, mut service: Service, lease: File) -> Result<Target<'a>> {
@@ -260,16 +227,13 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
             errors.push(context(error, project.instance, Some(&project.root)));
         }
     }
-    let investigations = if shutdown {
+    if shutdown {
         for (instance, paths) in &instances {
             if let Err(error) = crate::runner::observer::wait_for_shutdown(paths, deadline) {
                 errors.push(context(error.into(), *instance, None));
             }
         }
-        end_investigations(&candidates, &mut errors)
-    } else {
-        Vec::new()
-    };
+    }
     if !errors.is_empty() {
         let message = errors
             .iter()
@@ -282,21 +246,11 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
         });
     }
     let count = runners.len();
-    let fixes = investigations
-        .iter()
-        .filter(|ended| ended["kind"] == "fix")
-        .count();
-    let reports = investigations.len() - fixes;
-    let mut ended = String::new();
-    if closed > 0 {
-        ended.push_str(&format!(" Closed {closed} window(s)."));
-    }
-    if reports > 0 {
-        ended.push_str(&format!(" Stopped {reports} agent report(s)."));
-    }
-    if fixes > 0 {
-        ended.push_str(&format!(" Stopped {fixes} agent fix(es)."));
-    }
+    let ended = if closed == 0 {
+        String::new()
+    } else {
+        format!(" Closed {closed} window(s).")
+    };
     let text = match (shutdown, count) {
         (true, _) => format!("Shutdown complete. Paused {count} runner(s).{ended}\n"),
         (false, 0) => "Nothing is running\n".into(),
@@ -306,9 +260,6 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
     let mut data = json!({"action":action,"count":count,"runners":runners});
     if shutdown {
         data["closed"] = json!(closed);
-    }
-    if !investigations.is_empty() {
-        data["investigations"] = json!(investigations);
     }
     Ok(output::Reply { data, text })
 }

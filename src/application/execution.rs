@@ -713,14 +713,6 @@ impl Service {
         tx.commit()?;
         Ok(())
     }
-    /// Every registered project root in this instance, oldest first.
-    pub fn project_roots(db: &Database) -> Result<Vec<PathBuf>> {
-        Ok(Self::project_registrations(db)?
-            .into_iter()
-            .map(|(_, _, root)| root)
-            .collect())
-    }
-
     pub(crate) fn project_registrations(db: &Database) -> Result<Vec<(i64, String, PathBuf)>> {
         let mut statement = db
             .connection()

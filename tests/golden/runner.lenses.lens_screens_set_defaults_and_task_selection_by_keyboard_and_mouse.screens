@@ -18,11 +18,9 @@
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
-│  Operator model: codex/remediation [remediation model]                                                               │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -31,6 +29,8 @@
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -63,19 +63,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│secrets, each with a reachable abuse.                                       │                    │
 │  Validation model: │simplicity · built-in scope · Unrequested capabilities and speculative      │                    │
 │  Remediation model:│design layers, each with its maintenance cost.                              │                    │
-│  Operator model: co│clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
-│  Work categories: 0│rules, each with its maintenance cost.                                      │                    │
-│  Review lens overri│libraries · built-in scope · Maintained library APIs that replace           │                    │
-│  Build cache: Off  │handwritten code, and unmaintained dependencies.                            │                    │
-│  Report and fix lim│test-quality · built-in scope · Tests that add little proof or cost too     │                    │
-│  scratch_bytes: 429│much, with effective coverage preserved.                                    │                    │
-│  scratch_entries: 2│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│  artifact_file_byte│instructions it was defined with.                                           │                    │
-│  artifact_attempt_b│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│  artifact_attempt_f│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
-│  output_bytes: 6710│Task fields and context are always delivered; a placeholder only chooses    │                    │
-│  output_rows: 10000│where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
-│  runner_log_bytes: │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
+│  Work categories: 0│clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
+│  Review lens overri│rules, each with its maintenance cost.                                      │                    │
+│  Build cache: Off  │libraries · built-in scope · Maintained library APIs that replace           │                    │
+│  scratch_bytes: 429│handwritten code, and unmaintained dependencies.                            │                    │
+│  scratch_entries: 2│test-quality · built-in scope · Tests that add little proof or cost too     │                    │
+│  artifact_file_byte│much, with effective coverage preserved.                                    │                    │
+│  artifact_attempt_b│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│  artifact_attempt_f│instructions it was defined with.                                           │                    │
+│  output_bytes: 6710│Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│  output_rows: 10000│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
+│  runner_log_bytes: │Task fields and context are always delivered; a placeholder only chooses    │                    │
+│                    │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
+│                    │In the instructions line, \n is a line break; write \{{ for a literal {{.   │                    │
 │                    │The supervisor's rules, evidence handling and response schema are added     │                    │
 │                    │around every lens and cannot be edited here.                                │                    │
 │                    │Lens                                                                        │                    │
@@ -108,19 +108,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│Review lens 1                                                               │                    │
 │  Validation model: │< None (ordinary review) >   click / Space to change                        │                    │
 │  Remediation model:│Review lens 2                                                               │                    │
-│  Operator model: co│< - >   click / Space to change                                             │                    │
-│  Work categories: 0│Review lens 3                                                               │                    │
-│  Review lens overri│< - >   click / Space to change                                             │                    │
-│  Build cache: Off  │Review lens 4                                                               │                    │
-│  Report and fix lim│< - >   click / Space to change                                             │                    │
-│  scratch_bytes: 429│Review lens 5                                                               │                    │
+│  Work categories: 0│< - >   click / Space to change                                             │                    │
+│  Review lens overri│Review lens 3                                                               │                    │
+│  Build cache: Off  │< - >   click / Space to change                                             │                    │
+│  scratch_bytes: 429│Review lens 4                                                               │                    │
 │  scratch_entries: 2│< - >   click / Space to change                                             │                    │
-│  artifact_file_byte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  artifact_file_byte│Review lens 5                                                               │                    │
+│  artifact_attempt_b│< - >   click / Space to change                                             │                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  runner_log_bytes: │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -153,11 +153,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
-│  Operator model: codex/remediation [remediation model]                                                               │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: Off                                                                                                    │
-│  Report and fix limits: Report 15 min · fix 30 min                                                                   │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -166,6 +164,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
+│                                                                                                                      │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

@@ -81,7 +81,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review: claude/fallback / high [user defaults]                      │
 │validation: unconfigured [unset]                                    │
 │remediation: unconfigured [unset]                                   │
-│operator: unconfigured [unset]                                      │
+│                                                                    │
 │Profile                                                             │
 │< No profile for this project >   click / Space to change           │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
@@ -188,7 +188,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Operator model: unconfigured [unset]                              │
+│  Remediation model: unconfigured [unset]                           │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 0 user · 5 built-in   │
 │› Build cache: printf '%s' keep build cache keep build cache keep b…│
@@ -201,29 +201,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │build cache keep build cache keep build cache keep build cache keep │
 │build cache keep build cache keep build cache keep build cache keep │
 │build cache keep build cache keep build cache keep build cache keep…│
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Saved project lens concurrency; only tasks defined afterwards use it
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Report and fix limits · 70x22 · keyboard+mouse
- run-000000 : No current task
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
- This project   Defaults for new projects   Shared instance  [h About]
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Config · This project ─────────────────────────────────────────────╮
-│  Operator model: unconfigured [unset]                              │
-│  Work categories: 1 project override · 0 user · 2 built-in         │
-│  Review lens overrides: 1 project override · 0 user · 5 built-in   │
-│  Build cache: printf '%s' keep build cache keep build cache keep b…│
-│› Report and fix limits: Report 0.50 min · fix 1.50 min             │
-│  scratch_bytes: 4294967296 bytes [built-in]                        │
-│  scratch_entries: 200000 entries [built-in]                        │
-│  artifact_file_bytes: 134217728 bytes [built-in]                   │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]               │
-│  artifact_attempt_files: 4096 files [built-in]                     │
-│Report and fix limits                                               │
-│Report 0.50 min · fix 1.50 min                                      │
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
 Saved project lens concurrency; only tasks defined afterwards use it
@@ -271,16 +248,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
-│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -308,16 +285,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
-│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Delivery                                                                                                              │
 │Direct push · remote or base branch not set                                                                           │
 │                                                                                                                      │
@@ -345,16 +322,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
-│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Storage                                                                                                               │
 │task output · 30 days retention                                                                                       │
 │Effective budget: 2097152 bytes · 900 files/directories                                                               │
@@ -379,22 +356,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Default review len│review: claude/fallback / high [user defaults]                              │                    │
 │  Planning model: un│validation: unconfigured [unset]                                            │                    │
 │  Execution model: u│remediation: unconfigured [unset]                                           │                    │
-│  Review model: clau│operator: unconfigured [unset]                                              │                    │
-│  Validation model: │                                                                            │                    │
-│  Remediation model:│Profiles:                                                                   │                    │
-│  Operator model: un│Preset v1 · used by the default for new projects · review                   │                    │
+│  Review model: clau│                                                                            │                    │
+│  Validation model: │Profiles:                                                                   │                    │
+│  Remediation model:│Preset v1 · used by the default for new projects · review                   │                    │
 │  Work categories: 0│claude/profile-review / high                                                │                    │
 │  Review lens overri│Changes reach only tasks defined afterwards; existing revisions and         │                    │
 │  Build cache: print│attempts stay pinned, and pending tasks change only when you apply the      │p build cache keep …│
-│  Report and fix lim│current defaults from their Models form.                                    │                    │
-│  scratch_bytes: 429│Select a profile and choose Apply to edit, select or delete it.             │                    │
-│  scratch_entries: 2│Profile                                                                     │                    │
-│  artifact_file_byte│< No profile for this project >   click / Space to change                   │                    │
-│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_attempt_f│                                                                            │                    │
-│Project profile     │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│None                │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_bytes: 429│current defaults from their Models form.                                    │                    │
+│  scratch_entries: 2│Select a profile and choose Apply to edit, select or delete it.             │                    │
+│  artifact_file_byte│Profile                                                                     │                    │
+│  artifact_attempt_b│< No profile for this project >   click / Space to change                   │                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│Project profile     │                                                                            │                    │
+│None                ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Mouse capture on · drag selects text
@@ -419,16 +396,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Save in                                                                     │                    │
 │  Validation model: │< Project scope >   click / Space to change                                 │                    │
 │  Remediation model:│Project checks                                                              │                    │
-│  Operator model: un│< Apply >   click / Space to change                                         │                    │
-│› Work categories: 0│Description                                                                 │                    │
-│  Review lens overri│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
-│  Build cache: print│Execution template                                                          │p build cache keep …│
-│  Report and fix lim│Own this high-level task end to end: inspect the repository, infer the neces│                    │
-│  scratch_bytes: 429│Review template                                                             │                    │
-│  scratch_entries: 2│Independently review the change as a senior engineer holding the Clean Code │                    │
-│  artifact_file_byte│Validation template                                                         │                    │
-│  artifact_attempt_b│Independently validate that the objective was achieved as written, not a nar│                    │
-│  artifact_attempt_f│Remediation template                                                        │                    │
+│› Work categories: 0│< Apply >   click / Space to change                                         │                    │
+│  Review lens overri│Description                                                                 │                    │
+│  Build cache: print│Source code: project checks gate it and the diff is held to the Clean Code b│p build cache keep …│
+│  scratch_bytes: 429│Execution template                                                          │                    │
+│  scratch_entries: 2│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  artifact_file_byte│Review template                                                             │                    │
+│  artifact_attempt_b│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  artifact_attempt_f│Validation template                                                         │                    │
+│  output_bytes: 6710│Independently validate that the objective was achieved as written, not a nar│                    │
+│  output_rows: 10000│Remediation template                                                        │                    │
 │Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
 │0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -456,16 +433,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Save in                                                                     │                    │
 │  Validation model: │< Project scope >   click / Space to change                                 │                    │
 │  Remediation model:│Project checks                                                              │                    │
-│  Operator model: un│< Apply >   click / Space to change                                         │                    │
-│› Work categories: 0│Description                                                                 │                    │
-│  Review lens overri│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
-│  Build cache: print│Execution template                                                          │p build cache keep …│
-│  Report and fix lim│Own this high-level task end to end: inspect the repository, infer the neces│                    │
-│  scratch_bytes: 429│Review template                                                             │                    │
-│  scratch_entries: 2│Independently review the change as a senior engineer holding the Clean Code │                    │
-│  artifact_file_byte│Validation template                                                         │                    │
-│  artifact_attempt_b│Independently validate that the objective was achieved as written, not a nar│                    │
-│  artifact_attempt_f│Remediation template                                                        │                    │
+│› Work categories: 0│< Apply >   click / Space to change                                         │                    │
+│  Review lens overri│Description                                                                 │                    │
+│  Build cache: print│Source code: project checks gate it and the diff is held to the Clean Code b│p build cache keep …│
+│  scratch_bytes: 429│Execution template                                                          │                    │
+│  scratch_entries: 2│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  artifact_file_byte│Review template                                                             │                    │
+│  artifact_attempt_b│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  artifact_attempt_f│Validation template                                                         │                    │
+│  output_bytes: 6710│Independently validate that the objective was achieved as written, not a nar│                    │
+│  output_rows: 10000│Remediation template                                                        │                    │
 │Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
 │0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -493,16 +470,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Lens name                                                                   │                    │
 │  Validation model: │▏                                                                           │                    │
 │  Remediation model:│Action                                                                      │                    │
-│  Operator model: un│< Save >   click / Space to change                                          │                    │
-│  Work categories: 1│Save in                                                                     │                    │
-│› Review lens overri│< Project scope >   click / Space to change                                 │                    │
-│  Build cache: print│Description                                                                 │p build cache keep …│
-│  Report and fix lim│                                                                            │                    │
-│  scratch_bytes: 429│Instructions                                                                │                    │
-│  scratch_entries: 2│Specialist review through the security lens: trust boundaries. Look at where│                    │
-│  artifact_file_byte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 1│< Save >   click / Space to change                                          │                    │
+│› Review lens overri│Save in                                                                     │                    │
+│  Build cache: print│< Project scope >   click / Space to change                                 │p build cache keep …│
+│  scratch_bytes: 429│Description                                                                 │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│Instructions                                                                │                    │
+│  artifact_attempt_b│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │Review lens override│                                                                            │                    │
 │0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
@@ -530,16 +507,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Lens name                                                                   │                    │
 │  Validation model: │concurrency▏                                                                │                    │
 │  Remediation model:│Action                                                                      │                    │
-│  Operator model: un│< Save >   click / Space to change                                          │                    │
-│  Work categories: 1│Save in                                                                     │                    │
-│› Review lens overri│< Project scope >   click / Space to change                                 │                    │
-│  Build cache: print│Description                                                                 │p build cache keep …│
-│  Report and fix lim│Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
-│  scratch_bytes: 429│Instructions                                                                │                    │
-│  scratch_entries: 2│Specialist review through the concurrency lens: shared state and ordering. L│                    │
-│  artifact_file_byte│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  artifact_attempt_b│                                                                            │                    │
-│  artifact_attempt_f│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Work categories: 1│< Save >   click / Space to change                                          │                    │
+│› Review lens overri│Save in                                                                     │                    │
+│  Build cache: print│< Project scope >   click / Space to change                                 │p build cache keep …│
+│  scratch_bytes: 429│Description                                                                 │                    │
+│  scratch_entries: 2│Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
+│  artifact_file_byte│Instructions                                                                │                    │
+│  artifact_attempt_b│Specialist review through the concurrency lens: shared state and ordering. L│                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │Review lens override│                                                                            │                    │
 │0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
@@ -567,56 +544,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 0 user · 5 built-in                                                     │
 │› Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
-│  Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
+│  output_bytes: 67108864 bytes [built-in]                                                                             │
+│  output_rows: 100000 rows [built-in]                                                                                 │
 │Build cache                                                                                                           │
 │printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep build cache     │
 │keep build cache keep build cache keep build cache keep build cache keep build cache  cache-command-tail              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Saved project lens concurrency; only tasks defined afterwards use it
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ Report and fix limits · 120x36 · keyboard+mouse
- run-000000 : No current task
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
- This project   Defaults for new projects   Shared instance                                                    [h About]
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                         [Enter Edit]
-╭ Config · This project ───────────────────────────────────────────────────────────────────────────────────────────────╮
-│  Mouse: Enabled                                                                                                      │
-│  Planner approval: Review required                                                                                   │
-│  Agent network: Off                                                                                                  │
-│  Check before task: On                                                                                               │
-│  Delivery: Direct push · remote or base branch not set                                                               │
-│  Storage: task output · 30 days retention                                                                            │
-│  Project checks: 0 enabled of 0                                                                                      │
-│  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
-│  Planning model: unconfigured [unset]                                                                                │
-│  Execution model: unconfigured [unset]                                                                               │
-│  Review model: claude/fallback / high [user defaults]                                                                │
-│  Validation model: unconfigured [unset]                                                                              │
-│  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
-│  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 0 user · 5 built-in                                                     │
-│  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
-│› Report and fix limits: Report 0.50 min · fix 1.50 min                                                               │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
-│  scratch_entries: 200000 entries [built-in]                                                                          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
-│  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
-│  artifact_attempt_files: 4096 files [built-in]                                                                       │
-│Report and fix limits                                                                                                 │
-│Report 0.50 min · fix 1.50 min                                                                                        │
-│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Saved project lens concurrency; only tasks defined afterwards use it
@@ -638,7 +578,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Review model: claude/profile-review / high [profile Preset]                                                         │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│  Operator model: unconfigured [unset]                                                                                │
+│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

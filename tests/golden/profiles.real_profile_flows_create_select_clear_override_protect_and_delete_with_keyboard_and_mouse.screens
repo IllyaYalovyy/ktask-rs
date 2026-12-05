@@ -66,7 +66,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
@@ -89,11 +89,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Operator model: claude/opus / high [project override]                                           │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -102,6 +100,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -160,21 +160,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Operator model: claude/opus / high [project override]                                           │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Report a│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  scratch_│project overrides, then a task's own models.                                │          │
-│  scratch_│This project: no profile · new projects: no default profile                 │          │
-│  artifact│                                                                            │          │
-│  artifact│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [project override]                             │          │
-│  output_b│execution: claude/opus / high [project override]                            │          │
-│  output_r│review: claude/opus / high [project override]                               │          │
-│  runner_l│validation: claude/opus / high [project override]                           │          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Build cache: Off                                                                                │
+│  scratch_╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
+│  artifact│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  artifact│project overrides, then a task's own models.                                │          │
+│  artifact│This project: no profile · new projects: no default profile                 │          │
+│  output_b│                                                                            │          │
+│  output_r│Effective models for tasks defined now:                                     │          │
+│  runner_l│planning: claude/opus / high [project override]                             │          │
+│          │execution: claude/opus / high [project override]                            │          │
+│          │review: claude/opus / high [project override]                               │          │
+│          │validation: claude/opus / high [project override]                           │          │
 │          │remediation: claude/opus / high [project override]                          │          │
-│          │operator: claude/opus / high [project override]                             │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │No profiles yet.                                                            │          │
@@ -226,24 +226,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
 │  Default review lenses: None                                                                     │
-│  Planning╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│  Executio│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│  Review m│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
-│  Validati│provider's own spellings.                                                   │          │
-│  Remediat│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Operator│refused while a project or the new-project default selects it.              │          │
-│  Work cat│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Review l│pinned.                                                                     │          │
-│  Build ca│Profile name                                                                │          │
-│  Report a│▏                                                                           │          │
-│  scratch_│Action                                                                      │          │
-│  scratch_│< Save >   click / Space to change                                          │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│claude/opus                                                                 │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  output_b│high                                                                        │          │
-│  output_r│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [project override]                                           │
+│  Execution model: claude/opus / high [project override]                                          │
+│  Review m╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│  Validati│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
+│  Remediat│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│  Work cat│provider's own spellings.                                                   │          │
+│  Review l│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Build ca│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  scratch_│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│▏                                                                           │          │
+│  artifact│Action                                                                      │          │
+│  output_b│< Save >   click / Space to change                                          │          │
+│  output_r│planning provider/model                                                     │          │
 │  runner_l│claude/opus                                                                 │          │
+│          │planning effort (optional)                                                  │          │
+│          │high                                                                        │          │
+│          │execution provider/model                                                    │          │
+│          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
 │          │review provider/model                                                       │          │
@@ -258,15 +260,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
 │          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
-│          │high                                                                        │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -302,11 +302,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Operator model: claude/opus / high [project override]                                           │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -315,6 +313,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -365,27 +365,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Check before task: On                                                                           │
 │  Delivery: Direct push · remote or base branch not set                                           │
 │  Storage: task output · 30 days retention                                                        │
-│  Project ╭ Project model defaults ────────────────────────────────────────────────────╮          │
-│  Project │Effective models for tasks defined now, and where each comes from (user     │          │
-│  Default │defaults, then the selected profile, then these overrides):                 │          │
-│  Planning│planning: claude/opus / high [project override]                             │          │
-│  Executio│execution: claude/opus / high [project override]                            │          │
-│  Review m│review: claude/opus / high [project override]                               │          │
-│  Validati│validation: claude/opus / high [project override]                           │          │
-│  Remediat│remediation: claude/opus / high [project override]                          │          │
-│  Operator│operator: claude/opus / high [project override]                             │          │
-│  Work cat│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
-│  Review l│planning model.                                                             │          │
-│  Build ca│The fields below are this project's own overrides: blank inherits the       │          │
-│  Report a│profile or user default. "Start with these" also makes the models you set   │          │
-│  scratch_│the user defaults for every project.                                        │          │
-│  scratch_│Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
-│  artifact│opencode/anthropic/claude-sonnet-5-5.                                       │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│claude/opus▏                                                                │          │
-│  output_b│planning effort (optional)                                                  │          │
-│  output_r│high                                                                        │          │
-│  runner_l│execution provider/model                                                    │          │
+│  Project checks: 0 enabled of 0                                                                  │
+│  Project profile: Anthropic                                                                      │
+│  Default review lenses: None                                                                     │
+│  Planning╭ Project model defaults ────────────────────────────────────────────────────╮          │
+│  Executio│Effective models for tasks defined now, and where each comes from (user     │          │
+│  Review m│defaults, then the selected profile, then these overrides):                 │          │
+│  Validati│planning: claude/opus / high [project override]                             │          │
+│  Remediat│execution: claude/opus / high [project override]                            │          │
+│  Work cat│review: claude/opus / high [project override]                               │          │
+│  Review l│validation: claude/opus / high [project override]                           │          │
+│  Build ca│remediation: claude/opus / high [project override]                          │          │
+│  scratch_│New tasks copy these; existing revisions stay pinned. Break down uses the   │          │
+│  scratch_│planning model.                                                             │          │
+│  artifact│The fields below are this project's own overrides: blank inherits the       │          │
+│  artifact│profile or user default. "Start with these" also makes the models you set   │          │
+│  artifact│the user defaults for every project.                                        │          │
+│  output_b│Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │          │
+│  output_r│opencode/anthropic/claude-sonnet-5-5.                                       │          │
+│  runner_l│planning provider/model                                                     │          │
+│          │claude/opus▏                                                                │          │
+│          │planning effort (optional)                                                  │          │
+│          │high                                                                        │          │
+│          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
@@ -401,10 +403,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
 │          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
-│          │high                                                                        │          │
 │          │New projects                                                                │          │
 │          │< Keep their defaults >   click / Space to change                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
@@ -412,6 +410,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -444,26 +444,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
-│  Operator model: claude/opus / high [profile Anthropic]                                          │
-│  Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Review l│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Build ca│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Report a│project overrides, then a task's own models.                                │          │
-│  scratch_│This project: Anthropic · new projects: no default profile                  │          │
-│  scratch_│                                                                            │          │
-│  artifact│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
-│  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
-│  output_b│review: claude/opus / high [profile Anthropic]                              │          │
-│  output_r│validation: claude/opus / high [profile Anthropic]                          │          │
-│  runner_l│remediation: claude/opus / high [profile Anthropic]                         │          │
-│          │operator: claude/opus / high [profile Anthropic]                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Build ca╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
+│  scratch_│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  artifact│project overrides, then a task's own models.                                │          │
+│  artifact│This project: Anthropic · new projects: no default profile                  │          │
+│  artifact│                                                                            │          │
+│  output_b│Effective models for tasks defined now:                                     │          │
+│  output_r│planning: claude/opus / high [profile Anthropic]                            │          │
+│  runner_l│execution: claude/opus / high [profile Anthropic]                           │          │
+│          │review: claude/opus / high [profile Anthropic]                              │          │
+│          │validation: claude/opus / high [profile Anthropic]                          │          │
+│          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
-│          │claude/opus / high, remediation claude/opus / high, operator claude/opus /  │          │
-│          │high                                                                        │          │
+│          │claude/opus / high, remediation claude/opus / high                          │          │
 │          │Changes reach only tasks defined afterwards; existing revisions and         │          │
 │          │attempts stay pinned, and pending tasks change only when you apply the      │          │
 │          │current defaults from their Models form.                                    │          │
@@ -475,6 +474,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -510,24 +510,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
 │  Default review lenses: None                                                                     │
-│  Planning╭ New profile ───────────────────────────────────────────────────────────────╮          │
-│  Executio│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
-│  Review m│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
-│  Validati│provider's own spellings.                                                   │          │
-│  Remediat│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Operator│refused while a project or the new-project default selects it.              │          │
-│  Work cat│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Review l│pinned.                                                                     │          │
-│  Build ca│Profile name                                                                │          │
-│  Report a│▏                                                                           │          │
-│  scratch_│Action                                                                      │          │
-│  scratch_│< Save >   click / Space to change                                          │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│                                                                            │          │
-│  artifact│planning effort (optional)                                                  │          │
-│  output_b│                                                                            │          │
-│  output_r│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [profile Anthropic]                                          │
+│  Execution model: claude/opus / high [profile Anthropic]                                         │
+│  Review m╭ New profile ───────────────────────────────────────────────────────────────╮          │
+│  Validati│Blank roles inherit the user defaults. Use provider/model: codex/gpt-6-sol, │          │
+│  Remediat│claude/opus, opencode/anthropic/claude-sonnet-5-5; effort uses the          │          │
+│  Work cat│provider's own spellings.                                                   │          │
+│  Review l│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  Build ca│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  scratch_│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│▏                                                                           │          │
+│  artifact│Action                                                                      │          │
+│  output_b│< Save >   click / Space to change                                          │          │
+│  output_r│planning provider/model                                                     │          │
 │  runner_l│                                                                            │          │
+│          │planning effort (optional)                                                  │          │
+│          │                                                                            │          │
+│          │execution provider/model                                                    │          │
+│          │                                                                            │          │
 │          │execution effort (optional)                                                 │          │
 │          │                                                                            │          │
 │          │review provider/model                                                       │          │
@@ -542,15 +544,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │remediation effort (optional)                                               │          │
 │          │                                                                            │          │
-│          │operator provider/model                                                     │          │
-│          │                                                                            │          │
-│          │operator effort (optional)                                                  │          │
-│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -586,11 +586,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
-│  Operator model: claude/opus / high [profile Anthropic]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -599,6 +597,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -657,25 +657,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
-│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Build ca│project overrides, then a task's own models.                                │          │
-│  Report a│This project: Anthropic · new projects: no default profile                  │          │
-│  scratch_│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
-│  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
-│  artifact│review: claude/opus / high [profile Anthropic]                              │          │
-│  output_b│validation: claude/opus / high [profile Anthropic]                          │          │
-│  output_r│remediation: claude/opus / high [profile Anthropic]                         │          │
-│  runner_l│operator: claude/opus / high [profile Anthropic]                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
+│  scratch_│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  scratch_│project overrides, then a task's own models.                                │          │
+│  artifact│This project: Anthropic · new projects: no default profile                  │          │
+│  artifact│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
+│  output_b│planning: claude/opus / high [profile Anthropic]                            │          │
+│  output_r│execution: claude/opus / high [profile Anthropic]                           │          │
+│  runner_l│review: claude/opus / high [profile Anthropic]                              │          │
+│          │validation: claude/opus / high [profile Anthropic]                          │          │
+│          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
-│          │claude/opus / high, remediation claude/opus / high, operator claude/opus /  │          │
-│          │high                                                                        │          │
+│          │claude/opus / high, remediation claude/opus / high                          │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
 │          │Changes reach only tasks defined afterwards; existing revisions and         │          │
 │          │attempts stay pinned, and pending tasks change only when you apply the      │          │
@@ -688,6 +687,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -723,24 +723,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
 │  Default review lenses: None                                                                     │
-│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Executio│This profile is used by project run-000000. Blank roles inherit the user    │          │
-│  Review m│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
-│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Remediat│spellings.                                                                  │          │
-│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Work cat│refused while a project or the new-project default selects it.              │          │
-│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Build ca│pinned.                                                                     │          │
-│  Report a│Profile name                                                                │          │
-│  scratch_│Anthropic▏                                                                  │          │
-│  scratch_│Action                                                                      │          │
-│  artifact│< Save >   click / Space to change                                          │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│claude/opus                                                                 │          │
-│  output_b│planning effort (optional)                                                  │          │
-│  output_r│high                                                                        │          │
-│  runner_l│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [profile Anthropic]                                          │
+│  Execution model: claude/opus / high [profile Anthropic]                                         │
+│  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Validati│This profile is used by project run-000000. Blank roles inherit the user    │          │
+│  Remediat│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│  Work cat│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Review l│spellings.                                                                  │          │
+│  Build ca│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  scratch_│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  artifact│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│Anthropic▏                                                                  │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│planning provider/model                                                     │          │
+│          │claude/opus                                                                 │          │
+│          │planning effort (optional)                                                  │          │
+│          │high                                                                        │          │
+│          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
@@ -756,15 +758,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
 │          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
-│          │high                                                                        │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -794,24 +794,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
 │  Default review lenses: None                                                                     │
-│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Executio│This profile is used by project run-000000. Blank roles inherit the user    │          │
-│  Review m│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
-│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Remediat│spellings.                                                                  │          │
-│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Work cat│refused while a project or the new-project default selects it.              │          │
-│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Build ca│pinned.                                                                     │          │
-│  Report a│Profile name                                                                │          │
-│  scratch_│Anthropic                                                                   │          │
-│  scratch_│Action                                                                      │          │
-│  artifact│< Delete profile >   click / Space to change                                │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│claude/opus                                                                 │          │
-│  output_b│planning effort (optional)                                                  │          │
-│  output_r│high                                                                        │          │
-│  runner_l│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [profile Anthropic]                                          │
+│  Execution model: claude/opus / high [profile Anthropic]                                         │
+│  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Validati│This profile is used by project run-000000. Blank roles inherit the user    │          │
+│  Remediat│defaults. Use provider/model: codex/gpt-6-sol, claude/opus,                 │          │
+│  Work cat│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Review l│spellings.                                                                  │          │
+│  Build ca│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  scratch_│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  artifact│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│Anthropic                                                                   │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Delete profile >   click / Space to change                                │          │
+│  runner_l│planning provider/model                                                     │          │
+│          │claude/opus                                                                 │          │
+│          │planning effort (optional)                                                  │          │
+│          │high                                                                        │          │
+│          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
@@ -827,15 +829,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
 │          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
-│          │high                                                                        │          │
 │          │command conflict: Profile Anthropic is used by project run-000000; select   │          │
 │          │another profile first                                                       │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -870,25 +870,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
-│  Operator╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Work cat│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Review l│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Build ca│project overrides, then a task's own models.                                │          │
-│  Report a│This project: Anthropic · new projects: no default profile                  │          │
-│  scratch_│                                                                            │          │
-│  scratch_│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [profile Anthropic]                            │          │
-│  artifact│execution: claude/opus / high [profile Anthropic]                           │          │
-│  artifact│review: claude/opus / high [profile Anthropic]                              │          │
-│  output_b│validation: claude/opus / high [profile Anthropic]                          │          │
-│  output_r│remediation: claude/opus / high [profile Anthropic]                         │          │
-│  runner_l│operator: claude/opus / high [profile Anthropic]                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
+│  scratch_│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  scratch_│project overrides, then a task's own models.                                │          │
+│  artifact│This project: Anthropic · new projects: no default profile                  │          │
+│  artifact│                                                                            │          │
+│  artifact│Effective models for tasks defined now:                                     │          │
+│  output_b│planning: claude/opus / high [profile Anthropic]                            │          │
+│  output_r│execution: claude/opus / high [profile Anthropic]                           │          │
+│  runner_l│review: claude/opus / high [profile Anthropic]                              │          │
+│          │validation: claude/opus / high [profile Anthropic]                          │          │
+│          │remediation: claude/opus / high [profile Anthropic]                         │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · used by project run-000000 · planning claude/opus / high,    │          │
 │          │execution claude/opus / high, review claude/opus / high, validation         │          │
-│          │claude/opus / high, remediation claude/opus / high, operator claude/opus /  │          │
-│          │high                                                                        │          │
+│          │claude/opus / high, remediation claude/opus / high                          │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
 │          │Changes reach only tasks defined afterwards; existing revisions and         │          │
 │          │attempts stay pinned, and pending tasks change only when you apply the      │          │
@@ -901,6 +900,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -941,11 +941,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -954,6 +952,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1012,25 +1012,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
-│  Work cat╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Review l│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Build ca│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  Report a│project overrides, then a task's own models.                                │          │
-│  scratch_│This project: no profile · new projects: no default profile                 │          │
-│  scratch_│                                                                            │          │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
+│  scratch_│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  scratch_│project overrides, then a task's own models.                                │          │
+│  artifact│This project: no profile · new projects: no default profile                 │          │
+│  artifact│                                                                            │          │
 │  artifact│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [user defaults]                                │          │
-│  artifact│execution: claude/sonnet / high [user defaults]                             │          │
-│  output_b│review: claude/opus / high [user defaults]                                  │          │
-│  output_r│validation: claude/sonnet / high [user defaults]                            │          │
-│  runner_l│remediation: claude/fable / high [user defaults]                            │          │
-│          │operator: claude/fable / high [remediation model]                           │          │
+│  output_b│planning: claude/opus / high [user defaults]                                │          │
+│  output_r│execution: claude/sonnet / high [user defaults]                             │          │
+│  runner_l│review: claude/opus / high [user defaults]                                  │          │
+│          │validation: claude/sonnet / high [user defaults]                            │          │
+│          │remediation: claude/fable / high [user defaults]                            │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Anthropic v1 · unused · planning claude/opus / high, execution claude/opus  │          │
 │          │/ high, review claude/opus / high, validation claude/opus / high,           │          │
-│          │remediation claude/opus / high, operator claude/opus / high                 │          │
+│          │remediation claude/opus / high                                              │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
 │          │Changes reach only tasks defined afterwards; existing revisions and         │          │
 │          │attempts stay pinned, and pending tasks change only when you apply the      │          │
@@ -1043,6 +1042,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1078,24 +1078,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
 │  Default review lenses: None                                                                     │
-│  Planning╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
-│  Executio│This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│  Review m│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
-│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Remediat│spellings.                                                                  │          │
-│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Work cat│refused while a project or the new-project default selects it.              │          │
-│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Build ca│pinned.                                                                     │          │
-│  Report a│Profile name                                                                │          │
-│  scratch_│Anthropic▏                                                                  │          │
-│  scratch_│Action                                                                      │          │
-│  artifact│< Save >   click / Space to change                                          │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│claude/opus                                                                 │          │
-│  output_b│planning effort (optional)                                                  │          │
-│  output_r│high                                                                        │          │
-│  runner_l│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
+│  Validati│This profile is unused. Blank roles inherit the user defaults. Use          │          │
+│  Remediat│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│  Work cat│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Review l│spellings.                                                                  │          │
+│  Build ca│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  scratch_│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  artifact│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│Anthropic▏                                                                  │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│planning provider/model                                                     │          │
+│          │claude/opus                                                                 │          │
+│          │planning effort (optional)                                                  │          │
+│          │high                                                                        │          │
+│          │execution provider/model                                                    │          │
 │          │claude/opus                                                                 │          │
 │          │execution effort (optional)                                                 │          │
 │          │high                                                                        │          │
@@ -1111,15 +1113,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
 │          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
-│          │high                                                                        │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1154,11 +1154,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -1167,6 +1165,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1225,21 +1225,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review l╭ Model profiles ────────────────────────────────────────────────────────────╮          │
-│  Build ca│A profile maps roles to models the existing providers run; it does not add  │          │
-│  Report a│providers. Precedence: user defaults, then the project's profile, then      │          │
-│  scratch_│project overrides, then a task's own models.                                │          │
-│  scratch_│This project: no profile · new projects: no default profile                 │          │
-│  artifact│                                                                            │          │
-│  artifact│Effective models for tasks defined now:                                     │          │
-│  artifact│planning: claude/opus / high [user defaults]                                │          │
-│  output_b│execution: claude/sonnet / high [user defaults]                             │          │
-│  output_r│review: claude/opus / high [user defaults]                                  │          │
-│  runner_l│validation: claude/sonnet / high [user defaults]                            │          │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Build cache: Off                                                                                │
+│  scratch_╭ Model profiles ────────────────────────────────────────────────────────────╮          │
+│  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
+│  artifact│providers. Precedence: user defaults, then the project's profile, then      │          │
+│  artifact│project overrides, then a task's own models.                                │          │
+│  artifact│This project: no profile · new projects: no default profile                 │          │
+│  output_b│                                                                            │          │
+│  output_r│Effective models for tasks defined now:                                     │          │
+│  runner_l│planning: claude/opus / high [user defaults]                                │          │
+│          │execution: claude/sonnet / high [user defaults]                             │          │
+│          │review: claude/opus / high [user defaults]                                  │          │
+│          │validation: claude/sonnet / high [user defaults]                            │          │
 │          │remediation: claude/fable / high [user defaults]                            │          │
-│          │operator: claude/fable / high [remediation model]                           │          │
 │          │                                                                            │          │
 │          │Profiles:                                                                   │          │
 │          │Qwen v1 · unused · execution opencode/vendor/qwen                           │          │
@@ -1291,24 +1291,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
 │  Default review lenses: None                                                                     │
-│  Planning╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
-│  Executio│This profile is unused. Blank roles inherit the user defaults. Use          │          │
-│  Review m│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
-│  Validati│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
-│  Remediat│spellings.                                                                  │          │
-│  Operator│A profile in use can change a role's model but not drop the role; Delete is │          │
-│  Work cat│refused while a project or the new-project default selects it.              │          │
-│  Review l│Future tasks use the new values; existing revisions and attempts stay       │          │
-│  Build ca│pinned.                                                                     │          │
-│  Report a│Profile name                                                                │          │
-│  scratch_│Qwen▏                                                                       │          │
-│  scratch_│Action                                                                      │          │
-│  artifact│< Save >   click / Space to change                                          │          │
-│  artifact│planning provider/model                                                     │          │
-│  artifact│                                                                            │          │
-│  output_b│planning effort (optional)                                                  │          │
-│  output_r│                                                                            │          │
-│  runner_l│execution provider/model                                                    │          │
+│  Planning model: claude/opus / high [user defaults]                                              │
+│  Execution model: claude/sonnet / high [user defaults]                                           │
+│  Review m╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
+│  Validati│This profile is unused. Blank roles inherit the user defaults. Use          │          │
+│  Remediat│provider/model: codex/gpt-6-sol, claude/opus,                               │          │
+│  Work cat│opencode/anthropic/claude-sonnet-5-5; effort uses the provider's own        │          │
+│  Review l│spellings.                                                                  │          │
+│  Build ca│A profile in use can change a role's model but not drop the role; Delete is │          │
+│  scratch_│refused while a project or the new-project default selects it.              │          │
+│  scratch_│Future tasks use the new values; existing revisions and attempts stay       │          │
+│  artifact│pinned.                                                                     │          │
+│  artifact│Profile name                                                                │          │
+│  artifact│Qwen▏                                                                       │          │
+│  output_b│Action                                                                      │          │
+│  output_r│< Save >   click / Space to change                                          │          │
+│  runner_l│planning provider/model                                                     │          │
+│          │                                                                            │          │
+│          │planning effort (optional)                                                  │          │
+│          │                                                                            │          │
+│          │execution provider/model                                                    │          │
 │          │opencode/vendor/qwen                                                        │          │
 │          │execution effort (optional)                                                 │          │
 │          │                                                                            │          │
@@ -1324,15 +1326,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │remediation effort (optional)                                               │          │
 │          │                                                                            │          │
-│          │operator provider/model                                                     │          │
-│          │                                                                            │          │
-│          │operator effort (optional)                                                  │          │
-│          │                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1367,11 +1367,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -1380,6 +1378,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

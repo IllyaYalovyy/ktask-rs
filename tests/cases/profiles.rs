@@ -77,7 +77,7 @@ fn layers_resolve_in_documented_order_and_clearing_an_override_inherits_again() 
     let user = service.user_defaults()?;
     let user_models = all("codex", "user-model", Some("low"));
     service.save_new_project_setup(&user, &user, &user_models)?;
-    assert_eq!(sources(&service)?, ["user defaults"; 6]);
+    assert_eq!(sources(&service)?, ["user defaults"; MODEL_ROLES.len()]);
 
     // The Anthropic profile captures what the project uses now, Claude with high effort.
     service.save_project_overrides(
@@ -120,7 +120,7 @@ fn layers_resolve_in_documented_order_and_clearing_an_override_inherits_again() 
     // Another selection and no selection change the effective values immediately.
     service.select_profile(Some("Anthropic"))?;
     assert_eq!(service.project_defaults()?, anthropic.models);
-    assert_eq!(sources(&service)?, ["profile Anthropic"; 6]);
+    assert_eq!(sources(&service)?, ["profile Anthropic"; MODEL_ROLES.len()]);
     service.select_profile(None)?;
     assert_eq!(service.project_defaults()?, user_models);
     assert_eq!(openai.version, 1);
@@ -151,7 +151,7 @@ fn a_new_project_selects_the_default_profile_and_inherits_without_copying() -> R
         second.project_defaults()?,
         all("opencode", "vendor/qwen", None)
     );
-    assert_eq!(sources(&second)?, ["profile Qwen"; 6]);
+    assert_eq!(sources(&second)?, ["profile Qwen"; MODEL_ROLES.len()]);
     // Editing the profile reaches the inheriting project without any per-project repetition.
     let qwen = second.profile("Qwen")?.unwrap();
     second.save_profile(&qwen, "Qwen", &all("opencode", "vendor/qwen-2", None))?;
@@ -719,7 +719,10 @@ impl Flow {
                 .iter()
                 .all(Option::is_none)
         );
-        assert_eq!(sources(&self.service)?, ["profile Anthropic"; 6]);
+        assert_eq!(
+            sources(&self.service)?,
+            ["profile Anthropic"; MODEL_ROLES.len()]
+        );
         Ok(())
     }
 

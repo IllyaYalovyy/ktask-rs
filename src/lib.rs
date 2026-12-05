@@ -22,7 +22,6 @@ mod configuration_ui;
 mod demo;
 mod dialog;
 mod discussion_ui;
-mod fix_ui;
 mod forms;
 pub mod instance;
 mod knowledge_ui;
@@ -37,7 +36,6 @@ mod project_view;
 mod projection;
 mod projects;
 mod readiness;
-mod report_ui;
 pub(crate) mod resource;
 pub mod runner;
 pub mod scratch;
@@ -103,20 +101,6 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
                 std::process::ExitCode::FAILURE
             }
         };
-    }
-    if std::env::args_os()
-        .nth(1)
-        .is_some_and(|a| a == "__investigate")
-    {
-        let project = std::env::args().nth(2).unwrap_or_default();
-        return runner::investigate::main(instance, &project);
-    }
-    if std::env::args_os().nth(1).is_some_and(|a| a == "__fix") {
-        let project = std::env::args().nth(2).unwrap_or_default();
-        return runner::fix::main(instance, &project);
-    }
-    if std::env::args_os().nth(1).is_some_and(|a| a == "__fix_git") {
-        return runner::fix::guarded_git();
     }
     if std::env::args_os()
         .nth(1)

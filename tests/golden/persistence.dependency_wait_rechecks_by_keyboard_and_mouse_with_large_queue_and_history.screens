@@ -1,7 +1,7 @@
 @@ DEPENDENCY CURRENT · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
 │→ ○ Commit → – Push                                                                               │
@@ -24,13 +24,13 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Clear stop after] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Clear stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
  1 Current ╭ Execution readiness ───────────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Run blocked · 1 blocker(s)                                                  │[o Report]╮
+╭ Workflow │Run blocked · 1 blocker(s)                                                  │o Results]╮
 │Needs depe│                                                                            │          │
 │✓ Setup  0│fixture-rg. The probe could not use it. The fixture check needs it. Make    │          │
 │→ ○ Commit│the tool available on PATH. Acceptable versions: 14.1.1 or newer · Recheck  │          │
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │          │
 ╰──────────│                                                                            │──────────╯
-[r Recheck]│                                                                            │[F8 More]
+[r Recheck]│                                                                            │ [F8 More]
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency config · 100x28 · keyboard+mouse
@@ -76,8 +76,8 @@ Dependency setup required · r Recheck                                          
 │  Review model: codex/review [project override]                                                   │
 │  Validation model: codex/validation [project override]                                           │
 │  Remediation model: codex/remediation [project override]                                         │
-│  Operator model: codex/remediation [remediation model]                                           │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
+│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │

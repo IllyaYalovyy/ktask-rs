@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 70x22 · keyboard+mouse
@@ -348,6 +348,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
+│review provider/model                                               │
+│codex/review                                                        │
 │review effort (optional)                                            │
 │high                                                                │
 │validation provider/model                                           │
@@ -357,31 +359,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │remediation provider/model                                          │
 │codex/remediation                                                   │
 │remediation effort (optional)                                       │
-│high                                                                │
-│operator provider/model                                             │
-│▏                                                                   │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
-│                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ operator effort · 70x22 · keyboard+mouse
- run-000000 : No current task
-╭ Project model defaults ────────────────────────────────────────────╮
-│Effective models for tasks defined now, and where each comes from   │
-│(user defaults, then the selected profile, then these overrides):   │
-│validation provider/model                                           │
-│codex/validation                                                    │
-│validation effort (optional)                                        │
-│high                                                                │
-│remediation provider/model                                          │
-│codex/remediation                                                   │
-│remediation effort (optional)                                       │
-│high                                                                │
-│operator provider/model                                             │
-│codex/operator                                                      │
-│operator effort (optional)                                          │
 │high▏                                                               │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
@@ -1007,7 +984,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Mouse: Disabled #2 · 70x22 · keyboard+mouse
@@ -1268,6 +1245,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
+│review effort (optional)                                            │
+│high                                                                │
 │validation provider/model                                           │
 │                                                                    │
 │validation effort (optional)                                        │
@@ -1276,10 +1255,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │remediation effort (optional)                                       │
 │                                                                    │
-│operator provider/model                                             │
-│                                                                    │
-│operator effort (optional)                                          │
-│▏                                                                   │
+│New projects                                                        │
+│< Keep their defaults >   click / Space to change                   │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
@@ -1291,6 +1268,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
+│review effort (optional)                                            │
+│high                                                                │
 │validation provider/model                                           │
 │codex/validation                                                    │
 │validation effort (optional)                                        │
@@ -1299,10 +1278,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │remediation effort (optional)                                       │
 │                                                                    │
-│operator provider/model                                             │
-│                                                                    │
-│operator effort (optional)                                          │
-│                                                                    │
+│New projects                                                        │
+│< Keep their defaults >   click / Space to change                   │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
@@ -1314,6 +1291,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
+│review effort (optional)                                            │
+│high                                                                │
 │validation provider/model                                           │
 │codex/validation                                                    │
 │validation effort (optional)                                        │
@@ -1322,10 +1301,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │codex/remediation                                                   │
 │remediation effort (optional)                                       │
 │high▏                                                               │
-│operator provider/model                                             │
-│                                                                    │
-│operator effort (optional)                                          │
-│                                                                    │
+│New projects                                                        │
+│< Keep their defaults >   click / Space to change                   │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
 │[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │

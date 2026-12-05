@@ -280,20 +280,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
-│Why: Pending revision 1                           │ Current         │
-╰──────────────────────────────────────────────────│› v  Approve     │
-╭ Activity ─────────────[l Events]╮╭ Task brief ───│  c  Models      │
-│• Task created                   ││Goal: Persist a│  d  Discussion  │
-│                                 ││Proof: Survives│  u  Readiness   │
-│                                 ││               │  a  Add         │
-│                                 ││               │  i  Investigate │
-│                                 ││               │  f  Fix         │
-│                                 ││               │ ktask           │
-│                                 ││               │  S  Stats       │
-│                                 ││               │  ?  Help        │
-│                                 ││               │  q  Quit        │
-╰─────────────────────────────────╯╰───────────────╰─────────────────╯
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Pending revision 1                                             │
+╰───────────────────────────────────────────────────╭ More actions ──╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ────│ Current        │
+│• Task created                   ││Goal: Persist a │› v  Approve    │
+│                                 ││Proof: Survives │  c  Models     │
+│                                 ││                │  d  Discussion │
+│                                 ││                │  u  Readiness  │
+│                                 ││                │  a  Add        │
+│                                 ││                │ ktask          │
+│                                 ││                │  S  Stats      │
+│                                 ││                │  ?  Help       │
+│                                 ││                │  q  Quit       │
+╰─────────────────────────────────╯╰────────────────╰────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -326,20 +326,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → ○ Push                  ╭ More actions ───╮
-│Why: Pending revision 2 · Draft to approve        │ Current         │
-╰──────────────────────────────────────────────────│› v  Approve     │
-╭ Activity ─────────────[l Events]╮╭ Task brief ───│  c  Models      │
-│• revision 2 saved               ││Goal: Persist a│  d  Discussion  │
-│• Task created                   ││Proof: Survives│  u  Readiness   │
-│                                 ││               │  a  Add         │
-│                                 ││               │  i  Investigate │
-│                                 ││               │  f  Fix         │
-│                                 ││               │ ktask           │
-│                                 ││               │  S  Stats       │
-│                                 ││               │  ?  Help        │
-│                                 ││               │  q  Quit        │
-╰─────────────────────────────────╯╰───────────────╰─────────────────╯
+│→ ○ Validate → ○ Commit → ○ Push                                    │
+│Why: Pending revision 2 · Draft to approve                          │
+╰───────────────────────────────────────────────────╭ More actions ──╮
+╭ Activity ─────────────[l Events]╮╭ Task brief ────│ Current        │
+│• revision 2 saved               ││Goal: Persist a │› v  Approve    │
+│• Task created                   ││Proof: Survives │  c  Models     │
+│                                 ││                │  d  Discussion │
+│                                 ││                │  u  Readiness  │
+│                                 ││                │  a  Add        │
+│                                 ││                │ ktask          │
+│                                 ││                │  S  Stats      │
+│                                 ││                │  ?  Help       │
+│                                 ││                │  q  Quit       │
+╰─────────────────────────────────╯╰────────────────╰────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -808,16 +808,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
-│                                                          ││                                        ╭ More actions ───╮
-│                                                          ││                                        │ Current         │
-│                                                          ││                                        │› v  Approve     │
-│                                                          ││                                        │  i  Investigate │
-│                                                          ││                                        │  f  Fix         │
-│                                                          ││                                        │ ktask           │
-│                                                          ││                                        │  S  Stats       │
-│                                                          ││                                        │  ?  Help        │
-│                                                          ││                                        │  q  Quit        │
-╰──────────────────────────────────────────────────────────╯╰────────────────────────────────────────╰─────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                           ╭ More actions ╮
+│                                                          ││                                           │ Current      │
+│                                                          ││                                           │› v  Approve  │
+│                                                          ││                                           │ ktask        │
+│                                                          ││                                           │  S  Stats    │
+│                                                          ││                                           │  ?  Help     │
+│                                                          ││                                           │  q  Quit     │
+╰──────────────────────────────────────────────────────────╯╰───────────────────────────────────────────╰──────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -878,16 +878,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
-│                                                          ││                                        ╭ More actions ───╮
-│                                                          ││                                        │ Current         │
-│                                                          ││                                        │› v  Approve     │
-│                                                          ││                                        │  i  Investigate │
-│                                                          ││                                        │  f  Fix         │
-│                                                          ││                                        │ ktask           │
-│                                                          ││                                        │  S  Stats       │
-│                                                          ││                                        │  ?  Help        │
-│                                                          ││                                        │  q  Quit        │
-╰──────────────────────────────────────────────────────────╯╰────────────────────────────────────────╰─────────────────╯
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                           ╭ More actions ╮
+│                                                          ││                                           │ Current      │
+│                                                          ││                                           │› v  Approve  │
+│                                                          ││                                           │ ktask        │
+│                                                          ││                                           │  S  Stats    │
+│                                                          ││                                           │  ?  Help     │
+│                                                          ││                                           │  q  Quit     │
+╰──────────────────────────────────────────────────────────╯╰───────────────────────────────────────────╰──────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

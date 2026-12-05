@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [i Investigate] [f Fix] [? Help] [q Quit]
+[Enter Open] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT PROJECTS · 70x22 · keyboard+mouse
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││Current: #1 Quota wait ·  │
 │                                        ││Running                   │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [i Investigate] [f Fix] [? Help] [q Quit]
+[Enter Open] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE LIMIT QUEUE · 70x22 · keyboard+mouse
@@ -249,6 +249,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

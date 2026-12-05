@@ -651,8 +651,8 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
             t.screen(&label, |s| field(s, &label).contains(model))?;
         }
         // Clicking a choice's label cycles it; the keyboard moves there and presses Space.
-        // Past the remediation effort and both operator fields.
-        activate(&mut t, mouse, "\t\t\t\t ", "New projects")?;
+        // Past the remediation effort.
+        activate(&mut t, mouse, "\t\t ", "New projects")?;
         screen(&t, mouse, "< Start with these >")?;
         apply(&mut t, mouse)?;
         let saved = at(&project)?.project_defaults()?;
@@ -1213,7 +1213,7 @@ fn stale_user_defaults_never_overwrite_newer_models_from_any_writer() -> Result 
         ),
         (
             "project models: start with these",
-            |s, v| s.merge_new_project_defaults(&[None, v[1].clone(), None, None, None, None]),
+            |s, v| s.merge_new_project_defaults(&[None, v[1].clone(), None, None, None]),
             {
                 let mut values = effort(2, "low");
                 values[1] = claude("sonnet");
@@ -1345,7 +1345,7 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
             if mouse {
                 t.click("Timeout (ms)")?;
             } else {
-                t.send(&"\t".repeat(14))?;
+                t.send(&"\t".repeat(12))?;
             }
             t.send(&format!("\x01{value}"))?;
             t.screen("timeout edited", |s| {
@@ -1778,10 +1778,6 @@ fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
             let mut saved = service(root)?;
             let mut other = open_project(root, "other-project")?;
             other.set_storage_policy(other.retention_policy()?, 10, 2_097_152, 900)?;
-            let report = saved.investigation_limits()?;
-            saved.save_investigation_limits(report.version, 30_000, report.cost_limit_microusd)?;
-            let fix = saved.fix_limits()?;
-            saved.save_fix_limits(fix.version, 90_000, fix.cost_limit_microusd)?;
             let mut models = saved.new_project_defaults()?;
             models[2] = claude("fallback");
             saved.save_new_project_defaults(&models)?;
@@ -1885,13 +1881,6 @@ fn configuration_project_rows_explain_saved_and_effective_values() -> Result {
                 assert!(cache.contains("cache-command-tail"), "{cache}");
             }
             support::record("Build cache", mouse, &cache);
-            let limits = select_setting(&mut t, mouse, "Report and fix limits")?;
-            assert!(
-                limits.contains("Report 0.50 min · fix 1.50 min"),
-                "{limits}"
-            );
-            support::record("Report and fix limits", mouse, &limits);
-
             activate(&mut t, mouse, "\x1b[C", "Defaults for new projects")?;
             t.screen("new project defaults scope", |s| {
                 s.contains("› Agent network: Off") && s.contains("Git delivery mode: Direct push")

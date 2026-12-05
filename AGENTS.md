@@ -51,15 +51,6 @@
   an advisory and forces nothing. Measure quality with standard tools and report formats, not
   custom scripts or counts.
 
-- Agent fix (`ktask agent fix`, `runner::fix`) is the one owner-started way an agent repairs a
-  project; ktask never starts it and it does not replace automatic remediation. It pauses the
-  runner through the state machine before touching anything, runs one per project and never
-  beside a report. It may use ktask commands for that project (`cli::repair` is the scope),
-  repair the folder and Git without discarding work, and change the ktask user's account. Never
-  project delete/move, other projects, shutdown, task done/cancel, unasked approval, shared
-  settings, privileges, or product code (queue a task). Its changes are an AI actor's, naming
-  the fix; refused steps are listed as left for the owner; only a repeated failure that now
-  passes is done.
 - Normal TUI tasks are now persistent. The owner authorized SQLite wiring through shared
   application commands. Keep deterministic execution/AI fixtures isolated behind `--demo`;
   never execute them against a real project or open its database in demo mode.
@@ -115,10 +106,10 @@
   Keep per-role model/optional effort and attempt/time limits on each revision. Rate-limit
   waits resume the same attempt; infrastructure failures do not consume the coding budget.
 - Agent network is on by default: for new projects, in the user defaults, and for every agent
-  that can change a project (worker, remediator, agent fix). Never ship an Off default and
+  that can change a project (worker and remediator). Never ship an Off default and
   never make the owner switch it on. Off stays an explicit per-project choice.
 - Every long-lived ktask process registers an instance session (`instance::Session`), and
-  `ktask shutdown` ends them all: TUIs, runners and agent work. After it, nothing
+  `ktask shutdown` ends them all: TUIs, runners and interactive planning sessions. After it, nothing
   may still run from the installed executable. Files that processes of one instance coordinate
   through live under its state directory, never under a path that depends on the environment
   of whoever started the process.

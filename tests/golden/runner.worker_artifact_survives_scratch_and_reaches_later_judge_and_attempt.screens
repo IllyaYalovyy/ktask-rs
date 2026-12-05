@@ -1,7 +1,7 @@
 @@ RETAINED ARTIFACT OPEN · 105x30 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
-╭ Workflow ──│Attempt 3 / 3 · #3 · revision 2 · failed                                    │h]─[o Report]╮
+╭ Workflow ──│Attempt 3 / 3 · #3 · revision 2 · failed                                    │]─[o Results]╮
 │Failed · <t>│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │             │
 │✓ Setup <t> │value at line 1 column 0                                                    │ → ○ Commit  │
 │→ – Push    │Supervisor check transcripts · 1 artifact(s)                                │             │
@@ -26,13 +26,13 @@
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
 ╰────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │─────────────╯
-[r Retry] [p │[Find] [Up] [Down] [Close] [Copy]                                           │ [F8 More]
+[r Retry] [p │[Find] [Up] [Down] [Close] [Copy]                                           │] [F8 More]
              ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 105x30 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t>╭ Task details / attempts ───────────────────────────────────────────────────╮             │
 │✓ Setup <t> │#1 Archive worker evidence                                                  │ → ○ Commit  │
 │→ – Push    │Attempt 3 / 3 · #3 · revision 2 · failed                                    │             │
@@ -57,13 +57,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │                                                                            │             │
 │            ╰────────────────────────────────────────────────────────────────────────────╯             │
 ╰───────────────────────────────────────────────────╯╰──────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT OPEN · 125x42 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 ╭ Task details / attempts ───────────────────────────────────────────────────╮   9 Config  0 Projects
-╭ Workflow ────────────│Attempt 3 / 3 · #3 · revision 2 · failed                                    │────[g Path]─[o Report]╮
+╭ Workflow ────────────│Attempt 3 / 3 · #3 · revision 2 · failed                                    │───[g Path]─[o Results]╮
 │Failed · <t> · attempt│Outcome: command conflict: Invalid agent assessment: EOF while parsing a    │                       │
 │✓ Setup <t> → – Baseli│value at line 1 column 0                                                    │t → – Push             │
 │Why: command conflict:│Supervisor check transcripts · 1 artifact(s)                                │provider or            │
@@ -100,13 +100,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │
 │                      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                       │
 ╰──────────────────────│[Prev attempt] [Next attempt] [Transcript -] [Transcript +] [Older] [Newer] │───────────────────────╯
-[r Retry] [p Pause] [s │[Find] [Up] [Down] [Close] [Copy]                                           │[d Discussion] [F8 More]
+[r Retry] [p Pause] [s │[Find] [Up] [Down] [Close] [Copy]                                           │ [u Readiness] [F8 More]
                        ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETAINED ARTIFACT LIST · 125x42 · keyboard+mouse
  project : ✗ #1 Archive worker evidence
  1 Current  2 Queue  3 History                                                                          9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 1                                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ✗ Repair×2 <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push             │
 │Why: command conflict: Invalid agent assessment: EOF while parsing a value at line 1 column 0 · The provider or            │
@@ -143,6 +143,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                             ││                                                            │
 │                                                             ││                                                            │
 ╰─────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────╯
-[r Retry] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+[r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

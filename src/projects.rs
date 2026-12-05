@@ -459,10 +459,6 @@ impl App {
         if self.hub.unregistered.is_some() {
             controls.push(("n Add this folder", Action::RegisterProject));
         }
-        if self.hub.selected_row().is_some() || !self.hub.stored() {
-            controls.push(("i Investigate", Action::Investigate));
-            controls.push(("f Fix", Action::Fix));
-        }
         controls
     }
 }

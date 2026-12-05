@@ -34,13 +34,13 @@
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
 │                                                                              ││                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [i Investigate] [F8 More]
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
  project : ! #1 Needs a commit identity
  1 Current  2 Queue  3 History           ╭ Execution readiness ───────────────────────────────────────────────────────╮                    9 Config  0 Projects
-╭ Workflow ──────────────────────────────│Run blocked · 1 blocker(s)                                                  │─────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────│Run blocked · 1 blocker(s)                                                  │────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3 │                                                                            │                                        │
 │✓ Setup <t> → – Baseline → ○ Implement →│Project execution setup. Git commit identity is missing. Checkpoints need   │                                        │
 │Why: Project execution setup. Git commit│it. Run git config user.name NAME && git config user.email EMAIL.           │t config user.email EMAIL. Acceptable   │
@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │                                                                            │                                        │
 │                                        │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                                        │
 ╰────────────────────────────────────────│                                                                            │────────────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Report]│                                                                            │ate] [f Fix] [S Stats] [? Help] [q Quit]
+[r Recheck] [p Pause] [s Stop] [o Results│                                                                            │[? Help] [q Quit]
                                          ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

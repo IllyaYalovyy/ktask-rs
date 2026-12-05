@@ -66,7 +66,7 @@
 │                                                                                                  │
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
@@ -89,11 +89,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: unconfigured [unset]                                                              │
 │  Validation model: unconfigured [unset]                                                          │
 │  Remediation model: unconfigured [unset]                                                         │
-│  Operator model: unconfigured [unset]                                                            │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -102,6 +100,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -150,38 +150,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planner approval: Automatic                                                                     │
 │  Agent network: Off                                                                              │
 │  Check before task: On                                                                           │
-│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
-│  Project │Other settings are copied at project registration. Existing task revisions  │          │
-│  Project │and attempts keep their pinned values.                                      │          │
-│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
-│  Executio│and base branch.                                                            │          │
-│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
-│  Validati│beside these before anything changes.                                       │          │
-│  Remediat│planning provider/model                                                     │          │
-│  Operator│▏                                                                           │          │
-│  Work cat│planning effort (optional)                                                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│execution provider/model                                                    │          │
-│  Report a│                                                                            │          │
-│  scratch_│execution effort (optional)                                                 │          │
+│  Delivery: Local                                                                                 │
+│  Storage: task output · 30 days retention                                                        │
+│  Project ╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Project │Model changes also affect existing projects that inherit those models.      │          │
+│  Default │Other settings are copied at project registration. Existing task revisions  │          │
+│  Planning│and attempts keep their pinned values.                                      │          │
+│  Executio│Blank model clears a role. A profile or project override takes precedence   │          │
+│  Review m│over these models. Never inherited: the check command, directories, remote  │          │
+│  Validati│and base branch.                                                            │          │
+│  Remediat│Choose "Preview applying to this project" to see this project's values      │          │
+│  Work cat│beside these before anything changes.                                       │          │
+│  Review l│planning provider/model                                                     │          │
+│  Build ca│▏                                                                           │          │
+│  scratch_│planning effort (optional)                                                  │          │
 │  scratch_│                                                                            │          │
-│  artifact│review provider/model                                                       │          │
+│  artifact│execution provider/model                                                    │          │
 │  artifact│                                                                            │          │
-│  artifact│review effort (optional)                                                    │          │
+│  artifact│execution effort (optional)                                                 │          │
 │  output_b│                                                                            │          │
-│  output_r│validation provider/model                                                   │          │
+│  output_r│review provider/model                                                       │          │
 │  runner_l│                                                                            │          │
+│          │review effort (optional)                                                    │          │
+│          │                                                                            │          │
+│          │validation provider/model                                                   │          │
+│          │                                                                            │          │
 │          │validation effort (optional)                                                │          │
 │          │                                                                            │          │
 │          │remediation provider/model                                                  │          │
 │          │                                                                            │          │
 │          │remediation effort (optional)                                               │          │
-│          │                                                                            │          │
-│          │operator provider/model                                                     │          │
-│          │                                                                            │          │
-│          │operator effort (optional)                                                  │          │
 │          │                                                                            │          │
 │          │Agent network                                                               │          │
 │          │< Off >   click / Space to change                                           │          │
@@ -204,6 +202,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │
 │                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -221,38 +221,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planner approval: Automatic                                                                     │
 │  Agent network: Off                                                                              │
 │  Check before task: On                                                                           │
-│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
-│  Project │Other settings are copied at project registration. Existing task revisions  │          │
-│  Project │and attempts keep their pinned values.                                      │          │
-│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
-│  Executio│and base branch.                                                            │          │
-│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
-│  Validati│beside these before anything changes.                                       │          │
-│  Remediat│planning provider/model                                                     │          │
-│  Operator│claude/opus                                                                 │          │
-│  Work cat│planning effort (optional)                                                  │          │
-│  Review l│high                                                                        │          │
-│  Build ca│execution provider/model                                                    │          │
-│  Report a│claude/opus                                                                 │          │
-│  scratch_│execution effort (optional)                                                 │          │
+│  Delivery: Local                                                                                 │
+│  Storage: task output · 30 days retention                                                        │
+│  Project ╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Project │Model changes also affect existing projects that inherit those models.      │          │
+│  Default │Other settings are copied at project registration. Existing task revisions  │          │
+│  Planning│and attempts keep their pinned values.                                      │          │
+│  Executio│Blank model clears a role. A profile or project override takes precedence   │          │
+│  Review m│over these models. Never inherited: the check command, directories, remote  │          │
+│  Validati│and base branch.                                                            │          │
+│  Remediat│Choose "Preview applying to this project" to see this project's values      │          │
+│  Work cat│beside these before anything changes.                                       │          │
+│  Review l│planning provider/model                                                     │          │
+│  Build ca│claude/opus                                                                 │          │
+│  scratch_│planning effort (optional)                                                  │          │
 │  scratch_│high                                                                        │          │
-│  artifact│review provider/model                                                       │          │
+│  artifact│execution provider/model                                                    │          │
 │  artifact│claude/opus                                                                 │          │
-│  artifact│review effort (optional)                                                    │          │
+│  artifact│execution effort (optional)                                                 │          │
 │  output_b│high                                                                        │          │
-│  output_r│validation provider/model                                                   │          │
+│  output_r│review provider/model                                                       │          │
 │  runner_l│claude/opus                                                                 │          │
+│          │review effort (optional)                                                    │          │
+│          │high                                                                        │          │
+│          │validation provider/model                                                   │          │
+│          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
 │          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
-│          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
 │          │< On >   click / Space to change                                            │          │
@@ -273,6 +271,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │Mouse                                                                                             │
@@ -302,22 +302,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
-│  Build ca╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│  Report a│Defaults saved for new projects. This project keeps its settings unless you │          │
-│  scratch_│apply them.                                                                 │          │
-│  scratch_│Applying keeps check commands, remote and base branch, and changes no       │          │
-│  artifact│existing task or attempt.                                                   │          │
-│  artifact│                                                                            │          │
-│  artifact│profile: none (unchanged)                                                   │          │
-│  output_b│planning model: claude/opus / high (unchanged)                              │          │
-│  output_r│execution model: claude/opus / high (unchanged)                             │          │
-│  runner_l│review model: claude/opus / high (unchanged)                                │          │
+│  Build cache: Off                                                                                │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  artifact│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  artifact│apply them.                                                                 │          │
+│  artifact│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  output_b│existing task or attempt.                                                   │          │
+│  output_r│                                                                            │          │
+│  runner_l│profile: none (unchanged)                                                   │          │
+│          │planning model: claude/opus / high (unchanged)                              │          │
+│          │execution model: claude/opus / high (unchanged)                             │          │
+│          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
 │          │remediation model: claude/opus / high (unchanged)                           │          │
-│          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
 │          │check timeout: no checks (unchanged)                                        │          │
@@ -373,22 +373,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
-│  Build ca╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
-│  Report a│Defaults saved for new projects. This project keeps its settings unless you │          │
-│  scratch_│apply them.                                                                 │          │
-│  scratch_│Applying keeps check commands, remote and base branch, and changes no       │          │
-│  artifact│existing task or attempt.                                                   │          │
-│  artifact│                                                                            │          │
-│  artifact│profile: none (unchanged)                                                   │          │
-│  output_b│planning model: claude/opus / high (unchanged)                              │          │
-│  output_r│execution model: claude/opus / high (unchanged)                             │          │
-│  runner_l│review model: claude/opus / high (unchanged)                                │          │
+│  Build cache: Off                                                                                │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_╭ Apply user defaults to this project? ──────────────────────────────────────╮          │
+│  artifact│Defaults saved for new projects. This project keeps its settings unless you │          │
+│  artifact│apply them.                                                                 │          │
+│  artifact│Applying keeps check commands, remote and base branch, and changes no       │          │
+│  output_b│existing task or attempt.                                                   │          │
+│  output_r│                                                                            │          │
+│  runner_l│profile: none (unchanged)                                                   │          │
+│          │planning model: claude/opus / high (unchanged)                              │          │
+│          │execution model: claude/opus / high (unchanged)                             │          │
+│          │review model: claude/opus / high (unchanged)                                │          │
 │          │validation model: claude/opus / high (unchanged)                            │          │
 │          │remediation model: claude/opus / high (unchanged)                           │          │
-│          │operator model: claude/opus / high (unchanged)                              │          │
 │          │agent network: off -> on                                                    │          │
 │          │baseline checks: on -> off                                                  │          │
 │          │check timeout: no checks (unchanged)                                        │          │
@@ -444,11 +444,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -457,6 +455,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -515,11 +515,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -528,6 +526,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -576,38 +576,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planner approval: Review required                                                               │
 │  Agent network: On                                                                               │
 │  Check before task: Off                                                                          │
-│  Delivery╭ User defaults for new projects ────────────────────────────────────────────╮          │
-│  Storage:│Model changes also affect existing projects that inherit those models.      │          │
-│  Project │Other settings are copied at project registration. Existing task revisions  │          │
-│  Project │and attempts keep their pinned values.                                      │          │
-│  Default │Blank model clears a role. A profile or project override takes precedence   │          │
-│  Planning│over these models. Never inherited: the check command, directories, remote  │          │
-│  Executio│and base branch.                                                            │          │
-│  Review m│Choose "Preview applying to this project" to see this project's values      │          │
-│  Validati│beside these before anything changes.                                       │          │
-│  Remediat│planning provider/model                                                     │          │
-│  Operator│claude/opus▏                                                                │          │
-│  Work cat│planning effort (optional)                                                  │          │
-│  Review l│high                                                                        │          │
-│  Build ca│execution provider/model                                                    │          │
-│  Report a│claude/opus                                                                 │          │
-│  scratch_│execution effort (optional)                                                 │          │
+│  Delivery: Direct push · remote or base branch not set                                           │
+│  Storage: task output · 30 days retention                                                        │
+│  Project ╭ User defaults for new projects ────────────────────────────────────────────╮          │
+│  Project │Model changes also affect existing projects that inherit those models.      │          │
+│  Default │Other settings are copied at project registration. Existing task revisions  │          │
+│  Planning│and attempts keep their pinned values.                                      │          │
+│  Executio│Blank model clears a role. A profile or project override takes precedence   │          │
+│  Review m│over these models. Never inherited: the check command, directories, remote  │          │
+│  Validati│and base branch.                                                            │          │
+│  Remediat│Choose "Preview applying to this project" to see this project's values      │          │
+│  Work cat│beside these before anything changes.                                       │          │
+│  Review l│planning provider/model                                                     │          │
+│  Build ca│claude/opus▏                                                                │          │
+│  scratch_│planning effort (optional)                                                  │          │
 │  scratch_│high                                                                        │          │
-│  artifact│review provider/model                                                       │          │
+│  artifact│execution provider/model                                                    │          │
 │  artifact│claude/opus                                                                 │          │
-│  artifact│review effort (optional)                                                    │          │
+│  artifact│execution effort (optional)                                                 │          │
 │  output_b│high                                                                        │          │
-│  output_r│validation provider/model                                                   │          │
+│  output_r│review provider/model                                                       │          │
 │  runner_l│claude/opus                                                                 │          │
+│          │review effort (optional)                                                    │          │
+│          │high                                                                        │          │
+│          │validation provider/model                                                   │          │
+│          │claude/opus                                                                 │          │
 │          │validation effort (optional)                                                │          │
 │          │high                                                                        │          │
 │          │remediation provider/model                                                  │          │
 │          │claude/opus                                                                 │          │
 │          │remediation effort (optional)                                               │          │
-│          │high                                                                        │          │
-│          │operator provider/model                                                     │          │
-│          │claude/opus                                                                 │          │
-│          │operator effort (optional)                                                  │          │
 │          │high                                                                        │          │
 │          │Agent network                                                               │          │
 │          │< On >   click / Space to change                                            │          │
@@ -628,6 +626,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │Mouse                                                                                             │
@@ -657,19 +657,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
 │  artifact_attempt_files: 4096 files [built-in]                                                   │
-│  output_b╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│  output_r│Select a check, then Apply to edit or enable/disable.                       │          │
-│  runner_l│No checks configured.                                                       │          │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_l╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│          │Select a check, then Apply to edit or enable/disable.                       │          │
+│          │No checks configured.                                                       │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │Check to open                                                               │          │
@@ -728,19 +728,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  artifact│Leave the timeout blank to use the selected class default.                  │          │
 │  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
-│  artifact│▏                                                                           │          │
-│  output_b│Command                                                                     │          │
-│  output_r│                                                                            │          │
-│  runner_l│Working directory (relative)                                                │          │
+│  output_b│Name                                                                        │          │
+│  output_r│▏                                                                           │          │
+│  runner_l│Command                                                                     │          │
+│          │                                                                            │          │
+│          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
@@ -799,19 +799,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  artifact│Leave the timeout blank to use the selected class default.                  │          │
 │  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
-│  artifact│▏                                                                           │          │
-│  output_b│Command                                                                     │          │
-│  output_r│                                                                            │          │
-│  runner_l│Working directory (relative)                                                │          │
+│  output_b│Name                                                                        │          │
+│  output_r│▏                                                                           │          │
+│  runner_l│Command                                                                     │          │
+│          │                                                                            │          │
+│          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
@@ -870,11 +870,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
@@ -883,6 +881,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
+│                                                                                                  │
+│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -941,19 +941,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                             │
 │  artifact_attempt_files: 4096 files [built-in]                                                   │
-│  output_b╭ Project checks ────────────────────────────────────────────────────────────╮          │
-│  output_r│Select a check, then Apply to edit or enable/disable.                       │          │
-│  runner_l│check [enabled]: true                                                       │          │
+│  output_bytes: 67108864 bytes [built-in]                                                         │
+│  output_rows: 100000 rows [built-in]                                                             │
+│  runner_l╭ Project checks ────────────────────────────────────────────────────────────╮          │
+│          │Select a check, then Apply to edit or enable/disable.                       │          │
+│          │check [enabled]: true                                                       │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
 │          │Check to open                                                               │          │
@@ -1012,19 +1012,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  artifact│Leave the timeout blank to use the selected class default.                  │          │
 │  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
-│  artifact│▏                                                                           │          │
-│  output_b│Command                                                                     │          │
-│  output_r│                                                                            │          │
-│  runner_l│Working directory (relative)                                                │          │
+│  output_b│Name                                                                        │          │
+│  output_r│▏                                                                           │          │
+│  runner_l│Command                                                                     │          │
+│          │                                                                            │          │
+│          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │
@@ -1083,19 +1083,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/opus / high [user defaults]                                            │
 │  Remediation model: claude/opus / high [user defaults]                                           │
-│  Operator model: claude/opus / high [user defaults]                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
 │  Build cache: Off                                                                                │
-│  Report and fix limits: Report 15 min · fix 30 min                                               │
-│  scratch_╭ Edit project check ────────────────────────────────────────────────────────╮          │
-│  scratch_│Leave the timeout blank to use the selected class default.                  │          │
+│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
+│  scratch_entries: 200000 entries [built-in]                                                      │
+│  artifact╭ Edit project check ────────────────────────────────────────────────────────╮          │
+│  artifact│Leave the timeout blank to use the selected class default.                  │          │
 │  artifact│Checks cannot change during running, paused or waiting attempts.            │          │
-│  artifact│Name                                                                        │          │
-│  artifact│version-bump                                                                │          │
-│  output_b│Command                                                                     │          │
-│  output_r│true                                                                        │          │
-│  runner_l│Working directory (relative)                                                │          │
+│  output_b│Name                                                                        │          │
+│  output_r│version-bump                                                                │          │
+│  runner_l│Command                                                                     │          │
+│          │true                                                                        │          │
+│          │Working directory (relative)                                                │          │
 │          │.                                                                           │          │
 │          │Timeout (ms)                                                                │          │
 │          │                                                                            │          │

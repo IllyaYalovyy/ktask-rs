@@ -1,7 +1,7 @@
 @@ Decline form with two dependencies · 100x28 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
 │→ ○ Commit → – Push                                                                               │
@@ -24,13 +24,13 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Second dependency selected for decline · 100x28 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
 │→ ○ Commit → – Push                                                                               │
@@ -53,13 +53,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline form with two dependencies · 140x45 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                              │
 │Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool available on PATH. Acceptable versions:      │
@@ -99,13 +99,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Second dependency selected for decline · 140x45 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                                                                                                   │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                              │
 │Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool available on PATH. Acceptable versions:      │
@@ -145,6 +145,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

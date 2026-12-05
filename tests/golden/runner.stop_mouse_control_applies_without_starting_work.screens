@@ -32,7 +32,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE STOP PENDING · 100x30 · mouse
  project : ○ #1 Mouse stop
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Ready                                                                                             │
 │× Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -57,6 +57,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 #1 stopped · back to Pending
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

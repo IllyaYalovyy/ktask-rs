@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││History: 0 finished       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [f Fix] [↑ Select] [↓ Select] [Copy] [F8 More]
+[Enter Open] [m Move] [? Help] [↑ Select] [↓ Select] [Copy] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT ROW OPENED · 70x22 · mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 Opened beta-lib · 0 Projects lists every project; runs continue in th…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT PREVIEW · 110x30 · keyboard
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT PREVIEW SELECTED · 110x30 · mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select] [Copy]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select] [Copy]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT ROW OPENED · 110x30 · mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                            │
 │                                                                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 Opened beta-lib · 0 Projects lists every project; runs continue in the background
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

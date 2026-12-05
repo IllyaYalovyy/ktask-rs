@@ -513,7 +513,10 @@ fn cli_help_usage_and_read_commands_do_not_create_storage() -> Result {
         let text = String::from_utf8(output.stdout)?;
         assert_eq!(text.contains("EXIT CODES"), args == ["--help"], "{args:?}");
         match args.as_slice() {
-            ["--help"] => assert!(text.contains("Draft           no approved revision")),
+            ["--help"] => {
+                assert!(text.contains("Draft           no approved revision"));
+                assert!(!text.contains("ktask agent") && !text.contains("AGENT REPORTS"));
+            }
             ["edit", "--help"] => assert!(text.contains("Pending, Draft, Paused")),
             ["show", "--help"] => assert!(text.contains("Draft appears as needs_approval")),
             _ => {}
@@ -559,6 +562,11 @@ fn cli_help_usage_and_read_commands_do_not_create_storage() -> Result {
         "delete",
         "restore",
         "reopen",
+        "agent",
+        "fix-command",
+        "__investigate",
+        "__fix",
+        "__fix_git",
     ] {
         let refused = json(root, &[removed, "1"], 2)?;
         let message = refused["error"]["message"].as_str().unwrap();
@@ -566,6 +574,10 @@ fn cli_help_usage_and_read_commands_do_not_create_storage() -> Result {
             message.contains(&format!("unrecognized subcommand '{removed}'")),
             "{message}"
         );
+    }
+    for action in ["report", "fix", "stop", "list", "show", "limits"] {
+        let refused = json(root, &["agent", action], 2)?;
+        assert_eq!(refused["error"]["code"], "usage");
     }
     let no_terminal = run(root, &[])?;
     assert_eq!(no_terminal.status.code(), Some(2));

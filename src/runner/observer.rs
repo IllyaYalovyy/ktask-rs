@@ -6,7 +6,6 @@ use crate::{
     application::{
         Attempt, Service, Task, VersionedTask,
         execution::ObserverHandoff,
-        investigation::AgentKind,
         lifecycle::State,
         now_ms,
         session::{ExecutionSession, ORPHANED, ObservedProject},
@@ -263,11 +262,7 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
     if stop.load(Ordering::Relaxed) || registration::active(paths, project)?.is_some() {
         return Ok(());
     }
-    if session::supervisor_alive(service)?
-        || service
-            .running_agent()?
-            .is_some_and(|(_, kind)| kind == AgentKind::Fix)
-    {
+    if session::supervisor_alive(service)? {
         return Ok(());
     }
     control::finish_pending(service)?;

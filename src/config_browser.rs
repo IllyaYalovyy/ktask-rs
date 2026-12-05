@@ -15,7 +15,6 @@ use crate::{
     forms::{MOUSE, PLANNER_APPROVAL},
     limits_ui::{effective_limit, limit_source},
     persistent::StoredWorkspace,
-    report_ui::minutes,
     resource::Limit,
     storage::Result,
 };
@@ -319,22 +318,6 @@ impl StoredWorkspace {
                     cache.command.unwrap_or_else(|| "Off".into())
                 }),
                 BuildCache,
-            ),
-            Setting::new(
-                "Report and fix limits",
-                describe(
-                    service
-                        .investigation_limits()
-                        .and_then(|report| Ok((report, service.fix_limits()?))),
-                    |(report, fix)| {
-                        format!(
-                            "Report {} min · fix {} min",
-                            minutes(report.time_limit_ms),
-                            minutes(fix.time_limit_ms)
-                        )
-                    },
-                ),
-                ReportLimits,
             ),
         ]);
         rows

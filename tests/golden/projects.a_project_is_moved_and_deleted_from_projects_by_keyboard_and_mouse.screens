@@ -26,7 +26,7 @@
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[m Move] [D Delete] [n Add this folder] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[m Move] [D Delete] [n Add this folder] [? Help] [q Quit] [↑ Select] [↓ Select]
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVED · 110x30 · keyboard+mouse
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 Project moved to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delta-restored
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · keyboard
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · keyboard
@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETED · 110x30 · keyboard+mouse
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
 Deleted project beta-lib: 1 tasks, 0 attempts · its folder was not touched
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · mouse
@@ -181,7 +181,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · mouse
@@ -212,6 +212,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [i Investigate] [f Fix] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

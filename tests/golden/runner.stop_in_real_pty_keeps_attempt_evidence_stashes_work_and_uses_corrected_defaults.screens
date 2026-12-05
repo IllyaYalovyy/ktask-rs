@@ -36,7 +36,7 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [i Investigate] [f Fix] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PAUSED · 140x40 · keyboard+mouse
@@ -124,7 +124,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · keyboard
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Why: Stopped: Correct the effort                                                                                                          │
@@ -159,13 +159,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
 │Run blocked                   │means unconfigured.                                                         │                              │
 │‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
 │Why: Stopped: Correct the effo│Effective defaults preview:                                                 │                              │
@@ -200,13 +200,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
 │Run blocked                   │means unconfigured.                                                         │                              │
 │‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
 │Why: Stopped: Correct the effo│Effective defaults preview:                                                 │                              │
@@ -241,7 +241,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP EXPLICIT RUN COMPLETE · 140x40 · keyboard+mouse
@@ -282,7 +282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · keyboard
@@ -329,7 +329,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
 │Why: Stopped by owner                                                                                                                     │
@@ -364,13 +364,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
 │Run blocked                   │means unconfigured.                                                         │                              │
 │‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
 │Why: Stopped by owner         │Effective defaults preview:                                                 │                              │
@@ -405,13 +405,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
  project : ○ #1 Stop invalid effort
  1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
 │Run blocked                   │means unconfigured.                                                         │                              │
 │‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
 │Why: Stopped by owner         │Effective defaults preview:                                                 │                              │
@@ -446,7 +446,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Report│                                                                            │ Break down] [a Add] [F8 More]
+[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
 #1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse

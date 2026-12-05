@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOPPED CURRENT ACTIVITY · 70x22 · keyboard
  project : ✗ #1 Activity visibility
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 1                                       │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -72,6 +72,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Event 5                        ││                                 │
 │• Event 4                        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

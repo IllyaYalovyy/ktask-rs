@@ -1,7 +1,7 @@
 @@ dependency crash restored · 100x28 · keyboard
  project : ! #1 Recover committed prerequisite request
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
 │✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
@@ -24,6 +24,6 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Clear stop after] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Clear stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

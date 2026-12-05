@@ -59,19 +59,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/review │commit; a red start enters bounded automatic repair with the original task  │                              │
 │  Validation model: claude/val│goal.                                                                       │                              │
 │  Remediation model: claude/re│Mouse                                                                       │                              │
-│  Operator model: claude/remed│< Enabled >   click / Space to change                                       │                              │
-│  Work categories: 0 project o│Planner approval                                                            │                              │
-│  Review lens overrides: 0 pro│< Automatic >   click / Space to change                                     │                              │
-│  Build cache: Off            │Agent network                                                               │                              │
-│  Report and fix limits: Repor│< Off >   click / Space to change                                           │                              │
-│  scratch_bytes: 4294967296 by│Check before task                                                           │                              │
+│  Work categories: 0 project o│< Enabled >   click / Space to change                                       │                              │
+│  Review lens overrides: 0 pro│Planner approval                                                            │                              │
+│  Build cache: Off            │< Automatic >   click / Space to change                                     │                              │
+│  scratch_bytes: 4294967296 by│Agent network                                                               │                              │
 │  scratch_entries: 200000 entr│< Off >   click / Space to change                                           │                              │
-│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_bytes: 1073│                                                                            │                              │
-│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  artifact_file_bytes: 1342177│Check before task                                                           │                              │
+│  artifact_attempt_bytes: 1073│< Off >   click / Space to change                                           │                              │
+│  artifact_attempt_files: 4096│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │  output_bytes: 67108864 bytes│                                                                            │                              │
-│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
-│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
+│  output_rows: 100000 rows [bu│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  runner_log_bytes: 8388608 by│                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                                                                                          │
 │                                                                                                                                          │
 │Mouse                                                                                                                                     │
 │Enabled                                                                                                                                   │

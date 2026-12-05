@@ -96,7 +96,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
 │                    │Current: D mark done, x cancel pending, R supersede pending                 │ntains verified     │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │w tokens            │
+│                    │Current: w answer, o results / raw log, u readiness, B stop after completion│w tokens            │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │cution / none       │

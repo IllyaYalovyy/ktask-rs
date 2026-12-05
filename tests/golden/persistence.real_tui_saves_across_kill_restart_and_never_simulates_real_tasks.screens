@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[u Readiness] [a Add] [i Investigate] [f Fix] [S Stats] [F8 More]
+[u Readiness] [a Add] [S Stats] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL ADD · 70x22 · keyboard
@@ -47,7 +47,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RUN PREFLIGHT · 70x22 · keyboard
  project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                             │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -64,13 +64,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+[r Recheck] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
  project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Needs dependency · <t> · attempt 1 of 3                             │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -87,6 +87,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+[r Recheck] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

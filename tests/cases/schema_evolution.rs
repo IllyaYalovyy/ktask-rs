@@ -5,6 +5,8 @@ use std::{fs, os::unix::ffi::OsStrExt, path::Path, process::Command};
 
 const PREVIOUS_V1: &str = include_str!("../fixtures/previous_v1.sql");
 const PREVIOUS_DATABASE: &[u8] = include_bytes!("../fixtures/previous_v1.sqlite3");
+const RETIRED_AGENT_TABLES: &str = include_str!("../fixtures/retired_agent_tables.sql");
+const CURRENT_V1: &str = include_str!("../../migrations/0001_relational_state.sql");
 const BINARY: &str = env!("CARGO_BIN_EXE_ktask-dev");
 
 fn database(root: &Path) -> Result<Connection> {
@@ -68,6 +70,128 @@ fn retained_data(db: &Connection) -> Result<Vec<Vec<Vec<rusqlite::types::Value>>
         );
     }
     Ok(data)
+}
+
+#[test]
+fn v1_reopens_with_running_legacy_report_and_fix_and_keeps_project_data() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let state = root.join("state/ktask-dev");
+    fs::create_dir_all(&state)?;
+    let db_path = state.join("ktask.sqlite3");
+    let db = Connection::open(&db_path)?;
+    let old = format!(
+        "{}\n{RETIRED_AGENT_TABLES}",
+        CURRENT_V1.replace(
+            "('planning', 'execution', 'review', 'validation', 'remediation')",
+            "('planning', 'execution', 'review', 'validation', 'remediation', 'operator')",
+        )
+    );
+    db.execute_batch(&old)?;
+    db.execute_batch(
+        "PRAGMA application_id = 0x4b54534b;
+         PRAGMA foreign_keys = ON;
+         CREATE TABLE schema_migrations (
+             version INTEGER PRIMARY KEY CHECK (version > 0),
+             name TEXT NOT NULL UNIQUE,
+             sql TEXT NOT NULL,
+             applied_at_ms INTEGER NOT NULL CHECK (applied_at_ms >= 0)
+         ) STRICT;
+         INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES
+             (1,'Mixed roles',1,1), (2,'Former operator only',1,1);",
+    )?;
+    db.execute(
+        "INSERT INTO schema_migrations VALUES (1,'0001_relational_state',?1,1)",
+        [&old],
+    )?;
+    for (id, kind) in [(1, "report"), (2, "fix")] {
+        db.execute(
+            "INSERT INTO projects(id,name,root_path,created_at_ms,profile_id) VALUES (?1,?2,?3,1,?1)",
+            rusqlite::params![id, kind, root.join(kind).as_os_str().as_bytes()],
+        )?;
+        db.execute(
+            "INSERT INTO investigations(id,project_id,kind,requester_kind,requester,provider,model,
+                 state,time_limit_ms,cost_limit_microusd,started_at_ms)
+             VALUES (?1,?1,?2,'human','owner','codex','legacy','running',10000,10000,0)",
+            rusqlite::params![id, kind],
+        )?;
+    }
+    db.execute_batch(
+        "INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms,closed_at_ms)
+             VALUES (1,1,'8','succeeded','human',1,2,2);
+         INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,
+                 created_by_kind,created_by,created_at_ms,decided_at_ms,decided_by_kind,decided_by)
+             VALUES (1,1,'ready','ai','Retained task','Keep history','human','owner',1,1,'human','owner');
+         INSERT INTO attempts(id,project_id,task_id,revision,number,state,execution_token,
+                 started_at_ms,finished_at_ms,outcome)
+             VALUES (1,1,1,1,1,'succeeded','task-token',1,2,'Retained result');
+         UPDATE investigations SET task_id=1 WHERE id=1;
+         INSERT INTO agent_fixes(investigation_id,resume,token) VALUES (2,0,'old-token');
+         INSERT INTO investigation_progress VALUES (1,1,0,'status','Started');
+         INSERT INTO project_investigation_limits(project_id,row_version,time_limit_ms,cost_limit_microusd)
+             VALUES (1,1,10000,10000);
+         INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
+             VALUES (1,1,1,2,'fixture','info','Retained project event');
+         INSERT INTO default_models VALUES
+             ('planning','codex','kept-default','low'), ('operator','codex','legacy',NULL);
+         INSERT INTO project_models VALUES
+             (1,'execution','codex','kept-project',NULL), (1,'operator','codex','legacy',NULL);
+         INSERT INTO model_profile_roles VALUES
+             (1,'review','claude','kept-profile','high'), (1,'operator','codex','legacy',NULL),
+             (2,'operator','codex','legacy',NULL);",
+    )?;
+    let before = retained_data(&db)?;
+    drop(db);
+
+    // The first shutdown opens the old database. The following commands reopen it.
+    for args in [&["shutdown"][..], &["pause", "--all"], &["projects"]] {
+        let result = run(Path::new(BINARY), root, args)?;
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let reply: Value = serde_json::from_slice(&result.stdout)?;
+        assert!(reply["data"].get("investigations").is_none());
+    }
+    let db = Connection::open(&db_path)?;
+    assert_eq!(before, retained_data(&db)?);
+    assert_eq!(
+        db.query_row("SELECT sql FROM schema_migrations", [], |row| row
+            .get::<_, String>(0))?,
+        CURRENT_V1
+    );
+    for statement in RETIRED_AGENT_TABLES
+        .lines()
+        .filter_map(|line| line.strip_prefix("CREATE TABLE "))
+    {
+        let table = statement.split_whitespace().next().unwrap();
+        assert!(
+            !db.prepare("SELECT 1 FROM sqlite_schema WHERE name=?1")?
+                .exists([table])?,
+            "{table}"
+        );
+    }
+    for (table, expected) in [
+        ("default_models", "kept-default"),
+        ("project_models", "kept-project"),
+        ("model_profile_roles", "kept-profile"),
+    ] {
+        let models = db
+            .prepare(&format!("SELECT model FROM {table}"))?
+            .query_map([], |row| row.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        assert_eq!(models, [expected], "{table}");
+    }
+    assert_eq!(
+        db.query_row("SELECT profile_id FROM projects WHERE id=2", [], |row| row
+            .get::<_, i64>(
+            0
+        ))?,
+        2
+    );
+    assert!(!db.prepare("PRAGMA foreign_key_check")?.exists([])?);
+    Ok(())
 }
 
 #[test]

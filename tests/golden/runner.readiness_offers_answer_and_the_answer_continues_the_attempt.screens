@@ -1,7 +1,7 @@
 @@ READINESS QUESTION OPEN · 120x36 · keyboard+mouse
  project : ! #1 Answer then resume
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Needs input · <t> · a╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │✓ Setup <t> → – Base│Needs input · answer to continue                                            │ommit → – Push      │
 │Why: The worker is w│                                                                            │                    │
@@ -32,6 +32,6 @@
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [Enter Details] [c Models] [F8 More]
+[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [Enter Details] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

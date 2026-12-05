@@ -299,8 +299,8 @@ keep separate settings.
 
 **Built-in role models.** Every fresh instance starts with Claude Opus for planning and review,
 Sonnet for execution and validation, and Fable for remediation, all at high effort.
-The operator used by agent reports and fixes inherits remediation. A new task pins its
-four execution roles when its revision is created. Use `model-default` to override a role:
+A new task pins its four execution roles when its revision is created. Use `model-default` to
+override a role:
 
 ```sh
 ktask model-default review --provider codex --model gpt-6.2-astra --effort high --new-projects
@@ -458,8 +458,7 @@ What the settings file carries:
 
 - **The project:** checks (in order, including disabled ones), role models, the selected
   profile, project categories and lenses, default lenses, delivery, retention and storage
-  limits, agent report and fix limits, agent network, baseline checks and
-  preferences (mouse and planner approval).
+  limits, agent network, baseline checks and preferences (mouse and planner approval).
 - **Shared by every project of the instance** (import marks these `shared`): user defaults and
   user models, all profiles, user categories and lenses. Importing
   them on a computer with other projects changes what those inherit; check the preview.
@@ -814,123 +813,6 @@ KTASK_LIVE_MODEL=gpt-6-sol KTASK_LIVE_JUDGE_MODEL=gpt-6-astra \
 This runs two consecutive tasks in a second disposable project with the real provider,
 checks their commits and distinct model roles, verifies the first project's queue is untouched,
 and inspects the completed queue through mouse and keyboard terminal interactions.
-
-## Agent reports
-
-When something went wrong, ask ktask to investigate instead of logging in and prompting an AI to
-read logs. An agent report is owner-started, separate from the automatic remediator, and wider
-in scope. It changes nothing: no file, task, attempt or setting, and it never disturbs a live
-attempt or its workspace, whether the runner is running, paused, failed or absent.
-
-```sh
-ktask agent report                                  # explain the project and its current task
-ktask agent report --task 7 "Why did the check fail twice?"   # prints the report ID at once
-ktask agent show 3                                  # progress while running, then the report
-ktask agent stop 3                                  # end it and reap its processes
-ktask --json agent list
-ktask agent limits --time-limit-ms 600000 --cost-limit-usd 1.50
-ktask model-default operator --provider claude --model opus   # default: the remediation model
-```
-
-In the TUI press **i** (or click **[i Investigate]**) on Current Task, or on Projects for the
-selected project. Type an optional question and task ID and apply: progress appears live. Esc
-closes the view and the investigation goes on; **s** stops it. To read past reports choose one in
-the Report field; **[** and **]** page through them. Limits are in Configuration → **i Report
-limits**. `--demo` shows simulated reports and starts no agent.
-
-- **What it reads.** A snapshot of ktask's records for the project (tasks, revisions, attempts,
-  events, evidence, runner log, configuration, checks, delivery, dependency waits), the project
-  folder and its Git state, and read-only host probes (tool versions, disk space, processes).
-- **Sandbox.** It runs on the project's host in bubblewrap with its own scratch `TMPDIR`; the
-  project, its Git metadata, ktask's state and configuration and other registered
-  projects are mounted read-only, and the provider's read-only tool policy applies. The rest of
-  the host is guarded by that policy, as for review and validation.
-- **Limits.** One investigation per project; a second is refused naming the running one. Default
-  15 minutes and 2 USD. The time limit applies to every provider. The cost limit ends a Claude
-  Code (`--max-budget-usd`) or OpenCode report; **Codex reports no cost**, so only the time limit
-  bounds a Codex investigation, and the record says so.
-- **The report.** What happened; then the cause, with the events, attempts, evidence and log lines
-  that show it (a cited event, attempt or step that does not exist is marked); then proposed fix
-  steps, each a ktask action, configuration change, repository change, host change or owner-only
-  decision. When the cause is a defect in ktask itself the report says so, and steps that cannot
-  repair it are marked as workarounds. Nothing is applied.
-- **Records.** SQLite keeps question, requester, model, progress, token usage and cost, and
-  deletes them with their project. One that failed, timed out, passed its cost limit or was
-  stopped is recorded as such with what it had found, never as a finished report.
-  `ktask shutdown` stops running investigations. Remote access is not part of this command yet.
-
-## Agent fixes
-
-A report says how to fix something; an agent fix does it, so you do not have to log in. You always
-start it: ktask never does, an AI actor (`--actor-kind ai`) is refused, and automatic remediation
-of task findings is unchanged.
-
-```sh
-ktask agent fix --report 3                    # carry out a finished report's steps; prints the ID
-ktask agent fix "The build check names the wrong script" --resume
-ktask agent fix --report 3 --dry-run          # print the steps it would take; change nothing
-ktask agent show 4                            # live progress, then the record
-ktask agent stop 4                            # end it and reap its processes
-ktask agent limits --fix-time-limit-ms 1800000 --fix-cost-limit-usd 5
-```
-
-In the TUI press **f** (or click **[f Fix]**) on Current Task, on Projects for the selected
-project, or on a finished report. Choose the report or type an instruction, choose what happens
-when verified, Apply, then confirm in the dialog that names the project and the allowed scope.
-The record is followed live; Esc leaves it running, **s** stops it, **[** and **]** page through
-past fixes. `--demo` shows a simulated fix and starts no agent.
-
-**What happens.**
-
-1. The project runner is paused through the task state machine and the fix waits for it to exit.
-   No runner starts, and no other command stashes or changes the project folder, until the fix ends.
-   One fix or report runs per project.
-2. What fails now is noted: the project checks are run, unmet requirements of the current task
-   and uncommitted files no task owns are recorded, and the agent names further commands that
-   must pass afterwards.
-3. Work in the tree that no task owns is saved as a git stash named
-   `ktask: agent fix #N: work found in the tree`. A paused or failed task's own uncommitted work
-   stays in place, because its attempt continues with it; the record names it.
-4. The agent works, with the operator model, its own scratch `TMPDIR` and the fix limits (default
-   30 minutes and 5 USD; Codex reports no cost, so only time bounds it).
-5. The same things are repeated. The fix is **Done** only when something that failed now passes,
-   nothing else broke, and it left no stray file. It is **Failed** when nothing got better, when
-   something passing now fails, when the agent did not finish, or when work or history was
-   discarded. Otherwise it is **Unverified**. With `--resume` only a Done fix continues the
-   queue; otherwise the runner stays paused.
-
-**Allowed.** ktask commands for this project (checks, models, delivery, setup, project-scope
-categories and lenses, task edits, adding and moving tasks, stop, restart, retry,
-and answering a question when the instruction gives the answer); repairing the project folder
-and Git state without discarding work (commit or stash); changing the host inside your account.
-Restart and retry never start a worker during the fix:
-the task runs when the queue continues. Changes are made by the same application commands, with
-the same validation and version guards, and recorded as `agent fix #N`, an AI, never as you.
-
-**Not allowed.** Deleting or moving projects, touching other projects, shutting ktask down,
-changing limits of agent runs, settings shared across projects, marking tasks done, cancelling or
-superseding them, taking over automatic dependency remediation, approving drafts unless the instruction says `approve #ID` (or `approve all
-drafts`), elevated privileges, and `reset`, `clean`, `restore`, `rebase`, amend, force-push or
-deleting branches or stashes. Code changes to the product are added to the queue as tasks;
-project files the agent writes itself are named and keep the fix from Done. Refused steps are
-listed in the record as left for the owner. Under planner approval `review-required`, tasks and
-revisions the fix creates are drafts.
-
-**How it is bounded, and where it is not.** The agent runs in bubblewrap: ktask's records, caches
-and program (both instances) and other registered projects are read-only, it cannot
-see or signal other processes, and it cannot gain privileges. ktask commands reach ktask only
-through the fix's own callback, which applies the scope above. A guarding `git` refuses
-destructive commands, and refs and stashes are checked afterwards: anything lost is kept under
-`refs/ktask/agent-fix-N/` and fails the fix. The rest of your account is writable, so this guards
-against mistakes, not against a hostile agent. Like other writable turns it follows the agent
-network setting: with it off, Claude Code and OpenCode cannot fix, and Codex keeps its workspace
-sandbox, so host changes and Git commits are left to you. Remote access is not part of this
-command yet.
-
-**The record.** `agent show` lists each step and its result, the files, settings, commits and
-stashes changed, the verification outcome with before and after, and what remains. A stopped,
-timed out or over-budget fix keeps the steps already applied and leaves the runner paused.
-`ktask shutdown` stops running fixes.
 
 ## Task CLI
 

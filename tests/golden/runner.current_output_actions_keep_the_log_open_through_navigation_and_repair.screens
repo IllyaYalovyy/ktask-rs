@@ -24,7 +24,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER NAVIGATION · 70x22 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
@@ -41,13 +41,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG DURING VERIFY · 70x22 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review│
 │→ ○ Validate → ○ Commit → – Push                                    │
@@ -64,13 +64,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    exit 7                                          │
 │                fi (timeout 3600000 ms)                             │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG DURING REPAIR · 70x22 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │repair: codex/execution · resume session                            │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT DURING REPAIR · 70x22 · keyboard+mouse
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER NAVIGATION · 120x30 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
 │                                                                                                                      │
@@ -195,13 +195,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG DURING VERIFY · 120x30 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
 │                                                                                                                      │
@@ -226,13 +226,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG DURING REPAIR · 120x30 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Verify check build failed. Repair summary pending. See the log.                                                       │
@@ -257,7 +257,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REPORT DURING REPAIR · 120x30 · keyboard+mouse
