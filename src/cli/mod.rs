@@ -598,6 +598,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         continue_session,
         observed_launch,
         storage_resume,
+        recheck_dependency,
         raise,
     } = command
     {
@@ -636,6 +637,11 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),
             storage_resume,
+            dependency_recheck: recheck_dependency
+                .as_deref()
+                .map(serde_json::from_str)
+                .transpose()
+                .map_err(|error| Failure::usage(format!("Invalid dependency recheck: {error}")))?,
         };
         let message = if *background {
             crate::runner::background_run(&mut service, &paths, &options)?;
@@ -843,7 +849,7 @@ fn execute_project_command(
         )
     } else {
         (
-            execute::command(service, &paths.config, &paths.cache, paths, command)?,
+            execute::command(service, &paths.config, paths, command)?,
             None,
         )
     };

@@ -5,22 +5,22 @@
 │Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
 │✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
-│Why: Make fixture-rg executable on PATH                                                           │
+│Why: fixture-rg. The probe could not use it. The fixture check needs it. Make the tool available  │
+│on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• executable fixture-rg: fixture tool: command  ││Goal: Create result.txt containing verified     │
-│  not found                                     ││Proof: result.txt contains verified             │
+│• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
+│• fixture-rg. The probe could not use it. The   ││Proof: result.txt contains verified             │
+│  fixture check needs it. Make the tool…        ││                                                │
+│• Existing attempt resumed                      ││                                                │
+│• The supervisor stopped unexpectedly; Resume   ││                                                │
+│  continues this attempt                        ││                                                │
+│• The supervisor stopped unexpectedly; Resume   ││                                                │
+│  continues this attempt                        ││                                                │
 │• Entered Baseline                              ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Stop after completion set                     ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯

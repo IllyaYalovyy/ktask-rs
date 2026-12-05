@@ -529,7 +529,7 @@ fn a_dependency_wait_and_a_healthy_idle_project_are_investigated_without_changes
         "ktask-fixture-missing-tool: not found",
     ])?;
     fixture.run(&["run"])?;
-    assert_eq!(fixture.ok(&["show", "1"])?["status"], "dependency_wait");
+    assert_eq!(fixture.ok(&["show", "1"])?["state"], "needs_dependency");
     let before = fixture.untouched()?;
     let id = fixture.report(&[])?;
     assert_finished(&fixture, id)?;

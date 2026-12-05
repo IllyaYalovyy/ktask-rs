@@ -64,7 +64,9 @@ impl App {
             }
             Action::Answer => self.view == View::Current && allows(current, TaskAction::Answer),
             Action::DeclineDependency => {
-                self.view == View::Current && allows(current, TaskAction::DeclineDependency)
+                self.view == View::Current
+                    && self.dependency_decline_restriction.is_none()
+                    && allows(current, TaskAction::DeclineDependency)
             }
             // A live run can be paused from every screen, not only Current.
             Action::Pause => {
@@ -162,7 +164,12 @@ impl App {
                     .into();
             }
             Action::Answer => TaskAction::Answer,
-            Action::DeclineDependency => TaskAction::DeclineDependency,
+            Action::DeclineDependency => {
+                if let Some(reason) = self.dependency_decline_restriction {
+                    return reason.into();
+                }
+                TaskAction::DeclineDependency
+            }
             Action::Pause => TaskAction::Pause,
             Action::Stop => TaskAction::Stop,
             Action::Restart => TaskAction::Restart,

@@ -400,6 +400,7 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
                 None
             }
             Message::Repair(message) | Message::Provider(message) => Some(message.clone()),
+            Message::DependencyDecision(_) => Some(explanation.message.summary("r Recheck")),
             Message::Dependency(message) => {
                 Some(dependency_reason(message, columns.saturating_sub(5)))
             }

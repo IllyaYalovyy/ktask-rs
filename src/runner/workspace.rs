@@ -96,6 +96,7 @@ pub struct Workspace {
     pub root: PathBuf,
     pub worker_lock: PathBuf,
     _lease: super::process::Lease,
+    pub(super) setup_problem: Option<&'static str>,
 }
 /// Held by an agent fix in the Git common directory for as long as it works: no runner
 /// starts and no other ktask command changes the project folder meanwhile. It is not the
@@ -273,6 +274,41 @@ impl Workspace {
         Ok(FixHold { _lease: lease })
     }
 
+    /// A setup-only workspace can hold the remediator's custody before Git is
+    /// initialized or has a baseline. It never admits a project command.
+    pub(super) fn for_run(service: &crate::application::Service) -> Result<Self> {
+        let root = service.project_root()?.canonicalize()?;
+        let setup = service.setup_workspace()?;
+        // Reap any setup-only worker that survived its supervisor before acquiring
+        // the regular Git lease. The owner may have initialized Git in the meantime.
+        let setup_lease = setup
+            .is_dir()
+            .then(|| Self::claim_leases(root.clone(), &setup))
+            .transpose()?;
+        if let Some(common) = Self::common_dir(&root)? {
+            let mut workspace = Self::claim_leases(root, &common)?;
+            refuse_during_fix(&common)?;
+            if workspace.head().is_err() {
+                workspace.setup_problem = Some(
+                    "Git has no baseline commit. Create the initial commit in the project before running the task",
+                );
+            }
+            Ok(workspace)
+        } else {
+            let mut workspace = match setup_lease {
+                Some(workspace) => workspace,
+                None => {
+                    std::fs::create_dir_all(&setup)?;
+                    Self::claim_leases(root, &setup)?
+                }
+            };
+            workspace.setup_problem = Some(
+                "The registered project is not a Git repository root. Initialize Git in the project or register the repository root",
+            );
+            Ok(workspace)
+        }
+    }
+
     pub fn acquire(root: &Path) -> Result<Self> {
         let workspace = Self::claim(root)?;
         if let Some(common) = Self::common_dir(&workspace.root)? {
@@ -328,6 +364,7 @@ impl Workspace {
             root,
             worker_lock,
             _lease: lease,
+            setup_problem: None,
         })
     }
     pub fn head(&self) -> Result<String> {

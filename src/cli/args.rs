@@ -484,6 +484,8 @@ pub enum Command {
         /// Accepted storage offer passed to the detached supervisor.
         #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session"])]
         storage_resume: Option<String>,
+        #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session", "storage_resume"])]
+        recheck_dependency: Option<String>,
         /// Raise and resume: raise a resource limit or storage budget, then resume work.
         /// Omit VALUE to use the proposal, or when both storage budgets need raising.
         #[arg(long, value_name = "VALUE", num_args = 0..=1)]

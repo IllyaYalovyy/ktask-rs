@@ -261,7 +261,19 @@ pub(super) fn require_delivery_idle(db: &Connection, project: i64) -> Result<()>
     require(!db.query_row("SELECT EXISTS(SELECT 1 FROM execution_sessions WHERE project_id=?1 AND state IN ('running','resume_requested'))", [project], |r| r.get::<_, bool>(0))?, "Cannot change delivery during a live queue session")
 }
 pub(super) fn require_checks_idle(db: &Connection, project: i64) -> Result<()> {
-    require(!db.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE project_id=?1 AND state IN ('running','paused','waiting'))", [project], |r| r.get::<_, bool>(0))?, "Cannot change checks during a live attempt")
+    let permitted = db.query_row(
+        "SELECT NOT EXISTS (
+            SELECT 1 FROM attempts a WHERE a.project_id=?1 AND a.state IN ('running','paused','waiting')
+              AND NOT (a.wait_reason IS 'dependency'
+                AND NOT EXISTS (SELECT 1 FROM project_checks c WHERE c.project_id=?1 AND c.enabled=1)
+                AND EXISTS (SELECT 1 FROM task_requirements q
+                    WHERE q.attempt_id=a.id AND q.item=?2 AND q.state='waiting'
+                      AND q.kind='registered_tool' AND q.requested_by_kind='system' AND q.requested_by='supervisor'))
+        )",
+        params![project, super::dependency::PROJECT_SETUP],
+        |row| row.get(0),
+    )?;
+    require(permitted, "Cannot change checks during a live attempt")
 }
 /// A check needs its parts and a working directory that exists inside the project at `root`.
 pub(super) fn validate_check(root: &std::path::Path, value: &ProjectCheck) -> Result<()> {

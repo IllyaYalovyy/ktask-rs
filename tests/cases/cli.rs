@@ -8,73 +8,25 @@ use std::{
 pub(super) const DEV: &str = env!("CARGO_BIN_EXE_ktask-dev");
 const PROD: &str = env!("CARGO_BIN_EXE_ktask");
 
+use super::runner::{Fixture, declare_blocker};
+
 #[test]
-fn dependency_recheck_requires_observed_version_and_stop_restores_pending() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    support::empty_repository(root)?;
-    json(
-        root,
-        &[
-            "add",
-            "--title",
-            "Requires a tool",
-            "--goal",
-            "Use it",
-            "--criterion",
-            "Version is present",
-        ],
-        0,
-    )?;
-    let executable = root.join("fixture-tool");
-    let item = executable.to_str().ok_or("fixture path is not UTF-8")?;
-    json(
-        root,
-        &[
-            "require",
-            "1",
-            "--kind",
-            "executable",
-            "--item",
-            item,
-            "--version",
-            "1.2.3",
-            "--scope",
-            "task",
-            "--stage",
-            "baseline",
-            "--reproduction",
-            "fixture-tool --version: command not found",
-        ],
-        0,
-    )?;
-    let repeated = json(
-        root,
-        &[
-            "require",
-            "1",
-            "--kind",
-            "executable",
-            "--item",
-            item,
-            "--version",
-            "1.2.3",
-            "--scope",
-            "task",
-            "--stage",
-            "baseline",
-            "--reproduction",
-            "fixture-tool --version: command not found",
-        ],
-        0,
-    )?;
+fn dependency_declaration_and_recheck_use_the_current_task_version() -> Result {
+    let f = Fixture::new()?;
+    f.add("Requires a tool")?;
+    for _ in 0..2 {
+        declare_blocker(&f, "executable", "fixture-tool", "task")?;
+    }
     assert_eq!(
-        repeated["data"]["dependencies"].as_array().unwrap().len(),
+        f.ok(&["current"])?["dependencies"]
+            .as_array()
+            .unwrap()
+            .len(),
         1
     );
-    let malformed = json(
-        root,
-        &[
+    let invalid = f
+        .process()
+        .args([
             "require",
             "1",
             "--kind",
@@ -87,240 +39,110 @@ fn dependency_recheck_requires_observed_version_and_stop_restores_pending() -> R
             "baseline",
             "--reproduction",
             "license missing",
-        ],
-        4,
-    )?;
-    assert!(
-        malformed["error"]["message"]
-            .as_str()
-            .unwrap()
-            .contains("absolute local path")
-    );
-    assert_eq!(
-        json(root, &["current"], 0)?["data"]["dependencies"]
-            .as_array()
-            .unwrap()
-            .len(),
-        1
-    );
-    let first = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(first["data"]["passed"], false);
-    assert!(
-        first["data"]["dependencies"][0]["observed"]
-            .as_str()
-            .unwrap()
-            .starts_with("MISSING:")
-    );
-    assert_eq!(
-        json(root, &["current"], 0)?["data"]["state"],
-        "needs_dependency"
-    );
-    json(root, &["answer", "1", "--text", "installed"], 4)?;
-    assert_eq!(
-        json(root, &["current"], 0)?["data"]["state"],
-        "needs_dependency"
-    );
-    support::write_executable(&executable, b"#!/bin/sh\necho 'fixture-tool 2.0.0'\n")?;
-    let version = json(root, &["current"], 0)?["data"]["version"]
-        .as_i64()
-        .unwrap()
-        .to_string();
-    let wrong = json(
-        root,
-        &["dependency-recheck", "1", "--if-version", &version],
-        0,
-    )?;
-    assert_eq!(wrong["data"]["passed"], false);
-    assert!(
-        wrong["data"]["dependencies"][0]["observed"]
-            .as_str()
-            .unwrap()
-            .starts_with("WRONG_VERSION:")
-    );
-    json(
-        root,
-        &["dependency-recheck", "1", "--if-version", &version],
-        4,
-    )?;
-    json(root, &["stop", "1"], 0)?;
-    assert_eq!(json(root, &["current"], 0)?["data"]["state"], "pending");
-    support::write_executable(&executable, b"#!/bin/sh\necho 'fixture-tool 1.2.3'\n")?;
-    let ready = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(ready["data"]["passed"], true);
-    assert_eq!(json(root, &["current"], 0)?["data"]["state"], "pending");
+        ])
+        .output()?;
+    assert!(!invalid.status.success());
+    assert!(String::from_utf8_lossy(&invalid.stderr).contains("absolute local path"));
+    let early = f.process().args(["dependency-recheck", "1"]).output()?;
+    assert!(!early.status.success());
+
+    f.ok(&["run"])?;
+    let waiting = f.ok(&["current"])?;
+    assert_eq!(waiting["state"], "needs_dependency");
+    let old_version = waiting["version"].as_i64().unwrap().to_string();
+    let rechecked = f.recheck("needs_dependency")?;
+    assert_eq!(rechecked["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    let stale = f
+        .process()
+        .args(["dependency-recheck", "1", "--if-version", &old_version])
+        .output()?;
+    assert!(!stale.status.success());
+    f.ok(&["stop", "1"])?;
+    assert_eq!(f.ok(&["current"])?["state"], "pending");
     Ok(())
 }
 
-/// An installed tool must clear its wait however it reports a version: Cargo plugins
-/// reject a bare `--version`, and other tools do not answer it at all.
 #[test]
 fn dependency_recheck_detects_when_a_missing_capability_becomes_accessible() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    support::empty_repository(root)?;
-    add(root, "Uses a local capability")?;
-    let capability = root.join("fixture-capability");
-    json(
-        root,
-        &[
-            "require",
-            "1",
-            "--kind",
-            "capability",
-            "--item",
-            capability.to_str().unwrap(),
-            "--scope",
-            "task",
-            "--stage",
-            "baseline",
-            "--reproduction",
-            "Local capability is absent",
-        ],
-        0,
-    )?;
-    let missing = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(missing["data"]["passed"], false);
+    let f = Fixture::new()?;
+    f.add("Uses a local capability")?;
+    let capability = f.scratch.path().join("fixture-capability");
+    declare_blocker(&f, "capability", capability.to_str().unwrap(), "host")?;
+    f.ok(&["run"])?;
+    let missing = f.ok(&["current"])?;
+    assert_eq!(missing["state"], "needs_dependency");
     assert!(
-        missing["data"]["dependencies"][0]["observed"]
+        missing["dependencies"][0]["observed"]
             .as_str()
             .unwrap()
             .starts_with("MISSING:")
     );
     std::fs::write(capability, "fixture capability")?;
-    let present = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(present["data"]["passed"], true);
+    let present = f.recheck("done")?;
     assert_eq!(
-        present["data"]["dependencies"][0]["observed"],
+        present["dependencies"][0]["observed"],
         "OK: local capability is accessible"
     );
     Ok(())
 }
 
 #[test]
-fn dependency_recheck_accepts_installed_tools_that_reject_bare_version() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    support::empty_repository(root)?;
-    add(root, "Installed tools")?;
-    let plugin = root.join("cargo-fixture-cov");
-    let plain = root.join("no-version-tool");
-    let wrapper = root.join("wrapper-tool");
-    let require = |item: &Path, version: Option<&str>| -> Result<Value> {
-        let item = item.to_string_lossy();
-        let mut args = vec![
-            "require",
-            "1",
-            "--kind",
-            "executable",
-            "--item",
-            &item,
-            "--scope",
-            "host",
-            "--stage",
-            "check",
-            "--reproduction",
-            "which finds nothing",
-        ];
-        if let Some(version) = version {
-            args.extend(["--version", version]);
-        }
-        json(root, &args, 0)
-    };
-    require(&plugin, Some("0.9.2"))?;
-    require(&plain, None)?;
-    require(&wrapper, None)?;
-    let missing = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(missing["data"]["passed"], false, "{missing}");
-
+fn dependency_probe_keeps_cargo_plugin_and_bare_version_observations() -> Result {
+    let f = Fixture::new()?;
+    f.add("Installed tools")?;
+    let bin = f.scratch.path().join("bin");
+    let plugin = bin.join("cargo-fixture-cov");
+    let plain = bin.join("no-version-tool");
+    let wrapper = bin.join("wrapper-tool");
     support::write_executable(
         &plugin,
         b"#!/bin/sh\nif [ \"$1\" = fixture-cov ] && [ \"$2\" = --version ]; then echo 'cargo-fixture-cov 0.9.2'; exit 0; fi\necho \"error: expected subcommand 'fixture-cov', found argument '$1'\" >&2\nexit 1\n",
     )?;
     support::write_executable(&plain, b"#!/bin/sh\necho 'unknown option' >&2\nexit 2\n")?;
-    // A wrapper around an absent tool is still not installed.
     support::write_executable(&wrapper, b"#!/bin/sh\nexec /nonexistent/real-tool \"$@\"\n")?;
-    let output = process(DEV, root)
-        .args(["dependency-recheck", "1"])
-        .output()?;
-    let text = String::from_utf8(output.stdout)?;
-    assert!(text.contains("dependency recheck: not verified"), "{text}");
-    assert!(text.contains("wrapper-tool: FAILED:"), "{text}");
-    assert!(!text.contains("cargo-fixture-cov"), "{text}");
-    let current = json(root, &["current"], 0)?;
-    let observed = |index: usize| {
-        current["data"]["dependencies"][index]["observed"]
-            .as_str()
-            .unwrap_or_default()
-            .to_owned()
-    };
+    for item in [&plugin, &plain, &wrapper] {
+        declare_blocker(&f, "executable", item.to_str().unwrap(), "host")?;
+    }
+    f.ok(&["run"])?;
+    let current = f.ok(&["current"])?;
+    let observed = |index: usize| current["dependencies"][index]["observed"].as_str().unwrap();
     assert!(observed(0).contains("cargo-fixture-cov 0.9.2"), "{current}");
-    assert!(observed(1).starts_with("OK: found"), "{current}");
-    let events = json(root, &["events"], 0)?.to_string();
-    assert!(events.contains("wrapper-tool: FAILED:"), "{events}");
-
+    assert!(observed(1).starts_with("FOUND:"), "{current}");
+    assert!(observed(2).starts_with("FAILED:"), "{current}");
     support::write_executable(&wrapper, b"#!/bin/sh\necho 'wrapper 1'\n")?;
-    let ready = json(root, &["dependency-recheck", "1"], 0)?;
-    assert_eq!(ready["data"]["passed"], true, "{ready}");
+    f.recheck("done")?;
     Ok(())
 }
 
 #[test]
-fn dependency_recheck_uses_project_cwd_relative_path_and_symlink_invocation_name() -> Result {
+fn dependency_probe_uses_project_cwd_relative_path_and_symlink_invocation_name() -> Result {
     use std::os::unix::fs::symlink;
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    let project = root.join("project");
-    let outside = root.join("outside");
-    std::fs::create_dir_all(project.join("bin"))?;
-    std::fs::create_dir_all(&outside)?;
-    support::empty_repository(&project)?;
-    let executable = project.join("bin/toolchain");
+    let f = Fixture::new()?;
+    std::fs::create_dir(f.root.join("bin"))?;
+    std::fs::write(f.root.join(".git/info/exclude"), "bin/\n")?;
+    let executable = f.root.join("bin/toolchain");
     support::write_executable(&executable, b"#!/bin/sh\ncase \"$0\" in */dispatcher) echo 'dispatcher 1.2.3';; *) echo 'toolchain 9.9.9';; esac\n")?;
-    symlink(&executable, project.join("bin/dispatcher"))?;
-    let invoke = |args: &[&str]| -> Result<Value> {
-        let output = process(DEV, root)
-            .current_dir(&outside)
-            .env("PATH", "./bin:/usr/bin:/bin")
-            .arg("--project")
-            .arg(&project)
-            .arg("--json")
-            .args(args)
-            .output()?;
-        json_result(output, 0)
-    };
-    invoke(&[
-        "add",
-        "--title",
-        "Project toolchain",
-        "--goal",
-        "Use selected tool",
-        "--criterion",
-        "Tool is ready",
-    ])?;
-    invoke(&[
-        "require",
-        "1",
-        "--kind",
-        "executable",
-        "--item",
-        "dispatcher",
-        "--version",
-        "1.2.3",
-        "--scope",
-        "project",
-        "--stage",
-        "execution",
-        "--reproduction",
-        "dispatcher --version unavailable",
-    ])?;
-    let rechecked = invoke(&["dependency-recheck", "1"])?;
-    assert_eq!(rechecked["data"]["passed"], true, "{rechecked}");
-    assert!(
-        rechecked["data"]["dependencies"][0]["observed"]
-            .as_str()
-            .unwrap()
-            .contains("dispatcher 1.2.3")
-    );
+    symlink(&executable, f.root.join("bin/dispatcher"))?;
+    f.add("Project toolchain")?;
+    declare_blocker(&f, "executable", "dispatcher", "project")?;
+    let output = f
+        .process()
+        .current_dir(f.scratch.path())
+        .env(
+            "PATH",
+            format!(
+                "./bin:{}:/usr/bin:/bin",
+                f.scratch.path().join("bin").display()
+            ),
+        )
+        .arg("--project")
+        .arg(&f.root)
+        .args(["run"])
+        .output()?;
+    assert!(output.status.success(), "{output:?}");
+    let done = f.ok(&["show", "1"])?;
+    assert_eq!(done["state"], "done", "{done}");
+    assert_eq!(done["dependencies"][0]["observed"], "OK: dispatcher 1.2.3");
     Ok(())
 }
 
@@ -335,10 +157,9 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
         "denied_version",
         "denied_launch",
     ] {
-        let scratch = support::sandbox()?;
-        let root = scratch.path();
-        support::empty_repository(root)?;
-        add(root, "Bound local probe")?;
+        let f = Fixture::new()?;
+        let root = f.scratch.path();
+        f.add("Bound local probe")?;
         let item = match fixture {
             "capability_fifo" => {
                 let fifo = root.join("capability.fifo");
@@ -375,49 +196,27 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
         } else {
             "executable"
         };
-        let mut args = vec![
-            "require",
-            "1",
-            "--kind",
-            kind,
-            "--item",
-            &item,
-            "--scope",
-            "task",
-            "--stage",
-            "execution",
-            "--reproduction",
-            "fixture probe",
-        ];
-        if kind != "capability" {
-            args.extend(["--version", "1.2.3"]);
-        }
-        json(root, &args, 0)?;
+        declare_blocker(&f, kind, &item, "task")?;
         let started = Instant::now();
-        let output = process(DEV, root)
-            .arg("--json")
-            .args(["dependency-recheck", "1"])
-            .output()?;
-        let reply = json_result(output, 0)?;
+        f.ok(&["run"])?;
+        let reply = f.ok(&["show", "1"])?;
         assert!(
             started.elapsed() < Duration::from_secs(6),
             "{fixture} took too long"
         );
-        let observed = reply["data"]["dependencies"][0]["observed"]
-            .as_str()
-            .unwrap();
+        let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
         if fixture == "denied_launch" {
             assert!(observed.starts_with("DENIED:"), "{observed}");
         }
         if fixture == "detached_version" {
-            assert_eq!(reply["data"]["passed"], true, "{observed}");
+            assert_eq!(reply["state"], "done", "{observed}");
             let pid = std::fs::read_to_string(root.join("descendant.pid"))?;
             assert!(
                 !std::path::Path::new(&format!("/proc/{}", pid.trim())).exists(),
                 "detached probe child survived cleanup: {pid}"
             );
         } else {
-            assert_eq!(reply["data"]["passed"], false, "{observed}");
+            assert_eq!(reply["state"], "needs_dependency", "{observed}");
             assert!(
                 observed.starts_with("FAILED:")
                     || observed.starts_with("TRANSIENT:")
@@ -433,10 +232,9 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
 #[test]
 fn executable_lookup_is_inside_the_guardian_deadline() -> Result {
     use std::time::{Duration, Instant};
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    support::empty_repository(root)?;
-    add(root, "Bound executable lookup")?;
+    let f = Fixture::new()?;
+    let root = f.scratch.path();
+    f.add("Bound executable lookup")?;
     let tool = root.join("lookup-stall");
     support::write_executable(&tool, b"#!/bin/sh\necho 'lookup-stall 1.2.3'\n")?;
     let source = root.join("lookup-shim.c");
@@ -482,44 +280,22 @@ int fstatat(int dirfd, const char *path, struct stat *buf, int flags) {
         "{}",
         String::from_utf8_lossy(&compiled.stderr)
     );
-    json(
-        root,
-        &[
-            "require",
-            "1",
-            "--kind",
-            "executable",
-            "--item",
-            tool.to_str().unwrap(),
-            "--version",
-            "1.2.3",
-            "--scope",
-            "task",
-            "--stage",
-            "execution",
-            "--reproduction",
-            "metadata lookup stalled",
-        ],
-        0,
-    )?;
+    declare_blocker(&f, "executable", tool.to_str().unwrap(), "task")?;
     let started = Instant::now();
-    let reply = json_result(
-        process(DEV, root)
-            .env("LD_PRELOAD", &library)
-            .arg("--json")
-            .args(["dependency-recheck", "1"])
-            .output()?,
-        0,
-    )?;
+    let output = f
+        .process()
+        .env("LD_PRELOAD", &library)
+        .args(["run"])
+        .output()?;
+    assert!(output.status.success(), "{output:?}");
+    let reply = f.ok(&["current"])?;
     assert!(
         started.elapsed() < Duration::from_secs(6),
         "lookup escaped guardian deadline"
     );
-    let observed = reply["data"]["dependencies"][0]["observed"]
-        .as_str()
-        .unwrap();
+    let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
     assert!(observed.contains("timed out after 3 seconds"), "{observed}");
-    assert_eq!(reply["data"]["passed"], false);
+    assert_eq!(reply["state"], "needs_dependency");
     Ok(())
 }
 

@@ -858,6 +858,50 @@ fn validate_reply(
     )?, "Reply must refer to a message in this topic or its origin; an answer must refer to a question")
 }
 
+pub(super) fn dependency_reply(
+    tx: &Connection,
+    run: &Run,
+    model: &super::ModelConfig,
+    body: &str,
+) -> Result<()> {
+    let title = "Dependency remediation";
+    let topic = tx
+        .query_row(
+            "SELECT id FROM discussion_topics WHERE task_id=?1 AND title=?2 ORDER BY id LIMIT 1",
+            params![run.task, title],
+            |row| row.get(0),
+        )
+        .optional()?;
+    let topic = match topic {
+        Some(id) => id,
+        None => {
+            tx.execute(
+                "INSERT INTO discussion_topics(task_id,title) VALUES (?1,?2)",
+                params![run.task, title],
+            )?;
+            tx.last_insert_rowid()
+        }
+    };
+    append(
+        tx,
+        run.task,
+        topic,
+        run.revision,
+        &Actor {
+            kind: ActorKind::Ai,
+            name: format!("remediator {}/{}", model.provider, model.model),
+        },
+        Post {
+            kind: MessageKind::Decision,
+            body,
+            reply_to: None,
+            planning: None,
+        },
+        None,
+    )?;
+    Ok(())
+}
+
 fn append(
     db: &Connection,
     task: i64,

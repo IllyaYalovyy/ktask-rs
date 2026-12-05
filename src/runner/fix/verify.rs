@@ -7,7 +7,6 @@ use super::{
 };
 use crate::{
     application::{
-        VersionedTask,
         execution::Check,
         fix::{Probe, ProbeKind},
         investigation::{InvestigationState, ProgressKind},
@@ -148,26 +147,11 @@ pub(super) fn baseline(
             .fix_probe(id, ProbeKind::WorkTree, WORK_TREE, Some(false), &files)?;
     }
     if let Some(task) = fixing.service.current_task()? {
-        let unmet: Vec<String> = fixing
-            .service
-            .dependencies(task.id)?
-            .into_iter()
-            .filter(|dependency| dependency.probe_ready() && dependency.state != "satisfied")
-            .map(|dependency| {
-                format!(
-                    "{} {}",
-                    dependency.requirement.kind, dependency.requirement.item
-                )
-            })
-            .collect();
-        if !unmet.is_empty() {
-            fixing.service.fix_probe(
-                id,
-                ProbeKind::Dependency,
-                &format!("task #{}", task.id),
-                Some(false),
-                &format!("unmet: {}", unmet.join(", ")),
-            )?;
+        let target = format!("task #{}", task.id);
+        if let Some((passed, detail)) = dependency_observations(fixing, task.id)? {
+            fixing
+                .service
+                .fix_probe(id, ProbeKind::Dependency, &target, Some(passed), &detail)?;
         }
     }
     if runs_checks(fixing)? {
@@ -194,24 +178,33 @@ fn dependency(fixing: &mut Fixing, target: &str) -> Result<(bool, String)> {
     let Some(task) = current.filter(|task| format!("task #{}", task.id) == target) else {
         return Ok((false, format!("{target} is no longer the current task")));
     };
-    if fixing.service.dependencies(task.id)?.is_empty() {
-        return Ok((true, "no requirement remains".into()));
+    Ok(dependency_observations(fixing, task.id)?
+        .unwrap_or_else(|| (true, "no requirement remains".into())))
+}
+
+/// Verify the fix's effect on machine access. Only the runner's remediator can
+/// decide whether that observation satisfies the task and release its wait.
+fn dependency_observations(fixing: &Fixing, task: i64) -> Result<Option<(bool, String)>> {
+    let mut available = true;
+    let mut observations = Vec::new();
+    for dependency in fixing.service.dependencies(task)? {
+        if dependency.probe_ready() && dependency.state != "satisfied" {
+            let observed = fixing
+                .service
+                .probe_dependency(&dependency, &fixing.paths)?;
+            available &= observed.starts_with("OK:") || observed.starts_with("FOUND:");
+            observations.push(format!("{}: {observed}", dependency.requirement.item));
+        }
     }
-    let scratch = fixing.scratch_root();
-    let supervisor = fixing.paths.executable.clone();
-    match fixing.service.recheck_dependencies(
-        VersionedTask {
-            id: task.id,
-            version: task.version,
-        },
-        &scratch,
-        &supervisor,
-    ) {
-        Ok(true) => Ok((true, "the requirements are met".into())),
-        Ok(false) => Ok((false, "a requirement is still unmet".into())),
-        Err(Error::Conflict(message)) => Ok((false, message)),
-        Err(error) => Err(error),
-    }
+    Ok((!observations.is_empty()).then(|| {
+        (
+            available,
+            format!(
+                "{}. Use Recheck for the remediator's decision",
+                observations.join(", ")
+            ),
+        )
+    }))
 }
 
 /// Repeats every probe, and runs the checks the fix added.

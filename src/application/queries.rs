@@ -95,7 +95,7 @@ fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
 fn dependency_history(db: &Connection, task: i64) -> Result<Vec<Event>> {
     let mut stmt = db.prepare_cached(
         "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events
-         WHERE task_id=?1 AND kind IN ('dependency.requested','dependency.confirmed',
+         WHERE task_id=?1 AND kind IN ('dependency.requested','dependency.confirmed','dependency.owner_action','dependency.remediator_failed',
              'dependency.declined','dependency.dismissed','dependency.repeated') ORDER BY id",
     )?;
     Ok(stmt

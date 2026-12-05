@@ -48,7 +48,9 @@ pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
 pub(crate) use session::continue_pending_session;
-pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
+pub(crate) use session::{
+    TerminalLaunch, background_from_terminal, dependency_recheck, terminal_queue_start,
+};
 pub use session::{background, background_run, continue_after_intervention, supervisor_alive};
 pub(crate) use turn::provider_invocation;
 
@@ -69,6 +71,7 @@ pub struct Options {
     pub continue_session: bool,
     pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
+    pub dependency_recheck: Option<crate::application::VersionedTask>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]

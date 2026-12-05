@@ -342,7 +342,7 @@ pub(crate) fn run(
             Command::Agent { action } => {
                 super::agent::run(service, paths, crate::application::Actor::default(), action)
             }
-            command => execute::command(service, &paths.config, &paths.cache, paths, command),
+            command => execute::command(service, &paths.config, paths, command),
         };
         return match reply {
             Ok(reply) => Answer::Read(text(reply)),
@@ -420,7 +420,7 @@ fn apply(
     match result {
         Ok(Some(answer)) => answer,
         Err(error) => failed(error),
-        Ok(None) => match execute::command(service, &paths.config, &paths.cache, paths, command) {
+        Ok(None) => match execute::command(service, &paths.config, paths, command) {
             Ok(reply) => applied(if json {
                 reply.data.to_string()
             } else {

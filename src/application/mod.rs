@@ -508,7 +508,7 @@ pub struct Snapshot {
     /// Newest first.
     pub events: Vec<queries::Event>,
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Serialize, serde::Deserialize)]
 pub struct VersionedTask {
     pub id: i64,
     pub version: i64,
@@ -562,6 +562,13 @@ impl Default for Actor {
         }
     }
 }
+impl Service {
+    pub(crate) fn setup_workspace(&self) -> Result<std::path::PathBuf> {
+        self.db
+            .state_file(&format!("setup-workspaces/{}", self.project_id))
+    }
+}
+
 impl Service {
     /// Read commands select a registered root without registering another project.
     pub fn find(db: Database, root: &Path) -> Result<Option<Self>> {

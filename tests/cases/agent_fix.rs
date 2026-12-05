@@ -732,6 +732,11 @@ fn a_fix_that_repairs_nothing_is_failed_and_leaves_the_runner_paused() -> Result
         (&Value::from(false), &Value::from(true))
     );
 
+    assert_eq!(
+        fixture.ok(&["current"])?["dependencies"][0]["state"],
+        "unverified"
+    );
+
     // With nothing that failed, a fix is never called done.
     fixture.mode("nothing")?;
     let id = fixture.start(&["Make it better"])?;

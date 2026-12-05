@@ -48,13 +48,15 @@ fn changed(tx: &Transaction<'_>, task: i64, now: i64, kind: &str, message: &str)
 impl Database {
     /// Records a start; it is NOT permission to spawn a worker or discard workspace changes.
     pub fn start_attempt(&mut self, command: StartAttempt<'_>) -> Result<i64> {
-        self.start_attempt_with_base(command, None, false)
+        self.start_attempt_with_base(command, None, false, false, false)
     }
     pub(crate) fn start_attempt_with_base(
         &mut self,
         command: StartAttempt<'_>,
         base: Option<&str>,
         restart_limits: bool,
+        recheck: bool,
+        setup_only: bool,
     ) -> Result<i64> {
         let tx = self
             .connection_mut()
@@ -63,10 +65,10 @@ impl Database {
             .query_row(
                 "SELECT project_id, revision, kind FROM current_tasks
              WHERE id = ?1 AND row_version = ?2 AND lifecycle = 'ready'
-               AND status IN ('ready', 'failed')
+               AND (status IN ('ready','failed') OR (?4 AND status='dependency_wait'))
                AND revision_lifecycle = 'ready'
                AND (?3 OR status='failed' OR attempt_limit IS NULL OR attempts_used < attempt_limit)",
-                params![command.task_id, command.expected_version, restart_limits],
+                params![command.task_id, command.expected_version, restart_limits, recheck],
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .optional()?;
@@ -117,12 +119,27 @@ impl Database {
             "attempt.started",
             "Current task attempt recorded",
         )?;
+        if setup_only {
+            tx.execute(
+                "UPDATE events SET workflow_key='setup_only'
+                 WHERE attempt_id=?1 AND kind='attempt.started'",
+                [id],
+            )?;
+        }
         tx.commit()?;
         Ok(id)
     }
 
     /// Resumes the existing attempt once its timed wait is over; an owner ends it first.
     pub fn resume_attempt(&mut self, command: StartAttempt<'_>) -> Result<()> {
+        self.resume_attempt_for(command, false)
+    }
+
+    pub(crate) fn resume_attempt_for(
+        &mut self,
+        command: StartAttempt<'_>,
+        recheck: bool,
+    ) -> Result<()> {
         let tx = self
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -134,16 +151,12 @@ impl Database {
                AND (waiting_since_ms IS NULL OR waiting_since_ms <= ?4)
                AND (resume_at_ms IS NULL OR resume_at_ms <= ?4)
                AND NOT EXISTS (SELECT 1 FROM questions WHERE attempt_id = attempts.id AND state = 'open')
-               AND NOT EXISTS (SELECT 1 FROM task_requirements WHERE task_id = attempts.task_id
-                   AND state <> 'satisfied'
-                   AND (attempt_id IS NULL OR requested_by_kind <> 'ai' OR necessity IS 'confirmed')
-                   AND NOT EXISTS (SELECT 1 FROM attempts ended WHERE ended.id=task_requirements.attempt_id
-                                   AND ended.state='interrupted'))
+               AND ((?5 AND wait_reason='dependency') OR (NOT ?5 AND wait_reason IS NOT 'dependency'))
                AND id IN (SELECT latest_attempt_id FROM current_tasks WHERE id = ?1 AND row_version = ?2)
                AND EXISTS (SELECT 1 FROM task_revisions r WHERE r.task_id = attempts.task_id
                    AND r.revision = attempts.revision
-                   AND (r.attempt_timeout_ms IS NULL OR attempts.active_ms < r.attempt_timeout_ms))",
-            params![command.task_id, command.expected_version, command.execution_token, command.now_ms])?;
+                   AND (?5 OR r.attempt_timeout_ms IS NULL OR attempts.active_ms < r.attempt_timeout_ms))",
+            params![command.task_id, command.expected_version, command.execution_token, command.now_ms, recheck])?;
         require(
             changed_rows == 1,
             "attempt is stale, not current, still waiting, or out of active time",

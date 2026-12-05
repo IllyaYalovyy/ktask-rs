@@ -33,11 +33,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Back to Pending; the next Run  ││Goal: Persist a real task        │
 │  starts fresh                   ││Proof: Survives restart          │
-│• Prerequisite probe did not     ││                                 │
-│  pass: executable…              ││                                 │
 │• executable                     ││                                 │
 │  /tmp/ktask-screens------------…││                                 │
 │• Task created                   ││                                 │
+│                                 ││                                 │
+│                                 ││                                 │
 │                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
@@ -83,11 +83,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh    ││Goal: Persist a real task                       │
-│• Prerequisite probe did not pass: executable   ││Proof: Survives restart                         │
-│  /tmp/ktask-screens-----------------------/kta…││                                                │
-│• executable                                    ││                                                │
+│• executable                                    ││Proof: Survives restart                         │
 │  /tmp/ktask-screens-----------------------/kta…││                                                │
 │• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

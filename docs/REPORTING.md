@@ -92,7 +92,7 @@ Review and validation receive the supervisor verdict, protocol report, counts an
 
 ## Project dependencies and recheck
 
-Commit `ktask-dependencies.json` at the project root to associate dependencies with owner setup directions. Its entries match a recorded prerequisite by kind, item and exact version. Use these entries with declared requirements (`ktask require`) or dependencies independently confirmed during execution. Omit `version` for an unversioned executable or a locally probed capability path.
+Commit `ktask-dependencies.json` at the project root to give the dependency remediator project setup guidance. Its entries match a recorded prerequisite by kind, item and exact version. Use these entries with declared requirements (`ktask require`) or dependencies independently confirmed during execution. Omit `version` for an unversioned executable or a locally probed capability path.
 
 ```json
 [
@@ -102,4 +102,4 @@ Commit `ktask-dependencies.json` at the project root to associate dependencies w
 ]
 ```
 
-The list can include a `setup` string, a project-relative `install_script` path, both, or neither. Current and `ktask show` present matching instructions from the attempt's starting Git commit, or HEAD before an attempt starts. After the owner completes setup, use **Recheck** in Current or `ktask dependency-recheck ID` to repeat the readiness probe. A report, path or recommendation supplies directions only. ktask and its agents never run an installer on the owner's behalf.
+The list can include a `setup` string, a project-relative `install_script` path, both, or neither. The remediator reads matching instructions from the attempt's starting Git commit. It may run a project-local installer and verify its result within the project. When host setup is required, Current and `ktask show` display the remediator's action for the owner. Use **Recheck** in Current or `ktask dependency-recheck ID` to give the remediator a fresh probe and the latest discussion.

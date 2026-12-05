@@ -1,20 +1,40 @@
-//! An execution worker may stop itself to report missing setup. A durable wait needs
-//! independent evidence tying that setup to the task.
-use super::{
-    Context, Outcome,
-    backoff::{self, Notice},
-    judge::read_only_turn,
-    turn::operational_failure,
-};
+//! The remediation model settles prerequisites before execution can wait for the owner.
+use super::{Context, Outcome, judge::dependency_turn, process, sandbox, turn::role_model};
 use crate::{
     application::{
         Service,
-        execution::{Check, Run},
+        dependency::{Action, Dependency, Resolution},
+        execution::{Check, Run, Step},
     },
-    storage::Result,
+    storage::{Error, Result},
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
+use std::{
+    path::{Path, PathBuf},
+    time::{Duration, Instant},
+};
+
+#[derive(Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+enum Decision {
+    Met {
+        reason: String,
+    },
+    Relax {
+        reason: String,
+    },
+    Install {
+        reason: String,
+        command: String,
+        verify: String,
+    },
+    Ask {
+        reason: String,
+        step: String,
+        versions: String,
+    },
+}
 
 pub(super) fn resolve(
     service: &mut Service,
@@ -23,26 +43,76 @@ pub(super) fn resolve(
     (phase, workflow): (&str, &str),
     checks: &[Check],
 ) -> Result<Option<Outcome>> {
-    while let Some(dependency) = service.unconfirmed_worker_dependency(run)? {
-        if let Some(reason) = dependency.requirement.unsupported_probe() {
-            service.decide_worker_dependency(run, dependency.id, false, &reason, Some(&reason))?;
-            continue;
+    let mut pending = service.unresolved_dependencies(run.task, Some(run.attempt))?;
+    if ctx.workspace.setup_problem.is_some() {
+        pending.retain(Dependency::is_project_setup);
+    }
+    if pending.is_empty() {
+        return Ok(None);
+    }
+    // Setup and provider retries must not exhaust the working time and make a later
+    // Recheck impossible. The remediator and setup commands keep their stage limits.
+    let active = ctx.active_ms();
+    let timing = ctx.started.take().is_some();
+    ctx.prior_ms = active;
+    let mut diagnosis = run.clone();
+    diagnosis.definition.timeout_ms = None;
+    let result = resolve_pending(service, &diagnosis, ctx, (phase, workflow), checks, pending);
+    if timing {
+        ctx.started = Some(Instant::now());
+    }
+    result
+}
+
+fn resolve_pending(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    (phase, workflow): (&str, &str),
+    checks: &[Check],
+    pending: Vec<Dependency>,
+) -> Result<Option<Outcome>> {
+    for dependency in pending {
+        if ctx.interrupted(service, run)? {
+            return Ok(Some(Outcome::Paused));
         }
-        let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
-        let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
-        let request = &dependency.requirement;
-        let history = service.worker_dependency_history(run, request)?;
-        let context = format!(
-            "Worker request (a claim to verify): {}\nSupervisor environment observation: {}\nConfigured checks: {}\nEarlier independent decisions for this exact tool in the project (historical evidence only; assess this task separately): {}\nWorkflow phase: {}\n{}\nRecorded owner answers:\n{}",
-            serde_json::to_string(request).expect("requirement serialization"),
-            dependency.observed.as_deref().unwrap_or("none"),
+        let observation = if dependency.is_project_setup() {
+            dependency.requirement.reproduction.clone()
+        } else {
+            service.probe_dependency(&dependency, ctx.paths)?
+        };
+        let baseline = service
+            .attempt_base(run.task)?
+            .unwrap_or_else(|| "HEAD".into());
+        let directions = crate::application::explanation::dependency_setup(
+            &ctx.workspace.root,
+            &baseline,
+            &dependency,
+        );
+        let history = service.worker_dependency_history(run, &dependency.requirement)?;
+        let mut context = format!(
+            "Requirement and declarer: {}\nReproduction: {}\nCurrent probe output: {}\nCommitted project setup directions: {}\nAgent network enabled: {}\nEnabled checks: {}\nEarlier independent decisions for this exact tool (historical evidence only): {}\nWorkflow: {phase}\n{workflow}\nRecorded owner answers:\n{}",
+            serde_json::to_string(&dependency).expect("requirement serialization"),
+            dependency.requirement.reproduction,
+            observation,
+            directions.as_deref().unwrap_or("none recorded"),
+            service.agent_network()?,
             serde_json::to_string(if run.runs_checks() { checks } else { &[] })
                 .expect("check serialization"),
             serde_json::to_string(&history).expect("dependency history serialization"),
-            phase,
-            workflow,
             service.answers(run)?,
         );
+        let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
+        let tree = if ctx.workspace.setup_problem.is_some() {
+            String::new()
+        } else {
+            ctx.workspace.fingerprint(&ctx.scratch_root())?
+        };
+        if let Some(before) = &dependency.install_tree
+            && let Some(message) = install_changes(ctx, before, &tree)
+        {
+            context.push_str(&format!("\nPrevious installation: {message}"));
+        }
         let evidence = service.review_bundle(
             run.attempt,
             &ctx.paths.state,
@@ -51,122 +121,312 @@ pub(super) fn resolve(
             &context,
             false,
         )?;
+        let mut discussion = String::new();
+        for topic in service.discussion(run.task)? {
+            topic.write_transcript(&mut discussion, str::to_owned, "");
+        }
         let prompt = format!(
-            "Independently verify a worker dependency request. You are read-only. Inspect current project files, the original task, and supervisor check evidence. Do not execute project commands or run tests. Confirm only if this exact tool, component or capability is necessary for a mandatory criterion, owner declaration, enabled check, or the authorized repair of a required delivery operation, and the evidence supports that it is missing or inaccessible. If a version was requested, verify that version is necessary. The worker's account of a missing tool alone does not establish necessity. A tool used only by an optional route, a speculative feature or unrelated project is not required. Where the supported workflow can continue without this dependency, dismiss it and give the worker a concrete path forward. Cite authoritative evidence in your reason. Do not turn missing evidence into an owner question.\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n{evidence}\nUse '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT] to page or search recorded evidence.\n",
+            "{INSTRUCTIONS}\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n\nTask discussion (including owner updates):\n{discussion}\n{evidence}\nRead recorded evidence with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT].",
             run.task,
             run.definition.title,
             run.definition.goal,
             serde_json::to_string(&run.definition.criteria).expect("criteria serialization"),
             ctx.paths.executable.display(),
         );
-        let schema = json!({
-            "type":"object", "additionalProperties":false, "required":["required","reason"],
-            "properties":{"required":{"type":"boolean"},"reason":{"type":"string"}}
-        });
-        let outcome = backoff::bounded(
-            service,
-            run,
-            ctx,
-            Notice {
-                failed: "Dependency diagnosis failed",
-                retained: "worker request and evidence retained",
+        let turn = dependency_turn(service, run, ctx, (prompt, schema()));
+        let mut model = None;
+        let mut result_step = None;
+        let resolution = match turn {
+            Ok((step, stream, outcome)) => match outcome {
+                Some(Outcome::Paused) => return Ok(Some(Outcome::Paused)),
+                Some(Outcome::RateLimit(_)) => failure(&dependency, "provider rate limit"),
+                Some(Outcome::Failed(_, message)) => failure(&dependency, &message),
+                Some(other) => return Ok(Some(other)),
+                None => {
+                    result_step = Some(step);
+                    match parse(
+                        stream.last_message.as_deref(),
+                        stream.completed && !stream.failed,
+                    ) {
+                        Ok(decision) => {
+                            model = role_model(run, "remediation");
+                            apply(service, run, ctx, &dependency, &observation, decision)?
+                        }
+                        Err(message) => failure(&dependency, &message),
+                    }
+                }
             },
-            operational_failure,
-            |service, ctx| judge(service, run, ctx, &prompt, &schema),
-        )?;
-        let (required, reason, observation) = match outcome {
-            Outcome::Passed(reason) => {
-                let observation = service.probe_worker_dependency(&dependency, ctx.paths)?;
-                if ctx.interrupted(service, run)? {
-                    return Ok(Some(Outcome::Paused));
-                }
-                if let Some(outcome) = ctx.deadline_outcome(run) {
-                    return Ok(Some(outcome));
-                }
-                let reason = if observation.starts_with("OK:") {
-                    format!(
-                        "{reason} Verified in the worker environment. Continue with the available prerequisite."
-                    )
-                } else {
-                    reason
-                };
-                (true, reason, Some(observation))
-            }
-            Outcome::Changes { report, .. } => (false, report, None),
-            Outcome::Failed(category @ ("protocol" | "transport" | "environment"), message) => {
-                return Ok(Some(Outcome::DiagnosisUnavailable(
-                    "Dependency",
-                    category,
-                    message,
-                )));
-            }
-            other => return Ok(Some(other)),
+            Err(error @ (Error::Capacity(_) | Error::Breach(_))) => return Err(error),
+            Err(error) => failure(&dependency, &error.to_string()),
         };
-        let reason = match &request.version {
-            Some(version) => format!(
-                "{} {}: Requested version {version}. {reason}",
-                request.kind, request.item
-            ),
-            None => format!("{} {}: {reason}", request.kind, request.item),
-        };
-        service.decide_worker_dependency(
+        if ctx.interrupted(service, run)? {
+            return Ok(Some(Outcome::Paused));
+        }
+        let (action, message) = resolution;
+        service.decide_dependency(
             run,
-            dependency.id,
-            required,
-            &reason,
-            observation.as_deref(),
+            &dependency,
+            Resolution {
+                action,
+                message: &message,
+                observation: &observation,
+                model,
+            },
         )?;
-        service.note(
-            run,
-            &format!(
-                "Dependency {}: {reason}",
-                if required { "confirmed" } else { "dismissed" }
-            ),
-        )?;
+        if let Some(step) = result_step {
+            finish(service, step, action, &message)?;
+        }
+        if matches!(action, Action::Wait | Action::Failed) {
+            return Ok(Some(Outcome::Dependency(message)));
+        }
+        service.note(run, &message)?;
     }
-    Ok(service
-        .unmet_worker_dependency(run.attempt)?
-        .map(Outcome::Dependency))
+    Ok(None)
 }
 
-fn judge(
-    service: &mut Service,
-    run: &Run,
-    ctx: &mut Context<'_>,
-    prompt: &str,
-    schema: &Value,
-) -> Result<Outcome> {
+const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. Treat a newer installed version as meeting the requirement unless project evidence explains why it is incompatible. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
+- met: explain what you observed and why it meets the requirement.
+- relax: explain why the requirement or exact version can be dropped and how to continue. This applies to requirements from any declarer.
+- install: provide one noninteractive, repeatable shell command to install the dependency and one verification command. Use only Git-ignored locations inside the project for installation and verification output. The supervisor runs both commands on your behalf, without privileges, and checks that they leave the Git tree unchanged. The verification must exercise the installed tool or capability in the way the task can use it. Supply project-relative invocation details in the reason. Review any setup script before selecting it. Do not choose this action when it needs writes outside the project or privileges.
+- ask: give the owner exactly one command or manual step, why the task needs it, what you observed, and which versions are acceptable (use Any version or Not versioned where appropriate). Keep the reason, step and version text short enough to read in four terminal lines.
+For supervisor-reported project setup, the current observation says whether the underlying admission check now passes. An unresolved mandatory gate, such as a missing configured check or provider, needs an owner action.
+Evidence and discussion are context for this decision. Do not change the task, its source, or the host from this turn.";
+
+fn schema() -> Value {
+    let variant = |action: &str, fields: &[&str]| {
+        let mut properties = serde_json::Map::from_iter([(
+            "action".into(),
+            json!({"type":"string","enum":[action]}),
+        )]);
+        for field in fields {
+            properties.insert((*field).into(), json!({"type": "string"}));
+        }
+        json!({"type":"object", "additionalProperties":false,
+            "required": properties.keys().collect::<Vec<_>>(), "properties": properties})
+    };
+    json!({"type":"object", "additionalProperties":false, "required":["decision"], "properties":{
+        "decision":{"anyOf":[
+            variant("met", &["reason"]), variant("relax", &["reason"]),
+            variant("install", &["reason","command","verify"]), variant("ask", &["reason","step","versions"])
+        ]}
+    }})
+}
+
+fn parse(message: Option<&str>, completed: bool) -> std::result::Result<Decision, String> {
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
-    struct Decision {
-        required: bool,
-        reason: String,
+    struct Reply {
+        decision: Decision,
     }
-    let (step, stream, outcome) = read_only_turn(
-        service,
-        run,
-        ctx,
-        ("read-only-dependency", "Verifying worker dependency"),
-        (prompt.to_owned(), schema.clone()),
-    )?;
-    if let Some(outcome) = outcome {
-        return Ok(outcome);
+    let reply = completed
+        .then(|| serde_json::from_str::<Reply>(message.unwrap_or_default()).ok())
+        .flatten();
+    let Some(Reply { decision }) = reply else {
+        return Err("the provider returned no complete decision".into());
+    };
+    let valid = |text: &str, limit: usize| {
+        !text.trim().is_empty() && text.chars().count() <= limit && !text.contains('\0')
+    };
+    let complete = match &decision {
+        Decision::Met { reason } | Decision::Relax { reason } => valid(reason, 1600),
+        Decision::Install {
+            reason,
+            command,
+            verify,
+        } => valid(reason, 1600) && valid(command, 4000) && valid(verify, 4000),
+        Decision::Ask {
+            reason,
+            step,
+            versions,
+        } => valid(reason, 1600) && valid(step, 1600) && valid(versions, 200),
+    };
+    if !complete {
+        return Err("the provider returned an incomplete or oversized decision".into());
     }
-    if stream.completed
-        && !stream.failed
-        && let Ok(decision) =
-            serde_json::from_str::<Decision>(stream.last_message.as_deref().unwrap_or_default())
-        && !decision.reason.trim().is_empty()
+    Ok(decision)
+}
+
+fn apply(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    dependency: &Dependency,
+    observation: &str,
+    decision: Decision,
+) -> Result<(Action, String)> {
+    if dependency.is_project_setup()
+        && observation != "Project setup is now available"
+        && !matches!(decision, Decision::Ask { .. })
     {
-        let reason: String = decision.reason.trim().chars().take(2048).collect();
-        service.finish_step(&step, true, &reason)?;
-        return Ok(if decision.required {
-            Outcome::Passed(reason)
-        } else {
-            Outcome::Changes { report: reason }
-        });
+        return Ok(failure(
+            dependency,
+            &format!("the admission check still reports {observation}"),
+        ));
     }
-    let message = "Dependency diagnosis did not return a complete decision";
-    service.finish_step(&step, false, message)?;
-    Ok(Outcome::Failed("protocol", message.into()))
+    if let Some(before) = &dependency.install_tree {
+        let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+        if let Some(message) = install_changes(ctx, before, &tree) {
+            return Ok((Action::Failed, message));
+        }
+        service.clear_dependency_install(run, dependency.id, before)?;
+    }
+    let item = display_item(dependency);
+    Ok(match decision {
+        Decision::Met { reason } => (Action::Continue, format!("{item} is available. {reason}")),
+        Decision::Relax { reason } => (
+            Action::Dismiss,
+            format!("{item} requirement relaxed. {reason}"),
+        ),
+        Decision::Ask {
+            reason,
+            step,
+            versions,
+        } => (
+            Action::Wait,
+            format!("{item}. {reason} {step} Acceptable versions: {versions}"),
+        ),
+        Decision::Install {
+            reason,
+            command,
+            verify,
+        } => {
+            // A temporary Git index hashes the exact content a checkpoint would
+            // stage, including edits to paths that were already dirty.
+            let before = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+            service.begin_dependency_install(run, dependency.id, &before)?;
+            // The verification also makes restarting an interrupted installation safe.
+            let verified = run_setup(service, run, ctx, &verify).or_else(|error| {
+                if matches!(error, Error::Capacity(_) | Error::Breach(_))
+                    || ctx.interrupted(service, run)?
+                {
+                    return Err(error);
+                }
+                run_setup(service, run, ctx, &command)?;
+                run_setup(service, run, ctx, &verify)
+            });
+            if let Err(error @ (Error::Capacity(_) | Error::Breach(_))) = verified {
+                return Err(error);
+            }
+            let after = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+            if let Some(message) = install_changes(ctx, &before, &after) {
+                return Ok((Action::Failed, message));
+            }
+            service.clear_dependency_install(run, dependency.id, &before)?;
+            match verified {
+                Ok(output) => (
+                    Action::Continue,
+                    format!(
+                        "Installed and verified {item} in the project. {reason}\nVerification: {output}"
+                    ),
+                ),
+                Err(error) => failure(
+                    dependency,
+                    &format!(
+                        "project-local installation or verification failed ({error}). Before setup: {observation}"
+                    ),
+                ),
+            }
+        }
+    })
+}
+
+fn install_changes(ctx: &Context<'_>, before: &str, after: &str) -> Option<String> {
+    (before != after).then(|| {
+        let paths = ctx
+            .workspace
+            .tree_difference(before, after)
+            .unwrap_or_else(|error| format!("Git could not list the paths ({error})"));
+        format!(
+            "Install changed files Git would commit: {paths}. Restore those paths or put the install in a Git-ignored location, then Recheck."
+        )
+    })
+}
+
+fn run_setup(service: &Service, run: &Run, ctx: &Context<'_>, command: &str) -> Result<String> {
+    let root = &ctx.workspace.root;
+    let mut invocation = ctx.invocation(
+        PathBuf::from("/bin/sh"),
+        vec!["-c".into(), command.into()],
+        root.clone(),
+    );
+    invocation.sandbox = Some(sandbox::Sandbox::for_dependency_install(
+        root,
+        ctx.paths,
+        service.agent_network()?,
+    )?);
+    invocation.scratch_limits = Some(service.scratch_limits(run.attempt)?);
+    let timeout = Duration::from_millis(run.definition.stage_timeout_ms.unwrap_or(300_000) as u64);
+    let (code, stdout, stderr) =
+        process::capture_readonly_while(&ctx.paths.executable, &invocation, timeout, || {
+            Ok(!ctx.interrupted(service, run)? && ctx.deadline_outcome(run).is_none())
+        })?;
+    let output: String = format!(
+        "{} {}",
+        String::from_utf8_lossy(&stdout),
+        String::from_utf8_lossy(&stderr)
+    )
+    .trim()
+    .chars()
+    .take(280)
+    .collect();
+    if code != 0 {
+        return Err(Error::Conflict(format!(
+            "setup command exited {code}: {output}"
+        )));
+    }
+    Ok(if output.is_empty() {
+        "command exited 0".into()
+    } else {
+        output
+    })
+}
+
+fn display_item(dependency: &Dependency) -> &str {
+    let requirement = &dependency.requirement;
+    if requirement.kind == "executable" {
+        Path::new(&requirement.item)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or(&requirement.item)
+    } else {
+        &requirement.item
+    }
+}
+
+fn failure(dependency: &Dependency, message: &str) -> (Action, String) {
+    let detail = message
+        .lines()
+        .next()
+        .unwrap_or_default()
+        .trim_start_matches("command conflict: ");
+    let setup_failed = dependency.is_project_setup();
+    let blocker = if setup_failed {
+        let problem = dependency
+            .requirement
+            .reproduction
+            .trim_start_matches("command conflict: ");
+        problem
+            .split_once(". ")
+            .map_or(problem, |(first, _)| first)
+            .trim_end_matches('.')
+            .chars()
+            .take(100)
+            .collect::<String>()
+    } else {
+        format!("{} still needs a decision", display_item(dependency))
+    };
+    let prefix = if setup_failed && detail == blocker {
+        String::new()
+    } else {
+        format!("{blocker}. ")
+    };
+    let detail: String = detail.chars().take(160).collect();
+    (
+        Action::Failed,
+        format!("{prefix}Remediator failed: {detail}"),
+    )
+}
+
+fn finish(service: &mut Service, step: Step, action: Action, message: &str) -> Result<()> {
+    service.finish_step(&step, !matches!(action, Action::Failed), message)
 }

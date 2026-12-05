@@ -12,6 +12,7 @@ pub(crate) const SETUP_FILE: &str = "ktask-dependencies.json";
 #[derive(Clone, PartialEq, Eq)]
 enum Cause {
     Dependency(Vec<Unmet>),
+    DependencyDecision(String),
     Provider(Wait),
     Repair(Repair),
     RepairRound(String),
@@ -30,6 +31,17 @@ impl Cause {
         match situation {
             Situation::Dependency => {
                 let attempt = waiting_dependency(task);
+                if let Some(report) = attempt
+                    .and_then(|_| task.attempts.last())
+                    .and_then(|last| last.report.as_deref())
+                    && (report.starts_with(super::dependency::INTERRUPTED_RECHECK)
+                        || dependencies.iter().any(|dependency| {
+                            dependency.state == "waiting"
+                                && dependency.necessity_reason.as_deref() == Some(report)
+                        }))
+                {
+                    return Some(Self::DependencyDecision(report.to_owned()));
+                }
                 let unmet: Vec<_> = dependencies
                     .iter()
                     .filter(|dependency| dependency.awaits_resolution(attempt))
@@ -66,6 +78,7 @@ pub(crate) struct Explanation {
 
 pub(crate) enum Message {
     Dependency(DependencyMessage),
+    DependencyDecision(String),
     Provider(String),
     Repair(String),
 }
@@ -76,6 +89,7 @@ pub(crate) struct DependencyMessage {
     pub additional: usize,
 }
 
+pub(crate) const RECHECK_HINT: &str = "Recheck asks the remediator to look again";
 pub(crate) const FOLLOW_PROJECT_SETUP: &str = "Follow the project setup directions";
 
 impl Message {
@@ -88,6 +102,9 @@ impl Message {
                     String::new()
                 };
                 format!("{} · {recheck}{more}", dependency.action)
+            }
+            Self::DependencyDecision(message) => {
+                format!("{message} · {RECHECK_HINT}")
             }
             Self::Provider(summary) => summary.clone(),
             Self::Repair(reason) => format!("Repair · {reason}"),
@@ -122,6 +139,9 @@ impl Explanation {
                     .unwrap_or_default();
                 let (message, setup) = dependency_message(unmet, &instructions);
                 (Message::Dependency(message), setup)
+            }
+            Cause::DependencyDecision(message) => {
+                (Message::DependencyDecision(one_line(message)), None)
             }
             Cause::Provider(wait) => (Message::Provider(wait.detail()), None),
             Cause::Repair(repair) => (Message::Repair(one_line(&repair.why)), None),
@@ -176,10 +196,6 @@ impl Unmet {
             format!("Verify access to {name}")
         } else if self.kind == "capability" {
             format!("Make {name} accessible")
-        } else if let Some(version) = self.version.as_deref()
-            && (observed.starts_with("WRONG_VERSION:") || observed.starts_with("FAILED: found"))
-        {
-            format!("Make {item} --version report {version}")
         } else if self.item.starts_with('/') {
             format!("Make {name} executable")
         } else {
@@ -304,6 +320,21 @@ fn read_setup(project: &Path, baseline: &str) -> Option<Vec<Setup>> {
     }
     let contents = git(project, &["cat-file", "blob", &blob]).ok()?;
     serde_json::from_str(&contents).ok()
+}
+
+pub(crate) fn dependency_setup(
+    project: &Path,
+    baseline: &str,
+    dependency: &Dependency,
+) -> Option<String> {
+    let requirement = &dependency.requirement;
+    let unmet = Unmet {
+        kind: requirement.kind.clone(),
+        item: requirement.item.clone(),
+        version: requirement.version.clone(),
+        observed: None,
+    };
+    setup_for(&unmet, &read_setup(project, baseline)?)
 }
 
 pub(crate) fn setup_source(

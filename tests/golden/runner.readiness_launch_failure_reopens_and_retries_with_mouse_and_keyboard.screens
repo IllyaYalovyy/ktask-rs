@@ -73,18 +73,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS LAUNCH FAILED · 120x36 · keyboard+mouse
- project : ○ #1 Readiness recovery
+ project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Run blocked                                                                                                           │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Codex CLI: command conflict: codex executable not found on PATH                                                  │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                                               │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Remediator failed: codex executable not found on PATH · Recheck asks the remediator to look again                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• command conflict: codex executable not found on PATH    ││Goal: Create result.txt containing verified               │
-│• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Remediator failed: codex executable not found on PATH   ││Proof: result.txt contains verified                       │
+│• Current task attempt recorded                           ││                                                          │
+│• Task created                                            ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -106,20 +106,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
-command conflict: codex executable not found on PATH
+[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
- project : ○ #1 Readiness recovery
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Run blocked         ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│‖ Setup → – Baseline│Run blocked · 1 blocker(s)                                                  │                    │
-│Why: Codex CLI: comm│                                                                            │                    │
-╰────────────────────│OK · Execution state                                                        │────────────────────╯
-╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
-│• command conflict: │OK · Approval                                                               │ified               │
-│• Task created      │OK · Task                                                                   │                    │
+ project : ! #1 Readiness recovery
+ 1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Run blocked · 2 blocker(s)                                                  │─[g Path]─[o Report]╮
+│Needs dependency · 0│                                                                            │                    │
+│✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
+│Why: Remediator fail│remediator to look again                                                    │gain                │
+╰────────────────────│BLOCK · registered_tool Project execution setup · baseline: Remediator      │────────────────────╯
+╭ Activity ──────────│failed: codex executable not found on PATH → Fix the project setup and      │─────[Enter Details]╮
+│• Supervisor yielded│Recheck, or Stop                                                            │ified               │
+│• Remediator failed:│OK · Execution state                                                        │                    │
+│• Current task attem│OK · Project checks                                                         │                    │
+│• Task created      │OK · Approval                                                               │                    │
+│                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
@@ -133,28 +136,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Last launch failure: command conflict: codex executable not found on PATH   │                    │
+│                    │Queue: waiting · Waiting for dependency: Remediator failed: codex           │                    │
+│                    │executable not found on PATH                                                │                    │
 │                    │                                                                            │                    │
-│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
-
+│                    │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                    │
+╰────────────────────│                                                                            │────────────────────╯
+[r Recheck] [p Pause]│                                                                            │ [a Add] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
- project : ○ #1 Readiness recovery
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready               ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│○ Setup → – Baseline│Can run · 0 blocker(s)                                                      │                    │
-╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
-│• command conflict: │OK · Project checks                                                         │ified               │
+ project : ! #1 Readiness recovery
+ 1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
+╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │─[g Path]─[o Report]╮
+│Needs dependency · 0│                                                                            │                    │
+│✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
+│Why: Remediator fail│remediator to look again                                                    │gain                │
+╰────────────────────│BLOCK · registered_tool Project execution setup · baseline: Remediator      │────────────────────╯
+╭ Activity ──────────│failed: codex executable not found on PATH → Fix the project setup and      │─────[Enter Details]╮
+│• Supervisor yielded│Recheck, or Stop                                                            │ified               │
+│• Remediator failed:│OK · Execution state                                                        │                    │
+│• Current task attem│OK · Project checks                                                         │                    │
 │• Task created      │OK · Approval                                                               │                    │
 │                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
@@ -169,19 +172,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Last launch failure: command conflict: codex executable not found on PATH   │                    │
+│                    │Queue: waiting · Waiting for dependency: Remediator failed: codex           │                    │
+│                    │executable not found on PATH                                                │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
-│                    │no attempt.                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
-│                    │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
-
+│                    │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                    │
+╰────────────────────│                                                                            │────────────────────╯
+[r Recheck] [p Pause]│                                                                            │ [a Add] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse
  project : No current task
@@ -218,5 +218,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Run started
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

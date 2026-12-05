@@ -81,8 +81,9 @@ pub fn settle(service: &mut Service, paths: &Paths) -> Result<bool> {
     }
     // Only a running attempt can be orphaned. Legacy dependency waits also need the lease
     // before they can be reopened for diagnosis.
-    if !service
-        .current_task()?
+    let current = service.current_task()?;
+    if !current
+        .as_ref()
         .is_some_and(|task| task.state() == State::Running)
         && !service.has_legacy_worker_dependency_wait()?
     {
@@ -95,7 +96,19 @@ pub fn settle(service: &mut Service, paths: &Paths) -> Result<bool> {
     {
         return Ok(false);
     }
-    let Ok(_workspace) = Workspace::acquire(&service.project_root()?) else {
+    if super::registration::active(paths, service.project_id)?.is_some() {
+        return Ok(false);
+    }
+    let setup_only = match current.as_ref().and_then(|task| task.attempts.last()) {
+        Some(attempt) => service.setup_only_attempt(attempt.id)?,
+        None => false,
+    };
+    let workspace = if setup_only {
+        Workspace::for_run(service)
+    } else {
+        Workspace::acquire(&service.project_root()?)
+    };
+    let Ok(_workspace) = workspace else {
         return Ok(false);
     };
     service.settle_orphan()
@@ -111,6 +124,13 @@ pub(crate) fn settle_pause(service: &mut Service, paths: &Paths, generation: i64
     };
     let _workspace = match Workspace::claim_for_pause(service.project_root()?) {
         Ok(Some(workspace)) => workspace,
+        Ok(None) if service.setup_workspace()?.is_dir() => match Workspace::for_run(service) {
+            Ok(workspace) => workspace,
+            Err(Error::Conflict(reason)) if reason == super::process::WORKSPACE_BUSY => {
+                return Ok(false);
+            }
+            Err(error) => return Err(error),
+        },
         Ok(None) => return service.pause_settled(generation, true),
         Err(Error::Conflict(reason)) if reason == super::process::WORKSPACE_BUSY => {
             return Ok(false);
@@ -167,7 +187,7 @@ pub fn finish_pending(service: &mut Service) -> Result<bool> {
     {
         return Ok(false);
     }
-    let workspace = Workspace::acquire(&service.project_root()?)?;
+    let workspace = Workspace::for_run(service)?;
     finish_pending_with_workspace(service, &workspace)
 }
 
@@ -302,7 +322,10 @@ pub(crate) fn finish_pending_with_workspace(
     {
         service.settle_orphan()?;
     }
-    if !matches!(task.state(), State::Pending | State::Done) && !control.stash_checked {
+    if !matches!(task.state(), State::Pending | State::Done)
+        && !control.stash_checked
+        && !service.setup_only_attempt(control.attempt)?
+    {
         let label = format!("ktask: task #{} attempt #{}", task.id, task.attempts.len());
         let stash = if existing_stash(workspace, &label)? {
             Some(label)
@@ -324,7 +347,7 @@ fn halt(service: &mut Service, target: VersionedTask) -> Result<(VersionedTask, 
     if !owns_changes(task.state()) {
         return Ok((target, Saved { stash: None }));
     }
-    let workspace = Workspace::acquire(&service.project_root()?)?;
+    let workspace = Workspace::for_run(service)?;
     save_task_work(service, &workspace.root, task.id)
 }
 
@@ -366,8 +389,9 @@ fn save_task_work(service: &mut Service, root: &Path, id: i64) -> Result<(Versio
         .ok_or_else(|| Error::Conflict("Task disappeared while stopping".into()))?;
     let attempt = task.attempts.len();
     // Starting or resuming another attempt transfers checkout ownership; queue edits do not.
-    let stash = if task.attempts.last().is_some()
-        && service.workspace_owner_attempt()? == task.attempts.last().map(|a| a.id)
+    let stash = if let Some(last) = task.attempts.last()
+        && !service.setup_only_attempt(last.id)?
+        && service.workspace_owner_attempt()? == Some(last.id)
     {
         save_changes(root, task.id, attempt)?
     } else {

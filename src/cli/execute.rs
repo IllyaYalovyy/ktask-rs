@@ -9,7 +9,6 @@ use crate::application::{
     transfer,
 };
 use serde_json::json;
-use std::path::Path;
 
 fn task_situation(
     service: &Service,
@@ -51,23 +50,38 @@ fn task_situation(
 
 fn dependency_recheck(
     service: &mut Service,
+    paths: &crate::instance::Paths,
     target: VersionedTask,
-    scratch: &Path,
 ) -> Result<Reply> {
-    let passed = service.recheck_dependencies(target, scratch, &std::env::current_exe()?)?;
-    let dependencies = service.dependencies(target.id)?;
-    let mut text = if passed {
-        "dependency recheck: ready to resume\n".to_owned()
-    } else {
-        "dependency recheck: not verified\n".to_owned()
+    crate::runner::dependency_recheck(service, paths, target)?;
+    // The child owns continuation. Wait for its decision so scripts still get the
+    // disposition of the recheck, without waiting for the task's remaining workflow.
+    let passed = loop {
+        let task = task(service, target.id)?;
+        let pending =
+            service.unresolved_dependencies(target.id, task.attempts.last().map(|a| a.id))?;
+        if pending.is_empty() {
+            break task.state() != app::lifecycle::State::Pending;
+        }
+        if task.state() != app::lifecycle::State::Running
+            || crate::runner::registration::active(paths, service.project_id)?.is_none()
+        {
+            break false;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(40));
     };
-    for dependency in dependencies.iter().filter(|d| d.awaits_resolution(None)) {
-        text.push_str(&format!(
-            "{} {}: {}\n",
-            dependency.requirement.kind,
-            dependency.requirement.item,
-            dependency.observed.as_deref().unwrap_or("not checked")
-        ));
+    let mut text = if passed {
+        "Dependency recheck: continuing the task\n".to_owned()
+    } else {
+        "Dependency recheck: still waiting\n".to_owned()
+    };
+    let dependencies = service.dependencies(target.id)?;
+    if !passed {
+        let reply = task_with_dependencies(service, paths, target.id)?;
+        if let Some(explanation) = reply.data["explanation"].as_str() {
+            text.push_str(&output::safe(explanation));
+            text.push('\n');
+        }
     }
     Ok(Reply {
         data: json!({"action":"dependency_rechecked","passed":passed,"dependencies":dependencies}),
@@ -133,6 +147,15 @@ fn task_with_dependencies(
     for dependency in dependencies {
         let state = match dependency.decline {
             Some(decline) => format!("declined ({})", output::safe(&decline.reason)),
+            None if dependency.necessity.as_deref() == Some("dismissed") => format!(
+                "relaxed ({})",
+                output::safe(
+                    dependency
+                        .necessity_reason
+                        .as_deref()
+                        .unwrap_or("remediator decision")
+                )
+            ),
             None => dependency.state,
         };
         reply.text.push_str(&format!(
@@ -684,7 +707,6 @@ fn list_reply(
 pub(super) fn command(
     service: &mut Service,
     config: &std::path::Path,
-    cache: &std::path::Path,
     paths: &crate::instance::Paths,
     command: &Command,
 ) -> Result<Reply> {
@@ -916,7 +938,7 @@ pub(super) fn command(
         }
         Command::DependencyRecheck { target: input } => {
             let (_, target) = target(service, input)?;
-            dependency_recheck(service, target, &cache.join("workers"))
+            dependency_recheck(service, paths, target)
         }
         Command::DependencyDecline {
             target: input,

@@ -38,16 +38,20 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
- project : ○ #1 Needs a commit identity
- 1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                                         │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                                     │
-╰────────────────────────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮────────────────────────────────────────╯
-╭ Activity ──────────────────────────────│Can run · 0 blocker(s)                                                      │─────────────────────────[Enter Details]╮
-│• Task created                          │                                                                            │ified                                   │
-│                                        │OK · Execution state                                                        │                                        │
-│                                        │OK · Project checks                                                         │                                        │
+ project : ! #1 Needs a commit identity
+ 1 Current  2 Queue  3 History           ╭ Execution readiness ───────────────────────────────────────────────────────╮                    9 Config  0 Projects
+╭ Workflow ──────────────────────────────│Run blocked · 1 blocker(s)                                                  │─────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3 │                                                                            │                                        │
+│✓ Setup <t> → – Baseline → ○ Implement →│Project execution setup. Git commit identity is missing. Checkpoints need   │                                        │
+│Why: Project execution setup. Git commit│it. Run git config user.name NAME && git config user.email EMAIL.           │t config user.email EMAIL. Acceptable   │
+│versions: Not versioned · Recheck asks t│Acceptable versions: Not versioned · Recheck asks the remediator to look    │                                        │
+╰────────────────────────────────────────│again                                                                       │────────────────────────────────────────╯
+╭ Activity ──────────────────────────────│BLOCK · registered_tool Project execution setup · baseline: Project         │─────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for re│execution setup. Git commit identity is missing. Checkpoints need it. Run   │ified                                   │
+│• Project execution setup. Git commit id│git config user.name NAME && git config user.email EMAIL. Acceptable        │                                        │
+│  it. Run git config user.name NAME && g│versions: Not versioned → Fix the project setup and Recheck, or Stop        │                                        │
+│• Current task attempt recorded         │OK · Execution state                                                        │                                        │
+│• Task created                          │OK · Project checks                                                         │                                        │
 │                                        │OK · Approval                                                               │                                        │
 │                                        │OK · Task                                                                   │                                        │
 │                                        │OK · execution model                                                        │                                        │
@@ -62,17 +66,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │OK · Worker ownership                                                       │                                        │
 │                                        │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
-│                                        │After fixing setup, Refresh here or press r on Current. Inspection creates  │                                        │
-│                                        │no attempt.                                                                 │                                        │
+│                                        │Queue: waiting · Waiting for dependency: Project execution setup. Git       │                                        │
+│                                        │commit identity is missing. Checkpoints need it. Run git config user.name   │                                        │
+│                                        │NAME && git config user.email EMAIL. Acceptable versions: Not versioned     │                                        │
 │                                        │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                                        │
 │                                        │                                                                            │                                        │
-│                                        │[c Checks] [m Models] [r Run] [u Refresh] [Close]                           │                                        │
-│                                        │                                                                            │                                        │
-│                                        │                                                                            │                                        │
-│                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
-│                                                                              ││                                                                              │
-│                                                                              ││                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
-
+│                                        │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                                        │
+╰────────────────────────────────────────│                                                                            │────────────────────────────────────────╯
+[r Recheck] [p Pause] [s Stop] [o Report]│                                                                            │ate] [f Fix] [S Stats] [? Help] [q Quit]
+                                         ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

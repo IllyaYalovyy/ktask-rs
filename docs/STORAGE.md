@@ -2140,6 +2140,7 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `checked_at_ms` | INTEGER | yes | Latest probe time. |
 | `necessity` | TEXT | yes | Decision about whether the requirement can block the task. Values are confirmed and dismissed. Null means the request has no independent decision. Explicit declarations and system bindings carry their own authority. |
 | `necessity_reason` | TEXT | yes | Evidence-backed reason for the independent necessity decision. |
+| `install_tree` | TEXT | yes | Git tree of files a task checkpoint would include before project-local installation or verification can write. Retained across interruption and Recheck until those files match the saved tree or Stop preserves the attempt's work. |
 | `decline_reason` | TEXT | yes | Reason the actor declined to provide the prerequisite. A decline is durable across attempts and revisions. |
 | `declined_by_kind` | TEXT | yes | human, ai, or system when declined. |
 | `declined_by` | TEXT | yes | Explicit actor who declined the prerequisite. |

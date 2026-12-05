@@ -12,10 +12,10 @@
 │• Uncommitted changes saved as git stash        ││                                                │
 │  "ktask: task #1 attempt #1"                   ││                                                │
 │• Supervisor yielded this attempt for resume    ││                                                │
-│• executable missing-runtime-tool 1.2.3:        ││                                                │
-│  fixture tool: command not found               ││                                                │
-│• executable missing-runtime-tool: Requested    ││                                                │
-│  version 1.2.3. The fixture acceptance…        ││                                                │
+│• missing-runtime-tool. The probe could not use ││                                                │
+│  it. The fixture check needs it. Make the tool…││                                                │
+│• executable missing-runtime-tool:              ││                                                │
+│  missing-runtime-tool. The probe could not use…││                                                │
 │• executable missing-runtime-tool required for  ││                                                │
 │  execution: fixture tool: command not found    ││                                                │
 │• Current task attempt recorded                 ││                                                │

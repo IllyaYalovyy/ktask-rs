@@ -58,9 +58,15 @@ pub(super) fn begin(
     workspace: &Workspace,
     task: &Task,
     opening: cycle::Opening,
+    recheck: bool,
 ) -> Result<Begun> {
-    let base = workspace.head()?;
-    require_own_work(service, workspace, task, opening, &base)?;
+    let base = if workspace.setup_problem.is_none() {
+        let base = workspace.head()?;
+        require_own_work(service, workspace, task, opening, &base)?;
+        Some(base)
+    } else {
+        None
+    };
     let maintain_cache = matches!(opening, cycle::Opening::Fresh { .. })
         && task.attempts.is_empty()
         && !service.inherits_delivery_handoff(task.id)?;
@@ -70,17 +76,22 @@ pub(super) fn begin(
     } else {
         0
     };
-    let run = service.begin_run(
+    let run = service.begin_run_for(
         VersionedTask {
             id: task.id,
             version: task.version,
         },
         &token,
-        &base,
-        opening != cycle::Opening::Repair,
+        base.as_deref(),
+        opening != cycle::Opening::Repair && !recheck,
+        recheck,
     )?;
     // A live attempt blocks configuration changes before settings are read or Git mutates.
-    let delivery = pin_delivery(service, workspace, &run);
+    let delivery = if base.is_some() {
+        pin_delivery(service, workspace, &run)
+    } else {
+        Ok(())
+    };
     if !matches!(task.status.as_str(), "paused" | "waiting") {
         for warning in service.limit_warnings()? {
             service.note(
@@ -92,7 +103,7 @@ pub(super) fn begin(
     Ok(Begun {
         run,
         opening,
-        maintain_cache,
+        maintain_cache: maintain_cache && base.is_some(),
         cursor,
         delivery,
     })
@@ -244,20 +255,33 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
     };
     // Launch receipts are already durable. Maintenance has the workspace to itself
     // and spends none of the task's active time, including when it pauses the attempt.
-    let result = match maintenance::run(service, &run, &context, maintain_cache && delivery.is_ok())
-    {
-        Ok(Some(outcome)) => Ok(outcome),
-        Ok(None) => {
-            context.started = Some(Instant::now());
-            match service.install_observer_plan(&run, |service| {
-                cycle::progress_or_opening(service, &run, &context, opening)
-            }) {
-                Ok(()) => super::recovery::run(service, &run, &mut context, opening, delivery),
-                Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
-                Err(error) => Err(error),
-            }
+    let result = if launch.workspace.setup_problem.is_some() {
+        match resolve_dependencies(service, &run, &mut context) {
+            Ok(Some(outcome)) => Ok(outcome),
+            Ok(None) => Err(Error::Conflict(
+                "Git setup changed during launch; recheck it".into(),
+            )),
+            Err(error) => Err(error),
         }
-        Err(error) => Err(error),
+    } else {
+        match maintenance::run(service, &run, &context, maintain_cache && delivery.is_ok()) {
+            Ok(Some(outcome)) => Ok(outcome),
+            Ok(None) => {
+                context.started = Some(Instant::now());
+                match service.install_observer_plan(&run, |service| {
+                    cycle::progress_or_opening(service, &run, &context, opening)
+                }) {
+                    Ok(()) => service
+                        .refresh_dependency_evidence(&run, launch.paths)
+                        .and_then(|()| {
+                            super::recovery::run(service, &run, &mut context, opening, delivery)
+                        }),
+                    Err(_) if context.interrupted(service, &run)? => Ok(Outcome::Paused),
+                    Err(error) => Err(error),
+                }
+            }
+            Err(error) => Err(error),
+        }
     };
     // A breach outside the workflow, such as no room for the opening notice, pauses too.
     if let Err(Error::Breach(breach)) = &result {
@@ -319,6 +343,9 @@ pub(super) fn drive(
     {
         return Ok(outcome);
     }
+    if let Some(outcome) = resolve_dependencies(service, run, ctx)? {
+        return Ok(outcome);
+    }
     if let Err(error) = delivery {
         return Ok(Outcome::DeliveryPreparationFailure(error.to_string()));
     }
@@ -360,6 +387,45 @@ pub(super) fn drive(
             return Ok(outcome);
         }
     }
+}
+
+fn resolve_dependencies(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+) -> Result<Option<Outcome>> {
+    let checks = service.checks()?;
+    let setup = match ctx.workspace.setup_problem {
+        Some(problem) => Err(Error::Conflict(problem.into())),
+        None => workspace::git_identity(&ctx.workspace.root).map(|_| ()),
+    }
+    .and_then(|_| {
+        require(
+            !run.runs_checks() || !checks.is_empty(),
+            "No enabled check. Configure one with ktask check-set NAME --command COMMAND",
+        )
+    })
+    .and_then(|_| super::queue::preflight(service, &run.definition));
+    let problem = setup
+        .as_ref()
+        .err()
+        .map(|error| error.to_string().chars().take(400).collect::<String>());
+    service.dependency_setup(
+        run,
+        crate::application::dependency::PROJECT_SETUP,
+        problem.as_deref(),
+    )?;
+    let outcome = super::dependency::resolve(
+        service,
+        run,
+        ctx,
+        ("Project setup and prerequisite admission", ""),
+        &checks,
+    )?;
+    if outcome.is_none() {
+        setup?;
+    }
+    Ok(outcome)
 }
 
 fn opening_notice(opening: cycle::Opening, run: &Run) -> &'static str {

@@ -112,6 +112,7 @@ fn remediate_once(
         ("remediator", "Remediation"),
         (agent::judge_prompt(run, &evidence)?, agent::judge_schema()),
         Access::Write,
+        false,
     )?;
     if let Some(outcome) = outcome {
         return Ok(outcome);
@@ -175,7 +176,26 @@ pub(super) fn read_only_turn(
     scope: (&str, &str),
     request: (String, serde_json::Value),
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
-    remediation_turn(service, run, ctx, scope, request, Access::ReadOnly)
+    remediation_turn(service, run, ctx, scope, request, Access::ReadOnly, false)
+}
+
+/// Dependency decisions carry their own fresh evidence and discussion. A broken
+/// provider session must not make subsequent Rechecks fail on the same session.
+pub(super) fn dependency_turn(
+    service: &mut Service,
+    run: &Run,
+    ctx: &mut Context<'_>,
+    request: (String, serde_json::Value),
+) -> Result<(Step, provider::Stream, Option<Outcome>)> {
+    remediation_turn(
+        service,
+        run,
+        ctx,
+        ("dependency-remediator", "Resolving dependency"),
+        request,
+        Access::ReadOnly,
+        true,
+    )
 }
 
 /// One turn of the remediation model in its own session `scope`. Only the remediator writes.
@@ -186,20 +206,21 @@ fn remediation_turn(
     (scope, label): (&str, &str),
     (mut prompt, schema): (String, serde_json::Value),
     access: Access,
+    independent: bool,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
-    let model = role_model(run, "remediation").expect("preflight models");
+    let model = role_model(run, "remediation")
+        .ok_or_else(|| Error::Conflict("Configure the remediation provider and model".into()))?;
     let provider = Provider::of(model)?;
     let network = access == Access::Write && service.agent_network()?;
     if access == Access::Write {
         provider.writable_network(network)?;
     }
-    let step = service.start_ai_step(
-        run,
-        "remediation",
-        model,
-        &format!("{}#{scope}", provider.auth_scope()?),
-        false,
-    )?;
+    let scope = format!("{}#{scope}", provider.auth_scope()?);
+    let step = if independent {
+        service.start_independent_step(run, "remediation", model, &scope)?
+    } else {
+        service.start_ai_step(run, "remediation", model, &scope, false)?
+    };
     let mut stream = provider::Stream::new(provider);
     let notice = format!(
         "{label}: {}/{}{}",

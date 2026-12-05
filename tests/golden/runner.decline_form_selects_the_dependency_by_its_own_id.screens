@@ -1,19 +1,19 @@
 @@ Decline form with two dependencies · 100x28 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs dependency                                                                                  │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Why: Make fixture-tool-one executable on PATH · +1 in Readiness                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task cre╭ Decline dependency ────────────────────────────────────────────────────────╮ified     │
-│          │The worker will receive your reason and continue without this prerequisite. │          │
-│          │                                                                            │          │
-│          │Dependency                                                                  │          │
-│          │< Dependency #1 executable fixture-tool-one >   click / Space to change     │          │
-│          │Reason                                                                      │          │
-│          │                                                                            │          │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                           │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
+│→ ○ Commit → – Push                                                                               │
+│Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool      │
+│available on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again│
+╰──────────╭ Decline dependency ────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │The worker will receive your reason and continue without this prerequisite. │r Details]╮
+│• Supervis│                                                                            │ified     │
+│• fixture-│Dependency                                                                  │          │
+│  The fixt│< Dependency #1 executable fixture-tool-one >   click / Space to change     │          │
+│• Current │Reason                                                                      │          │
+│• Task cre│                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
@@ -24,25 +24,25 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Second dependency selected for decline · 100x28 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs dependency                                                                                  │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-│Why: Make fixture-tool-one executable on PATH · +1 in Readiness                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task cre╭ Decline dependency ────────────────────────────────────────────────────────╮ified     │
-│          │The worker will receive your reason and continue without this prerequisite. │          │
-│          │                                                                            │          │
-│          │Dependency                                                                  │          │
-│          │< Dependency #2 executable fixture-tool-two >   click / Space to change     │          │
-│          │Reason                                                                      │          │
-│          │                                                                            │          │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                           │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
+│→ ○ Commit → – Push                                                                               │
+│Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool      │
+│available on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again│
+╰──────────╭ Decline dependency ────────────────────────────────────────────────────────╮──────────╯
+╭ Activity │The worker will receive your reason and continue without this prerequisite. │r Details]╮
+│• Supervis│                                                                            │ified     │
+│• fixture-│Dependency                                                                  │          │
+│  The fixt│< Dependency #2 executable fixture-tool-two >   click / Space to change     │          │
+│• Current │Reason                                                                      │          │
+│• Task cre│                                                                            │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
@@ -53,24 +53,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Decline form with two dependencies · 140x45 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs dependency                                                                                                                          │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Why: Make fixture-tool-one executable on PATH · +1 in Readiness                                                                           │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                              │
+│Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool available on PATH. Acceptable versions:      │
+│1.2.3 or newer · Recheck asks the remediator to look again                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
+│• fixture-tool-one. The probe could not use it. The fixture check   ││Proof: result.txt contains verified                                 │
+│  needs it. Make the tool available on PATH. Acceptable versions:…  ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
@@ -99,24 +99,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Second dependency selected for decline · 140x45 · keyboard+mouse
  project : ! #1 Continue without either optional tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs dependency                                                                                                                          │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-│Why: Make fixture-tool-one executable on PATH · +1 in Readiness                                                                           │
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                              │
+│Why: fixture-tool-one. The probe could not use it. The fixture check needs it. Make the tool available on PATH. Acceptable versions:      │
+│1.2.3 or newer · Recheck asks the remediator to look again                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
+│• fixture-tool-one. The probe could not use it. The fixture check   ││Proof: result.txt contains verified                                 │
+│  needs it. Make the tool available on PATH. Acceptable versions:…  ││                                                                    │
+│• Current task attempt recorded                                     ││                                                                    │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Decline dependency ────────────────────────────────────────────────────────╮                              │
@@ -145,6 +145,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [i Investigate] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [a Add] [f Fix] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,32 +1,3 @@
-@@ dependency live wait · 100x28 · keyboard+mouse
- project : ! #1 Resume dependency in Current
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Needs dependency · <t> · attempt 1 of 3                                                           │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit → – Push                                                                               │
-│Why: missing-runtime-tool 1.2.3 · Install script ./setup-runtime                                  │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
-│• executable missing-runtime-tool 1.2.3:        ││Proof: result.txt contains verified             │
-│  fixture tool: command not found               ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live wait · 70x22 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -34,96 +5,107 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Needs dependency · <t> · attempt 1 of 3                             │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
-│Why: missing-runtime-tool 1.2.3 · Install script ./setup-runtime    │
+│Why: missing-runtime-tool. Missing from PATH. The fixture check     │
+│needs it. Run ./setup-runtime. Acceptable versions: 1.2.3 or newer  │
+│· Recheck asks the remediator to look again                         │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Supervisor yielded this        ││Goal: Create result.txt containi…│
 │  attempt for resume             ││Proof: result.txt contains verif…│
-│• executable                     ││                                 │
-│  missing-runtime-tool 1.2.3:…   ││                                 │
+│• missing-runtime-tool. Missing  ││                                 │
+│  from PATH. The fixture check…  ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ dependency setup details · 100x28 · keyboard+mouse
+@@ dependency still missing after recheck · 70x22 · keyboard+mouse
  project : ! #1 Resume dependency in Current
- 1 Current ╭ Execution readiness ───────────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Run blocked · 1 blocker(s)                                                  │[o Report]╮
-│Needs depe│                                                                            │          │
-│✓ Setup  0│missing-runtime-tool 1.2.3 · ktask-dependencies.json                        │date      │
-│→ ○ Commit│Install script ./setup-runtime                                              │          │
-│Why: missi│BLOCK · executable missing-runtime-tool 1.2.3 · execution: MISSING:         │          │
-╰──────────│missing-runtime-tool is not executable on PATH · fixture tool: command not  │──────────╯
-╭ Activity │found → install/configure externally, then r Recheck                        │r Details]╮
-│• Supervis│OK · Execution state                                                        │ified     │
-│• executab│OK · Project checks                                                         │          │
-│  fixture │OK · Approval                                                               │          │
-│• Current │OK · Task                                                                   │          │
-│• Task cre│OK · execution model                                                        │          │
-│          │OK · review model                                                           │          │
-│          │OK · validation model                                                       │          │
-│          │OK · remediation model                                                      │          │
-│          │OK · Writable workers (execution and repair) · Agent network Off · Codex    │          │
-│          │OK · Codex CLI                                                              │          │
-│          │OK · Read-only sandbox                                                      │          │
-│          │OK · Commit identity: Project Author <project@example.com>                  │          │
-│          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
-│          │                                                                            │          │
-│          │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │          │
-╰──────────│                                                                            │──────────╯
-[r Recheck]│                                                                            │] [F8 More]
-           ╰────────────────────────────────────────────────────────────────────────────╯
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                             │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
+│→ ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Why: missing-runtime-tool. Missing from PATH. The fixture check     │
+│needs it. Run ./setup-runtime. Acceptable versions: 1.2.3 or newer  │
+│· Recheck asks the remediator to look again                         │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Supervisor yielded this        ││Goal: Create result.txt containi…│
+│  attempt for resume             ││Proof: result.txt contains verif…│
+│• missing-runtime-tool. Missing  ││                                 │
+│  from PATH. The fixture check…  ││                                 │
+│• Existing attempt resumed       ││                                 │
+│• Supervisor yielded this        ││                                 │
+│  attempt for resume             ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [F8 More]
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ dependency live paused · 100x28 · keyboard+mouse
- project : ‖ #1 Resume dependency in Current
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Paused · <t> · attempt 1 of 3                                                                     │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit → – Push                                                                               │
-│Why: Dependencies verified; Resume continues this attempt                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• All prerequisites verified; Run resumes the   ││Goal: Create result.txt containing verified     │
-│  task                                          ││Proof: result.txt contains verified             │
-│• Supervisor yielded this attempt for resume    ││                                                │
-│• executable missing-runtime-tool 1.2.3:        ││                                                │
-│  fixture tool: command not found               ││                                                │
-│• executable missing-runtime-tool: Requested    ││                                                │
-│  version 1.2.3. The fixture acceptance…        ││                                                │
-│• executable missing-runtime-tool required for  ││                                                │
-│  execution: fixture tool: command not found    ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
-Dependency wait cleared · r continues the task
+@@ dependency rechecking · 70x22 · keyboard+mouse
+ project : ▶ #1 Resume dependency in Current
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → × Implement <t> → ▶ Repair <t> → ○ Verify│
+│→ ○ Review → ○ Validate → ○ Commit → – Push                         │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Existing attempt resumed       ││Goal: Create result.txt containi…│
+│• Supervisor yielded this        ││Proof: result.txt contains verif…│
+│  attempt for resume             ││                                 │
+│• missing-runtime-tool. Missing  ││                                 │
+│  from PATH. The fixture check…  ││                                 │
+│• executable                     ││                                 │
+│  missing-runtime-tool:…         ││                                 │
+│• Existing attempt resumed       ││                                 │
+│• Supervisor yielded this        ││                                 │
+│  attempt for resume             ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ dependency admission wait · 100x28 · keyboard+mouse
+@@ dependency live complete · 70x22 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Ready ─────────────────────────────────────────────────────────────╮
+│Queue complete.                                                     │
+│Inspect results in History, or add more work.                       │
+│Queue run · complete                                                │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [F8 More]
+Dependency recheck started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ dependency live wait · 100x28 · keyboard+mouse
  project : ! #1 Resume dependency in Current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Needs dependency · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│Why: missing-runtime-tool 1.2.3 · Install script ./setup-runtime                                  │
+│Why: missing-runtime-tool. Missing from PATH. The fixture check needs it. Run ./setup-runtime.    │
+│Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
-│• executable missing-runtime-tool 1.2.3:        ││Proof: result.txt contains verified             │
-│  fixture tool: command not found               ││                                                │
+│• missing-runtime-tool. Missing from PATH. The  ││Proof: result.txt contains verified             │
+│  fixture check needs it. Run ./setup-runtime.… ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -135,7 +117,65 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
-Dependency not verified · u Readiness shows the observed result
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ dependency still missing after recheck · 100x28 · keyboard+mouse
+ project : ! #1 Resume dependency in Current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                                                           │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+│Why: missing-runtime-tool. Missing from PATH. The fixture check needs it. Run ./setup-runtime.    │
+│Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
+│• missing-runtime-tool. Missing from PATH. The  ││Proof: result.txt contains verified             │
+│  fixture check needs it. Run ./setup-runtime.… ││                                                │
+│• Existing attempt resumed                      ││                                                │
+│• Supervisor yielded this attempt for resume    ││                                                │
+│• missing-runtime-tool. Missing from PATH. The  ││                                                │
+│  fixture check needs it. Run ./setup-runtime.… ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Stop after] [a Add] [F8 More]
+Dependency recheck started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ dependency rechecking · 100x28 · keyboard+mouse
+ project : ▶ #1 Resume dependency in Current
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                                                    │
+│✓ Setup <t> → – Baseline → × Implement <t> → ▶ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Existing attempt resumed                      ││Goal: Create result.txt containing verified     │
+│• Supervisor yielded this attempt for resume    ││Proof: result.txt contains verified             │
+│• missing-runtime-tool. Missing from PATH. The  ││                                                │
+│  fixture check needs it. Run ./setup-runtime.… ││                                                │
+│• executable missing-runtime-tool:              ││                                                │
+│  missing-runtime-tool. Missing from PATH. The… ││                                                │
+│• Existing attempt resumed                      ││                                                │
+│• Supervisor yielded this attempt for resume    ││                                                │
+│• missing-runtime-tool. Missing from PATH. The  ││                                                │
+│  fixture check needs it. Run ./setup-runtime.… ││                                                │
+│• executable missing-runtime-tool:              ││                                                │
+│  missing-runtime-tool. Missing from PATH. The… ││                                                │
+│• executable missing-runtime-tool required for  ││                                                │
+│  execution: fixture tool: command not found    ││                                                │
+│• Entered Implement                             ││                                                │
+│• Current task attempt recorded                 ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency live complete · 100x28 · keyboard+mouse
  project : No current task
@@ -164,5 +204,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [i Investigate] [f Fix] [S Stats] [l Events] [? Help] [q Quit]
-Run started
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

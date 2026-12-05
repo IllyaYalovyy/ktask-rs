@@ -613,6 +613,7 @@ CREATE TABLE task_requirements (
     checked_at_ms INTEGER,
     necessity TEXT CHECK (necessity IN ('confirmed', 'dismissed')),
     necessity_reason TEXT,
+    install_tree TEXT,
     decline_reason TEXT CHECK (length(trim(decline_reason)) BETWEEN 1 AND 2048),
     declined_by_kind TEXT CHECK (declined_by_kind IN ('human', 'ai', 'system')),
     declined_by TEXT CHECK (length(trim(declined_by)) > 0),

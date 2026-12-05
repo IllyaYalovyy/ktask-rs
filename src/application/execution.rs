@@ -427,6 +427,17 @@ impl Service {
     pub fn attempt_base(&self, task: i64) -> Result<Option<String>> {
         Ok(self.db.connection().query_row("SELECT base_commit FROM attempts WHERE project_id=?1 AND task_id=?2 ORDER BY number DESC LIMIT 1",params![self.project_id,task],|r|r.get(0)).optional()?.flatten())
     }
+    /// Setup-only admission never grants custody of edits. A legacy attempt can
+    /// lack a baseline and still own work, so absence of a baseline is insufficient.
+    pub(crate) fn setup_only_attempt(&self, attempt: i64) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempts a JOIN events e ON e.attempt_id=a.id
+              WHERE a.project_id=?1 AND a.id=?2 AND a.base_commit IS NULL
+                AND e.kind='attempt.started' AND e.workflow_key='setup_only')",
+            params![self.project_id, attempt],
+            |row| row.get(0),
+        )?)
+    }
     /// The last attempt to start or resume owns checkout edits. A resumed attempt keeps
     /// its ID, so attempt creation order cannot identify the latest workspace handoff.
     /// Queue insertion and selection do not hand the workspace to an unstarted task.
@@ -509,6 +520,11 @@ impl Service {
         };
         let now = now_ms();
         if let Some(reason) = super::dependency::confirmed_dependency_reason(&tx, attempt)? {
+            let reason = if super::dependency::interrupted_dependency_turn(&tx, attempt)? {
+                format!("{} {reason}", super::dependency::INTERRUPTED_RECHECK)
+            } else {
+                reason
+            };
             super::dependency::settle_dependency_wait(
                 &tx,
                 self.project_id,
@@ -567,7 +583,7 @@ impl Service {
             params![target.id, attempt_id],
         )?;
         tx.execute(
-            "UPDATE task_requirements SET state='unverified'
+            "UPDATE task_requirements SET state='unverified',install_tree=NULL
              WHERE task_id=?1 AND attempt_id IS NULL AND state='waiting'",
             [target.id],
         )?;
@@ -798,7 +814,7 @@ impl Service {
             !name.trim().is_empty() && !command.trim().is_empty() && timeout_ms > 0,
             "Check needs a name, command and positive timeout",
         )?;
-        require(!tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts WHERE project_id = ?1 AND state IN ('running','paused','waiting'))", [self.project_id], |r| r.get::<_, bool>(0))?, "Cannot change checks during a live attempt")?;
+        super::configuration::require_checks_idle(&tx, self.project_id)?;
         tx.execute("INSERT INTO project_checks(project_id,name,command,working_directory,timeout_ms,enabled,quick,report_required) VALUES (?1,?2,?3,'.',?4,1,?5,?6) ON CONFLICT(project_id,name) DO UPDATE SET command=excluded.command, timeout_ms=excluded.timeout_ms, enabled=1, quick=excluded.quick, report_required=excluded.report_required", params![self.project_id,name,command,timeout_ms,quick,report_required])?;
         tx.commit()?;
         Ok(())
@@ -841,6 +857,20 @@ impl Service {
         base: &str,
         restart_limits: bool,
     ) -> Result<Run> {
+        self.begin_run_for(target, token, Some(base), restart_limits, false)
+    }
+
+    pub(crate) fn begin_run_for(
+        &mut self,
+        target: VersionedTask,
+        token: &str,
+        base: Option<&str>,
+        restart_limits: bool,
+        recheck: bool,
+    ) -> Result<Run> {
+        if recheck {
+            self.require_dependency_recheck(target)?;
+        }
         let task = self
             .current_task()?
             .ok_or_else(|| Error::Conflict("Queue is empty".into()))?;
@@ -875,17 +905,20 @@ impl Service {
         }
         let (attempt, revision, token, active_ms) = if resume {
             let (id, rev, saved, active) = self.db.connection().query_row("SELECT id,revision,execution_token,active_ms FROM attempts WHERE task_id=?1 AND state IN ('paused','waiting')", [task.id], |r| Ok((r.get(0)?,r.get(1)?,r.get::<_,String>(2)?,r.get(3)?)))?;
-            self.db.resume_attempt(StartAttempt {
-                task_id: task.id,
-                expected_version: task.version,
-                execution_token: &saved,
-                now_ms: now_ms(),
-            })?;
+            self.db.resume_attempt_for(
+                StartAttempt {
+                    task_id: task.id,
+                    expected_version: task.version,
+                    execution_token: &saved,
+                    now_ms: now_ms(),
+                },
+                recheck,
+            )?;
             self.clear_resource_pause(id)?;
             // The owner may have committed on top while the attempt was paused; its own
             // change, and so its review, starts at the current HEAD. Delivery keeps its base.
             self.db.connection().execute(
-                "UPDATE attempts SET base_commit=?2 WHERE id=?1 AND NOT EXISTS(SELECT 1 FROM attempt_delivery WHERE attempt_id=?1 AND stage<>?3)",
+                "UPDATE attempts SET base_commit=coalesce(?2,base_commit) WHERE id=?1 AND NOT EXISTS(SELECT 1 FROM attempt_delivery WHERE attempt_id=?1 AND stage<>?3)",
                 params![id, base, Stage::Work],
             )?;
             (id, rev, saved, active)
@@ -897,8 +930,10 @@ impl Service {
                     execution_token: token,
                     now_ms: now_ms(),
                 },
-                Some(base),
+                base,
                 restart_limits,
+                recheck,
+                base.is_none(),
             )?;
             (id, task.definition().number, token.to_owned(), 0)
         };

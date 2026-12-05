@@ -45,48 +45,48 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RUN PREFLIGHT · 70x22 · keyboard
- project : ○ #1 Real durable task
+ project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────╮
-│Run blocked                                                         │
-│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Missing project check                                          │
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                             │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
+│→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Why: The registered project is not a Git repository root.           │
+│Remediator failed: claude executable not found on PATH · Recheck    │
+│asks the remediator to look again                                   │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• command conflict: git          ││Goal: Goal                       │
-│  rev-parse --show-toplevel:…    ││Proof: Check                     │
+│• Supervisor yielded this        ││Goal: Goal                       │
+│  attempt for resume             ││Proof: Check                     │
+│• The registered project is not  ││                                 │
+│  a Git repository root.…        ││                                 │
+│• Current task attempt recorded  ││                                 │
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
-command conflict: git rev-parse --show-toplevel: fatal: not a git rep…
+[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
- project : ○ #1 Real durable task
+ project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────╮
-│Run blocked                                                         │
-│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Missing project check                                          │
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                             │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
+│→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
+│Why: The registered project is not a Git repository root.           │
+│Remediator failed: claude executable not found on PATH · Recheck    │
+│asks the remediator to look again                                   │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• command conflict: git          ││Goal: Goal                       │
-│  rev-parse --show-toplevel:…    ││Proof: Check                     │
+│• Supervisor yielded this        ││Goal: Goal                       │
+│  attempt for resume             ││Proof: Check                     │
+│• The registered project is not  ││                                 │
+│  a Git repository root.…        ││                                 │
+│• Current task attempt recorded  ││                                 │
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

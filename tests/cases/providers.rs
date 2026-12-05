@@ -37,8 +37,14 @@ reply() {
  printf '{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":%s,"total_cost_usd":0.0123,"usage":{"input_tokens":100,"cache_read_input_tokens":40,"cache_creation_input_tokens":7,"output_tokens":10}}\n' "$1"
  exit 0
 }
-case "$prompt" in *"Independently verify a worker dependency request"*)
- reply '{"required":true,"reason":"The fixture acceptance procedure requires the named runtime and version."}';;
+case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
+ if printf '%s\n' "$prompt" | grep -q '^Current probe output: OK:'; then
+  reply '{"decision":{"action":"met","reason":"The runtime is installed."}}'
+ fi
+ if printf '%s\n' "$prompt" | grep -q '^Current probe output:.*cannot enforce Agent network Off'; then
+  reply '{"decision":{"action":"ask","reason":"Claude Code cannot enforce Agent network Off for writable work. Stop so you can choose a compatible execution model.","step":"Run ktask stop 1.","versions":"Not versioned"}}'
+ fi
+ reply '{"decision":{"action":"ask","reason":"The runtime is missing and the task requires it.","step":"Install the runtime on PATH.","versions":"1.2.3 or newer"}}';;
 esac
 case "$prompt" in *"You are the remediator"*)
  reply '{"judgment":{"action":"repair","plan":"Write verified to result.txt","reason":"The boundary was missing"}}';;
@@ -99,8 +105,12 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
  sleep 10
 fi
-case "$prompt" in *"Independently verify a worker dependency request"*)
- ev text '{"text":"{\"required\":true,\"reason\":\"The fixture acceptance procedure requires the named runtime and version.\"}"}'
+case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
+ if printf '%s\n' "$prompt" | grep -q '^Current probe output: OK:'; then
+  ev text '{"text":"{\"decision\":{\"action\":\"met\",\"reason\":\"The runtime is installed.\"}}"}'
+ else
+  ev text '{"text":"{\"decision\":{\"action\":\"ask\",\"reason\":\"The runtime is missing and the task requires it.\",\"step\":\"Install the runtime on PATH.\",\"versions\":\"1.2.3 or newer\"}}"}'
+ fi
  step stop
  exit 0;;
 esac
@@ -191,8 +201,7 @@ fn claude_and_opencode_dependency_callbacks_resume_the_same_attempt() -> Result 
             &f.scratch.path().join("bin/missing-runtime-tool"),
             b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
         )?;
-        assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-        f.ok(&["run"])?;
+        f.recheck("done")?;
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{provider}: {done}");
         assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
@@ -549,20 +558,21 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         crate::support::record("OFFLINE CONFIGURATION", mouse, &config);
         t.send("\x03")?;
         t.finish()?;
-        let result = f.process().args(["--json", "run"]).output()?;
-        assert!(!result.status.success());
+        f.ok(&["run"])?;
+        let waiting = f.wait_task_state("needs_dependency")?;
+        let explanation = waiting["explanation"].as_str().unwrap();
         assert!(
-            String::from_utf8_lossy(&result.stderr).contains("cannot enforce Agent network Off"),
-            "stdout: {} stderr: {}",
-            String::from_utf8_lossy(&result.stdout),
-            String::from_utf8_lossy(&result.stderr),
+            explanation.contains("cannot enforce Agent network Off"),
+            "{waiting}"
         );
-        assert!(
-            f.ok(&["show", "1"])?["attempts"]
-                .as_array()
-                .unwrap()
-                .is_empty()
-        );
+        assert!(explanation.contains("ktask stop 1"), "{waiting}");
+        let calls = f.calls("claude")?;
+        assert_eq!(calls.len(), 1, "{calls:?}");
+        assert_eq!(calls[0].0, "remediation");
+        assert!(read_only(&calls[0].2));
+        assert!(!f.root.join("result.txt").exists());
+        f.ok(&["stop", "1"])?;
+        f.wait_task_state("pending")?;
         f.no_scratch()?;
     }
     Ok(())

@@ -25,10 +25,13 @@ Build profile, working directory, renaming the binary, and inherited environment
 Ordinary builds never update the installed executable. `--paths` shows the executable and
 config, state, data, cache, and runtime locations; the header identifies the instance.
 
-ktask orchestrates tasks. The project and its owner own every dependency and toolchain:
-ktask installs, provisions and manages none of them, and neither does a worker on a task's
-behalf. When a build or test lacks a local prerequisite, the task waits in Needs dependency
-with what is missing and why; after setting it up, use Recheck and resume the same attempt.
+A blocked task goes to its remediator before it waits for the owner. The remediator inspects the
+machine and task discussion, then accepts an available prerequisite, removes or relaxes an
+unjustified requirement, installs and verifies without privileges using Git-ignored locations
+inside the project, or asks the owner for one exact command or step and explains which versions
+work. Host setup stays with the owner. Recheck asks the remediator again and continues the same
+attempt once it can run.
+A failed remediator call is shown in Current and can be retried there.
 
 Scratch files belong to one run and are removed on exit. After a crash or forced kill,
 the next launch reclaims abandoned scratch directories; ownership locks protect live runs.
@@ -97,10 +100,10 @@ startup check delays an approved repair, the worker can pick it up on the next R
 the repair creates files needed for Git preparation, the supervisor checks the resulting
 tree against the worker's recorded changes before continuing delivery.
 
-The observer checks startup prerequisites directly. For example, when a missing Git identity
-is restored, the queue can start on its next preflight check. Local dependency probes time the
-running command and preserve its exit status and diagnostics through cleanup. An explicit Pause or Stop
-withdraws permission to continue. Completing a task marked Stop after also withdraws that permission.
+The observer retries temporary startup conditions such as an ongoing Git operation. It routes
+project setup blockers, including missing Git identity, to the remediator. Local dependency
+probes preserve exit status and diagnostics through cleanup. Pause, Stop and completion of a task
+marked Stop after withdraw permission to continue.
 
 Workers do not get to ask for permission. Review and validation run in a read-only sandbox by
 design and are told so; every role is told that permissions, sandbox limits and tooling are never
@@ -719,8 +722,8 @@ again at once, for example after buying credits; a limit that still holds record
 Every provider gets explicit per-role models, schema-checked structured results, session reuse,
 uncached input tokens with disjoint cache counts, and the same failure semantics: limits wait,
 infrastructure failures retry and never spend the coding budget. Execution and the remediator
-write; review, validation and the separate diagnoses (check timeout, storage breach, dependency
-verification, delivery failure) are read-only. Authentication always uses the
+write. Review, validation and diagnoses inspect evidence in read-only turns. For dependency
+remediation, the supervisor runs the chosen installation and verification in a project-scoped sandbox. Authentication always uses the
 provider's existing home (`~/.codex`, `~/.claude`, `~/.local/share/opencode`).
 - Codex: `codex exec --json`, sandbox `workspace-write` or `read-only`, `--output-schema`; user
   configuration/rules are not inherited and no approval/sandbox bypass flags are used.
@@ -906,8 +909,7 @@ the same validation and version guards, and recorded as `agent fix #N`, an AI, n
 
 **Not allowed.** Deleting or moving projects, touching other projects, shutting ktask down,
 changing limits of agent runs, settings shared across projects, marking tasks done, cancelling or
-superseding them, installing, provisioning or changing the project's dependencies and
-toolchains, approving drafts unless the instruction says `approve #ID` (or `approve all
+superseding them, taking over automatic dependency remediation, approving drafts unless the instruction says `approve #ID` (or `approve all
 drafts`), elevated privileges, and `reset`, `clean`, `restore`, `rebase`, amend, force-push or
 deleting branches or stashes. Code changes to the product are added to the queue as tasks;
 project files the agent writes itself are named and keep the fix from Done. Refused steps are

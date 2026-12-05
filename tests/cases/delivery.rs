@@ -2720,8 +2720,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
             )?;
             assert!(pending.contains("Write the approved release manifest"));
             tool()?;
-            assert_eq!(f.ok(&["dependency-recheck", "1"])?["passed"], true);
-            f.ok(&["run"])?;
+            f.recheck("done")?;
         }
 
         let task = f.ok(&["show", "1"])?;

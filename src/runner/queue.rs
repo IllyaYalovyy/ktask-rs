@@ -36,7 +36,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     let workspace = session::retry_startup_check(
         service,
         options.observed_launch.as_ref(),
-        Workspace::acquire(&service.project_root()?),
+        Workspace::for_run(service),
     );
     let workspace = session::notify_startup_busy(workspace, options.notify)?;
     if let Some(request) = &options.storage_resume {
@@ -48,11 +48,20 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     // Holding the lease proves no supervisor owns the project: a running attempt is orphaned.
     service.settle_orphan()?;
     control::finish_pending_with_workspace(service, &workspace)?;
-    session::retry_startup_check(
-        service,
-        options.observed_launch.as_ref(),
-        workspace::git_identity(&workspace.root),
-    )?;
+    if let Some(target) = options.dependency_recheck {
+        service.require_dependency_recheck(target)?;
+    }
+    // Existing observed launches and storage offers must revalidate startup before consuming
+    // their handoff. An explicit Run records missing setup on its own attempt instead.
+    if options.storage_resume.is_some()
+        || options.observed_launch.is_some() && service.launch_storage_pause()?.is_some()
+    {
+        session::retry_startup_check(
+            service,
+            options.observed_launch.as_ref(),
+            workspace::git_identity(&workspace.root),
+        )?;
+    }
     // Before anything reclaims scratch: evidence a stopped guardian kept is archived now.
     evidence::finish(service, &workspace, &paths.cache.join("workers"))?;
     let stop = process::stopped()?;
@@ -66,6 +75,16 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         if stop.load(Ordering::Relaxed) {
             return Ok(STOPPED.into());
         }
+    }
+    if let Some(task) = service.current_task()?
+        && service
+            .observer_plan_key(task.id, task.definition().number)?
+            .is_some()
+    {
+        require(
+            !task.definition().runs_checks() || !service.checks()?.is_empty(),
+            "Configure at least one real check before adopting the retained repair plan",
+        )?;
     }
     open_session(service, options)?;
     let generation = service
@@ -91,7 +110,9 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     let requested = settle_session(service, &result)?;
     // The control is owned by this supervisor, not the terminal that requested it.
     control::finish_pending_with_workspace(service, &workspace)?;
-    if let Err(error) = restore_owner_work(service, &workspace) {
+    if workspace.setup_problem.is_none()
+        && let Err(error) = restore_owner_work(service, &workspace)
+    {
         note!("Owner work remains recoverable in Git ({error})");
     }
     // Keep the lease until the final state is committed. An intervention that
@@ -232,11 +253,6 @@ fn run_inner(
     options: &Options,
     launch: &attempt::Launch<'_>,
 ) -> Result<String> {
-    let checks = require(
-        !checks_required(service)? || !service.checks()?.is_empty(),
-        "Configure at least one real check: check-set build --command 'make check'",
-    );
-    session::retry_startup_check(service, options.observed_launch.as_ref(), checks)?;
     let workspace = launch.workspace;
     let stop = launch.stop;
     let mut expected = options
@@ -244,6 +260,7 @@ fn run_inner(
         .as_ref()
         .map(|request| request.pause.task);
     let mut notified = false;
+    let mut recheck = options.dependency_recheck;
     // Only a run the owner started skips a provider-limit wait; continuations honour it.
     let mut owner_start = !options.continue_session;
     // Set by a failure: the next attempt is the supervisor's own repair. A replanned task's
@@ -276,46 +293,44 @@ fn run_inner(
                 "Current task changed after the observer reserved its launch",
             )?;
         }
-        if let Some(stopped) = admit(service, &task, notified)? {
+        let rechecking = if let Some(target) = recheck.take() {
+            service.require_dependency_recheck(target)?;
+            true
+        } else {
+            false
+        };
+        if let Some(stopped) = admit(service, &task, notified, rechecking)? {
             return Ok(stopped);
         }
         if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
             return Ok(halt);
         }
-        let (task, revised) = adopt_revision(service, task)?;
-        require_expected_task(expected, Some(&task))?;
-        let Some(admitted) = service.authorize_dependencies_for_run(
-            VersionedTask {
-                id: task.id,
-                version: task.version,
-            },
-            &paths.cache.join("workers"),
-            &paths.executable,
-        )?
-        else {
-            return Ok(format!(
-                "Waiting for dependency on task #{}; use dependency recheck after setup",
-                task.id
-            ));
+        let (task, revised) = if rechecking {
+            (task, false)
+        } else {
+            adopt_revision(service, task)?
         };
-        let task = current_for_launch(service, expected)?
-            .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?;
-        require(
-            task.id == admitted.id && task.version == admitted.version,
-            "Current task changed during prerequisite admission",
-        )?;
-        session::retry_startup_check(
-            service,
-            observed_opening,
-            preflight(service, &task.definition().definition),
-        )?;
+        require_expected_task(expected, Some(&task))?;
+        // Incomplete approved revisions need an edit before the storage layer can
+        // open an attempt. Allow the owner to fix them directly from Pending.
+        if !rechecking {
+            session::retry_startup_check(
+                service,
+                observed_opening,
+                configured_models(&task.definition().definition),
+            )?;
+        }
         let repair = std::mem::take(&mut repairing)
             || continuing_failed_revision(&task)
                 && (observed_target.is_some()
                     || service
                         .observer_plan_key(task.id, task.definition().number)?
                         .is_some());
-        if !repair && !revised && !retains_task_work(service, &task)? {
+        if workspace.setup_problem.is_none()
+            && !repair
+            && !revised
+            && !retains_task_work(service, &task)?
+        {
             session::retry_startup_check(
                 service,
                 observed_opening,
@@ -326,7 +341,7 @@ fn run_inner(
             }
         }
         let opening = opening(service, workspace, &task, revised, repair)?;
-        let begun = match attempt::begin(service, workspace, &task, opening) {
+        let begun = match attempt::begin(service, workspace, &task, opening, rechecking) {
             Ok(begun) => begun,
             Err(error) => return completion_stop(service)?.ok_or(error),
         };
@@ -564,7 +579,7 @@ fn capacity_reached(storage: &Preview) -> String {
 /// Why the queue stops before `task`, or None when it can run: Human work and approvals
 /// wait for the owner, and only a state that moves forward by running is run, or this
 /// runner's own provider-limit wait once the limit lifts.
-fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String>> {
+fn admit(service: &Service, task: &Task, notified: bool, recheck: bool) -> Result<Option<String>> {
     let human = task.definition().definition.kind == Kind::Human;
     if notified && human {
         return Ok(Some(format!("Human task #{} needs Mark done", task.id)));
@@ -575,10 +590,12 @@ fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String
     )?;
     let state = task.state();
     if state == State::NeedsDependency {
-        return Ok(Some(format!(
-            "Task #{} needs a dependency; recheck after external setup",
-            task.id
-        )));
+        return Ok((!recheck).then(|| {
+            format!(
+                "Task #{} needs a dependency; use Recheck to ask the remediator again",
+                task.id
+            )
+        }));
     }
     if state == State::NeedsApproval || notified && task.definition().lifecycle != "ready" {
         return Ok(Some(format!("Stopped: task #{} needs approval", task.id)));
@@ -647,7 +664,7 @@ fn opening(
             verify: task.origin_task_id.is_none()
                 && task.definition().runs_checks()
                 && service.check_before_task()?
-                && workspace.clean()?,
+                && (workspace.setup_problem.is_some() || workspace.clean()?),
         }
     })
 }
@@ -677,6 +694,16 @@ fn red_start(task: &Task) -> bool {
             .as_deref()
             .is_some_and(|o| o.starts_with(crate::application::stop::BASELINE_RED))
     })
+}
+
+fn configured_models(definition: &Definition) -> Result<()> {
+    require(
+        definition.models.iter().all(Option::is_some),
+        &format!(
+            "Configure all four task roles in Models ({}); defaults only apply to new tasks",
+            provider::SUPPORTED
+        ),
+    )
 }
 
 /// Everything a task's definition needs before a supervisor can run it: every role names

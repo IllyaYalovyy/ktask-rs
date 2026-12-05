@@ -1,20 +1,20 @@
 @@ DEPENDENCY CURRENT · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Needs dependency                                                                                  │
-│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push         │
-│Why: Make fixture-rg 14.1.1 executable                                                            │
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
+│→ ○ Commit → – Push                                                                               │
+│Why: fixture-rg. The probe could not use it. The fixture check needs it. Make the tool available  │
+│on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task created                                  ││Goal: Persist a real task                       │
-│                                                ││Proof: Survives restart                         │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Supervisor yielded this attempt for resume    ││Goal: Persist a real task                       │
+│• fixture-rg. The probe could not use it. The   ││Proof: Survives restart                         │
+│  fixture check needs it. Make the tool…        ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• Stop after completion set                     ││                                                │
+│• Task created                                  ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -24,36 +24,36 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [X Decline] [s Stop] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+[r Recheck] [p Pause] [X Decline] [s Stop] [o Report] [D Mark done] [B Clear stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency readiness · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
  1 Current ╭ Execution readiness ───────────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Run blocked · 10 blocker(s)                                                 │──────────╮
+╭ Workflow │Run blocked · 1 blocker(s)                                                  │[o Report]╮
 │Needs depe│                                                                            │          │
-│‖ Setup → │BLOCK · executable                                                          │h         │
-│Why: Make │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/fixt│          │
-╰──────────│ure-rg 14.1.1 · baseline: MISSING: No such file or directory (os error 2) · │──────────╯
-╭ Activity │rg: command not found → install/configure externally, then r Recheck        │r Details]╮
-│• Task cre│OK · Execution state                                                        │          │
-│          │BLOCK · Project checks: No enabled check → c Checks                         │          │
-│          │OK · Approval                                                               │          │
-│          │OK · Task                                                                   │          │
-│          │BLOCK · execution model: No model selected → m Models                       │          │
-│          │BLOCK · review model: No model selected → m Models                          │          │
-│          │BLOCK · validation model: No model selected → m Models                      │          │
-│          │BLOCK · remediation model: No model selected → m Models                     │          │
-│          │OK · Writable workers (execution and repair) · Agent network On · provider  │          │
-│          │unset                                                                       │          │
+│✓ Setup  0│fixture-rg. The probe could not use it. The fixture check needs it. Make    │          │
+│→ ○ Commit│the tool available on PATH. Acceptable versions: 1.2.3 or newer · Recheck   │          │
+│Why: fixtu│asks the remediator to look again                                           │vailable  │
+│on PATH. A│BLOCK · executable fixture-rg 14.1.1 · baseline: MISSING: fixture-rg is not │          │
+╰──────────│executable on PATH · rg: command not found → install/configure externally,  │──────────╯
+╭ Activity │then r Recheck                                                              │r Details]╮
+│• Supervis│OK · Execution state                                                        │          │
+│• fixture-│OK · Project checks                                                         │          │
+│  fixture │OK · Approval                                                               │          │
+│• Current │OK · Task                                                                   │          │
+│• Stop aft│OK · execution model                                                        │          │
+│• Task cre│OK · review model                                                           │          │
+│          │OK · validation model                                                       │          │
+│          │OK · remediation model                                                      │          │
+│          │OK · Writable workers (execution and repair) · Agent network Off · Codex    │          │
+│          │OK · Codex CLI                                                              │          │
 │          │OK · Read-only sandbox                                                      │          │
-│          │BLOCK · Git commit identity: Git user.name and user.email must be           │          │
-│          │configured for this project → git config user.name 'Your Name' && git       │          │
 │          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │          │                                                                            │          │
-│          │[c Checks] [s Stop] [r Recheck] [u Refresh] [Close]                         │          │
+│          │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │          │
 ╰──────────│                                                                            │──────────╯
-[r Recheck]│                                                                            │] [F8 More]
+[r Recheck]│                                                                            │[F8 More]
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency config · 100x28 · keyboard+mouse
@@ -64,19 +64,19 @@ Dependency setup required · r Recheck                                          
 ╭ Config · This project ───────────────────────────────────────────────────────────────────────────╮
 │› Mouse: Enabled                                                                                  │
 │  Planner approval: Automatic                                                                     │
-│  Agent network: On                                                                               │
-│  Check before task: On                                                                           │
-│  Delivery: Direct push · remote or base branch not set                                           │
+│  Agent network: Off                                                                              │
+│  Check before task: Off                                                                          │
+│  Delivery: Local                                                                                 │
 │  Storage: task output · 30 days retention                                                        │
-│  Project checks: 0 enabled of 0                                                                  │
+│  Project checks: 1 enabled of 1                                                                  │
 │  Project profile: None                                                                           │
 │  Default review lenses: None                                                                     │
 │  Planning model: claude/opus / high [user defaults]                                              │
-│  Execution model: claude/sonnet / high [user defaults]                                           │
-│  Review model: claude/opus / high [user defaults]                                                │
-│  Validation model: claude/sonnet / high [user defaults]                                          │
-│  Remediation model: claude/fable / high [user defaults]                                          │
-│  Operator model: claude/fable / high [remediation model]                                         │
+│  Execution model: codex/execution [project override]                                             │
+│  Review model: codex/review [project override]                                                   │
+│  Validation model: codex/validation [project override]                                           │
+│  Remediation model: codex/remediation [project override]                                         │
+│  Operator model: codex/remediation [remediation model]                                           │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
@@ -91,28 +91,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 110 shown / 110 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 110 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│› #111 Needs dependency Dependency fixture 111                      ││Dependency fixture 111      │
-│  #112 Pending          Dependency fixture 112                      ││#111 · Needs dependency · AI│
-│  #113 Pending          Dependency fixture 113                      ││                            │
-│  #114 Pending          Dependency fixture 114                      ││Goal: Persist a real task   │
-│  #115 Pending          Dependency fixture 115                      ││                            │
-│  #116 Pending          Dependency fixture 116                      ││Check: Survives restart     │
-│  #117 Pending          Dependency fixture 117                      ││                            │
-│  #118 Pending          Dependency fixture 118                      ││Attempts: 0 · none yet      │
-│  #119 Pending          Dependency fixture 119                      ││                            │
-│  #120 Pending          Dependency fixture 120                      ││Models:                     │
-│  #121 Pending          Dependency fixture 121                      ││Execution: unconfigured /   │
-│  #122 Pending          Dependency fixture 122                      ││none                        │
-│  #123 Pending          Dependency fixture 123                      ││Review: unconfigured / none │
-│  #124 Pending          Dependency fixture 124                      ││Validation: unconfigured /  │
+│› #111 Needs dependency [Stop after] Dependency fixture 111     2 +2││Stop after completion       │
+│  #112 Pending          Dependency fixture 112                      ││Dependency fixture 111      │
+│  #113 Pending          Dependency fixture 113                      ││#111 · Needs dependency · AI│
+│  #114 Pending          Dependency fixture 114                      ││                            │
+│  #115 Pending          Dependency fixture 115                      ││Discussion: 2 total · 2 new │
+│  #116 Pending          Dependency fixture 116                      ││                            │
+│  #117 Pending          Dependency fixture 117                      ││Goal: Persist a real task   │
+│  #118 Pending          Dependency fixture 118                      ││                            │
+│  #119 Pending          Dependency fixture 119                      ││Check: Survives restart     │
+│  #120 Pending          Dependency fixture 120                      ││                            │
+│  #121 Pending          Dependency fixture 121                      ││Attempts: 1 · ? new tokens  │
+│  #122 Pending          Dependency fixture 122                      ││                            │
+│  #123 Pending          Dependency fixture 123                      ││Models:                     │
+│  #124 Pending          Dependency fixture 124                      ││Execution: codex/execution /│
 │  #125 Pending          Dependency fixture 125                      ││none                        │
-│  #126 Pending          Dependency fixture 126                      ││Remediation: unconfigured / │
-│  #127 Pending          Dependency fixture 127                      ││none                        │
-│  #128 Pending          Dependency fixture 128                      ││                            │
-│  #129 Pending          Dependency fixture 129                      ││                            │
+│  #126 Pending          Dependency fixture 126                      ││Review: codex/review / none │
+│  #127 Pending          Dependency fixture 127                      ││Validation: codex/validation│
+│  #128 Pending          Dependency fixture 128                      ││/ none                      │
+│  #129 Pending          Dependency fixture 129                      ││Remediation:                │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#111 [Enter Details] [s Stop] [D Mark done] [B Stop after] [a Add] [r Recheck] [i Insert] [F8 More]
-Dependency not verified · u Readiness shows the observed result
+#111 [Enter Details] [s Stop] [D Mark done] [B Clear stop after] [a Add] [i Insert] [F8 More]
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEPENDENCY HISTORY · 100x28 · keyboard+mouse
  project : ! #111 Dependency fixture 111
@@ -131,15 +131,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #102 Done     Dependency fixture 102 <date> 0 <t> -          ││Attempts: 0 · none yet           │
 │  #101 Done     Dependency fixture 101 <date> 0 <t> -          ││                                 │
 │  #100 Done     Dependency fixture 100 <date> 0 <t> -          ││Models:                          │
-│  #99  Done     Dependency fixture 99 <date> 0 <t> -           ││Execution: unconfigured / none   │
-│  #98  Done     Dependency fixture 98 <date> 0 <t> -           ││Review: unconfigured / none      │
-│  #97  Done     Dependency fixture 97 <date> 0 <t> -           ││Validation: unconfigured / none  │
-│  #96  Done     Dependency fixture 96 <date> 0 <t> -           ││Remediation: unconfigured / none │
-│  #95  Done     Dependency fixture 95 <date> 0 <t> -           ││                                 │
-│  #94  Done     Dependency fixture 94 <date> 0 <t> -           ││                                 │
+│  #99  Done     Dependency fixture 99 <date> 0 <t> -           ││Execution: codex/execution / none│
+│  #98  Done     Dependency fixture 98 <date> 0 <t> -           ││Review: codex/review / none      │
+│  #97  Done     Dependency fixture 97 <date> 0 <t> -           ││Validation: codex/validation /   │
+│  #96  Done     Dependency fixture 96 <date> 0 <t> -           ││none                             │
+│  #95  Done     Dependency fixture 95 <date> 0 <t> -           ││Remediation: codex/remediation / │
+│  #94  Done     Dependency fixture 94 <date> 0 <t> -           ││none                             │
 │  #93  Done     Dependency fixture 93 <date> 0 <t> -           ││                                 │
 │  #92  Done     Dependency fixture 92 <date> 0 <t> -           ││                                 │
 ╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
 #110 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
-Dependency not verified · u Readiness shows the observed result
+Dependency recheck started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

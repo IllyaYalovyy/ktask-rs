@@ -367,26 +367,41 @@ pub(super) fn lines(
             reason.split_whitespace().collect::<Vec<_>>().join(" ")
         )
     });
-    if app.output != Output::Hidden && active.is_none() && review.is_none() {
+    let dependency = status == "Needs dependency"
+        && matches!(
+            app.current_explanation.as_ref().map(|item| &item.message),
+            Some(crate::application::explanation::Message::DependencyDecision(_))
+        );
+    if !dependency && app.output != Output::Hidden && active.is_none() && review.is_none() {
         // A changing cause must not move the open log and its selected cells.
         lines.push(reason.map_or_else(Line::default, |reason| {
             Line::styled(shortened(&reason, columns), Style::new().fg(tone))
         }));
     } else if let Some(reason) = reason {
-        let mut rows = wrapped(&reason, columns.max(1)).into_iter();
+        use crate::application::explanation::RECHECK_HINT;
+        let columns = columns.max(1);
+        let mut rows = wrapped(&reason, columns);
+        let limit = if dependency { 4 } else { 2 };
+        if rows.len() > limit {
+            let message_limit = if dependency {
+                let reason = reason.strip_suffix(RECHECK_HINT).unwrap_or(&reason);
+                rows = wrapped(reason.trim_end_matches(" · "), columns);
+                limit - 1
+            } else {
+                limit
+            };
+            rows.truncate(message_limit);
+            if let Some(last) = rows.last_mut() {
+                *last = shortened(&format!("{last}…"), columns);
+            }
+            if dependency {
+                rows.push(RECHECK_HINT.to_owned());
+            }
+        }
         lines.extend(
-            rows.by_ref()
-                .take(2)
+            rows.into_iter()
                 .map(|line| Line::styled(line, Style::new().fg(tone))),
         );
-        if rows.next().is_some()
-            && let Some(line) = lines.last_mut()
-        {
-            *line = Line::styled(
-                shortened(&format!("{line}…"), columns),
-                Style::new().fg(tone),
-            );
-        }
     }
     lines
 }

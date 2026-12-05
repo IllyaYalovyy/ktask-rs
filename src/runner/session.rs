@@ -27,7 +27,8 @@ use std::{
 const STARTUP_BUSY: &str = "busy";
 
 pub fn supervisor_alive(service: &Service) -> Result<bool> {
-    Workspace::supervisor_alive(&service.project_root()?)
+    Ok(Workspace::supervisor_alive(&service.project_root()?)?
+        || Workspace::live_lease(&service.setup_workspace()?)?.is_some())
 }
 
 /// Called after a committed answer, approval or Human acknowledgment. The
@@ -197,22 +198,46 @@ pub(super) fn background_observed(
     )
 }
 
+pub(crate) fn dependency_recheck(
+    service: &mut Service,
+    paths: &Paths,
+    target: crate::application::VersionedTask,
+) -> Result<()> {
+    service.require_dependency_recheck(target)?;
+    launch_background(
+        service,
+        paths,
+        &Options {
+            dependency_recheck: Some(target),
+            ..Options::default()
+        },
+    )
+}
+
 pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -> Result<()> {
-    let workspace = Workspace::acquire(&service.project_root()?)?;
-    if let Some(request) = &options.storage_resume {
-        service.require_storage_resume(&request.pause)?;
+    if service.launch_storage_pause()?.is_some() {
+        // Match the observer's preflight before attempting to join a storage continuation.
+        let workspace = Workspace::acquire(&service.project_root()?)?;
+        if let Some(request) = &options.storage_resume {
+            service.require_storage_resume(&request.pause)?;
+        }
+        workspace::git_identity(&workspace.root)?;
+        drop(workspace);
+        check_run_environment(service)?;
     }
-    workspace::git_identity(&workspace.root)?;
-    drop(workspace);
-    check_run_environment(service)?;
     launch_background(service, paths, options)
 }
 
 pub(super) fn check_observed_start(service: &mut Service, task: &Task) -> Result<()> {
     let root = service.project_root()?;
-    workspace::git_identity(&root)?;
-    check_startup_git(service, &root, task)?;
-    check_run_environment(service)
+    if Workspace::common_dir(&root)?.is_some() {
+        check_startup_git(service, &root, task)?;
+    }
+    if service.launch_storage_pause()?.is_some() {
+        workspace::git_identity(&root)?;
+        check_run_environment(service)?;
+    }
+    Ok(())
 }
 
 fn check_run_environment(service: &mut Service) -> Result<()> {
@@ -282,6 +307,11 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
         command
             .arg("--observed-launch")
             .arg(serde_json::to_string(claim).expect("serializable launch reservation"));
+    }
+    if let Some(target) = options.dependency_recheck {
+        command
+            .arg("--recheck-dependency")
+            .arg(serde_json::to_string(&target).expect("serializable recheck target"));
     }
     if let Some(request) = &options.storage_resume {
         let payload = serde_json::to_string(request).map_err(std::io::Error::other)?;

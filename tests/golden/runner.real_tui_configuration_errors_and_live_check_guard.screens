@@ -1,47 +1,47 @@
 @@ MISSING CHECKS · 70x22 · keyboard
- project : ○ #1 Configuration preflight
+ project : ! #1 Configuration preflight
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────╮
-│Run blocked                                                         │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → – Push                                    │
-│Why: Missing check and role models                                  │
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
+│Needs dependency · <t> · attempt 1 of 3                             │
+│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
+│→ ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Why: Project execution setup. No enabled check can verify the task. │
+│Run ktask check-set build --command true. Acceptable versions: Not  │
+│versioned · Recheck asks the remediator to look again               │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• command conflict: Configure an ││Goal: Create result.txt containi…│
-│  enabled check in Configuration…││Proof: result.txt contains verif…│
-│• revision 2 saved               ││                                 │
+│• Supervisor yielded this        ││Goal: Create result.txt containi…│
+│  attempt for resume             ││Proof: result.txt contains verif…│
+│• Project execution setup. No    ││                                 │
+│  enabled check can verify the…  ││                                 │
+│• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
 │                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
-command conflict: Configure an enabled check in Configuration > Check…
+[r Recheck] [p Pause] [s Stop] [o Report] [D Mark done] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MISSING MODELS · 70x22 · keyboard
  project : ○ #1 Configuration preflight
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Run blocked                                                         │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → – Push                                    │
-│Why: Missing execution model                                        │
+│‖ Setup <t> → – Baseline → ○ Implement → ✓ Repair <t> → ○ Verify    │
+│→ ○ Review → ○ Validate → ○ Commit → – Push                         │
+│Why: Configure all four task roles in Models (codex, claude or      │
+│opencode); defaults only apply to new tasks                         │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• command conflict: Configure    ││Goal: Create result.txt containi…│
 │  all four task roles in Models… ││Proof: result.txt contains verif…│
-│• command conflict: Configure an ││                                 │
-│  enabled check in Configuration…││                                 │
 │• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
+│• Back to Pending; the next Run  ││                                 │
+│  starts fresh                   ││                                 │
+│• Stopped by owner               ││                                 │
+│• Supervisor yielded this        ││                                 │
+│  attempt for resume             ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+[u Readiness] [r Run] [p Pause] [o Report] [D Mark done] [F8 More]
 command conflict: Configure all four task roles in Models (codex, cla…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHECK GUARD · 70x22 · keyboard

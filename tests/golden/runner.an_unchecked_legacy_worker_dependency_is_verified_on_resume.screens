@@ -10,11 +10,11 @@
 │• Unverified worker dependency request. Resume  ││Goal: Create result.txt containing verified     │
 │  to verify it against the task                 ││Proof: result.txt contains verified             │
 │• Current task attempt recorded                 ││                                                │
-│• All prerequisites verified; Run resumes the   ││                                                │
-│  task                                          ││                                                │
 │• executable /bin/sh required for baseline: The ││                                                │
 │  owner explicitly requires a shell for this…   ││                                                │
 │• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -68,10 +68,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Unverified worker dependency request. Resume to verify it against ││Goal: Create result.txt containing verified                         │
 │  the task                                                          ││Proof: result.txt contains verified                                 │
 │• Current task attempt recorded                                     ││                                                                    │
-│• All prerequisites verified; Run resumes the task                  ││                                                                    │
 │• executable /bin/sh required for baseline: The owner explicitly    ││                                                                    │
 │  requires a shell for this task                                    ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

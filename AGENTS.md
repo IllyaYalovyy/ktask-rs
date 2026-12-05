@@ -125,12 +125,15 @@
 - The project owns check commands, native-output adapters and setup directions.
   ktask consumes the versioned records in docs/REPORTING.md, retains the raw transcript,
   and presents owner actions and readiness rechecks. It never derives results from native
-  framework logs or runs a project installer.
-- The owner manages project dependencies. When a build or test lacks a prerequisite, ktask
-  explains what is missing and why, gives the owner the install command or manual step when
-  the evidence names one, pauses, and verifies on explicit recheck. Never install, provision,
-  or change dependencies for a supervised project, including through an agent fix. Keep
-  project-specific SDKs, emulators and provisioning out of ktask.
+  framework logs.
+- Before a prerequisite can stop execution, the remediator reads its source, reproduction,
+  current machine evidence, task discussion and owner answers. It decides whether it is met,
+  relaxes or removes unjustified requirements, installs and verifies inside the project, or
+  gives the owner one exact action with the reason and acceptable versions. Only the remediator
+  may install, with writes confined to the project and its own tool directories and without
+  privileges. Install and verification output goes in Git-ignored locations so it stays out
+  of task checkpoints. Host setup belongs to the owner. Recheck takes another remediator turn and
+  continues the same attempt when ready. Dependency turns do not spend the remediation budget.
 - Reviewers and the final judge are read-only and never run anything: review holds the Clean
   Code bar on the diff, the final judge checks the evidence is complete. The remediator may
   build, test and edit. Carry the original task's round count across replans. Permission and

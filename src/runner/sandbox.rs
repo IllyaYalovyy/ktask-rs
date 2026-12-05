@@ -43,6 +43,18 @@ impl Sandbox {
         })
     }
 
+    /// An installer gets the project and scratch, with Git and supervisor records protected.
+    pub fn for_dependency_install(project: &Path, paths: &Paths, network: bool) -> Result<Self> {
+        let mut sandbox = Self::for_project(project, paths)?;
+        let project = project.canonicalize()?;
+        sandbox.read_only.retain(|path| path != &project);
+        sandbox.read_only_root = true;
+        sandbox.network = network;
+        sandbox.private_processes = true;
+        sandbox.rebound.push(project);
+        Ok(sandbox)
+    }
+
     /// An agent fix works as the account: the host stays writable for it, but `protected`
     /// paths are read-only (never the project's own folder inside one of them), it gains
     /// no privileges, and it can neither see nor signal other processes.
@@ -134,6 +146,9 @@ impl Sandbox {
         }
         if self.private_processes {
             command.args(["--unshare-pid", "--proc", "/proc"]);
+            if self.read_only_root {
+                command.args(["--unshare-ipc", "--dev", "/dev", "--cap-drop", "ALL"]);
+            }
         }
         command.arg("--bind").arg(scratch).arg(scratch);
         if !self.network {

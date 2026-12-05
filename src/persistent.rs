@@ -159,12 +159,20 @@ impl StoredWorkspace {
         let mut readiness = crate::readiness::inspect(&self.service, task, active);
         screen.current_situation =
             facts.map(|facts| facts.situation(runtime, &readiness.summary()));
+        screen.dependency_decline_restriction = None;
         if let (Some(task), Some(situation)) = (task, &screen.current_situation) {
             let dependencies = if *situation == domain::situation::Situation::Dependency {
                 self.service.dependencies(task.id).unwrap_or_default()
             } else {
                 Vec::new()
             };
+            let attempt = task.attempts.last().map(|attempt| attempt.id);
+            if !dependencies.iter().any(|d| d.can_decline(attempt)) {
+                screen.dependency_decline_restriction = dependencies
+                    .iter()
+                    .filter(|d| d.awaits_resolution(attempt))
+                    .find_map(|d| d.decline_restriction());
+            }
             domain::explanation::Explanation::refresh(
                 &mut screen.current_explanation,
                 task,
@@ -175,12 +183,17 @@ impl StoredWorkspace {
         } else {
             screen.current_explanation = None;
         }
-        if let Some(setup) = screen
-            .current_explanation
-            .as_ref()
-            .and_then(|message| message.setup.as_ref())
-        {
-            readiness.lines.insert(0, setup.clone());
+        if let Some(explanation) = &screen.current_explanation {
+            if let Some(setup) = &explanation.setup {
+                readiness.lines.insert(0, setup.clone());
+            } else if matches!(
+                &explanation.message,
+                domain::explanation::Message::DependencyDecision(_)
+            ) {
+                readiness
+                    .lines
+                    .insert(0, explanation.message.summary("r Recheck"));
+            }
         }
         screen.readiness = Some(readiness);
         Ok(())
@@ -434,22 +447,11 @@ impl StoredWorkspace {
                 .and_then(|paths| {
                     let id = screen.current().expect("current dependency").id;
                     let target = self.target(id)?;
-                    self.service
-                        .recheck_dependencies(
-                            target,
-                            &paths.cache.join("workers"),
-                            &paths.executable,
-                        )
+                    crate::runner::dependency_recheck(&mut self.service, &paths, target)
                         .map_err(|e| e.to_string())
                 });
             match result {
-                Ok(true) => {
-                    self.committed(screen, "Dependency wait cleared · r continues the task")
-                }
-                Ok(false) => self.committed(
-                    screen,
-                    "Dependency not verified · u Readiness shows the observed result",
-                ),
+                Ok(()) => self.committed(screen, "Dependency recheck started"),
                 Err(error) => screen.message(error),
             }
             return;
@@ -476,21 +478,6 @@ impl StoredWorkspace {
         let current = screen.current().map(|task| task.id as i64);
         match result {
             Ok(TerminalLaunch::Admitted) => {
-                if self
-                    .service
-                    .current_task()
-                    .ok()
-                    .flatten()
-                    .is_some_and(|task| {
-                        task.state() == crate::application::lifecycle::State::NeedsDependency
-                    })
-                {
-                    self.committed(
-                        screen,
-                        "Dependency not verified · u Readiness shows the observed result",
-                    );
-                    return;
-                }
                 self.committed(screen, RUN_STARTED);
             }
             Ok(TerminalLaunch::Pending) => {
@@ -644,7 +631,7 @@ impl StoredWorkspace {
             .dependencies(task.id)
             .map_err(|e| e.to_string())?
             .into_iter()
-            .filter(|d| d.awaits_resolution(attempt))
+            .filter(|d| d.can_decline(attempt))
             .map(|d| {
                 let req = d.requirement;
                 (

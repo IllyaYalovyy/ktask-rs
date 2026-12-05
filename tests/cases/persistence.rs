@@ -13,11 +13,21 @@ use std::path::{Path, PathBuf};
 fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history() -> Result {
     use ktask_rs_mk3::application::dependency::Requirement;
     for mouse in [false, true] {
-        let scratch = support::sandbox()?;
-        let root = scratch.path();
-        let mut service = service(root)?;
+        let fixture = super::runner::Fixture::new()?;
+        let root = fixture.scratch.path();
+        let mut service = Service::find(fixture.db()?, &fixture.root)?.ok_or("fixture project")?;
         let tasks: Vec<_> = (1..=220)
-            .map(|n| definition(&format!("Dependency fixture {n}")))
+            .map(|n| {
+                let mut task = definition(&format!("Dependency fixture {n}"));
+                task.models = ktask_rs_mk3::application::ROLES.map(|role| {
+                    Some(ModelConfig {
+                        provider: "codex".into(),
+                        model: role.into(),
+                        effort: None,
+                    })
+                });
+                task
+            })
             .collect();
         let ids = service.create(&tasks, None, true)?;
         for id in &ids[..110] {
@@ -29,10 +39,10 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
                 "fixture history",
             )?;
         }
-        let executable = root.join("fixture-rg");
+        let executable = root.join("bin/fixture-rg");
         let requirement = Requirement {
             kind: "executable".into(),
-            item: executable.to_string_lossy().into_owned(),
+            item: "fixture-rg".into(),
             version: Some("14.1.1".into()),
             scope: "project".into(),
             stage: "baseline".into(),
@@ -45,13 +55,9 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             },
             &requirement,
         )?;
-        let current_target = target(&mut service, ids[110])?;
-        assert!(!service.recheck_dependencies(
-            current_target,
-            &root.join("cache/workers"),
-            Path::new(env!("CARGO_BIN_EXE_ktask-dev"))
-        )?);
         drop(service);
+        fixture.ok(&["stop-after", "111"])?;
+        fixture.ok(&["run"])?;
         let mut t = terminal_at(root, 100, 28)?;
         let current = t.screen("dependency current", |s| {
             s.contains(" : ! #111 ") && s.contains("r Recheck")
@@ -63,8 +69,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("u")?;
         }
         let readiness = t.screen("dependency readiness", |s| {
-            support::dialog_text(s, "Execution readiness", None)
-                .contains("rg: command not found → install/configure externally")
+            support::dialog_text(s, "Execution readiness", None).contains("rg: command not found")
         })?;
         crate::support::record("dependency readiness", mouse, &readiness);
         t.send("\x1b")?;
@@ -86,12 +91,11 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             t.send("r")?;
         }
         t.screen("configuration recheck still missing", |s| {
-            s.contains("Dependency not verified")
+            s.contains("Dependency recheck started")
         })?;
         t.send("\x1b")?;
         t.screen("return from configuration", |s| {
-            s.contains("#111 Dependency fixture 111")
-                && s.contains("Why: Make fixture-rg 14.1.1 executable")
+            s.contains("#111 Dependency fixture 111") && s.contains("The fixture check needs it.")
         })?;
         if mouse {
             t.click("2 Queue")?;
@@ -125,9 +129,7 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         } else {
             t.send("r")?;
         }
-        t.screen("dependency rechecked", |s| {
-            s.contains("Dependency wait cleared") && s.contains(" : ○ #111 ")
-        })?;
+        t.screen("dependency rechecked", |s| s.contains(" : ○ #112 "))?;
         t.send("q")?;
         t.finish()?;
     }
@@ -156,13 +158,13 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
                     reproduction: "missing-tool: command not found".into(),
                 },
             )?;
-            let target = target(&mut service, id)?;
-            assert!(!service.recheck_dependencies(
-                target,
-                &root.join("cache/workers"),
-                Path::new(env!("CARGO_BIN_EXE_ktask-dev"))
-            )?);
             drop(service);
+            let db = Database::open_in(&root.join("state/ktask-dev"))?;
+            db.connection().execute(
+                "UPDATE task_requirements SET state='waiting', observed='MISSING: missing-tool' WHERE task_id=?1",
+                [id],
+            )?;
+            drop(db);
             let mut t = terminal_at(root, cols, rows)?;
             let waiting = t.screen("setup dependency in the workflow", |s| {
                 s.contains(" : ! #1 ")
@@ -5173,7 +5175,9 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         "REAL RUN PREFLIGHT",
         false,
         &t.screen("non-project workspace cannot run", |s| {
-            s.contains("Project must be the Git repository root") || s.contains("not a git")
+            s.contains("Needs dependency")
+                && s.contains("not a Git repository root")
+                && s.contains("executable not found on PATH")
         })?,
     );
     t.kill()?;
@@ -5182,9 +5186,19 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         "REAL RESTART",
         false,
         &t.screen("persisted", |s| {
-            s.contains("Real durable task") && s.contains(" : ○ #1 ")
+            s.contains("Real durable task")
+                && s.contains(" : ! #1 ")
+                && s.contains("executable not found on PATH")
         })?,
     );
+    t.send("s")?;
+    t.screen("stop the setup-only attempt", |s| {
+        s.contains("Stop #1 Real durable task")
+    })?;
+    t.send("\x13")?;
+    t.screen("returned to Pending without a workspace", |s| {
+        s.contains(" : ○ #1 ") && !s.contains("Stop #1")
+    })?;
     t.send("c")?;
     t.screen("stored model", |s| {
         s.contains("Execution provider/model") && s.contains("codex/worker-v2")
@@ -5210,7 +5224,8 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         snapshot.queue[0].definition().definition.title,
         "Renamed durable task"
     );
-    assert!(snapshot.queue[0].attempts.is_empty());
+    assert_eq!(snapshot.queue[0].attempts.len(), 1);
+    assert_eq!(snapshot.queue[0].attempts[0].state, "interrupted");
     Ok(())
 }
 

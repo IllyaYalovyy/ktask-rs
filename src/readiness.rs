@@ -1,6 +1,8 @@
 //! Read-only launch inspection for the Current Task screen.
 use crate::{
-    application::{ROLES, Service, Task, lifecycle::Action as TaskAction, situation},
+    application::{
+        ROLES, Service, Task, dependency::Dependency, lifecycle::Action as TaskAction, situation,
+    },
     runner::{provider::Provider, workspace},
 };
 use std::{fs::File, path::Path, process::Command};
@@ -76,6 +78,51 @@ impl Readiness {
                 self.lines
                     .push(format!("BLOCK · {name}: {reason} → {action}"));
             }
+        }
+    }
+
+    fn check_dependency(&mut self, dependency: Dependency) {
+        let name = format!(
+            "{} {}{} · {}",
+            dependency.requirement.kind,
+            dependency.requirement.item,
+            dependency
+                .requirement
+                .version
+                .as_ref()
+                .map_or(String::new(), |v| format!(" {v}")),
+            dependency.requirement.stage
+        );
+        if let Some(action) = dependency.decline_restriction() {
+            if dependency.state == "satisfied" {
+                self.check(&name, Ok(()), "");
+            } else {
+                self.check(
+                    &name,
+                    Err(dependency
+                        .necessity_reason
+                        .unwrap_or(dependency.requirement.reproduction)),
+                    action,
+                );
+            }
+        } else if let Some(reason) = dependency.requirement.unsupported_probe() {
+            self.check(
+                &name,
+                Err(reason),
+                "decline or recheck to resolve the request",
+            );
+        } else if dependency.state == "satisfied" {
+            self.check(&name, Ok(()), "");
+        } else {
+            self.check(
+                &name,
+                Err(format!(
+                    "{} · {}",
+                    dependency.observed.as_deref().unwrap_or("Not checked"),
+                    dependency.requirement.reproduction
+                )),
+                "install/configure externally, then r Recheck",
+            );
         }
     }
 
@@ -246,36 +293,7 @@ pub(crate) fn inspect(
                 .into_iter()
                 .filter(|dependency| dependency.probe_ready())
             {
-                let name = format!(
-                    "{} {}{} · {}",
-                    dependency.requirement.kind,
-                    dependency.requirement.item,
-                    dependency
-                        .requirement
-                        .version
-                        .as_ref()
-                        .map_or(String::new(), |v| format!(" {v}")),
-                    dependency.requirement.stage
-                );
-                if let Some(reason) = dependency.requirement.unsupported_probe() {
-                    report.check(
-                        &name,
-                        Err(reason),
-                        "decline or recheck to resolve the request",
-                    );
-                } else if dependency.state == "satisfied" {
-                    report.check(&name, Ok(()), "");
-                } else {
-                    report.check(
-                        &name,
-                        Err(format!(
-                            "{} · {}",
-                            dependency.observed.as_deref().unwrap_or("Not checked"),
-                            dependency.requirement.reproduction
-                        )),
-                        "install/configure externally, then r Recheck",
-                    );
-                }
+                report.check_dependency(dependency);
             }
         }
         Err(error) => return Readiness::refresh_error(&error.to_string()),
