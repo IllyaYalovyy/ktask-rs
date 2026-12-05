@@ -1648,6 +1648,87 @@ exec /usr/bin/git "$@"
 }
 
 #[test]
+fn history_credits_a_direct_push_after_a_crash_and_remote_advance() -> Result {
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            assert_direct_push_after_remote_advance(cols, rows, mouse)?;
+        }
+    }
+    Ok(())
+}
+
+fn assert_direct_push_after_remote_advance(cols: u16, rows: u16, mouse: bool) -> Result {
+    let f = Fixture::new()?;
+    let _observer = super::hold_fixture_observer(&f)?;
+    let bare = remote(&f)?;
+    f.git(&["remote", "set-url", "origin", "../remote.git"])?;
+    f.ok(&["delivery", "--mode", "direct"])?;
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        br#"#!/bin/sh
+case " $* " in
+ *" push "*) /usr/bin/git "$@" || exit $?; touch "$HOME/push-done"; sleep 30; exit 0;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    f.add("Recover direct push receipt")?;
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    support::eventually("direct push landed before acknowledgement", || {
+        Ok(f.scratch.path().join("push-done").exists().then_some(()))
+    })?;
+    runner.0.kill()?;
+    assert!(!runner.0.wait()?.success());
+    f.guardian_finished()?;
+    f.supervisor_stopped()?;
+    age_attempt_timestamps(&f)?;
+
+    let pushed = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
+    assert_eq!(remote_ref(&bare, "refs/heads/main")?, Some(pushed.clone()));
+    let receipt = || -> Result<(Option<String>, Option<String>)> {
+        Ok(f.db()?.connection().query_row(
+            "SELECT pending_head,pushed_head FROM attempt_delivery",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?)
+    };
+    assert_eq!(receipt()?, (Some(pushed.clone()), None));
+
+    peer_commit(&f, "main", "remote.txt")?;
+    let advanced = f.git_in(&bare, &["rev-parse", "main"])?.trim().to_owned();
+    assert_ne!(advanced, pushed);
+    assert_eq!(f.git_in(&bare, &["rev-parse", "main^"])?.trim(), pushed);
+
+    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    t.screen("interrupted push can resume", |s| s.contains("r Resume"))?;
+    press(&mut t, mouse, "r Resume", "r")?;
+    t.screen("rebased task finished", |s| s.contains("Queue complete."))?;
+    press(&mut t, mouse, "3 History", "3")?;
+    t.screen("finished task in history", |s| {
+        shows_view(s, "History") && s.contains(" Done ")
+    })?;
+    press(&mut t, mouse, "Enter Details", "\r")?;
+    let verified = format!("Verified revision: {advanced}");
+    let details = t.screen("verified remote revision in History", |s| {
+        s.contains(&verified)
+    })?;
+    let confirmed = format!("Push confirmed for {pushed}");
+    assert!(details.contains(&confirmed), "{details}");
+    support::record("DIRECT PUSH BEFORE REMOTE ADVANCE", mouse, &details);
+    press(&mut t, mouse, "Close", "\x1b")?;
+    t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
+    t.send("q")?;
+    t.finish()?;
+
+    assert_eq!(receipt()?, (None, Some(pushed)));
+    assert_eq!(remote_ref(&bare, "refs/heads/main")?, Some(advanced));
+    one_attempt(&f)?;
+    f.supervisor_stopped()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn successful_pr_push_interrupted_before_ack_reconciles_before_new_remote_base() -> Result {
     let f = pr_fixture()?;
     support::write_executable(

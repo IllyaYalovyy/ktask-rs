@@ -977,7 +977,7 @@ pub(super) fn publish(
     summary: &str,
     head: &str,
 ) -> DeliveryResult<DeliveryOutcome> {
-    let delivery = service.attempt_delivery(run)?;
+    let mut delivery = service.attempt_delivery(run)?;
     if delivery.mode == "local" {
         return Ok(DeliveryOutcome::Done(summary.into()));
     }
@@ -1035,6 +1035,14 @@ pub(super) fn publish(
         return Err(Error::Conflict(
             "The destination does not contain the verified baseline; retained commits cannot be published there automatically".into(),
         ).into());
+    }
+    // Record the pushed commit before integration can move the checkpoint to a newer tip.
+    if delivery.mode == "direct"
+        && let Some((pending, _)) = service.pending_delivery_push(run)?
+        && is_ancestor(&ctx.workspace.root, &pending, &base)?
+    {
+        service.record_direct_push(run, &pending)?;
+        delivery.pushed_head = Some(pending);
     }
     if !is_ancestor(&ctx.workspace.root, &base, head)? {
         if ctx.workspace.head()? != head || !ctx.workspace.clean()? {
@@ -1144,11 +1152,15 @@ pub(super) fn publish(
                 return Err(DeliveryError::Retry(format!("Git push failed: {err}")));
             }
         }
+        if delivery.mode == "direct" {
+            service.record_direct_push(run, &current)?;
+            delivery.pushed_head = Some(current.clone());
+        }
     }
     if delivery.mode == "pr" {
         service.record_delivery_tip(run, service.delivery_owned_tip()?.as_deref(), &current)?;
     } else {
-        service.record_direct_push(run, &current)?;
+        service.delivery_stage(run, Stage::Pushed, None, None)?;
     }
     if delivery.mode == "pr"
         && git(&ctx.workspace.root, &["rev-parse", "HEAD^{tree}"])?
@@ -1170,16 +1182,13 @@ pub(super) fn publish(
             "{summary}; pull request {url}"
         )));
     }
-    Ok(DeliveryOutcome::Done(format!(
-        "{summary}; published {} to {}/{}",
-        current,
-        delivery.remote,
-        if delivery.mode == "direct" {
-            &delivery.base_branch
-        } else {
-            delivery.branch.as_deref().unwrap()
-        }
-    )))
+    let destination = format!("{}/{}", delivery.remote, delivery.base_branch);
+    let report = if delivery.pushed_head.as_deref() == Some(&current) {
+        format!("{summary}; published {current} to {destination}")
+    } else {
+        format!("{summary}; verified {current} on {destination}")
+    };
+    Ok(DeliveryOutcome::Done(report))
 }
 
 fn remote_tip(

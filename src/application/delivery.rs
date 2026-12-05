@@ -111,7 +111,7 @@ impl Service {
                             THEN d.checkpoint_head END, d.pushed_head),
                     coalesce(a.state='succeeded' AND a.head_commit IN (a.base_commit,d.fetched_base),0),
                     d.mode,d.remote,d.destination_url,d.base_branch,d.branch,
-                    coalesce(d.pushed_head,CASE WHEN d.mode=?8 AND d.stage=?6
+                    coalesce(d.pushed_head,CASE WHEN d.mode=?8 AND d.stage=?6 AND d.pending_head IS NULL
                                               THEN d.checkpoint_head END),
                     d.pending_head,d.pr_url,o.state,o.observed_at_ms,older.id,previous.pushed_head
              FROM attempts a
@@ -179,14 +179,17 @@ impl Service {
         tx.commit().map_err(Into::into)
     }
 
-    pub(crate) fn record_direct_push(&mut self, run: &Run, head: &str) -> Result<()> {
-        require(self.db.connection().execute(
-            "UPDATE attempt_delivery SET stage=?3,pushed_head=?4,pending_head=NULL,pending_tip=NULL
-             WHERE attempt_id=?1 AND mode='direct' AND checkpoint_head=?4 AND EXISTS(
+    /// Confirm the pending push even if the checkpoint has since changed.
+    pub(crate) fn record_direct_push(&self, run: &Run, head: &str) -> Result<()> {
+        require(
+            self.db.connection().execute(
+                "UPDATE attempt_delivery SET pushed_head=?3,pending_head=NULL,pending_tip=NULL
+             WHERE attempt_id=?1 AND mode='direct' AND pending_head=?3 AND EXISTS(
                 SELECT 1 FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running')",
-            params![run.attempt,run.token,Stage::Pushed,head],
-        )? == 1, "Delivery attempt ownership lost")?;
-        self.delivery_report(run, Stage::Pushed)
+                params![run.attempt, run.token, head],
+            )? == 1,
+            "Direct push intent or delivery ownership lost",
+        )
     }
 
     pub(crate) fn record_open_pr(&mut self, run: &Run, url: &str, at: i64) -> Result<()> {

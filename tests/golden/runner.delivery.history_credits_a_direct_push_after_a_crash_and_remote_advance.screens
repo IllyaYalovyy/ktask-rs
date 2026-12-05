@@ -1,0 +1,58 @@
+@@ DIRECT PUSH BEFORE REMOTE ADVANCE · 70x22 · keyboard+mouse
+ project : No current task
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Recover direct push receipt                                      │
+│Outcome: Verified AI success                                        │
+│Delivery: origin/main                                               │
+│Remote: ../remote.git                                               │
+│No new commit                                                       │
+│Verified revision: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx         │
+│Push confirmed for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx         │
+│Last attempt #1: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds; verified                   │
+│xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx on origin/main             │
+│                                                                    │
+│#1 v5 · Done · ai                                                   │
+│Recover direct push receipt                                         │
+│Actions: Copy to queue                                              │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] │
+│[Copy]                                                              │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DIRECT PUSH BEFORE REMOTE ADVANCE · 120x34 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │#1 Recover direct push receipt                                              │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · F│Delivery: origin/main                                                       │────────────────────╮
+│› #1   Done     Reco│Remote: ../remote.git                                                       │receipt             │
+│                    │No new commit                                                               │cess · AI · finished│
+│                    │Verified revision: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                 │                    │
+│                    │Push confirmed for xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                 │                    │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │txt containing      │
+│                    │passed after 0 repair rounds; verified                                      │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx on origin/main                     │                    │
+│                    │                                                                            │ntains verified     │
+│                    │#1 v5 · Done · ai                                                           │                    │
+│                    │Recover direct push receipt                                                 │w tokens            │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Recover direct push receipt                            │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │cution / none       │
+│                    │Goal: Create result.txt containing verified                                 │ / none             │
+│                    │Acceptance: 1: result.txt contains verified                                 │lidation / none     │
+│                    │execution: codex/execution / none                                           │emediation / none   │
+│                    │review: codex/review / none                                                 │ctive <t> · waited <t>│
+│                    │validation: codex/validation / none                                         │80 · cache read 120 │
+│                    │remediation: codex/remediation / none                                       │tput 30 · 210 new   │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
+│                    │Task usage: 210 new tokens                                                  │                    │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
+│                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+#1 [Enter Details] [C│                                                                            │ Stats] [F8 More]
+Run started          ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
