@@ -750,7 +750,7 @@ dependencies = [
 
 [[package]]
 name = "ktask-rs-mk3"
-version = "0.87.3"
+version = "0.87.4"
 dependencies = [
  "clap",
  "nix 0.31.3",

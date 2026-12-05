@@ -85,7 +85,7 @@ pub fn summary(task: &Task) -> Value {
     let pending = task.pending_revision();
     let state = task.state();
     json!({"id":task.id,"version":task.version,"state":state,"actions":state.actions().iter().map(|a| a.label()).collect::<Vec<_>>(),"lifecycle":task.lifecycle,"status":task.status,"order_key":task.order_key,"stop_after_completion":task.stop_after_completion,
-        "discussion_messages":task.discussion.total,"new_discussion_messages":task.discussion.new,
+        "discussion_messages":task.discussion.total,"new_discussion_messages":task.discussion.new,"remediated":task.remediated,
         "title":selected.definition.title,"kind":selected.definition.kind,"category":selected.definition.category,"lenses":selected.definition.lenses,"selected_revision":selected.number,"pending_revision":pending.map(|r| r.number), "attempts_used":task.attempts_used,
         "origin_task_id":task.origin_task_id,"origin_attempt_id":task.origin_attempt_id,"follow_ups":task.follow_ups.iter().map(|(id,title)| json!({"id":id,"title":title})).collect::<Vec<_>>()})
 }

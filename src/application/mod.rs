@@ -414,6 +414,8 @@ pub struct Task {
     pub revisions: Vec<Revision>,
     pub attempts: Vec<Attempt>,
     pub attempts_used: i64,
+    /// Whether a remediator turn was recorded on any attempt of this task.
+    pub remediated: bool,
     /// Attempts before this count belong to earlier runs; Run and Retry restart the limits.
     pub counted_from: i64,
     /// When the task completed, failed-skipped, was cancelled or superseded; None while open.

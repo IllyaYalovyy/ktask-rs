@@ -243,7 +243,7 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
             crate::support::record("legacy dependency paused", mouse, &paused);
             press(&mut terminal, mouse, "r Resume", "r")?;
             let done = terminal.screen("legacy dependency dismissed and task completed", |s| {
-                s.contains("Queue complete")
+                support::finished(s) && s.contains("Queue complete")
             })?;
             crate::support::record("legacy dependency completed", mouse, &done);
             terminal.send("q")?;
@@ -731,7 +731,9 @@ fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
             t.send(RETRO_REASON)?;
             press(&mut t, mouse, "Apply", "\x13")?;
             let completed = t.screen("Same attempt completed without the SDK", |s| {
-                s.contains("Queue complete") && !s.contains("Decline dependency")
+                support::finished(s)
+                    && s.contains("Queue complete")
+                    && !s.contains("Decline dependency")
             })?;
             support::record("Dependency declined and task complete", mouse, &completed);
             let task = finished_declined_attempt(&f, attempt)?;
@@ -1445,7 +1447,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
         })?;
         press(&mut t, mouse, "r Resume", "r")?;
         let complete = t.screen("dependency resumed completion", |s| {
-            s.contains("Queue complete")
+            support::finished(s) && s.contains("Queue complete")
         })?;
         crate::support::record("dependency live complete", mouse, &complete);
         let done = f.ok(&["show", "1"])?;
@@ -2911,7 +2913,7 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
                 terminal.send("r")?;
             }
             let completed = terminal.screen("explicit retry starts the task", |s| {
-                s.contains("Queue complete.") && s.contains("Run started")
+                support::finished(s) && s.contains("Queue complete.") && s.contains("Run started")
             })?;
             crate::support::record("RETRY COMPLETED", mouse, &completed);
         }
@@ -5850,7 +5852,9 @@ fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
         } else {
             t.send("r")?;
         }
-        let done = t.screen("run completed", |s| s.contains("Queue complete."))?;
+        let done = t.screen("run completed", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("RUN AFTER STOP PRESERVED", mouse, &done);
         f.supervisor_stopped()?;
         assert_eq!(
@@ -6056,7 +6060,7 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
     ] {
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
         let current = terminal.screen("observer completed recovered queue", |screen| {
-            screen.contains("Queue complete.")
+            support::finished(screen) && screen.contains("Queue complete.")
         })?;
         support::record("RECOVERED QUEUE", mouse, &current);
         if mouse {
@@ -7699,7 +7703,7 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
             "KILLED SUPERVISOR RESUMED",
             mouse,
             &t.screen("resumed attempt completed", |s| {
-                s.contains("Queue complete.")
+                support::finished(s) && s.contains("Queue complete.")
             })?,
         );
         let after = f.ok(&["show", "1"])?;
@@ -10482,7 +10486,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
             "TENTH REVIEW RESUMED",
             mouse,
             &t.screen("accepted by the remediator", |s| {
-                s.contains("Queue complete.")
+                support::finished(s) && s.contains("Queue complete.")
             })?,
         );
         let outcome = f.ok(&["show", "1"])?["attempts"][0]["outcome"].clone();
@@ -12414,7 +12418,9 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
         t.send("Human answer: keep it")?;
         t.screen("entered answer", |s| s.contains("Human answer: keep it"))?;
         press(&mut t, mouse, "Apply", "\r")?;
-        let complete = t.screen("complete", |s| s.contains("Queue complete."))?;
+        let complete = t.screen("complete", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("ANSWERED REMEDIATION COMPLETE", mouse, &complete);
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{done}");
@@ -12955,7 +12961,9 @@ fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Re
         crate::support::record(
             "RESUMED",
             mouse,
-            &t.screen("resumed", |s| s.contains("Queue complete."))?,
+            &t.screen("resumed", |s| {
+                support::finished(s) && s.contains("Queue complete.")
+            })?,
         );
         let after = f.ok(&["show", "1"])?;
         assert_eq!(after["state"], "done");
@@ -13243,7 +13251,9 @@ fn real_tui_runner_mouse_pause_keyboard_resume_and_live_history() -> Result {
     crate::support::record(
         "COMPLETE",
         true,
-        &t.screen("complete", |s| s.contains("Queue complete."))?,
+        &t.screen("complete", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?,
     );
     t.click("3 History")?;
     crate::support::record(
@@ -14737,7 +14747,9 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
         } else {
             reopened.send("r")?;
         }
-        let completed = reopened.screen("run after repair", |s| s.contains("Queue complete."))?;
+        let completed = reopened.screen("run after repair", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("READINESS RETRIED", mouse, &completed);
         reopened.send("q")?;
         reopened.finish()?;
@@ -15689,7 +15701,7 @@ fn readiness_shows_live_supervisor_and_worker_owners_without_taking_their_locks(
             t.send("r")?;
         }
         let completed = t.screen("run after ownership release", |s| {
-            s.contains("Queue complete.")
+            support::finished(s) && s.contains("Queue complete.")
         })?;
         crate::support::record("READINESS OWNERS LAUNCHED", mouse, &completed);
         assert_eq!(
@@ -16876,8 +16888,13 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
                 !s.contains("Quit ktask?") && s.contains("│Running ·")
             })?;
             press(&mut t, mouse, "p Pause", "p")?;
+            // The label reads Paused from the request on; the pause has settled only once the
+            // supervisor has yielded and Resume is offered.
             let paused = t.screen("paused while marked", |s| {
-                s.contains("│Paused ·") && marked(s)
+                s.contains("│Paused ·")
+                    && marked(s)
+                    && s.contains("Supervisor yielded this")
+                    && s.contains("[r Resume]")
             })?;
             crate::support::record("PAUSED MARKED", mouse, &paused);
             t.send("q")?;
@@ -16996,6 +17013,7 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
         // Retry kept the code and restarted the limits: the one allowed attempt counts anew.
         let original = f.ok(&["show", "1"])?;
         assert_eq!(original["lifecycle"], "succeeded");
+        assert_eq!(original["remediated"], true);
         assert_eq!(original["attempts_used"], 1);
         assert_eq!(original["definition"]["attempt_limit"], 1);
         assert_eq!(original["attempts"].as_array().unwrap().len(), 2);
@@ -17013,6 +17031,13 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
             |r| r.get(0),
         )?;
         assert_eq!(retry_opening, "check", "Retry continues from the checks");
+        let retry_remediated: bool = db.connection().query_row(
+            "SELECT EXISTS(SELECT 1 FROM attempt_steps s JOIN attempts a ON a.id=s.attempt_id
+                WHERE a.task_id=1 AND a.number=2 AND s.role='remediation')",
+            [],
+            |r| r.get(0),
+        )?;
+        assert!(!retry_remediated);
         f.no_scratch()?;
     }
     Ok(())
@@ -17950,7 +17975,9 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
         } else {
             t.send("r")?;
         }
-        let complete = t.screen("resumed before reset", |s| s.contains("Queue complete."))?;
+        let complete = t.screen("resumed before reset", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("USAGE LIMIT RESUMED NOW", mouse, &complete);
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["lifecycle"], "succeeded");
@@ -18198,7 +18225,7 @@ fn review_failure_is_confirmed_repaired_and_queue_continues_automatically() -> R
             "REVIEW RECOVERY COMPLETE",
             mouse,
             &t.screen("queue completed after review repair", |s| {
-                s.contains("Queue complete.")
+                support::finished(s) && s.contains("Queue complete.")
             })?,
         );
         t.send("q")?;
@@ -18824,7 +18851,9 @@ fn readiness_refreshes_external_models_and_reports_reload_errors() -> Result {
         } else {
             t.send("r")?;
         }
-        let complete = t.screen("external model run", |s| s.contains("Queue complete."))?;
+        let complete = t.screen("external model run", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("READINESS EXTERNAL MODEL COMPLETE", mouse, &complete);
         t.send("q")?;
         t.finish()?;
@@ -18883,7 +18912,9 @@ fn readiness_lets_the_owner_resume_a_rate_limit_wait_at_once() -> Result {
         } else {
             t.send("r")?;
         }
-        let complete = t.screen("rate limit resumed", |s| s.contains("Queue complete."))?;
+        let complete = t.screen("rate limit resumed", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("READINESS RATE RESUMED", mouse, &complete);
         let after = f.ok(&["show", "1"])?;
         assert_eq!(after["attempts"].as_array().unwrap().len(), 1);
@@ -19425,6 +19456,84 @@ fn each_accepted_minor_finding_is_its_own_draft_and_one_without_a_task_is_not_fi
 }
 
 #[test]
+fn history_marks_remediated_tasks_beside_the_status() -> Result {
+    let f = Fixture::new()?;
+    let _observer = hold_fixture_observer(&f)?;
+    f.add("Completed after ordinary repairs")?;
+    f.fail_checks(2)?;
+    f.ok(&["run"])?;
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nexecution\nexecution\nreview\nvalidation\n"
+    );
+
+    let title = "Completed after a remediator took over and gave the worker a repair plan";
+    f.add(title)?;
+    fs::remove_file(f.scratch.path().join("check-runs"))?;
+    f.fail_checks(11)?;
+    f.ok(&["run"])?;
+    let history = f.ok(&["list", "--scope", "history"])?;
+    assert_eq!(history["count"], 2);
+    assert_eq!(history["tasks"][0]["id"], 2);
+    assert_eq!(history["tasks"][0]["status"], "succeeded");
+    assert_eq!(history["tasks"][0]["remediated"], true);
+    assert_eq!(history["tasks"][1]["id"], 1);
+    assert_eq!(history["tasks"][1]["status"], "succeeded");
+    assert_eq!(history["tasks"][1]["remediated"], false);
+    assert_eq!(f.ok(&["show", "2"])?["remediated"], true);
+    let report = f.process().args(["show", "2"]).output()?;
+    assert!(report.status.success());
+    assert!(String::from_utf8(report.stdout)?.contains("Remediated: yes"));
+
+    // Keep the Time column width independent of how long the fixture runs took.
+    f.db()?.connection().execute(
+        "UPDATE attempts SET active_ms=4000 WHERE task_id IN (1,2)",
+        [],
+    )?;
+    for (cols, rows) in [(70, 22), (120, 35)] {
+        for mouse in [false, true] {
+            let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            terminal.screen("before opening History", |s| s.contains("No current task"))?;
+            press(&mut terminal, mouse, "3 History", "3")?;
+            let screen = terminal.screen("both completed tasks in History", |s| {
+                shows_view(s, "History") && s.contains("Completed after ordinary")
+            })?;
+            let (row, marked) = screen
+                .lines()
+                .enumerate()
+                .find(|(_, line)| line.contains("#2   Done!"))
+                .expect(&screen);
+            let col = marked.chars().position(|c| c == '!').unwrap();
+            assert!(
+                terminal.foreground_at(col, row, (255, 199, 105)),
+                "{screen}"
+            );
+            assert!(marked.contains('…') && !marked.contains(title), "{screen}");
+            let normal = screen
+                .lines()
+                .find(|line| line.contains("#1   Done "))
+                .unwrap();
+            assert!(!normal.contains('!'), "{screen}");
+            support::record("REMEDIATED AND NORMAL HISTORY", mouse, &screen);
+
+            press(&mut terminal, mouse, "? Help", "?")?;
+            let help = terminal.screen("Help names the History glyph", |s| {
+                s.contains("! Remediator took over (History)")
+            })?;
+            support::record("HISTORY GLYPH HELP", mouse, &help);
+            press(&mut terminal, mouse, "Close", "\x1b")?;
+            terminal.screen("History after closing Help", |s| {
+                !s.contains("Keyboard help")
+            })?;
+            terminal.send("q")?;
+            terminal.finish()?;
+        }
+    }
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     let f = Fixture::new()?;
     // Only the remediator's own content passes the check.
@@ -19448,6 +19557,7 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     wait_for_check()?;
     let before = f.ok(&["current"])?;
+    assert_eq!(before["remediated"], true);
     let explanation = before["explanation"].as_str().unwrap_or_default();
     assert!(
         explanation.starts_with("Repair · Check build failed (exit 1)"),
@@ -19469,6 +19579,7 @@ fn remediator_fixes_the_work_itself_when_the_rounds_are_spent() -> Result {
     assert!(resumed.0.wait()?.success());
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
+    assert_eq!(task["remediated"], true);
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
     assert!(
         task["attempts"][0]["outcome"]

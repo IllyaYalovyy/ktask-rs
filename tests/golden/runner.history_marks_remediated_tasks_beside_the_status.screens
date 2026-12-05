@@ -1,0 +1,118 @@
+@@ REMEDIATED AND NORMAL HISTORY · 70x22 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ History · 2 shown / 2 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────╮
+│› #2   Done!    Completed after a remedia… <date> 1 <t> 280 tkn     │
+│  #1   Done     Completed after ordinary … <date> 1 <t> 210 tkn     │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [C Copy to queue] [V Reviews] [/ Search] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY GLYPH HELP · 70x22 · keyboard+mouse
+ project : No current task
+╭ Keyboard help ─────────────────────────────────────────────────────╮
+│1 Current  2 Queue  3 History  9 Config  0 Projects                 │
+│Tab / Shift-Tab: next / previous screen · Config: h About           │
+│Glyphs: ! needs owner (header) · ! Remediator took over (History)   │
+│Click tabs, rows, buttons, and fields; wheel scrolls.               │
+│F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
+│Drag body text to select; click Copy or press F6 for OSC 52.        │
+│Ctrl-Shift-C copies selection when terminal reports modifiers.      │
+│F2 selects a text pane; F2 again moves to the next pane.            │
+│Shift-arrows extend selection; Enter copies; Esc clears.            │
+│F7 releases mouse capture for native terminal selection.            │
+│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to  │
+│Pending)                                                            │
+│Current: D mark done, x cancel pending, R supersede pending         │
+│Current: c models/limits, e edit, b break down; v approve, n reject │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REMEDIATED AND NORMAL HISTORY · 120x35 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ History · 2 shown / 2 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 2 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #2   Done!    Completed after a remediator took… <date> 1 <t> 280 tkn     ││Completed after a remediator took over  │
+│  #1   Done     Completed after ordinary repairs <date> 1 <t> 210 tkn       ││and gave the worker a repair plan       │
+│                                                                            ││#2 · Verified AI success · AI · finished│
+│                                                                            ││<date>                                  │
+│                                                                            ││                                        │
+│                                                                            ││Goal: Create result.txt containing      │
+│                                                                            ││verified                                │
+│                                                                            ││                                        │
+│                                                                            ││Check: result.txt contains verified     │
+│                                                                            ││                                        │
+│                                                                            ││Attempts: 1 · 280 new tokens            │
+│                                                                            ││                                        │
+│                                                                            ││Models:                                 │
+│                                                                            ││Execution: codex/execution / none       │
+│                                                                            ││Review: codex/review / none             │
+│                                                                            ││Validation: codex/validation / none     │
+│                                                                            ││Remediation: codex/remediation / none   │
+│                                                                            ││Attempt 1 · Done · Active <t>           │
+│                                                                            ││15 calls · uncached 240 · cache read 160│
+│                                                                            ││· cache write 0 · output 40 · 280 new   │
+│                                                                            ││tokens                                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#2 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ HISTORY GLYPH HELP · 120x35 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 2 shown / │1 Current  2 Queue  3 History  9 Config  0 Projects                         │
+[f Filter: All] [/ Se│Tab / Shift-Tab: next / previous screen · Config: h About                   │
+╭ History · 1 / 2 · F│Glyphs: ! needs owner (header) · ! Remediator took over (History)           │────────────────────╮
+│› #2   Done!    Comp│Click tabs, rows, buttons, and fields; wheel scrolls.                       │mediator took over  │
+│  #1   Done     Comp│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │a repair plan       │
+│                    │Drag body text to select; click Copy or press F6 for OSC 52.                │cess · AI · finished│
+│                    │Ctrl-Shift-C copies selection when terminal reports modifiers.              │                    │
+│                    │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
+│                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │txt containing      │
+│                    │F7 releases mouse capture for native terminal selection.                    │                    │
+│                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
+│                    │Current: D mark done, x cancel pending, R supersede pending                 │ntains verified     │
+│                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
+│                    │Current: w answer, o report / raw log, u readiness, B stop after completion │w tokens            │
+│                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
+│                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
+│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │cution / none       │
+│                    │Queue/History: / search, f filter, Esc clear                                │ / none             │
+│                    │History: C copy to queue, V reviews, F failures                             │lidation / none     │
+│                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │emediation / none   │
+│                    │Home/End: first/last; End follows current output                            │ctive <t>           │
+│                    │Enter: inspect selected task; [ / ]: inspect attempts                       │240 · cache read 160│
+│                    │Details: s summary, v reviews, f failures, g results, o output, t           │tput 40 · 280 new   │
+│                    │transcripts                                                                 │                    │
+│                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
+│                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │
+│                    │S: project statistics; l: events; a: add; ?: help; q: quit                  │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
+#2 [Enter Details] [C│                                                                            │[E Export] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

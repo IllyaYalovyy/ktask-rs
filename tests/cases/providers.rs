@@ -490,7 +490,9 @@ fn real_tui_runs_a_claude_task_by_keyboard_and_mouse() -> Result {
         } else {
             t.send("r")?;
         }
-        let done = t.screen("claude complete", |s| s.contains("Queue complete."))?;
+        let done = t.screen("claude complete", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
         crate::support::record("CLAUDE COMPLETE", mouse, &done);
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["lifecycle"], "succeeded");

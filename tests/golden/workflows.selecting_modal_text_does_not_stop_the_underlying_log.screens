@@ -2,8 +2,8 @@
  demo workspace : ▶ #1 Recover a failed check
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │1 Current  2 Queue  3 History  9 Config  0 Projects                 │
-│Tab / Shift-Tab: next / previous screen                             │
-│Config: h About                                                     │
+│Tab / Shift-Tab: next / previous screen · Config: h About           │
+│Glyphs: ! needs owner (header) · ! Remediator took over (History)   │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
 │F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │
@@ -71,8 +71,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ▶ #1 Recover a failed check
  1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│1 Current  2 Queue  3 History  9 Config  0 Projects                         │th]─[o Close output]╮
-│Running · <t> · attem│Tab / Shift-Tab: next / previous screen                                     │                    │
-│○ Setup → – Baseline│Config: h About                                                             │                    │
+│Running · <t> · attem│Tab / Shift-Tab: next / previous screen · Config: h About                   │                    │
+│○ Setup → – Baseline│Glyphs: ! needs owner (header) · ! Remediator took over (History)           │                    │
 │                    │Click tabs, rows, buttons, and fields; wheel scrolls.                       │                    │
 ╰────────────────────│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │────────────────────╯
 ╭ Log · following ───│Drag body text to select; click Copy or press F6 for OSC 52.                │─────[Enter Details]╮

@@ -168,7 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  History · 1 shown / │#1 Show claim separately                                                    │
 [f Filter: All] [/ Se│Attempt 1 / 1 · #1 · revision 2 · failed                                    │
 ╭ History · 1 / 1 · F│Outcome: Remediation did not finish the task after 3 remediator turns. Work │────────────────────╮
-│› #1   Done     Show│and evidence are retained.                                                  │y                   │
+│› #1   Done!    Show│and evidence are retained.                                                  │y                   │
 │                    │                                                                            │I · finished <date> │
 │                    │Recorded steps (select Failures for findings)                               │                    │
 │                    │Step 1 · execution · succeeded · codex/execution                            │                    │

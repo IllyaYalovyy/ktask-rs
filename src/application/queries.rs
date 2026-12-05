@@ -34,7 +34,14 @@ impl Event {
     }
 }
 
-const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason, attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id, counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages";
+// Takeover survives interruption and retry. Read all attempts and distinguish the writable
+// remediator from read-only diagnoses, which also use the remediation role.
+const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason,
+    attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id,
+    counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages,
+    EXISTS(SELECT 1 FROM attempts a
+        JOIN attempt_steps s ON s.attempt_id=a.id JOIN ai_sessions ai ON ai.id=s.session_id
+        WHERE a.task_id=t.id AND s.role='remediation' AND ai.provider_scope LIKE '%#remediator')";
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,
@@ -69,6 +76,7 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
             total: r.get(13)?,
             new: r.get(14)?,
         },
+        remediated: r.get(15)?,
     })
 }
 fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
@@ -866,7 +874,7 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {TASK_COLUMNS} FROM task_details WHERE project_id = ?1 AND id = ?2"
+                    "SELECT {TASK_COLUMNS} FROM task_details t WHERE project_id = ?1 AND id = ?2"
                 ),
                 params![self.project_id, id],
                 task_row,
@@ -882,7 +890,7 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {TASK_COLUMNS} FROM current_tasks WHERE project_id = ?1 AND id = ?2 AND status = 'ready'"
+                    "SELECT {TASK_COLUMNS} FROM current_tasks t WHERE project_id = ?1 AND id = ?2 AND status = 'ready'"
                 ),
                 params![self.project_id, id],
                 task_row,
@@ -929,7 +937,7 @@ impl Service {
         let mut queue = Vec::new();
         let mut history = Vec::new();
         {
-            let mut stmt = tx.prepare_cached(&format!("SELECT {TASK_COLUMNS} FROM task_details WHERE project_id = ?1 ORDER BY {TASK_ORDER}"))?;
+            let mut stmt = tx.prepare_cached(&format!("SELECT {TASK_COLUMNS} FROM task_details t WHERE project_id = ?1 ORDER BY {TASK_ORDER}"))?;
             let rows = stmt.query_map([self.project_id], task_row)?;
             for row in rows {
                 let mut task = row?;

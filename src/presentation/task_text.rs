@@ -277,6 +277,10 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
     if task.stop_after_completion {
         text.push_str("Stop after completion\n");
     }
+    if detail == Detail::Full {
+        let answer = if task.remediated { "yes" } else { "no" };
+        let _ = writeln!(text, "Remediated: {answer}");
+    }
     if let (Some(origin), Some(attempt)) = (task.origin_task_id, task.origin_attempt_id) {
         text.push_str(&format!(
             "Follow-up from task #{origin}, attempt #{attempt}\n"
@@ -504,6 +508,7 @@ mod tests {
             status: "failed".into(),
             order_key: "a".into(),
             stop_after_completion: false,
+            remediated: false,
             origin_task_id: Some(2),
             origin_attempt_id: Some(5),
             follow_ups: vec![(9, "Later\twork".into())],

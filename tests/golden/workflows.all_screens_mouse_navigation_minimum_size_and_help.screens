@@ -295,8 +295,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ✗ #1 Recover a failed check
  1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
                      │1 Current  2 Queue  3 History  9 Config  0 Projects                         │            [h About]
-                     │Tab / Shift-Tab: next / previous screen                                     │
-╭ Config ────────────│Config: h About                                                             │────────────────────╮
+                     │Tab / Shift-Tab: next / previous screen · Config: h About                   │
+╭ Config ────────────│Glyphs: ! needs owner (header) · ! Remediator took over (History)           │────────────────────╮
 │Mouse: Enabled      │Click tabs, rows, buttons, and fields; wheel scrolls.                       │                    │
 │Simulation step dela│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │                    │
 │Planner approval: Au│Drag body text to select; click Copy or press F6 for OSC 52.                │                    │

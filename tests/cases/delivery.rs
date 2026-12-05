@@ -2349,6 +2349,7 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     let bare = f.scratch.path().join("remote.git");
     rejecting_pre_push_hook(&f)?;
     f.add("PR delivery behind a hook")?;
+    let _observer = super::hold_fixture_observer(&f)?;
     let branch = {
         f.ok(&["run"])?;
         f.git(&["branch", "--show-current"])?
@@ -2561,16 +2562,19 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
             remote_ref(&bare, &format!("refs/heads/{}", branch.trim()))?,
             Some(f.git(&["rev-parse", "HEAD"])?.trim().into()),
         );
-        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        let history = f.ok(&["list", "--scope", "history"])?;
+        assert_eq!(history["tasks"][0]["status"], "succeeded");
+        assert_eq!(history["tasks"][0]["remediated"], false);
         let recheck = "↶ Repair → Verify · Worktree changed since verification";
         for (cols, rows) in [(70, 22), (120, 35)] {
             for mouse in [false, true] {
                 let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
                 t.screen("run one has finished", |s| s.contains("No current task"))?;
                 press(&mut t, mouse, "3 History", "3")?;
-                t.screen("delivered release in history", |s| {
-                    shows_view(s, "History") && s.contains(" Done ")
-                })?;
+                t.screen(
+                    "delivered release in history without a remediation marker",
+                    |s| shows_view(s, "History") && s.contains(" Done "),
+                )?;
                 press(&mut t, mouse, "g Path", "g")?;
                 let path = t.screen(
                     "delivery failure retained in history with the same time",

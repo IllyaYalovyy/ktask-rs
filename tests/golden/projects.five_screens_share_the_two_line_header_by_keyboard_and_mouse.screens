@@ -281,8 +281,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
  Projects · 2 re│1 Current  2 Queue  3 History  9 Config  0 Projects                         │
- Click a project│Tab / Shift-Tab: next / previous screen                                     │
-╭ Projects · 1 /│Config: h About                                                             │───────────────╮
+ Click a project│Tab / Shift-Tab: next / previous screen · Config: h About                   │
+╭ Projects · 1 /│Glyphs: ! needs owner (header) · ! Remediator took over (History)           │───────────────╮
 │› * alpha-app M│Click tabs, rows, buttons, and fields; wheel scrolls.                       │               │
 │    beta-lib  I│F8 opens More. Use shown keys or arrows and Enter. Esc closes.              │--------------/│
 │               │Drag body text to select; click Copy or press F6 for OSC 52.                │00/alpha-app   │
@@ -550,8 +550,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │1 Current  2 Queue  3 History  9 Config  0 Projects                 │
-│Tab / Shift-Tab: next / previous screen                             │
-│Config: h About                                                     │
+│Tab / Shift-Tab: next / previous screen · Config: h About           │
+│Glyphs: ! needs owner (header) · ! Remediator took over (History)   │
 │Click tabs, rows, buttons, and fields; wheel scrolls.               │
 │F8 opens More. Use shown keys or arrows and Enter. Esc closes.      │
 │Drag body text to select; click Copy or press F6 for OSC 52.        │

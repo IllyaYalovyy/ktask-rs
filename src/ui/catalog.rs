@@ -32,17 +32,19 @@ const MODEL: &[Column] = &[Column {
 pub(super) struct Entry {
     pub id: usize,
     pub status: Status,
+    remediated: bool,
     pub title: String,
     /// Cells right of the title, one per column.
     pub cells: Vec<String>,
     discussion: DiscussionCell,
 }
 
-/// A laid-out row: "#id Status " in the status color, the title padded to fill the width,
-/// then the cells, each column as wide as its widest cell.
+/// A laid-out row with a styled status and optional marker, then the padded title and cells.
 #[derive(Debug, PartialEq, Eq)]
 pub(super) struct Row {
     pub prefix: String,
+    marker: &'static str,
+    gap: String,
     pub title: String,
     pub cells: String,
     new_messages: String,
@@ -93,7 +95,7 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
         .max(3);
     let status_width = entries
         .iter()
-        .map(|entry| entry.status.label().len())
+        .map(|entry| entry.status.label().len() + usize::from(entry.remediated))
         .max()
         .unwrap_or(0)
         .max(8);
@@ -114,11 +116,10 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
     entries
         .iter()
         .map(|entry| {
-            let prefix = format!(
-                "#{:<id_width$} {:<status_width$} ",
-                entry.id,
-                entry.status.label()
-            );
+            let status = entry.status.label();
+            let prefix = format!("#{:<id_width$} {status}", entry.id);
+            let marker = if entry.remediated { "!" } else { "" };
+            let gap = " ".repeat(status_width + 1 - status.len() - marker.len());
             let mut cells: String = entry
                 .cells
                 .iter()
@@ -138,13 +139,16 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
                 cells.push_str(&pad);
                 cells.push_str(&entry.discussion.total);
             }
-            let title_width = width
-                .saturating_sub(self::width(&prefix) + self::width(&cells) + new_messages.len());
+            let title_width = width.saturating_sub(
+                prefix.len() + marker.len() + gap.len() + self::width(&cells) + new_messages.len(),
+            );
             let title = shortened(&entry.title, title_width);
-            let gap = " ".repeat(title_width.saturating_sub(self::width(&title)));
+            let title_pad = " ".repeat(title_width.saturating_sub(self::width(&title)));
             Row {
                 prefix,
-                title: title + &gap,
+                marker,
+                gap,
+                title: title + &title_pad,
                 cells,
                 new_messages,
             }
@@ -398,6 +402,11 @@ pub(super) fn draw(
                 Entry {
                     id: task.id,
                     status,
+                    remediated: app.view == View::History
+                        && app
+                            .backend
+                            .stored_task(task.id)
+                            .is_some_and(|task| task.remediated),
                     title: tagged(task, revision),
                     discussion: if app.view == View::Queue {
                         DiscussionCell::from_counts(task.discussion)
@@ -418,6 +427,8 @@ pub(super) fn draw(
             .map(|(row, entry)| {
                 ListItem::new(Line::from(vec![
                     Span::styled(row.prefix, Style::new().fg(status_color(entry.status))),
+                    Span::styled(row.marker, Style::new().fg(WARN)),
+                    Span::raw(row.gap),
                     Span::raw(row.title),
                     Span::raw(row.cells),
                     Span::styled(row.new_messages, Style::new().fg(WARN)),
@@ -470,6 +481,7 @@ mod tests {
         Entry {
             id,
             status,
+            remediated: false,
             title: title.into(),
             cells: cells.iter().map(|cell| (*cell).into()).collect(),
             discussion: DiscussionCell::default(),
@@ -506,12 +518,21 @@ mod tests {
             HISTORY,
             60,
         );
-        assert_eq!(rows[0].prefix, "#7   Done      ");
-        assert_eq!(rows[1].prefix, "#120 Cancelled ");
+        assert_eq!(rows[0].prefix, "#7   Done");
+        assert_eq!(rows[0].gap, "      ");
+        assert_eq!(rows[1].prefix, "#120 Cancelled");
+        assert_eq!(rows[1].gap, " ");
         assert_eq!(rows[0].cells, " Oct 26 23:32  1  $0.08");
         assert_eq!(rows[1].cells, " -            12 $12.34");
         for row in &rows {
-            assert_eq!(width(&(row.prefix.clone() + &row.title + &row.cells)), 60);
+            assert_eq!(
+                width(&row.prefix)
+                    + width(row.marker)
+                    + row.gap.len()
+                    + width(&row.title)
+                    + width(&row.cells),
+                60
+            );
         }
     }
 
@@ -527,7 +548,8 @@ mod tests {
             &[],
             24,
         );
-        assert_eq!(rows[0].prefix, "#1   Pending  ");
+        assert_eq!(rows[0].prefix, "#1   Pending");
+        assert_eq!(rows[0].gap, "  ");
         assert_eq!(rows[0].title, "A title f…");
         assert_eq!(rows[0].cells, "");
     }
