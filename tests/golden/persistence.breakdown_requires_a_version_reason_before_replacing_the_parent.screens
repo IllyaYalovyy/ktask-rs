@@ -1,0 +1,52 @@
+@@ version reason in breakdown proposal · 70x22 · keyboard+mouse
+ project : ○ #1 Plan the versioned check
+╭ Breakdown proposal · replace task ─────────────────────────────────╮
+│2 subtask(s) before original:                                       │
+│• Plan the implementation                                           │
+│  Implement the first part                                          │
+│  Criteria: First part works                                        │
+│• Verify the result                                                 │
+│  Verify the second part                                            │
+│  Criteria: All checks pass                                         │
+│  Requires executable fixture-tool =3.1 · schema-check.sh:          │
+│fixture-tool 3.1 emits schema v1                                    │
+│Reason: Work is easier to verify in two steps.                      │
+│                                                                    │
+│Apply supersedes the original; attempts stay in History. Approval   │
+│follows planner preference. Cancel changes nothing.                 │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ version reason in breakdown proposal · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the versioned check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → ╭ Breakdown proposal · replace task ─────────────────────────────────────────╮h         │
+╰──────────│2 subtask(s) before original:                                               │──────────╯
+╭ Activity │• Plan the implementation                                                   │r Details]╮
+│• Task cre│  Implement the first part                                                  │ified     │
+│          │  Criteria: First part works                                                │          │
+│          │• Verify the result                                                         │          │
+│          │  Verify the second part                                                    │          │
+│          │  Criteria: All checks pass                                                 │          │
+│          │  Requires executable fixture-tool =3.1 · schema-check.sh: fixture-tool 3.1 │          │
+│          │emits schema v1                                                             │          │
+│          │Reason: Work is easier to verify in two steps.                              │          │
+│          │                                                                            │          │
+│          │Apply supersedes the original; attempts stay in History. Approval follows   │          │
+│          │planner preference. Cancel changes nothing.                                 │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

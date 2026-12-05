@@ -16,8 +16,8 @@
 │  it. The fixture check needs it. Make the tool…││                                                │
 │• executable missing-runtime-tool:              ││                                                │
 │  missing-runtime-tool. The probe could not use…││                                                │
-│• executable missing-runtime-tool required for  ││                                                │
-│  execution: fixture tool: command not found    ││                                                │
+│• executable missing-runtime-tool ≥1.2.3 · The  ││                                                │
+│  fixture requires the tool API in version…     ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
 │                                                ││                                                │

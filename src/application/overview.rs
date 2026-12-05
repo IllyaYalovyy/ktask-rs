@@ -185,7 +185,7 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                        WHERE attempt_id=t.latest_attempt_id AND phase='replanned'),
                 (SELECT json_group_array(json_array(q.id,q.kind,q.item,q.required_version,
                             q.stage,q.reproduction,q.state,q.observed,q.requested_by_kind,
-                            q.attempt_id,q.necessity,a.state) ORDER BY q.id)
+                            q.attempt_id,q.necessity,a.state,q.version_bound,q.version_reason,q.version_dropped) ORDER BY q.id)
                    FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
                    WHERE q.task_id=t.id AND q.project_id=t.project_id)
          FROM task_details t JOIN projects p ON p.id=t.project_id

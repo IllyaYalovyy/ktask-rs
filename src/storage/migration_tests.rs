@@ -203,6 +203,47 @@ fn v1_reconciliation_copies_data_and_rejects_incompatible_columns() -> Result {
 }
 
 #[test]
+fn v1_reconciliation_preserves_a_requirement_without_a_version_reason() -> Result {
+    let sql = ALL[0].sql.lines()
+        .filter(|line| !(line.starts_with("    version_bound TEXT")
+            || line.starts_with("    version_reason TEXT")
+            || line.starts_with("    version_dropped INTEGER")
+            || line.starts_with("    CHECK (required_version IS NOT NULL")
+            || line.starts_with("    CHECK (version_bound='minimum'")))
+        .map(|line| if line.starts_with("CREATE UNIQUE INDEX ux_task_requirement_identity") {
+            "CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), scope, stage);"
+        } else { line })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let mut db = Connection::open_in_memory()?;
+    apply(
+        &mut db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: Box::leak(sql.into_boxed_str()),
+        }],
+    )?;
+    db.execute_batch(
+        "INSERT INTO projects(name,root_path,created_at_ms) VALUES ('project',x'2f70726f6a656374',1);
+         INSERT INTO tasks(project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+              VALUES (1,'1','ready','human',1,1);
+         INSERT INTO task_requirements(id,project_id,task_id,kind,item,required_version,scope,stage,
+              reproduction,requested_by_kind,requested_by,state,observed,created_at_ms)
+              VALUES (9,1,1,'executable','tool','1.2.3','project','baseline',
+                      'tool missing','human','owner','waiting','MISSING: tool',1);",
+    )?;
+    for _ in 0..2 {
+        apply(&mut db, ALL)?;
+        assert_eq!(count(&db, "schema_migrations"), 1);
+        assert_eq!(db.query_row(
+            "SELECT id, required_version, version_bound, version_reason, version_dropped, state, observed FROM task_requirements",
+            [], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?, r.get::<_, Option<String>>(3)?, r.get::<_, bool>(4)?, r.get::<_, String>(5)?, r.get::<_, String>(6)?)),
+        )?, (9, "1.2.3".into(), "minimum".into(), None, false, "waiting".into(), "MISSING: tool".into()));
+    }
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Result {
     let scratch = sandbox()?;
     let path = scratch.path().join("knowledge.sqlite3");

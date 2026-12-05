@@ -253,8 +253,18 @@ pub fn parse_remediation(text: &str) -> Result<Remediation> {
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct BreakdownProposal {
-    pub tasks: Vec<RepairTask>,
+    pub tasks: Vec<BreakdownTask>,
     pub reason: String,
+}
+
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct BreakdownTask {
+    pub title: String,
+    pub goal: String,
+    pub criteria: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub requirements: Vec<crate::application::dependency::Requirement>,
 }
 
 /// The subtasks of a breakdown: ordinary tasks of the broken-down task's kind and category.
@@ -262,29 +272,43 @@ pub fn breakdown_definitions(
     proposal: &BreakdownProposal,
     defaults: [Option<ModelConfig>; 4],
     parent: &crate::application::Definition,
-) -> Vec<crate::application::Definition> {
+) -> Vec<crate::application::PlannedTask> {
     proposal
         .tasks
         .iter()
-        .map(|t| crate::application::Definition {
-            title: t.title.clone(),
-            goal: t.goal.clone(),
-            kind: parent.kind,
-            category: parent.category.clone(),
-            lenses: parent.lenses.clone(),
-            criteria: t.criteria.clone(),
-            models: defaults.clone(),
-            attempt_limit: Some(3),
-            timeout_ms: None,
-            stage_timeout_ms: None,
-            check_runs: 1,
+        .map(|t| crate::application::PlannedTask {
+            definition: crate::application::Definition {
+                title: t.title.clone(),
+                goal: t.goal.clone(),
+                kind: parent.kind,
+                category: parent.category.clone(),
+                lenses: parent.lenses.clone(),
+                criteria: t.criteria.clone(),
+                models: defaults.clone(),
+                attempt_limit: Some(3),
+                timeout_ms: None,
+                stage_timeout_ms: None,
+                check_runs: 1,
+            },
+            requirements: t.requirements.clone(),
         })
         .collect()
 }
 
 pub fn breakdown_schema() -> Value {
+    let requirement = json!({"type":"object","additionalProperties":false,
+    "required":["kind","item","version","version_bound","version_reason","scope","stage","reproduction"],
+    "properties":{
+        "kind":{"type":"string","enum":["executable","capability","sdk_component","registered_tool"]},
+        "item":{"type":"string"},"version":{"type":["string","null"]},
+        "version_bound":{"type":"string","enum":["minimum","exact","maximum"]},
+        "version_reason":{"type":["string","null"]},
+        "scope":{"type":"string","enum":["task","project","host"]},
+        "stage":{"type":"string","enum":["baseline","execution","check","review","validation"]},
+        "reproduction":{"type":"string"}
+    }});
     json!({"type":"object","additionalProperties":false,"required":["tasks","reason"],"properties":{
-        "tasks":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["title","goal","criteria"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}}}}},
+        "tasks":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["title","goal","criteria","requirements"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}},"requirements":{"type":"array","maxItems":16,"items":requirement}}}},
         "reason":{"type":"string"}
     }})
 }
@@ -299,7 +323,8 @@ pub fn propose_breakdown(
     cwd: &std::path::Path,
 ) -> Result<BreakdownProposal> {
     let prompt = format!(
-        "You are a read-only task planner. Do not edit files or run commands. Break this task into one or more ordinary, independently verifiable subtasks in execution order. Preserve the full goal and acceptance checks across them. Return tasks and a short reason.\nTask: {title}\nGoal: {goal}\nAcceptance checks:\n{}",
+        "You are a read-only task planner. Do not edit files or run commands. Break this task into one or more ordinary, independently verifiable subtasks in execution order. Preserve the full goal and acceptance checks across them. Return tasks and a short reason. List any local tool prerequisites for each task in requirements. {} Use null for version and version_reason when naming the tool alone. Use minimum by default and choose exact or maximum only when the quoted evidence supports that bound.\nTask: {title}\nGoal: {goal}\nAcceptance checks:\n{}",
+        crate::application::prompt::VERSION_REQUIREMENT,
         criteria
             .iter()
             .enumerate()
@@ -319,7 +344,11 @@ pub fn propose_breakdown(
         paths,
         cwd,
     )?;
-    let proposal: BreakdownProposal = serde_json::from_str(&response)
+    parse_breakdown(&response)
+}
+
+fn parse_breakdown(response: &str) -> Result<BreakdownProposal> {
+    let proposal: BreakdownProposal = serde_json::from_str(response)
         .map_err(|e| Error::Conflict(format!("Invalid breakdown proposal: {e}")))?;
     if proposal.reason.trim().is_empty()
         || proposal.tasks.is_empty()
@@ -331,6 +360,11 @@ pub fn propose_breakdown(
         })
     {
         return Err(Error::Conflict("Invalid breakdown task proposal".into()));
+    }
+    for task in &proposal.tasks {
+        for requirement in &task.requirements {
+            requirement.validate()?;
+        }
     }
     Ok(proposal)
 }

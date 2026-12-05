@@ -633,16 +633,9 @@ impl StoredWorkspace {
             .into_iter()
             .filter(|d| d.can_decline(attempt))
             .map(|d| {
-                let req = d.requirement;
                 (
                     d.id,
-                    format!(
-                        "{DEPENDENCY_LABEL_PREFIX}{} {} {}{}",
-                        d.id,
-                        req.kind,
-                        req.item,
-                        req.version.map_or_else(String::new, |v| format!(" {v}"))
-                    ),
+                    format!("{DEPENDENCY_LABEL_PREFIX}{} {}", d.id, d.label()),
                 )
             })
             .collect::<Vec<_>>();
@@ -1129,6 +1122,20 @@ impl StoredWorkspace {
         project_view::inspect_attempt(dialog, task, record, &evidence)
     }
 
+    fn with_requirements(&self, task: i64, text: String) -> String {
+        match self.service.dependencies(task) {
+            Ok(dependencies) if dependencies.is_empty() => text,
+            Ok(dependencies) => {
+                let labels = dependencies
+                    .iter()
+                    .map(|dependency| dependency.label())
+                    .collect::<Vec<_>>();
+                format!("Prerequisites\n{}\n\n{text}", labels.join("\n"))
+            }
+            Err(error) => format!("Prerequisites unavailable: {error}\n\n{text}"),
+        }
+    }
+
     fn check_history_pr(&mut self, screen: &mut Screen) {
         let Some(dialog) = screen.dialog.as_mut() else {
             return;
@@ -1545,15 +1552,18 @@ impl Backend for StoredWorkspace {
             let has_recorded_pr =
                 matches!(&delivery, Ok(Some(receipt)) if receipt.pr_url.is_some());
             return InspectBody {
-                text: project_view::history_details(task, attempt, delivery),
+                text: self.with_requirements(
+                    task.id,
+                    project_view::history_details(task, attempt, delivery),
+                ),
                 has_recorded_pr,
             };
         }
-        match task.attempts.get(attempt) {
+        let text = match task.attempts.get(attempt) {
             Some(record) => self.inspect_attempt(screen, dialog, task, record),
             None => project_view::inspect_overview(task),
-        }
-        .into()
+        };
+        self.with_requirements(task.id, text).into()
     }
 
     fn history_pr_checking(&self) -> Option<usize> {
@@ -1723,12 +1733,18 @@ fn breakdown_review(
         proposal
             .tasks
             .iter()
-            .map(|t| format!(
-                "• {}\n  {}\n  Criteria: {}",
-                t.title,
-                t.goal,
-                t.criteria.join("; ")
-            ))
+            .map(|t| {
+                let mut text = format!(
+                    "• {}\n  {}\n  Criteria: {}",
+                    t.title,
+                    t.goal,
+                    t.criteria.join("; ")
+                );
+                for requirement in &t.requirements {
+                    text.push_str(&format!("\n  Requires {}", requirement.label()));
+                }
+                text
+            })
             .collect::<Vec<_>>()
             .join("\n"),
         proposal.reason,

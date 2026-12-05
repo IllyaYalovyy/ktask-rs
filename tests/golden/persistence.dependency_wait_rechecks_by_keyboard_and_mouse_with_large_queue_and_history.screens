@@ -6,7 +6,8 @@
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
 │→ ○ Commit → – Push                                                                               │
 │Why: fixture-rg. The probe could not use it. The fixture check needs it. Make the tool available  │
-│on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again          │
+│on PATH. Acceptable versions: 14.1.1 or newer · Recheck asks the remediator to look again         │
+│Version ≥14.1.1 · The baseline requires rg 14.1.1 search behavior                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Persist a real task                       │
@@ -15,7 +16,6 @@
 │• Current task attempt recorded                 ││                                                │
 │• Stop after completion set                     ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -33,18 +33,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow │Run blocked · 1 blocker(s)                                                  │[o Report]╮
 │Needs depe│                                                                            │          │
 │✓ Setup  0│fixture-rg. The probe could not use it. The fixture check needs it. Make    │          │
-│→ ○ Commit│the tool available on PATH. Acceptable versions: 1.2.3 or newer · Recheck   │          │
+│→ ○ Commit│the tool available on PATH. Acceptable versions: 14.1.1 or newer · Recheck  │          │
 │Why: fixtu│asks the remediator to look again                                           │vailable  │
-│on PATH. A│BLOCK · executable fixture-rg 14.1.1 · baseline: MISSING: fixture-rg is not │          │
-╰──────────│executable on PATH · rg: command not found → install/configure externally,  │──────────╯
-╭ Activity │then r Recheck                                                              │r Details]╮
-│• Supervis│OK · Execution state                                                        │          │
-│• fixture-│OK · Project checks                                                         │          │
-│  fixture │OK · Approval                                                               │          │
-│• Current │OK · Task                                                                   │          │
-│• Stop aft│OK · execution model                                                        │          │
-│• Task cre│OK · review model                                                           │          │
-│          │OK · validation model                                                       │          │
+│on PATH. A│BLOCK · executable fixture-rg ≥14.1.1 · The baseline requires rg 14.1.1     │n         │
+│Version ≥1│search behavior · baseline: MISSING: fixture-rg is not executable on PATH · │          │
+╰──────────│rg: command not found → install/configure externally, then r Recheck        │──────────╯
+╭ Activity │OK · Execution state                                                        │r Details]╮
+│• Supervis│OK · Project checks                                                         │          │
+│• fixture-│OK · Approval                                                               │          │
+│  fixture │OK · Task                                                                   │          │
+│• Current │OK · execution model                                                        │          │
+│• Stop aft│OK · review model                                                           │          │
+│• Task cre│OK · validation model                                                       │          │
 │          │OK · remediation model                                                      │          │
 │          │OK · Writable workers (execution and repair) · Agent network Off · Codex    │          │
 │          │OK · Codex CLI                                                              │          │

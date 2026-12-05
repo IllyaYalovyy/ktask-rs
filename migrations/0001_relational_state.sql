@@ -603,6 +603,10 @@ CREATE TABLE task_requirements (
     kind TEXT NOT NULL CHECK (kind IN ('executable', 'sdk_component', 'capability', 'registered_tool')),
     item TEXT NOT NULL CHECK (length(trim(item)) BETWEEN 1 AND 160),
     required_version TEXT CHECK (length(trim(required_version)) BETWEEN 1 AND 80),
+    version_bound TEXT NOT NULL DEFAULT 'minimum' CHECK (version_bound IN ('minimum', 'exact', 'maximum')),
+    -- Old declarations retain their version even when no reason was recorded.
+    version_reason TEXT CHECK (length(trim(version_reason)) BETWEEN 1 AND 240),
+    version_dropped INTEGER NOT NULL DEFAULT 0 CHECK (version_dropped IN (0, 1)),
     scope TEXT NOT NULL CHECK (scope IN ('task', 'project', 'host')),
     stage TEXT NOT NULL CHECK (stage IN ('baseline', 'execution', 'check', 'review', 'validation')),
     reproduction TEXT NOT NULL CHECK (length(trim(reproduction)) BETWEEN 1 AND 1024),
@@ -620,11 +624,13 @@ CREATE TABLE task_requirements (
     created_at_ms INTEGER NOT NULL,
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
+    CHECK (required_version IS NOT NULL OR (version_bound='minimum' AND version_reason IS NULL AND version_dropped=0)),
+    CHECK (version_bound='minimum' OR version_reason IS NOT NULL),
     CHECK ((decline_reason IS NULL AND declined_by_kind IS NULL AND declined_by IS NULL)
         OR (decline_reason IS NOT NULL AND declined_by_kind IS NOT NULL AND declined_by IS NOT NULL
             AND necessity IS 'dismissed' AND state='satisfied'))
 ) STRICT;
-CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), scope, stage);
+CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), version_bound, scope, stage);
 CREATE INDEX ix_task_requirements_pending ON task_requirements(task_id, state);
 
 CREATE TABLE attempts (

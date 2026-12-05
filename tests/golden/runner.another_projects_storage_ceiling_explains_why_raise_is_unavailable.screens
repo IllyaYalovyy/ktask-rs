@@ -4,7 +4,7 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Capacity limit                                                                                                        │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least 6299649  │
+│Why: Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at least 6307841  │
 │bytes.                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
@@ -48,7 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Capacity limit                                                                                         │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push              │
 │Why: Another project's storage_max_bytes caps the shared budget at 1048576 bytes. Raise it there to at │
-│least 6299649 bytes.                                                                                   │
+│least 6307841 bytes.                                                                                   │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Create result.txt containing verified       │

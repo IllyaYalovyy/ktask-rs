@@ -2129,7 +2129,10 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `attempt_id` | INTEGER | yes | Discovering live attempt, if any. |
 | `kind` | TEXT | no | executable and capability have local probes. sdk_component and registered_tool are recorded but dismissed before entering a wait. |
 | `item` | TEXT | no | Prerequisite identity, such as an executable name or local capability path. |
-| `required_version` | TEXT | yes | Exact version token. |
+| `required_version` | TEXT | yes | Version token interpreted using the bound. |
+| `version_bound` | TEXT | no | `minimum` (default), `exact`, or `maximum`. Both limits are inclusive. |
+| `version_reason` | TEXT | yes | Short evidence for the bound. Required for new versioned declarations. Older rows can have no reason. |
+| `version_dropped` | INTEGER | no | The remediator verified the tool and removed its version constraint while retaining the original request. |
 | `scope` | TEXT | no | task, project, or host. |
 | `stage` | TEXT | no | baseline, execution, check, review, or validation. |
 | `reproduction` | TEXT | no | Bounded observed failure and reproduction. |
@@ -2149,7 +2152,7 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 - PK `(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 - FK `(task_id, project_id)` → `tasks(id, project_id)`.
-- Index `ux_task_requirement_identity`: `UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), scope, stage)`.
+- Index `ux_task_requirement_identity`: `UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), version_bound, scope, stage)`.
 - Index `ix_task_requirements_pending`: `INDEX ix_task_requirements_pending ON task_requirements(task_id, state)`.
 
 ### task_revisions

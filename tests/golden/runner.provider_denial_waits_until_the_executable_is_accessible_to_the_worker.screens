@@ -6,9 +6,10 @@
 │✓ Setup <t> → –│missing-runtime-tool. Worker access is still denied. The test runs this     │→ ○ Commit     │
 │→ – Push       │tool. Make the executable accessible to the worker. Acceptable versions:    │               │
 │Why: missing-ru│1.2.3 or newer · Recheck asks the remediator to look again                  │xecutable      │
-│accessible to t│BLOCK · executable missing-runtime-tool 1.2.3 · execution:                  │o look again   │
-╰───────────────│PROVIDER_DENIED|Worker access is still denied; repair the tool, then        │───────────────╯
-╭ Activity ─────│Recheck. Observed: FAILED: --version exited 1:                              │[Enter Details]╮
+│accessible to t│BLOCK · executable missing-runtime-tool ≥1.2.3 · The fixture requires the   │o look again   │
+│Version ≥1.2.3 │tool API in version 1.2.3 · execution: PROVIDER_DENIED|Worker access is     │               │
+╰───────────────│still denied; repair the tool, then Recheck. Observed: FAILED: --version    │───────────────╯
+╭ Activity ─────│exited 1:                                                                   │[Enter Details]╮
 │• Supervisor yi│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/bin/│ified          │
 │• missing-runti│missing-runtime-tool: line 3:                                               │               │
 │  denied. The t│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/outs│               │
@@ -23,7 +24,6 @@
 │               │OK · validation model                                                       │               │
 │               │OK · remediation model                                                      │               │
 │               │OK · Writable workers (execution and repair) · Agent network Off · Codex    │               │
-│               │OK · Codex CLI                                                              │               │
 │               │Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │               │                                                                            │               │
 │               │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │               │

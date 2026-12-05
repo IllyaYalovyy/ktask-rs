@@ -403,6 +403,13 @@ pub(super) fn lines(
                 .map(|line| Line::styled(line, Style::new().fg(tone))),
         );
     }
+    if let Some(version) = app
+        .current_explanation
+        .as_ref()
+        .and_then(|item| item.version_text())
+    {
+        append_summary(&mut lines, &format!("Version {version}"), columns, tone);
+    }
     lines
 }
 

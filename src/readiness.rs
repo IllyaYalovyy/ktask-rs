@@ -82,17 +82,7 @@ impl Readiness {
     }
 
     fn check_dependency(&mut self, dependency: Dependency) {
-        let name = format!(
-            "{} {}{} · {}",
-            dependency.requirement.kind,
-            dependency.requirement.item,
-            dependency
-                .requirement
-                .version
-                .as_ref()
-                .map_or(String::new(), |v| format!(" {v}")),
-            dependency.requirement.stage
-        );
+        let name = format!("{} · {}", dependency.label(), dependency.requirement.stage);
         if let Some(action) = dependency.decline_restriction() {
             if dependency.state == "satisfied" {
                 self.check(&name, Ok(()), "");

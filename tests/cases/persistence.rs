@@ -44,6 +44,8 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             kind: "executable".into(),
             item: "fixture-rg".into(),
             version: Some("14.1.1".into()),
+            version_bound: Default::default(),
+            version_reason: Some("The baseline requires rg 14.1.1 search behavior".into()),
             scope: "project".into(),
             stage: "baseline".into(),
             reproduction: "rg: command not found".into(),
@@ -153,6 +155,8 @@ fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
                     kind: "executable".into(),
                     item: root.join("missing-tool").to_string_lossy().into_owned(),
                     version: None,
+                    version_bound: Default::default(),
+                    version_reason: None,
                     scope: "task".into(),
                     stage: "execution".into(),
                     reproduction: "missing-tool: command not found".into(),
@@ -4541,6 +4545,96 @@ fn breakdown_proposal() -> serde_json::Value {
         {"title":"Plan the implementation","goal":"Implement the first part","criteria":["First part works"]},
         {"title":"Verify the result","goal":"Verify the second part","criteria":["All checks pass"]}
     ],"reason":"Work is easier to verify in two steps."})
+}
+
+#[test]
+fn breakdown_requires_a_version_reason_before_replacing_the_parent() -> Result {
+    let f = super::runner::Fixture::new()?;
+    f.add("Plan the versioned check")?;
+    f.ok(&[
+        "model-default",
+        "planning",
+        "--provider",
+        "codex",
+        "--model",
+        "planning",
+    ])?;
+    let mut proposal = breakdown_proposal();
+    proposal["tasks"][1]["requirements"] = serde_json::json!([{
+        "kind":"executable", "item":"fixture-tool", "version":"3.1", "version_bound":"exact",
+        "scope":"project", "stage":"check", "reproduction":"schema check fails on other versions"
+    }]);
+    let args = ["breakdown", "1", "--apply"];
+    provider_fixture(f.scratch.path(), proposal.clone(), false)?;
+    let refused = f.process().args(args).output()?;
+    assert!(!refused.status.success());
+    assert!(
+        String::from_utf8_lossy(&refused.stderr).contains("Drop the version or give the reason")
+    );
+    assert_eq!(f.ok(&["current"])?["id"], 1);
+    assert_eq!(
+        f.db()?
+            .connection()
+            .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?,
+        1
+    );
+    proposal["tasks"][1]["requirements"][0]["version_reason"] =
+        "schema-check.sh: fixture-tool 3.1 emits schema v1".into();
+    let mut duplicate = proposal.clone();
+    duplicate["tasks"][1]["requirements"] = serde_json::json!([
+        proposal["tasks"][1]["requirements"][0],
+        proposal["tasks"][1]["requirements"][0]
+    ]);
+    provider_fixture(f.scratch.path(), duplicate, false)?;
+    assert!(!f.process().args(args).output()?.status.success());
+    assert_eq!(f.ok(&["current"])?["id"], 1);
+    assert_eq!(
+        f.db()?
+            .connection()
+            .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?,
+        1
+    );
+    provider_fixture(f.scratch.path(), proposal, false)?;
+    for (cols, rows) in [(70, 22), (100, 28)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(f.scratch.path(), cols, rows)?;
+            t.screen("original ready for breakdown", |s| {
+                s.contains("Plan the versioned check")
+            })?;
+            if mouse {
+                t.click_action("b Break down")?;
+            } else {
+                t.send("b")?;
+            }
+            let preview = t.screen("version reason in breakdown proposal", |s| {
+                s.contains("Breakdown proposal")
+                    && s.contains("fixture-tool =3.1")
+                    && s.contains("schema-check.sh:")
+                    && s.contains("emits schema v1")
+            })?;
+            support::record("version reason in breakdown proposal", mouse, &preview);
+            if mouse {
+                t.click("Cancel")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            t.screen("breakdown proposal closed", |s| {
+                !s.contains("Breakdown proposal")
+            })?;
+            quit(&mut t)?;
+        }
+    }
+    let applied = f.ok(&args)?;
+    let child = applied["receipts"][1].as_i64().unwrap().to_string();
+    let task = f.ok(&["show", &child])?;
+    assert_eq!(task["dependencies"][0]["requested_by"], "planner");
+    let req = &task["dependencies"][0]["requirement"];
+    assert_eq!(req["version_bound"], "exact");
+    assert_eq!(
+        req["version_reason"],
+        "schema-check.sh: fixture-tool 3.1 emits schema v1"
+    );
+    Ok(())
 }
 
 #[test]

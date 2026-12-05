@@ -92,7 +92,7 @@ Review and validation receive the supervisor verdict, protocol report, counts an
 
 ## Project dependencies and recheck
 
-Commit `ktask-dependencies.json` at the project root to give the dependency remediator project setup guidance. Its entries match a recorded prerequisite by kind, item and exact version. Use these entries with declared requirements (`ktask require`) or dependencies independently confirmed during execution. Omit `version` for an unversioned executable or a locally probed capability path.
+Commit `ktask-dependencies.json` at the project root to give the dependency remediator project setup guidance. Its entries match the kind, item, version token and bound stored on a prerequisite. `version_bound` defaults to `minimum` and also accepts `exact` or `maximum`. Use these entries with declared requirements (`ktask require`) or dependencies independently confirmed during execution. Omit `version` for an unversioned executable or a locally probed capability path.
 
 ```json
 [

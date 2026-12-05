@@ -14,6 +14,9 @@ use std::{
     process::{Command, ExitCode},
 };
 
+mod version;
+pub use version::VersionBound;
+
 pub(crate) const INTERRUPTED_RECHECK: &str = "Dependency remediator was interrupted.";
 pub(crate) const PROJECT_SETUP: &str = "Project execution setup";
 pub(crate) const SETUP_ACTION: &str = "Fix the project setup and Recheck, or Stop";
@@ -27,6 +30,9 @@ pub struct Requirement {
     pub kind: String,
     pub item: String,
     pub version: Option<String>,
+    #[serde(default)]
+    pub version_bound: VersionBound,
+    pub version_reason: Option<String>,
     pub scope: String,
     pub stage: String,
     pub reproduction: String,
@@ -40,6 +46,7 @@ pub struct Dependency {
     pub requested_by_kind: String,
     pub requested_by: String,
     pub observed: Option<String>,
+    pub version_dropped: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub necessity: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -62,6 +69,31 @@ pub struct Decline {
 }
 
 impl Dependency {
+    pub(crate) fn version_text(&self) -> Option<String> {
+        let version = self.requirement.version_text()?;
+        Some(if self.version_dropped {
+            format!("{version} (dropped)")
+        } else {
+            version
+        })
+    }
+
+    pub(crate) fn acceptable_versions(&self) -> Option<String> {
+        if self.version_dropped {
+            return Some("Any version".into());
+        }
+        let version = self.requirement.version.as_ref()?;
+        Some(match self.requirement.version_bound {
+            VersionBound::Minimum => format!("{version} or newer"),
+            VersionBound::Exact => format!("Exactly {version}"),
+            VersionBound::Maximum => format!("{version} or older"),
+        })
+    }
+
+    pub(crate) fn label(&self) -> String {
+        self.requirement.label_with(self.version_text())
+    }
+
     pub(crate) fn is_project_setup(&self) -> bool {
         self.requested_by_kind == "system"
             && self.requested_by == "supervisor"
@@ -105,7 +137,9 @@ pub(super) fn task_dependencies(
                  AND (q.attempt_id IS NULL OR q.requested_by_kind<>'ai' OR q.necessity IS 'confirmed')
                  AND (a.state IS NOT 'interrupted' OR q.state='satisfied') OR q.install_tree IS NOT NULL),
                 q.attempt_id,q.decline_reason,q.declined_by_kind,q.declined_by,
-                q.necessity,q.necessity_reason,q.requested_by_kind,q.requested_by,q.install_tree
+                q.necessity,q.necessity_reason,q.requested_by_kind,q.requested_by,q.install_tree,
+                q.version_bound,CASE WHEN q.required_version IS NOT NULL
+                    THEN coalesce(q.version_reason,'no reason given') END,q.version_dropped
          FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
          WHERE q.project_id=?1 AND q.task_id=?2 ORDER BY q.id",
     )?;
@@ -116,12 +150,15 @@ pub(super) fn task_dependencies(
                 kind: r.get(1)?,
                 item: r.get(2)?,
                 version: r.get(3)?,
+                version_bound: r.get(19)?,
+                version_reason: r.get(20)?,
                 scope: r.get(4)?,
                 stage: r.get(5)?,
                 reproduction: r.get(6)?,
             },
             state: r.get(7)?,
             observed: r.get(8)?,
+            version_dropped: r.get(21)?,
             confirmed: r.get(9)?,
             attempt: r.get(10)?,
             decline: match r.get(11)? {
@@ -159,13 +196,51 @@ impl LocalProbe {
 }
 
 impl Requirement {
+    pub(super) fn insert_planned(
+        &self,
+        tx: &Transaction<'_>,
+        project: i64,
+        task: i64,
+        now: i64,
+    ) -> Result<()> {
+        tx.execute(
+            "INSERT INTO task_requirements(project_id,task_id,kind,item,required_version,
+                version_bound,version_reason,scope,stage,reproduction,requested_by_kind,requested_by,state,created_at_ms)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,'ai','planner','unverified',?11)",
+            params![project, task, self.kind, self.item, self.version, self.version_bound.as_str(),
+                self.version_reason, self.scope, self.stage, self.reproduction, now],
+        )?;
+        Ok(())
+    }
+
+    pub(crate) fn version_text(&self) -> Option<String> {
+        Some(format!(
+            "{}{} · {}",
+            self.version_bound.symbol(),
+            self.version.as_ref()?,
+            self.version_reason.as_deref().unwrap_or("no reason given")
+        ))
+    }
+
+    pub(crate) fn label(&self) -> String {
+        self.label_with(self.version_text())
+    }
+
+    fn label_with(&self, version: Option<String>) -> String {
+        let name = format!("{} {}", self.kind, self.item);
+        match version {
+            Some(version) => format!("{name} {version}"),
+            None => name,
+        }
+    }
+
     pub(crate) fn unsupported_probe(&self) -> Option<String> {
         LocalProbe::for_kind(&self.kind)
             .is_none()
-            .then(|| format!("{} {}: no supported local probe", self.kind, self.item))
+            .then(|| format!("{}: no supported local probe", self.label()))
     }
 
-    fn validate(&self) -> Result<()> {
+    pub(crate) fn validate(&self) -> Result<()> {
         require(
             matches!(
                 self.kind.as_str(),
@@ -192,8 +267,24 @@ impl Requirement {
         }
         if let Some(version) = &self.version {
             require(
-                !version.trim().is_empty() && version.len() <= 80 && !version.contains('\0'),
-                "Invalid requirement version",
+                self.version_reason.as_deref().is_some_and(|reason| {
+                    !reason.trim().is_empty()
+                        && reason.chars().count() <= 240
+                        && !reason.chars().any(char::is_control)
+                }),
+                "Drop the version or give the reason for it (--version-reason or version_reason, up to 240 characters on one line)",
+            )?;
+            require(
+                !version.is_empty()
+                    && version.len() <= 80
+                    && !version.chars().any(|c| c.is_control() || c.is_whitespace())
+                    && !version.starts_with(['<', '>', '=']),
+                "Invalid requirement version. Supply a version token and choose the bound separately",
+            )?;
+        } else {
+            require(
+                self.version_reason.is_none() && self.version_bound == VersionBound::Minimum,
+                "A version reason or bound requires a version",
             )?;
         }
         require(
@@ -327,11 +418,11 @@ impl Service {
                 "SELECT q.id FROM task_requirements q
                  LEFT JOIN attempts a ON a.id=q.attempt_id
                  WHERE q.task_id=?1 AND q.kind=?2 AND q.item=?3 AND q.scope=?4 AND q.stage=?5
-                   AND coalesce(q.required_version,'')=coalesce(?6,'')
+                   AND q.required_version IS ?6 AND q.version_bound=?9 AND q.version_reason IS ?10
                    AND q.state='satisfied' AND q.necessity IS NOT NULL
                    AND (a.revision IS NULL OR a.revision=(SELECT revision FROM attempts WHERE id=?7))
                    AND q.reproduction=?8 LIMIT 1",
-                params![task, req.kind, req.item, req.scope, req.stage, req.version, attempt, req.reproduction],
+                params![task, req.kind, req.item, req.scope, req.stage, req.version, attempt, req.reproduction, req.version_bound.as_str(), req.version_reason],
                 |row| row.get::<_, i64>(0),
             ).optional()?
         {
@@ -346,24 +437,25 @@ impl Service {
         if count >= 16 {
             require(tx.query_row(
                 "SELECT EXISTS(SELECT 1 FROM task_requirements WHERE task_id=?1 AND kind=?2
-                 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6)",
-                params![task, req.kind, req.item, req.version, req.scope, req.stage],
+                 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6 AND version_bound=?7)",
+                params![task, req.kind, req.item, req.version, req.scope, req.stage, req.version_bound.as_str()],
                 |r| r.get::<_, bool>(0),
             )?, "Task already has 16 requirements")?;
         }
-        let changed = tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'unverified',?13,?12) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,requested_by_kind=excluded.requested_by_kind,requested_by=excluded.requested_by,created_at_ms=excluded.created_at_ms,state='unverified',observed=excluded.observed,checked_at_ms=NULL,necessity=NULL,necessity_reason=NULL WHERE (excluded.attempt_id IS NULL OR (
+        let changed = tx.execute("INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,required_version,scope,stage,reproduction,requested_by_kind,requested_by,state,observed,created_at_ms,version_bound,version_reason) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'unverified',?13,?12,?14,?15) ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,version_reason=excluded.version_reason,version_dropped=0,requested_by_kind=excluded.requested_by_kind,requested_by=excluded.requested_by,created_at_ms=excluded.created_at_ms,state='unverified',observed=excluded.observed,checked_at_ms=NULL,necessity=NULL,necessity_reason=NULL WHERE (excluded.attempt_id IS NULL OR (
             task_requirements.attempt_id IS NOT NULL AND
             ((task_requirements.necessity IS NULL OR
-              (task_requirements.necessity='confirmed' AND task_requirements.reproduction<>excluded.reproduction))
+              (task_requirements.necessity='confirmed' AND (task_requirements.reproduction<>excluded.reproduction
+                 OR task_requirements.version_reason IS NOT excluded.version_reason)))
              OR (SELECT revision FROM attempts WHERE id=task_requirements.attempt_id)
                  <> (SELECT revision FROM attempts WHERE id=excluded.attempt_id))
         )) AND (task_requirements.state='satisfied' OR excluded.attempt_id IS NULL
                  OR (task_requirements.attempt_id<>excluded.attempt_id AND task_requirements.necessity IS NULL))
            OR (task_requirements.state<>'satisfied'
-                 AND EXISTS (SELECT 1 FROM attempts WHERE id=task_requirements.attempt_id AND state='interrupted'))",params![self.project_id,task,attempt,req.kind,req.item,req.version,req.scope,req.stage,req.reproduction,self.actor.kind.as_str(),self.actor.name,now_ms(),observed])?;
-        let id: i64 = tx.query_row("SELECT id FROM task_requirements WHERE task_id=?1 AND kind=?2 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6",params![task,req.kind,req.item,req.version,req.scope,req.stage],|r|r.get(0))?;
+                 AND EXISTS (SELECT 1 FROM attempts WHERE id=task_requirements.attempt_id AND state='interrupted'))",params![self.project_id,task,attempt,req.kind,req.item,req.version,req.scope,req.stage,req.reproduction,self.actor.kind.as_str(),self.actor.name,now_ms(),observed,req.version_bound.as_str(),req.version_reason])?;
+        let id: i64 = tx.query_row("SELECT id FROM task_requirements WHERE task_id=?1 AND kind=?2 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6 AND version_bound=?7",params![task,req.kind,req.item,req.version,req.scope,req.stage,req.version_bound.as_str()],|r|r.get(0))?;
         if changed > 0 {
-            tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'dependency.requested','warning',?5)",params![self.project_id,task,attempt,now_ms(),format!("{} {} required for {}: {}",req.kind,req.item,req.stage,req.reproduction)])?;
+            tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'dependency.requested','warning',?5)",params![self.project_id,task,attempt,now_ms(),format!("{} required for {}: {}",req.label(),req.stage,req.reproduction)])?;
             if attempt.is_some() && recorded_missing_check(&tx, attempt, req)? {
                 let confirmed_at = now_ms();
                 let reason = format!(
@@ -471,6 +563,15 @@ impl Service {
         dependency: &Dependency,
         paths: &Paths,
     ) -> Result<String> {
+        self.probe_dependency_with_version(dependency, paths, !dependency.version_dropped)
+    }
+
+    pub(crate) fn probe_dependency_with_version(
+        &self,
+        dependency: &Dependency,
+        paths: &Paths,
+        use_version: bool,
+    ) -> Result<String> {
         if let Some(reason) = dependency.requirement.unsupported_probe() {
             return Ok(reason);
         }
@@ -480,8 +581,11 @@ impl Service {
                 .observed
                 .as_deref()
                 .is_some_and(|value| value.starts_with("PROVIDER_DENIED|"));
+        let requirement = &dependency.requirement;
+        let version = requirement.version.as_deref().filter(|_| use_version);
         let result = probe(
-            &dependency.requirement,
+            requirement,
+            version,
             scratch.path(),
             &self.project_root()?,
             &paths.executable,
@@ -513,6 +617,7 @@ impl Service {
         let now = now_ms();
         let (state, necessity, event) = match resolution.action {
             Action::Continue => ("satisfied", "confirmed", "dependency.confirmed"),
+            Action::DropVersion => ("satisfied", "confirmed", "dependency.version_dropped"),
             Action::Dismiss => ("satisfied", "dismissed", "dependency.dismissed"),
             Action::Wait => ("waiting", "confirmed", "dependency.owner_action"),
             Action::Failed => ("waiting", "confirmed", "dependency.remediator_failed"),
@@ -520,7 +625,7 @@ impl Service {
         require(
             tx.execute(
                 "UPDATE task_requirements SET necessity=?3,state=?4,necessity_reason=?5,
-                observed=?6,checked_at_ms=?7
+                observed=?6,checked_at_ms=?7,version_dropped=max(version_dropped,?10)
              WHERE id=?1 AND task_id=?2 AND state<>'satisfied'
                AND (?4='waiting' OR install_tree IS NULL)
                AND EXISTS(SELECT 1 FROM attempts WHERE id=?8 AND task_id=?2
@@ -534,7 +639,8 @@ impl Service {
                     resolution.observation,
                     now,
                     run.attempt,
-                    run.token
+                    run.token,
+                    matches!(resolution.action, Action::DropVersion)
                 ],
             )? == 1,
             "Dependency changed while the remediator was working",
@@ -646,14 +752,11 @@ impl Service {
     }
 
     pub(crate) fn decline_constraints(&self, task: i64) -> Result<String> {
-        let mut statement = self.db.connection().prepare_cached(
-            "SELECT kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || decline_reason
-             FROM task_requirements WHERE task_id=?1 AND project_id=?2 AND decline_reason IS NOT NULL
-             ORDER BY id",
-        )?;
-        Ok(statement
-            .query_map(params![task, self.project_id], |r| r.get::<_, String>(0))?
-            .collect::<rusqlite::Result<Vec<_>>>()?
+        Ok(self
+            .dependencies(task)?
+            .iter()
+            .filter_map(|d| Some(format!("{}: {}", d.label(), d.decline.as_ref()?.reason)))
+            .collect::<Vec<_>>()
             .join("\n"))
     }
 
@@ -816,6 +919,7 @@ impl Service {
 #[derive(Clone, Copy)]
 pub(crate) enum Action {
     Continue,
+    DropVersion,
     Dismiss,
     Wait,
     Failed,
@@ -893,7 +997,26 @@ fn recorded_missing_check(
 }
 
 fn pending_reason(db: &rusqlite::Connection, attempt: i64) -> Result<Option<String>> {
-    db.query_row("SELECT kind || ' ' || item || coalesce(' ' || required_version,'') || ': ' || reproduction FROM task_requirements WHERE attempt_id=?1 AND state<>'satisfied' ORDER BY id LIMIT 1",[attempt],|r|r.get(0)).optional().map_err(Into::into)
+    db.query_row(
+        "SELECT kind,item,required_version,version_bound,version_reason,scope,stage,reproduction
+         FROM task_requirements WHERE attempt_id=?1 AND state<>'satisfied' ORDER BY id LIMIT 1",
+        [attempt],
+        |r| {
+            let req = Requirement {
+                kind: r.get(0)?,
+                item: r.get(1)?,
+                version: r.get(2)?,
+                version_bound: r.get(3)?,
+                version_reason: r.get(4)?,
+                scope: r.get(5)?,
+                stage: r.get(6)?,
+                reproduction: r.get(7)?,
+            };
+            Ok(format!("{}: {}", req.label(), req.reproduction))
+        },
+    )
+    .optional()
+    .map_err(Into::into)
 }
 
 /// Shared by normal worker settlement and orphan recovery, both after workers are reaped.
@@ -968,6 +1091,7 @@ pub(super) fn interrupted_dependency_turn(tx: &Transaction<'_>, attempt: i64) ->
 
 fn probe(
     req: &Requirement,
+    version: Option<&str>,
     scratch: &Path,
     project: &Path,
     supervisor: &Path,
@@ -1027,7 +1151,12 @@ fn probe(
         String::from_utf8_lossy(&stdout),
         String::from_utf8_lossy(&stderr)
     );
-    classify_version(code, &output, must_run)
+    classify_version(
+        code,
+        &output,
+        must_run,
+        version.map(|version| (req.version_bound, version)),
+    )
 }
 
 /// Runs inside the guardian deadline. The selected path remains a symlink so a tool
@@ -1083,12 +1212,20 @@ pub fn probe_executable(item: &str) -> ExitCode {
     }
 }
 
-fn classify_version(code: i32, output: &str, must_run: bool) -> String {
+fn classify_version(
+    code: i32,
+    output: &str,
+    must_run: bool,
+    required: Option<(VersionBound, &str)>,
+) -> String {
     let brief: String = output.trim().chars().take(256).collect();
     match code {
-        0 => format!("OK: {brief}"),
+        0 => match required {
+            Some((bound, version)) => bound.observe(version, &brief),
+            None => format!("OK: {brief}"),
+        },
         126 | 127 => format!("FAILED: --version exited {code}: {brief}"),
-        _ if must_run => format!("FAILED: --version exited {code}: {brief}"),
+        _ if must_run || required.is_some() => format!("FAILED: --version exited {code}: {brief}"),
         _ => format!("FOUND: --version exited {code}: {brief}"),
     }
 }
@@ -1198,6 +1335,8 @@ mod tests {
                 .to_string_lossy()
                 .into_owned(),
             version: None,
+            version_bound: VersionBound::Minimum,
+            version_reason: None,
             scope: "host".into(),
             stage: "execution".into(),
             reproduction: "license absent".into(),
@@ -1217,12 +1356,67 @@ mod tests {
                 .starts_with("DENIED:")
         );
         fs::set_permissions(&tool, fs::Permissions::from_mode(0o755)).unwrap();
-        assert!(classify_version(127, "rg: command not found", false).starts_with("FAILED:"));
+        assert!(classify_version(127, "rg: command not found", false, None).starts_with("FAILED:"));
         // A found tool that rejects `--version` is present; only a required version blocks.
-        assert!(classify_version(1, "unknown option --version", false).starts_with("FOUND:"));
-        assert!(classify_version(1, "Permission denied", true).starts_with("FAILED:"));
-        assert!(classify_version(0, "tool 1.0", true).starts_with("OK:"));
-        assert!(classify_version(1, "unknown option", false).starts_with("FOUND:"));
-        assert!(classify_version(0, "tool 2.0", false).starts_with("OK:"));
+        assert!(classify_version(1, "unknown option --version", false, None).starts_with("FOUND:"));
+        assert!(classify_version(1, "Permission denied", true, None).starts_with("FAILED:"));
+        assert!(classify_version(0, "tool 1.0", true, None).starts_with("OK:"));
+        assert!(classify_version(1, "unknown option", false, None).starts_with("FOUND:"));
+        assert!(classify_version(0, "tool 2.0", false, None).starts_with("OK:"));
+    }
+
+    #[test]
+    fn versioned_requirements_need_a_short_reason() {
+        let mut req: Requirement = serde_json::from_value(serde_json::json!({
+            "kind":"executable", "item":"tool", "version":"1.2.3", "scope":"task",
+            "stage":"check", "reproduction":"the check requires tool"
+        }))
+        .unwrap();
+        for bound in [
+            VersionBound::Minimum,
+            VersionBound::Exact,
+            VersionBound::Maximum,
+        ] {
+            req.version_bound = bound;
+            for reason in [None, Some("  ".into()), Some("a".repeat(241))] {
+                req.version_reason = reason;
+                assert!(
+                    req.validate()
+                        .unwrap_err()
+                        .to_string()
+                        .contains("Drop the version or give the reason")
+                );
+            }
+            req.version_reason = Some("build.sh: `tool --new-flag` requires 1.2.3".into());
+            req.validate().unwrap();
+        }
+    }
+
+    #[test]
+    fn probes_apply_minimum_exact_and_maximum_bounds() {
+        use VersionBound::{Exact, Maximum, Minimum};
+        for (bound, observed, expected) in [
+            (Minimum, "tool 1.2.3", "OK:"),
+            (Minimum, "tool 1.10.0", "OK:"),
+            (Minimum, "tool v2.0", "OK:"),
+            (Minimum, "tool 1.2.2", "VERSION MISMATCH:"),
+            (Minimum, "tool 1.2.3-rc.1", "VERSION MISMATCH:"),
+            (Minimum, "tool development build", "VERSION UNKNOWN:"),
+            (Exact, "tool 1.2.3", "OK:"),
+            (Exact, "tool 1.2.30", "VERSION MISMATCH:"),
+            (Maximum, "tool 1.2.3", "OK:"),
+            (Maximum, "tool 1.2", "OK:"),
+            (Maximum, "tool 1.10.0", "VERSION MISMATCH:"),
+        ] {
+            let actual = classify_version(0, observed, true, Some((bound, "1.2.3")));
+            assert!(
+                actual.starts_with(expected),
+                "{bound:?} for {observed}: {actual}"
+            );
+        }
+        assert!(
+            classify_version(1, "unknown option", false, Some((Minimum, "1.2.3")))
+                .starts_with("FAILED:")
+        );
     }
 }

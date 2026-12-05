@@ -1,7 +1,7 @@
 //! Owner-facing messages from the current cause. The runner never calls this projection.
 use super::{
     Task,
-    dependency::{Dependency, LocalProbe},
+    dependency::{Dependency, LocalProbe, VersionBound},
     progress::Repair,
     situation::{Situation, Wait},
 };
@@ -12,7 +12,7 @@ pub(crate) const SETUP_FILE: &str = "ktask-dependencies.json";
 #[derive(Clone, PartialEq, Eq)]
 enum Cause {
     Dependency(Vec<Unmet>),
-    DependencyDecision(String),
+    DependencyDecision(String, Option<String>),
     Provider(Wait),
     Repair(Repair),
     RepairRound(String),
@@ -23,6 +23,8 @@ struct Unmet {
     kind: String,
     item: String,
     version: Option<String>,
+    version_bound: VersionBound,
+    version_text: Option<String>,
     observed: Option<String>,
 }
 
@@ -31,6 +33,9 @@ impl Cause {
         match situation {
             Situation::Dependency => {
                 let attempt = waiting_dependency(task);
+                let waiting = dependencies
+                    .iter()
+                    .filter(|dependency| dependency.awaits_resolution(attempt));
                 if let Some(report) = attempt
                     .and_then(|_| task.attempts.last())
                     .and_then(|last| last.report.as_deref())
@@ -40,17 +45,15 @@ impl Cause {
                                 && dependency.necessity_reason.as_deref() == Some(report)
                         }))
                 {
-                    return Some(Self::DependencyDecision(report.to_owned()));
+                    let version = waiting
+                        .clone()
+                        .find(|d| d.necessity_reason.as_deref() == Some(report))
+                        .or_else(|| waiting.clone().next())
+                        .and_then(Dependency::version_text);
+                    return Some(Self::DependencyDecision(report.to_owned(), version));
                 }
-                let unmet: Vec<_> = dependencies
-                    .iter()
-                    .filter(|dependency| dependency.awaits_resolution(attempt))
-                    .map(|dependency| Unmet {
-                        kind: dependency.requirement.kind.clone(),
-                        item: dependency.requirement.item.clone(),
-                        version: dependency.requirement.version.clone(),
-                        observed: dependency.observed.clone(),
-                    })
+                let unmet: Vec<_> = waiting
+                    .map(|dependency| Unmet::of(dependency, dependency.observed.clone()))
                     .collect();
                 (!unmet.is_empty()).then_some(Self::Dependency(unmet))
             }
@@ -113,6 +116,14 @@ impl Message {
 }
 
 impl Explanation {
+    pub(crate) fn version_text(&self) -> Option<&str> {
+        match &self.cause {
+            Cause::Dependency(unmet) => unmet.first()?.version_text.as_deref(),
+            Cause::DependencyDecision(_, version) => version.as_deref(),
+            _ => None,
+        }
+    }
+
     pub fn refresh(
         cached: &mut Option<Self>,
         task: &Task,
@@ -140,7 +151,7 @@ impl Explanation {
                 let (message, setup) = dependency_message(unmet, &instructions);
                 (Message::Dependency(message), setup)
             }
-            Cause::DependencyDecision(message) => {
+            Cause::DependencyDecision(message, _) => {
                 (Message::DependencyDecision(one_line(message)), None)
             }
             Cause::Provider(wait) => (Message::Provider(wait.detail()), None),
@@ -161,9 +172,26 @@ fn one_line(value: &str) -> String {
 }
 
 impl Unmet {
+    fn of(dependency: &Dependency, observed: Option<String>) -> Self {
+        let requirement = &dependency.requirement;
+        let (version, version_bound) = if dependency.version_dropped {
+            (None, VersionBound::Minimum)
+        } else {
+            (requirement.version.clone(), requirement.version_bound)
+        };
+        Self {
+            kind: requirement.kind.clone(),
+            item: requirement.item.clone(),
+            version,
+            version_bound,
+            version_text: dependency.version_text(),
+            observed,
+        }
+    }
+
     fn label(&self, item: &str) -> String {
         match &self.version {
-            Some(version) => format!("{item} {version}"),
+            Some(version) => format!("{item} {}{version}", self.version_bound.symbol()),
             None => item.to_owned(),
         }
     }
@@ -230,7 +258,10 @@ fn dependency_message(
             setup_for(dependency, instructions).map(|setup| {
                 format!(
                     "{} · {}\n{setup}",
-                    dependency.label(&dependency.item),
+                    dependency.version_text.as_ref().map_or_else(
+                        || dependency.item.clone(),
+                        |version| format!("{} {version}", dependency.item),
+                    ),
                     SETUP_FILE
                 )
             })
@@ -252,6 +283,8 @@ struct Setup {
     kind: String,
     item: String,
     version: Option<String>,
+    #[serde(default)]
+    version_bound: VersionBound,
     setup: Option<String>,
     install_script: Option<String>,
 }
@@ -267,6 +300,7 @@ fn setup_for(dependency: &Unmet, instructions: &[Setup]) -> Option<String> {
         entry.kind == dependency.kind
             && entry.item == dependency.item
             && entry.version == dependency.version
+            && entry.version_bound == dependency.version_bound
     });
     let entry = matching.next()?;
     if matching.next().is_some() {
@@ -327,13 +361,7 @@ pub(crate) fn dependency_setup(
     baseline: &str,
     dependency: &Dependency,
 ) -> Option<String> {
-    let requirement = &dependency.requirement;
-    let unmet = Unmet {
-        kind: requirement.kind.clone(),
-        item: requirement.item.clone(),
-        version: requirement.version.clone(),
-        observed: None,
-    };
+    let unmet = Unmet::of(dependency, None);
     setup_for(&unmet, &read_setup(project, baseline)?)
 }
 

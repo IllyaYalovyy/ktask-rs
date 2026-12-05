@@ -25,7 +25,7 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
  [ -n "$callback" ] || exit 31
  touch "$HOME/dependency-requested"
- eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
+ eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --version-reason 'Fixture check requires runtime API 1.2.3' --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
  sleep 10
 fi
 case "$mode" in
@@ -102,7 +102,7 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
  [ -n "$callback" ] || exit 31
  touch "$HOME/dependency-requested"
- eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
+ eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --version-reason 'Fixture check requires runtime API 1.2.3' --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
  sleep 10
 fi
 case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)

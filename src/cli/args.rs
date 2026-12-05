@@ -1170,9 +1170,15 @@ pub struct RequirementArgs {
     /// Executable name/path, or absolute capability path.
     #[arg(long, value_parser = nonempty)]
     pub item: String,
-    /// Exact version token required from an executable's --version output.
+    /// Minimum acceptable version by default. Requires --version-reason.
     #[arg(long)]
     pub version: Option<String>,
+    /// Use exact equality or an inclusive maximum when the project requires it.
+    #[arg(long, value_enum)]
+    pub version_bound: Option<crate::application::dependency::VersionBound>,
+    /// Quote the project file or failing command that explains the version bound.
+    #[arg(long)]
+    pub version_reason: Option<String>,
     /// Where this prerequisite is needed: task, project or host.
     #[arg(long, value_parser = ["task", "project", "host"])]
     pub scope: String,
@@ -1190,6 +1196,8 @@ impl RequirementArgs {
             kind: self.kind.clone(),
             item: self.item.clone(),
             version: self.version.clone(),
+            version_bound: self.version_bound.unwrap_or_default(),
+            version_reason: self.version_reason.clone(),
             scope: self.scope.clone(),
             stage: self.stage.clone(),
             reproduction: self.reproduction.clone(),

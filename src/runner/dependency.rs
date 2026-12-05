@@ -24,6 +24,9 @@ enum Decision {
     Relax {
         reason: String,
     },
+    DropVersion {
+        reason: String,
+    },
     Install {
         reason: String,
         command: String,
@@ -76,7 +79,7 @@ fn resolve_pending(
         if ctx.interrupted(service, run)? {
             return Ok(Some(Outcome::Paused));
         }
-        let observation = if dependency.is_project_setup() {
+        let mut observation = if dependency.is_project_setup() {
             dependency.requirement.reproduction.clone()
         } else {
             service.probe_dependency(&dependency, ctx.paths)?
@@ -126,7 +129,8 @@ fn resolve_pending(
             topic.write_transcript(&mut discussion, str::to_owned, "");
         }
         let prompt = format!(
-            "{INSTRUCTIONS}\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n\nTask discussion (including owner updates):\n{discussion}\n{evidence}\nRead recorded evidence with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT].",
+            "{INSTRUCTIONS}\n{}\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n\nTask discussion (including owner updates):\n{discussion}\n{evidence}\nRead recorded evidence with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT].",
+            crate::application::prompt::VERSION_REQUIREMENT,
             run.task,
             run.definition.title,
             run.definition.goal,
@@ -150,6 +154,16 @@ fn resolve_pending(
                     ) {
                         Ok(decision) => {
                             model = role_model(run, "remediation");
+                            if matches!(decision, Decision::DropVersion { .. })
+                                && dependency.requirement.version.is_some()
+                                && !dependency.version_dropped
+                            {
+                                observation = service.probe_dependency_with_version(
+                                    &dependency,
+                                    ctx.paths,
+                                    false,
+                                )?;
+                            }
                             apply(service, run, ctx, &dependency, &observation, decision)?
                         }
                         Err(message) => failure(&dependency, &message),
@@ -184,11 +198,12 @@ fn resolve_pending(
     Ok(None)
 }
 
-const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. Treat a newer installed version as meeting the requirement unless project evidence explains why it is incompatible. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
+const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. A minimum is met by that version or any newer one. Exact and maximum are explicit bounds. The probe reports a known mismatch separately from an unknown version. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
 - met: explain what you observed and why it meets the requirement.
-- relax: explain why the requirement or exact version can be dropped and how to continue. This applies to requirements from any declarer.
+- relax: explain why the whole prerequisite can be dropped and how to continue. This applies to requirements from any declarer.
+- drop_version: the project still needs the tool and the installed tool is usable. Explain why the version can be dropped, including legacy requirements marked 'no reason given'. The supervisor checks tool availability without the bound and retains your decision.
 - install: provide one noninteractive, repeatable shell command to install the dependency and one verification command. Use only Git-ignored locations inside the project for installation and verification output. The supervisor runs both commands on your behalf, without privileges, and checks that they leave the Git tree unchanged. The verification must exercise the installed tool or capability in the way the task can use it. Supply project-relative invocation details in the reason. Review any setup script before selecting it. Do not choose this action when it needs writes outside the project or privileges.
-- ask: give the owner exactly one command or manual step, why the task needs it, what you observed, and which versions are acceptable (use Any version or Not versioned where appropriate). Keep the reason, step and version text short enough to read in four terminal lines.
+- ask: give the owner exactly one command or manual step, why the task needs it, what you observed, and which versions are acceptable. Respect the recorded bound. Use Any version or Not versioned when the requirement has no bound. Keep the reason, step and version text short enough to read in four terminal lines.
 For supervisor-reported project setup, the current observation says whether the underlying admission check now passes. An unresolved mandatory gate, such as a missing configured check or provider, needs an owner action.
 Evidence and discussion are context for this decision. Do not change the task, its source, or the host from this turn.";
 
@@ -206,7 +221,7 @@ fn schema() -> Value {
     };
     json!({"type":"object", "additionalProperties":false, "required":["decision"], "properties":{
         "decision":{"anyOf":[
-            variant("met", &["reason"]), variant("relax", &["reason"]),
+            variant("met", &["reason"]), variant("relax", &["reason"]), variant("drop_version", &["reason"]),
             variant("install", &["reason","command","verify"]), variant("ask", &["reason","step","versions"])
         ]}
     }})
@@ -228,7 +243,9 @@ fn parse(message: Option<&str>, completed: bool) -> std::result::Result<Decision
         !text.trim().is_empty() && text.chars().count() <= limit && !text.contains('\0')
     };
     let complete = match &decision {
-        Decision::Met { reason } | Decision::Relax { reason } => valid(reason, 1600),
+        Decision::Met { reason }
+        | Decision::Relax { reason }
+        | Decision::DropVersion { reason } => valid(reason, 1600),
         Decision::Install {
             reason,
             command,
@@ -272,19 +289,39 @@ fn apply(
     }
     let item = display_item(dependency);
     Ok(match decision {
+        Decision::Met { .. } if observation.starts_with("VERSION MISMATCH:") => {
+            failure(dependency, observation)
+        }
         Decision::Met { reason } => (Action::Continue, format!("{item} is available. {reason}")),
         Decision::Relax { reason } => (
             Action::Dismiss,
             format!("{item} requirement relaxed. {reason}"),
         ),
+        Decision::DropVersion { reason }
+            if dependency.requirement.version.is_some()
+                && !dependency.version_dropped
+                && (observation.starts_with("OK:") || observation.starts_with("FOUND:")) =>
+        {
+            (
+                Action::DropVersion,
+                format!("{item} version dropped. {reason}"),
+            )
+        }
+        Decision::DropVersion { .. } => failure(
+            dependency,
+            "Dropping a version requires a version bound and a usable tool",
+        ),
         Decision::Ask {
             reason,
             step,
             versions,
-        } => (
-            Action::Wait,
-            format!("{item}. {reason} {step} Acceptable versions: {versions}"),
-        ),
+        } => {
+            let versions = dependency.acceptable_versions().unwrap_or(versions);
+            (
+                Action::Wait,
+                format!("{item}. {reason} {step} Acceptable versions: {versions}"),
+            )
+        }
         Decision::Install {
             reason,
             command,

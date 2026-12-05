@@ -5,6 +5,11 @@ use crate::storage::ordering;
 const REOPEN_FORM: &str = "Task changed elsewhere; cancel and reopen this form";
 const REFRESH_TASK: &str = "Task changed elsewhere; refresh the task";
 
+pub struct PlannedTask {
+    pub definition: Definition,
+    pub requirements: Vec<dependency::Requirement>,
+}
+
 fn checked(tx: &Transaction<'_>, project: i64, target: VersionedTask) -> Result<(String, String)> {
     tx.query_row("SELECT lifecycle, status FROM task_details WHERE project_id = ?1 AND id = ?2 AND row_version = ?3",
         params![project, target.id, target.version], |r| Ok((r.get(0)?, r.get(1)?))).optional()?
@@ -347,15 +352,22 @@ impl Service {
     pub fn apply_breakdown(
         &mut self,
         target: VersionedTask,
-        subtasks: &[Definition],
+        subtasks: &[PlannedTask],
         reason: &str,
         ready: bool,
     ) -> Result<Vec<i64>> {
         require(!subtasks.is_empty(), "Breakdown needs subtasks")?;
         require(!reason.trim().is_empty(), "Breakdown needs a reason")?;
-        for definition in subtasks {
-            definition.validate()?;
-            self.validate_definition_models(definition)?;
+        for subtask in subtasks {
+            subtask.definition.validate()?;
+            self.validate_definition_models(&subtask.definition)?;
+            require(
+                subtask.requirements.len() <= 16,
+                "Task can have at most 16 requirements",
+            )?;
+            for requirement in &subtask.requirements {
+                requirement.validate()?;
+            }
         }
         let tx = self
             .db
@@ -370,10 +382,13 @@ impl Service {
             name: "planner".into(),
         };
         let mut ids = Vec::new();
-        for (definition, key) in subtasks.iter().zip(keys) {
+        for (subtask, key) in subtasks.iter().zip(keys) {
             tx.execute("INSERT INTO tasks(project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms) VALUES (?1,?2,?3,'planner',?4,?4)", params![self.project_id,key,if ready {"ready"} else {"new"},now])?;
             let id = tx.last_insert_rowid();
-            insert_revision(&tx, id, 1, definition, ready, now, &planner)?;
+            insert_revision(&tx, id, 1, &subtask.definition, ready, now, &planner)?;
+            for requirement in &subtask.requirements {
+                requirement.insert_planned(&tx, self.project_id, id, now)?;
+            }
             tx.execute(
                 "UPDATE task_revisions SET change_reason=?2 WHERE task_id=?1 AND revision=1",
                 params![id, reason],

@@ -75,7 +75,9 @@ fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> R
         })?;
         press(&mut terminal, mouse, "u Readiness", "u")?;
         let waiting = terminal.screen("recheck details", |s| {
-            s.contains("Execution readiness") && s.contains("Observed: FAILED: --version exited 1:")
+            s.contains("Execution readiness")
+                && s.contains("Observed: FAILED: --version")
+                && s.contains("exited 1:")
         })?;
         crate::support::record("provider denial wait", mouse, &waiting);
         press(&mut terminal, mouse, "Close", "\x1b")?;
@@ -346,6 +348,8 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
         kind: "executable".into(),
         item: "missing-runtime-tool".into(),
         version: Some("1.2.3".into()),
+        version_bound: Default::default(),
+        version_reason: Some("The fixture requires the tool API in version 1.2.3".into()),
         scope: "task".into(),
         stage: "execution".into(),
         reproduction: "fixture tool: command not found".into(),
@@ -401,7 +405,7 @@ fn retro_work_dependency_wait(f: &Fixture) -> Result<(i64, String)> {
     // unrelated probe result that was presented for the Windows Rust target.
     let db = f.db()?;
     db.connection().execute(
-        "UPDATE task_requirements SET kind='sdk_component',item=?2,required_version=NULL,
+        "UPDATE task_requirements SET kind='sdk_component',item=?2,required_version=NULL,version_reason=NULL,
             reproduction='Rust target standard library unavailable',
             necessity_reason='The Windows target was confirmed as necessary',
             observed='MISSING: set ANDROID_SDK_ROOT or ANDROID_HOME to an installed SDK'
@@ -1235,8 +1239,26 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
                 s.contains("Needs dependency")
                     && s.contains("Run ./setup-runtime.")
                     && s.contains("Recheck asks the remediator to look again")
+                    && s.contains("Version ≥1.2.3")
+                    && s.contains("tool API in version 1.2.3")
             })?;
             support::record("dependency live wait", mouse, &wait);
+            press(&mut t, mouse, "Enter Details", "\r")?;
+            let details = t.screen("dependency version reason in Details", |s| {
+                s.contains("Prerequisites")
+                    && s.contains("The fixture requires")
+                    && s.contains("in version 1.2.3")
+            })?;
+            support::record("dependency version reason in Details", mouse, &details);
+            press(&mut t, mouse, "Close", "\x1b")?;
+            t.screen("Details closes before Recheck", |s| {
+                !s.contains("Task details / attempts") && s.contains("Version ≥1.2.3")
+            })?;
+            assert!(
+                fs::read_to_string(f.scratch.path().join("version-without-reason"))?
+                    .contains("Drop the version or give the reason")
+            );
+            assert_eq!(waiting["dependencies"].as_array().unwrap().len(), 1);
 
             press(&mut t, mouse, "r Recheck", "r")?;
             let still_waiting = t.screen("recheck still needs setup", |s| {
@@ -1322,6 +1344,46 @@ fn dependency_remediator_relaxes_an_unjustified_owner_pin() -> Result {
             .to_string()
             .contains("do not justify that pin")
     );
+    Ok(())
+}
+
+#[test]
+fn legacy_dependency_version_can_be_dropped_on_recheck() -> Result {
+    let f = Fixture::new()?;
+    f.provider("drop-legacy-version")?;
+    f.add("Use a runtime with an old version requirement")?;
+    f.db()?.connection().execute_batch(
+        "INSERT INTO task_requirements(project_id,task_id,kind,item,required_version,scope,stage,
+              reproduction,requested_by_kind,requested_by,state,created_at_ms)
+         VALUES (1,1,'executable','legacy-runtime','7','task','execution',
+                 'The project invokes legacy-runtime','human','owner','unverified',0);",
+    )?;
+    f.ok(&["run"])?;
+    let waiting = f.ok(&["current"])?;
+    assert_eq!(waiting["state"], "needs_dependency");
+    assert_eq!(
+        waiting["dependencies"][0]["requirement"]["version_bound"],
+        "minimum"
+    );
+    assert_eq!(
+        waiting["dependencies"][0]["requirement"]["version_reason"],
+        "no reason given"
+    );
+
+    support::write_executable(
+        &f.scratch.path().join("bin/legacy-runtime"),
+        b"#!/bin/sh\necho 'legacy-runtime 6.0.0'\n",
+    )?;
+    let done = f.recheck("done")?;
+    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    assert_eq!(done["dependencies"][0]["version_dropped"], true);
+    assert_eq!(
+        done["dependencies"][0]["observed"],
+        "OK: legacy-runtime 6.0.0"
+    );
+    let prompt = fs::read_to_string(f.scratch.path().join("prompt-remediation"))?;
+    assert!(prompt.contains("Current probe output: VERSION MISMATCH: expected ≥7"));
+    assert!(prompt.contains(r#""version_reason":"no reason given""#));
     Ok(())
 }
 
@@ -1491,7 +1553,24 @@ fn dependency_remediator_asks_the_owner_once_and_can_retry_after_provider_failur
     let f = Fixture::new()?;
     f.provider("ask-host-dependency")?;
     f.add("Run the license check")?;
-    declare_blocker(&f, "executable", "cargo-about", "host")?;
+    f.ok(&[
+        "require",
+        "1",
+        "--kind",
+        "executable",
+        "--item",
+        "cargo-about",
+        "--scope",
+        "host",
+        "--stage",
+        "check",
+        "--reproduction",
+        "The license check cannot find cargo-about",
+        "--version",
+        "0.7",
+        "--version-reason",
+        "The license check uses the 0.7 report format",
+    ])?;
     f.ok(&["run"])?;
     let waiting = f.ok(&["current"])?;
     let attempt = waiting["attempts"][0]["id"].clone();
@@ -1624,7 +1703,12 @@ pub(super) fn declare_blocker(f: &Fixture, kind: &str, item: &str, scope: &str) 
         "Required prerequisite is unavailable",
     ];
     if kind == "executable" {
-        args.extend(["--version", "1.2.3"]);
+        args.extend([
+            "--version",
+            "1.2.3",
+            "--version-reason",
+            "Fixture check requires runtime API 1.2.3",
+        ]);
     }
     f.ok(&args)?;
     Ok(())
@@ -1743,6 +1827,8 @@ fn declared_rg_waits_before_execution_and_blocks_queue() -> Result {
         "fixture-rg",
         "--version",
         "14.1.1",
+        "--version-reason",
+        "The baseline requires rg 14.1.1 search behavior",
         "--scope",
         "project",
         "--stage",
@@ -1760,6 +1846,17 @@ fn declared_rg_waits_before_execution_and_blocks_queue() -> Result {
     let current = f.ok(&["current"])?;
     assert_eq!(current["id"], 1);
     assert_eq!(current["state"], "needs_dependency");
+    let reason = "The baseline requires rg 14.1.1 search behavior";
+    for args in [&["current"][..], &["show", "1"]] {
+        let output = f.process().args(args).output()?;
+        assert!(output.status.success());
+        assert!(String::from_utf8_lossy(&output.stdout).contains(reason));
+        let json = f.ok(args)?;
+        assert_eq!(
+            json["dependencies"][0]["requirement"]["version_reason"],
+            reason
+        );
+    }
     assert_eq!(current["stop_after_completion"], true);
     assert_eq!(current["attempts"].as_array().unwrap().len(), 1);
     assert!(
@@ -1770,9 +1867,11 @@ fn declared_rg_waits_before_execution_and_blocks_queue() -> Result {
     );
     support::write_executable(
         &f.scratch.path().join("bin/fixture-rg"),
-        b"#!/bin/sh\necho 'ripgrep 14.1.1'\n",
+        b"#!/bin/sh\necho 'ripgrep 15.0.0'\n",
     )?;
-    f.recheck("done")?;
+    let done = f.recheck("done")?;
+    assert_eq!(done["attempts"][0]["id"], current["attempts"][0]["id"]);
+    assert_eq!(done["dependencies"][0]["observed"], "OK: ripgrep 15.0.0");
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
     assert!(
@@ -5810,7 +5909,10 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
                 id: 2,
                 version: copied.version,
             },
-            &[subtask],
+            &[ktask_rs_mk3::application::PlannedTask {
+                definition: subtask,
+                requirements: vec![],
+            }],
             "Synthetic planner fixture after stop",
             true,
         )?;
@@ -9388,6 +9490,8 @@ case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
   reply='{{\"decision\":{{\"action\":\"install\",\"reason\":\"Run .tools/runtime in this checkout.\",\"command\":\"sh ./install-runtime\",\"verify\":\".tools/runtime --version | grep -qx 2.0.0\"}}}}'
  elif [ '{mode}' = ask-host-dependency ]; then
   reply='{{\"decision\":{{\"action\":\"ask\",\"reason\":\"Missing from PATH. The license check needs it.\",\"step\":\"Run cargo install cargo-about.\",\"versions\":\"0.7 or newer\"}}}}'
+ elif [ '{mode}' = drop-legacy-version ] && printf '%s\n' "$prompt" | grep -q '^Current probe output: VERSION MISMATCH:'; then
+  reply='{{\"decision\":{{\"action\":\"drop_version\",\"reason\":\"The project invokes the runtime without using a version-specific API.\"}}}}'
  elif printf '%s\n' "$prompt" | grep -q '^Current probe output: OK: .*2.0.0' && [ '{mode}' = dependency-with-owner-update ]; then
   printf '%s' "$prompt" | grep -q 'I installed a newer version, use it' || exit 74
   reply='{{\"decision\":{{\"action\":\"met\",\"reason\":\"I found 2.0.0 and it supports the required command. I used your discussion update.\"}}}}'
@@ -9429,7 +9533,7 @@ case "$prompt" in *"Write the approved release manifest"*)
    touch "$HOME/delivery-dependency-requested"
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
    [ -n "$callback" ] || exit 32
-   eval "$callback --kind executable --item fixture-release-tool --version 1.2.3 --scope task --stage execution --reproduction 'fixture release tool missing'" > "$HOME/delivery-dependency-receipt" || exit 33
+   eval "$callback --kind executable --item fixture-release-tool --version 1.2.3 --version-reason 'The release hook requires the 1.2.3 API' --scope task --stage execution --reproduction 'fixture release tool missing'" > "$HOME/delivery-dependency-receipt" || exit 33
    sleep 10
   fi
  fi
@@ -9647,7 +9751,7 @@ case '{mode}' in
    touch "$HOME/component-requested"
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
    [ -n "$callback" ] || exit 31
-   eval "$callback --kind executable --item missing-runtime-tool --version 2.0 --scope host --stage check --reproduction 'Check cannot find the runtime tool'" > "$HOME/component-receipt" 2>&1
+   eval "$callback --kind executable --item missing-runtime-tool --version 2.0 --version-reason 'The fixture check uses the runtime 2.0 API' --scope host --stage check --reproduction 'Check cannot find the runtime tool'" > "$HOME/component-receipt" 2>&1
    sleep 10
   fi;;
  unsupported-dependency)
@@ -9669,7 +9773,7 @@ case '{mode}' in
   fi
   if [ '{mode}' = irrelevant-dependency ] && [ "$model" = execution ] && [ -f "$HOME/dependency-requested" ]; then
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
-   eval "$callback --kind executable --item fixture-plugin --version 7 --scope task --stage execution --reproduction 'unchanged unsupported request'" > "$HOME/dependency-duplicate-receipt" || exit 33
+   eval "$callback --kind executable --item fixture-plugin --version 7 --version-reason 'The startup check requires the plugin 7 API' --scope task --stage execution --reproduction 'unchanged unsupported request'" > "$HOME/dependency-duplicate-receipt" || exit 33
   fi
   if [ "$model" = execution ] && [ ! -f "$HOME/dependency-requested" ]; then
    if [ '{mode}' = dependency-crash ]; then
@@ -9686,7 +9790,11 @@ case '{mode}' in
    if [ '{mode}' = dependency-baseline ] || [ '{mode}' = dependency-crash ]; then item=fixture-rg; version=; stage=baseline; fi
    if [ '{mode}' = optional-baseline-dependency ]; then item=fixture-optional; version=; stage=baseline; fi
    if [ '{mode}' = required-dependency ] || [ '{mode}' = irrelevant-dependency ]; then item=fixture-plugin; version=7; fi
-   option=; if [ -n "$version" ]; then option="--version $version"; fi
+   option=; if [ -n "$version" ]; then option="--version $version --version-reason 'The fixture requires the tool API in version $version'"; fi
+   if [ "$item" = fixture-plugin ]; then option="--version $version --version-reason 'The startup check requires the plugin 7 API'"; fi
+   if [ '{mode}' = dependency-with-owner-update ]; then
+    if eval "$callback --kind executable --item '$item' --version $version --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/version-without-reason" 2>&1; then exit 34; fi
+   fi
    eval "$callback --kind executable --item '$item' $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-receipt" || exit 32
    if [ '{mode}' = dependency-crash ]; then
     eval "$callback --kind executable --item $item $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-duplicate-receipt" || exit 33

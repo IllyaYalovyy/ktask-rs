@@ -11,6 +11,52 @@ const PROD: &str = env!("CARGO_BIN_EXE_ktask");
 use super::runner::{Fixture, declare_blocker};
 
 #[test]
+fn dependency_declaration_refuses_versions_without_a_reason() -> Result {
+    let f = Fixture::new()?;
+    f.add("Requires a tool")?;
+    let args = [
+        "require",
+        "1",
+        "--kind",
+        "executable",
+        "--item",
+        "fixture-tool",
+        "--scope",
+        "task",
+        "--stage",
+        "baseline",
+        "--reproduction",
+        "Fixture check fails",
+        "--version",
+        "1.2.3",
+    ];
+    for bound in [&[][..], &["--version-bound", "exact"]] {
+        let refused = f.process().args(args).args(bound).output()?;
+        assert!(!refused.status.success());
+        assert!(
+            String::from_utf8_lossy(&refused.stderr)
+                .contains("Drop the version or give the reason")
+        );
+    }
+    assert_eq!(f.ok(&["current"])?["dependencies"], serde_json::json!([]));
+    for bound in ["minimum", "exact", "maximum", "exact"] {
+        f.ok(&[
+            args.as_slice(),
+            &[
+                "--version-bound",
+                bound,
+                "--version-reason",
+                "Fixture check needs API in 1.2.3",
+            ],
+        ]
+        .concat())?;
+    }
+    let task = f.ok(&["current"])?;
+    assert_eq!(task["dependencies"].as_array().unwrap().len(), 3);
+    Ok(())
+}
+
+#[test]
 fn dependency_declaration_and_recheck_use_the_current_task_version() -> Result {
     let f = Fixture::new()?;
     f.add("Requires a tool")?;
@@ -101,7 +147,20 @@ fn dependency_probe_keeps_cargo_plugin_and_bare_version_observations() -> Result
     support::write_executable(&plain, b"#!/bin/sh\necho 'unknown option' >&2\nexit 2\n")?;
     support::write_executable(&wrapper, b"#!/bin/sh\nexec /nonexistent/real-tool \"$@\"\n")?;
     for item in [&plugin, &plain, &wrapper] {
-        declare_blocker(&f, "executable", item.to_str().unwrap(), "host")?;
+        f.ok(&[
+            "require",
+            "1",
+            "--kind",
+            "executable",
+            "--item",
+            item.to_str().unwrap(),
+            "--scope",
+            "host",
+            "--stage",
+            "execution",
+            "--reproduction",
+            "Check tool accessibility",
+        ])?;
     }
     f.ok(&["run"])?;
     let current = f.ok(&["current"])?;

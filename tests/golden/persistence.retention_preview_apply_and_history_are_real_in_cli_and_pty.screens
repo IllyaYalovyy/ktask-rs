@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project profi│Allocated: 1044480 bytes in 14 files/directories · eligible files: 4096 ·   │               │
-│  Default revie│reusable SQLite: 0 · protected: 1040384 bytes                               │               │
-│  Planning mode│SQLite: 1003520 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6 │               │
+│  Project profi│Allocated: 1048576 bytes in 14 files/directories · eligible files: 4096 ·   │               │
+│  Default revie│reusable SQLite: 0 · protected: 1044480 bytes                               │               │
+│  Planning mode│SQLite: 1007616 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6 │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -139,9 +139,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Check before ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Delivery: Dir│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Storage: task│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project check│Allocated: 1052672 bytes in 14 files/directories · eligible files: 4096 ·   │               │
-│  Project profi│reusable SQLite: 0 · protected: 1048576 bytes                               │               │
-│  Default revie│SQLite: 1003520 · WAL: 8192 · runner logs: 0 · evidence: 8192 ·             │               │
+│  Project check│Allocated: 1056768 bytes in 14 files/directories · eligible files: 4096 ·   │               │
+│  Project profi│reusable SQLite: 0 · protected: 1052672 bytes                               │               │
+│  Default revie│SQLite: 1007616 · WAL: 8192 · runner logs: 0 · evidence: 8192 ·             │               │
 │  Planning mode│directories: 6                                                              │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
@@ -182,9 +182,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Check before ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Delivery: Dir│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Storage: task│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project check│Allocated: 1052672 bytes in 14 files/directories · eligible files: 4096 ·   │               │
-│  Project profi│reusable SQLite: 0 · protected: 1048576 bytes                               │               │
-│  Default revie│SQLite: 1003520 · WAL: 8192 · runner logs: 0 · evidence: 8192 ·             │               │
+│  Project check│Allocated: 1056768 bytes in 14 files/directories · eligible files: 4096 ·   │               │
+│  Project profi│reusable SQLite: 0 · protected: 1052672 bytes                               │               │
+│  Default revie│SQLite: 1007616 · WAL: 8192 · runner logs: 0 · evidence: 8192 ·             │               │
 │  Planning mode│directories: 6                                                              │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
@@ -312,9 +312,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 1036288 bytes in 12 files/directories · eligible files: 0 ·      │               │
-│  Default revie│reusable SQLite: 0 · protected: 1036288 bytes                               │               │
-│  Planning mode│SQLite: 1003520 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
+│  Project profi│Allocated: 1040384 bytes in 12 files/directories · eligible files: 0 ·      │               │
+│  Default revie│reusable SQLite: 0 · protected: 1040384 bytes                               │               │
+│  Planning mode│SQLite: 1007616 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -355,9 +355,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 1036288 bytes in 12 files/directories · eligible files: 0 ·      │               │
-│  Default revie│reusable SQLite: 0 · protected: 1036288 bytes                               │               │
-│  Planning mode│SQLite: 1003520 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
+│  Project profi│Allocated: 1040384 bytes in 12 files/directories · eligible files: 0 ·      │               │
+│  Default revie│reusable SQLite: 0 · protected: 1040384 bytes                               │               │
+│  Planning mode│SQLite: 1007616 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -398,9 +398,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 1036288 bytes in 12 files/directories · eligible files: 0 ·      │               │
-│  Default revie│reusable SQLite: 0 · protected: 1036288 bytes                               │               │
-│  Planning mode│SQLite: 1003520 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
+│  Project profi│Allocated: 1040384 bytes in 12 files/directories · eligible files: 0 ·      │               │
+│  Default revie│reusable SQLite: 0 · protected: 1040384 bytes                               │               │
+│  Planning mode│SQLite: 1007616 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -570,9 +570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 1036288 bytes in 12 files/directories · eligible files: 0 ·      │               │
-│  Default revie│reusable SQLite: 0 · protected: 1036288 bytes                               │               │
-│  Planning mode│SQLite: 1003520 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
+│  Project profi│Allocated: 1040384 bytes in 12 files/directories · eligible files: 0 ·      │               │
+│  Default revie│reusable SQLite: 0 · protected: 1040384 bytes                               │               │
+│  Planning mode│SQLite: 1007616 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5    │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │

@@ -145,6 +145,7 @@ fn task_with_dependencies(
     }
     reply.data["dependencies"] = json!(dependencies);
     for dependency in dependencies {
+        let label = dependency.label();
         let state = match dependency.decline {
             Some(decline) => format!("declined ({})", output::safe(&decline.reason)),
             None if dependency.necessity.as_deref() == Some("dismissed") => format!(
@@ -159,15 +160,9 @@ fn task_with_dependencies(
             None => dependency.state,
         };
         reply.text.push_str(&format!(
-            "Dependency #{}: {} {}{} · {} · {} · {}\n",
+            "Dependency #{}: {} · {} · {} · {}\n",
             dependency.id,
-            dependency.requirement.kind,
-            dependency.requirement.item,
-            dependency
-                .requirement
-                .version
-                .as_ref()
-                .map_or(String::new(), |v| format!(" {v}")),
+            output::safe(&label),
             state,
             dependency.observed.as_deref().unwrap_or("not checked"),
             dependency.requirement.reproduction

@@ -243,7 +243,10 @@ impl Service {
         let count = rows(
             db,
             &folder.join("dependencies.jsonl"),
-            "SELECT id,task_id,attempt_id,kind,item,required_version,scope,stage,state,reproduction,observed,checked_at_ms,necessity,necessity_reason,decline_reason,declined_by_kind,declined_by FROM task_requirements WHERE project_id=?1 ORDER BY id",
+            "SELECT id,task_id,attempt_id,kind,item,required_version,version_bound,
+                    CASE WHEN required_version IS NOT NULL THEN coalesce(version_reason,'no reason given') END AS version_reason,
+                    version_dropped,scope,stage,state,reproduction,observed,checked_at_ms,necessity,necessity_reason,
+                    decline_reason,declined_by_kind,declined_by FROM task_requirements WHERE project_id=?1 ORDER BY id",
             params![project],
         )?;
         index.push_str(&format!(
