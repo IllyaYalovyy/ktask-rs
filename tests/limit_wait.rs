@@ -7,7 +7,7 @@ mod support;
 use ktask_rs_mk3::application::execution::Run;
 use ktask_rs_mk3::application::{Definition, Kind, ModelConfig, Service, VersionedTask};
 use ktask_rs_mk3::runner::wait_for_limit_reset;
-use ktask_rs_mk3::storage::Database;
+use ktask_rs_mk3::storage::{Database, Result as StorageResult};
 use rusqlite::trace::{TraceEvent, TraceEventCodes};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -59,15 +59,8 @@ fn definition() -> Definition {
 }
 
 /// A task with three attempts of 2,000 output rows each, the last waiting for the provider
-/// until `resume_in_ms` from now. The service's connection reads every page from the file
-/// (no cache between statements, as when another process keeps changing the database) and
-/// counts the statements it runs.
-fn waiting(root: &Path, resume_in_ms: u64) -> Result<(Service, Run)> {
-    let state = root.join("state");
-    let mut db = Database::open_in(&state)?;
-    db.connection().pragma_update(None, "cache_size", 0)?;
-    db.connection_mut()
-        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(count))?;
+/// until `resume_in_ms` from now.
+fn waiting(db: Database, root: &Path, resume_in_ms: u64) -> Result<(Service, Run)> {
     let mut service = Service::open(db, root, None)?;
     let id = service.create(&[definition()], None, true)?[0];
     let mut last = None;
@@ -96,10 +89,12 @@ fn waiting(root: &Path, resume_in_ms: u64) -> Result<(Service, Run)> {
     let run = last.expect("three attempts");
     service.rate_wait(&run, None)?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64;
-    Database::open_in(&state)?.connection().execute(
-        "UPDATE attempts SET resume_at_ms = ?2 WHERE id = ?1",
-        rusqlite::params![run.attempt, (now + resume_in_ms) as i64],
-    )?;
+    Database::open_in(&root.join("state"))?
+        .connection()
+        .execute(
+            "UPDATE attempts SET resume_at_ms = ?2 WHERE id = ?1",
+            rusqlite::params![run.attempt, (now + resume_in_ms) as i64],
+        )?;
     Ok((service, run))
 }
 
@@ -108,7 +103,12 @@ fn rate_limit_wait_reads_a_few_small_rows_instead_of_reloading_the_task() -> Res
     let _turn = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
     let scratch = support::sandbox()?;
     let root = scratch.path().canonicalize()?;
-    let (mut service, run) = waiting(&root, 5_000)?;
+    let mut db = Database::open_in(&root.join("state"))?;
+    // Read every page from the file, as when another process keeps changing the database.
+    db.connection().pragma_update(None, "cache_size", 0)?;
+    db.connection_mut()
+        .trace_v2(TraceEventCodes::SQLITE_TRACE_STMT, Some(count))?;
+    let (mut service, run) = waiting(db, &root, 5_000)?;
     let cursor = service.control_cursor(&run)?;
 
     // What every 100 ms poll cost before: the whole task, 3 x 2,000 output rows included.
@@ -143,73 +143,93 @@ fn rate_limit_wait_reads_a_few_small_rows_instead_of_reloading_the_task() -> Res
     Ok(())
 }
 
-/// How long the wait takes to end after `interrupt`, which acts from outside the waiter.
-fn interrupted_by(interrupt: impl FnOnce(&Path, &Run, &AtomicBool) -> Result) -> Result<bool> {
+/// Issue the control after the first reset-time read, then count reset-time reads on
+/// subsequent polls. SQLite profiles the completed statement after it has read the old reset.
+fn interrupted_by(
+    interrupt: impl FnOnce(&mut Service, VersionedTask, &AtomicBool) -> StorageResult<()>
+    + Send
+    + 'static,
+) -> Result<(bool, usize)> {
     let _turn = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
     let scratch = support::sandbox()?;
     let root = scratch.path().canonicalize()?;
-    let (service, run) = waiting(&root, 3_600_000)?;
-    let cursor = service.control_cursor(&run)?;
-    let stop = Arc::new(AtomicBool::new(false));
-    let (done, outcome) = mpsc::channel();
-    let waiter = {
-        let (stop, run) = (stop.clone(), run.clone());
-        std::thread::spawn(move || {
-            let result = wait_for_limit_reset(&service, &run, cursor, &stop);
-            done.send((Instant::now(), result.map_err(|e| e.to_string())))
-                .expect("report");
-        })
+    let state = root.join("state");
+    let (mut owner, run) = waiting(Database::open_in(&state)?, &root, 60_000)?;
+    let task = owner.current_task()?.expect("waiting task");
+    let target = VersionedTask {
+        id: task.id,
+        version: task.version,
     };
-    std::thread::sleep(Duration::from_millis(600));
-    assert!(
-        outcome.try_recv().is_err(),
-        "wait ended before it was interrupted"
-    );
-    let at = Instant::now();
-    interrupt(&root, &run, &stop)?;
-    let (ended, result) = outcome
-        .recv_timeout(Duration::from_secs(5))
-        .expect("wait ended");
-    waiter.join().expect("waiter");
-    assert!(
-        ended.duration_since(at) < Duration::from_secs(1),
-        "slow interruption"
-    );
-    Ok(result.expect("wait result"))
+    let cursor = owner.control_cursor(&run)?;
+    let stop = Arc::new(AtomicBool::new(false));
+    let reads = Arc::new(AtomicUsize::new(0));
+    let (sent, issued) = mpsc::channel();
+    let mut interrupt = Some(interrupt);
+    let mut db = Database::open_in(&state)?;
+    db.connection_mut().trace_v2(
+        TraceEventCodes::SQLITE_TRACE_PROFILE,
+        Some({
+            let stop = Arc::clone(&stop);
+            let reads = Arc::clone(&reads);
+            move |event: TraceEvent<'_>| {
+                if let TraceEvent::Profile(statement, _) = event
+                    && statement
+                        .sql()
+                        .starts_with("SELECT id, resume_at_ms FROM current_tasks")
+                {
+                    if reads.fetch_add(1, Ordering::Relaxed) >= 2 {
+                        // All three controls should have taken effect before a third read.
+                        // Stop here so regressions needn't wait for the provider reset.
+                        stop.store(true, Ordering::Relaxed);
+                    }
+                    if let Some(interrupt) = interrupt.take() {
+                        let result = interrupt(&mut owner, target, &stop);
+                        if result.is_err() {
+                            stop.store(true, Ordering::Relaxed);
+                        }
+                        let _ = sent.send(result);
+                    }
+                }
+            }
+        }),
+    )?;
+    let service = Service::open(db, &root, None)?;
+    let resumed = wait_for_limit_reset(&service, &run, cursor, &stop)?;
+    issued
+        .try_recv()
+        .expect("the wait must poll before the control is issued")?;
+    Ok((resumed, reads.load(Ordering::Relaxed) - 1))
 }
 
 #[test]
-#[ignore = "Flaky: the one-second bound covers a 500 ms poll and a database commit; it passed and then failed on one unchanged tree"]
-fn stop_interrupts_the_wait_within_a_second() -> Result {
-    let stopped = interrupted_by(|_, _, stop| {
+fn stop_interrupts_the_wait_on_the_next_poll() -> Result {
+    let (resumed, reads) = interrupted_by(|_, _, stop| {
         stop.store(true, Ordering::Relaxed);
         Ok(())
     })?;
-    assert!(!stopped);
+    assert!(!resumed);
+    assert_eq!(
+        reads, 0,
+        "Stop should interrupt before another reset-time read"
+    );
     Ok(())
 }
 
 #[test]
-fn pause_interrupts_the_wait_within_a_second() -> Result {
-    let paused = interrupted_by(|root, run, _| {
-        Database::open_in(&root.join("state"))?.connection().execute(
-            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
-             SELECT project_id,task_id,id,0,'runner.pause','info','Pause requested' FROM attempts WHERE id=?1",
-            [run.attempt],
-        )?;
-        Ok(())
-    })?;
-    assert!(!paused);
+fn pause_interrupts_the_wait_on_the_next_poll() -> Result {
+    let (resumed, reads) = interrupted_by(|owner, target, _| owner.request_pause(target))?;
+    assert!(!resumed);
+    assert_eq!(
+        reads, 0,
+        "Pause should interrupt before another reset-time read"
+    );
     Ok(())
 }
 
 #[test]
-fn resume_now_ends_the_wait_within_a_second() -> Result {
-    let resumed = interrupted_by(|root, _, _| {
-        let mut owner = Service::open(Database::open_in(&root.join("state"))?, root, None)?;
-        owner.end_limit_wait()?;
-        Ok(())
-    })?;
+fn resume_now_ends_the_wait_on_the_next_poll() -> Result {
+    let (resumed, reads) = interrupted_by(|owner, _, _| owner.end_limit_wait())?;
     assert!(resumed);
+    assert_eq!(reads, 1, "Resume Now should use the next reset-time read");
     Ok(())
 }
