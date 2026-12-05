@@ -26,20 +26,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
-╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
-│› #1   Running  Large current log                                   │
-│  #2   Pending  Pending 0                                           │
-│  #3   Pending  Pending 1                                           │
-│  #4   Pending  Pending 2                                           │
-│  #5   Pending  Pending 3                                           │
-│  #6   Pending  Pending 4                                           │
-│  #7   Pending  Pending 5                                           │
-│  #8   Pending  Pending 6                                           │
-│  #9   Pending  Pending 7                                           │
-│  #10  Pending  Pending 8                                           │
-│  #11  Pending  Pending 9                                           │
-│  #12  Pending  Pending 10                                          │
-│  #13  Pending  Pending 11                                          │
+╭ Queue · 1 / 201 · Runner stopped ──────────────────────────────────╮
+│› #1   Runner stopped Large current log                             │
+│  #2   Pending        Pending 0                                     │
+│  #3   Pending        Pending 1                                     │
+│  #4   Pending        Pending 2                                     │
+│  #5   Pending        Pending 3                                     │
+│  #6   Pending        Pending 4                                     │
+│  #7   Pending        Pending 5                                     │
+│  #8   Pending        Pending 6                                     │
+│  #9   Pending        Pending 7                                     │
+│  #10  Pending        Pending 8                                     │
+│  #11  Pending        Pending 9                                     │
+│  #12  Pending        Pending 10                                    │
+│  #13  Pending        Pending 11                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 
@@ -49,20 +49,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
-╭ Queue · 1 / 201 · Supervisor missing ──────────────────────────────╮
-│› #1   Running  Large current log                                   │
-│  #2   Pending  Pending 0                                           │
-│  #3   Pending  Pending 1                                           │
-│  #4   Pending  Pending 2                                           │
-│  #5   Pending  Pending 3                                           │
-│  #6   Pending  Pending 4                                           │
-│  #7   Pending  Pending 5                                           │
-│  #8   Pending  Pending 6                                           │
-│  #9   Pending  Pending 7                                           │
-│  #10  Pending  Pending 8                                           │
-│  #11  Pending  Pending 9                                           │
-│  #12  Pending  Pending 10                                          │
-│  #13  Pending  Pending 11                                          │
+╭ Queue · 1 / 201 · Runner stopped ──────────────────────────────────╮
+│› #1   Runner stopped Large current log                             │
+│  #2   Pending        Pending 0                                     │
+│  #3   Pending        Pending 1                                     │
+│  #4   Pending        Pending 2                                     │
+│  #5   Pending        Pending 3                                     │
+│  #6   Pending        Pending 4                                     │
+│  #7   Pending        Pending 5                                     │
+│  #8   Pending        Pending 6                                     │
+│  #9   Pending        Pending 7                                     │
+│  #10  Pending        Pending 8                                     │
+│  #11  Pending        Pending 9                                     │
+│  #12  Pending        Pending 10                                    │
+│  #13  Pending        Pending 11                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 
@@ -150,27 +150,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│› #1   Running  Large current log                              codex/fixture-model││Large current log                 │
-│  #2   Pending  Pending 0                                      unconfigured       ││#1 · Supervisor missing · AI      │
-│  #3   Pending  Pending 1                                      unconfigured       ││                                  │
-│  #4   Pending  Pending 2                                      unconfigured       ││Goal: Persist a real task         │
-│  #5   Pending  Pending 3                                      unconfigured       ││                                  │
-│  #6   Pending  Pending 4                                      unconfigured       ││Check: Survives restart           │
-│  #7   Pending  Pending 5                                      unconfigured       ││                                  │
-│  #8   Pending  Pending 6                                      unconfigured       ││Attempts: 1 · none yet            │
-│  #9   Pending  Pending 7                                      unconfigured       ││                                  │
-│  #10  Pending  Pending 8                                      unconfigured       ││Models:                           │
-│  #11  Pending  Pending 9                                      unconfigured       ││Execution: codex/fixture-model /  │
-│  #12  Pending  Pending 10                                     unconfigured       ││none                              │
-│  #13  Pending  Pending 11                                     unconfigured       ││Review: codex/fixture-judge-1 /   │
-│  #14  Pending  Pending 12                                     unconfigured       ││none                              │
-│  #15  Pending  Pending 13                                     unconfigured       ││Validation: codex/fixture-judge-2 │
-│  #16  Pending  Pending 14                                     unconfigured       ││/ none                            │
-│  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
-│  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
-│  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
-│  #20  Pending  Pending 18                                     unconfigured       ││0 calls · uncached unknown · cache│
-│  #21  Pending  Pending 19                                     unconfigured       ││read unknown · cache write unknown│
+│› #1   Runner stopped Large current log                            codex/fixture-…││Large current log                 │
+│  #2   Pending        Pending 0                                    unconfigured   ││#1 · Runner stopped · AI          │
+│  #3   Pending        Pending 1                                    unconfigured   ││                                  │
+│  #4   Pending        Pending 2                                    unconfigured   ││Goal: Persist a real task         │
+│  #5   Pending        Pending 3                                    unconfigured   ││                                  │
+│  #6   Pending        Pending 4                                    unconfigured   ││Check: Survives restart           │
+│  #7   Pending        Pending 5                                    unconfigured   ││                                  │
+│  #8   Pending        Pending 6                                    unconfigured   ││Attempts: 1 · none yet            │
+│  #9   Pending        Pending 7                                    unconfigured   ││                                  │
+│  #10  Pending        Pending 8                                    unconfigured   ││Models:                           │
+│  #11  Pending        Pending 9                                    unconfigured   ││Execution: codex/fixture-model /  │
+│  #12  Pending        Pending 10                                   unconfigured   ││none                              │
+│  #13  Pending        Pending 11                                   unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending        Pending 12                                   unconfigured   ││none                              │
+│  #15  Pending        Pending 13                                   unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #16  Pending        Pending 14                                   unconfigured   ││/ none                            │
+│  #17  Pending        Pending 15                                   unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #18  Pending        Pending 16                                   unconfigured   ││/ none                            │
+│  #19  Pending        Pending 17                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
+│  #20  Pending        Pending 18                                   unconfigured   ││0 calls · uncached unknown · cache│
+│  #21  Pending        Pending 19                                   unconfigured   ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 
@@ -181,27 +181,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 201 shown / 201 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 201 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│› #1   Running  Large current log                              codex/fixture-model││Large current log                 │
-│  #2   Pending  Pending 0                                      unconfigured       ││#1 · Supervisor missing · AI      │
-│  #3   Pending  Pending 1                                      unconfigured       ││                                  │
-│  #4   Pending  Pending 2                                      unconfigured       ││Goal: Persist a real task         │
-│  #5   Pending  Pending 3                                      unconfigured       ││                                  │
-│  #6   Pending  Pending 4                                      unconfigured       ││Check: Survives restart           │
-│  #7   Pending  Pending 5                                      unconfigured       ││                                  │
-│  #8   Pending  Pending 6                                      unconfigured       ││Attempts: 1 · none yet            │
-│  #9   Pending  Pending 7                                      unconfigured       ││                                  │
-│  #10  Pending  Pending 8                                      unconfigured       ││Models:                           │
-│  #11  Pending  Pending 9                                      unconfigured       ││Execution: codex/fixture-model /  │
-│  #12  Pending  Pending 10                                     unconfigured       ││none                              │
-│  #13  Pending  Pending 11                                     unconfigured       ││Review: codex/fixture-judge-1 /   │
-│  #14  Pending  Pending 12                                     unconfigured       ││none                              │
-│  #15  Pending  Pending 13                                     unconfigured       ││Validation: codex/fixture-judge-2 │
-│  #16  Pending  Pending 14                                     unconfigured       ││/ none                            │
-│  #17  Pending  Pending 15                                     unconfigured       ││Remediation: codex/fixture-judge-3│
-│  #18  Pending  Pending 16                                     unconfigured       ││/ none                            │
-│  #19  Pending  Pending 17                                     unconfigured       ││Attempt 1 · Running · Active <t>  │
-│  #20  Pending  Pending 18                                     unconfigured       ││0 calls · uncached unknown · cache│
-│  #21  Pending  Pending 19                                     unconfigured       ││read unknown · cache write unknown│
+│› #1   Runner stopped Large current log                            codex/fixture-…││Large current log                 │
+│  #2   Pending        Pending 0                                    unconfigured   ││#1 · Runner stopped · AI          │
+│  #3   Pending        Pending 1                                    unconfigured   ││                                  │
+│  #4   Pending        Pending 2                                    unconfigured   ││Goal: Persist a real task         │
+│  #5   Pending        Pending 3                                    unconfigured   ││                                  │
+│  #6   Pending        Pending 4                                    unconfigured   ││Check: Survives restart           │
+│  #7   Pending        Pending 5                                    unconfigured   ││                                  │
+│  #8   Pending        Pending 6                                    unconfigured   ││Attempts: 1 · none yet            │
+│  #9   Pending        Pending 7                                    unconfigured   ││                                  │
+│  #10  Pending        Pending 8                                    unconfigured   ││Models:                           │
+│  #11  Pending        Pending 9                                    unconfigured   ││Execution: codex/fixture-model /  │
+│  #12  Pending        Pending 10                                   unconfigured   ││none                              │
+│  #13  Pending        Pending 11                                   unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending        Pending 12                                   unconfigured   ││none                              │
+│  #15  Pending        Pending 13                                   unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #16  Pending        Pending 14                                   unconfigured   ││/ none                            │
+│  #17  Pending        Pending 15                                   unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #18  Pending        Pending 16                                   unconfigured   ││/ none                            │
+│  #19  Pending        Pending 17                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
+│  #20  Pending        Pending 18                                   unconfigured   ││0 calls · uncached unknown · cache│
+│  #21  Pending        Pending 19                                   unconfigured   ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 

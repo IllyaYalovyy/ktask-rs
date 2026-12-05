@@ -29,9 +29,10 @@ const MODEL: &[Column] = &[Column {
 }];
 
 /// One task as a list row shows it.
-pub(super) struct Entry {
+pub(super) struct Entry<'a> {
     pub id: usize,
-    pub status: Status,
+    status: &'a str,
+    status_color: Color,
     remediated: bool,
     pub title: String,
     /// Cells right of the title, one per column.
@@ -86,7 +87,7 @@ impl DiscussionCell {
 
 /// Rows for `entries` in `width` cells. IDs and statuses take at least "#123 Pending ";
 /// columns align left or right as `columns` says.
-pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<Row> {
+pub(super) fn rows(entries: &[Entry<'_>], columns: &[Column], width: usize) -> Vec<Row> {
     let id_width = entries
         .iter()
         .map(|entry| entry.id.to_string().len())
@@ -95,7 +96,7 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
         .max(3);
     let status_width = entries
         .iter()
-        .map(|entry| entry.status.label().len() + usize::from(entry.remediated))
+        .map(|entry| entry.status.len() + usize::from(entry.remediated))
         .max()
         .unwrap_or(0)
         .max(8);
@@ -116,7 +117,7 @@ pub(super) fn rows(entries: &[Entry], columns: &[Column], width: usize) -> Vec<R
     entries
         .iter()
         .map(|entry| {
-            let status = entry.status.label();
+            let status = entry.status;
             let prefix = format!("#{:<id_width$} {status}", entry.id);
             let marker = if entry.remediated { "!" } else { "" };
             let gap = " ".repeat(status_width + 1 - status.len() - marker.len());
@@ -180,6 +181,15 @@ fn queue_situation<'a>(app: &'a App, task: &Task) -> Option<&'a Situation> {
         app.current_situation.as_ref()
     } else {
         (task.status() == Status::Pending).then_some(&Situation::Queued)
+    }
+}
+
+fn row_status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
+    if let Some(situation @ Situation::SupervisorMissing) = queue_situation(app, task) {
+        (situation.label(), WARN)
+    } else {
+        let status = task.status();
+        (status.label(), status_color(status))
     }
 }
 
@@ -351,7 +361,7 @@ pub(super) fn draw(
     let status_width = app
         .source()
         .iter()
-        .map(|task| task.status().label().len())
+        .map(|task| row_status(app, task).0.len())
         .max()
         .unwrap_or(0)
         .max(8);
@@ -397,11 +407,12 @@ pub(super) fn draw(
             .iter()
             .filter_map(|id| app.task(*id))
             .map(|task| {
-                let status = task.status();
+                let (status, status_color) = row_status(app, task);
                 let revision = app.catalog_revision(task);
                 Entry {
                     id: task.id,
                     status,
+                    status_color,
                     remediated: app.view == View::History
                         && app
                             .backend
@@ -426,7 +437,7 @@ pub(super) fn draw(
             .zip(&entries)
             .map(|(row, entry)| {
                 ListItem::new(Line::from(vec![
-                    Span::styled(row.prefix, Style::new().fg(status_color(entry.status))),
+                    Span::styled(row.prefix, Style::new().fg(entry.status_color)),
                     Span::styled(row.marker, Style::new().fg(WARN)),
                     Span::raw(row.gap),
                     Span::raw(row.title),
@@ -477,10 +488,11 @@ pub(super) fn draw(
 mod tests {
     use super::*;
 
-    fn entry(id: usize, status: Status, title: &str, cells: &[&str]) -> Entry {
+    fn entry(id: usize, status: Status, title: &str, cells: &[&str]) -> Entry<'static> {
         Entry {
             id,
-            status,
+            status: status.label(),
+            status_color: status_color(status),
             remediated: false,
             title: title.into(),
             cells: cells.iter().map(|cell| (*cell).into()).collect(),

@@ -267,9 +267,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
-╭ Queue · 1 / 1 · Model ────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
-│› #1   Paused   Lost supervisor                              codex/executi…││Lost supervisor                │
-│                                                                           ││#1 · Supervisor missing · AI   │
+╭ Queue · 1 / 1 ────────────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
+│› #1   Runner stopped Lost supervisor                                      ││Lost supervisor                │
+│                                                                           ││#1 · Runner stopped · AI       │
 │                                                                           ││                               │
 │                                                                           ││Goal: Create result.txt        │
 │                                                                           ││containing verified            │
@@ -400,11 +400,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
 ╭ Projects · 1 / 1 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
-│› * project Supervisor missing   1 queued · #1 Lost supervisor  ││project · open                            │
+│› * project Runner stopped   1 queued · #1 Lost supervisor      ││project · open                            │
 │                                                                ││/tmp/ktask-screens-----------------------/│
 │                                                                ││ktask-test-scratch/run-000000/project     │
 │                                                                ││                                          │
-│                                                                ││State: Supervisor missing                 │
+│                                                                ││State: Runner stopped                     │
 │                                                                ││Runner: not running                       │
 │                                                                ││Current: #1 Lost supervisor · Paused      │
 │                                                                ││Queue: 1 unfinished · History: 0 finished │

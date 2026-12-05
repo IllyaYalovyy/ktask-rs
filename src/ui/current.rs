@@ -280,7 +280,7 @@ fn status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
     let label = match &app.current_situation {
         Some(Situation::Setup(_)) => "Run blocked",
         Some(Situation::Starting) => "Starting",
-        Some(Situation::SupervisorMissing) => "Runner stopped",
+        Some(situation @ Situation::SupervisorMissing) => situation.label(),
         _ if task.status() == Status::Running
             && app.supervisor_alive == Some(false)
             && !matches!(app.current_situation, Some(Situation::Provider(_))) =>

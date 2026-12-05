@@ -8089,10 +8089,14 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                     writer.finish_run(&run, "paused", None, "Paused for inspection", None)?;
                     writer.release_supervisor(&run)?;
                 }
-                let state = if running { "Running" } else { "Paused" };
+                let (state, label) = if running {
+                    ("Running", "Runner stopped")
+                } else {
+                    ("Paused", "Paused")
+                };
                 tab(&mut t, mouse, "2 Queue")?;
                 t.screen("Queue opens", |s| {
-                    on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", state)
+                    on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", label)
                 })?;
                 if !running {
                     // Queue remembers the previous selection.

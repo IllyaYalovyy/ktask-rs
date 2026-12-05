@@ -13293,12 +13293,45 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
         .write(true)
         .open(f.root.join(".git/ktask-worker.lock"))?;
     worker.try_lock()?;
+    let before = f.ok(&["current"])?;
+    assert_eq!(before["state"], "running");
+    assert_eq!(before["situation"]["label"], "Runner stopped");
+    assert_eq!(before["situation"]["activity"], "stopped");
+    assert_eq!(before["situation"]["next_actor"], "owner");
+    assert_eq!(f.ok(&["show", "1"])?["situation"], before["situation"]);
+    assert_eq!(
+        f.ok(&["list"])?["tasks"][0]["situation"],
+        before["situation"]
+    );
+    assert_eq!(
+        f.ok(&["projects"])?["projects"][0]["situation"],
+        before["situation"]
+    );
+    let shown = f.bounded_output(f.process().args(["show", "1"]), "text show")?;
+    assert!(shown.status.success(), "{:?}", shown.stderr);
+    assert!(String::from_utf8(shown.stdout)?.contains("Execution: Runner stopped\n"));
     for (cols, rows) in [(70, 22), (110, 32)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             t.screen("Current is visible", |s| s.contains("╭ Workflow"))?;
             press(&mut t, mouse, "2 Queue", "2")?;
-            t.screen("Queue opens", |s| shows_view(s, "Queue"))?;
+            let queue = t.screen("Queue shows the stopped runner", |s| {
+                shows_view(s, "Queue")
+                    && s.contains("#1   Runner stopped")
+                    && if cols < 100 {
+                        s.contains("╭ Queue · 1 / 1 · Runner stopped")
+                    } else {
+                        s.contains("#1 · Runner stopped · AI")
+                    }
+            })?;
+            crate::support::record("QUEUE BEFORE SETTLEMENT", mouse, &queue);
+            press(&mut t, mouse, "0 Projects", "0")?;
+            let projects = t.screen("Projects shows the stopped runner", |s| {
+                s.contains("0 running · 1 need you")
+                    && s.contains("* project Runner stopped")
+                    && s.contains("State: Runner stopped")
+            })?;
+            crate::support::record("PROJECTS BEFORE SETTLEMENT", mouse, &projects);
             press(&mut t, mouse, "1 Current", "1")?;
             let waiting = t.screen("guardian lease still held", |s| {
                 s.contains(" : ‖ #1 ") && s.contains("│Runner stopped ·")
@@ -13327,6 +13360,10 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
             t.finish()?;
         }
     }
+    let after = f.ok(&["current"])?;
+    assert_eq!(after["state"], "paused");
+    assert_eq!(after["situation"], before["situation"]);
+    assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
     f.no_scratch()?;
     Ok(())
 }
@@ -13404,7 +13441,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
         if state == "waiting" {
             t.click("0 Projects")?;
             let projects = t.screen("missing supervisor needs intervention", |s| {
-                s.contains("0 running · 1 need you") && s.contains("Supervisor missing")
+                s.contains("0 running · 1 need you") && s.contains("State: Runner stopped")
             })?;
             crate::support::record("PROJECT SUPERVISOR MISSING", true, &projects);
             t.click("1 Current")?;
@@ -19271,7 +19308,11 @@ fn readiness_lets_the_owner_resume_a_rate_limit_wait_at_once() -> Result {
         } else {
             t.send("p")?;
         }
-        t.screen("rate wait paused", |s| s.contains(" : ‖ #1 "))?;
+        // The header pauses with the store; Resume appears only once the TUI has seen the
+        // runner exit, and that refresh moves the controls the next click aims at.
+        t.screen("rate wait paused", |s| {
+            s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+        })?;
         assert!(run.0.wait()?.success());
         if mouse {
             t.click_action("u Readiness")?;

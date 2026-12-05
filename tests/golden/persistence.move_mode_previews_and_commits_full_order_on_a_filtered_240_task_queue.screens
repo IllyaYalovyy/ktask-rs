@@ -3,20 +3,20 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 240 shown / 240 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
-╭ Queue · 1 / 240 · Supervisor missing ──────────────────────────────╮
-│› #1   Running  Running first                                       │
-│  #2   Pending  [Human] Hidden human review                         │
-│  #3   Pending  Prepare the next release for Linux alpha            │
-│  #4   Pending  Prepare the next release for Linux beta             │
-│  #5   Pending  Durable task 5                                      │
-│  #6   Pending  Durable task 6                                      │
-│  #7   Pending  Durable task 7                                      │
-│  #8   Pending  Durable task 8                                      │
-│  #9   Pending  Durable task 9                                      │
-│  #10  Pending  Durable task 10                                     │
-│  #11  Pending  Durable task 11                                     │
-│  #12  Pending  Durable task 12                                     │
-│  #13  Pending  Durable task 13                                     │
+╭ Queue · 1 / 240 · Runner stopped ──────────────────────────────────╮
+│› #1   Runner stopped Running first                                 │
+│  #2   Pending        [Human] Hidden human review                   │
+│  #3   Pending        Prepare the next release for Linux alpha      │
+│  #4   Pending        Prepare the next release for Linux beta       │
+│  #5   Pending        Durable task 5                                │
+│  #6   Pending        Durable task 6                                │
+│  #7   Pending        Durable task 7                                │
+│  #8   Pending        Durable task 8                                │
+│  #9   Pending        Durable task 9                                │
+│  #10  Pending        Durable task 10                               │
+│  #11  Pending        Durable task 11                               │
+│  #12  Pending        Durable task 12                               │
+│  #13  Pending        Durable task 13                               │
 ╰────────────────────────────────────────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
 
@@ -27,19 +27,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 239 shown / 240 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 239 · Queued ──────────────────────────────────────────╮
-│  #1   Running  Running first                                       │
-│  #3   Pending  Prepare the next release for Linux alpha            │
-│› #4   Pending  Prepare the next release for Linux beta             │
-│  #5   Pending  Durable task 5                                      │
-│  #6   Pending  Durable task 6                                      │
-│  #7   Pending  Durable task 7                                      │
-│  #8   Pending  Durable task 8                                      │
-│  #9   Pending  Durable task 9                                      │
-│  #10  Pending  Durable task 10                                     │
-│  #11  Pending  Durable task 11                                     │
-│  #12  Pending  Durable task 12                                     │
-│  #13  Pending  Durable task 13                                     │
-│  #14  Pending  Durable task 14                                     │
+│  #1   Runner stopped Running first                                 │
+│  #3   Pending        Prepare the next release for Linux alpha      │
+│› #4   Pending        Prepare the next release for Linux beta       │
+│  #5   Pending        Durable task 5                                │
+│  #6   Pending        Durable task 6                                │
+│  #7   Pending        Durable task 7                                │
+│  #8   Pending        Durable task 8                                │
+│  #9   Pending        Durable task 9                                │
+│  #10  Pending        Durable task 10                               │
+│  #11  Pending        Durable task 11                               │
+│  #12  Pending        Durable task 12                               │
+│  #13  Pending        Durable task 13                               │
+│  #14  Pending        Durable task 14                               │
 ╰────────────────────────────────────────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 
@@ -165,19 +165,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 239 shown / 240 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 239 · Queued ──────────────────────────────────────────╮
-│  #1   Running  Running first                                       │
-│  #3   Pending  Prepare the next release for Linux alpha            │
-│› #4   Pending  Prepare the next release for Linux beta             │
-│  #5   Pending  Durable task 5                                      │
-│  #6   Pending  Durable task 6                                      │
-│  #7   Pending  Durable task 7                                      │
-│  #8   Pending  Durable task 8                                      │
-│  #9   Pending  Durable task 9                                      │
-│  #10  Pending  Durable task 10                                     │
-│  #11  Pending  Durable task 11                                     │
-│  #12  Pending  Durable task 12                                     │
-│  #13  Pending  Durable task 13                                     │
-│  #14  Pending  Durable task 14                                     │
+│  #1   Runner stopped Running first                                 │
+│  #3   Pending        Prepare the next release for Linux alpha      │
+│› #4   Pending        Prepare the next release for Linux beta       │
+│  #5   Pending        Durable task 5                                │
+│  #6   Pending        Durable task 6                                │
+│  #7   Pending        Durable task 7                                │
+│  #8   Pending        Durable task 8                                │
+│  #9   Pending        Durable task 9                                │
+│  #10  Pending        Durable task 10                               │
+│  #11  Pending        Durable task 11                               │
+│  #12  Pending        Durable task 12                               │
+│  #13  Pending        Durable task 13                               │
+│  #14  Pending        Durable task 14                               │
 ╰────────────────────────────────────────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 
@@ -234,19 +234,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 240 shown / 241 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 240 · Queued ──────────────────────────────────────────╮
-│  #1   Running  Running first                                       │
-│  #241 Pending  Concurrent neighbor                                 │
-│› #4   Pending  Prepare the next release for Linux beta             │
-│  #3   Pending  Prepare the next release for Linux alpha            │
-│  #5   Pending  Durable task 5                                      │
-│  #6   Pending  Durable task 6                                      │
-│  #7   Pending  Durable task 7                                      │
-│  #8   Pending  Durable task 8                                      │
-│  #9   Pending  Durable task 9                                      │
-│  #10  Pending  Durable task 10                                     │
-│  #11  Pending  Durable task 11                                     │
-│  #12  Pending  Durable task 12                                     │
-│  #13  Pending  Durable task 13                                     │
+│  #1   Runner stopped Running first                                 │
+│  #241 Pending        Concurrent neighbor                           │
+│› #4   Pending        Prepare the next release for Linux beta       │
+│  #3   Pending        Prepare the next release for Linux alpha      │
+│  #5   Pending        Durable task 5                                │
+│  #6   Pending        Durable task 6                                │
+│  #7   Pending        Durable task 7                                │
+│  #8   Pending        Durable task 8                                │
+│  #9   Pending        Durable task 9                                │
+│  #10  Pending        Durable task 10                               │
+│  #11  Pending        Durable task 11                               │
+│  #12  Pending        Durable task 12                               │
+│  #13  Pending        Durable task 13                               │
 ╰────────────────────────────────────────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 Saved
@@ -257,27 +257,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 240 shown / 240 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 240 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│› #1   Running  Running first                                 codex/fixture-model ││Running first                     │
-│  #2   Pending  [Human] Hidden human review                   unconfigured        ││#1 · Supervisor missing · AI      │
-│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││                                  │
-│  #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││Goal: Persist a real task         │
-│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
-│  #6   Pending  Durable task 6                                unconfigured        ││Check: Survives restart           │
-│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
-│  #8   Pending  Durable task 8                                unconfigured        ││Attempts: 1 · none yet            │
-│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
-│  #10  Pending  Durable task 10                               unconfigured        ││Models:                           │
-│  #11  Pending  Durable task 11                               unconfigured        ││Execution: codex/fixture-model /  │
-│  #12  Pending  Durable task 12                               unconfigured        ││none                              │
-│  #13  Pending  Durable task 13                               unconfigured        ││Review: codex/fixture-judge-1 /   │
-│  #14  Pending  Durable task 14                               unconfigured        ││none                              │
-│  #15  Pending  Durable task 15                               unconfigured        ││Validation: codex/fixture-judge-2 │
-│  #16  Pending  Durable task 16                               unconfigured        ││/ none                            │
-│  #17  Pending  Durable task 17                               unconfigured        ││Remediation: codex/fixture-judge-3│
-│  #18  Pending  Durable task 18                               unconfigured        ││/ none                            │
-│  #19  Pending  Durable task 19                               unconfigured        ││Attempt 1 · Running · Active <t>  │
-│  #20  Pending  Durable task 20                               unconfigured        ││0 calls · uncached unknown · cache│
-│  #21  Pending  Durable task 21                               unconfigured        ││read unknown · cache write unknown│
+│› #1   Runner stopped Running first                                codex/fixture-…││Running first                     │
+│  #2   Pending        [Human] Hidden human review                  unconfigured   ││#1 · Runner stopped · AI          │
+│  #3   Pending        Prepare the next release for Linux alpha     codex/fixture-…││                                  │
+│  #4   Pending        Prepare the next release for Linux beta      codex/fixture-…││Goal: Persist a real task         │
+│  #5   Pending        Durable task 5                               unconfigured   ││                                  │
+│  #6   Pending        Durable task 6                               unconfigured   ││Check: Survives restart           │
+│  #7   Pending        Durable task 7                               unconfigured   ││                                  │
+│  #8   Pending        Durable task 8                               unconfigured   ││Attempts: 1 · none yet            │
+│  #9   Pending        Durable task 9                               unconfigured   ││                                  │
+│  #10  Pending        Durable task 10                              unconfigured   ││Models:                           │
+│  #11  Pending        Durable task 11                              unconfigured   ││Execution: codex/fixture-model /  │
+│  #12  Pending        Durable task 12                              unconfigured   ││none                              │
+│  #13  Pending        Durable task 13                              unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #14  Pending        Durable task 14                              unconfigured   ││none                              │
+│  #15  Pending        Durable task 15                              unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #16  Pending        Durable task 16                              unconfigured   ││/ none                            │
+│  #17  Pending        Durable task 17                              unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #18  Pending        Durable task 18                              unconfigured   ││/ none                            │
+│  #19  Pending        Durable task 19                              unconfigured   ││Attempt 1 · Running · Active <t>  │
+│  #20  Pending        Durable task 20                              unconfigured   ││0 calls · uncached unknown · cache│
+│  #21  Pending        Durable task 21                              unconfigured   ││read unknown · cache write unknown│
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 
@@ -288,27 +288,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 239 shown / 240 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 239 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
-│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││beta                              │
-│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
-│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
-│  #6   Pending  Durable task 6                                unconfigured        ││Goal: Persist a real task         │
-│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
-│  #8   Pending  Durable task 8                                unconfigured        ││Check: Survives restart           │
-│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
-│  #10  Pending  Durable task 10                               unconfigured        ││Attempts: 0 · none yet            │
-│  #11  Pending  Durable task 11                               unconfigured        ││                                  │
-│  #12  Pending  Durable task 12                               unconfigured        ││Models:                           │
-│  #13  Pending  Durable task 13                               unconfigured        ││Execution:                        │
-│  #14  Pending  Durable task 14                               unconfigured        ││codex/fixture-model-with-a-long-na│
-│  #15  Pending  Durable task 15                               unconfigured        ││me-that-must-yield-to-titles /    │
-│  #16  Pending  Durable task 16                               unconfigured        ││none                              │
-│  #17  Pending  Durable task 17                               unconfigured        ││Review: codex/fixture-judge-1 /   │
-│  #18  Pending  Durable task 18                               unconfigured        ││none                              │
-│  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
-│  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
-│  #21  Pending  Durable task 21                               unconfigured        ││Remediation: codex/fixture-judge-3│
-│  #22  Pending  Durable task 22                               unconfigured        ││/ none                            │
+│  #1   Runner stopped Running first                                codex/fixture-…││Prepare the next release for Linux│
+│  #3   Pending        Prepare the next release for Linux alpha     codex/fixture-…││beta                              │
+│› #4   Pending        Prepare the next release for Linux beta      codex/fixture-…││#4 · Queued · AI                  │
+│  #5   Pending        Durable task 5                               unconfigured   ││                                  │
+│  #6   Pending        Durable task 6                               unconfigured   ││Goal: Persist a real task         │
+│  #7   Pending        Durable task 7                               unconfigured   ││                                  │
+│  #8   Pending        Durable task 8                               unconfigured   ││Check: Survives restart           │
+│  #9   Pending        Durable task 9                               unconfigured   ││                                  │
+│  #10  Pending        Durable task 10                              unconfigured   ││Attempts: 0 · none yet            │
+│  #11  Pending        Durable task 11                              unconfigured   ││                                  │
+│  #12  Pending        Durable task 12                              unconfigured   ││Models:                           │
+│  #13  Pending        Durable task 13                              unconfigured   ││Execution:                        │
+│  #14  Pending        Durable task 14                              unconfigured   ││codex/fixture-model-with-a-long-na│
+│  #15  Pending        Durable task 15                              unconfigured   ││me-that-must-yield-to-titles /    │
+│  #16  Pending        Durable task 16                              unconfigured   ││none                              │
+│  #17  Pending        Durable task 17                              unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #18  Pending        Durable task 18                              unconfigured   ││none                              │
+│  #19  Pending        Durable task 19                              unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #20  Pending        Durable task 20                              unconfigured   ││/ none                            │
+│  #21  Pending        Durable task 21                              unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #22  Pending        Durable task 22                              unconfigured   ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 
@@ -319,27 +319,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 239 shown / 240 total · execution order
 [f Filter: AI] [/ Sea╭ Task details / attempts ───────────────────────────────────────────────────╮
 ╭ Queue · 3 / 239 · M│#4 v1 · Pending · ai                                                        │────────────────────╮
-│  #1   Running  Runn│Prepare the next release for Linux beta                                     │xt release for Linux│
-│  #3   Pending  Prep│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │                    │
-│› #4   Pending  Prep│after completion                                                            │AI                  │
-│  #5   Pending  Dura│Current Revision 1 · Prepare the next release for Linux beta                │                    │
-│  #6   Pending  Dura│Approval: ready · human: owner · Category: code (built-in, checks apply)    │a real task         │
-│  #7   Pending  Dura│Goal: Persist a real task                                                   │                    │
-│  #8   Pending  Dura│Acceptance: 1: Survives restart                                             │s restart           │
-│  #9   Pending  Dura│execution: codex/fixture-model-with-a-long-name-that-must-yield-to-titles / │                    │
-│  #10  Pending  Dura│none                                                                        │none yet            │
-│  #11  Pending  Dura│review: codex/fixture-judge-1 / none                                        │                    │
-│  #12  Pending  Dura│validation: codex/fixture-judge-2 / none                                    │                    │
-│  #13  Pending  Dura│remediation: codex/fixture-judge-3 / none                                   │                    │
-│  #14  Pending  Dura│Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │model-with-a-long-na│
-│  #15  Pending  Dura│Task usage: none yet                                                        │ield-to-titles /    │
-│  #16  Pending  Dura│No attempt evidence recorded.                                               │                    │
-│  #17  Pending  Dura│Find output                                                                 │fixture-judge-1 /   │
-│  #18  Pending  Dura│▏                                                                           │                    │
-│  #19  Pending  Dura│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │dex/fixture-judge-2 │
-│  #20  Pending  Dura│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-│  #21  Pending  Dura│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │odex/fixture-judge-3│
-│  #22  Pending  Dura│[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
+│  #1   Runner stoppe│Prepare the next release for Linux beta                                     │xt release for Linux│
+│  #3   Pending      │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │                    │
+│› #4   Pending      │after completion                                                            │AI                  │
+│  #5   Pending      │Current Revision 1 · Prepare the next release for Linux beta                │                    │
+│  #6   Pending      │Approval: ready · human: owner · Category: code (built-in, checks apply)    │a real task         │
+│  #7   Pending      │Goal: Persist a real task                                                   │                    │
+│  #8   Pending      │Acceptance: 1: Survives restart                                             │s restart           │
+│  #9   Pending      │execution: codex/fixture-model-with-a-long-name-that-must-yield-to-titles / │                    │
+│  #10  Pending      │none                                                                        │none yet            │
+│  #11  Pending      │review: codex/fixture-judge-1 / none                                        │                    │
+│  #12  Pending      │validation: codex/fixture-judge-2 / none                                    │                    │
+│  #13  Pending      │remediation: codex/fixture-judge-3 / none                                   │                    │
+│  #14  Pending      │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │model-with-a-long-na│
+│  #15  Pending      │Task usage: none yet                                                        │ield-to-titles /    │
+│  #16  Pending      │No attempt evidence recorded.                                               │                    │
+│  #17  Pending      │Find output                                                                 │fixture-judge-1 /   │
+│  #18  Pending      │▏                                                                           │                    │
+│  #19  Pending      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │dex/fixture-judge-2 │
+│  #20  Pending      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│  #21  Pending      │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │odex/fixture-judge-3│
+│  #22  Pending      │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 
@@ -474,27 +474,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 239 shown / 240 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 239 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
-│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││beta                              │
-│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
-│  #5   Pending  Durable task 5                                unconfigured        ││                                  │
-│  #6   Pending  Durable task 6                                unconfigured        ││Goal: Persist a real task         │
-│  #7   Pending  Durable task 7                                unconfigured        ││                                  │
-│  #8   Pending  Durable task 8                                unconfigured        ││Check: Survives restart           │
-│  #9   Pending  Durable task 9                                unconfigured        ││                                  │
-│  #10  Pending  Durable task 10                               unconfigured        ││Attempts: 0 · none yet            │
-│  #11  Pending  Durable task 11                               unconfigured        ││                                  │
-│  #12  Pending  Durable task 12                               unconfigured        ││Models:                           │
-│  #13  Pending  Durable task 13                               unconfigured        ││Execution:                        │
-│  #14  Pending  Durable task 14                               unconfigured        ││codex/fixture-model-with-a-long-na│
-│  #15  Pending  Durable task 15                               unconfigured        ││me-that-must-yield-to-titles /    │
-│  #16  Pending  Durable task 16                               unconfigured        ││none                              │
-│  #17  Pending  Durable task 17                               unconfigured        ││Review: codex/fixture-judge-1 /   │
-│  #18  Pending  Durable task 18                               unconfigured        ││none                              │
-│  #19  Pending  Durable task 19                               unconfigured        ││Validation: codex/fixture-judge-2 │
-│  #20  Pending  Durable task 20                               unconfigured        ││/ none                            │
-│  #21  Pending  Durable task 21                               unconfigured        ││Remediation: codex/fixture-judge-3│
-│  #22  Pending  Durable task 22                               unconfigured        ││/ none                            │
+│  #1   Runner stopped Running first                                codex/fixture-…││Prepare the next release for Linux│
+│  #3   Pending        Prepare the next release for Linux alpha     codex/fixture-…││beta                              │
+│› #4   Pending        Prepare the next release for Linux beta      codex/fixture-…││#4 · Queued · AI                  │
+│  #5   Pending        Durable task 5                               unconfigured   ││                                  │
+│  #6   Pending        Durable task 6                               unconfigured   ││Goal: Persist a real task         │
+│  #7   Pending        Durable task 7                               unconfigured   ││                                  │
+│  #8   Pending        Durable task 8                               unconfigured   ││Check: Survives restart           │
+│  #9   Pending        Durable task 9                               unconfigured   ││                                  │
+│  #10  Pending        Durable task 10                              unconfigured   ││Attempts: 0 · none yet            │
+│  #11  Pending        Durable task 11                              unconfigured   ││                                  │
+│  #12  Pending        Durable task 12                              unconfigured   ││Models:                           │
+│  #13  Pending        Durable task 13                              unconfigured   ││Execution:                        │
+│  #14  Pending        Durable task 14                              unconfigured   ││codex/fixture-model-with-a-long-na│
+│  #15  Pending        Durable task 15                              unconfigured   ││me-that-must-yield-to-titles /    │
+│  #16  Pending        Durable task 16                              unconfigured   ││none                              │
+│  #17  Pending        Durable task 17                              unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #18  Pending        Durable task 18                              unconfigured   ││none                              │
+│  #19  Pending        Durable task 19                              unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #20  Pending        Durable task 20                              unconfigured   ││/ none                            │
+│  #21  Pending        Durable task 21                              unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #22  Pending        Durable task 22                              unconfigured   ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 
@@ -567,27 +567,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 240 shown / 241 total · execution order
 [f Filter: AI] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 3 / 240 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Running  Running first                                 codex/fixture-model ││Prepare the next release for Linux│
-│  #241 Pending  Concurrent neighbor                           unconfigured        ││beta                              │
-│› #4   Pending  Prepare the next release for Linux beta       codex/fixture-model…││#4 · Queued · AI                  │
-│  #3   Pending  Prepare the next release for Linux alpha      codex/fixture-model…││                                  │
-│  #5   Pending  Durable task 5                                unconfigured        ││Goal: Persist a real task         │
-│  #6   Pending  Durable task 6                                unconfigured        ││                                  │
-│  #7   Pending  Durable task 7                                unconfigured        ││Check: Survives restart           │
-│  #8   Pending  Durable task 8                                unconfigured        ││                                  │
-│  #9   Pending  Durable task 9                                unconfigured        ││Attempts: 0 · none yet            │
-│  #10  Pending  Durable task 10                               unconfigured        ││                                  │
-│  #11  Pending  Durable task 11                               unconfigured        ││Models:                           │
-│  #12  Pending  Durable task 12                               unconfigured        ││Execution:                        │
-│  #13  Pending  Durable task 13                               unconfigured        ││codex/fixture-model-with-a-long-na│
-│  #14  Pending  Durable task 14                               unconfigured        ││me-that-must-yield-to-titles /    │
-│  #15  Pending  Durable task 15                               unconfigured        ││none                              │
-│  #16  Pending  Durable task 16                               unconfigured        ││Review: codex/fixture-judge-1 /   │
-│  #17  Pending  Durable task 17                               unconfigured        ││none                              │
-│  #18  Pending  Durable task 18                               unconfigured        ││Validation: codex/fixture-judge-2 │
-│  #19  Pending  Durable task 19                               unconfigured        ││/ none                            │
-│  #20  Pending  Durable task 20                               unconfigured        ││Remediation: codex/fixture-judge-3│
-│  #21  Pending  Durable task 21                               unconfigured        ││/ none                            │
+│  #1   Runner stopped Running first                                codex/fixture-…││Prepare the next release for Linux│
+│  #241 Pending        Concurrent neighbor                          unconfigured   ││beta                              │
+│› #4   Pending        Prepare the next release for Linux beta      codex/fixture-…││#4 · Queued · AI                  │
+│  #3   Pending        Prepare the next release for Linux alpha     codex/fixture-…││                                  │
+│  #5   Pending        Durable task 5                               unconfigured   ││Goal: Persist a real task         │
+│  #6   Pending        Durable task 6                               unconfigured   ││                                  │
+│  #7   Pending        Durable task 7                               unconfigured   ││Check: Survives restart           │
+│  #8   Pending        Durable task 8                               unconfigured   ││                                  │
+│  #9   Pending        Durable task 9                               unconfigured   ││Attempts: 0 · none yet            │
+│  #10  Pending        Durable task 10                              unconfigured   ││                                  │
+│  #11  Pending        Durable task 11                              unconfigured   ││Models:                           │
+│  #12  Pending        Durable task 12                              unconfigured   ││Execution:                        │
+│  #13  Pending        Durable task 13                              unconfigured   ││codex/fixture-model-with-a-long-na│
+│  #14  Pending        Durable task 14                              unconfigured   ││me-that-must-yield-to-titles /    │
+│  #15  Pending        Durable task 15                              unconfigured   ││none                              │
+│  #16  Pending        Durable task 16                              unconfigured   ││Review: codex/fixture-judge-1 /   │
+│  #17  Pending        Durable task 17                              unconfigured   ││none                              │
+│  #18  Pending        Durable task 18                              unconfigured   ││Validation: codex/fixture-judge-2 │
+│  #19  Pending        Durable task 19                              unconfigured   ││/ none                            │
+│  #20  Pending        Durable task 20                              unconfigured   ││Remediation: codex/fixture-judge-3│
+│  #21  Pending        Durable task 21                              unconfigured   ││/ none                            │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Saved

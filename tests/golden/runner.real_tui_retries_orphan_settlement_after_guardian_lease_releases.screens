@@ -1,3 +1,49 @@
+@@ QUEUE BEFORE SETTLEMENT · 70x22 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 1 · Runner stopped ────────────────────────────────────╮
+│› #1   Runner stopped Settle after guardian cleanup                 │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [s Stop] [D Mark done] [a Add] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECTS BEFORE SETTLEMENT · 70x22 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Projects · 1 registered · 0 running · 1 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 1 · * open ─────────────╮╭ Project ─────────────────╮
+│› * project Runner stopped   1 queued ·…││project · open            │
+│                                        ││/tmp/ktask-screens--------│
+│                                        ││---------------/ktask-test│
+│                                        ││-scratch/run-000000/projec│
+│                                        ││t                         │
+│                                        ││                          │
+│                                        ││State: Runner stopped     │
+│                                        ││Runner: not running       │
+│                                        ││Current: #1 Settle after  │
+│                                        ││guardian cleanup · Running│
+│                                        ││Queue: 1 unfinished ·     │
+│                                        ││History: 0 finished       │
+│                                        ││                          │
+╰────────────────────────────────────────╯╰──────────────────────────╯
+[Enter Open] [m Move] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING FOR GUARDIAN LEASE · 70x22 · keyboard+mouse
  project : ‖ #1 Settle after guardian cleanup
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -19,6 +65,72 @@
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE BEFORE SETTLEMENT · 110x32 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ Queue · 1 / 1 ────────────────────────────────────────────────────────────╮╭ Details ──────────────────────╮
+│› #1   Runner stopped Settle after guardian cleanup                        ││Settle after guardian cleanup  │
+│                                                                           ││#1 · Runner stopped · AI       │
+│                                                                           ││                               │
+│                                                                           ││Goal: Create result.txt        │
+│                                                                           ││containing verified            │
+│                                                                           ││                               │
+│                                                                           ││Check: result.txt contains     │
+│                                                                           ││verified                       │
+│                                                                           ││                               │
+│                                                                           ││Attempts: 1 · ? new tokens     │
+│                                                                           ││                               │
+│                                                                           ││Models:                        │
+│                                                                           ││Execution: codex/execution /   │
+│                                                                           ││none                           │
+│                                                                           ││Review: codex/review / none    │
+│                                                                           ││Validation: codex/validation / │
+│                                                                           ││none                           │
+│                                                                           ││Remediation: codex/remediation │
+│                                                                           ││/ none                         │
+│                                                                           ││Attempt 1 · Running · Active <t>│
+│                                                                           ││1 calls · uncached unknown ·   │
+│                                                                           ││cache read unknown · cache     │
+│                                                                           ││write unknown · output unknown │
+╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
+#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PROJECTS BEFORE SETTLEMENT · 110x32 · keyboard+mouse
+ project : ‖ #1 Settle after guardian cleanup
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ Projects · 1 registered · 0 running · 1 need you
+ Click a project row to open it · ↑↓ select · Enter opens
+╭ Projects · 1 / 1 · * open ─────────────────────────────────────╮╭ Project ─────────────────────────────────╮
+│› * project Runner stopped   1 queued · #1 Settle after guardia…││project · open                            │
+│                                                                ││/tmp/ktask-screens-----------------------/│
+│                                                                ││ktask-test-scratch/run-000000/project     │
+│                                                                ││                                          │
+│                                                                ││State: Runner stopped                     │
+│                                                                ││Runner: not running                       │
+│                                                                ││Current: #1 Settle after guardian cleanup │
+│                                                                ││· Running                                 │
+│                                                                ││Queue: 1 unfinished · History: 0 finished │
+│                                                                ││                                          │
+│                                                                ││This project is open · Enter returns to   │
+│                                                                ││it.                                       │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+│                                                                ││                                          │
+╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
+[Enter Open] [m Move] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard+mouse

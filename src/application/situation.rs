@@ -236,7 +236,7 @@ impl Situation {
             Self::Executing => "Running",
             Self::Provider(wait) => wait.label(),
             Self::Paused => "Paused",
-            Self::SupervisorMissing => "Supervisor missing",
+            Self::SupervisorMissing => "Runner stopped",
             Self::Answer => "Needs input",
             Self::Answered => "Answer saved",
             Self::Approval => State::NeedsApproval.label(),
