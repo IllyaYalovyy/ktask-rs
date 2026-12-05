@@ -753,7 +753,7 @@ impl Service {
             }
         }
         tx.commit()?;
-        checks.persist(self.db.connection())?;
+        checks.persist(self.db.connection(), log_source_check_error);
         Ok(selected)
     }
 }

@@ -899,6 +899,97 @@ mod tests {
     }
 
     #[test]
+    fn knowledge_lookups_keep_results_when_source_updates_are_locked() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        let second = temp.path().join("reader");
+        fs::create_dir(&root)?;
+        fs::create_dir(&second)?;
+        write_review_sources(&root)?;
+        let mut owner = open(&state, &root)?;
+        let reader = Service::open(Database::open_in(&state)?, &second, Some("reader"))?;
+        let changed = record(&mut owner, "atomic", "Use atomic rename", "safe", "")?;
+        let verified = record(
+            &mut owner,
+            "journal",
+            "Use a sidecar journal",
+            "obsolete",
+            "",
+        )?;
+        let publish = Save {
+            share: true,
+            title: None,
+            guidance: None,
+            applicability: None,
+            reusable_because: None,
+            role: Some(Audience::Execution),
+            category: Some("code".into()),
+            keywords: None,
+            exceptions: None,
+            reason: "Both rules apply to other projects".into(),
+        };
+        for id in [&changed, &verified] {
+            let token = owner.preview_knowledge_save(id, &publish)?.token;
+            owner.save_knowledge(id, &publish, &token)?;
+        }
+        let periodic = owner.knowledge_schedule()?.due_at_ms.unwrap();
+        let db = owner.db.connection();
+        let generation = catalog(db, owner.project_id)?.unwrap().generation;
+        fs::write(
+            root.join("safe"),
+            "Use atomic rename after syncing the file.",
+        )?;
+
+        db.busy_timeout(std::time::Duration::ZERO)?;
+        reader
+            .db
+            .connection()
+            .busy_timeout(std::time::Duration::ZERO)?;
+        let mut writer = Database::open_in(&state)?;
+        let lock = writer
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+
+        assert_eq!(
+            detail(&owner, &changed)?.verification,
+            Verification::Changed
+        );
+        assert!(owner.get_knowledge(&changed, false)?.is_none());
+        let results = owner.search_knowledge("", 20, false)?;
+        assert_eq!(
+            results.iter().map(|r| &r.id).collect::<Vec<_>>(),
+            [&verified]
+        );
+        let (cards, _) = owner.project_knowledge_cards()?;
+        assert!(cards.iter().any(|card| card.entry.id == changed));
+        let guidance =
+            reader.shared_guidance(Audience::Execution, "code", ["atomic journal linux"])?;
+        assert_eq!(used_ids(&guidance), [verified.as_str()]);
+        assert!(!required_entry(db, owner.project_id, &changed)?.source_withheld);
+        assert_eq!(owner.knowledge_schedule()?.due_at_ms, Some(periodic));
+        assert_eq!(
+            catalog(db, owner.project_id)?.unwrap().generation,
+            generation
+        );
+
+        lock.rollback()?;
+        assert!(owner.get_knowledge(&changed, false)?.is_none());
+        assert!(required_entry(db, owner.project_id, &changed)?.source_withheld);
+        assert!(owner.knowledge_schedule()?.due_at_ms.unwrap() < periodic);
+        assert_eq!(
+            catalog(db, owner.project_id)?.unwrap().generation,
+            generation + 1
+        );
+        assert!(owner.get_knowledge(&changed, false)?.is_none());
+        assert_eq!(
+            catalog(db, owner.project_id)?.unwrap().generation,
+            generation + 1
+        );
+        Ok(())
+    }
+
+    #[test]
     fn verified_conflict_persists_an_early_review_with_both_claims() -> Result<()> {
         let temp = tempfile::tempdir_in(std::env::temp_dir())?;
         let state = temp.path().join("state");

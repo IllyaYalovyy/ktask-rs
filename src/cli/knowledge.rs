@@ -147,7 +147,24 @@ pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result
             }
             .read(service, *all)?,
         ),
-        Get { id, all } => lookup_reply(Lookup::Get { id: id.clone() }.read(service, *all)?),
+        Get { id, all } => {
+            let mut diagnostic = None;
+            let detail = service.get_knowledge_reporting(id, *all, |message| {
+                diagnostic = Some(message);
+            })?;
+            let mut reply = lookup_reply(json!(detail));
+            if let Some(message) = diagnostic {
+                match &mut reply {
+                    Ok(_) => note!("{message}"),
+                    // Keep JSON errors as a single stderr record.
+                    Err(failure) => {
+                        failure.message.push('\n');
+                        failure.message.push_str(&message);
+                    }
+                }
+            }
+            reply
+        }
         Propose {
             source_kind,
             source,

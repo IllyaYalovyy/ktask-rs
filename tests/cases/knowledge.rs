@@ -62,6 +62,45 @@ pub(super) fn save(f: &Fixture, root: &Path, id: &str, options: &[&str]) -> Resu
 }
 
 #[test]
+fn cli_knowledge_get_keeps_json_when_recording_a_source_change_fails() -> Result {
+    let f = Fixture::new()?;
+    let id = propose(&f, "file", "README.md", "Use atomic rename")?;
+    approve(&f, &id)?;
+    fs::write(f.root.join("README.md"), "Verification source changed\n")?;
+    let db = f.db()?;
+    // Fail after the withheld flag and earlier deadline are written in the transaction.
+    db.connection().execute_batch(
+        "CREATE TRIGGER refuse_test_generation BEFORE UPDATE OF generation ON knowledge_catalogs
+         BEGIN SELECT RAISE(ABORT,'fixture refuses source change'); END;",
+    )?;
+
+    let all = f
+        .process()
+        .args(["--json", "knowledge", "get", &id, "--all"])
+        .output()?;
+    assert!(all.status.success(), "{all:?}");
+    let detail: Value = serde_json::from_slice(&all.stdout)?;
+    assert_eq!(detail["data"]["verification"], "changed");
+    assert!(String::from_utf8(all.stderr)?.contains("fixture refuses source change"));
+
+    let default = f
+        .process()
+        .args(["--json", "knowledge", "get", &id])
+        .output()?;
+    assert_eq!(default.status.code(), Some(3), "{default:?}");
+    assert!(default.stdout.is_empty());
+    let error: Value = serde_json::from_slice(&default.stderr)?;
+    assert_eq!(error["error"]["code"], "not_found");
+    assert!(
+        error["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("fixture refuses source change")
+    );
+    Ok(())
+}
+
+#[test]
 fn owner_preview_binds_exact_wording_and_scope_and_withdrawal_keeps_local_advice() -> Result {
     let f = Fixture::new()?;
     let other = f.second_project("another")?;

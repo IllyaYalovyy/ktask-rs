@@ -508,7 +508,17 @@ impl SourceChecks {
         }
     }
 
-    fn persist(self, db: &Connection) -> Result<()> {
+    fn persist(self, db: &Connection, report: impl FnOnce(String)) {
+        // Lookups have already verified their results. If recording this transition
+        // fails, a later lookup can observe and record it again.
+        if let Err(error) = self.try_persist(db) {
+            report(format!(
+                "Could not record knowledge source changes: {error}"
+            ));
+        }
+    }
+
+    fn try_persist(self, db: &Connection) -> Result<()> {
         if self.0.is_empty() {
             return Ok(());
         }
@@ -534,6 +544,10 @@ impl SourceChecks {
         tx.commit()?;
         Ok(())
     }
+}
+
+fn log_source_check_error(message: String) {
+    note!("{message}");
 }
 
 fn add_source(
@@ -1065,6 +1079,15 @@ impl Service {
     }
 
     pub(crate) fn get_knowledge(&self, id: &str, all: bool) -> Result<Option<Detail>> {
+        self.get_knowledge_reporting(id, all, log_source_check_error)
+    }
+
+    pub(crate) fn get_knowledge_reporting(
+        &self,
+        id: &str,
+        all: bool,
+        report: impl FnOnce(String),
+    ) -> Result<Option<Detail>> {
         validate_id(id)?;
         let tx = self.db.connection().unchecked_transaction()?;
         let mut checks = SourceChecks::default();
@@ -1081,7 +1104,7 @@ impl Service {
             sharing::get(&tx, self.project_id, id, &mut checks)?
         };
         tx.commit()?;
-        checks.persist(self.db.connection())?;
+        checks.persist(self.db.connection(), report);
         Ok(value)
     }
 
@@ -1109,7 +1132,7 @@ impl Service {
             &mut checks,
         )?;
         tx.commit()?;
-        checks.persist(self.db.connection())?;
+        checks.persist(self.db.connection(), log_source_check_error);
         Ok(results)
     }
 
@@ -1143,7 +1166,7 @@ impl Service {
             })
             .collect::<Result<_>>()?;
         tx.commit()?;
-        checks.persist(self.db.connection())?;
+        checks.persist(self.db.connection(), log_source_check_error);
         Ok((cards, truncated))
     }
 
