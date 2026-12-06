@@ -29,7 +29,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ──────────────────────────────────────────╮
 │  Model profiles: 0 saved                                           │
 │  Work category templates: 3 available templates                    │
-│  Review lens templates: 6 available templates                      │
+│  Review lens templates: 7 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -89,7 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -213,7 +213,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -324,7 +324,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -566,7 +566,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Work categories: 0 project overrides · 0 user · 3 built-in        │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in  │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in  │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
@@ -588,7 +588,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in  │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in  │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
@@ -680,7 +680,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in  │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in  │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
@@ -703,7 +703,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in  │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in  │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │

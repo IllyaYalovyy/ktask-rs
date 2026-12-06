@@ -83,14 +83,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [project override]                                           │
 │  Execution model: claude/opus / high [project override]                                          │
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
@@ -154,14 +154,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [project override]                                           │
 │  Execution model: claude/opus / high [project override]                                          │
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_╭ Model profiles ────────────────────────────────────────────────────────────╮          │
 │  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [project override]                                           │
 │  Execution model: claude/opus / high [project override]                                          │
 │  Review m╭ New profile ───────────────────────────────────────────────────────────────╮          │
@@ -296,14 +296,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [project override]                                           │
 │  Execution model: claude/opus / high [project override]                                          │
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
@@ -367,7 +367,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning╭ Project model defaults ────────────────────────────────────────────────────╮          │
 │  Executio│Effective models for tasks defined now, and where each comes from (user     │          │
 │  Review m│defaults, then the selected profile, then these overrides):                 │          │
@@ -438,14 +438,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build ca╭ Model profiles ────────────────────────────────────────────────────────────╮          │
 │  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
 │  scratch_│providers. Precedence: user defaults, then the project's profile, then      │          │
@@ -509,7 +509,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review m╭ New profile ───────────────────────────────────────────────────────────────╮          │
@@ -580,14 +580,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
 │  Validation model: claude/opus / high [profile Anthropic]                                        │
 │  Remediation model: claude/opus / high [profile Anthropic]                                       │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
@@ -651,7 +651,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
@@ -722,7 +722,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -793,7 +793,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -864,7 +864,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: Anthropic                                                                      │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [profile Anthropic]                                          │
 │  Execution model: claude/opus / high [profile Anthropic]                                         │
 │  Review model: claude/opus / high [profile Anthropic]                                            │
@@ -935,14 +935,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
@@ -1006,7 +1006,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
@@ -1077,7 +1077,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review m╭ Profile Anthropic ─────────────────────────────────────────────────────────╮          │
@@ -1148,14 +1148,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
@@ -1219,14 +1219,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_╭ Model profiles ────────────────────────────────────────────────────────────╮          │
 │  scratch_│A profile maps roles to models the existing providers run; it does not add  │          │
@@ -1290,7 +1290,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review m╭ Profile Qwen ──────────────────────────────────────────────────────────────╮          │
@@ -1361,14 +1361,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │

@@ -606,10 +606,12 @@ category: naming a different one is refused, so switch by copying the task to a 
 
 ## Review lenses
 
-By default every AI-run task gets one independent review, held to its category's bar. A **review
-lens** is an opt-in specialist review that a task can use instead. ktask ships **concurrency**,
-**security**, **simplicity**, **clean-code**, **libraries** and **test-quality**. You can
-write your own. Selected lenses share the same task, attempt and ten-round repair budget.
+Without lenses every AI-run task gets one independent review, held to its category's bar. A
+**review lens** is a specialist review that a task can use instead. A new project starts with
+the **architecture** lens as its default; `ktask lens defaults --clear` returns it to the
+ordinary review. ktask ships **concurrency**, **security**, **simplicity**, **architecture**,
+**clean-code**, **libraries** and **test-quality**. You can write your own. Selected lenses
+share the same task, attempt and ten-round repair budget.
 
 A task with lenses is reviewed once per lens, in the order selected. Each lens gets its own
 read-only session on the configured review model, with the task's title, goal and criteria and
@@ -625,7 +627,14 @@ of the unchanged source state is finished.
 The built-in lenses ask only for defects a reviewer can reach: each finding names the file and
 line, the concrete trigger (a step-by-step interleaving, an attacker-controlled input, or the
 future change that gets harder), the consequence and the smallest proportionate correction;
-anything weaker is minor.
+anything weaker is minor. Two lenses judge the design instead and may require a redesign.
+**simplicity** may require removing an unrequested responsibility entirely. **architecture**
+asks for the smallest design that meets the criteria: which existing tool, platform feature or
+component already owns each behaviour the change adds, what should be deleted, and whether the
+change duplicates platform or library behaviour without a concrete reason. Each of its findings
+names the wrong decision, what it costs and the replacement approach, and it never asks for
+speculative extensibility or style preferences. The final judge turns such a proven finding
+into one redirect plan for the worker rather than a list of blockers.
 
 ```sh
 ktask lens list                                       # built-in lenses and your own

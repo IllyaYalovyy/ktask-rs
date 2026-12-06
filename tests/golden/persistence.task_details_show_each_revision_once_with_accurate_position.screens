@@ -5,28 +5,30 @@
 │Draft                                                                                                                                     │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                                                 │
 │Why: Pending revision 3 · Unapproved newer draft                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────╭ Task details / attempts ───────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• revision 3 saved            │#1 v3 · Draft · ai                                                          │                              │
-│• revision 2 saved            │Current ready revision                                                      │                              │
-│• Task created                │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                              │
-│                              │completion                                                                  │                              │
+╰──────────────────────────────╭ Task details / attempts ───────────────────────────────────────────────────╮──────────────────────────────╯
+╭ Activity ────────────────────│#1 v3 · Draft · ai                                                          │───────────────[Enter Details]╮
+│• revision 3 saved            │Current ready revision                                                      │                              │
+│• revision 2 saved            │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                              │
+│• Task created                │completion                                                                  │                              │
 │                              │Current Revision 2 · Current ready revision                                 │                              │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                              │
+│                              │Review lenses: architecture                                                 │                              │
 │                              │Goal: Approved goal                                                         │                              │
 │                              │Acceptance: 1: Survives restart                                             │                              │
 │                              │execution: unconfigured                                                     │                              │
 │                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Task usage: none yet                                                        │                              │
 │                              │Earlier Revision 1 · Original revision                                      │                              │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                              │
+│                              │Review lenses: architecture                                                 │                              │
 │                              │Goal: Persist a real task                                                   │                              │
 │                              │Acceptance: 1: Survives restart                                             │                              │
 │                              │execution: unconfigured                                                     │                              │
 │                              │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                              │
 │                              │Newer draft revision 3 (needs approval)                                     │                              │
 │                              │Revision 3 · Unapproved newer draft                                         │                              │
-│                              │Approval: draft · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Approval: draft · human: owner · Category: code (built-in, checks apply) ·  │                              │
+│                              │Review lenses: architecture                                                 │                              │
 │                              │Goal: Proposed goal                                                         │                              │
 │                              │Acceptance: 1: Survives restart                                             │                              │
 │                              │execution: unconfigured                                                     │                              │
@@ -39,8 +41,6 @@
 │                              │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                              │
 │                              │[Refresh] [Up] [Down] [Close] [Copy]                                        │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯

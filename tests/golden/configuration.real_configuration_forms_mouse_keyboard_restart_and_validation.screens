@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/typo-model [project override]               │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -219,7 +219,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/typo-model [project override]               │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -380,7 +380,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -426,7 +426,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -518,7 +518,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -610,7 +610,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -679,7 +679,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -748,7 +748,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -817,7 +817,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -863,7 +863,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -909,7 +909,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -955,7 +955,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Disabled                                                            │
@@ -1001,7 +1001,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Disabled                                                            │
@@ -1047,7 +1047,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: codex/planning / high [project override]          │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -1070,7 +1070,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -1139,7 +1139,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │

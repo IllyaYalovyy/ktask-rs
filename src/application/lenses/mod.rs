@@ -1,10 +1,9 @@
 //! Review lenses: named specialist instructions for one extra, independent review turn.
 //!
 //! A lens is a name and an editable instruction template. A name resolves through the
-//! project's own override, then the user scope, then the built-in concurrency, security and
-//! simplicity lenses. A task revision pins the ordered selection with the instructions the
-//! lenses had when it was defined, so editing a lens never changes a running or resumed
-//! attempt. A selection that names no lens keeps the ordinary single review.
+//! project's own override, then the user scope, then the built-in lenses. A task revision pins
+//! the ordered selection with the instructions the lenses had when it was defined, so editing a
+//! lens never changes a running or resumed attempt. A selection that names no lens keeps the ordinary single review.
 use super::{
     categories::{self, MAX_TEMPLATE_CHARS, Scope, template},
     execution::Run,
@@ -532,6 +531,7 @@ mod tests {
                 "concurrency",
                 "security",
                 "simplicity",
+                "architecture",
                 "clean-code",
                 "libraries",
                 "test-quality"
@@ -545,9 +545,23 @@ mod tests {
             assert_eq!(lens.scope, Scope::BuiltIn);
             lens.validate().expect("built-in instructions are valid");
             let text = &lens.instructions;
+            let may_redesign = ["simplicity", "architecture"].contains(&lens.name.as_str());
             assert!(
-                text.contains("Report only a defect you can reach")
-                    && text.contains("smallest proportionate correction"),
+                text.contains("Report only a defect you can reach"),
+                "{}",
+                lens.name
+            );
+            assert_eq!(
+                text.contains("smallest proportionate correction, never a redesign"),
+                !may_redesign,
+                "{}",
+                lens.name
+            );
+            assert_eq!(
+                text.contains(
+                    "the correction may be a redesign or the removal of a whole responsibility"
+                ),
+                may_redesign,
                 "{}",
                 lens.name
             );
@@ -556,6 +570,22 @@ mod tests {
             }
         }
         assert_eq!(builtin::named("unknown"), None);
+    }
+
+    #[test]
+    fn the_architecture_lens_judges_the_design_and_refuses_speculation() {
+        let text = builtin::named("architecture").unwrap().instructions;
+        for needed in [
+            "smallest design that meets the criteria",
+            "already owns each behaviour",
+            "what should be deleted",
+            "duplicates platform or library behaviour without a concrete reason",
+            "replacement approach",
+            "Never ask for speculative extensibility",
+            "style preferences",
+        ] {
+            assert!(text.contains(needed), "{needed}");
+        }
     }
 
     #[test]

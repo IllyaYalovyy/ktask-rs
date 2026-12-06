@@ -13,7 +13,7 @@
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Unchanged verified revision                    │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Results] [Down] [Close] [Copy]                           │
@@ -127,13 +127,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Unchanged verified revision                                                 │                    │
 │                    │Actions: Copy to queue                                                      │art                 │
 │                    │Current Revision 1 · Unchanged verified revision                            │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tokens              │
-│                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │ture-model / none   │
-│                    │execution: codex/fixture-model / none                                       │ctive <t>           │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: ? new tokens                                                    │e unknown · output  │
-│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │ns                  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │tokens              │
+│                    │Review lenses: architecture                                                 │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │ctive <t>           │
+│                    │execution: codex/fixture-model / none                                       │nknown · cache read │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Task usage: ? new tokens                                                    │ns                  │
+│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Verified without edits                                           │                    │
 │                    │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · ? new tokens                                     │                    │
@@ -141,7 +142,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │cache read unknown · cache write unknown · output unknown · ? new tokens ·  │                    │
 │                    │provider time <t>                                                           │                    │
 │                    │Resolution: system: runner · Verified without edits                         │                    │
-│                    │Resolution: succeeded · system: runner · Verified without edits ·           │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Results] [Down] [Close] [Copy]                                   │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -201,17 +201,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Destination changed                                                         │                    │
 │                    │Actions: Copy to queue                                                      │ture-model / none   │
 │                    │Current Revision 1 · Destination changed                                    │ Active <t>         │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │nknown · cache read │
-│                    │Goal: Persist a real task                                                   │e unknown · output  │
-│                    │Acceptance: 1: Survives restart                                             │                    │
-│                    │execution: codex/fixture-model / none                                       │ Active <t>         │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │nknown · cache read │
+│                    │Review lenses: architecture                                                 │e unknown · output  │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │ Active <t>         │
+│                    │execution: codex/fixture-model / none                                       │nknown · cache read │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #3: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Interrupted after confirmed push                                 │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
-│                    │Attempt 2 · #4: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │[ ] attempt · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -234,19 +234,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Remote removed                                                              │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Remote removed                                         │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
-│                    │Goal: Persist a real task                                                   │ Active <t>         │
-│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
-│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
-│                    │Task usage: none yet                                                        │ Active <t>         │
-│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │nknown · cache read │
-│                    │  Outcome: Interrupted after confirmed push                                 │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ture-model / none   │
+│                    │Review lenses: architecture                                                 │ Active <t>         │
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │ Active <t>         │
+│                    │Task usage: none yet                                                        │nknown · cache read │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │e unknown · output  │
+│                    │  Outcome: Interrupted after confirmed push                                 │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │Attempt 2 · #2: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Retry stopped before push                                        │                    │
-│                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │[ ] attempt · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -267,13 +267,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Unchanged verified revision                                                 │                    │
 │                    │Actions: Copy to queue                                                      │art                 │
 │                    │Current Revision 1 · Unchanged verified revision                            │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tokens              │
-│                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │ture-model / none   │
-│                    │execution: codex/fixture-model / none                                       │ctive <t>           │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: ? new tokens                                                    │e unknown · output  │
-│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │ns                  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │tokens              │
+│                    │Review lenses: architecture                                                 │                    │
+│                    │Goal: Persist a real task                                                   │ture-model / none   │
+│                    │Acceptance: 1: Survives restart                                             │ctive <t>           │
+│                    │execution: codex/fixture-model / none                                       │nknown · cache read │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Task usage: ? new tokens                                                    │ns                  │
+│                    │Attempt 1 · #5: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Verified without edits                                           │                    │
 │                    │  Usage: 1 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · ? new tokens                                     │                    │
@@ -281,7 +282,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │cache read unknown · cache write unknown · output unknown · ? new tokens ·  │                    │
 │                    │provider time <t>                                                           │                    │
 │                    │Resolution: system: runner · Verified without edits                         │                    │
-│                    │Resolution: succeeded · system: runner · Verified without edits ·           │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Results] [Down] [Close] [Copy]                                   │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -341,17 +341,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Destination changed                                                         │                    │
 │                    │Actions: Copy to queue                                                      │ture-model / none   │
 │                    │Current Revision 1 · Destination changed                                    │ Active <t>         │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │nknown · cache read │
-│                    │Goal: Persist a real task                                                   │e unknown · output  │
-│                    │Acceptance: 1: Survives restart                                             │                    │
-│                    │execution: codex/fixture-model / none                                       │ Active <t>         │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │nknown · cache read │
+│                    │Review lenses: architecture                                                 │e unknown · output  │
+│                    │Goal: Persist a real task                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │ Active <t>         │
+│                    │execution: codex/fixture-model / none                                       │nknown · cache read │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #3: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Interrupted after confirmed push                                 │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
-│                    │Attempt 2 · #4: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │[ ] attempt · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -374,19 +374,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Remote removed                                                              │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Remote removed                                         │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
-│                    │Goal: Persist a real task                                                   │ Active <t>         │
-│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
-│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
-│                    │Task usage: none yet                                                        │ Active <t>         │
-│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │nknown · cache read │
-│                    │  Outcome: Interrupted after confirmed push                                 │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ture-model / none   │
+│                    │Review lenses: architecture                                                 │ Active <t>         │
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │ Active <t>         │
+│                    │Task usage: none yet                                                        │nknown · cache read │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │e unknown · output  │
+│                    │  Outcome: Interrupted after confirmed push                                 │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │Attempt 2 · #2: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Retry stopped before push                                        │                    │
-│                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │[ ] attempt · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Prev attempt] [Down] [Close] [Copy]                                        │                    │
 ╰────────────────────│                                                                            │────────────────────╯

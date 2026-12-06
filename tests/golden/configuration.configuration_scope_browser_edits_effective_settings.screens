@@ -11,7 +11,7 @@
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/inherited [user defaults]                  │
 │Execution model                                                     │
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/own-model [project override]               │
 │Execution model                                                     │
@@ -162,18 +162,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 70x22 · keyboard+mouse
  run-000000 : No current task
 ╭ Shared review lenses ──────────────────────────────────────────────╮
-│A review lens is a specialist review, such as concurrency, security │
-│or simplicity. A task that selects lenses is reviewed once per      │
-│lens, each in its own read-only session, instead of by the single   │
-│ordinary review; one repair is requested only after every lens has  │
-│finished. Specialist reviews are opt-in: choose lenses on a task's  │
-│form or as the project's defaults.                                  │
+│A review lens is a specialist review, such as concurrency,          │
+│security, simplicity or architecture. Simplicity and architecture   │
+│judge the design and may require a redesign; the others ask for     │
+│proportionate corrections. A task that selects lenses is reviewed   │
+│once per lens, each in its own read-only session, instead of by the │
+│single ordinary review; one repair is requested only after every    │
+│lens has finished. A new project starts with the architecture lens  │
+│as its default: choose lenses on a task's form or as the project's  │
+│defaults.                                                           │
 │                                                                    │
 │Shared templates are available to every project. A project override │
 │takes precedence for that project.                                  │
-│                                                                    │
-│Lenses:                                                             │
-│concurrency · built-in scope · Races, locking, atomicity,           │
 │Lens                                                                │
 │< New lens >   click / Space to change                              │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
@@ -236,7 +236,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ──────────────────────────────────────────╮
 │  Model profiles: 0 saved                                           │
 │  Work category templates: 3 available templates                    │
-│  Review lens templates: 6 available templates                      │
+│  Review lens templates: 7 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -282,7 +282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ──────────────────────────────────────────╮
 │  Model profiles: 0 saved                                           │
 │  Work category templates: 3 available templates                    │
-│  Review lens templates: 6 available templates                      │
+│  Review lens templates: 7 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -304,7 +304,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · Shared instance ──────────────────────────────────────────╮
 │  Work category templates: 3 available templates                    │
-│  Review lens templates: 6 available templates                      │
+│  Review lens templates: 7 available templates                      │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 75000 entries [instance default]                 │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
@@ -375,7 +375,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
@@ -397,16 +397,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
-│› Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│› Review lens overrides: 1 project override · 1 user · 5 built-in   │
 │Review lens overrides                                               │
-│1 project override · 1 user · 4 built-in                            │
+│1 project override · 1 user · 5 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
@@ -419,7 +419,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Work categories: 1 project override · 0 user · 2 built-in         │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in   │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 65000 entries [project override]                 │
@@ -446,7 +446,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/inherited [user defaults]                  │
 │  Review model: unconfigured [unset]                                │
@@ -469,7 +469,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │› Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
@@ -488,14 +488,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
 │› Work categories: 1 project override · 0 user · 2 built-in         │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in   │
 │  Build cache: Off                                                  │
 │Work categories                                                     │
 │1 project override · 0 user · 2 built-in                            │
@@ -511,17 +511,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │  Execution model: codex/own-model [project override]               │
 │  Review model: unconfigured [unset]                                │
 │  Validation model: unconfigured [unset]                            │
 │  Remediation model: unconfigured [unset]                           │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
-│› Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│› Review lens overrides: 1 project override · 1 user · 5 built-in   │
 │  Build cache: Off                                                  │
 │Review lens overrides                                               │
-│1 project override · 1 user · 4 built-in                            │
+│1 project override · 1 user · 5 built-in                            │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
@@ -533,7 +533,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Review lens overrides: 1 project override · 1 user · 4 built-in   │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in   │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 65000 entries [project override]                 │
@@ -564,14 +564,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │› Execution model: codex/inherited [user defaults]                                                                    │
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
@@ -638,14 +638,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │› Execution model: codex/own-model [project override]                                                                 │
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
@@ -812,35 +812,35 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Shared review lenses · 120x36 · keyboard+mouse
  run-000000 : No current task
  1 Current  2 Queue  ╭ Shared review lenses ──────────────────────────────────────────────────────╮9 Config  0 Projects
- This project   Defau│A review lens is a specialist review, such as concurrency, security or      │            [h About]
-← → Scope · ↑ ↓ Setti│simplicity. A task that selects lenses is reviewed once per lens, each in   │         [Enter Edit]
-╭ Config · Shared ins│its own read-only session, instead of by the single ordinary review; one    │────────────────────╮
-│  Model profiles: 0 │repair is requested only after every lens has finished. Specialist reviews  │                    │
-│  Work category temp│are opt-in: choose lenses on a task's form or as the project's defaults.    │                    │
-│› Review lens templa│                                                                            │                    │
-│  scratch_bytes: 429│Shared templates are available to every project. A project override takes   │                    │
-│  scratch_entries: 2│precedence for that project.                                                │                    │
+ This project   Defau│A review lens is a specialist review, such as concurrency, security,        │            [h About]
+← → Scope · ↑ ↓ Setti│simplicity or architecture. Simplicity and architecture judge the design    │         [Enter Edit]
+╭ Config · Shared ins│and may require a redesign; the others ask for proportionate corrections. A │────────────────────╮
+│  Model profiles: 0 │task that selects lenses is reviewed once per lens, each in its own         │                    │
+│  Work category temp│read-only session, instead of by the single ordinary review; one repair is  │                    │
+│› Review lens templa│requested only after every lens has finished. A new project starts with the │                    │
+│  scratch_bytes: 429│architecture lens as its default: choose lenses on a task's form or as the  │                    │
+│  scratch_entries: 2│project's defaults.                                                         │                    │
 │  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b│Lenses:                                                                     │                    │
-│  artifact_attempt_f│concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
-│  output_bytes: 6710│cleanup, each with a concrete interleaving.                                 │                    │
-│  output_rows: 10000│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
-│  runner_log_bytes: │secrets, each with a reachable abuse.                                       │                    │
+│  artifact_attempt_b│Shared templates are available to every project. A project override takes   │                    │
+│  artifact_attempt_f│precedence for that project.                                                │                    │
+│  output_bytes: 6710│                                                                            │                    │
+│  output_rows: 10000│Lenses:                                                                     │                    │
+│  runner_log_bytes: │concurrency · built-in scope · Races, locking, atomicity, cancellation and  │                    │
+│                    │cleanup, each with a concrete interleaving.                                 │                    │
+│                    │security · built-in scope · Trust boundaries, injection, permissions and    │                    │
+│                    │secrets, each with a reachable abuse.                                       │                    │
 │                    │simplicity · user scope · Unrequested capabilities and speculative design   │                    │
 │                    │layers, each with its maintenance cost.                                     │                    │
+│                    │architecture · built-in scope · Wrong design decisions, duplicated tool or  │                    │
+│                    │platform behaviour and what to delete, with the replacement.                │                    │
 │                    │clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
 │                    │rules, each with its maintenance cost.                                      │                    │
 │                    │libraries · built-in scope · Maintained library APIs that replace           │                    │
 │                    │handwritten code, and unmaintained dependencies.                            │                    │
 │                    │test-quality · built-in scope · Tests that add little proof or cost too     │                    │
-│                    │much, with effective coverage preserved.                                    │                    │
-│                    │Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│                    │instructions it was defined with.                                           │                    │
-│                    │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
-│                    │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
 │                    │Lens                                                                        │                    │
 │Review lens template│< New lens >   click / Space to change                                      │                    │
-│6 available template│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│7 available template│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
 [Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
@@ -877,7 +877,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │Review lens template│                                                                            │                    │
-│6 available template╰────────────────────────────────────────────────────────────────────────────╯                    │
+│7 available template╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
@@ -891,7 +891,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │› scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -928,7 +928,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 75000 entries [instance default]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -965,7 +965,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 75000 entries [instance default]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -1002,7 +1002,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 75000 entries [instance default]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -1039,7 +1039,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Shared instance ────────────────────────────────────────────────────────────────────────────────────────────╮
 │  Model profiles: 0 saved                                                                                             │
 │  Work category templates: 3 available templates                                                                      │
-│  Review lens templates: 6 available templates                                                                        │
+│  Review lens templates: 7 available templates                                                                        │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 75000 entries [instance default]                                                                   │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
@@ -1156,14 +1156,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: codex/own-model [project override]                                                                 │
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │› Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
@@ -1193,14 +1193,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: codex/own-model [project override]                                                                 │
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│› Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
+│› Review lens overrides: 1 project override · 1 user · 5 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │
@@ -1210,7 +1210,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 12345 rows [instance default]                                                                          │
 │Review lens overrides                                                                                                 │
-│1 project override · 1 user · 4 built-in                                                                              │
+│1 project override · 1 user · 5 built-in                                                                              │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
@@ -1230,14 +1230,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: codex/own-model [project override]                                                                 │
 │  Review model: unconfigured [unset]                                                                                  │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 1 user · 4 built-in                                                     │
+│  Review lens overrides: 1 project override · 1 user · 5 built-in                                                     │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 65000 entries [project override]                                                                   │

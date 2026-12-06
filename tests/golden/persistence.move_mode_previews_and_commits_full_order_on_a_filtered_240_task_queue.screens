@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │clear stop after completion                                         │
 │Current Revision 1 · Prepare the next release for Linux beta        │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution:                                                          │
@@ -324,22 +324,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› #4   Pending      │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │AI                  │
 │  #5   Pending      │after completion                                                            │                    │
 │  #6   Pending      │Current Revision 1 · Prepare the next release for Linux beta                │a real task         │
-│  #7   Pending      │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│  #8   Pending      │Goal: Persist a real task                                                   │s restart           │
-│  #9   Pending      │Acceptance: 1: Survives restart                                             │                    │
-│  #10  Pending      │execution: codex/fixture-model-with-a-long-name-that-must-yield-to-titles / │none yet            │
-│  #11  Pending      │none                                                                        │                    │
-│  #12  Pending      │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
-│  #13  Pending      │Task usage: none yet                                                        │model-with-a-long-na│
-│  #14  Pending      │No attempt evidence recorded.                                               │ield-to-titles /    │
-│  #15  Pending      │Find output                                                                 │                    │
-│  #16  Pending      │▏                                                                           │                    │
-│  #17  Pending      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
-│  #18  Pending      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
-│  #19  Pending      │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                    │
-│  #20  Pending      │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
-│  #21  Pending      ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│  #22  Pending        Durable task 22                              unconfigured   ││                                  │
+│  #7   Pending      │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                    │
+│  #8   Pending      │Review lenses: architecture                                                 │s restart           │
+│  #9   Pending      │Goal: Persist a real task                                                   │                    │
+│  #10  Pending      │Acceptance: 1: Survives restart                                             │none yet            │
+│  #11  Pending      │execution: codex/fixture-model-with-a-long-name-that-must-yield-to-titles / │                    │
+│  #12  Pending      │none                                                                        │                    │
+│  #13  Pending      │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │model-with-a-long-na│
+│  #14  Pending      │Task usage: none yet                                                        │ield-to-titles /    │
+│  #15  Pending      │No attempt evidence recorded.                                               │                    │
+│  #16  Pending      │Find output                                                                 │                    │
+│  #17  Pending      │▏                                                                           │                    │
+│  #18  Pending      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│  #19  Pending      │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│  #20  Pending      │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                    │
+│  #21  Pending      │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
+│  #22  Pending      ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #4 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 

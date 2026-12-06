@@ -12,7 +12,7 @@
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Replaced task                                  │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │PgUp/PgDn · Esc close                                               │
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Cancelled task                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │PgUp/PgDn · Esc close                                               │
@@ -106,7 +106,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Replaced task                                                               │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Replaced task                                          │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │red / none          │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │red / none          │
+│                    │Review lenses: architecture                                                 │                    │
 │                    │Goal: Persist a real task                                                   │                    │
 │                    │Acceptance: 1: Survives restart                                             │                    │
 │                    │execution: unconfigured                                                     │                    │
@@ -120,7 +121,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #4 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 
@@ -130,19 +130,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
-╭ History · 2 / 4 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
-│  #4   Superseded Re╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
-│› #3   Cancelled  Ca│#3 Cancelled task                                                           │· finished <date>   │
-│  #2   Done       [H│Outcome: Cancelled                                                          │                    │
-│  #1   Done       Fa│Delivery: No attempt recorded                                               │                    │
-│                    │Reason: Request withdrawn                                                   │ task               │
-│                    │Resolved by: human: owner                                                   │                    │
-│                    │                                                                            │art                 │
-│                    │#3 v2 · Cancelled · ai                                                      │                    │
-│                    │Cancelled task                                                              │et                  │
-│                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Cancelled task                                         │red / none          │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+╭ History · 2 / 4 · F╭ Task details / attempts ───────────────────────────────────────────────────╮────────────────────╮
+│  #4   Superseded Re│#3 Cancelled task                                                           │                    │
+│› #3   Cancelled  Ca│Outcome: Cancelled                                                          │· finished <date>   │
+│  #2   Done       [H│Delivery: No attempt recorded                                               │                    │
+│  #1   Done       Fa│Reason: Request withdrawn                                                   │                    │
+│                    │Resolved by: human: owner                                                   │ task               │
+│                    │                                                                            │                    │
+│                    │#3 v2 · Cancelled · ai                                                      │art                 │
+│                    │Cancelled task                                                              │                    │
+│                    │Actions: Copy to queue                                                      │et                  │
+│                    │Current Revision 1 · Cancelled task                                         │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │red / none          │
+│                    │Review lenses: architecture                                                 │                    │
 │                    │Goal: Persist a real task                                                   │                    │
 │                    │Acceptance: 1: Survives restart                                             │                    │
 │                    │execution: unconfigured                                                     │                    │
@@ -211,11 +211,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Failed current                                                              │                    │
 │                    │Actions: Copy to queue                                                      │tokens              │
 │                    │Current Revision 1 · Failed current                                         │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / high   │
-│                    │Goal: Persist a real task                                                   │ Active <t>         │
-│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
-│                    │execution: codex/fixture-model / high                                       │e unknown · output  │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │ns                  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ture-model / high   │
+│                    │Review lenses: architecture                                                 │ Active <t>         │
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / high                                       │ns                  │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: ? new tokens                                                    │                    │
 │                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Failed check with review finding                                 │                    │
@@ -223,7 +224,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │unknown · output unknown · ? new tokens                                     │                    │
 │                    │  review: codex/fixture-model / none · 1 calls · uncached unknown · cache   │                    │
 │                    │read unknown · cache write unknown · output unknown · ? new tokens ·        │                    │
-│                    │provider time <t>                                                           │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │                    │
 ╰────────────────────│                                                                            │────────────────────╯

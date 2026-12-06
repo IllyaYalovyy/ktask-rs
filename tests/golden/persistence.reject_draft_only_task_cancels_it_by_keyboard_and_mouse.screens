@@ -11,7 +11,7 @@
 │Proposed execution settings                                         │
 │Kind: ai                                                            │
 │Work category: code (built-in, checks apply)                        │
-│Review lenses: none                                                 │
+│Review lenses: architecture (built-in)                              │
 │Execution: unconfigured                                             │
 │Reason · Rejecting cancels the task and moves it to History.        │
 │▏                                                                   │
@@ -34,7 +34,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Proposed execution settings                                         │
 │Kind: ai                                                            │
 │Work category: code (built-in, checks apply)                        │
-│Review lenses: none                                                 │
+│Review lenses: architecture (built-in)                              │
 │Execution: unconfigured                                             │
 │Reason · Rejecting cancels the task and moves it to History.        │
 │▏                                                                   │
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Proposed execution settings                                         │
 │Kind: ai                                                            │
 │Work category: code (built-in, checks apply)                        │
-│Review lenses: none                                                 │
+│Review lenses: architecture (built-in)                              │
 │Execution: unconfigured                                             │
 │Reason · Rejecting cancels the task and moves it to History.        │
 │Not wanted▏                                                         │
@@ -107,7 +107,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Proposed execution settings                                                 │                    │
 │                    │Kind: ai                                                                    │                    │
 │                    │Work category: code (built-in, checks apply)                                │                    │
-│                    │Review lenses: none                                                         │                    │
+│                    │Review lenses: architecture (built-in)                                      │                    │
 │                    │Execution: unconfigured                                                     │                    │
 │                    │Attempt limit: 3                                                            │                    │
 │                    │Task limit: 10 min                                                          │                    │
@@ -142,7 +142,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Proposed execution settings                                                 │                    │
 │                    │Kind: ai                                                                    │                    │
 │                    │Work category: code (built-in, checks apply)                                │                    │
-│                    │Review lenses: none                                                         │                    │
+│                    │Review lenses: architecture (built-in)                                      │                    │
 │                    │Execution: unconfigured                                                     │                    │
 │                    │Attempt limit: 3                                                            │                    │
 │                    │Task limit: 10 min                                                          │                    │

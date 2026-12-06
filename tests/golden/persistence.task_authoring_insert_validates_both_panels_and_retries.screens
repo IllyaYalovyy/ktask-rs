@@ -51,7 +51,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Blank model uses the project default. Entered effort overrides any  │
 │default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary single review)                │
+│Default review lenses: architecture                                 │
 │                                                                    │
 │Execution provider/model                                            │
 │▏                                                                   │
@@ -151,7 +151,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Se│Blank model uses the project default. Entered effort overrides any default. │
 ╭ Queue · 1 / 1 · Mod│With a custom model, blank effort means none.                               │────────────────────╮
 │› #1   Pending  Exis│Default category: AI → code, Docs → documents, Human → none                 │                    │
-│                    │Default review lenses: none (ordinary single review)                        │heck and role models│
+│                    │Default review lenses: architecture                                         │heck and role models│
 │                    │Execution provider/model                                                    │                    │
 │                    │▏                                                                           │                    │
 │                    │Execution effort (optional)                                                 │a real task         │

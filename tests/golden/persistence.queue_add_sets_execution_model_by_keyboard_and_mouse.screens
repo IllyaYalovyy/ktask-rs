@@ -5,7 +5,7 @@
 │No current│Blank model uses the project default. Entered effort overrides any default. │          │
 │Project se│With a custom model, blank effort means none.                               │          │
 │          │Default category: AI → code, Docs → documents, Human → none                 │          │
-│          │Default review lenses: none (ordinary single review)                        │          │
+│          │Default review lenses: architecture                                         │          │
 │          │Execution provider/model                                                    │          │
 │          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │

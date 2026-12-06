@@ -12,7 +12,7 @@
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Delivery                                                            │
 │Direct push · remote or base branch not set                         │
@@ -58,7 +58,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: unconfigured [unset]                              │
 │Storage                                                             │
 │task output · 30 days retention                                     │
@@ -190,7 +190,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · This project ─────────────────────────────────────────────╮
 │  Remediation model: unconfigured [unset]                           │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
-│  Review lens overrides: 1 project override · 0 user · 5 built-in   │
+│  Review lens overrides: 1 project override · 0 user · 6 built-in   │
 │› Build cache: printf '%s' keep build cache keep build cache keep b…│
 │Build cache                                                         │
 │printf '%s' keep build cache keep build cache keep build cache keep │
@@ -242,14 +242,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: unconfigured [unset]                                                                               │
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -279,14 +279,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: unconfigured [unset]                                                                               │
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -316,14 +316,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: unconfigured [unset]                                                                               │
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -538,14 +538,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 0 enabled of 0                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: unconfigured [unset]                                                                                │
 │  Execution model: unconfigured [unset]                                                                               │
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
-│  Review lens overrides: 1 project override · 0 user · 5 built-in                                                     │
+│  Review lens overrides: 1 project override · 0 user · 6 built-in                                                     │
 │› Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │

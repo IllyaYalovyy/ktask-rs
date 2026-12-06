@@ -34,7 +34,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt inputs: revision 1 · session not recorded                   │
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Find output                                                         │
 │▏                                                                   │
@@ -49,7 +49,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -72,7 +72,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -235,7 +235,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt inputs: revision 1 · session not recorded                   │
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -258,7 +258,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt inputs: revision 1 · session not recorded                   │
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -281,7 +281,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt inputs: revision 1 · session not recorded                   │
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -301,7 +301,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ✗ #1 Failed current
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -377,7 +377,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -397,13 +398,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000200                                                  │          │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -423,7 +423,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -443,13 +444,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000200                                                  │          │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -469,7 +469,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -489,13 +490,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000200                                                  │          │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -515,7 +515,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -535,13 +536,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000200                                                  │          │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -561,7 +561,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -581,13 +582,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
-│          │Task usage: cost $0.000200                                                  │          │
-│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -818,7 +818,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │←/→ section · PgUp/PgDn · Esc close                                 │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close]    │
@@ -833,7 +833,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -856,7 +856,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -879,7 +879,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -924,7 +924,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -947,7 +947,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -970,7 +970,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -993,7 +993,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -1061,20 +1061,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Don╭ Task details / attempts ───────────────────────────────────────────────────╮          │
-│          │#1 Failed current                                                           │ finished │
-│          │Outcome: Marked done                                                        │          │
+╭ History ·╭ Task details / attempts ───────────────────────────────────────────────────╮──────────╮
+│› #1   Don│#1 Failed current                                                           │          │
+│          │Outcome: Marked done                                                        │ finished │
 │          │Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │sk        │
-│          │Resolved by: human: owner                                                   │          │
+│          │Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │sk        │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
 │          │#1 v4 · Done · ai                                                           │          │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │e-model / │
-│          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tive <t>  │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │e-model / │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │tive <t>  │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │ read     │
 │          │execution: codex/fixture-model / high                                       │ write    │
@@ -1107,20 +1107,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Don╭ Task details / attempts ───────────────────────────────────────────────────╮          │
-│          │#1 Failed current                                                           │ finished │
-│          │Outcome: Marked done                                                        │          │
+╭ History ·╭ Task details / attempts ───────────────────────────────────────────────────╮──────────╮
+│› #1   Don│#1 Failed current                                                           │          │
+│          │Outcome: Marked done                                                        │ finished │
 │          │Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │sk        │
-│          │Resolved by: human: owner                                                   │          │
+│          │Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │sk        │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
 │          │#1 v4 · Done · ai                                                           │          │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │e-model / │
-│          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tive <t>  │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │e-model / │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │tive <t>  │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │ read     │
 │          │execution: codex/fixture-model / high                                       │ write    │
@@ -1153,20 +1153,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Don╭ Task details / attempts ───────────────────────────────────────────────────╮          │
-│          │#1 Failed current                                                           │ finished │
-│          │Outcome: Marked done                                                        │          │
+╭ History ·╭ Task details / attempts ───────────────────────────────────────────────────╮──────────╮
+│› #1   Don│#1 Failed current                                                           │          │
+│          │Outcome: Marked done                                                        │ finished │
 │          │Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │sk        │
-│          │Resolved by: human: owner                                                   │          │
+│          │Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │sk        │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
 │          │#1 v4 · Done · ai                                                           │          │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │e-model / │
-│          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tive <t>  │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │e-model / │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │tive <t>  │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │ read     │
 │          │execution: codex/fixture-model / high                                       │ write    │
@@ -1199,20 +1199,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Don╭ Task details / attempts ───────────────────────────────────────────────────╮          │
-│          │#1 Failed current                                                           │ finished │
-│          │Outcome: Marked done                                                        │          │
+╭ History ·╭ Task details / attempts ───────────────────────────────────────────────────╮──────────╮
+│› #1   Don│#1 Failed current                                                           │          │
+│          │Outcome: Marked done                                                        │ finished │
 │          │Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │sk        │
-│          │Resolved by: human: owner                                                   │          │
+│          │Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │sk        │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
 │          │#1 v4 · Done · ai                                                           │          │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │e-model / │
-│          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tive <t>  │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │e-model / │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │tive <t>  │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │ read     │
 │          │execution: codex/fixture-model / high                                       │ write    │
@@ -1245,20 +1245,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Don╭ Task details / attempts ───────────────────────────────────────────────────╮          │
-│          │#1 Failed current                                                           │ finished │
-│          │Outcome: Marked done                                                        │          │
+╭ History ·╭ Task details / attempts ───────────────────────────────────────────────────╮──────────╮
+│› #1   Don│#1 Failed current                                                           │          │
+│          │Outcome: Marked done                                                        │ finished │
 │          │Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │sk        │
-│          │Resolved by: human: owner                                                   │          │
+│          │Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │sk        │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
 │          │                                                                            │          │
 │          │#1 v4 · Done · ai                                                           │          │
 │          │Failed current                                                              │          │
-│          │Actions: Copy to queue                                                      │e-model / │
-│          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │tive <t>  │
+│          │Actions: Copy to queue                                                      │          │
+│          │Current Revision 1 · Failed current                                         │e-model / │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │tive <t>  │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │ read     │
 │          │execution: codex/fixture-model / high                                       │ write    │

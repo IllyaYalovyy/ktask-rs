@@ -9165,6 +9165,16 @@ impl Fixture {
             "{}",
             String::from_utf8_lossy(&o.stderr)
         );
+        // Most tests exercise the ordinary single review; lens tests choose their own lenses.
+        let cleared = self
+            .process_in(project)
+            .args(["lens", "defaults", "--clear"])
+            .output()?;
+        assert!(
+            cleared.status.success(),
+            "{}",
+            String::from_utf8_lossy(&cleared.stderr)
+        );
         Ok(())
     }
     /// Another Git project, set up like the first, in the same ktask instance.
@@ -9633,6 +9643,9 @@ if [ "$model" = validation ] && [ '{mode}' != minor-required ]; then
    fi
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The dropped finding came back unchanged\",\"question\":null,\"direction\":{{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"critical\",\"description\":\"result.txt:1: boundary case is wrong - dropped, an edge case beyond the criteria\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
+  if [ -f "$HOME/final-judge-redirects" ]; then
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"changes_requested\",\"summary\":\"The architecture finding is proven: the export reimplements the csv crate\",\"question\":null,\"direction\":{{\"call\":\"not_improving\",\"evidence\":\"The architecture lens shows the change duplicates what the csv crate owns.\",\"plan\":\"Drop the hand-written export parser. Use the csv crate, which owns the format, and prove it with the existing export test.\",\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":false,\"evidence\":\"The export duplicates the csv crate\"}}],\"findings\":[{{\"severity\":\"critical\",\"description\":\"result.txt:1: the export reimplements the csv crate; follow the redirect plan\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
   if [ -f "$HOME/final-judge-dismisses" ]; then
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The reviewers finding is a nitpick\",\"question\":null,\"direction\":{{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1: naming nitpick, not addressed\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
@@ -9863,6 +9876,7 @@ case '{mode}' in
     *"Specialist review through the concurrency lens"*) lens=concurrency;;
     *"Specialist review through the security lens"*) lens=security;;
     *"Specialist review through the simplicity lens"*) lens=simplicity;;
+    *"Specialist review through the architecture lens"*) lens=architecture;;
     *"Specialist review through the clean-code lens"*) lens=clean-code;;
     *"Specialist review through the libraries lens"*) lens=libraries;;
     *"Specialist review through the test-quality lens"*) lens=test-quality;;

@@ -127,7 +127,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention   ││  c  Checks          │
 │  Project checks: 0 enabled of 0             ││  g  Git delivery    │
 │  Project profile: None                      ││  k  Storage         │
-│  Default review lenses: None                ││  R  Limits          │
+│  Default review lenses: architecture        ││  R  Limits          │
 │  Planning model: claude/opus / high [user d…││  b  Build cache     │
 │Mouse                                        ││  E  Export settings │
 │Enabled                                      ││  o  Import settings │
@@ -266,14 +266,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                 │
 │  Project checks: 0 enabled of 0                                           │╭ More actions ───────╮
 │  Project profile: None                                                    ││ Config              │
-│  Default review lenses: None                                              ││› w  Work categories │
+│  Default review lenses: architecture                                      ││› w  Work categories │
 │  Planning model: claude/opus / high [user defaults]                       ││  L  Review lenses   │
 │  Execution model: claude/sonnet / high [user defaults]                    ││  c  Checks          │
 │  Review model: claude/opus / high [user defaults]                         ││  g  Git delivery    │
 │  Validation model: claude/sonnet / high [user defaults]                   ││  k  Storage         │
 │  Remediation model: claude/fable / high [user defaults]                   ││  R  Limits          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in               ││  b  Build cache     │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in         ││  E  Export settings │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in         ││  E  Export settings │
 │  Build cache: Off                                                         ││  o  Import settings │
 │  scratch_bytes: 4294967296 bytes [built-in]                               ││ ktask               │
 │Mouse                                                                      ││  l  Events          │

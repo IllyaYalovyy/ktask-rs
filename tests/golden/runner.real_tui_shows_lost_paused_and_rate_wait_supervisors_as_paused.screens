@@ -118,7 +118,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: codex/validation [project override]                                                     │
 │  Remediation model: codex/remediation [project override]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │
@@ -349,7 +349,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Validation model: codex/validation [project override]                                                     │
 │  Remediation model: codex/remediation [project override]                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │

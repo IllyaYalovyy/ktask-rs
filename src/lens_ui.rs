@@ -160,7 +160,7 @@ impl StoredWorkspace {
             })
             .collect();
         let body = format!(
-            "A review lens is a specialist review, such as concurrency, security or simplicity. A task that selects lenses is reviewed once per lens, each in its own read-only session, instead of by the single ordinary review; one repair is requested only after every lens has finished. Specialist reviews are opt-in: choose lenses on a task's form or as the project's defaults.\n\n{scope}\n\nLenses:\n{}\nChanges reach only tasks defined afterwards; a task revision keeps the instructions it was defined with.\nSelect a lens and choose Apply to edit, preview, override or delete it.\n{}",
+            "A review lens is a specialist review, such as concurrency, security, simplicity or architecture. Simplicity and architecture judge the design and may require a redesign; the others ask for proportionate corrections. A task that selects lenses is reviewed once per lens, each in its own read-only session, instead of by the single ordinary review; one repair is requested only after every lens has finished. A new project starts with the architecture lens as its default: choose lenses on a task's form or as the project's defaults.\n\n{scope}\n\nLenses:\n{}\nChanges reach only tasks defined afterwards; a task revision keeps the instructions it was defined with.\nSelect a lens and choose Apply to edit, preview, override or delete it.\n{}",
             listing.trim_end(),
             help_text()
         );

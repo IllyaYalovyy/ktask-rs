@@ -55,8 +55,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• revision│Revision 1 · Failed current                                                 │          │
-│• Current │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
-│• Task cre│Goal: Persist a real task                                                   │          │
+│• Current │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│• Task cre│Review lenses: architecture                                                 │          │
+│          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
@@ -74,14 +75,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 2 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 7 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Task usage: cost $0.000100 + 1 call(s) without cost                         │          │
-│          │Earlier Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -197,7 +197,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Actions: Copy to queue                                              │
 │Current Revision 2 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -205,7 +205,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Task usage: cost $0.000100 + 1 call(s) without cost                 │
 │Earlier Revision 1 · Failed current                                 │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / high                               │
@@ -276,28 +276,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY DETAILS · 100x45 · keyboard+mouse
  project : No current task
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
- History · ╭ Task details / attempts ───────────────────────────────────────────────────╮
-[f Filter: │#1 Failed current                                                           │
-╭ History ·│Outcome: Marked done                                                        │──────────╮
-│› #1   Don│Delivery: No receipt recorded                                               │          │
-│          │Reason: Reviewed                                                            │ finished │
-│          │Resolved by: human: owner                                                   │          │
+ 1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
+ History · │#1 Failed current                                                           │
+[f Filter: │Outcome: Marked done                                                        │
+╭ History ·│Delivery: No receipt recorded                                               │──────────╮
+│› #1   Don│Reason: Reviewed                                                            │          │
+│          │Resolved by: human: owner                                                   │ finished │
 │          │Last attempt #1: failed · Failed check with review finding                  │          │
-│          │                                                                            │sk        │
-│          │#1 v5 · Done · ai                                                           │          │
+│          │                                                                            │          │
+│          │#1 v5 · Done · ai                                                           │sk        │
 │          │Failed current                                                              │          │
 │          │Actions: Copy to queue                                                      │          │
-│          │Current Revision 2 · Failed current                                         │ + 1      │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Current Revision 2 · Failed current                                         │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ + 1      │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │e-model / │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 7 · Task limit: 10 min · Stage limit: Off                    │tive <t>  │
 │          │Task usage: cost $0.000100 + 1 call(s) without cost                         │ cache    │
 │          │Earlier Revision 1 · Failed current                                         │ · output │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │d) · cost │
-│          │Goal: Persist a real task                                                   │ithout    │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │d) · cost │
+│          │Review lenses: architecture                                                 │ithout    │
+│          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
@@ -315,8 +316,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │←/→ section · PgUp/PgDn · Esc close                                         │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Close] [Copy]            │          │
 │          │                                                                            │          │
-│          │                                                                            │          │
-╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
-#1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [F8 More]
+╰──────────│                                                                            │──────────╯
+#1 [Enter D╰────────────────────────────────────────────────────────────────────────────╯F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

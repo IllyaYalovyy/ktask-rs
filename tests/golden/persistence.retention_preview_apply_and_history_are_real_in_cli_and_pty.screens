@@ -12,14 +12,14 @@
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution model: claude/sonnet / high [user defaults]                                                     │
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │
@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project profi│Allocated: 991232 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Default revie│reusable SQLite: 0 · protected: 987136 bytes                                │               │
-│  Planning mode│SQLite: 950272 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
+│  Project profi│Allocated: 999424 bytes in 14 files/directories · eligible files: 4096 ·    │               │
+│  Default revie│reusable SQLite: 0 · protected: 995328 bytes                                │               │
+│  Planning mode│SQLite: 958464 · WAL: 0 · runner logs: 0 · evidence: 8192 · directories: 6  │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -98,14 +98,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution model: claude/sonnet / high [user defaults]                                                     │
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │
@@ -139,9 +139,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Check before ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Delivery: Dir│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Storage: task│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project check│Allocated: 999424 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Project profi│reusable SQLite: 0 · protected: 995328 bytes                                │               │
-│  Default revie│SQLite: 950272 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Project check│Allocated: 1007616 bytes in 14 files/directories · eligible files: 4096 ·   │               │
+│  Project profi│reusable SQLite: 0 · protected: 1003520 bytes                               │               │
+│  Default revie│SQLite: 958464 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │  Planning mode│6                                                                           │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
@@ -182,9 +182,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Check before ╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Delivery: Dir│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │               │
 │  Storage: task│Artifacts: 45 logical bytes · 19 distinct bytes                             │               │
-│  Project check│Allocated: 999424 bytes in 14 files/directories · eligible files: 4096 ·    │               │
-│  Project profi│reusable SQLite: 0 · protected: 995328 bytes                                │               │
-│  Default revie│SQLite: 950272 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
+│  Project check│Allocated: 1007616 bytes in 14 files/directories · eligible files: 4096 ·   │               │
+│  Project profi│reusable SQLite: 0 · protected: 1003520 bytes                               │               │
+│  Default revie│SQLite: 958464 · WAL: 8192 · runner logs: 0 · evidence: 8192 · directories: │               │
 │  Planning mode│6                                                                           │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
@@ -227,7 +227,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution mod╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
 │  Review model:│Delete 78 bytes of output and transcripts from 1 completed attempt(s)?      │               │
@@ -270,14 +270,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution model: claude/sonnet / high [user defaults]                                                     │
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │
@@ -312,9 +312,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 0 bytes in 0 attempt(s)              │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 983040 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Default revie│reusable SQLite: 0 · protected: 983040 bytes                                │               │
-│  Planning mode│SQLite: 950272 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Project profi│Allocated: 991232 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Default revie│reusable SQLite: 0 · protected: 991232 bytes                                │               │
+│  Planning mode│SQLite: 958464 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 19 bytes of open work                         │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -355,9 +355,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 983040 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Default revie│reusable SQLite: 0 · protected: 983040 bytes                                │               │
-│  Planning mode│SQLite: 950272 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Project profi│Allocated: 991232 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Default revie│reusable SQLite: 0 · protected: 991232 bytes                                │               │
+│  Planning mode│SQLite: 958464 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -398,9 +398,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 19 logical bytes · eligible: 19 bytes in 1 attempt(s)             │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 983040 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Default revie│reusable SQLite: 0 · protected: 983040 bytes                                │               │
-│  Planning mode│SQLite: 950272 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Project profi│Allocated: 991232 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Default revie│reusable SQLite: 0 · protected: 991232 bytes                                │               │
+│  Planning mode│SQLite: 958464 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -442,7 +442,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution mod╭ Delete stored evidence? ───────────────────────────────────────────────────╮               │
 │  Review model:│Delete 19 bytes of output and transcripts from 1 completed attempt(s)?      │               │
@@ -485,14 +485,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 0 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution model: claude/sonnet / high [user defaults]                                                     │
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │
@@ -525,21 +525,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │                                                                            │               │
 │               │Attempt inputs: revision 1 · session not recorded                           │               │
 │               │Revision 1 · Unresolved failure                                             │task           │
-│               │Approval: ready · human: owner · Category: code (built-in, checks apply)    │               │
-│               │Goal: Persist a real task                                                   │rt             │
-│               │Acceptance: 1: Survives restart                                             │               │
-│               │execution: codex/fixture-model / none                                       │t              │
-│               │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │               │
-│               │Active <t> · waiting <t>                                                    │ure-model /    │
-│               │Usage: 0 calls · uncached unknown · cache read unknown · cache write        │               │
-│               │unknown · output unknown · none yet                                         │Active <t>     │
-│               │                                                                            │known · cache  │
+│               │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │               │
+│               │Review lenses: architecture                                                 │rt             │
+│               │Goal: Persist a real task                                                   │               │
+│               │Acceptance: 1: Survives restart                                             │t              │
+│               │execution: codex/fixture-model / none                                       │               │
+│               │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │ure-model /    │
+│               │Active <t> · waiting <t>                                                    │               │
+│               │Usage: 0 calls · uncached unknown · cache read unknown · cache write        │Active <t>     │
+│               │unknown · output unknown · none yet                                         │known · cache  │
 │               │                                                                            │write unknown ·│
-│               │#2 v4 · Done · ai                                                           │ yet           │
+│               │                                                                            │ yet           │
+│               │#2 v4 · Done · ai                                                           │               │
 │               │Unresolved failure                                                          │               │
 │               │Actions: Copy to queue                                                      │               │
 │               │Current Revision 1 · Unresolved failure                                     │               │
-│               │Approval: ready · human: owner · Category: code (built-in, checks apply)    │               │
+│               │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │               │
+│               │Review lenses: architecture                                                 │               │
 │               │Goal: Persist a real task                                                   │               │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/fixture-model / none                                       │               │
@@ -547,8 +549,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Task usage: none yet                                                        │               │
 │               │Attempt 1 · #2: failed · revision 1 · active <t> · waiting <t>              │               │
 │               │  Outcome: Keep live evidence                                               │               │
-│               │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │               │
-│               │unknown · output unknown · none yet                                         │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
 │               │←/→ section · / find · PgUp/PgDn · Esc close                                │               │
@@ -570,9 +570,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Dir╭ Storage retention ─────────────────────────────────────────────────────────╮               │
 │  Storage: task│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │               │
 │  Project check│Artifacts: 0 logical bytes · 0 distinct bytes                               │               │
-│  Project profi│Allocated: 983040 bytes in 12 files/directories · eligible files: 0 ·       │               │
-│  Default revie│reusable SQLite: 0 · protected: 983040 bytes                                │               │
-│  Planning mode│SQLite: 950272 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
+│  Project profi│Allocated: 991232 bytes in 12 files/directories · eligible files: 0 ·       │               │
+│  Default revie│reusable SQLite: 0 · protected: 991232 bytes                                │               │
+│  Planning mode│SQLite: 958464 · WAL: 0 · runner logs: 0 · evidence: 0 · directories: 5     │               │
 │  Execution mod│Protected evidence: 0 bytes younger than the 0-day minimum age · 0 bytes    │               │
 │  Review model:│referenced by reused checks · 0 bytes of open work                          │               │
 │  Validation mo│Other links retain 0 allocated bytes after eligible paths are removed.      │               │
@@ -614,14 +614,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 5 days retention                                                                   │
 │  Project checks: 0 enabled of 0                                                                            │
 │  Project profile: None                                                                                     │
-│  Default review lenses: None                                                                               │
+│  Default review lenses: architecture                                                                       │
 │  Planning model: claude/opus / high [user defaults]                                                        │
 │  Execution model: claude/sonnet / high [user defaults]                                                     │
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │  scratch_entries: 200000 entries [built-in]                                                                │

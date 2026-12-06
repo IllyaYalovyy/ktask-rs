@@ -77,7 +77,7 @@ Dependency setup required · r Recheck                                          
 │  Validation model: codex/validation [project override]                                           │
 │  Remediation model: codex/remediation [project override]                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │

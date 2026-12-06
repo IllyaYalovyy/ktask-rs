@@ -22,7 +22,9 @@
   finding never blocks, never costs a round and is never filed, and later reviewers and judges
   of the task see it, so one raised again without new evidence is dropped again. A finding
   blocks only when a required check fails, a mandatory criterion is concretely unmet, the task
-  caused a regression, or changed code can lose or corrupt user data or break security; a
+  caused a regression, changed code can lose or corrupt user data or break security, or an
+  architecture or simplicity lens finding verified in changed code names a wrong design decision
+  (answered by one redirect plan, never a list); a
   blocker states the requirement, trigger, evidence and required outcome, and a reviewer's
   suggested fix is optional: the worker may meet the outcome by any smaller change, including
   deleting the code. A real finding outside the task's scope (pre-existing, untouched code) is

@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Attempt inputs: revision 1 · session not recorded                   │
 │Revision 1 · Failed current                                         │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
-│apply)                                                              │
+│apply) · Review lenses: architecture                                │
 │Goal: Persist a real task                                           │
 │Find output                                                         │
 │▏                                                                   │

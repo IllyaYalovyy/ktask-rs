@@ -12,7 +12,7 @@
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -58,7 +58,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │- unchanged check before task: true                                 │
 │- unchanged preferences mouse: true                                 │
 │- unchanged preferences planner_approval: automatic                 │
-│- unchanged default lenses: []                                      │
+│- unchanged default lenses: ["architecture"]                        │
 │- unchanged delivery base_branch: master                            │
 │- unchanged delivery mode: direct                                   │
 │- unchanged delivery remote: origin                                 │
@@ -196,7 +196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 1 enabled of 1                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -265,14 +265,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 1 enabled of 1                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: claude/opus / high [user defaults]                                                                  │
 │  Execution model: claude/sonnet / high [user defaults]                                                               │
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -339,14 +339,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 1 enabled of 1                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: claude/opus / high [user defaults]                                                                  │
 │  Execution model: claude/sonnet / high [user defaults]                                                               │
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │
@@ -534,7 +534,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review lens overri│- unchanged check before task: true                                         │                    │
 │  Build cache: Off  │- unchanged preferences mouse: true                                         │                    │
 │  scratch_bytes: 429│- unchanged preferences planner_approval: automatic                         │                    │
-│  scratch_entries: 2│- unchanged default lenses: []                                              │                    │
+│  scratch_entries: 2│- unchanged default lenses: ["architecture"]                                │                    │
 │  artifact_file_byte│- unchanged delivery base_branch: master                                    │                    │
 │  artifact_attempt_b│- unchanged delivery mode: direct                                           │                    │
 │  artifact_attempt_f│- unchanged delivery remote: origin                                         │                    │
@@ -561,14 +561,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                                            │
 │  Project checks: 1 enabled of 1                                                                                      │
 │  Project profile: None                                                                                               │
-│  Default review lenses: None                                                                                         │
+│  Default review lenses: architecture                                                                                 │
 │  Planning model: claude/opus / high [user defaults]                                                                  │
 │  Execution model: claude/sonnet / high [user defaults]                                                               │
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                                    │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                                          │
 │  scratch_entries: 200000 entries [built-in]                                                                          │

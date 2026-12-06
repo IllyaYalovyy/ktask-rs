@@ -629,7 +629,11 @@ pub enum Command {
     },
     /// Manage review lenses: named specialist reviews a task can opt into.
     ///
-    /// Built-in lenses are concurrency, security and simplicity. Save your own in the user
+    /// Built-in lenses are concurrency, security, simplicity, architecture, clean-code, libraries and
+    /// test-quality. Simplicity and architecture judge the design and may require a redesign; the
+    /// others ask for proportionate corrections. Select architecture like any lens, for example
+    /// `lens defaults --set simplicity architecture`. A new project starts with architecture as its
+    /// default; `lens defaults --clear` keeps the ordinary review. Save your own in the user
     /// scope, override any of them per project, choose the project's defaults with
     /// `lens defaults`, and select lenses on a task with `add --lens NAME` or
     /// `edit --lens NAME`. A task with lenses is reviewed once per lens, each in its own

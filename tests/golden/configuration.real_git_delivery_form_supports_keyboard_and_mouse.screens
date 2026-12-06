@@ -37,7 +37,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
-│  Default review lenses: None                                                 │
+│  Default review lenses: architecture                                         │
 │  Planning model: unconfigured [unset]                                        │
 │  Execution model: unconfigured [unset]                                       │
 │  Review model: unconfigured [unset]                                          │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
-│  Default review lenses: None                                                 │
+│  Default review lenses: architecture                                         │
 │  Planning model: unconfigured [unset]                                        │
 │  Execution model: unconfigured [unset]                                       │
 │  Review model: unconfigured [unset]                                          │
@@ -112,7 +112,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                    │
 │  Project checks: 0 enabled of 0                                              │
 │  Project profile: None                                                       │
-│  Default review lenses: None                                                 │
+│  Default review lenses: architecture                                         │
 │  Planning model: unconfigured [unset]                                        │
 │  Execution model: unconfigured [unset]                                       │
 │  Review model: unconfigured [unset]                                          │

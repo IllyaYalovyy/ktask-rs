@@ -5,7 +5,7 @@
 │No current│Blank model uses the project default. Entered effort overrides any default. │          │
 │Project se│With a custom model, blank effort means none.                               │          │
 │          │Default category: AI → code, Docs → documents, Human → none                 │          │
-│          │Default review lenses: none (ordinary single review)                        │          │
+│          │Default review lenses: architecture                                         │          │
 │          │Execution provider/model                                                    │          │
 │          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │
@@ -98,7 +98,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: │Blank model uses the project default. Entered effort overrides any default. │
 ╭ Queue · 1│With a custom model, blank effort means none.                               │──────────╮
 │› #1   Pen│Default category: AI → code, Docs → documents, Human → none                 │ task     │
-│          │Default review lenses: none (ordinary single review)                        │ct check ·│
+│          │Default review lenses: architecture                                         │ct check ·│
 │          │Execution provider/model                                                    │          │
 │          │▏                                                                           │          │
 │          │Execution effort (optional)                                                 │          │

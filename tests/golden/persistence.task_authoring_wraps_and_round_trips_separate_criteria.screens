@@ -51,7 +51,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Blank model uses the project default. Entered effort overrides any  │
 │default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary single review)                │
+│Default review lenses: architecture                                 │
 │                                                                    │
 │Execution provider/model                                            │
 │▏                                                                   │
@@ -74,7 +74,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Blank model uses the project default. Entered effort overrides any  │
 │default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary single review)                │
+│Default review lenses: architecture                                 │
 │                                                                    │
 │Review lens 2                                                       │
 │< - >   click / Space to change                                     │
@@ -189,7 +189,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Blank model uses the project default. Entered effort overrides any  │
 │default. With a custom model, blank effort means none.              │
 │Default category: AI → code, Docs → documents, Human → none         │
-│Default review lenses: none (ordinary single review)                │
+│Default review lenses: architecture                                 │
 │                                                                    │
 │Execution provider/model                                            │
 │codex/author▏                                                       │
@@ -198,7 +198,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Work category                                                       │
 │< Default >   click / Space to change                               │
 │Review lens 1                                                       │
-│< None (ordinary review) >   click / Space to change                │
+│< architecture >   click / Space to change                          │
 │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                 │
 │Tab: field · Space: choice · Ctrl-A: clear                          │
 │[Back] [Copy] [Apply] [Fields -] [Fields +]                         │
@@ -274,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │No current task.    │Blank model uses the project default. Entered effort overrides any default. │                    │
 │Project setup is req│With a custom model, blank effort means none.                               │                    │
 │                    │Default category: AI → code, Docs → documents, Human → none                 │                    │
-│                    │Default review lenses: none (ordinary single review)                        │                    │
+│                    │Default review lenses: architecture                                         │                    │
 │                    │Execution provider/model                                                    │                    │
 │                    │▏                                                                           │                    │
 │                    │Execution effort (optional)                                                 │                    │
@@ -429,7 +429,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked         │Blank model uses the project default. Entered effort overrides any default. │                    │
 │‖ Setup → ○ Baseline│With a custom model, blank effort means none.                               │                    │
 │Why: Missing project│Default category: AI → code, Docs → documents, Human → none                 │                    │
-╰────────────────────│Default review lenses: none (ordinary single review)                        │────────────────────╯
+╰────────────────────│Default review lenses: architecture                                         │────────────────────╯
 ╭ Activity ──────────│Execution provider/model                                                    │─────[Enter Details]╮
 │• Task created      │codex/author▏                                                               │he input spans more…│
 │                    │Execution effort (optional)                                                 │ headings are prese…│
@@ -437,7 +437,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Work category                                                               │                    │
 │                    │< Default >   click / Space to change                                       │                    │
 │                    │Review lens 1                                                               │                    │
-│                    │< None (ordinary review) >   click / Space to change                        │                    │
+│                    │< architecture >   click / Space to change                                  │                    │
 │                    │Review lens 2                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Review lens 3                                                               │                    │

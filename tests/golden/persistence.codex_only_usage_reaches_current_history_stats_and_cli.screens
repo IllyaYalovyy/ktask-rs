@@ -55,7 +55,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────│                                                                            │──────────╯
 ╭ Activity │Attempt inputs: revision 1 · session not recorded                           │r Details]╮
 │• Current │Revision 1 · Failed current                                                 │          │
-│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│• Task cre│Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
@@ -73,15 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │          │
 │          │completion                                                                  │          │
 │          │Current Revision 1 · Failed current                                         │          │
-│          │Approval: ready · human: owner · Category: code (built-in, checks apply)    │          │
+│          │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │          │
+│          │Review lenses: architecture                                                 │          │
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Task usage: 2k new tokens                                                   │          │
 │          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
-│          │  Outcome: Failed check with review finding                                 │          │
-│          │  Usage: 2 calls · uncached 2,000 · cache read 1,000 · cache write 0 ·      │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │

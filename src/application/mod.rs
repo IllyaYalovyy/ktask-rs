@@ -760,6 +760,11 @@ fn register(tx: &Connection, root: &Path, name: Option<&str>) -> Result<(i64, St
         ],
     )?;
     let id = tx.last_insert_rowid();
+    lenses::write_defaults(
+        tx,
+        id,
+        &lenses::builtin::NEW_PROJECT_DEFAULTS.map(String::from),
+    )?;
     // Only the mode is inherited; the remote and branch are this project's own.
     let (remote, base_branch) = crate::runner::setup::delivery_target(root);
     tx.execute(

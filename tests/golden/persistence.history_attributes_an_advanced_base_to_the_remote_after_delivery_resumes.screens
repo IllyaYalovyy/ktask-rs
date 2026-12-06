@@ -60,10 +60,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PR without edits                                                            │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · PR without edits                                       │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
-│                    │Goal: Persist a real task                                                   │ctive <t> · waited <t>│
-│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
-│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ture-model / none   │
+│                    │Review lenses: architecture                                                 │ctive <t> · waited <t>│
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / none                                       │                    │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
@@ -72,9 +73,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │Resolution: system: runner · Verified without edits after remote advance    │                    │
 │                    │Resolution: succeeded · system: runner · Verified without edits after       │                    │
-│                    │remote advance · <epoch>                                                    │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
-│                    │[Close] [Copy]                                                              │                    │
+│                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │vents] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
@@ -95,10 +95,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Direct without edits                                                        │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Direct without edits                                   │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
-│                    │Goal: Persist a real task                                                   │ctive <t> · waited <t>│
-│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
-│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │ture-model / none   │
+│                    │Review lenses: architecture                                                 │ctive <t> · waited <t>│
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / none                                       │                    │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
@@ -107,9 +108,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │unknown · output unknown · none yet                                         │                    │
 │                    │Resolution: system: runner · Verified without edits after remote advance    │                    │
 │                    │Resolution: succeeded · system: runner · Verified without edits after       │                    │
-│                    │remote advance · <epoch>                                                    │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
-│                    │[Close] [Copy]                                                              │                    │
+│                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │vents] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯

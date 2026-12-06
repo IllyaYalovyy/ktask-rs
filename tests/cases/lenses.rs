@@ -3,10 +3,11 @@
 //! with the deterministic provider fixture and real terminals.
 use super::*;
 
-const NAMES: [&str; 6] = [
+const NAMES: [&str; 7] = [
     "concurrency",
     "security",
     "simplicity",
+    "architecture",
     "clean-code",
     "libraries",
     "test-quality",
@@ -71,9 +72,14 @@ fn built_in_lenses_are_opt_in_and_ask_for_reachable_defects() -> Result {
         assert_eq!(lens["description"].as_str().unwrap().lines().count(), 1);
         let shown = f.ok(&["lens", "show", name])?["lens"].clone();
         let text = shown["instructions"].as_str().unwrap();
+        // Only the design lenses may require a redesign; the others keep proportionate fixes.
+        let may_redesign = ["simplicity", "architecture"].contains(&name);
         assert!(
             text.contains("Report only a defect you can reach")
-                && text.contains("smallest proportionate correction"),
+                && text.contains("smallest proportionate correction, never a redesign")
+                    != may_redesign
+                && text.contains("a redesign or the removal of a whole responsibility")
+                    == may_redesign,
             "{shown}"
         );
         let preview = f.ok(&["lens", "preview", name])?;
@@ -661,6 +667,95 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
 }
 
 #[test]
+fn a_new_project_starts_with_the_architecture_lens_until_the_owner_clears_it() -> Result {
+    let f = Fixture::new()?;
+    // The fixture clears its own project; a project registered afterwards has the built-in default.
+    let root = f.scratch.path().join("fresh");
+    fs::create_dir(&root)?;
+    f.git_in(&root, &["init", "-q", "-b", "master"])?;
+    let init = f.process_in(&root).args(["init"]).output()?;
+    assert!(matches!(init.status.code(), Some(0 | 4)));
+    assert_eq!(
+        f.ok_in(&root, &["lens", "defaults"])?["defaults"],
+        json_names(&["architecture"])
+    );
+    let add = ["add", "--title", "T", "--goal", "G", "--criterion", "C"];
+    f.ok_in(&root, &add)?;
+    assert_eq!(
+        lens_names(&f.ok_in(&root, &["show", "1"])?),
+        ["architecture"]
+    );
+    f.ok_in(&root, &["lens", "defaults", "--clear"])?;
+    assert!(
+        f.ok_in(&root, &["lens", "defaults"])?["defaults"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+    Ok(())
+}
+
+#[test]
+fn an_architecture_redesign_finding_reaches_the_judge_and_redirects_the_worker() -> Result {
+    let f = Fixture::new()?;
+    f.provider("lens-flow")?;
+    f.ok(&["lens", "defaults", "--set", "architecture"])?;
+    set(&f, "lens-critical-architecture", "1")?;
+    set(&f, "final-judge-redirects", "")?;
+    f.add("Export without a hand-written parser")?;
+    let run = f.process().args(["run"]).output()?;
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    f.guardian_finished()?;
+
+    // The lens saw the design bar, and its finding reached the final judge under its name.
+    assert_lens_prompt_holds_only_its_own_instructions(&f, "architecture")?;
+    let first = fs::read_to_string(f.scratch.path().join("lens-prompt-architecture-1"))?;
+    assert!(
+        first.contains("the correction may be a redesign or the removal of a whole responsibility"),
+        "{first}"
+    );
+    let judge = fs::read_to_string(f.scratch.path().join("prompt-final-judge"))?;
+    for expected in [
+        "[architecture lens] result.txt:1: the architecture defect is reachable",
+        "an architecture or simplicity lens finding you verified in code this task changed names a wrong design decision",
+        "Answer a verified design finding (see the blocker rule) with one redirect plan",
+    ] {
+        assert!(judge.contains(expected), "{expected}: {judge}");
+    }
+    // The judge answered with a redirect, and the worker's one repair followed its plan.
+    let repair = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+    for expected in [
+        "Redirect plan:",
+        "Drop the hand-written export parser. Use the csv crate, which owns the format",
+        "You may delete or replace your earlier code.",
+        "repair round 1/10",
+    ] {
+        assert!(repair.contains(expected), "{expected}: {repair}");
+    }
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    let calls = task["attempts"][0]["direction_calls"].as_array().unwrap();
+    assert_eq!(calls[0]["call"], "redirect");
+    assert_eq!(
+        query::<i64>(&f, "SELECT repair_round FROM attempt_progress")?,
+        1
+    );
+    assert_eq!(
+        query::<i64>(
+            &f,
+            "SELECT count(*) FROM attempt_steps WHERE role='remediation'"
+        )?,
+        0
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn clean_code_libraries_and_test_quality_review_in_separate_sessions() -> Result {
     let f = Fixture::new()?;
     f.provider("lens-flow")?;
@@ -1073,12 +1168,12 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             .into_iter()
             .chain(NAMES)
             .collect();
-        cycle(&mut t, mouse, "Review lens 1", &first, 0, 4)?;
+        cycle(&mut t, mouse, "Review lens 1", &first, 0, 5)?;
         if !mouse {
             t.send("\t")?;
         }
         let later: Vec<&str> = ["-"].into_iter().chain(NAMES).collect();
-        cycle(&mut t, mouse, "Review lens 2", &later, 0, 5)?;
+        cycle(&mut t, mouse, "Review lens 2", &later, 0, 6)?;
         apply(&mut t, mouse)?;
         let saved = t.screen("defaults saved", |s| {
             s.contains("Default review lenses: clean-code, libraries")
@@ -1129,7 +1224,7 @@ fn lens_screens_set_defaults_and_task_selection_by_keyboard_and_mouse() -> Resul
             .into_iter()
             .chain(NAMES)
             .collect();
-        cycle(&mut t, mouse, "Review lens 1", &first, 0, 7)?;
+        cycle(&mut t, mouse, "Review lens 1", &first, 0, 8)?;
         if !mouse {
             t.send("\t")?;
         }
@@ -1252,12 +1347,13 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
             "1. concurrency (built-in)",
             "2. security (built-in)",
             "3. simplicity (built-in)",
-            "4. clean-code (built-in)",
-            "5. libraries (built-in)",
-            "6. test-quality (built-in)",
-            "7. Lock misuse (user)",
+            "4. architecture (built-in)",
+            "5. clean-code (built-in)",
+            "6. libraries (built-in)",
+            "7. test-quality (built-in)",
+            "8. Lock misuse (user)",
         ];
-        cycle(&mut t, mouse, "Lens", &entries, 0, 8)?;
+        cycle(&mut t, mouse, "Lens", &entries, 0, 9)?;
         apply(&mut t, mouse)?;
         t.screen("edit form", |s| s.contains("Lens Lock misuse (user)"))?;
         if !mouse {
@@ -1271,8 +1367,8 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
 
         // A built-in lens remains available after its project override is deleted.
         open_lenses(&mut t, mouse)?;
-        let mut entries = entries[..8].to_vec();
-        cycle(&mut t, mouse, "Lens", &entries, 0, 5)?;
+        let mut entries = entries[..9].to_vec();
+        cycle(&mut t, mouse, "Lens", &entries, 0, 6)?;
         apply(&mut t, mouse)?;
         let builtin = t.screen("built-in lens opened", |s| {
             s.contains("Lens clean-code (built-in)")
@@ -1319,8 +1415,8 @@ fn a_lens_is_created_previewed_and_deleted_by_keyboard_and_mouse() -> Result {
             "Check names in {{title}}."
         );
         open_lenses(&mut t, mouse)?;
-        entries[5] = "4. clean-code (project)";
-        cycle(&mut t, mouse, "Lens", &entries, 0, 5)?;
+        entries[6] = "5. clean-code (project)";
+        cycle(&mut t, mouse, "Lens", &entries, 0, 6)?;
         apply(&mut t, mouse)?;
         t.screen("override reopened", |s| {
             s.contains("Lens clean-code (project)")

@@ -1643,7 +1643,7 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 ),
                 (
                     "Review lens overrides",
-                    "1 project override · 1 user · 4 built-in",
+                    "1 project override · 1 user · 5 built-in",
                 ),
             ] {
                 let templates = select_setting(&mut t, mouse, name)?;

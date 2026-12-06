@@ -5716,7 +5716,7 @@ fn view_task_settings(t: &mut Terminal, mouse: bool) -> Result {
     })?;
     assert!(
         settings.contains("Default category: AI → code")
-            && settings.contains("Default review lenses: none")
+            && settings.contains("Default review lenses: architecture")
     );
     assert!(settings.contains("Execution effort") && settings.contains("Work category"));
     assert!(settings.contains("Ctrl-S: save task") && !settings.contains("[Cancel]"));

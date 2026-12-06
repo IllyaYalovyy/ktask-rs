@@ -242,7 +242,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                          │
 │  Project checks: 0 enabled of 0                                    │
 │  Project profile: None                                             │
-│  Default review lenses: None                                       │
+│  Default review lenses: architecture                               │
 │  Planning model: claude/opus / high [user defaults]                │
 │Mouse                                                               │
 │Enabled                                                             │
@@ -621,14 +621,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Storage: task output · 30 days retention                                                        │
 │  Project checks: 0 enabled of 0                                                                  │
 │  Project profile: None                                                                           │
-│  Default review lenses: None                                                                     │
+│  Default review lenses: architecture                                                             │
 │  Planning model: claude/opus / high [user defaults]                                              │
 │  Execution model: claude/sonnet / high [user defaults]                                           │
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 6 built-in                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
