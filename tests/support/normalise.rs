@@ -20,8 +20,8 @@
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
 //!   a capacity stop vary as SQLite and the observer run. The launch wait banner and raise
-//!   dialog keep one zero per visible digit of their measured bytes, proposed budget and
-//!   minimum budget, including at a pane wrap or where a dialog cuts off the number.
+//!   dialog use seven zeros for measured and minimum bytes and eight for a proposed budget.
+//!   A cut-off value keeps one zero per visible digit. The line breaks are compared as shown.
 //!   A live capacity pause's projected
 //!   bytes in Session and Activity are shown in seven columns when the measurement crosses
 //!   one million, wherever the pane wraps the message and also where a dialog covers what
@@ -462,8 +462,10 @@ static LAUNCH_STORAGE_BYTE_LABEL: LazyLock<Regex> = LazyLock::new(|| {
 });
 /// The value after a label, or after the label's last word when the pane wrapped before it.
 static LAUNCH_STORAGE_BYTE_VALUE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^ *(?:least )?(?P<v>[0-9]+)(?: of | bytes\b|…| *[│┃╭╮╰╯]| *$)")
-        .expect("launch storage byte value")
+    Regex::new(
+        r"^ *(?:least )?(?P<v>[0-9]+)(?:(?P<unit> of | bytes\b)|…|(?P<edge> *(?:[│┃╭╮╰╯]|$)))",
+    )
+    .expect("launch storage byte value")
 });
 static PROJECTED_STORAGE_BYTES: LazyLock<Rule> = LazyLock::new(|| {
     rule(
@@ -700,22 +702,35 @@ fn zeroed(found: &Captures<'_>, group: &str) -> String {
     )
 }
 
-fn zero_launch_storage_bytes(line: &mut String, start: usize) -> bool {
-    let Some(value) = LAUNCH_STORAGE_BYTE_VALUE
-        .captures(&line[start..])
-        .and_then(|found| found.name("v"))
-    else {
+fn zero_launch_storage_bytes(
+    line: &mut String,
+    start: usize,
+    zeros: &str,
+    unit_below: bool,
+) -> bool {
+    let Some(found) = LAUNCH_STORAGE_BYTE_VALUE.captures(&line[start..]) else {
         return false;
     };
-    line.replace_range(
-        start + value.start()..start + value.end(),
-        &"0".repeat(value.len()),
-    );
+    let value = found.name("v").expect("launch storage byte digits");
+    let end = start + value.end();
+    let digits = value.len();
+    if found.name("unit").is_some() || (unit_below && found.name("edge").is_some()) {
+        let tail = line[end..]
+            .split(['│', '┃', '╭', '╮', '╰', '╯'])
+            .next()
+            .expect("pane tail");
+        let text = tail.trim_end_matches(' ');
+        let available = digits + tail.len() - text.len();
+        let width = zeros.len().min(available);
+        let padded = format!("{}{text}{}", &zeros[..width], " ".repeat(available - width));
+        line.replace_range(end - digits..end + tail.len(), &padded);
+    } else {
+        line.replace_range(end - digits..end, &"0".repeat(digits));
+    }
     true
 }
 
-/// Follow a label at the end of a pane to the next row of that pane. A dialog
-/// may cut the visible digits short, so replace only the digits the frame shows.
+/// Follow a label or unit to the next row of the same pane, keeping actual wraps.
 fn normalise_launch_storage_bytes(lines: &mut [String]) {
     for row in 0..lines.len() {
         let (through, below) = lines.split_at_mut(row + 1);
@@ -726,17 +741,32 @@ fn normalise_launch_storage_bytes(lines: &mut [String]) {
         let end = label.end();
         let left = label.as_str().chars().next().expect("pane border");
         let column = line[..label.start()].chars().count();
-        if zero_launch_storage_bytes(line, end) {
+        let zeros = if label.as_str().contains("Raise storage_max_bytes") {
+            "00000000"
+        } else {
+            "0000000"
+        };
+        let pane_start = |line: &str| {
+            let (start, border) = line.char_indices().nth(column)?;
+            (border == left).then_some(start + border.len_utf8())
+        };
+        let unit_below = |next: Option<&String>| {
+            next.is_some_and(|line| {
+                pane_start(line)
+                    .and_then(|start| line[start..].split_once(left))
+                    .is_some_and(|(body, _)| body.trim() == "bytes.")
+            })
+        };
+        if zero_launch_storage_bytes(line, end, zeros, unit_below(below.first())) {
             continue;
         }
         if !line[end..].trim_start_matches(' ').starts_with(left) {
             continue;
         }
-        if let Some(next) = below.first_mut()
-            && let Some((start, c)) = next.char_indices().nth(column)
-            && c == left
+        if let Some((next, rest)) = below.split_first_mut()
+            && let Some(start) = pane_start(next)
         {
-            zero_launch_storage_bytes(next, start + c.len_utf8());
+            zero_launch_storage_bytes(next, start, zeros, unit_below(rest.first()));
         }
     }
 }

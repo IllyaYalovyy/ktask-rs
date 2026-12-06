@@ -2825,9 +2825,10 @@ fn another_projects_storage_ceiling_explains_why_raise_is_unavailable() -> Resul
         let policy = service.retention_policy()?;
         service.set_storage_policy(policy, 30, 1048576, policy.max_files)?;
         drop(service);
+        // Five MiB alone puts the minimum launch budget above seven digits.
         fs::write(
             f.scratch.path().join("state/ktask-dev/runner.log"),
-            vec![b'x'; 2 * 1024 * 1024],
+            vec![b'x'; 5 * 1024 * 1024],
         )?;
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;

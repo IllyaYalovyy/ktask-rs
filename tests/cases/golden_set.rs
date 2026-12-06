@@ -735,6 +735,8 @@ fn launch_storage_waits_compare_only_the_stable_numbers_at_both_sizes() {
             for (used, proposal, minimum) in [
                 ("3133440", "12533762", "6266881"),
                 ("3264512", "13058050", "6529025"),
+                ("5000000", "20000002", "10000001"),
+                ("25000000", "100000002", "50000001"),
             ] {
                 let read = normalise::normalise(&frame(used, proposal, minimum, limit), &none);
                 assert_eq!(read, expected, "{cols} columns");
