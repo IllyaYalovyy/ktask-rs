@@ -986,10 +986,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
             "LENS REVIEW PAUSED",
             mouse,
             &t.screen("paused", |s| {
-                s.contains(" : ‖ #")
-                    && s.contains("r Resume")
-                    && s.contains("‖ Review ")
-                    && !s.contains("Review×")
+                crate::support::paused(s) && s.contains("‖ Review ") && !s.contains("Review×")
             })?,
         );
         assert_eq!(lens_count(&f, "concurrency"), 1);

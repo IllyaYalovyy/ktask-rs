@@ -458,7 +458,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
         let pause = f.ok(&["pause"])?;
         assert_eq!(pause["runner_was_running"], true, "{pause}");
         terminal.screen("Current Task is paused", |screen| {
-            screen.contains(" : ‖ #1 ")
+            screen.contains(" : ‖ #1 ") && support::paused(screen)
         })?;
         terminal.send("q")?;
         terminal.finish()?;

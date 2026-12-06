@@ -7648,7 +7648,9 @@ fn real_pty_stop_and_done_behind_paused_prerequisite_preserve_its_edits() -> Res
                     .output()?
                     .stdout;
                 let mut t = terminal_at(root, 120, 34)?;
-                t.screen("paused prerequisite current", |s| s.contains(" : ‖ #2 "))?;
+                t.screen("paused prerequisite current", |s| {
+                    s.contains(" : ‖ #2 ") && support::paused(s)
+                })?;
                 tab(&mut t, mouse, "2 Queue")?;
                 t.screen("queue with failed A", |s| {
                     on_queue(s) && s.contains("#1") && s.contains("#2")

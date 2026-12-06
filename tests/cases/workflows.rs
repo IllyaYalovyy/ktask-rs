@@ -19,6 +19,20 @@ fn click(t: &mut Terminal, label: &str, text: &str) -> Result<String> {
     }
     t.screen(text, |s| s.contains(text))
 }
+/// Sends the pause keys and waits for the settled pause of task #1, where Resume is offered.
+fn pause(t: &mut Terminal, keys: &str) -> Result<String> {
+    t.send(keys)?;
+    settled_pause(t)
+}
+fn pause_click(t: &mut Terminal) -> Result<String> {
+    t.click_action("p Pause")?;
+    settled_pause(t)
+}
+fn settled_pause(t: &Terminal) -> Result<String> {
+    t.screen("paused #1", |s| {
+        s.contains(" : ‖ #1 ") && support::paused(s)
+    })
+}
 /// Waits for `dialog` to close onto `text`, which the screen behind it may already show.
 fn closed(t: &Terminal, dialog: &str, text: &str) -> Result<String> {
     t.screen(text, |s| s.contains(text) && !s.contains(dialog))
@@ -379,7 +393,7 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     })?;
     // Pause and resume add entries to the same attempt so the log fills the pane.
     for _ in 0..2 {
-        key(&mut t, "p", " : ‖ #1 ")?;
+        pause(&mut t, "p")?;
         key(&mut t, "r", " : ▶ #1 ")?;
     }
     let full = t.screen("full following log", |s| {
@@ -760,7 +774,7 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     guided(&mut t)?;
     key(&mut t, "x", "#1: Cancel is not available for a failed task")?;
     key(&mut t, "r", " : ▶ #1 ")?;
-    key(&mut t, "p", " : ‖ #1 ")?;
+    pause(&mut t, "p")?;
     std::thread::sleep(std::time::Duration::from_millis(600));
     key(&mut t, "?", "Keyboard help")?;
     t.send("\x1b")?;
@@ -770,7 +784,7 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
         s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
     key(&mut t, "r", " : ▶ #1 ")?;
-    key(&mut t, "p", " : ‖ #1 ")?;
+    pause(&mut t, "p")?;
     let stop = key(&mut t, "s", "Stop #1 Recover a failed check")?;
     crate::support::record("STOP", false, &stop);
     t.send("\x1b")?;
@@ -819,13 +833,9 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
         true,
         &click(&mut t, "r Retry", " : ▶ #1 ")?,
     );
-    crate::support::record(
-        "MINIMUM PAUSED",
-        true,
-        &click(&mut t, "p Pause", " : ‖ #1 ")?,
-    );
+    crate::support::record("MINIMUM PAUSED", true, &pause_click(&mut t)?);
     click(&mut t, "r Resume", " : ▶ #1 ")?;
-    click(&mut t, "p Pause", " : ‖ #1 ")?;
+    pause_click(&mut t)?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
     t.click("Cancel")?;
     closed(&t, "Stop #1", " : ‖ #1 ")?;
@@ -1148,7 +1158,7 @@ fn mouse_insertion_positions_paste_and_pending_breakdown() -> Result {
     key(&mut t, "e", "Edit task")?;
     key(&mut t, "\x01Updated failed task\r", "#1 saved")?;
     key(&mut t, "1r", " : ▶ #1 ")?;
-    key(&mut t, "p", " : ‖ #1 ")?;
+    pause(&mut t, "p")?;
     // A paused task can be edited; the next Resume continues with the new revision.
     key(&mut t, "e", "Edit task")?;
     t.send("\x1b")?;
@@ -1378,6 +1388,8 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             t.send("\x1b")?;
             closed(&t, "╭ More actions ", "#2 [Enter Details]")?;
             t.send("p")?;
+            // The Queue offers the selected #2's actions, not Resume, so only the header
+            // shows the pause here; nothing is recorded or acted on next but quitting.
             t.screen("retry paused", |s| s.contains(" : ‖ #1 "))?;
             if mouse {
                 t.click_action("q Quit")?;

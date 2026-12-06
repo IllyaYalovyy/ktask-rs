@@ -242,7 +242,7 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
                 Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             let paused = terminal
                 .screen("legacy prerequisite ready for diagnosis", |s| {
-                    s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+                    s.contains(" : ‖ #1 ") && crate::support::paused(s)
                 })
                 .map_err(|error| {
                     format!(
@@ -3138,12 +3138,15 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
             if pause {
                 s.contains("│Paused") && !s.contains("[p Pause]")
             } else {
+                // The notice comes from the TUI's own launch poll; the observer's recorded
+                // failure reaches the header and Workflow only with the next data refresh.
                 s.contains("Queue continuation ended before a supervisor started")
+                    && s.contains(" : ○ #1 ")
+                    && s.contains("Git commit identity")
             }
         })?;
         assert!(!stopped.contains("Run started"), "{stopped}");
         if !pause {
-            assert!(stopped.contains("Git commit identity"), "{stopped}");
             assert!(
                 !stopped.contains("Why: Storage capacity reserve reached"),
                 "{stopped}"
@@ -5474,7 +5477,7 @@ fn start_and_pause_worker(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result<
     } else {
         t.send("p")?;
     }
-    let paused = t.screen("real worker paused and released", |s| s.contains(" : ‖ #"))?;
+    let paused = t.screen("real worker paused and released", support::paused)?;
     crate::support::record("STOP PAUSED", mouse, &paused);
     f.guardian_finished()?;
     f.supervisor_stopped()?;
@@ -5954,7 +5957,9 @@ fn stop_mouse_control_applies_without_starting_work() -> Result {
     db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) SELECT project_id,task_id,id,started_at_ms,'supervisor.released','info','Fixture handoff' FROM attempts WHERE id=?1", [attempt])?;
     drop(db);
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-    t.screen("paused mouse current", |s| s.contains(" : ‖ #1 "))?;
+    t.screen("paused mouse current", |s| {
+        s.contains(" : ‖ #1 ") && crate::support::paused(s)
+    })?;
     let pending = stop_current(&mut t, true, "Mouse stop", "")?;
     crate::support::record("MOUSE STOP PENDING", true, &pending);
     assert_eq!(
@@ -7798,7 +7803,9 @@ fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
         assert_eq!(receipt["stash"], "ktask: task #1 attempt #1");
     } else {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("resumed A paused after B", |s| s.contains(" : ‖ #1 "))?;
+        t.screen("resumed A paused after B", |s| {
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
+        })?;
         let mouse = issuer == "mouse";
         if mouse {
             t.click_action(if action == "stop" {
@@ -7892,7 +7899,7 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         age_attempt_timestamps(&f)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let paused = t.screen("orphan settled to paused", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("[r Resume]") && s.contains("‖ Review   ?")
+            crate::support::paused(s) && s.contains(" : ‖ #1 ") && s.contains("‖ Review   ?")
         })?;
         crate::support::record("KILLED SUPERVISOR SETTLED", mouse, &paused);
         assert!(!paused.contains("Running"), "{paused}");
@@ -10793,7 +10800,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
         crate::support::record(
             "TENTH REVIEW PAUSED",
             mouse,
-            &t.screen("paused", |s| s.contains(" : ‖ #") && s.contains("r Resume"))?,
+            &t.screen("paused", crate::support::paused)?,
         );
         // The blocker survives round ten, so the remediator takes over and accepts the work.
         f.provider("review-critical")?;
@@ -11002,7 +11009,7 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
         "fingerprinting must preserve the user's index"
     );
     t.click_action("p Pause")?;
-    t.screen("paused", |s| s.contains(" : ‖ #") && s.contains("r Resume"))?;
+    t.screen("paused", crate::support::paused)?;
     fs::write(f.root.join("result.txt"), "unverified change\n")?;
     fs::write(f.root.join(".gitignore"), "included.secret\n")?;
     fs::write(f.root.join("included.secret"), "deliberately staged\n")?;
@@ -12130,7 +12137,9 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             assert!(!log_open(&next), "{next}");
             crate::support::record("SUCCESSOR OUTPUT CLOSED", mouse, &next);
             press(&mut t, mouse, "p Pause", "p")?;
-            t.screen("successor paused", |s| s.contains(" : ‖ #2 "))?;
+            t.screen("successor paused", |s| {
+                s.contains(" : ‖ #2 ") && crate::support::paused(s)
+            })?;
             f.supervisor_stopped()?;
             t.send("q")?;
             t.finish()?;
@@ -12164,7 +12173,9 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     crate::support::record("CURRENT COUNTS", false, &screen);
     f.ok(&["pause"])?;
     assert!(runner.wait()?.success());
-    t.screen("paused current", |s| s.contains(" : ‖ #1 "))?;
+    t.screen("paused current", |s| {
+        s.contains(" : ‖ #1 ") && crate::support::paused(s)
+    })?;
     t.send("o")?;
     let report = t.screen("paused current count report", |s| {
         s.contains("╭ Report ") && s.contains("Check build: 3 passed, 0 failed, 1 ignored")
@@ -12840,7 +12851,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
             "REPAIR PAUSED",
             mouse,
             &t.screen("repair paused", |s| {
-                s.contains("[r Resume]") && s.contains(" : ‖ #") && s.contains("│Paused ·")
+                crate::support::paused(s) && s.contains("│Paused ·")
             })?,
         );
         let before = f.ok(&["show", "1"])?;
@@ -12888,9 +12899,7 @@ fn resume_continues_the_paused_attempt_after_the_owner_commits_on_top() -> Resul
         } else {
             t.send("p")?;
         }
-        t.screen("paused", |s| {
-            s.contains("[r Resume]") && s.contains(" : ‖ #")
-        })?;
+        t.screen("paused", crate::support::paused)?;
         let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
         fs::write(f.root.join("owner.txt"), "owner")?;
         f.git(&["add", "owner.txt"])?;
@@ -13241,7 +13250,7 @@ fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Re
         run.0.wait()?;
         f.guardian_finished()?;
         let paused = t.screen("orphan settled", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
         })?;
         crate::support::record("SETTLED", mouse, &paused);
         for (key, name) in [
@@ -13443,7 +13452,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
             &format!("LOST {state}"),
             false,
             &t.screen("lost supervisor shows paused", |s| {
-                s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+                s.contains(" : ‖ #1 ") && crate::support::paused(s)
             })?,
         );
         for (key, screen_name) in [
@@ -13595,13 +13604,7 @@ fn real_tui_runner_mouse_pause_keyboard_resume_and_live_history() -> Result {
         })?,
     );
     t.click_action("p Pause")?;
-    crate::support::record(
-        "PAUSED",
-        true,
-        &t.screen("paused", |s| {
-            s.contains(" : ‖ #") && s.contains("[r Resume]")
-        })?,
-    );
+    crate::support::record("PAUSED", true, &t.screen("paused", crate::support::paused)?);
     f.provider("normal")?;
     t.send("r")?;
     crate::support::record(
@@ -14678,10 +14681,9 @@ fn live_usage_keeps_step_and_pause_visible_at_minimum_size() -> Result {
         // The header reads paused from the request on; the pause has settled only once the
         // supervisor has yielded and Resume is offered.
         let paused = t.screen("paused live usage", |s| {
-            s.contains(" : ‖ #")
+            crate::support::paused(s)
                 && s.contains("‖ Implement ")
                 && s.contains("Supervisor yielded this")
-                && s.contains("[r Resume]")
         })?;
         assert!(!paused.contains("Implement×"), "{paused}");
         crate::support::record("LIVE USAGE PAUSED", mouse, &paused);
@@ -14749,7 +14751,9 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
             "RATE WAIT PAUSED",
             mouse,
             &t.screen("scheduler stopped", |s| {
-                s.contains("Paused during a provider limit wait") && s.contains("│Paused")
+                s.contains("Paused during a provider limit wait")
+                    && s.contains("│Paused")
+                    && crate::support::paused(s)
             })?,
         );
         t.send("q")?;
@@ -15759,7 +15763,9 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         assert_paused_revision_decisions_refused(&f)?;
 
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-        t.screen("paused current", |s| s.contains(" : ‖ #1 "))?;
+        t.screen("paused current", |s| {
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
+        })?;
         resume_from_paused_readiness(
             &mut t,
             mouse,
@@ -15777,7 +15783,7 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         assert_eq!(attempts[0]["id"], run.attempt);
         assert_eq!(attempts[0]["revision"], 1);
         press(&mut t, mouse, "p Pause", "p")?;
-        t.screen("paused again", |s| s.contains(" : ‖ #"))?;
+        t.screen("paused again", crate::support::paused)?;
         f.guardian_finished()?;
 
         f.ok(&[
@@ -15813,7 +15819,10 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         )?;
         let refusal = "Revision 4 needs approval. Stop to decide it first.";
         let refused = t.screen("Resume refuses without interrupting the attempt", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("Why: Pending revision 4") && s.contains(refusal)
+            crate::support::paused(s)
+                && s.contains(" : ‖ #1 ")
+                && s.contains("Why: Pending revision 4")
+                && s.contains(refusal)
         })?;
         crate::support::record("RESUME BLOCKED BY THE NEWER DRAFT", mouse, &refused);
 
@@ -15853,7 +15862,7 @@ fn stop_paused_attempt_from_readiness(
     open_stop_from_readiness(t, mouse)?;
     press(t, mouse, "Cancel", "\x1b")?;
     t.screen("still paused after cancelling Stop", |s| {
-        s.contains(" : ‖ #1 ") && !s.contains("╭ Stop #1")
+        s.contains(" : ‖ #1 ") && crate::support::paused(s) && !s.contains("╭ Stop #1")
     })?;
     assert_eq!(f.ok(&["show", "1"])?["version"], paused["version"]);
     assert_eq!(fs::read_to_string(f.root.join("partial.txt"))?, "partial");
@@ -16324,7 +16333,7 @@ fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     assert_eq!(duplicate.status.code(), Some(4));
     second.click_action("p Pause")?;
     let paused = first.screen("cross window pause", |s| {
-        s.contains(" : ‖ #1 ") && s.contains("│Paused")
+        s.contains(" : ‖ #1 ") && s.contains("│Paused") && crate::support::paused(s)
     })?;
     crate::support::record("FIRST WINDOW PAUSED", false, &paused);
     assert!(
@@ -16338,7 +16347,9 @@ fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     second.send("q")?;
     second.finish()?;
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-    let restored = reopened.screen("pause retained", |s| s.contains("│Paused"))?;
+    let restored = reopened.screen("pause retained", |s| {
+        s.contains("│Paused") && crate::support::paused(s)
+    })?;
     crate::support::record("REOPENED PAUSE", false, &restored);
     reopened.send("q")?;
     reopened.finish()?;
@@ -16440,7 +16451,9 @@ exec /usr/bin/git "$@"
     })?;
     crate::support::record("READY HANDOFF", false, &handoff);
     t.click_action("p Pause")?;
-    let paused = t.screen("handoff paused", |s| s.contains("│Paused"))?;
+    let paused = t.screen("handoff paused", |s| {
+        s.contains("│Paused") && !s.contains("[p Pause]")
+    })?;
     assert!(
         paused
             .lines()
@@ -16894,7 +16907,7 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
             "RETRY PAUSED",
             mouse,
             &t.screen("paused", |s| {
-                s.contains(" : ‖ #1 ") && s.contains("r Resume")
+                s.contains(" : ‖ #1 ") && crate::support::paused(s)
             })?,
         );
         let task = f.ok(&["show", "1"])?;
@@ -17266,7 +17279,7 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
                 s.contains("│Paused ·")
                     && marked(s)
                     && s.contains("Supervisor yielded this")
-                    && s.contains("[r Resume]")
+                    && crate::support::paused(s)
             })?;
             crate::support::record("PAUSED MARKED", mouse, &paused);
             t.send("q")?;
@@ -17613,7 +17626,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
         t.screen("supervisor diagnosing timeout", |s| s.contains("p Pause"))?;
         press(&mut t, mouse, "p Pause", "p")?;
         let paused = t.screen("timeout diagnosis paused", |s| {
-            s.contains(" : ‖ #") && s.contains("│Paused ·") && s.contains("[r Resume]")
+            crate::support::paused(s) && s.contains("│Paused ·")
         })?;
         f.supervisor_stopped()?;
         crate::support::record("CHECK TIMEOUT REMEDIATION PAUSED", mouse, &paused);
@@ -18326,7 +18339,7 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
             t.send("p")?;
         }
         t.screen("usage limit paused", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
         })?;
         assert!(run.0.wait()?.success());
         let paused = f.ok(&["current"])?;
@@ -19001,7 +19014,7 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
             &t.screen("paused launch retries", |s| {
                 s.contains("Check infrastructure failed · automatic retry")
                     && s.contains(" : ‖ #1 ")
-                    && s.contains("r Resume")
+                    && crate::support::paused(s)
             })?,
         );
         let first = f.ok(&["show", "1"])?;
@@ -19343,7 +19356,7 @@ fn readiness_lets_the_owner_resume_a_rate_limit_wait_at_once() -> Result {
         // The header pauses with the store; Resume appears only once the TUI has seen the
         // runner exit, and that refresh moves the controls the next click aims at.
         t.screen("rate wait paused", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("[r Resume]")
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
         })?;
         assert!(run.0.wait()?.success());
         if mouse {
@@ -19623,7 +19636,9 @@ fn pause_ends_runners_gracefully_from_the_cli_and_any_tui_screen() -> Result {
         crate::support::record("QUEUE WHILE RUNNING", mouse, &queue);
         t.send("p")?;
         f.supervisor_stopped()?;
-        let paused = t.screen("paused from queue", |s| s.contains(" : ‖ #1 "))?;
+        let paused = t.screen("paused from queue", |s| {
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
+        })?;
         crate::support::record("PAUSED FROM QUEUE", mouse, &paused);
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
         t.send("q")?;
@@ -19679,7 +19694,7 @@ fn two_projects_run_at_once_and_stay_separate() -> Result {
         "SECOND PAUSED",
         true,
         &b.screen("second paused", |s| {
-            s.contains(" : ‖ #") && s.contains("r Resume") && s.contains("│Paused ·")
+            crate::support::paused(s) && s.contains("│Paused ·")
         })?,
     );
     assert_eq!(f.ok(&["current"])?["status"], "running");

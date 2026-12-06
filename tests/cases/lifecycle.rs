@@ -299,7 +299,10 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
         "Cannot insert before running",
     )?;
     key(&mut t, "\x1b", "Queue · 121 shown")?;
-    key(&mut t, "1p", " : ‖ #241 ")?;
+    t.send("1p")?;
+    t.screen("paused #241", |s| {
+        s.contains(" : ‖ #241 ") && support::paused(s)
+    })?;
     key(&mut t, "o", "Log · following")?;
     key(&mut t, "o", "╭ Activity ")?;
     key(&mut t, "o", "Log · following")?;
@@ -321,7 +324,10 @@ fn insertion_before_stopped_current_cleanup_failure_and_running_guard() -> Resul
     key(&mut t, "D", "Mark done #242")?;
     key(&mut t, "\r", " : ‖ #241 ")?;
     let returned = t.screen("replaced Current log stays closed", |s| {
-        s.contains(" : ‖ #241 ") && s.contains("[o Log]") && !s.contains("╭ Log ·")
+        s.contains(" : ‖ #241 ")
+            && support::paused(s)
+            && s.contains("[o Log]")
+            && !s.contains("╭ Log ·")
     })?;
     crate::support::record("RETURN TO PAUSED TASK", false, &returned);
     quit(&mut t)
@@ -343,7 +349,10 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
     t.screen("same attempt resumes", |s| {
         s.contains(" : ▶ #1 ") && s.contains("attempt 1") && !s.contains("resumes in")
     })?;
-    key(&mut t, "p", " : ‖ #1 ")?;
+    t.send("p")?;
+    t.screen("paused #1", |s| {
+        s.contains(" : ‖ #1 ") && support::paused(s)
+    })?;
     // Each simulated step adds 0.4 s of execution time; the 3 s wait must add none.
     let stats = key(&mut t, "S", "Elapsed execution")?;
     let value = |label: &str| -> Result<f64> {

@@ -766,7 +766,7 @@ fn real_tui_restart_recovers_stale_checkpoint_by_keyboard_and_mouse() -> Result 
         checkpoint_intent(&f, true)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
         let before = t.screen("paused checkpoint and restart control", |s| {
-            s.contains(" : ‖ #1 ")
+            s.contains(" : ‖ #1 ") && crate::support::paused(s)
         })?;
         assert!(t.mouse_capture());
         if mouse {
@@ -1129,8 +1129,7 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
     t.send("p")?;
     let paused = t.screen("repair paused", |s| {
         s.contains("│Paused ·")
-            && s.contains(" : ‖ #")
-            && s.contains("r Resume")
+            && crate::support::paused(s)
             && s.contains("‖ Repair ")
             && s.contains("× Sync ")
     })?;
@@ -1364,7 +1363,7 @@ exec /usr/bin/git "$@"
         crate::support::record(
             "DELIVERY PAUSED",
             mouse,
-            &t.screen("paused", |s| s.contains(" : ‖ #") && s.contains("r Resume"))?,
+            &t.screen("paused", crate::support::paused)?,
         );
         fs::write(f.scratch.path().join("release-fetch"), "")?;
         if mouse {
@@ -1437,7 +1436,7 @@ exec /usr/bin/git "$@"
 
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.screen("push paused", |s| {
-        s.contains(" : ‖ #1 ") && s.contains("‖ Push") && s.contains("r Resume")
+        crate::support::paused(s) && s.contains(" : ‖ #1 ") && s.contains("‖ Push")
     })?;
     let time = if crashed {
         "time unknown".into()
@@ -1751,7 +1750,10 @@ exec /usr/bin/git "$@"
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let screen = t.screen("paused push still shows its PR workflow", |s| {
-                s.contains("│Paused") && s.contains("‖ Push") && s.contains("○ PR")
+                support::paused(s)
+                    && s.contains("│Paused")
+                    && s.contains("‖ Push")
+                    && s.contains("○ PR")
             })?;
             support::record("PAUSED PR PUSH", mouse, &screen);
             press(&mut t, mouse, "g Path", "g")?;
@@ -2134,7 +2136,9 @@ fi"#,
         "BOUNDED REMOTE SYNC",
         false,
         &t.screen("retained synchronization", |s| {
-            s.contains(" : ‖ #1 ") && s.contains("six synchronization cycles")
+            crate::support::paused(s)
+                && s.contains(" : ‖ #1 ")
+                && s.contains("six synchronization cycles")
         })?,
     );
     t.send("\x03")?;

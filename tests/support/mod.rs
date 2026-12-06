@@ -173,6 +173,12 @@ pub fn finished(screen: &str) -> bool {
     screen.contains("Queue run · complete")
 }
 
+/// Current shows a settled pause: the header has read paused since the request, but the
+/// supervisor has yielded, and so offers Resume, only once the pause has settled.
+pub fn paused(screen: &str) -> bool {
+    screen.contains(" : ‖ #") && screen.contains("[r Resume]")
+}
+
 pub fn location(screen: &str, needle: &str) -> Result<(usize, usize)> {
     screen
         .lines()
