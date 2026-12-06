@@ -85,11 +85,11 @@ fn receipt(task: i64, posted: &Posted, challenge: bool) -> Reply {
         } else {
             " · planner reply pending"
         });
-        text.push_str(if posted.attempt.is_some() {
-            " · to executor: queued"
-        } else {
-            " · next attempt only"
-        });
+        if posted.attempt.is_some() {
+            text.push_str(" · to executor: queued");
+        } else if posted.next_attempt_only {
+            text.push_str(" · next attempt only");
+        }
     }
     text.push('\n');
     Reply {

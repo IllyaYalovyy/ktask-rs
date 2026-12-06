@@ -1,0 +1,392 @@
+@@ topic with owner and AI messages · 70x22 · keyboard+mouse
+ project : ○ #1 Plan the result
+╭ Fallback paths ────────────────────────────────────────────────────╮
+│Owner · <date> · planner replied · next attempt only                │
+│Ask what is unresolved                                              │
+│                                                                    │
+│planner codex/planning · <date> · open question                     │
+│What is the fallback directory?                                     │
+│                                                                    │
+│Owner · <date>                                                      │
+│Checking the project layout.                                        │
+│                                                                    │
+│worker · <date>                                                     │
+│Waiting for the directory.                                          │
+│Action                                                              │
+│< Reply >   click / Space to change                                 │
+│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
+│                                                                    │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answer editor · 70x22 · keyboard+mouse
+ project : ○ #1 Plan the result
+╭ Fallback paths ────────────────────────────────────────────────────╮
+│Ask what is unresolved                                              │
+│                                                                    │
+│planner codex/planning · <date> · open question                     │
+│What is the fallback directory?                                     │
+│                                                                    │
+│Owner · <date>                                                      │
+│Checking the project layout.                                        │
+│                                                                    │
+│worker · <date>                                                     │
+│Waiting for the directory.                                          │
+│                                                                    │
+│Your message answers the open question.                             │
+│Message                                                             │
+│▏                                                                   │
+│Enter / Ctrl-S: save · Tab: field · Esc: cancel                     │
+│                                                                    │
+│[Copy] [Save] [Cancel] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answered question · 70x22 · keyboard+mouse
+ project : ○ #1 Plan the result
+╭ Fallback paths ────────────────────────────────────────────────────╮
+│                                                                    │
+│planner codex/planning · <date>                                     │
+│What is the fallback directory?                                     │
+│                                                                    │
+│Owner · <date>                                                      │
+│Checking the project layout.                                        │
+│                                                                    │
+│worker · <date>                                                     │
+│Waiting for the directory.                                          │
+│                                                                    │
+│Owner · <date>                                                      │
+│Use the cache directory.                                            │
+│Action                                                              │
+│< Reply >   click / Space to change                                 │
+│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
+│                                                                    │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI reply while the topic is open · 70x22 · keyboard+mouse
+ project : ○ #1 Plan the result
+╭ Fallback paths ────────────────────────────────────────────────────╮
+│                                                                    │
+│Owner · <date>                                                      │
+│Checking the project layout.                                        │
+│                                                                    │
+│worker · <date>                                                     │
+│Waiting for the directory.                                          │
+│                                                                    │
+│Owner · <date>                                                      │
+│Use the cache directory.                                            │
+│                                                                    │
+│worker · <date>                                                     │
+│Thanks, continuing.                                                 │
+│Action                                                              │
+│< Reply >   click / Space to change                                 │
+│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
+│                                                                    │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ topic with owner and AI messages · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → ╭ Fallback paths ────────────────────────────────────────────────────────────╮h         │
+╰──────────│Owner · <date> · planner replied · next attempt only                        │──────────╯
+╭ Activity │Ask what is unresolved                                                      │r Details]╮
+│• Task cre│                                                                            │ified     │
+│          │planner codex/planning · <date> · open question                             │          │
+│          │What is the fallback directory?                                             │          │
+│          │                                                                            │          │
+│          │Owner · <date>                                                              │          │
+│          │Checking the project layout.                                                │          │
+│          │                                                                            │          │
+│          │worker · <date>                                                             │          │
+│          │Waiting for the directory.                                                  │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answer editor · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready     ╭ Fallback paths ────────────────────────────────────────────────────────────╮          │
+│○ Setup → │Owner · <date> · planner replied · next attempt only                        │h         │
+╰──────────│Ask what is unresolved                                                      │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• Task cre│planner codex/planning · <date> · open question                             │ified     │
+│          │What is the fallback directory?                                             │          │
+│          │                                                                            │          │
+│          │Owner · <date>                                                              │          │
+│          │Checking the project layout.                                                │          │
+│          │                                                                            │          │
+│          │worker · <date>                                                             │          │
+│          │Waiting for the directory.                                                  │          │
+│          │                                                                            │          │
+│          │Your message answers the open question.                                     │          │
+│          │Message                                                                     │          │
+│          │▏                                                                           │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│          │                                                                            │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answered question · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready     ╭ Fallback paths ────────────────────────────────────────────────────────────╮          │
+│○ Setup → │Owner · <date> · planner replied · next attempt only                        │h         │
+╰──────────│Ask what is unresolved                                                      │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• Task cre│planner codex/planning · <date>                                             │ified     │
+│          │What is the fallback directory?                                             │          │
+│          │                                                                            │          │
+│          │Owner · <date>                                                              │          │
+│          │Checking the project layout.                                                │          │
+│          │                                                                            │          │
+│          │worker · <date>                                                             │          │
+│          │Waiting for the directory.                                                  │          │
+│          │                                                                            │          │
+│          │Owner · <date>                                                              │          │
+│          │Use the cache directory.                                                    │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI reply while the topic is open · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current ╭ Fallback paths ────────────────────────────────────────────────────────────╮0 Projects
+╭ Workflow │Owner · <date> · planner replied · next attempt only                        │──────────╮
+│Ready     │Ask what is unresolved                                                      │          │
+│○ Setup → │                                                                            │h         │
+╰──────────│planner codex/planning · <date>                                             │──────────╯
+╭ Activity │What is the fallback directory?                                             │r Details]╮
+│• Task cre│                                                                            │ified     │
+│          │Owner · <date>                                                              │          │
+│          │Checking the project layout.                                                │          │
+│          │                                                                            │          │
+│          │worker · <date>                                                             │          │
+│          │Waiting for the directory.                                                  │          │
+│          │                                                                            │          │
+│          │Owner · <date>                                                              │          │
+│          │Use the cache directory.                                                    │          │
+│          │                                                                            │          │
+│          │worker · <date>                                                             │          │
+│          │Thanks, continuing.                                                         │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+╰──────────│                                                                            │──────────╯
+[r Run] [D ╰────────────────────────────────────────────────────────────────────────────╯ [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ topic with owner and AI messages · 140x45 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Fallback paths ────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date> · planner replied · next attempt only                        │                              │
+│                              │Ask what is unresolved                                                      │                              │
+│                              │                                                                            │                              │
+│                              │planner codex/planning · <date> · open question                             │                              │
+│                              │What is the fallback directory?                                             │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Checking the project layout.                                                │                              │
+│                              │                                                                            │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │Waiting for the directory.                                                  │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answer editor · 140x45 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Fallback paths ────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date> · planner replied · next attempt only                        │                              │
+│                              │Ask what is unresolved                                                      │                              │
+│                              │                                                                            │                              │
+│                              │planner codex/planning · <date> · open question                             │                              │
+│                              │What is the fallback directory?                                             │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Checking the project layout.                                                │                              │
+│                              │                                                                            │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │Waiting for the directory.                                                  │                              │
+│                              │                                                                            │                              │
+│                              │Your message answers the open question.                                     │                              │
+│                              │Message                                                                     │                              │
+│                              │▏                                                                           │                              │
+│                              │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ answered question · 140x45 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Fallback paths ────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date> · planner replied · next attempt only                        │                              │
+│                              │Ask what is unresolved                                                      │                              │
+│                              │                                                                            │                              │
+│                              │planner codex/planning · <date>                                             │                              │
+│                              │What is the fallback directory?                                             │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Checking the project layout.                                                │                              │
+│                              │                                                                            │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │Waiting for the directory.                                                  │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Use the cache directory.                                                    │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ AI reply while the topic is open · 140x45 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                              ╭ Fallback paths ────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date> · planner replied · next attempt only                        │                              │
+│                              │Ask what is unresolved                                                      │                              │
+│                              │                                                                            │                              │
+│                              │planner codex/planning · <date>                                             │                              │
+│                              │What is the fallback directory?                                             │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Checking the project layout.                                                │                              │
+│                              │                                                                            │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │Waiting for the directory.                                                  │                              │
+│                              │                                                                            │                              │
+│                              │Owner · <date>                                                              │                              │
+│                              │Use the cache directory.                                                    │                              │
+│                              │                                                                            │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │Thanks, continuing.                                                         │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

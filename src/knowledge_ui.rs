@@ -1,6 +1,7 @@
 use crate::{
     application::{
         Service,
+        discussion::Topic,
         knowledge::{
             Advice, Audience, Editable, EntryKind, Preview, PublicationStatus, Save, Scope, source,
         },
@@ -10,7 +11,8 @@ use crate::{
 };
 
 const ACTION: &str = "Action";
-const ENTRY: &str = "Entry ID or source message #";
+const ENTRY: &str = "Entry ID";
+const SOURCE: &str = "Source message";
 const SCOPE: &str = "Scope";
 const ROLE: &str = "Agent role";
 const CATEGORY: &str = "Work category (optional)";
@@ -76,6 +78,9 @@ pub(crate) fn open(
     topic: Option<i64>,
     notice: &str,
 ) -> Result<Dialog, String> {
+    let topics = service
+        .discussion(task)
+        .map_err(|error| error.into_message())?;
     let (cards, truncated) = service
         .project_knowledge_cards()
         .map_err(|error| error.to_string())?;
@@ -116,24 +121,22 @@ pub(crate) fn open(
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join("\n\n");
+    let sources = crate::discussion_ui::message_choices(&topics, topic);
+    let mut actions = vec!["Edit entry", "Draft from message", "Return to discussion"];
+    let mut fields = vec![Field::text(ENTRY, "")];
+    if sources.is_empty() {
+        actions.remove(1);
+    } else {
+        let labels: Vec<_> = sources.iter().map(|(_, label)| label.as_str()).collect();
+        fields.push(Field::choice(SOURCE, &labels, labels[0]));
+    }
+    fields.insert(0, Field::choice(ACTION, &actions, "Edit entry"));
     Ok(Session {
         task,
         topic,
         page: Page::Catalog,
     }
-    .dialog(
-        Page::Catalog,
-        "Project knowledge",
-        &body,
-        vec![
-            Field::choice(
-                ACTION,
-                &["Edit entry", "Draft from message", "Return to discussion"],
-                "Edit entry",
-            ),
-            Field::text(ENTRY, ""),
-        ],
-    ))
+    .dialog(Page::Catalog, "Project knowledge", &body, fields))
 }
 
 pub(crate) fn apply(
@@ -148,15 +151,18 @@ pub(crate) fn apply(
         Page::Catalog => {
             *dialog = match dialog.get(ACTION) {
                 "Return to discussion" => {
-                    crate::discussion_ui::show_topic(service, session.task, session.topic)?
+                    crate::discussion_ui::show_topic(service, session.task, session.topic)?.0
                 }
                 "Draft from message" => {
-                    let number = dialog
-                        .get(ENTRY)
-                        .trim_start_matches('#')
-                        .parse()
-                        .map_err(|_| "Enter the source message number")?;
-                    draft(service, session, number)?
+                    let topics = service
+                        .discussion(session.task)
+                        .map_err(|error| error.into_message())?;
+                    let source = crate::discussion_ui::message_choices(&topics, session.topic)
+                        .into_iter()
+                        .find(|(_, label)| label == dialog.get(SOURCE))
+                        .map(|(id, _)| id)
+                        .ok_or("Choose the source message")?;
+                    draft(&topics, session, source)?
                 }
                 _ => edit(service, session, dialog.get(ENTRY))?,
             };
@@ -242,24 +248,21 @@ pub(crate) fn apply(
     Ok(())
 }
 
-fn draft(service: &Service, session: &Session, number: i64) -> Result<Dialog, String> {
-    let topics = service
-        .discussion(session.task)
-        .map_err(|error| error.to_string())?;
+fn draft(topics: &[Topic], session: &Session, source: i64) -> Result<Dialog, String> {
     let (topic, message) = topics
         .iter()
         .find_map(|topic| {
             topic
                 .messages
                 .iter()
-                .find(|message| message.id == number)
+                .find(|message| message.id == source)
                 .map(|message| (topic, message))
         })
-        .ok_or("Enter a message from this task")?;
+        .ok_or("Choose the source message")?;
     let title = topic.title.chars().take(120).collect::<String>();
     let guidance = message.body.chars().take(900).collect::<String>();
     Ok(session.dialog(
-        Page::Draft(number),
+        Page::Draft(source),
         "Draft reusable knowledge",
         "Choose the wording supported by the selected message.",
         vec![

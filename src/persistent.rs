@@ -1289,7 +1289,8 @@ impl Backend for StoredWorkspace {
             Action::QueueReview => Some(self.start_queue_review(screen)?),
             Action::Discussion => {
                 let Some(task) = target else { return Ok(None) };
-                let (dialog, marked) = crate::discussion_ui::open(&self.service, task.id as i64)?;
+                let (dialog, marked) =
+                    crate::discussion_ui::show_topic(&self.service, task.id as i64, None)?;
                 if marked {
                     self.reload(screen)?;
                 }
@@ -1359,8 +1360,8 @@ impl Backend for StoredWorkspace {
         ) {
             let editing = matches!(dialog.kind, DialogKind::DiscussionEdit { .. });
             let paths = screen.instance.paths().map_err(|error| error.to_string())?;
-            crate::discussion_ui::apply(&mut self.service, &paths, dialog)?;
-            if editing {
+            let marked = crate::discussion_ui::apply(&mut self.service, &paths, dialog)?;
+            if editing || marked {
                 self.reload(screen)?;
             }
             return Ok(false);
@@ -1493,8 +1494,18 @@ impl Backend for StoredWorkspace {
                 return false;
             }
             screen.last_tick = Instant::now();
-            return match crate::discussion_ui::refresh(&self.service, dialog) {
-                Ok(changed) => changed,
+            let refreshed = crate::discussion_ui::refresh(&self.service, dialog);
+            return match refreshed {
+                Ok(refresh) => {
+                    // Messages read while the topic is open stop counting as new behind it.
+                    if refresh.counts
+                        && let Err(error) = self.reload(screen)
+                        && let Some(dialog) = &mut screen.dialog
+                    {
+                        dialog.error = error;
+                    }
+                    refresh.dialog || refresh.counts
+                }
                 Err(error) => {
                     dialog.error = error;
                     true

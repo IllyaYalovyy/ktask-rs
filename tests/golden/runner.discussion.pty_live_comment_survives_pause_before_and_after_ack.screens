@@ -5,22 +5,22 @@
 │Running · <t> · attempt 1 of 3                                                                    │
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮r Details]╮
-│• Current │Topic #1 · Live guidance                                                    │ified     │
-│• Task cre│                                                                            │          │
-│          │#1 · v1 · human owner · comment                                             │          │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Current ╭ Live guidance ─────────────────────────────────────────────────────────────╮ified     │
+│• Task cre│Owner · <date>                                                              │          │
 │          │Keep the result reviewed                                                    │          │
 │          │                                                                            │          │
-│          │#2 · v1 · human owner · comment · planner reply pending · to executor:      │          │
-│          │queued                                                                      │          │
+│          │Owner · <date> · planner reply pending · to executor: queued                │          │
 │          │Use the final marker                                                        │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │          │                                                                            │          │
-│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
@@ -32,25 +32,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3                                                                    │
-│✓ Setup  0╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ → – Push │
-╰──────────│Topic #1 · Live guidance                                                    │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• Existing│#1 · v1 · human owner · comment                                             │ified     │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Live guidance ─────────────────────────────────────────────────────────────╮r Details]╮
+│• Existing│Owner · <date>                                                              │ified     │
 │• Supervis│Keep the result reviewed                                                    │          │
 │• Paused; │                                                                            │          │
-│• Pause re│#2 · v1 · human owner · comment · planner replied · to executor: delivered  │          │
-│• Current │(attempt #1)                                                                │          │
-│• Task cre│Use the final marker                                                        │          │
-│          │                                                                            │          │
-│          │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │          │
+│• Pause re│Owner · <date> · planner replied · to executor: delivered (attempt #1)      │          │
+│• Current │Use the final marker                                                        │          │
+│• Task cre│                                                                            │          │
+│          │planner codex/planning · <date>                                             │          │
 │          │Keep the test marker stable.                                                │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │          │                                                                            │          │
-│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
@@ -71,22 +71,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Topic #1 · Live guidance                                                    │                              │
-│                              │                                                                            │                              │
-│                              │#1 · v1 · human owner · comment                                             │                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Live guidance ─────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date>                                                              │                              │
 │                              │Keep the result reviewed                                                    │                              │
 │                              │                                                                            │                              │
-│                              │#2 · v1 · human owner · comment · planner reply pending · to executor:      │                              │
-│                              │queued                                                                      │                              │
+│                              │Owner · <date> · planner reply pending · to executor: queued                │                              │
 │                              │Use the final marker                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -116,25 +116,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Pause requested; stopping worker                                  ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Topic #1 · Live guidance                                                    │                              │
-│                              │                                                                            │                              │
-│                              │#1 · v1 · human owner · comment                                             │                              │
+│                                                                    ││                                                                    │
+│                              ╭ Live guidance ─────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date>                                                              │                              │
 │                              │Keep the result reviewed                                                    │                              │
 │                              │                                                                            │                              │
-│                              │#2 · v1 · human owner · comment · planner replied · to executor: delivered  │                              │
-│                              │(attempt #1)                                                                │                              │
+│                              │Owner · <date> · planner replied · to executor: delivered (attempt #1)      │                              │
 │                              │Use the final marker                                                        │                              │
 │                              │                                                                            │                              │
-│                              │#3 · v1 · ai planner codex/planning · proposal · reply to #2                │                              │
+│                              │planner codex/planning · <date>                                             │                              │
 │                              │Keep the test marker stable.                                                │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

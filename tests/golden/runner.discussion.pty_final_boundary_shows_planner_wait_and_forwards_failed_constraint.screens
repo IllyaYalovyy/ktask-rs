@@ -3,25 +3,25 @@
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3                                                                    │
-│✓ Setup  0╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ → – Push │
-╰──────────│Topic #1 · Output paths                                                     │──────────╯
-╭ Activity │                                                                            │r Details]╮
-│• Current │#1 · v1 · human owner · comment                                             │ified     │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Output paths ──────────────────────────────────────────────────────────────╮r Details]╮
+│• Current │Owner · <date>                                                              │ified     │
 │• Task cre│Discuss output locations                                                    │          │
 │          │                                                                            │          │
-│          │#2 · v1 · human Mira · constraint · planner reply pending · to executor:    │          │
-│          │queued                                                                      │          │
+│          │Owner (Mira) · <date> · planner reply pending · to executor: queued         │          │
 │          │Keep the existing output paths                                              │          │
 │          │                                                                            │          │
-│          │#3 · v1 · human Jo · comment · planner challenge pending · next attempt only│          │
+│          │Owner (Jo) · <date> · planner challenge pending · next attempt only         │          │
 │          │Challenge a live design                                                     │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │          │                                                                            │          │
-│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
@@ -92,21 +92,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3                                                                    │
 │✓ Setup <t> → – Baseline → ✓ Implement×2 <t> → ✓ Verify×2 (reused from #1) → ✓ Review×2 <t>       │
 │→ ✓ Validate×2 <t> → ▶ Commit <t> → – Push                                                        │
-╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
-╭ Activity │Topic #2 · Late discussion                                                  │r Details]╮
-│• Entered │                                                                            │ified     │
-│• Entered │#5 · v1 · human owner · comment · planner replied · next attempt only       │          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Late discussion ───────────────────────────────────────────────────────────╮r Details]╮
+│• Entered │Owner · <date> · planner replied · next attempt only                        │ified     │
 │• Entered │After the final boundary                                                    │          │
 │• Entered │                                                                            │          │
-│• Planner │#6 · v1 · ai planner codex/planning · comment · reply to #5                 │          │
-│• Waiting │Discuss this in the next attempt.                                           │          │
-│• Entered │Action                                                                      │          │
+│• Entered │planner codex/planning · <date>                                             │          │
+│• Planner │Discuss this in the next attempt.                                           │          │
+│• Waiting │Action                                                                      │          │
 │• Entered │< Reply >   click / Space to change                                         │          │
-│• Entered │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│• Entered │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │• Entered │                                                                            │          │
-│• Current │[Copy] [Open] [Close] [Up] [Down]                                           │          │
-│• Task cre│                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│• Entered │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│• Current │                                                                            │          │
+│• Task cre╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -128,25 +128,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Topic #1 · Output paths                                                     │                              │
-│                              │                                                                            │                              │
-│                              │#1 · v1 · human owner · comment                                             │                              │
+│                                                                    ││                                                                    │
+│                              ╭ Output paths ──────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date>                                                              │                              │
 │                              │Discuss output locations                                                    │                              │
 │                              │                                                                            │                              │
-│                              │#2 · v1 · human Mira · constraint · planner reply pending · to executor:    │                              │
-│                              │queued                                                                      │                              │
+│                              │Owner (Mira) · <date> · planner reply pending · to executor: queued         │                              │
 │                              │Keep the existing output paths                                              │                              │
 │                              │                                                                            │                              │
-│                              │#3 · v1 · human Jo · comment · planner challenge pending · next attempt only│                              │
+│                              │Owner (Jo) · <date> · planner challenge pending · next attempt only         │                              │
 │                              │Challenge a live design                                                     │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -268,21 +268,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Waiting for the planner on message #2                             ││                                                                    │
 │• Entered Validate                                                  ││                                                                    │
 │• Entered Review                                                    ││                                                                    │
-│• Entered Verify              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│• Entered Implement           │Topic #2 · Late discussion                                                  │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• Task created                │#5 · v1 · human owner · comment · planner replied · next attempt only       │                              │
-│                              │After the final boundary                                                    │                              │
+│• Entered Verify                                                    ││                                                                    │
+│• Entered Implement           ╭ Late discussion ───────────────────────────────────────────────────────────╮                              │
+│• Current task attempt recorde│Owner · <date> · planner replied · next attempt only                        │                              │
+│• Task created                │After the final boundary                                                    │                              │
 │                              │                                                                            │                              │
-│                              │#6 · v1 · ai planner codex/planning · comment · reply to #5                 │                              │
+│                              │planner codex/planning · <date>                                             │                              │
 │                              │Discuss this in the next attempt.                                           │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

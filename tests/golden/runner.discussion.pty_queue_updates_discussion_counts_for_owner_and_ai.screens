@@ -120,13 +120,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
 ╭ Task #1 · Discussion ──────────────────────────────────────────────╮
-│#1 · Owner's topic                                                  │
-│#2 · Worker's topic                                                 │
+│Owner's topic · 2 messages                                          │
+│Worker's topic · 1 message                                          │
 │Action                                                              │
 │< Open topic >   click / Space to change                            │
 │Topic                                                               │
-│< #1 · Owner's topic >   click / Space to change                    │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│< Owner's topic >   click / Space to change                         │
+│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
 │                                                                    │
 │[Copy] [Open] [Close] [Up] [Down]                                   │
 │                                                                    │
@@ -407,13 +407,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Check: result.txt contains verified     │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │#1 · Owner's topic                                                          │0 · none yet                  │
-│                              │#2 · Worker's topic                                                         │                              │
+│                              │Owner's topic · 2 messages                                                  │0 · none yet                  │
+│                              │Worker's topic · 1 message                                                  │                              │
 │                              │Action                                                                      │ codex/execution / none       │
 │                              │< Open topic >   click / Space to change                                    │                              │
 │                              │Topic                                                                       │                              │
-│                              │< #1 · Owner's topic >   click / Space to change                            │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │< Owner's topic >   click / Space to change                                 │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │

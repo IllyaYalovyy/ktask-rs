@@ -6,14 +6,43 @@
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task created                                  ││Goal: Create result.txt containing verified     │
-│          ╭ Project knowledge ─────────────────────────────────────────────────────────╮          │
+│• Task cre╭ Project knowledge ─────────────────────────────────────────────────────────╮ified     │
 │          │No entries in this project.                                                 │          │
-│          │                                                                            │          │
 │          │Action                                                                      │          │
 │          │< Edit entry >   click / Space to change                                    │          │
-│          │Entry ID or source message #                                                │          │
+│          │Entry ID                                                                    │          │
 │          │                                                                            │          │
+│          │Source message                                                              │          │
+│          │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ draft source message choice · 100x28 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task cre╭ Project knowledge ─────────────────────────────────────────────────────────╮ified     │
+│          │No entries in this project.                                                 │          │
+│          │Action                                                                      │          │
+│          │< Draft from message >   click / Space to change                            │          │
+│          │Entry ID                                                                    │          │
+│          │                                                                            │          │
+│          │Source message                                                              │          │
+│          │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 │          │[Copy] [Open] [Cancel] [Up] [Down]                                          │          │
@@ -131,12 +160,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 15 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│          │Other rule 14 · proposed · This project                                     │          │
-│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Action                                                                      │          │
 │          │< Edit entry >   click / Space to change                                    │          │
-│          │Entry ID or source message #                                                │          │
+│          │Entry ID                                                                    │          │
 │          │                                                                            │          │
+│          │Source message                                                              │          │
+│          │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────╯
@@ -189,12 +218,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 16 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│          │Other rule 15 · proposed · This project                                     │          │
-│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Action                                                                      │          │
 │          │< Edit entry >   click / Space to change                                    │          │
-│          │Entry ID or source message #                                                │          │
+│          │Entry ID                                                                    │          │
 │          │                                                                            │          │
+│          │Source message                                                              │          │
+│          │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────╯
@@ -276,12 +305,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Other rule 17 · proposed · This project                                     │          │
 │          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
-│          │Other rule 16 · proposed · This project                                     │          │
-│          │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │          │
 │          │Action                                                                      │          │
 │          │< Edit entry >   click / Space to change                                    │          │
-│          │Entry ID or source message #                                                │          │
+│          │Entry ID                                                                    │          │
 │          │                                                                            │          │
+│          │Source message                                                              │          │
+│          │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
 ╰──────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────╯
@@ -307,17 +336,63 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
 │                              │No entries in this project.                                                 │                              │
-│                              │                                                                            │                              │
 │                              │Action                                                                      │                              │
 │                              │< Edit entry >   click / Space to change                                    │                              │
-│                              │Entry ID or source message #                                                │                              │
+│                              │Entry ID                                                                    │                              │
 │                              │                                                                            │                              │
+│                              │Source message                                                              │                              │
+│                              │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Cancel] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ draft source message choice · 140x45 · keyboard+mouse
+ project : ○ #1 Plan the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Project knowledge ─────────────────────────────────────────────────────────╮                              │
+│                              │No entries in this project.                                                 │                              │
+│                              │Action                                                                      │                              │
+│                              │< Draft from message >   click / Space to change                            │                              │
+│                              │Entry ID                                                                    │                              │
+│                              │                                                                            │                              │
+│                              │Source message                                                              │                              │
+│                              │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Open] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -506,12 +581,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Other rule 7 · proposed · This project                                      │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 6 · proposed · This project                                      │                              │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│                              │Other rule 5 · proposed · This project                                      │                              │
 │                              │Action                                                                      │                              │
 │                              │< Edit entry >   click / Space to change                                    │                              │
-│                              │Entry ID or source message #                                                │                              │
+│                              │Entry ID                                                                    │                              │
 │                              │                                                                            │                              │
+│                              │Source message                                                              │                              │
+│                              │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────────────────────────╯
@@ -598,12 +673,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Other rule 8 · proposed · This project                                      │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 7 · proposed · This project                                      │                              │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│                              │Other rule 6 · proposed · This project                                      │                              │
 │                              │Action                                                                      │                              │
 │                              │< Edit entry >   click / Space to change                                    │                              │
-│                              │Entry ID or source message #                                                │                              │
+│                              │Entry ID                                                                    │                              │
 │                              │                                                                            │                              │
+│                              │Source message                                                              │                              │
+│                              │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────────────────────────╯
@@ -736,12 +811,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Other rule 9 · proposed · This project                                      │                              │
 │                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
 │                              │Other rule 8 · proposed · This project                                      │                              │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                            │                              │
-│                              │Other rule 7 · proposed · This project                                      │                              │
 │                              │Action                                                                      │                              │
 │                              │< Edit entry >   click / Space to change                                    │                              │
-│                              │Entry ID or source message #                                                │                              │
+│                              │Entry ID                                                                    │                              │
 │                              │                                                                            │                              │
+│                              │Source message                                                              │                              │
+│                              │< Code review guidance · Owner · <date> · Cover retry in review. Priva      │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 ╰──────────────────────────────│[Copy] [Open] [Cancel] [Up] [Down]                                          │──────────────────────────────╯

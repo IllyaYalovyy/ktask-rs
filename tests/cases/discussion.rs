@@ -181,20 +181,20 @@ fn pty_queue_updates_discussion_counts_for_owner_and_ai() -> Result {
             support::record("queue without messages", mouse, &empty);
 
             open(&mut t, mouse)?;
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "New topic")?;
             t.screen("new owner topic editor", |s| {
-                s.contains("Start an independent discussion.") && s.contains("Topic title")
+                s.contains("Start a discussion with a title") && s.contains("Topic title")
             })?;
             t.send("Owner's topic")?;
             if mouse {
-                t.click("Message    ")?;
+                t.click("Body")?;
             } else {
-                t.send("\t\t")?;
+                t.send("\t")?;
             }
             t.send("An owner message")?;
             submit(&mut t, mouse, "Save")?;
             t.screen("owner topic posted", |s| {
-                s.contains("An owner message") && s.contains("#1 · Owner's topic")
+                s.contains("An owner message") && s.contains("< Reply >")
             })?;
             close(&mut t, mouse)?;
             let owner = t.still("owner message has no new count", |s| {
@@ -257,7 +257,7 @@ fn pty_queue_updates_discussion_counts_for_owner_and_ai() -> Result {
 
             open(&mut t, mouse)?;
             let opened = t.still("owner opened both topics", |s| {
-                s.contains("Owner's topic") && s.contains("Worker's topic")
+                s.contains("Owner's topic · 2 messages") && s.contains("Worker's topic · 1 message")
             })?;
             support::record("owner opened Discussion", mouse, &opened);
             close(&mut t, mouse)?;
@@ -463,6 +463,20 @@ fn planner_receives_category_targeted_guidance_for_an_unpinned_revision() -> Res
     Ok(())
 }
 
+/// Whether a screen asks for or shows an ID or a message kind in a Discussion dialog.
+fn shows_internals(screen: &str) -> bool {
+    [
+        "topic #",
+        "message #",
+        "kind",
+        "Reply to",
+        "ID",
+        "Message #",
+    ]
+    .iter()
+    .any(|text| screen.contains(text))
+}
+
 fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.still("task controls", |s| {
         s.contains("#1 ") && (s.contains("[d Discussion]") || s.contains("[F8 More]"))
@@ -473,7 +487,7 @@ fn open(terminal: &mut Terminal, mouse: bool) -> Result {
 }
 fn close(terminal: &mut Terminal, mouse: bool) -> Result {
     press(terminal, mouse, "Close", "\x1b")?;
-    terminal.screen("discussion closed", |s| !s.contains("Task #1 · Discussion"))?;
+    terminal.screen("discussion closed", |s| !s.contains("[Close]"))?;
     Ok(())
 }
 
@@ -482,6 +496,15 @@ fn submit(terminal: &mut Terminal, mouse: bool, label: &str) -> Result {
         terminal.click(label)
     } else {
         terminal.send("\x13")
+    }
+}
+
+/// Posts the message in the single text box: Enter, or the Save button.
+fn post(terminal: &mut Terminal, mouse: bool) -> Result {
+    if mouse {
+        terminal.click("Save")
+    } else {
+        terminal.send("\r")
     }
 }
 
@@ -495,15 +518,11 @@ fn choose(terminal: &mut Terminal, mouse: bool, field: &str, current: &str) -> R
 
 fn open_knowledge(terminal: &mut Terminal, mouse: bool) -> Result<String> {
     open(terminal, mouse)?;
-    for (current, next) in [
-        ("Open topic", "New topic"),
-        ("New topic", "Promote"),
-        ("Promote", "Knowledge"),
-    ] {
+    for (current, next) in [("Open topic", "New topic"), ("New topic", "Knowledge")] {
         choose(terminal, mouse, "Action", current)?;
         terminal.screen(next, |s| s.contains(&format!("< {next} >")))?;
     }
-    submit(terminal, mouse, "Open")?;
+    submit(terminal, mouse, "Knowledge")?;
     terminal.screen("knowledge catalog", |s| {
         s.contains("Project knowledge") && s.contains("Edit entry")
     })
@@ -544,7 +563,7 @@ fn propose_file_rule(
 
 fn open_knowledge_editor(t: &mut Terminal, mouse: bool, id: &str) -> Result {
     if mouse {
-        t.click("Entry ID or source message #")?;
+        t.click("Entry ID")?;
         t.send(id)?;
     } else {
         t.send(&format!("\t{id}"))?;
@@ -583,12 +602,11 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             t.screen("draft action selected", |s| {
                 s.contains("< Draft from message >")
             })?;
-            if mouse {
-                t.click("Entry ID or source message #")?;
-                t.send("1")?;
-            } else {
-                t.send("\t1")?;
-            }
+            let source = t.screen("source message chosen by what it says", |s| {
+                s.contains("Source message") && s.contains("Code review guidance")
+            })?;
+            assert!(!source.contains("source message #") && !source.contains("number"));
+            support::record("draft source message choice", mouse, &source);
             submit(&mut t, mouse, "Open")?;
             let draft = t.screen("draft selected message", |s| {
                 s.contains("Draft reusable knowledge") && s.contains("Private customer detail")
@@ -752,41 +770,39 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             t.still("initial topic available", |s| s.contains("< Open topic >"))?;
             choose(&mut t, mouse, "Action", "Open topic")?;
             t.screen("new topic selected", |s| s.contains("< New topic >"))?;
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "New topic")?;
             let editor = t.screen("create topic", |s| {
-                s.contains("Topic title") && s.contains("Start an independent discussion.")
+                s.contains("Topic title") && s.contains("Start a discussion with a title")
             })?;
+            assert!(!shows_internals(&editor), "{editor}");
             support::record("new topic editor", mouse, &editor);
             t.send("Encoding")?;
             if mouse {
-                t.click("Message    ")?;
+                t.click("Body")?;
             } else {
-                t.send("\t\t")?;
+                t.send("\t")?;
             }
             t.send("Use UTF-8")?;
             submit(&mut t, mouse, "Save")?;
             let added = t.screen("independent thread", |s| {
-                s.contains("#2 · Encoding") && s.contains("Use UTF-8")
+                s.contains("Encoding") && s.contains("Use UTF-8") && s.contains("< Reply >")
             })?;
-            assert!(!added.contains("< #2 · Encoding >"));
+            assert!(!shows_internals(&added) && added.contains("Owner · "));
             support::record("independent topic", mouse, &added);
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "Reply")?;
             let editor = t.screen("reply editor", |s| {
-                s.contains("Reply to topic #2") && s.contains("#2 · comment · Use UTF-8")
+                s.contains("╭ Encoding ") && s.contains("Use UTF-8") && s.contains("Message")
             })?;
+            assert!(!shows_internals(&editor), "{editor}");
             support::record("reply editor", mouse, &editor);
-            if mouse {
-                t.click("Message    ")?;
-            } else {
-                t.send("\t\t")?;
-            }
             t.send("Verify invalid bytes")?;
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             let replied = t.screen("chronological reply", |s| {
                 s.contains("< Reply >")
-                    && s.contains("#3 · v1 · human owner · comment")
+                    && s.contains("Use UTF-8")
                     && s.contains("Verify invalid bytes")
             })?;
+            assert!(!shows_internals(&replied));
             support::record("chronological reply", mouse, &replied);
             for (current, next) in [
                 ("Reply", "Ask planner"),
@@ -796,13 +812,14 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
                 choose(&mut t, mouse, "Action", current)?;
                 t.screen(next, |s| s.contains(&format!("< {next} >")))?;
             }
-            submit(&mut t, mouse, "Open")?;
-            let editor = t.screen("promote editor", |s| s.contains("Source message #"))?;
+            submit(&mut t, mouse, "Promote")?;
+            let editor = t.screen("promote editor", |s| s.contains("Message to promote"))?;
+            assert!(editor.contains("Verify invalid bytes") && !shows_internals(&editor));
             support::record("promote editor", mouse, &editor);
             t.send("\tInvalid bytes")?;
             submit(&mut t, mouse, "Save")?;
             let promoted = t.screen("promoted thread", |s| {
-                s.contains("Promoted from topic #2") && s.contains("Verify invalid bytes")
+                s.contains("Promoted from “Encoding”") && s.contains("Verify invalid bytes")
             })?;
             support::record("promoted reply with origin", mouse, &promoted);
             for (current, next) in [
@@ -813,16 +830,11 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
                 choose(&mut t, mouse, "Action", current)?;
                 t.screen(next, |s| s.contains(&format!("< {next} >")))?;
             }
-            submit(&mut t, mouse, "Open")?;
-            t.screen("origin message prefilled", |s| {
-                s.contains("Source message #")
+            submit(&mut t, mouse, "Promote")?;
+            let duplicate = t.screen("nothing left to promote", |s| {
+                s.contains("This topic has no message to promote")
             })?;
-            t.send("\tDifferent title")?;
-            submit(&mut t, mouse, "Save")?;
-            let duplicate = t.screen("duplicate promotion", |s| {
-                s.contains("Message #3 is already topic #3") && s.contains("Invalid bytes")
-            })?;
-            support::record("duplicate promotion", mouse, &duplicate);
+            support::record("nothing to promote", mouse, &duplicate);
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;
@@ -831,10 +843,11 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let reopened = t.screen("topics after reopening", |s| {
-                s.contains("#1 · Storage")
-                    && s.contains("#2 · Encoding")
-                    && s.contains("#3 · Invalid bytes · from topic #2 message #3")
+                s.contains("Storage · 1 message")
+                    && s.contains("Encoding · 2 messages")
+                    && s.contains("Invalid bytes · 1 message")
             })?;
+            assert!(!reopened.contains("#2 ·") && !reopened.contains("from topic"));
             support::record("topics after restart", mouse, &reopened);
             submit(&mut t, mouse, "Open")?;
             t.screen("original topic reopened", |s| {
@@ -843,13 +856,13 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             choose(&mut t, mouse, "Action", "Reply")?;
             let ask = t.screen("planner selected", |s| s.contains("< Ask planner >"))?;
             support::record("ask the planner", mouse, &ask);
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "Ask planner")?;
             let editor = t.screen("planner question editor", |s| {
-                s.contains("Ask planner · topic #1")
+                s.contains("Ask planner · Storage")
             })?;
             support::record("ask planner editor", mouse, &editor);
             t.send("Which encoding?")?;
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             let answer = t.screen("planner answer in topic", |s| {
                 s.contains("planner codex/planning") && s.contains("Use UTF-8.")
             })?;
@@ -858,13 +871,13 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
                 choose(&mut t, mouse, "Action", current)?;
                 t.screen(next, |s| s.contains(&format!("< {next} >")))?;
             }
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "Challenge")?;
             let editor = t.screen("planner challenge editor", |s| {
-                s.contains("Challenge · topic #1")
+                s.contains("Challenge · Storage")
             })?;
             support::record("challenge editor", mouse, &editor);
             t.send("Challenge atomic rename")?;
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             let critique = t.screen("critique in topic", |s| {
                 s.contains("planner challenge ready") && s.contains("previous file readable.")
             })?;
@@ -898,17 +911,12 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
             open(&mut t, mouse)?;
             submit(&mut t, mouse, "Open")?;
             t.screen("live topic", |s| s.contains("Keep the result reviewed"))?;
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "Reply")?;
             t.screen("live reply editor", |s| {
-                s.contains("Reply to topic #1") && s.contains("Message kind")
+                s.contains("╭ Live guidance ") && s.contains("[Save]") && !shows_internals(s)
             })?;
-            if mouse {
-                t.click("Message    ")?;
-            } else {
-                t.send("\t\t")?;
-            }
             t.send("Use the final marker")?;
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             marker(&f, "planning-live")?;
             let pending = t.screen("live planner queue", |s| {
                 s.contains("planner reply pending · to executor:")
@@ -972,14 +980,14 @@ fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question(
             f.add("Plan the result")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
-            submit(&mut t, mouse, "Open")?;
+            submit(&mut t, mouse, "New topic")?;
             t.screen("new topic editor", |s| s.contains("Topic title"))?;
             f.ok(&["edit", "1", "--title", "Revise the result"])?;
             t.send("Output paths")?;
             if mouse {
-                t.click("Message    ")?;
+                t.click("Body")?;
             } else {
-                t.send("\t\t")?;
+                t.send("\t")?;
             }
             t.send("Keep the existing paths")?;
             submit(&mut t, mouse, "Save")?;
@@ -992,7 +1000,7 @@ fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question(
             assert!(discussion(&f)?.as_array().unwrap().is_empty());
             submit(&mut t, mouse, "Save")?;
             t.screen("retry saves the draft", |s| {
-                s.contains("Topic #1 · Output paths") && s.contains("Keep the existing paths")
+                s.contains("╭ Output paths ") && s.contains("Keep the existing paths")
             })?;
             let saved = discussion(&f)?;
             assert_eq!(saved[0]["messages"][0]["revision"], 2);
@@ -1000,19 +1008,20 @@ fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question(
 
             choose(&mut t, mouse, "Action", "Reply")?;
             t.screen("ask selected", |s| s.contains("< Ask planner >"))?;
-            submit(&mut t, mouse, "Open")?;
-            t.screen("ask editor", |s| s.contains("Ask planner · topic #1"))?;
+            submit(&mut t, mouse, "Ask planner")?;
+            t.screen("ask editor", |s| s.contains("Ask planner · Output paths"))?;
             t.send("Where should the output go?")?;
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             let failure = t.screen("planner failure with recovery action", |s| {
                 s.contains("planner failed") && s.contains("then use Ask planner")
             })?;
+            assert!(!failure.contains("command conflict"));
             support::record("planner failure with recovery action", mouse, &failure);
             assert!(
                 discussion(&f)?[0]["messages"][1]["planner_error"]
                     .as_str()
                     .unwrap()
-                    .contains("then use Ask planner in this topic")
+                    .starts_with("Configure a planning model")
             );
             close(&mut t, mouse)?;
 
@@ -1034,18 +1043,20 @@ fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question(
             ])?;
             open(&mut t, mouse)?;
             t.screen("second topic available", |s| {
-                s.contains("#2 · Fallback paths")
+                s.contains("Fallback paths · 2 messages")
+                    || s.contains("Fallback paths · 1 message")
             })?;
             if !mouse {
                 t.send("\t")?;
             }
-            choose(&mut t, mouse, "Topic", "#1 · Output paths")?;
+            choose(&mut t, mouse, "Topic", "Output paths")?;
             t.screen("second topic selected", |s| {
-                s.contains("< #2 · Fallback paths >")
+                s.contains("< Fallback paths >")
             })?;
             submit(&mut t, mouse, "Open")?;
             let unanswered = t.screen("unanswered planner question", |s| {
-                s.contains("ai planner codex/planning · question · unanswered")
+                s.contains("planner codex/planning · ")
+                    && s.contains("open question")
                     && s.contains("What is the fallback directory?")
             })?;
             support::record("unanswered planner question", mouse, &unanswered);
@@ -1154,16 +1165,12 @@ while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
                 Ok((topics[1]["messages"][0]["planning"] == "ready").then_some(()))
             })?;
             open(&mut t, mouse)?;
-            t.screen("late topic available", |s| {
-                s.contains("#2 · Late discussion")
-            })?;
+            t.screen("late topic available", |s| s.contains("Late discussion"))?;
             if !mouse {
                 t.send("\t")?;
             }
-            choose(&mut t, mouse, "Topic", "#1 · Output paths")?;
-            t.screen("late topic selected", |s| {
-                s.contains("< #2 · Late discussion >")
-            })?;
+            choose(&mut t, mouse, "Topic", "Output paths")?;
+            t.screen("late topic selected", |s| s.contains("< Late discussion >"))?;
             submit(&mut t, mouse, "Open")?;
             let late_frame = t.screen("post-seal message", |s| {
                 s.contains("After the final boundary")
@@ -1483,5 +1490,99 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
         assert_eq!(count, 0, "{table}");
     }
     assert!(f.root.join("README.md").exists());
+    Ok(())
+}
+
+#[test]
+fn pty_owner_answers_an_ai_question_and_reads_replies_that_arrive_while_open() -> Result {
+    let ai = ["--actor-kind", "ai", "--actor", "worker"];
+    for (width, height) in [(70, 22), (100, 28), (140, 45)] {
+        for mouse in [false, true] {
+            let f = setup()?;
+            f.ok(&[
+                "discussion",
+                "1",
+                "topic",
+                "Fallback paths",
+                "Ask what is unresolved",
+                "--plan",
+            ])?;
+            support::eventually("planner question", || {
+                Ok((discussion(&f)?[0]["messages"].as_array().unwrap().len() == 2).then_some(()))
+            })?;
+            f.ok(&[
+                "discussion",
+                "1",
+                "reply",
+                "1",
+                "Checking the project layout.",
+            ])?;
+            f.ok(&[
+                ai[0],
+                ai[1],
+                ai[2],
+                ai[3],
+                "discussion",
+                "1",
+                "reply",
+                "1",
+                "Waiting for the directory.",
+            ])?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+            open(&mut t, mouse)?;
+            submit(&mut t, mouse, "Open")?;
+            let thread = t.screen("topic with several messages", |s| {
+                s.contains("< Reply >") && s.contains("Waiting for the directory.")
+            })?;
+            assert!(thread.contains("Owner · "), "{thread}");
+            assert!(thread.contains("worker · "), "{thread}");
+            assert!(!shows_internals(&thread), "{thread}");
+            support::record("topic with owner and AI messages", mouse, &thread);
+
+            submit(&mut t, mouse, "Reply")?;
+            let editor = t.screen("answer editor", |s| {
+                s.contains("[Save]") && s.contains("answers the open question")
+            })?;
+            assert!(!shows_internals(&editor), "{editor}");
+            support::record("answer editor", mouse, &editor);
+            t.send("Use the cache directory.")?;
+            post(&mut t, mouse)?;
+            let answered = t.screen("question answered", |s| {
+                s.contains("< Reply >")
+                    && s.contains("Use the cache directory.")
+                    && !s.contains("open question")
+            })?;
+            support::record("answered question", mouse, &answered);
+            let stored = discussion(&f)?;
+            let answer = &stored[0]["messages"][4];
+            assert_eq!(answer["kind"], "answer");
+            assert_eq!(answer["reply_to"], stored[0]["messages"][1]["id"]);
+            assert_eq!(answer["author_kind"], "human");
+
+            // A reply that arrives while the topic is open is read at once.
+            f.ok(&[
+                ai[0],
+                ai[1],
+                ai[2],
+                ai[3],
+                "discussion",
+                "1",
+                "reply",
+                "1",
+                "Thanks, continuing.",
+            ])?;
+            let arrived = t.screen("AI reply arrives in the open topic", |s| {
+                s.contains("Thanks, continuing.")
+            })?;
+            support::record("AI reply while the topic is open", mouse, &arrived);
+            support::eventually("read position follows the open topic", || {
+                Ok((counts(&f.ok(&["show", "1"])?) == (6, 0)).then_some(()))
+            })?;
+            close(&mut t, mouse)?;
+            t.send("q")?;
+            t.finish()?;
+            f.ok(&["shutdown"])?;
+        }
+    }
     Ok(())
 }

@@ -5,13 +5,12 @@
 │Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ╭ New topic ─────────────────────────────────────────────────────────────────╮r Details]╮
-│• Task cre│Start an independent discussion.                                            │ified     │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task cre╭ New topic ─────────────────────────────────────────────────────────────────╮ified     │
+│          │Start a discussion with a title and a message.                              │          │
 │          │Topic title                                                                 │          │
 │          │Output paths                                                                │          │
-│          │Message kind                                                                │          │
-│          │< comment >   click / Space to change                                       │          │
-│          │Message                                                                     │          │
+│          │Body                                                                        │          │
 │          │Keep the existing paths▏                                                    │          │
 │          │                                                                            │          │
 │          │                                                                            │          │
@@ -20,6 +19,7 @@
 │          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -33,24 +33,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
-╭ Activity │Topic #1 · Output paths                                                     │r Details]╮
-│• revision│                                                                            │ified     │
-│• Task cre│#1 · v2 · human owner · comment                                             │          │
-│          │Keep the existing paths                                                     │          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ╭ Output paths ──────────────────────────────────────────────────────────────╮r Details]╮
+│• revision│Owner · <date>                                                              │ified     │
+│• Task cre│Keep the existing paths                                                     │          │
 │          │                                                                            │          │
-│          │#2 · v2 · human owner · question · unanswered · planner failed · next       │          │
-│          │attempt only                                                                │          │
+│          │Owner · <date> · planner failed                                             │          │
 │          │Where should the output go?                                                 │          │
-│          │command conflict: Configure a planning model, then use Ask planner in this  │          │
+│          │Planner failed: Configure a planning model, then use Ask planner in this    │          │
 │          │topic                                                                       │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │          │                                                                            │          │
-│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
@@ -63,21 +63,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮r Details]╮
-│• revision│Topic #2 · Fallback paths                                                   │ified     │
-│• Task cre│                                                                            │          │
-│          │#3 · v2 · human owner · comment · planner replied · next attempt only       │          │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• revision╭ Fallback paths ────────────────────────────────────────────────────────────╮ified     │
+│• Task cre│Owner · <date> · planner replied · next attempt only                        │          │
 │          │Ask what is unresolved                                                      │          │
 │          │                                                                            │          │
-│          │#4 · v2 · ai planner codex/planning · question · unanswered · reply to #3   │          │
+│          │planner codex/planning · <date> · open question                             │          │
 │          │What is the fallback directory?                                             │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
 │          │                                                                            │          │
-│          │[Copy] [Open] [Close] [Up] [Down]                                           │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -101,13 +101,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
-│                              │Start an independent discussion.                                            │                              │
+│                              │Start a discussion with a title and a message.                              │                              │
 │                              │Topic title                                                                 │                              │
 │                              │Output paths                                                                │                              │
-│                              │Message kind                                                                │                              │
-│                              │< comment >   click / Space to change                                       │                              │
-│                              │Message                                                                     │                              │
+│                              │Body                                                                        │                              │
 │                              │Keep the existing paths▏                                                    │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
@@ -116,6 +115,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -145,24 +145,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Topic #1 · Output paths                                                     │                              │
-│                              │                                                                            │                              │
-│                              │#1 · v2 · human owner · comment                                             │                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Output paths ──────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date>                                                              │                              │
 │                              │Keep the existing paths                                                     │                              │
 │                              │                                                                            │                              │
-│                              │#2 · v2 · human owner · question · unanswered · planner failed · next       │                              │
-│                              │attempt only                                                                │                              │
+│                              │Owner · <date> · planner failed                                             │                              │
 │                              │Where should the output go?                                                 │                              │
-│                              │command conflict: Configure a planning model, then use Ask planner in this  │                              │
+│                              │Planner failed: Configure a planning model, then use Ask planner in this    │                              │
 │                              │topic                                                                       │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -193,21 +193,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Topic #2 · Fallback paths                                                   │                              │
-│                              │                                                                            │                              │
-│                              │#3 · v2 · human owner · comment · planner replied · next attempt only       │                              │
+│                                                                    ││                                                                    │
+│                              ╭ Fallback paths ────────────────────────────────────────────────────────────╮                              │
+│                              │Owner · <date> · planner replied · next attempt only                        │                              │
 │                              │Ask what is unresolved                                                      │                              │
 │                              │                                                                            │                              │
-│                              │#4 · v2 · ai planner codex/planning · question · unanswered · reply to #3   │                              │
+│                              │planner codex/planning · <date> · open question                             │                              │
 │                              │What is the fallback directory?                                             │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

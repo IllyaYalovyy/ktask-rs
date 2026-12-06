@@ -97,6 +97,9 @@ pub struct Message {
     pub delivery: Option<String>,
     pub delivered_step: Option<i64>,
     pub planner_error: Option<String>,
+    /// A planner request that no attempt has received yet, while a later attempt can still.
+    #[serde(skip)]
+    pub next_attempt_only: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -113,6 +116,9 @@ pub struct Posted {
     pub message: i64,
     pub planning: bool,
     pub attempt: Option<i64>,
+    /// The planner request waits for an attempt that has not started yet.
+    #[serde(skip)]
+    pub next_attempt_only: bool,
 }
 
 pub struct Promoted {
@@ -246,6 +252,37 @@ impl Service {
         title: &str,
         post: Post<'_>,
     ) -> Result<Posted> {
+        self.post_message(task, version, topic, title, post, false)
+    }
+
+    /// The owner's plain message. In a topic with an open AI question it answers that
+    /// question; otherwise it is a comment. The caller never names an ID or a kind.
+    pub fn say_discussion(
+        &mut self,
+        task: i64,
+        version: Option<i64>,
+        topic: Option<i64>,
+        title: &str,
+        body: &str,
+    ) -> Result<Posted> {
+        let post = Post {
+            kind: MessageKind::Comment,
+            body,
+            reply_to: None,
+            planning: None,
+        };
+        self.post_message(task, version, topic, title, post, true)
+    }
+
+    fn post_message(
+        &mut self,
+        task: i64,
+        version: Option<i64>,
+        topic: Option<i64>,
+        title: &str,
+        mut post: Post<'_>,
+        answer_open_question: bool,
+    ) -> Result<Posted> {
         checked_text(post.body, 8000, "Message")?;
         require(
             MessageKind::OWNER.contains(&post.kind),
@@ -270,6 +307,10 @@ impl Service {
                 tx.last_insert_rowid()
             }
         };
+        if answer_open_question && let Some(question) = open_question(&tx, task, topic)? {
+            post.kind = MessageKind::Answer;
+            post.reply_to = Some(question);
+        }
         validate_reply(&tx, task, topic, post.kind, post.reply_to)?;
         let message = append(&tx, task, topic, scope.revision, &self.actor, post, None)?;
         let mode = post.planning.or_else(|| {
@@ -287,12 +328,20 @@ impl Service {
                 params![self.project_id,task,topic,scope.revision,message,mode,attempt,deferred],
             )?;
         }
+        let next_attempt_only = mode.is_some()
+            && attempt.is_none()
+            && tx.query_row(
+                "SELECT closed_at_ms IS NULL FROM tasks WHERE id=?1",
+                [task],
+                |row| row.get(0),
+            )?;
         tx.commit()?;
         Ok(Posted {
             topic,
             message,
             planning: mode.is_some(),
             attempt,
+            next_attempt_only,
         })
     }
 
@@ -497,7 +546,7 @@ impl Service {
     pub(crate) fn fail_discussion_request(&self, request: &Request, error: &str) -> Result<()> {
         self.db.connection().execute(
             "UPDATE discussion_requests SET state='failed',error=?3 WHERE id=?1 AND project_id=?2 AND state='queued'",
-            params![request.id,self.project_id,error.chars().take(600).collect::<String>()],
+            params![request.id,self.project_id,plain_reason(error).chars().take(600).collect::<String>()],
         )?;
         Ok(())
     }
@@ -847,7 +896,7 @@ fn validate_reply(
     let Some(id) = reply_to else {
         return require(
             kind != MessageKind::Answer,
-            "An answer needs a question message ID",
+            "An answer must reply to a question",
         );
     };
     require(db.query_row(
@@ -919,6 +968,75 @@ fn append(
     Ok(db.last_insert_rowid())
 }
 
+/// The newest AI question in the topic (or its origin) that nobody has answered yet.
+fn open_question(db: &Connection, task: i64, topic: i64) -> Result<Option<i64>> {
+    Ok(db
+        .query_row(
+            "SELECT m.id FROM discussion_messages m
+             WHERE m.task_id=?1 AND m.kind='question' AND m.author_kind='ai'
+               AND (m.topic_id=?2 OR m.id=(SELECT origin_message FROM discussion_topics WHERE id=?2))
+               AND NOT EXISTS(SELECT 1 FROM discussion_messages a WHERE a.reply_to=m.id AND a.kind='answer')
+             ORDER BY m.id DESC LIMIT 1",
+            params![task, topic],
+            |row| row.get(0),
+        )
+        .optional()?)
+}
+
+/// A reason without the supervisor's internal error prefix.
+fn plain_reason(reason: &str) -> &str {
+    [
+        "command conflict: ",
+        "storage: ",
+        "database: ",
+        "incompatible database: ",
+    ]
+    .iter()
+    .find_map(|prefix| reason.strip_prefix(prefix))
+    .unwrap_or(reason)
+}
+
+/// What a message is about: its first line, shortened.
+pub(crate) fn subject(text: &str) -> String {
+    excerpt(
+        text.lines()
+            .map(str::trim)
+            .find(|line| !line.is_empty())
+            .unwrap_or_default(),
+        80,
+    )
+}
+
+/// A hash, UUID or run key: eight or more hexadecimal digits with both a number and a letter
+/// a-f. Dates and plain numbers an owner writes are not keys.
+fn machine_word(word: &str) -> bool {
+    let word = word.trim_matches(|c: char| !c.is_ascii_alphanumeric());
+    word.len() >= 8
+        && word.chars().all(|c| c.is_ascii_hexdigit() || c == '-')
+        && word.chars().any(|c| c.is_ascii_digit())
+        && word.chars().any(|c| matches!(c, 'a'..='f' | 'A'..='F'))
+}
+
+/// Topics stored with a machine-made title (for example "Queue review 7b5409ee…") are
+/// shown by what they are about: the words before the key, then the opening message.
+fn readable_title(title: &str, opening: Option<&Message>) -> String {
+    if !title.split_whitespace().any(machine_word) {
+        return title.to_owned();
+    }
+    let prefix = title
+        .split_whitespace()
+        .take_while(|word| !machine_word(word))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let prefix = prefix.trim_end_matches(':');
+    match (prefix, opening.map(|message| subject(&message.body))) {
+        ("", Some(subject)) if !subject.is_empty() => subject,
+        (prefix, Some(subject)) if !subject.is_empty() => format!("{prefix}: {subject}"),
+        ("", _) => "Discussion".to_owned(),
+        (prefix, _) => prefix.to_owned(),
+    }
+}
+
 fn checked_text(text: &str, limit: usize, label: &str) -> Result<()> {
     require(
         !text.trim().is_empty() && text.chars().count() <= limit,
@@ -966,7 +1084,11 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
                      WHEN a.state NOT IN ('running','paused','waiting') THEN 'attempt ended'
                      ELSE 'queued' END,
                 CASE WHEN r.delivered_at_ms IS NOT NULL THEN r.offered_step END,
-                r.error,m.topic_id,r.mode
+                r.error,m.topic_id,r.mode,
+                r.id IS NOT NULL AND r.attempt_id IS NULL AND r.state<>'failed'
+                  AND EXISTS(SELECT 1 FROM tasks t WHERE t.id=m.task_id AND t.closed_at_ms IS NULL)
+                  AND NOT EXISTS(SELECT 1 FROM attempts n WHERE n.task_id=m.task_id
+                                 AND n.started_at_ms>m.created_at_ms)
          FROM discussion_messages m LEFT JOIN discussion_requests r ON r.source_message=m.id
            LEFT JOIN attempts a ON a.id=r.attempt_id
          WHERE m.task_id=?1 AND ((?2 IS NULL AND m.id=?3) OR m.topic_id=?2) ORDER BY m.id"),
@@ -988,7 +1110,10 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
                 attempt: r.get(10)?,
                 delivery: r.get(11)?,
                 delivered_step: r.get(12)?,
-                planner_error: r.get(13)?,
+                planner_error: r
+                    .get::<_, Option<String>>(13)?
+                    .map(|error| plain_reason(&error).to_owned()),
+                next_attempt_only: r.get(16)?,
             },
             r.get::<_, i64>(14)?,
         ))
@@ -1005,10 +1130,17 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
                         })
                 })
                 .transpose()?;
-            let messages = messages
+            let messages: Vec<Message> = messages
                 .query_map(params![task, id, Option::<i64>::None], read)?
                 .map(|row| row.map(|(message, _)| message))
                 .collect::<rusqlite::Result<_>>()?;
+            let title = readable_title(
+                &title,
+                origin
+                    .as_ref()
+                    .map(|origin| origin.message.as_ref())
+                    .or(messages.first()),
+            );
             Ok(Topic {
                 id,
                 title,
@@ -1020,6 +1152,35 @@ fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
 }
 
 impl Message {
+    /// What happened to the owner's request in this message, in plain words: first the
+    /// planner's reply, then delivery to the executor.
+    pub fn status(&self) -> Vec<String> {
+        let planner = match (self.planning_mode, self.planning.as_deref()) {
+            (Some(PlanningMode::Challenge), Some("queued")) => Some("planner challenge pending"),
+            (Some(PlanningMode::Challenge), Some("ready")) => Some("planner challenge ready"),
+            (Some(PlanningMode::Challenge), Some("failed")) => Some("planner challenge failed"),
+            (_, Some("queued")) => Some("planner reply pending"),
+            (_, Some("ready")) => Some("planner replied"),
+            (_, Some("failed")) => Some("planner failed"),
+            _ => None,
+        };
+        let executor = match (self.attempt, self.delivery.as_deref()) {
+            (_, Some("queued")) => Some("to executor: queued".to_owned()),
+            (Some(attempt), Some("delivered")) => {
+                Some(format!("to executor: delivered (attempt #{attempt})"))
+            }
+            (_, Some("attempt ended")) => Some("to executor: attempt ended".to_owned()),
+            (_, Some("no executor input")) => Some("no executor input".to_owned()),
+            (None, _) if self.next_attempt_only => Some("next attempt only".to_owned()),
+            _ => None,
+        };
+        planner
+            .map(str::to_owned)
+            .into_iter()
+            .chain(executor)
+            .collect()
+    }
+
     fn heading(&self) -> String {
         let mut heading = format!(
             "#{} · v{} · {} {} · {}",
@@ -1035,30 +1196,8 @@ impl Message {
         if let Some(id) = self.reply_to {
             write!(heading, " · reply to #{id}").unwrap();
         }
-        match (self.planning_mode, self.planning.as_deref()) {
-            (Some(PlanningMode::Challenge), Some("queued")) => {
-                heading.push_str(" · planner challenge pending")
-            }
-            (Some(PlanningMode::Challenge), Some("ready")) => {
-                heading.push_str(" · planner challenge ready")
-            }
-            (Some(PlanningMode::Challenge), Some("failed")) => {
-                heading.push_str(" · planner challenge failed")
-            }
-            (_, Some("queued")) => heading.push_str(" · planner reply pending"),
-            (_, Some("ready")) => heading.push_str(" · planner replied"),
-            (_, Some("failed")) => heading.push_str(" · planner failed"),
-            _ => {}
-        }
-        match (self.attempt, self.delivery.as_deref()) {
-            (_, Some("queued")) => heading.push_str(" · to executor: queued"),
-            (Some(attempt), Some("delivered")) => {
-                write!(heading, " · to executor: delivered (attempt #{attempt})").unwrap()
-            }
-            (_, Some("attempt ended")) => heading.push_str(" · to executor: attempt ended"),
-            (_, Some("no executor input")) => heading.push_str(" · no executor input"),
-            (None, _) if self.planning.is_some() => heading.push_str(" · next attempt only"),
-            _ => {}
+        for status in self.status() {
+            write!(heading, " · {status}").unwrap();
         }
         heading
     }
@@ -1122,7 +1261,6 @@ impl Service {
         let mut discussion = Vec::new();
         let mut prepared = Vec::new();
         if current_snapshot.is_some() {
-            let title = format!("Queue review {snapshot_id}");
             let author_pattern = format!("{QUEUE_PLANNER_AUTHOR_PREFIX}%");
             let actor = Actor {
                 kind: ActorKind::Ai,
@@ -1133,6 +1271,7 @@ impl Service {
             };
             for question in &proposal.questions {
                 let task = question.task_id;
+                let title = format!("Queue review: {}", subject(&question.question));
                 let topic = queue_review_topic(&tx, task, &title, &author_pattern)?;
                 let message = tx
                     .query_row(
@@ -1218,6 +1357,139 @@ fn queue_review_topic(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn fixture(scratch: &crate::scratch::Scratch) -> Result<(Service, Service, i64)> {
+        let root = scratch.path().join("project");
+        std::fs::create_dir(&root)?;
+        let state = scratch.path().join("state");
+        let mut owner = Service::open(Database::open_in(&state)?, &root, None)?;
+        let mut ai = Service::find(Database::open_in(&state)?, &root)?.unwrap();
+        ai.set_actor(Actor {
+            kind: ActorKind::Ai,
+            name: "planner codex/x".into(),
+        })?;
+        let task = owner.create(
+            &[Definition {
+                title: "Readable discussion".into(),
+                goal: "Talk plainly".into(),
+                kind: Kind::Human,
+                category: None,
+                lenses: None,
+                criteria: vec!["Answers need no IDs".into()],
+                models: Default::default(),
+                attempt_limit: None,
+                timeout_ms: None,
+                stage_timeout_ms: None,
+                check_runs: 1,
+            }],
+            None,
+            true,
+        )?[0];
+        Ok((owner, ai, task))
+    }
+
+    #[test]
+    fn a_plain_owner_message_answers_the_open_ai_question_and_nothing_else() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let (mut owner, mut ai, task) = fixture(&scratch)?;
+        let question = Post {
+            kind: MessageKind::Question,
+            body: "Which directory?",
+            reply_to: None,
+            planning: None,
+        };
+        let topic = ai
+            .post_discussion(task, None, None, "Fallback", question)?
+            .topic;
+        owner.say_discussion(task, None, Some(topic), "", "Use the cache.")?;
+        owner.say_discussion(task, None, Some(topic), "", "And log it.")?;
+
+        let topics = owner.discussion(task)?;
+        let kinds: Vec<_> = topics[0].messages.iter().map(|m| m.kind).collect();
+        assert_eq!(
+            kinds,
+            [
+                MessageKind::Question,
+                MessageKind::Answer,
+                MessageKind::Comment
+            ]
+        );
+        assert_eq!(
+            topics[0].messages[1].reply_to,
+            Some(topics[0].messages[0].id)
+        );
+        assert!(!topics[0].messages[0].unanswered);
+        assert!(
+            owner
+                .say_discussion(task, None, Some(topic), "", "  ")
+                .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn machine_titles_are_shown_by_what_the_topic_is_about() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let (mut owner, _, task) = fixture(&scratch)?;
+        let hashed = Post {
+            kind: MessageKind::Comment,
+            body: "Which report behavior should change?\nMore detail.",
+            reply_to: None,
+            planning: None,
+        };
+        owner.post_discussion(task, None, None, "Queue review 7b5409ee1f0c", hashed)?;
+        owner.post_discussion(task, None, None, "Output paths", hashed)?;
+        owner.post_discussion(task, None, None, "Release 2026-12-08", hashed)?;
+        owner.post_discussion(task, None, None, "Issue 12345678", hashed)?;
+
+        let titles: Vec<_> = owner
+            .discussion(task)?
+            .into_iter()
+            .map(|t| t.title)
+            .collect();
+        assert_eq!(
+            titles,
+            [
+                "Queue review: Which report behavior should change?",
+                "Output paths",
+                "Release 2026-12-08",
+                "Issue 12345678"
+            ]
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn next_attempt_only_needs_an_open_task_and_a_request_that_can_still_be_met() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let (mut owner, _, task) = fixture(&scratch)?;
+        let challenge = Post {
+            kind: MessageKind::Comment,
+            body: "Challenge the design",
+            reply_to: None,
+            planning: Some(PlanningMode::Challenge),
+        };
+        let posted = owner.post_discussion(task, None, None, "Design", challenge)?;
+        assert!(posted.planning && posted.next_attempt_only);
+        let message = &owner.discussion(task)?[0].messages[0];
+        assert!(message.next_attempt_only);
+        assert!(message.status().contains(&"next attempt only".to_owned()));
+
+        owner.fail_discussion_request(
+            &owner.next_discussion_request()?.unwrap(),
+            "command conflict: Configure a planning model",
+        )?;
+        let message = &owner.discussion(task)?[0].messages[0];
+        assert!(!message.next_attempt_only);
+        assert_eq!(
+            message.planner_error.as_deref(),
+            Some("Configure a planning model")
+        );
+        Ok(())
+    }
 
     #[test]
     fn delayed_discussion_read_keeps_concurrent_posts_new_and_never_rewinds() -> Result<()> {

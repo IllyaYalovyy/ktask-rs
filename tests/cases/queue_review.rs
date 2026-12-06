@@ -134,7 +134,15 @@ fn task_discussion(f: &Fixture, task: &str) -> Result<Value> {
 
 fn assert_published_question(f: &Fixture, proposal: &Value, snapshot: &str) -> Result<Value> {
     let topic = task_discussion(f, "3")?;
-    assert!(topic[0]["title"].as_str().unwrap().contains(snapshot));
+    let title = topic[0]["title"].as_str().unwrap();
+    assert_eq!(
+        title,
+        format!(
+            "Queue review: {}",
+            proposal["questions"][0]["question"].as_str().unwrap()
+        )
+    );
+    assert!(!title.contains(snapshot));
     let message = &topic[0]["messages"][0];
     assert_eq!(message["author"], "queue planner codex/queue-planner");
     assert_eq!(message["author_kind"], "ai");
@@ -742,16 +750,19 @@ fn queue_review_pty_cancels_retries_shows_stale_reports_and_posts_questions() ->
             press(&mut terminal, mouse, "Improve reports", "jj")?;
             terminal.screen("task #3 selected", |s| s.contains("› #3 "))?;
             press(&mut terminal, mouse, "d Discussion", "d")?;
-            let topics =
-                terminal.screen("queue review topic found", |s| s.contains("Queue review "));
+            let topics = terminal.screen("queue review topic found", |s| {
+                s.contains("Queue review: Which report behavior should change?")
+            });
             topics?;
             press(&mut terminal, mouse, "Open", "\r")?;
             let question = terminal.screen("question in task discussion", |s| {
-                s.contains("unanswered") && s.contains("Which report behavior should change?")
+                s.contains("< Reply >")
+                    && s.contains("open question")
+                    && s.contains("Which report behavior should change?")
             })?;
             support::record("QUEUE REVIEW QUESTION IN TASK DISCUSSION", mouse, &question);
             press(&mut terminal, mouse, "Close", "\x1b")?;
-            terminal.screen("discussion closed", |s| !s.contains("Task #3 · Discussion"))?;
+            terminal.screen("discussion closed", |s| !s.contains("[Close]"))?;
             terminal.send("q")?;
             terminal.finish()?;
             f.no_scratch()?;
