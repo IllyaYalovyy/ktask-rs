@@ -1585,7 +1585,7 @@ impl Service {
         &self,
         run: &Run,
         check: &Check,
-        (tree, base): (&str, &str),
+        (tree, review_base): (&str, Option<&str>),
         state_dir: &Path,
     ) -> Result<Option<ReusedCheck>> {
         // Retention cannot mark the transcript for deletion between finding it and
@@ -1633,10 +1633,13 @@ impl Service {
         let Some(source) = source else {
             return Ok(None);
         };
-        if !source.check_report.matches_review_base(base) {
+        if source.check_report.blocks()
+            || (source.check_report.version.is_some() && !source.check_report.complete)
+            || review_base.is_some_and(|base| !source.check_report.matches_review_base(base))
+        {
             return Ok(None);
         }
-        if source.attempt != run.attempt {
+        if review_base.is_some() && source.attempt != run.attempt {
             for (suite, _) in source.check_report.review_suites() {
                 if let Some(name) = suite.review_artifact()
                     && self

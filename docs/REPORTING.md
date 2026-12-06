@@ -67,8 +67,9 @@ An omitted reference or a missing, pruned or unarchived file makes the declared 
 unavailable and blocks acceptance. A comparison that did not finish should report an
 `incomplete` suite and a diagnostic explaining what to rerun. A failed comparison should
 report `failed`. An interrupted producer that cannot emit completion fails under the normal
-reporting rules. A result with declared review evidence can be reused only with the same
-review base and the ordinary check reuse guards.
+reporting rules. Reusing a result for review or validation requires the same review base
+when the result declares review evidence. Starting checks reuse the pass verdict regardless
+of the review base. Both uses require the ordinary check reuse guards.
 
 The instructions and file conventions live in the project-owned producer. Project settings
 export and import preserve its check command, working directory and `report_required` flag.

@@ -189,7 +189,7 @@ fn phases(
             Phase::Baseline => {
                 let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
                 let base = review_range(service, run, ctx, &tree)?;
-                checks::run(service, run, ctx, checks, (&tree, base.base()))?
+                checks::run(service, run, ctx, checks, (&tree, base.base()), checks::Purpose::Baseline)?
             }
             Phase::Judge | Phase::FinalJudge => remediate(service, run, ctx)?,
             Phase::Check | Phase::VerifyFix => verify_work(service, run, ctx, checks, progress)?,
@@ -438,12 +438,20 @@ fn verify_work(
     }
 
     let base = review_range(service, run, ctx, &before)?;
-    let verify = if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
-        checks::repeat
+    let source = (before.as_str(), base.base());
+    let verification = if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
+        checks::repeat(service, run, ctx, checks, source)?
     } else {
-        checks::run
+        checks::run(
+            service,
+            run,
+            ctx,
+            checks,
+            source,
+            checks::Purpose::Verification,
+        )?
     };
-    let evidence = match verify(service, run, ctx, checks, (&before, base.base()))? {
+    let evidence = match verification {
         Outcome::Passed(evidence) => evidence,
         other => return Ok(other),
     };

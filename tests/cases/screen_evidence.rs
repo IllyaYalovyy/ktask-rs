@@ -349,29 +349,101 @@ fn a_retried_review_resolves_evidence_from_the_reused_check_step() -> Result {
 }
 
 #[test]
-fn a_new_comparison_base_invalidates_same_tree_evidence() -> Result {
-    let command = "printf '%s\\n' \"$KTASK_BASE_COMMIT\" >> \"$HOME/check-bases\"";
-    let f = declared_project(command, Some("none"))?;
+fn published_check_is_reused_for_the_baseline_but_not_for_a_new_review_base() -> Result {
+    let command = format!(
+        "printf '%s\\n' \"$KTASK_BASE_COMMIT\" | tee \"$KTASK_ARTIFACT_DIR/{ARTIFACT}\" >> \"$HOME/check-bases\""
+    );
+    let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
+    f.git(&["branch", "-M", "main"])?;
+    f.git(&["init", "--bare", "-q", "../remote.git"])?;
+    f.git(&["remote", "add", "origin", "../remote.git"])?;
+    f.git(&["push", "origin", "main"])?;
+    f.ok(&["delivery", "--mode", "direct"])?;
     let original = f.git(&["rev-parse", "HEAD"])?;
     f.ok(&["run"])?;
     f.state("succeeded")?;
     let delivered = f.git(&["rev-parse", "HEAD"])?;
     assert_ne!(original, delivered);
+    assert_eq!(
+        f.git(&["ls-remote", "origin", "refs/heads/main"])?,
+        format!("{}\trefs/heads/main\n", delivered.trim())
+    );
+    let old_artifact = f.packet_artifact("validation", ARTIFACT)?;
+
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Check identical source against a new base")?;
-    f.ok(&["run"])?;
+    f.provider("overlap")?;
+    let mut runner = Running(f.process().arg("run").spawn()?);
+    support::eventually("second task's worker starts", || {
+        Ok(f.scratch
+            .path()
+            .join("overlap-started")
+            .is_file()
+            .then_some(()))
+    })?;
+    let check_bases = f.scratch.path().join("check-bases");
     assert_eq!(
-        fs::read_to_string(f.scratch.path().join("check-bases"))?,
+        fs::read_to_string(&check_bases)?,
+        original,
+        "the worker starts before the gate command runs again"
+    );
+    let baseline_packet = packet(&f)?;
+    assert!(!baseline_packet.contains("Project review evidence for check"));
+    fs::write(f.scratch.path().join("release"), "")?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    assert_eq!(
+        fs::read_to_string(check_bases)?,
         format!("{original}{delivered}")
     );
+
     let db = f.db()?;
     let checks = db
         .connection()
-        .prepare("SELECT source_tree,reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id")?
-        .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, Option<i64>>(1)?)))?
+        .prepare("SELECT id,source_tree,reused_from_step_id FROM attempt_steps WHERE role='check' ORDER BY id")?
+        .query_map([], |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?, row.get::<_, Option<i64>>(2)?)))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     assert_eq!(checks.len(), 3, "{checks:?}");
-    assert!(checks.iter().all(|(tree, _)| tree == &checks[0].0));
-    assert!(checks[0].1.is_none() && checks[1].1.is_none() && checks[2].1.is_some());
+    assert!(checks.iter().all(|(_, tree, _)| tree == &checks[0].1));
+    assert_eq!(checks[1].2, Some(checks[0].0));
+    assert_eq!(checks[2].2, None);
+    for role in ["review", "validation"] {
+        let artifact = f.packet_artifact(role, ARTIFACT)?;
+        assert_ne!(artifact["id"], old_artifact["id"]);
+        let path = artifact["path"].as_str().ok_or("artifact path")?;
+        assert!(prompt(&f, role)?.contains(path));
+        assert_eq!(fs::read_to_string(path)?, delivered);
+    }
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn an_external_commit_requires_a_fresh_starting_check() -> Result {
+    let f = declared_project("printf 'run\\n' >> \"$HOME/check-runs\"", Some("none"))?;
+    f.ok(&["run"])?;
+    f.state("succeeded")?;
+    let published_tree = f.git(&["rev-parse", "HEAD^{tree}"])?;
+    fs::write(f.root.join("README.md"), "Edited outside ktask\n")?;
+    f.git(&["commit", "-qam", "External edit"])?;
+    let external_tree = f.git(&["rev-parse", "HEAD^{tree}"])?;
+    assert_ne!(external_tree, published_tree);
+
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("Verify external changes before working")?;
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+    let (tree, reused): (String, Option<i64>) = f.db()?.connection().query_row(
+        "SELECT source_tree,reused_from_step_id FROM attempt_steps WHERE task_id=2 AND workflow_phase='baseline' AND role='check'",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    assert_eq!(tree, external_tree.trim());
+    assert_eq!(reused, None);
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("check-runs"))?,
+        "run\nrun\n"
+    );
+    f.no_scratch()?;
     Ok(())
 }

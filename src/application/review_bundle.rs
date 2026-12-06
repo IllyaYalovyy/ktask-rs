@@ -54,12 +54,14 @@ fn pending_check_output(
 impl Service {
     fn review_checks(&self, attempt: i64) -> Result<Vec<ReviewCheck>> {
         let db = self.db.connection();
+        // A reused baseline certifies the starting tree. Its review evidence may belong to another base.
         let mut checks = db.prepare(
             "SELECT s.check_name,s.source_tree,s.state='succeeded' AND s.exit_code=0,
                     o.attempt_id,o.id,s.check_report FROM attempt_steps s
              JOIN attempt_steps o ON o.id=coalesce(s.reused_from_step_id,s.id)
              WHERE s.id IN (SELECT max(id) FROM attempt_steps
                  WHERE attempt_id=?1 AND project_id=?2 AND role='check' GROUP BY check_name)
+               AND (s.workflow_phase IS NOT 'baseline' OR s.reused_from_step_id IS NULL)
                AND s.check_report IS NOT NULL
              ORDER BY s.id",
         )?;

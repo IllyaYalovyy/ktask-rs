@@ -14623,6 +14623,88 @@ fn failed_check_on_unchanged_tree_is_run_again() -> Result {
 }
 
 #[test]
+fn starting_check_refuses_an_older_pass_after_a_fresh_failure() -> Result {
+    let f = Fixture::new()?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        r#"
+printf 'run\n' >> "$HOME/check-runs"
+printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","name":"suite","status":"passed"}'
+if [ ! -f "$HOME/incomplete-check" ]; then
+    printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"build","suites":["suite"]}'
+fi
+"#,
+        "--report",
+        "required",
+    ])?;
+    f.add("Record a passing check")?;
+    f.ok(&["run"])?;
+    f.state("succeeded")?;
+    let tree = f.git(&["rev-parse", "HEAD^{tree}"])?;
+
+    f.ok(&["init", "--check-before-task", "on"])?;
+    f.add("Record a newer failed check on the same tree")?;
+    f.ok(&["edit", "2", "--check-runs", "2"])?;
+    f.provider("slow-repair")?;
+    let incomplete = f.scratch.path().join("incomplete-check");
+    fs::write(&incomplete, "")?;
+    let mut runner = Running(f.process().arg("run").spawn()?);
+    support::eventually("fresh check failed and repair started", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .is_file()
+            .then_some(()))
+    })?;
+    f.ok(&["stop", "2"])?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "2"])?["state"], "pending");
+    fs::remove_file(incomplete)?;
+    f.ok(&["edit", "2", "--check-runs", "1"])?;
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+
+    let db = f.db()?;
+    let steps = db
+        .connection()
+        .prepare(
+            "SELECT id,source_tree,state,reused_from_step_id FROM attempt_steps
+             WHERE role='check' ORDER BY id",
+        )?
+        .query_map([], |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                row.get::<_, Option<i64>>(3)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    assert_eq!(steps.len(), 5, "{steps:?}");
+    assert!(steps.iter().all(|step| step.1 == tree.trim()));
+    assert_eq!(steps[0].2, "succeeded");
+    assert_eq!(steps[1].3, Some(steps[0].0));
+    assert_eq!(steps[2].2, "failed");
+    assert_eq!(steps[2].3, None);
+    let (exit, complete): (i64, bool) = db.connection().query_row(
+        "SELECT exit_code,json_extract(check_report,'$.complete') FROM attempt_steps WHERE id=?1",
+        [steps[2].0],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    assert_eq!((exit, complete), (0, false));
+    assert_eq!(steps[3].3, None, "the restarted baseline must run");
+    assert_eq!(steps[4].3, Some(steps[3].0));
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("check-runs"))?,
+        "run\nrun\nrun\n"
+    );
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
 fn closing_tui_does_not_stop_supervisor() -> Result {
     let f = Fixture::new()?;
     // The turn is held until the terminal is gone.

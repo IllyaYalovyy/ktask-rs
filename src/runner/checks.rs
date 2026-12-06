@@ -27,6 +27,11 @@ const BASE_COMMIT: &str = "KTASK_BASE_COMMIT";
 const CHECK_NAME: &str = "KTASK_CHECK_NAME";
 const DIAGNOSTIC_TAIL_BYTES: usize = 16 * 1024;
 
+pub(super) enum Purpose {
+    Baseline,
+    Verification,
+}
+
 pub(super) fn run(
     service: &mut Service,
     run: &Run,
@@ -34,7 +39,12 @@ pub(super) fn run(
     checks: &[Check],
     // The source being verified and the commit its change starts from.
     (tree, base): (&str, &str),
+    purpose: Purpose,
 ) -> Result<Outcome> {
+    let review_base = match purpose {
+        Purpose::Baseline => None,
+        Purpose::Verification => Some(base),
+    };
     let mut evidence = String::new();
     for (index, check) in checks.iter().enumerate() {
         let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
@@ -62,7 +72,9 @@ pub(super) fn run(
             Some(failed) => return Ok(failed),
             None => {}
         }
-        if let Some(source) = service.reuse_check(run, &check, (tree, base), &ctx.paths.state)? {
+        if let Some(source) =
+            service.reuse_check(run, &check, (tree, review_base), &ctx.paths.state)?
+        {
             service.note(
                 run,
                 &format!(
