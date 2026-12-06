@@ -136,7 +136,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planning model: cl│artifact_attempt_files: 6 files (instance default) · ceiling 24 files ·     │                    │
 │  Execution model: c│used 4 files                                                                │                    │
 │  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
-│  Validation model: │664 bytes                                                                   │                    │
+│  Validation model: │738 bytes                                                                   │                    │
 │  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
 │  Work categories: 0│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
 │  Review lens overri│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
@@ -247,7 +247,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Planning model: cl│artifact_attempt_files: 6 files (project override) · ceiling 24 files ·     │                    │
 │  Execution model: c│used 4 files                                                                │                    │
 │  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
-│  Validation model: │664 bytes                                                                   │                    │
+│  Validation model: │738 bytes                                                                   │                    │
 │  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
 │  Work categories: 0│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
 │  Review lens overri│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
@@ -356,7 +356,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││artifact_attempt_files: 7 files (project override) · ceiling 28 files ·     ││
 ││used 4 files                                                                ││
 ││output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    ││
-││664 bytes                                                                   ││
+││738 bytes                                                                   ││
 ││Limit to edit                                                               ││
 ││< scratch_bytes >   click / Space to change                                 ││
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││
@@ -431,7 +431,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ││artifact_attempt_files: 4 files (project override) · ceiling 16 files ·     ││
 ││used 4 files                                                                ││
 ││output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    ││
-││664 bytes                                                                   ││
+││738 bytes                                                                   ││
 ││Limit to edit                                                               ││
 ││< scratch_bytes >   click / Space to change                                 ││
 ││Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  ││

@@ -301,6 +301,11 @@ pub struct Step {
 
 pub(crate) enum AssessmentNote<'a> {
     Review(&'a str),
+    /// The final judge's direction call, stored with its verdict.
+    Direction {
+        round: i64,
+        direction: &'a super::direction::Direction,
+    },
     Repair {
         claim: &'a str,
         summary: Option<&'a str>,
@@ -2045,6 +2050,10 @@ impl Service {
         }
         let review_summary = match note {
             Some(AssessmentNote::Review(summary)) => Some(summary),
+            Some(AssessmentNote::Direction { round, direction }) => {
+                super::direction::record(&tx, step.id, round, direction)?;
+                None
+            }
             Some(AssessmentNote::Repair { claim, summary }) => {
                 super::repair_round::finish_worker(&tx, step, claim, summary)?;
                 None

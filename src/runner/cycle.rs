@@ -387,11 +387,19 @@ fn phases(
                     )?;
                 } else if matches!(progress.phase, Phase::Validate | Phase::Decide) {
                     prepare_blocker_repair(progress, &report);
-                    let summary = serde_json::from_str::<serde_json::Value>(&report)
+                    let explanation = serde_json::from_str::<serde_json::Value>(&report)
                         .ok()
                         .and_then(|result| {
                             repair_round::summary(result["assessment"]["repair_summary"].as_str()?)
                         });
+                    // A redirect is an ordinary repair round with a different plan: the
+                    // remediator is not involved and the task is not remediated.
+                    let summary = match redirect(&report) {
+                        Some((_, plan)) => {
+                            repair_round::redirect_summary(explanation.as_deref(), &plan)
+                        }
+                        None => explanation,
+                    };
                     service.save_repair_round(
                         run,
                         progress,
@@ -530,6 +538,13 @@ fn final_judge_notes(service: &Service, run: &Run, progress: &Progress) -> Resul
                 "\nSupervisor advisory (a signal to investigate, not a verdict): {advisory}"
             ));
         }
+    }
+    notes.push_str(&service.direction_digest(run)?);
+    let answers = service.answers(run)?;
+    if !answers.is_empty() {
+        notes.push_str(&format!(
+            "\nOwner questions and answers of this attempt:\n{answers}"
+        ));
     }
     notes.push_str(&service.queue_digest(run.task)?);
     Ok(notes)
@@ -683,12 +698,29 @@ pub(super) fn request_fixes(
 
 fn prepare_blocker_repair(progress: &mut Progress, report: &str) {
     progress.round += 1;
-    progress.context = format!(
-        "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
-        progress.round,
-    );
+    progress.context = match redirect(report) {
+        Some((evidence, plan)) => format!(
+            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. The final judge found the direction is not improving and redirects the work. Follow its plan: drop what it names, take the different approach, use the existing component it names and prove the result as it says. You may delete or replace your earlier code. Preserve useful work and the full goal.\nRedirect plan:\n{plan}\nDirection evidence:\n{evidence}\nBlockers (scope only; not proof of current success):\n{report}",
+            progress.round,
+        ),
+        None => format!(
+            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
+            progress.round,
+        ),
+    };
     progress.phase = Phase::Fix;
     progress.why.clear();
+}
+
+/// The evidence and plan of a redirect in the final judge's report, when it made one.
+fn redirect(report: &str) -> Option<(String, String)> {
+    let value = serde_json::from_str::<serde_json::Value>(report).ok()?;
+    let direction = &value["assessment"]["direction"];
+    (direction["call"] == "not_improving").then_some(())?;
+    Some((
+        direction["evidence"].as_str()?.trim().to_owned(),
+        direction["plan"].as_str()?.trim().to_owned(),
+    ))
 }
 
 /// Lead with a blocker the final judge kept, falling back to its summary.

@@ -6,6 +6,7 @@ use super::{
 use crate::{
     app::{App, Output},
     application::{
+        direction::{Recorded, one_line},
         limits,
         progress::REPAIR_ROUNDS,
         repair_round::sentence_ends,
@@ -113,6 +114,7 @@ fn attempt_path(attempt: &Attempt) -> Cow<'_, Workflow> {
         repair_round: 0,
         repair_reason: None,
         live_repair: None,
+        redirect: None,
         review_summary: None,
         visits,
         loops: Vec::new(),
@@ -345,6 +347,16 @@ pub(super) fn lines(
     } else if let Some(review) = review {
         append_summary(&mut lines, review, columns, tone);
     }
+    if let Some(redirect) = path
+        .filter(|_| recorded_current.is_some())
+        .and_then(|p| p.redirect.as_ref())
+    {
+        lines.extend(
+            redirect_rows(redirect, columns)
+                .into_iter()
+                .map(|line| Line::styled(line, Style::new().fg(tone))),
+        );
+    }
     let reason = reason.or_else(|| {
         if active.is_some() || review.is_some() {
             return None;
@@ -411,6 +423,23 @@ pub(super) fn lines(
         append_summary(&mut lines, &format!("Version {version}"), columns, tone);
     }
     lines
+}
+
+/// The judge's evidence for a redirect in force, at most two rows.
+fn redirect_rows(redirect: &Recorded, columns: usize) -> Vec<String> {
+    let text = format!(
+        "Direction · round {} · not improving, redirected: {}",
+        redirect.round,
+        one_line(&redirect.evidence)
+    );
+    let mut rows = wrapped(&text, columns.max(1));
+    if rows.len() > 2 {
+        rows.truncate(2);
+        if let Some(last) = rows.last_mut() {
+            *last = shortened(&format!("{last}…"), columns);
+        }
+    }
+    rows
 }
 
 fn append_summary(lines: &mut Vec<Line<'static>>, summary: &str, columns: usize, tone: Color) {

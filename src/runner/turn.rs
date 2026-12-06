@@ -13,6 +13,7 @@ use super::{
 use crate::{
     application::{
         Filing, FollowUp, ModelConfig, ROLES, Service,
+        direction::Call,
         execution::{AssessmentNote, Run, Step},
         knowledge::Audience,
         repair_round,
@@ -373,6 +374,12 @@ fn answered_turn(
             return Ok(Outcome::Failed("protocol", e.to_string()));
         }
     };
+    // Every final-judge verdict says whether the work is getting closer to done.
+    if role == "validation" && assessment.outcome != "blocked" && assessment.direction.is_none() {
+        let message = "The final judge gave no direction call".to_owned();
+        service.finish_step(step, false, &message)?;
+        return Ok(Outcome::Failed("protocol", message));
+    }
     if assessment.outcome == "blocked" {
         service.finish_assessment(step, false, &assessment.summary, None)?;
         let question = assessment.question.expect("validated");
@@ -536,12 +543,21 @@ fn record_assessment(
         drop_reraised(service, run, &mut assessment)?;
     }
     let lens = ask.lens.map(|turn| turn.lens);
+    // The final judge's call; a call that is not improving blocks like a critical finding.
+    let direction = match (role, &assessment.direction) {
+        ("validation", Some(direction)) => Some(direction.stored()?),
+        _ => None,
+    };
+    let redirected = direction
+        .as_ref()
+        .is_some_and(|d| d.call != Call::Improving);
     let critical = assessment.criteria.iter().any(|c| !c.passed)
         || assessment
             .findings
             .iter()
             .any(|f| f.severity == agent::Severity::Critical)
-        || assessment.outcome == "failed";
+        || assessment.outcome == "failed"
+        || redirected;
     // Minor, deferred and dropped findings are recorded with the accepted result; only
     // critical ones cost a round. A worker's self-assessment never does: the supervisor's checks and the
     // independent judges are the gate, and the worker leaves the full check to the supervisor.
@@ -560,6 +576,18 @@ fn record_assessment(
         None => assessment.summary.clone(),
     };
     let accepted = role == "validation" && !needs_work;
+    if let Some(direction) = &direction {
+        summary.push_str(&format!(
+            "\nDirection · {}: {}",
+            direction.call, direction.evidence
+        ));
+        if let Some(plan) = &direction.plan {
+            summary.push_str(&format!("\nRedirect plan: {plan}"));
+        }
+        if let Some(question) = &direction.question {
+            summary.push_str(&format!("\nQuestion for the owner: {question}"));
+        }
+    }
     for finding in &assessment.findings {
         let severity = match finding.severity {
             agent::Severity::Critical => "Critical",
@@ -598,12 +626,14 @@ fn record_assessment(
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
-        let note = match role {
-            "repair" if !not_caused => Some(AssessmentNote::Repair {
+        let round = service.progress(run)?.map_or(0, |progress| progress.round);
+        let note = match (role, &direction) {
+            ("repair", _) if !not_caused => Some(AssessmentNote::Repair {
                 claim: &claim,
                 summary: explanation.as_deref(),
             }),
-            "review" if needs_work => explanation.as_deref().map(AssessmentNote::Review),
+            ("review", _) if needs_work => explanation.as_deref().map(AssessmentNote::Review),
+            (_, Some(direction)) => Some(AssessmentNote::Direction { round, direction }),
             _ => None,
         };
         service.finish_assessment(step, needs_work, &summary, note)?;
@@ -618,6 +648,9 @@ fn record_assessment(
         "step_id": step.id, "role": role, "assessment": assessment,
     })
     .to_string();
+    if let Some(question) = direction.and_then(|d| d.question) {
+        return Ok(Outcome::Question(question));
+    }
     Ok(if not_caused && ask.supervisor_repair.is_some() {
         Outcome::Failed("agent", claim)
     } else if not_caused {

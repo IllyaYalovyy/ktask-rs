@@ -70,7 +70,7 @@ if [ "$model" = review ] && [ -f "$HOME/hold-review" ]; then
  touch "$HOME/review-started"
  while [ -f "$HOME/hold-review" ]; do sleep 0.05; done
 fi
-reply '{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Verified result.txt\"}],\"findings\":[]}'
+reply '{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"direction\":{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null},\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Verified result.txt\"}],\"findings\":[]}'
 "#;
 
 fn setup() -> Result<Fixture> {

@@ -37,14 +37,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Waiting for the planner on message #2         ││Goal: Create result.txt containing verified     │
-│• Entered Validate                              ││Proof: result.txt contains verified             │
+│• Direction · round 0 · improving: The work is  ││Proof: result.txt contains verified             │
+│  closer to done.                               ││                                                │
+│• Entered Validate                              ││                                                │
 │• Entered Review                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Implement                             ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -67,13 +67,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Planner wait ended for message #2             ││Goal: Create result.txt containing verified     │
 │• Waiting for the planner on message #2         ││Proof: result.txt contains verified             │
+│• Direction · round 0 · improving: The work is  ││                                                │
+│  closer to done.                               ││                                                │
 │• Entered Validate                              ││                                                │
 │• Entered Review                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -94,22 +94,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ✓ Validate×2 <t> → ▶ Commit <t> → – Push                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ╭ Late discussion ───────────────────────────────────────────────────────────╮r Details]╮
-│• Entered │Owner · <date> · planner replied · next attempt only                        │ified     │
-│• Entered │After the final boundary                                                    │          │
+│• Directio│Owner · <date> · planner replied · next attempt only                        │ified     │
+│  closer t│After the final boundary                                                    │          │
 │• Entered │                                                                            │          │
 │• Entered │planner codex/planning · <date>                                             │          │
-│• Planner │Discuss this in the next attempt.                                           │          │
-│• Waiting │Action                                                                      │          │
-│• Entered │< Reply >   click / Space to change                                         │          │
-│• Entered │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
+│• Entered │Discuss this in the next attempt.                                           │          │
+│• Entered │Action                                                                      │          │
+│• Planner │< Reply >   click / Space to change                                         │          │
+│• Waiting │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │          │
+│• Directio│                                                                            │          │
+│  closer t│[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │• Entered │                                                                            │          │
-│• Entered │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-│• Current │                                                                            │          │
-│• Task cre╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Entered ╰────────────────────────────────────────────────────────────────────────────╯          │
+│• Entered Verify                                ││                                                │
+│• Entered Implement                             ││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• Task created                                  ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
 
@@ -169,13 +169,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Waiting for the planner on message #2                             ││Goal: Create result.txt containing verified                         │
-│• Entered Validate                                                  ││Proof: result.txt contains verified                                 │
+│• Direction · round 0 · improving: The work is closer to done.      ││Proof: result.txt contains verified                                 │
+│• Entered Validate                                                  ││                                                                    │
 │• Entered Review                                                    ││                                                                    │
 │• Entered Verify                                                    ││                                                                    │
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -216,12 +216,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Planner wait ended for message #2                                 ││Goal: Create result.txt containing verified                         │
 │• Waiting for the planner on message #2                             ││Proof: result.txt contains verified                                 │
+│• Direction · round 0 · improving: The work is closer to done.      ││                                                                    │
 │• Entered Validate                                                  ││                                                                    │
 │• Entered Review                                                    ││                                                                    │
 │• Entered Verify                                                    ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -260,20 +260,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ✓ Implement×2 <t> → ✓ Verify×2 (reused from #1) → ✓ Review×2 <t> → ✓ Validate×2 <t> → ▶ Commit <t> → – Push    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Entered Validate                                                  ││Goal: Create result.txt containing verified                         │
-│• Entered Review                                                    ││Proof: result.txt contains verified                                 │
+│• Direction · round 0 · improving: The work is closer to done.      ││Goal: Create result.txt containing verified                         │
+│• Entered Validate                                                  ││Proof: result.txt contains verified                                 │
+│• Entered Review                                                    ││                                                                    │
 │• Entered Verify                                                    ││                                                                    │
 │• Entered Implement                                                 ││                                                                    │
 │• Planner wait ended for message #2                                 ││                                                                    │
 │• Waiting for the planner on message #2                             ││                                                                    │
+│• Direction · round 0 · improving: The work is closer to done.      ││                                                                    │
 │• Entered Validate                                                  ││                                                                    │
-│• Entered Review                                                    ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
-│• Entered Implement           ╭ Late discussion ───────────────────────────────────────────────────────────╮                              │
-│• Current task attempt recorde│Owner · <date> · planner replied · next attempt only                        │                              │
-│• Task created                │After the final boundary                                                    │                              │
-│                              │                                                                            │                              │
-│                              │planner codex/planning · <date>                                             │                              │
+│• Entered Review              ╭ Late discussion ───────────────────────────────────────────────────────────╮                              │
+│• Entered Verify              │Owner · <date> · planner replied · next attempt only                        │                              │
+│• Entered Implement           │After the final boundary                                                    │                              │
+│• Current task attempt recorde│                                                                            │                              │
+│• Task created                │planner codex/planning · <date>                                             │                              │
 │                              │Discuss this in the next attempt.                                           │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │

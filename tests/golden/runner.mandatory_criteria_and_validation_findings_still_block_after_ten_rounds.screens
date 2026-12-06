@@ -10,13 +10,13 @@
 │Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Validate               ││Goal: Create result.txt containi…│
-│• Entered Review                 ││Proof: result.txt contains verif…│
-│• Entered Verify                 ││                                 │
+│• Direction · round 10 ·         ││Goal: Create result.txt containi…│
+│  improving: The work is closer… ││Proof: result.txt contains verif…│
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
-│• Entered Validate               ││                                 │
+│• Direction · round 9 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
@@ -35,7 +35,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │remediator takes over                                               │
 │#174 [stdout] Validation verdict · changes requested: Mandatory     │
 │proof is missing                                                    │
-│Validation criterion verdict #1 · needs work: Required boundary     │
+│Validation verdict · direction · improving: The work is closer to   │
 │Find output                                                         │
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
@@ -56,13 +56,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Validate               ││Goal: Create result.txt containi…│
-│• Entered Review                 ││Proof: result.txt contains verif…│
-│• Entered Verify                 ││                                 │
+│• Direction · round 10 ·         ││Goal: Create result.txt containi…│
+│  improving: The work is closer… ││Proof: result.txt contains verif…│
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
-│• Entered Validate               ││                                 │
+│• Direction · round 9 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
@@ -81,7 +81,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │remediator takes over                                               │
 │#174 [stdout] Validation verdict · changes requested: Mandatory     │
 │proof is missing                                                    │
-│Validation criterion verdict #1 · needs work: Required boundary     │
+│Validation verdict · direction · improving: The work is closer to   │
 │Find output                                                         │
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │

@@ -9,8 +9,9 @@
 │rebase. Git reported: Rebasing (1/1) error: could not apply xxxxxxx... ktask: task #1, attempt #1                               │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
-│• Entered Validate                                             ││Goal: Create result.txt containing verified                    │
-│• Entered Review                                               ││Proof: result.txt contains verified                            │
+│• Direction · round 0 · improving: The work is closer to done. ││Goal: Create result.txt containing verified                    │
+│• Entered Validate                                             ││Proof: result.txt contains verified                            │
+│• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Back to Pending; the next Run starts fresh                   ││                                                               │
@@ -18,14 +19,13 @@
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
+│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
 │• Entered Validate                                             ││                                                               │
 │• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │
 │• Entered Implement                                            ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Task created                                                 ││                                                               │
-│                                                               ││                                                               │
-│                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
@@ -48,6 +48,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                   ││Goal: Create result.txt containing verified                    │
 │• Pause requested; stopping worker                             ││Proof: result.txt contains verified                            │
+│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
 │• Entered Validate                                             ││                                                               │
 │• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │
@@ -57,14 +58,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
+│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
 │• Entered Validate                                             ││                                                               │
 │• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │
 │• Entered Implement                                            ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Task created                                                 ││                                                               │
-│                                                               ││                                                               │
-│                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │

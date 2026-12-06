@@ -308,6 +308,8 @@ fn evidence(
             ""
         }
     ));
+    // The final judge's calls on the way here, so a redirect already tried is not repeated.
+    notes.push_str(&service.direction_digest(run)?);
     // What is already queued, so a deferred problem is never filed twice.
     notes.push_str(&service.queue_digest(run.task)?);
     Ok((evidence, notes))

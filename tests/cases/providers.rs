@@ -51,7 +51,7 @@ case "$prompt" in *"You are the remediator"*)
 esac
 if [ "$model" = validation ] && [ -f "$HOME/review-failed" ] && [ ! -f "$HOME/blocker-confirmed" ]; then
  touch "$HOME/blocker-confirmed"
- reply '{"outcome":"changes_requested","summary":"The boundary blocks","question":null,"criteria":[{"ordinal":1,"passed":false,"evidence":"Boundary fails"}],"findings":[{"severity":"critical","description":"result.txt:1: missing boundary; write verified"}]}'
+ reply '{"outcome":"changes_requested","summary":"The boundary blocks","question":null,"direction":{"call":"improving","evidence":"The work is closer to done.","plan":null,"question":null},"criteria":[{"ordinal":1,"passed":false,"evidence":"Boundary fails"}],"findings":[{"severity":"critical","description":"result.txt:1: missing boundary; write verified"}]}'
 fi
 if [ "$mode" = question ] && [ "$model" = remediation ]; then
  reply '{"judgment":{"action":"escalate","reason":"Only the owner knows which content to use"}}'
@@ -61,7 +61,7 @@ if [ "$mode" = question ]; then
 fi
 if [ "$mode" = review-once ] && [ "$model" = review ] && [ ! -f "$HOME/review-failed" ]; then
  touch "$HOME/review-failed"
- reply '{"outcome":"changes_requested","summary":"Fix the boundary","question":null,"criteria":[{"ordinal":1,"passed":false,"evidence":"Boundary fails"}],"findings":[{"severity":"critical","description":"result.txt:1: missing boundary; write verified"}]}'
+ reply '{"outcome":"changes_requested","summary":"Fix the boundary","question":null,"direction":{"call":"improving","evidence":"The work is closer to done.","plan":null,"question":null},"criteria":[{"ordinal":1,"passed":false,"evidence":"Boundary fails"}],"findings":[{"severity":"critical","description":"result.txt:1: missing boundary; write verified"}]}'
 fi
 case "$model" in review|validation) printf tampered > result.txt 2>/dev/null; echo "$?" >> "$HOME/judge-writes";; esac
 case "$model" in execution|remediation)
@@ -69,7 +69,7 @@ case "$model" in execution|remediation)
  printf 'verified\n' > result.txt
  printf '%s\n' '{"type":"user","message":{"content":[{"type":"tool_result","content":"wrote result.txt"}]}}';;
 esac
-reply '{"outcome":"complete","summary":"Verified result","question":null,"criteria":[{"ordinal":1,"passed":true,"evidence":"Inspected result.txt"}]}'
+reply '{"outcome":"complete","summary":"Verified result","question":null,"direction":{"call":"improving","evidence":"The work is closer to done.","plan":null,"question":null},"criteria":[{"ordinal":1,"passed":true,"evidence":"Inspected result.txt"}]}'
 "#;
 
 const OPENCODE: &str = r#"#!/bin/sh
@@ -121,7 +121,7 @@ case "$model" in execution|remediation)
  step tool-calls
  ev step_start '{}';;
 esac
-ev text '{"text":"```json\n{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Inspected result.txt\"}]}\n```"}'
+ev text '{"text":"```json\n{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"direction\":{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null},\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Inspected result.txt\"}]}\n```"}'
 step stop
 "#;
 

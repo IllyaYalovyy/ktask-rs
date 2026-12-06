@@ -34,6 +34,20 @@
   Name each blocker and give their total when there are several. If the summary is missing,
   name the step and check and point to the log. Label the worker's change statement as
   unverified until the next result. Keep each repair summary in Path, History and ktask current.
+- Every final-judge verdict, from round 1 on, ends with a direction call and its evidence: is the
+  work getting closer to done, and is this the right direction? Improving means fewer or smaller
+  blockers, more criteria met and a change not growing without reason. Not improving means the same
+  behaviour blocked again, new blockers created by the last repair, the change growing after the
+  first passing check, or an approach that duplicates a tool or component that owns the behaviour.
+  Not improving, or a wrong approach, is a redirect with a plan: what to drop, the different
+  approach, which existing component owns the behaviour and how to prove it. The worker's next
+  round follows the plan and may delete or replace its earlier code; reviewers judge the new
+  approach against the criteria. A redirect is an ordinary repair round and never marks the task
+  remediated. When the only better direction would change an explicit requirement, the judge asks
+  the owner one question with the smaller alternative and its cost; the attempt waits and the
+  answer resumes it. Calls are stored per round, carry across attempts, restarts and replans, and
+  show in Current's Workflow rail and Activity. REPAIR says to follow a redirect plan instead of
+  repairing in place.
 - A filed finding becomes a draft at the end of the queue, always a draft for the owner to
   approve, and always one task for one problem: never a list. Its title is `[finding #N]`
   (the task it was found in) and the problem in one actionable line; its description says

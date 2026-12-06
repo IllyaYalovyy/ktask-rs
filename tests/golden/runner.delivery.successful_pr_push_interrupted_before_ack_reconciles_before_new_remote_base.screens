@@ -11,12 +11,12 @@
 │  attempt for resume             ││Proof: result.txt contains verif…│
 │• Pause requested; stopping      ││                                 │
 │  worker                         ││                                 │
+│• Direction · round 0 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -55,14 +55,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Direction · round 0 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -91,14 +91,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded╭ Attempt workflow ──────────────────────────────────────────────────────────╮ified               │
 │• Pause requested; s│#1 Reconcile pushed checkpoint                                              │                    │
-│• Entered Validate  │                                                                            │                    │
-│• Entered Review    │Attempt 1 · Paused                                                          │                    │
-│• Entered Verify    │Current · Push · waiting                                                    │                    │
-│• Entered Implement │✓ Setup · passed · <t>                                                      │                    │
-│• Current task attem│✓ Implement · passed · <t>                                                  │                    │
-│• Task created      │✓ Verify · passed · <t> · build · executed                                  │                    │
-│                    │✓ Review · passed · <t>                                                     │                    │
-│                    │✓ Validate · passed · <t>                                                   │                    │
+│• Direction · round │                                                                            │                    │
+│  done.             │Attempt 1 · Paused                                                          │                    │
+│• Entered Validate  │Current · Push · waiting                                                    │                    │
+│• Entered Review    │✓ Setup · passed · <t>                                                      │                    │
+│• Entered Verify    │✓ Implement · passed · <t>                                                  │                    │
+│• Entered Implement │✓ Verify · passed · <t> · build · executed                                  │                    │
+│• Current task attem│✓ Review · passed · <t>                                                     │                    │
+│• Task created      │✓ Validate · passed · <t>                                                   │                    │
 │                    │✓ Commit · passed · <t>                                                     │                    │
 │                    │× Push · interrupted · <t>                                                  │                    │
 │                    │                                                                            │                    │

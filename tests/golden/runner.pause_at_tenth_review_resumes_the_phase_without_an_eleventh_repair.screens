@@ -9,22 +9,22 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Entered Verify                                          ││Goal: Create result.txt containing verified               │
 │• Entered Repair                                          ││Proof: result.txt contains verified                       │
+│• Direction · round 9 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
+│• Direction · round 8 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
+│• Direction · round 7 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Repair                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Repair                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
+│• Direction · round 6 · improving: The work is closer to  ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
@@ -42,18 +42,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
+│• Direction · round 9 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
+│• Direction · round 8 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Repair                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Repair                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Repair                                          ││                                                          │
+│• Direction · round 7 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Verify                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯

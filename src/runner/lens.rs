@@ -211,6 +211,7 @@ mod tests {
                     task: None,
                 })
                 .collect(),
+            direction: None,
         }
     }
 

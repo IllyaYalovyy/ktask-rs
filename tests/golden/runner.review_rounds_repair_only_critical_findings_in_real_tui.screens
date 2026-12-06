@@ -79,13 +79,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Validate               ││Goal: Create result.txt containi…│
-│• Entered Review                 ││Proof: result.txt contains verif…│
-│• Entered Verify                 ││                                 │
+│• Direction · round 10 ·         ││Goal: Create result.txt containi…│
+│  improving: The work is closer… ││Proof: result.txt contains verif…│
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
-│• Entered Validate               ││                                 │
+│• Direction · round 9 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 Run started
@@ -194,22 +194,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │rounds and the remediator's turns are used up; what to accept or change is your decision.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
-│• Entered Validate                                        ││Goal: Create result.txt containing verified               │
-│• Entered Review                                          ││Proof: result.txt contains verified                       │
-│• Entered Verify                                          ││                                                          │
+│• Direction · round 10 · improving: The work is closer to ││Goal: Create result.txt containing verified               │
+│  done.                                                   ││Proof: result.txt contains verified                       │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
+│• Direction · round 9 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
+│• Direction · round 8 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Review                                          ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Validate                                        ││                                                          │
+│• Direction · round 7 · improving: The work is closer to  ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 Run started

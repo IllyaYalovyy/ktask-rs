@@ -537,6 +537,7 @@ mod tests {
                 report: Some("Supervisor said".into()),
                 repair: None,
                 repair_rounds: Vec::new(),
+                direction_calls: Vec::new(),
                 observer_handoff: None,
                 observer_blocker: None,
                 worker_claim: None,

@@ -11,12 +11,12 @@
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
 │  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Direction · round 0 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -56,14 +56,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Direction · round 0 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -92,14 +92,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────╭ Attempt workflow ──────────────────────────────────────────────────────────╮─────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxx│#1 Deliver the approved release                                             │ified               │
 │  xxxxxxxx          │                                                                            │                    │
-│• Entered Validate  │Attempt 1 · Running                                                         │                    │
-│• Entered Review    │✓ Setup · passed · <t>                                                      │                    │
-│• Entered Verify    │✓ Implement · passed · <t>                                                  │                    │
-│• Entered Implement │✓ Verify · passed · <t> · build · executed                                  │                    │
-│• Current task attem│✓ Review · passed · <t>                                                     │                    │
-│• Task created      │✓ Validate · passed · <t>                                                   │                    │
-│                    │✗ Commit · failed · <t>                                                     │                    │
-│                    │✓ Repair · passed · <t>                                                     │                    │
+│• Direction · round │Attempt 1 · Running                                                         │                    │
+│  done.             │✓ Setup · passed · <t>                                                      │                    │
+│• Entered Validate  │✓ Implement · passed · <t>                                                  │                    │
+│• Entered Review    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│• Entered Verify    │✓ Review · passed · <t>                                                     │                    │
+│• Entered Implement │✓ Validate · passed · <t>                                                   │                    │
+│• Current task attem│✗ Commit · failed · <t>                                                     │                    │
+│• Task created      │✓ Repair · passed · <t>                                                     │                    │
 │                    │↶ Commit → Repair · The checked release manifest is missing                 │                    │
 │                    │▶ Repair · active · <t>                                                     │                    │
 │                    │                                                                            │                    │
@@ -211,12 +211,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
 │  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Direction · round 0 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -256,14 +256,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Direction · round 0 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -292,14 +292,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────│#1 Deliver the approved release                                             │─────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxx│                                                                            │ified               │
 │  xxxxxxxx          │Attempt 1 · Running                                                         │                    │
-│• Entered Validate  │✓ Setup · passed · <t>                                                      │                    │
-│• Entered Review    │✓ Implement · passed · <t>                                                  │                    │
-│• Entered Verify    │✓ Verify · passed · <t> · build · executed                                  │                    │
-│• Entered Implement │✓ Review · passed · <t>                                                     │                    │
-│• Current task attem│✓ Validate · passed · <t>                                                   │                    │
-│• Task created      │✓ Commit · passed · <t>                                                     │                    │
-│                    │✗ Push · failed · <t>                                                       │                    │
-│                    │✓ Repair · passed · <t>                                                     │                    │
+│• Direction · round │✓ Setup · passed · <t>                                                      │                    │
+│  done.             │✓ Implement · passed · <t>                                                  │                    │
+│• Entered Validate  │✓ Verify · passed · <t> · build · executed                                  │                    │
+│• Entered Review    │✓ Review · passed · <t>                                                     │                    │
+│• Entered Verify    │✓ Validate · passed · <t>                                                   │                    │
+│• Entered Implement │✓ Commit · passed · <t>                                                     │                    │
+│• Current task attem│✗ Push · failed · <t>                                                       │                    │
+│• Task created      │✓ Repair · passed · <t>                                                     │                    │
 │                    │↶ Push → Repair · The checked release manifest is missing                   │                    │
 │                    │▶ Repair · active · <t>                                                     │                    │
 │                    │                                                                            │                    │
@@ -411,12 +411,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
 │  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
+│• Direction · round 0 ·          ││                                 │
+│  improving: The work is closer… ││                                 │
 │• Entered Validate               ││                                 │
 │• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -456,14 +456,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Direction · round 0 · improving: The work is closer to  ││                                                          │
+│  done.                                                   ││                                                          │
 │• Entered Validate                                        ││                                                          │
 │• Entered Review                                          ││                                                          │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -492,14 +492,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────│#1 Deliver the approved release                                             │─────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxx│                                                                            │ified               │
 │  xxxxxxxx          │Attempt 1 · Running                                                         │                    │
-│• Entered Validate  │✓ Setup · passed · <t>                                                      │                    │
-│• Entered Review    │✓ Implement · passed · <t>                                                  │                    │
-│• Entered Verify    │✓ Verify · passed · <t> · build · executed                                  │                    │
-│• Entered Implement │✓ Review · passed · <t>                                                     │                    │
-│• Current task attem│✓ Validate · passed · <t>                                                   │                    │
-│• Task created      │✓ Commit · passed · <t>                                                     │                    │
-│                    │✓ Push · passed · <t>                                                       │                    │
-│                    │✗ PR · failed · <t>                                                         │                    │
+│• Direction · round │✓ Setup · passed · <t>                                                      │                    │
+│  done.             │✓ Implement · passed · <t>                                                  │                    │
+│• Entered Validate  │✓ Verify · passed · <t> · build · executed                                  │                    │
+│• Entered Review    │✓ Review · passed · <t>                                                     │                    │
+│• Entered Verify    │✓ Validate · passed · <t>                                                   │                    │
+│• Entered Implement │✓ Commit · passed · <t>                                                     │                    │
+│• Current task attem│✓ Push · passed · <t>                                                       │                    │
+│• Task created      │✗ PR · failed · <t>                                                         │                    │
 │                    │✓ Repair · passed · <t>                                                     │                    │
 │                    │↶ PR → Repair · The checked release manifest is missing                     │                    │
 │                    │▶ Repair · active · <t>                                                     │                    │

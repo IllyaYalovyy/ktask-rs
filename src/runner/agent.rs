@@ -35,6 +35,66 @@ pub struct Assessment {
     pub criteria: Vec<Evidence>,
     #[serde(default)]
     pub findings: Vec<Finding>,
+    /// The final judge's call on this round; null for every other role.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub direction: Option<Direction>,
+}
+
+/// Whether the work is getting closer to done, as the final judge states it.
+#[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Heading {
+    Improving,
+    NotImproving,
+}
+
+/// The final judge's direction call with its evidence. A call that is not improving carries
+/// the redirect plan, or, when the only better direction would change an explicit
+/// requirement, the one question for the owner.
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Direction {
+    pub call: Heading,
+    pub evidence: String,
+    pub plan: Option<String>,
+    pub question: Option<String>,
+}
+
+fn filled(text: &Option<String>) -> Option<&str> {
+    text.as_deref()
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+}
+
+impl Direction {
+    /// The call as the supervisor stores and acts on it, or why it is malformed.
+    pub fn stored(&self) -> Result<crate::application::direction::Direction> {
+        use crate::application::direction::{Call, Direction};
+        let (plan, question) = (filled(&self.plan), filled(&self.question));
+        let malformed = |reason| Err(Error::Conflict(format!("Invalid direction call: {reason}")));
+        if self.evidence.trim().is_empty() {
+            return malformed("it gives no evidence");
+        }
+        let (call, plan, question) = match (self.call, plan, question) {
+            (Heading::Improving, None, None) => (Call::Improving, None, None),
+            (Heading::Improving, ..) => {
+                return malformed("an improving call carries no plan or question");
+            }
+            (Heading::NotImproving, Some(plan), None) => (Call::Redirect, Some(plan), None),
+            (Heading::NotImproving, None, Some(question)) => (Call::Question, None, Some(question)),
+            (Heading::NotImproving, ..) => {
+                return malformed(
+                    "a call that is not improving carries a plan or a question, not both or neither",
+                );
+            }
+        };
+        Ok(Direction {
+            call,
+            evidence: self.evidence.trim().to_owned(),
+            plan: plan.map(str::to_owned),
+            question: question.map(str::to_owned),
+        })
+    }
 }
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -442,8 +502,9 @@ pub(super) fn readonly_proposal_while(
 pub const NOT_CAUSED: &str = "not_caused";
 
 pub fn schema() -> Value {
-    json!({"type":"object","additionalProperties":false,"required":["outcome","summary","repair_summary","question","criteria","findings"],"properties":{
+    json!({"type":"object","additionalProperties":false,"required":["outcome","summary","repair_summary","question","criteria","findings","direction"],"properties":{
         "outcome":{"type":"string","enum":["complete","changes_requested","blocked","not_caused"]},
+        "direction":{"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["call","evidence","plan","question"],"properties":{"call":{"type":"string","enum":["improving","not_improving"]},"evidence":{"type":"string"},"plan":{"type":["string","null"]},"question":{"type":["string","null"]}}}]},
         "summary":{"type":"string"},"repair_summary":{"type":["string","null"]},"question":{"type":["string","null"]},
         "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description","task"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred","dropped"]},"description":{"type":"string"},"task":{"anyOf":[{"type":"null"},follow_up_schema()]}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
@@ -533,6 +594,9 @@ pub fn assessment(stream: &Stream, count: usize) -> Result<Assessment> {
     {
         return Err(Error::Conflict("Agent returned an invalid outcome".into()));
     }
+    if let Some(direction) = &result.direction {
+        direction.stored()?;
+    }
     if result.outcome == "blocked" {
         if result.question.as_ref().is_none_or(|s| s.trim().is_empty()) {
             return Err(Error::Conflict("Blocked agent omitted its question".into()));
@@ -596,6 +660,21 @@ pub fn display(reply: &str, role: &str) -> String {
     if let Some(summary) = a.repair_summary.as_deref().and_then(repair_round::summary) {
         lines.push(format!("{claim} · repair summary: {summary}"));
     }
+    if role == "validation"
+        && let Some(direction) = a.direction.as_ref().and_then(|d| d.stored().ok())
+    {
+        lines.push(format!(
+            "{claim} · direction · {}: {}",
+            direction.call,
+            crate::application::direction::one_line(&direction.evidence)
+        ));
+        if let Some(plan) = direction.plan.as_deref().or(direction.question.as_deref()) {
+            lines.extend(
+                plan.lines()
+                    .map(|line| format!("{claim} · direction · {line}")),
+            );
+        }
+    }
     for c in &a.criteria {
         let state = if c.passed {
             "claimed pass"
@@ -614,6 +693,54 @@ pub fn display(reply: &str, role: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn call(call: Heading, plan: Option<&str>, question: Option<&str>) -> Direction {
+        Direction {
+            call,
+            evidence: "Criterion 1 was blocked in three rounds.".into(),
+            plan: plan.map(str::to_owned),
+            question: question.map(str::to_owned),
+        }
+    }
+
+    #[test]
+    fn a_direction_call_is_an_improvement_a_redirect_or_a_question() {
+        use crate::application::direction::Call;
+        let stored = |direction: Direction| direction.stored().map(|stored| stored.call);
+        assert_eq!(
+            stored(call(Heading::Improving, None, None)).unwrap(),
+            Call::Improving
+        );
+        assert_eq!(
+            stored(call(Heading::NotImproving, Some("Use Cargo."), None)).unwrap(),
+            Call::Redirect
+        );
+        assert_eq!(
+            stored(call(Heading::NotImproving, None, Some("Drop it?"))).unwrap(),
+            Call::Question
+        );
+        // A blank string is no plan and no question.
+        assert_eq!(
+            stored(call(Heading::NotImproving, Some("  "), Some("Drop it?"))).unwrap(),
+            Call::Question
+        );
+    }
+
+    #[test]
+    fn a_malformed_direction_call_is_refused() {
+        for malformed in [
+            call(Heading::Improving, Some("Use Cargo."), None),
+            call(Heading::Improving, None, Some("Drop it?")),
+            call(Heading::NotImproving, None, None),
+            call(Heading::NotImproving, Some("Use Cargo."), Some("Drop it?")),
+            Direction {
+                evidence: " ".into(),
+                ..call(Heading::Improving, None, None)
+            },
+        ] {
+            assert!(malformed.stored().is_err());
+        }
+    }
 
     fn parse_judgment(text: &str) -> Result<Judgment> {
         parse_remediation(text).map(|reply| reply.judgment)

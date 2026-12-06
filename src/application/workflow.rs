@@ -1,7 +1,7 @@
 //! Read model of the attempt's recorded path. Step results and delivery receipts keep
 //! their own authority. A resumed attempt reads the same records as before the pause.
 use super::{
-    delivery,
+    delivery, direction,
     execution::{ORPHANED_PAUSE, Run, legacy_orphan_report},
     progress::{Decision, Phase, Progress},
     repair_round::{self, RepairRound},
@@ -162,6 +162,8 @@ pub(crate) struct Workflow {
     pub repair_round: i64,
     pub repair_reason: Option<String>,
     pub live_repair: Option<RepairRound>,
+    /// The latest direction call of the attempt when it redirected the work.
+    pub redirect: Option<direction::Recorded>,
     pub review_summary: Option<String>,
     pub visits: Vec<Visit>,
     pub loops: Vec<Loop>,
@@ -562,7 +564,12 @@ fn events(
     })
 }
 
-pub(super) fn read(db: &Connection, attempt: i64, repairs: &[RepairRound]) -> Result<Workflow> {
+pub(super) fn read(
+    db: &Connection,
+    attempt: i64,
+    repairs: &[RepairRound],
+    last_call: Option<&direction::Recorded>,
+) -> Result<Workflow> {
     let AttemptRow {
         state,
         start,
@@ -770,6 +777,9 @@ pub(super) fn read(db: &Connection, attempt: i64, repairs: &[RepairRound]) -> Re
             .unwrap_or(0),
         repair_reason,
         live_repair: repairs.iter().find(|repair| repair.active).cloned(),
+        redirect: last_call
+            .filter(|call| call.call == direction::Call::Redirect)
+            .cloned(),
         review_summary,
         visits,
         loops,

@@ -354,6 +354,8 @@ erDiagram
     tasks o|--o{ events : "task_id, project_id"
     projects ||--o{ events : "project_id"
     events ||--o| repair_rounds : "event_id"
+    attempt_steps ||--o| direction_calls : "step_id"
+    attempts ||--o{ direction_calls : "attempt_id, task_id"
     attempts ||--o{ attempt_output : "attempt_id"
     attempts ||--o| attempt_output_usage : "attempt_id"
     attempts ||--o| output_pruning : "attempt_id"
@@ -1770,6 +1772,30 @@ completes the worker step. The supervisor checks this receipt before accepting t
 
 - PK `(task_id, revision, repair_key)`.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
+
+### direction_calls
+
+The final judge's call at the end of each round: is the work getting closer to done, and is
+this the right direction? One row per validation verdict, written in the transaction that
+finishes its step. A redirect keeps the plan the worker follows in the next round; a question
+keeps what the owner is asked. Reads go by task, so the calls carry across attempts, restarts
+and replans of the same task. A redirect never marks the task remediated.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `step_id` | INTEGER | no | Validation step that made the call. |
+| `attempt_id` | INTEGER | no | Attempt of that step. |
+| `task_id` | INTEGER | no | Task that owns the attempt. |
+| `repair_round` | INTEGER | no | Repair rounds already spent when the verdict was given, from 0 through 10. |
+| `call` | TEXT | no | `improving`, `redirect` (not improving, or the wrong approach) or `question` (the better direction changes a requirement). |
+| `evidence` | TEXT | no | What the judge compared with the earlier rounds. |
+| `plan` | TEXT | yes | Redirect plan: what to drop, the different approach, the component that owns the behaviour and how to prove it. Set exactly for `redirect`. |
+| `question` | TEXT | yes | The one question for the owner, with the smaller alternative and its cost. Set exactly for `question`. |
+| `recorded_at_ms` | INTEGER | no | Unix time in milliseconds when the verdict was recorded. |
+
+- PK `(step_id)`.
+- FK `(step_id)` → `attempt_steps(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 
 ### repair_rounds

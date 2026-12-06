@@ -107,6 +107,16 @@ pub(crate) fn summary(text: &str) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
+/// What Current says about a round that redirects the work: the judge's explanation, or the
+/// first sentence of its plan, behind a label.
+pub(crate) fn redirect_summary(explanation: Option<&str>, plan: &str) -> Option<String> {
+    let first = sentence_ends(plan).next().map_or(plan, |end| &plan[..end]);
+    [explanation, Some(first)]
+        .into_iter()
+        .flatten()
+        .find_map(|text| summary(&format!("Redirect: {text}")))
+}
+
 /// End offsets of plain sentences. Dots inside a name such as `result.txt` stay with the name.
 pub(crate) fn sentence_ends(text: &str) -> impl Iterator<Item = usize> {
     text.match_indices(['.', '!', '?'])

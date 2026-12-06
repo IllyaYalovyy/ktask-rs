@@ -72,6 +72,7 @@ pub mod collection;
 pub mod configuration;
 pub mod delivery;
 pub mod dependency;
+pub(crate) mod direction;
 pub mod discussion;
 pub mod execution;
 pub(crate) mod explanation;
@@ -333,6 +334,8 @@ pub struct Attempt {
     #[serde(skip)]
     pub(crate) workflow: Option<workflow::Workflow>,
     pub(crate) repair_rounds: Vec<repair_round::RepairRound>,
+    /// The final judge's call after each validation, oldest first.
+    pub(crate) direction_calls: Vec<direction::Recorded>,
     /// Most recent completed execution step's claim, separate from supervisor evidence.
     pub worker_claim: Option<String>,
     /// Open question text while the attempt waits for an answer.

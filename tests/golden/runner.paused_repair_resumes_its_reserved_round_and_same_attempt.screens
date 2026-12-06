@@ -8,14 +8,14 @@
 │Validate failed. Repair summary unavailable. See the log.                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Entered Validate                              ││Goal: Create result.txt containing verified     │
-│• Entered Review                                ││Proof: result.txt contains verified             │
+│• Direction · round 0 · improving: The work is  ││Goal: Create result.txt containing verified     │
+│  closer to done.                               ││Proof: result.txt contains verified             │
+│• Entered Validate                              ││                                                │
+│• Entered Review                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Implement                             ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -39,14 +39,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Validate failed. Repair summary unavailable. See the log.           │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Validate               ││Goal: Create result.txt containi…│
-│• Entered Review                 ││Proof: result.txt contains verif…│
+│• Direction · round 0 ·          ││Goal: Create result.txt containi…│
+│  improving: The work is closer… ││Proof: result.txt contains verif…│
+│• Entered Validate               ││                                 │
+│• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Implement              ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
@@ -64,14 +64,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
 │• Pause requested; stopping worker              ││Proof: result.txt contains verified             │
+│• Direction · round 0 · improving: The work is  ││                                                │
+│  closer to done.                               ││                                                │
 │• Entered Validate                              ││                                                │
 │• Entered Review                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Implement                             ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

@@ -13,6 +13,7 @@ fn reply(summary: &str, repair: Option<&str>, blockers: &[&str], criterion_met: 
     json!({
         "outcome": if blockers.is_empty() { "complete" } else { "changes_requested" },
         "summary": summary, "repair_summary": repair, "question": null,
+        "direction": {"call": "improving", "evidence": "The work is closer to done.", "plan": null, "question": null},
         "criteria": [{"ordinal": 1, "passed": criterion_met, "evidence": "Export fixture"}],
         "findings": blockers.iter().map(|description| json!({"severity": "critical", "description":description, "task":null})).collect::<Vec<_>>()
     }).to_string()

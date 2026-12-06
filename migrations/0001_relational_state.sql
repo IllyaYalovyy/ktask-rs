@@ -1046,6 +1046,24 @@ CREATE TABLE repair_rounds (
     CHECK ((stage='verify') = (check_name IS NOT NULL))
 ) STRICT;
 
+-- The final judge's call at the end of every round: is the work getting closer to done, and is
+-- this the right direction? One row per validation verdict. A redirect carries the plan the
+-- worker follows next; a question carries what the owner is asked. Rows are read by task, so
+-- they carry across attempts, restarts and replans.
+CREATE TABLE direction_calls (
+    step_id INTEGER PRIMARY KEY REFERENCES attempt_steps(id),
+    attempt_id INTEGER NOT NULL,
+    task_id INTEGER NOT NULL,
+    repair_round INTEGER NOT NULL CHECK (repair_round BETWEEN 0 AND 10),
+    call TEXT NOT NULL CHECK (call IN ('improving', 'redirect', 'question')),
+    evidence TEXT NOT NULL CHECK (length(trim(evidence)) > 0),
+    plan TEXT CHECK (plan IS NULL OR length(trim(plan)) > 0),
+    question TEXT CHECK (question IS NULL OR length(trim(question)) > 0),
+    recorded_at_ms INTEGER NOT NULL CHECK (recorded_at_ms >= 0),
+    CHECK ((call = 'redirect') = (plan IS NOT NULL) AND (call = 'question') = (question IS NOT NULL)),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
+) STRICT;
+
 CREATE TABLE attempt_output (
     attempt_id INTEGER NOT NULL REFERENCES attempts(id),
     sequence INTEGER NOT NULL CHECK (sequence > 0),

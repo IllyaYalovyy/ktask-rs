@@ -13,7 +13,8 @@ use std::{
 };
 
 /// Rows that belong to an attempt and carry no project of their own.
-const BY_ATTEMPT: [&str; 17] = [
+const BY_ATTEMPT: [&str; 18] = [
+    "direction_calls",
     "resource_breaches",
     "resource_pauses",
     "attempt_scratch_peaks",

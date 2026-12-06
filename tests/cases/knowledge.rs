@@ -501,7 +501,7 @@ if [ "$model" = execution ]; then
 elif [ "$model" = review ]; then
   printf '%s\n' "$prompt" > "$HOME/review-prompt-$case_id"
 fi
-printf '%s\n' '{"type":"item.completed","item":{"type":"agent_message","text":"{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Verified result.txt\"}],\"findings\":[]}"}}'
+printf '%s\n' '{"type":"item.completed","item":{"type":"agent_message","text":"{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"direction\":{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null},\"criteria\":[{\"ordinal\":1,\"passed\":true,\"evidence\":\"Verified result.txt\"}],\"findings\":[]}"}}'
 printf '%s\n' '{"type":"turn.completed","usage":{}}'
 "#,
     )?;

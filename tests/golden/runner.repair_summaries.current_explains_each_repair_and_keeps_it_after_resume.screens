@@ -329,14 +329,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the row and emit one header so exports can be imported.             │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Validate               ││Goal: Create result.txt containi…│
-│• Entered Review                 ││Proof: result.txt contains verif…│
+│• Direction · round 2 ·          ││Goal: Create result.txt containi…│
+│  improving: The work is closer… ││Proof: result.txt contains verif…│
+│• Entered Validate               ││                                 │
+│• Entered Review                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Existing attempt resumed       ││                                 │
 │• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
-│• Paused; useful work and        ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -396,8 +396,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Two blockers remain: missing last row and duplicate header. Keep the row and emit one header so exports can be imported.                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Entered Validate                                                  ││Goal: Create result.txt containing verified                         │
-│• Entered Review                                                    ││Proof: result.txt contains verified                                 │
+│• Direction · round 2 · improving: The work is closer to done.      ││Goal: Create result.txt containing verified                         │
+│• Entered Validate                                                  ││Proof: result.txt contains verified                                 │
+│• Entered Review                                                    ││                                                                    │
 │• Entered Verify                                                    ││                                                                    │
 │• Entered Verify                                                    ││                                                                    │
 │• Existing attempt resumed                                          ││                                                                    │
@@ -408,7 +409,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -437,19 +437,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Two blockers remain: missing l╭ Attempt workflow ──────────────────────────────────────────────────────────╮be imported.                  │
 ╰──────────────────────────────│#1 Repair tests, screens and the export                                     │──────────────────────────────╯
 ╭ Activity ────────────────────│                                                                            │───────────────[Enter Details]╮
-│• Entered Validate            │Attempt 1 · Running                                                         │ified                         │
-│• Entered Review              │✓ Setup · passed · <t>                                                      │                              │
-│• Entered Verify              │✓ Implement · passed · <t>                                                  │                              │
+│• Direction · round 2 · improv│Attempt 1 · Running                                                         │ified                         │
+│• Entered Validate            │✓ Setup · passed · <t>                                                      │                              │
+│• Entered Review              │✓ Implement · passed · <t>                                                  │                              │
 │• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Existing attempt resumed    │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
-│• Supervisor yielded this atte│↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
-│• Paused; useful work and sess│input. I will return zero so totals are correct.                            │                              │
-│• Pause requested; stopping wo│× Repair · interrupted · <t>                                                │                              │
-│• Entered Verify              │✓ Repair · passed · <t>                                                     │                              │
-│• Entered Implement           │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Current task attempt recorde│  Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored              │                              │
-│• Task created                │↶ Verify → Repair round 2 · The Queue empty-state and footer screens        │                              │
-│                              │differ. I will restore the layout so both views fit.                        │                              │
+│• Entered Verify              │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
+│• Existing attempt resumed    │↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
+│• Supervisor yielded this atte│input. I will return zero so totals are correct.                            │                              │
+│• Paused; useful work and sess│× Repair · interrupted · <t>                                                │                              │
+│• Pause requested; stopping wo│✓ Repair · passed · <t>                                                     │                              │
+│• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
+│• Entered Implement           │  Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored              │                              │
+│• Current task attempt recorde│↶ Verify → Repair round 2 · The Queue empty-state and footer screens        │                              │
+│• Task created                │differ. I will restore the layout so both views fit.                        │                              │
 │                              │✓ Repair · passed · <t>                                                     │                              │
 │                              │✓ Verify · passed · <t> · build · executed                                  │                              │
 │                              │✗ Review · failed · <t>                                                     │                              │
@@ -478,19 +478,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Two blockers remain: missing l╭ Attempt workflow ──────────────────────────────────────────────────────────╮be imported.                  │
 ╰──────────────────────────────│#1 Repair tests, screens and the export                                     │──────────────────────────────╯
 ╭ Activity ────────────────────│                                                                            │───────────────[Enter Details]╮
-│• Entered Validate            │Attempt 1 · Running                                                         │ified                         │
-│• Entered Review              │✓ Setup · passed · <t>                                                      │                              │
-│• Entered Verify              │✓ Implement · passed · <t>                                                  │                              │
+│• Direction · round 2 · improv│Attempt 1 · Running                                                         │ified                         │
+│• Entered Validate            │✓ Setup · passed · <t>                                                      │                              │
+│• Entered Review              │✓ Implement · passed · <t>                                                  │                              │
 │• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Existing attempt resumed    │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
-│• Supervisor yielded this atte│↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
-│• Paused; useful work and sess│input. I will return zero so totals are correct.                            │                              │
-│• Pause requested; stopping wo│× Repair · interrupted · <t>                                                │                              │
-│• Entered Verify              │✓ Repair · passed · <t>                                                     │                              │
-│• Entered Implement           │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Current task attempt recorde│  Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored              │                              │
-│• Task created                │↶ Verify → Repair round 2 · The Queue empty-state and footer screens        │                              │
-│                              │differ. I will restore the layout so both views fit.                        │                              │
+│• Entered Verify              │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
+│• Existing attempt resumed    │↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
+│• Supervisor yielded this atte│input. I will return zero so totals are correct.                            │                              │
+│• Paused; useful work and sess│× Repair · interrupted · <t>                                                │                              │
+│• Pause requested; stopping wo│✓ Repair · passed · <t>                                                     │                              │
+│• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
+│• Entered Implement           │  Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored              │                              │
+│• Current task attempt recorde│↶ Verify → Repair round 2 · The Queue empty-state and footer screens        │                              │
+│• Task created                │differ. I will restore the layout so both views fit.                        │                              │
 │                              │✓ Repair · passed · <t>                                                     │                              │
 │                              │✓ Verify · passed · <t> · build · executed                                  │                              │
 │                              │✗ Review · failed · <t>                                                     │                              │

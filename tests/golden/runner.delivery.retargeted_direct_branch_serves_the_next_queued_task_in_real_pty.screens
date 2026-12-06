@@ -11,13 +11,13 @@
 │• Supervisor yielded this attempt for resume                   ││                                                               │
 │• Paused; useful work and session retained                     ││                                                               │
 │• Pause requested; stopping worker                             ││                                                               │
+│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
 │• Entered Validate                                             ││                                                               │
 │• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │
 │• Entered Implement                                            ││                                                               │
 │• Current task attempt recorded                                ││                                                               │
 │• Task created                                                 ││                                                               │
-│                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │

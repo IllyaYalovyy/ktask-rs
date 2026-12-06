@@ -140,6 +140,23 @@ is the task it was found in; its description says where the problem is, what hap
 stays, and the options to fix it. A finding the judge cannot state in one such line is kept in
 the task's record and not filed.
 
+Every verdict of the final judge, from round 1 on, ends with a **direction call** and its
+evidence: is the work getting closer to done, and is this the right direction? The judge
+compares the round with the earlier ones, which ktask lists for it. The call is *improving*
+(fewer or smaller blockers, more criteria met, the change not growing without reason) or *not
+improving*: the same behaviour is blocked again, even on a new edge case; the last repair
+created new blockers; the change keeps growing after the first passing check; or the approach
+duplicates a tool or component that already owns the behaviour (Cargo, the shell, an existing
+module). A call that is not improving is a **redirect** with a plan: what to drop, the different
+approach, which existing component owns the behaviour, and how to prove it. The worker's next
+round follows the plan and may delete or replace its earlier code, and the reviewers then judge
+the new approach against the criteria. A redirect is an ordinary repair round: it costs a round
+and does not mark the task remediated. When the only better direction would change an explicit
+requirement, the judge asks you one question instead, naming the smaller alternative and its
+cost; the attempt waits and your answer resumes it. Calls are stored per round with the task,
+so they carry across attempts, restarts and replans, and Current shows them: a redirect in the
+Workflow rail, every call in Activity, and the redirect rounds in the attempt's path.
+
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
 the project checks on its clean starting commit. A red start is the project's problem, not the
 task's: the remediator settles it, no repair round is spent, and the worker then implements the

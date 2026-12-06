@@ -1215,6 +1215,7 @@ fn attempts(
                 observer_blocker: r.get(16)?,
                 workflow: None,
                 repair_rounds: Vec::new(),
+                direction_calls: Vec::new(),
                 worker_claim: None,
                 question: r.get(10)?,
                 steps: Vec::new(),
@@ -1253,11 +1254,13 @@ fn attempts(
         // fetched in bounded pages when its evidence browser is opened.
         let live = live.as_deref_mut().filter(|_| Some(attempt.id) == latest);
         attempt.repair_rounds = super::repair_round::read(db, attempt.id)?;
+        attempt.direction_calls = super::direction::read(db, attempt.id)?;
         if !historical_logs {
             attempt.workflow = Some(super::workflow::read(
                 db,
                 attempt.id,
                 &attempt.repair_rounds,
+                attempt.direction_calls.last(),
             )?);
         }
         if historical_logs || live.is_some() {
