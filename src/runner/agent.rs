@@ -45,7 +45,7 @@ pub struct Finding {
     #[serde(default)]
     pub task: Option<FollowUp>,
 }
-#[derive(Deserialize, Serialize, PartialEq, Eq)]
+#[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Severity {
     /// A blocker: in scope for this task and it goes back to the worker.
@@ -53,6 +53,8 @@ pub enum Severity {
     Minor,
     /// Real but out of scope for this task: filed as a follow-up draft, never a fix round.
     Deferred,
+    /// Thrown away by the final judge with a one-line reason: never a blocker, never filed.
+    Dropped,
 }
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -443,7 +445,7 @@ pub fn schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["outcome","summary","repair_summary","question","criteria","findings"],"properties":{
         "outcome":{"type":"string","enum":["complete","changes_requested","blocked","not_caused"]},
         "summary":{"type":"string"},"repair_summary":{"type":["string","null"]},"question":{"type":["string","null"]},
-        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description","task"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred"]},"description":{"type":"string"},"task":{"anyOf":[{"type":"null"},follow_up_schema()]}}}},
+        "findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","description","task"],"properties":{"severity":{"type":"string","enum":["critical","minor","deferred","dropped"]},"description":{"type":"string"},"task":{"anyOf":[{"type":"null"},follow_up_schema()]}}}},
         "criteria":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["ordinal","passed","evidence"],"properties":{"ordinal":{"type":"integer"},"passed":{"type":"boolean"},"evidence":{"type":"string"}}}}
     }})
 }

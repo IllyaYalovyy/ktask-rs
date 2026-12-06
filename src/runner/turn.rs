@@ -270,6 +270,7 @@ fn answered_turn(
         ..
     } = *ask;
     let configured = turn.role;
+    let notes = format!("{notes}{}", dropped_digest(service, run, role)?);
     let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
     let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
     let preparation_origin = if ask.supervisor_repair.is_some() {
@@ -482,16 +483,58 @@ pub(super) fn file(
     Ok(filed)
 }
 
+/// What the final judge already threw away in this task, for the reviewers and the judge
+/// of every later round, attempt and restart. Empty for any other role.
+fn dropped_digest(service: &Service, run: &Run, role: &str) -> Result<String> {
+    if !matches!(role, "review" | "validation") {
+        return Ok(String::new());
+    }
+    let dropped = service.dropped_findings(run.task)?;
+    Ok(if dropped.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "\nFindings the final judge already dropped for this task (a finding raised again without new evidence is dropped again and costs no round):\n- {}",
+            dropped.join("\n- ")
+        )
+    })
+}
+
+/// A finding the final judge raises again unchanged after dropping it has no new evidence.
+fn drop_reraised(service: &Service, run: &Run, assessment: &mut agent::Assessment) -> Result<()> {
+    let dropped = service.dropped_findings(run.task)?;
+    for finding in &mut assessment.findings {
+        let line = finding
+            .description
+            .lines()
+            .next()
+            .unwrap_or_default()
+            .trim();
+        if finding.severity != agent::Severity::Dropped && dropped.iter().any(|d| d == line) {
+            finding.severity = agent::Severity::Dropped;
+            finding.task = None;
+            service.note(
+                run,
+                &format!("Finding raised again without new evidence, dropped: {line}"),
+            )?;
+        }
+    }
+    Ok(())
+}
+
 /// Records a decided assessment: criteria, findings and whether the work needs another round.
 fn record_assessment(
     service: &mut Service,
     run: &Run,
     step: &Step,
     ask: &Ask<'_>,
-    assessment: agent::Assessment,
+    mut assessment: agent::Assessment,
     preparation_tree: Option<&str>,
 ) -> Result<Outcome> {
     let role = ask.role;
+    if role == "validation" {
+        drop_reraised(service, run, &mut assessment)?;
+    }
     let lens = ask.lens.map(|turn| turn.lens);
     let critical = assessment.criteria.iter().any(|c| !c.passed)
         || assessment
@@ -499,8 +542,8 @@ fn record_assessment(
             .iter()
             .any(|f| f.severity == agent::Severity::Critical)
         || assessment.outcome == "failed";
-    // Minor and deferred findings are recorded with the accepted result; only critical ones
-    // cost a round. A worker's self-assessment never does: the supervisor's checks and the
+    // Minor, deferred and dropped findings are recorded with the accepted result; only
+    // critical ones cost a round. A worker's self-assessment never does: the supervisor's checks and the
     // independent judges are the gate, and the worker leaves the full check to the supervisor.
     let needs_work = critical && !matches!(role, "execution" | "repair");
     for criterion in &assessment.criteria {
@@ -522,6 +565,7 @@ fn record_assessment(
             agent::Severity::Critical => "Critical",
             agent::Severity::Minor => "Minor",
             agent::Severity::Deferred => "Deferred",
+            agent::Severity::Dropped => "Dropped",
         };
         summary.push_str(&format!("\n{severity}: {}", finding.description));
         // Only the final judge files, and each finding is a draft of its own for the owner:
@@ -530,6 +574,7 @@ fn record_assessment(
             agent::Severity::Critical => false,
             agent::Severity::Minor => accepted,
             agent::Severity::Deferred => role == "validation",
+            agent::Severity::Dropped => false,
         };
         if files {
             let named = finding
@@ -563,6 +608,11 @@ fn record_assessment(
         };
         service.finish_assessment(step, needs_work, &summary, note)?;
     }
+    // What was thrown away is recorded in the step's summary and shown to later reviewers;
+    // the report that goes on to the worker and the judge carries only what stands.
+    assessment
+        .findings
+        .retain(|finding| finding.severity != agent::Severity::Dropped);
     let report = serde_json::json!({
         "task_id": run.task, "attempt_id": run.attempt,
         "step_id": step.id, "role": role, "assessment": assessment,

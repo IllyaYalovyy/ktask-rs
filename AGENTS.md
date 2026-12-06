@@ -17,13 +17,18 @@
   editing unrelated code; the remediator then takes over at once. A red start also goes to the
   remediator and spends no round.
 - Reviewers advise; the final judge (the validation turn) decides. It validates the criteria and
-  gives every finding one verdict: a blocker goes back to the worker, and a reachable defect in
-  code the task added or changed is one whether or not a criterion names it; a real finding
-  outside the task's scope (pre-existing, untouched code, a case nothing can reach) is
-  deferred; each minor finding of the accepting verdict is filed as its own draft. A
-  blocker of the same kind as the previous round's makes the judge list every violating case
-  at once. Only an in-scope blocker costs a round. Never let a review pull a task beyond its
-  goal. For a failed Verify, Review or Validate, Current shows up to four wrapped lines
+  gives every finding one verdict. It drops a finding that is not real, not proven, a matter
+  of taste, or hardening and edge cases beyond the criteria, with a one-line reason; a dropped
+  finding never blocks, never costs a round and is never filed, and later reviewers and judges
+  of the task see it, so one raised again without new evidence is dropped again. A finding
+  blocks only when a required check fails, a mandatory criterion is concretely unmet, the task
+  caused a regression, or changed code can lose or corrupt user data or break security; a
+  blocker states the requirement, trigger, evidence and required outcome, and a reviewer's
+  suggested fix is optional: the worker may meet the outcome by any smaller change, including
+  deleting the code. A real finding outside the task's scope (pre-existing, untouched code) is
+  deferred; each minor finding of the accepting verdict is filed as its own draft. When
+  nothing blocks, the task is accepted without another review cycle. Only an in-scope
+  blocker costs a round. Never let a review pull a task beyond its goal. For a failed Verify, Review or Validate, Current shows up to four wrapped lines
   naming what failed and what the worker is fixing and why. The worker supplies the Verify
   summary in its repair turn. The reviewer and final judge write theirs with their verdicts.
   Name each blocker and give their total when there are several. If the summary is missing,

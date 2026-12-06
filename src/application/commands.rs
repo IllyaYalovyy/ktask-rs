@@ -265,6 +265,29 @@ impl Service {
         })
     }
 
+    /// The findings the final judge threw away in any round, attempt or revision of `task`,
+    /// oldest first and without repeats: the first line of each. Reviewers and judges are
+    /// shown them, and one raised again unchanged is dropped again.
+    pub fn dropped_findings(&self, task: i64) -> Result<Vec<String>> {
+        let mut statement = self.db.connection().prepare(
+            "SELECT report FROM attempt_steps WHERE task_id=?1 AND project_id=?2
+             AND role='validation' AND report LIKE '%Dropped: %' ORDER BY id",
+        )?;
+        let reports = statement
+            .query_map(params![task, self.project_id], |r| r.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let mut dropped: Vec<String> = Vec::new();
+        for line in reports.iter().flat_map(|report| report.lines()) {
+            if let Some(finding) = line.strip_prefix("Dropped: ") {
+                let finding = finding.trim().to_owned();
+                if !finding.is_empty() && !dropped.contains(&finding) {
+                    dropped.push(finding);
+                }
+            }
+        }
+        Ok(dropped)
+    }
+
     /// Files one finding of `by` (the final judge or the remediator) as its own draft at the
     /// end of the queue, for the owner to approve. Its title names the task it was found in
     /// and states the problem; its description says where, the impact and the options. An

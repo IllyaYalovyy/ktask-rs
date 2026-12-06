@@ -1288,7 +1288,10 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
             fs::write(&hold, "")?;
             press(&mut t, mouse, "r Recheck", "r")?;
             let rechecking = t.screen("remediator rechecking setup", |s| {
-                s.contains("Running ·") && s.contains("Dependency recheck started")
+                s.contains("Running ·")
+                    && s.contains("× Implement")
+                    && s.contains("▶ Repair")
+                    && s.contains("Dependency recheck started")
             })?;
             support::record("dependency rechecking", mouse, &rechecking);
             fs::remove_file(hold)?;
@@ -9617,6 +9620,17 @@ if [ "$model" = validation ] && [ '{mode}' != minor-required ]; then
   if [ -f "$HOME/final-judge-defers" ]; then
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The finding is real but out of scope\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"deferred\",\"description\":\"Legacy export ignores the boundary case. It predates this task; handle the boundary in export.txt and prove it with a test.\",\"task\":{{\"title\":\"Legacy export ignores the boundary case\",\"where\":\"export.txt\",\"impact\":\"A boundary value is exported wrong.\",\"options\":[\"Handle the boundary in export.txt and prove it with a test.\"]}}}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
+  if [ -f "$HOME/final-judge-drops" ]; then
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The finding is an edge case beyond the criteria\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"dropped\",\"description\":\"result.txt:1: boundary case is wrong - dropped, an edge case beyond the criteria\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
+  if [ -f "$HOME/final-judge-drops-then-reraised" ]; then
+   turns=$(cat "$HOME/final-judge-turns" 2>/dev/null || echo 0)
+   printf '%s' $((turns + 1)) > "$HOME/final-judge-turns"
+   if [ "$turns" -eq 0 ]; then
+    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"changes_requested\",\"summary\":\"One real blocker and one edge case\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"critical\",\"description\":\"Requirement: result.txt keeps the data the user wrote. Trigger: a second run overwrites it. Evidence: result.txt:1. Outcome: the second run keeps the first content. Optional fix: append instead\"}},{{\"severity\":\"dropped\",\"description\":\"result.txt:1: boundary case is wrong - dropped, an edge case beyond the criteria\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+   fi
+   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The dropped finding came back unchanged\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"critical\",\"description\":\"result.txt:1: boundary case is wrong - dropped, an edge case beyond the criteria\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+  fi
   if [ -f "$HOME/final-judge-dismisses" ]; then
    printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"The reviewers finding is a nitpick\",\"question\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[{{\"severity\":\"minor\",\"description\":\"result.txt:1: naming nitpick, not addressed\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
   fi
@@ -12051,7 +12065,10 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
 
             fs::write(marker("release-verify"), "")?;
             let repair = t.screen("log stays open in the first repair round", |s| {
-                log_open(s) && s.contains("▶ Repair") && s.contains("repair round 1 of 10")
+                log_open(s)
+                    && s.contains("▶ Repair")
+                    && s.contains("repair round 1 of 10")
+                    && s.contains("repair: codex/execution · resume session")
             })?;
             assert!(
                 bar(&repair)
@@ -20109,6 +20126,103 @@ fn final_judge_overrules_a_reviewers_finding_without_a_fix_round() -> Result {
     ] {
         assert!(prompt.contains(expected), "{expected}: {prompt}");
     }
+    f.no_scratch()?;
+    Ok(())
+}
+
+const DROPPED: &str =
+    "result.txt:1: boundary case is wrong - dropped, an edge case beyond the criteria";
+
+fn task_count(f: &Fixture) -> Result<i64> {
+    Ok(f.db()?
+        .connection()
+        .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?)
+}
+
+#[test]
+fn final_judge_drops_an_edge_case_beyond_the_criteria_without_a_round_or_a_task() -> Result {
+    let f = Fixture::new()?;
+    f.fail_first_review()?;
+    fs::write(f.scratch.path().join("final-judge-drops"), "")?;
+    f.add("Edge case hunting")?;
+    f.ok(&["run"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    // The reviewer's critical finding was thrown away: no fix round, no second review.
+    assert_eq!(invocations(&f)?, "execution\nreview\nvalidation\n");
+    assert_eq!(repair_rounds(&f)?, 0);
+    assert_eq!(task_count(&f)?, 1);
+    let record = task.to_string();
+    assert!(record.contains(&format!("Dropped: {DROPPED}")), "{task}");
+    assert!(!record.contains("Finding filed"), "{task}");
+    assert!(!f.scratch.path().join("prompt-repair-worker").exists());
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn a_dropped_finding_raised_again_costs_no_round_and_files_no_task_while_data_loss_blocks() -> Result
+{
+    let f = Fixture::new()?;
+    // Both reviews raise the same critical finding. The judge blocks on a data-loss defect
+    // and drops the finding in its first verdict, then raises the finding again unchanged.
+    f.fail_reviews(2)?;
+    fs::write(f.scratch.path().join("final-judge-drops-then-reraised"), "")?;
+    f.add("Data loss and an edge case")?;
+    f.ok(&["run"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    // Only the data-loss blocker cost the one round; the re-raised finding cost nothing.
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
+    );
+    assert_eq!(repair_rounds(&f)?, 1);
+    assert_eq!(task_count(&f)?, 1);
+    let record = task.to_string();
+    assert!(
+        record.contains("Finding raised again without new evidence, dropped:"),
+        "{task}"
+    );
+    assert!(!record.contains("Finding filed"), "{task}");
+    let repair = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+    assert!(
+        repair.contains("Requirement: result.txt keeps the data the user wrote.")
+            && repair.contains("Optional fix: append instead")
+            && !repair.contains(DROPPED),
+        "{repair}"
+    );
+    // Later reviewers and judges of the task are shown what was dropped.
+    for role in ["review", "final-judge"] {
+        let prompt = fs::read_to_string(f.scratch.path().join(format!("prompt-{role}")))?;
+        assert!(
+            prompt.contains("Findings the final judge already dropped for this task")
+                && prompt.contains(&format!("- {DROPPED}")),
+            "{role}: {prompt}"
+        );
+    }
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn dropped_findings_never_excuse_a_failing_check() -> Result {
+    let f = Fixture::new()?;
+    f.fail_checks(1)?;
+    f.fail_first_review()?;
+    fs::write(f.scratch.path().join("final-judge-drops"), "")?;
+    f.add("Red check, then a dropped finding")?;
+    f.ok(&["run"])?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded", "{task}");
+    // The failing check went back to the worker before any review; nothing was delivered
+    // until the check passed and the judge had dropped the finding.
+    assert_eq!(
+        invocations(&f)?,
+        "execution\nexecution\nreview\nvalidation\n"
+    );
+    assert_eq!(repair_rounds(&f)?, 1);
+    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
     f.no_scratch()?;
     Ok(())
 }

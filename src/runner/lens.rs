@@ -33,6 +33,7 @@ impl LensTurn<'_> {
         let mut findings: Vec<Finding> = assessment
             .findings
             .iter()
+            .filter(|f| f.severity != agent::Severity::Dropped)
             .map(|f| Finding {
                 critical: f.severity == agent::Severity::Critical,
                 description: f.description.clone(),
@@ -204,6 +205,7 @@ mod tests {
                         agent::Severity::Critical => agent::Severity::Critical,
                         agent::Severity::Minor => agent::Severity::Minor,
                         agent::Severity::Deferred => agent::Severity::Deferred,
+                        agent::Severity::Dropped => agent::Severity::Dropped,
                     },
                     description: (*text).into(),
                     task: None,

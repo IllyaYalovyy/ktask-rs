@@ -119,21 +119,26 @@ Validation judges the evidence: every configured check ran and exited zero, noth
 ignored, removed or weakened, and each criterion has proof. Both read; neither runs anything.
 
 Reviewers only advise. Their findings go to the **final judge**, the validation turn, which
-validates every criterion and gives each finding one severity. **Critical** is an in-scope
-blocker (a reachable defect in code the task added or changed, whether or not a criterion names
-the case, a regression it caused, or an unmet mandatory criterion) and goes back to the worker
-as a fix round. **Deferred** is real but out of scope (pre-existing, untouched code, protection
-against a case nothing can reach today, a wider refactor): it is filed
+validates every criterion and gives each finding one severity. **Dropped** is a finding that is
+not real, not proven by evidence, a matter of taste, or hardening and edge cases beyond the
+criteria: the judge records a one-line reason, and it never blocks, never costs a round and is
+never filed. Later reviewers and judges of the same task see every dropped finding, across
+rounds, attempts and restarts, and one raised again without new evidence is dropped again.
+**Critical** is a blocker, and only these block: a required check fails, a mandatory criterion
+is concretely unmet, the task caused a regression, or changed code can lose or corrupt user
+data or break security. It goes back to the worker as a fix round, stated as the requirement,
+the trigger, the evidence and the outcome required; a reviewer's suggested fix is passed on as
+optional, and the worker may meet the outcome by any smaller change, including deleting the
+code that causes it. When nothing blocks and every check and criterion passes, the task is
+accepted without another review cycle. **Deferred** is real but out of scope (pre-existing,
+untouched code, a wider refactor): it is filed
 once as a draft at the end of the queue for you to approve, or names the open task that already
 covers it, and never blocks the task. **Minor** is real but too small to block: each minor
 finding of the verdict that accepts a task is filed as a draft of its own. Every filed finding
 is one task for one problem. Its title is `[finding #N] ` and the problem in one line, where N
 is the task it was found in; its description says where the problem is, what happens if it
 stays, and the options to fix it. A finding the judge cannot state in one such line is kept in
-the task's record and not filed. From round 3 on, a new problem in behaviour already examined
-blocks only when a check fails, a mandatory criterion is concretely unmet, or the defect is
-reachable and does real harm. When a blocker repeats the kind of the previous round's, the
-final judge lists every case that violates the criterion, so one round fixes them all.
+the task's record and not filed.
 
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
 the project checks on its clean starting commit. A red start is the project's problem, not the
