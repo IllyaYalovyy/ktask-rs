@@ -14,21 +14,21 @@
 │                              │https://github.com/Owner/Repo/pull/1                                        │                              │
 │                              │                                                                            │ new tokens                   │
 │                              │#1 v3 · Done · ai                                                           │                              │
-│                              │Publish useful PR description                                               │                              │
-│                              │Actions: Copy to queue                                                      │execution / none              │
-│                              │Current Revision 1 · Publish useful PR description                          │iew / none                    │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │/validation / none            │
-│                              │Goal: Create result.txt containing verified                                 │x/remediation / none          │
-│                              │Acceptance: 1: result.txt contains verified                                 │· Active <t>                  │
-│                              │execution: codex/execution / none                                           │d 180 · cache read 120 · cache│
-│                              │review: codex/review / none                                                 │30 · 210 new tokens           │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │remediation: codex/remediation / none                                       │                              │
+│                              │Publish useful PR description                                               │execution / none              │
+│                              │Actions: Copy to queue                                                      │· Active <t>                  │
+│                              │Current Revision 1 · Publish useful PR description                          │d 180 · cache read 120 · cache│
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │30 · 210 new tokens           │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Task usage: 210 new tokens                                                  │                              │
 │                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │
 │                              │  Outcome: Checks, independent review and validation passed after 0 repair  │                              │
 │                              │rounds; pull request https://github.com/Owner/Repo/pull/1                   │                              │
+│                              │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │                              │
+│                              │30 · 210 new tokens                                                         │                              │
+│                              │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │                              │
 │                              │←/→ section · u check PR · PgUp/PgDn · Esc close                            │                              │
 │                              │[Summary] [Reviews] [Results] [Output] [Transcripts] [Check PR] [Down]      │                              │
 ╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯

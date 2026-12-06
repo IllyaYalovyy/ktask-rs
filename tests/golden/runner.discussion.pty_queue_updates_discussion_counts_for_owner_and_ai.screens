@@ -177,11 +177,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -225,11 +225,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -271,11 +271,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -317,11 +317,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -363,11 +363,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -409,11 +409,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │#1 · Owner's topic                                                          │0 · none yet                  │
 │                              │#2 · Worker's topic                                                         │                              │
-│                              │Action                                                                      │                              │
-│                              │< Open topic >   click / Space to change                                    │ codex/execution / none       │
-│                              │Topic                                                                       │dex/review / none             │
-│                              │< #1 · Owner's topic >   click / Space to change                            │: codex/validation / none     │
-│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │n: codex/remediation / none   │
+│                              │Action                                                                      │ codex/execution / none       │
+│                              │< Open topic >   click / Space to change                                    │                              │
+│                              │Topic                                                                       │                              │
+│                              │< #1 · Owner's topic >   click / Space to change                            │                              │
+│                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
 │                              │                                                                            │                              │
@@ -455,11 +455,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Attempts: 0 · none yet                  │
 │                                                                                                ││                                        │
-│                                                                                                ││Models:                                 │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Review: codex/review / none             │
-│                                                                                                ││Validation: codex/validation / none     │
-│                                                                                                ││Remediation: codex/remediation / none   │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │

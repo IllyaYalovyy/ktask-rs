@@ -60,19 +60,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │#2 v4 · Done · ai                                                           │et                  │
 │                    │Interrupted second push                                                     │                    │
-│                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Interrupted second push                                │ture-model / none   │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │e-judge-1 / none    │
-│                    │Goal: Persist a real task                                                   │xture-judge-2 / none│
-│                    │Acceptance: 1: Survives restart                                             │ixture-judge-3 /    │
+│                    │Actions: Copy to queue                                                      │ture-model / none   │
+│                    │Current Revision 1 · Interrupted second push                                │d · Active <t>      │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │nknown · cache read │
+│                    │Goal: Persist a real task                                                   │e unknown · output  │
+│                    │Acceptance: 1: Survives restart                                             │                    │
 │                    │execution: codex/fixture-model / none                                       │                    │
-│                    │review: codex/fixture-judge-1 / none                                        │d · Active <t>      │
-│                    │validation: codex/fixture-judge-2 / none                                    │nknown · cache read │
-│                    │remediation: codex/fixture-judge-3 / none                                   │e unknown · output  │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #2: interrupted · revision 1 · active <t> · waiting <t>         │                    │
 │                    │  Outcome: Interrupted before push acknowledgement                          │                    │
+│                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
+│                    │unknown · output unknown · none yet                                         │                    │
+│                    │Resolution: human: owner · Owner closed the task                            │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
 │                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯
@@ -95,19 +95,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │#1 v4 · Done · ai                                                           │                    │
 │                    │Interrupted publication                                                     │et                  │
 │                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Interrupted publication                                │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
-│                    │Goal: Persist a real task                                                   │e-judge-1 / none    │
-│                    │Acceptance: 1: Survives restart                                             │xture-judge-2 / none│
-│                    │execution: codex/fixture-model / none                                       │ixture-judge-3 /    │
-│                    │review: codex/fixture-judge-1 / none                                        │                    │
-│                    │validation: codex/fixture-judge-2 / none                                    │d · Active <t>      │
-│                    │remediation: codex/fixture-judge-3 / none                                   │nknown · cache read │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │e unknown · output  │
+│                    │Current Revision 1 · Interrupted publication                                │ture-model / none   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │d · Active <t>      │
+│                    │Goal: Persist a real task                                                   │nknown · cache read │
+│                    │Acceptance: 1: Survives restart                                             │e unknown · output  │
+│                    │execution: codex/fixture-model / none                                       │                    │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #1: interrupted · revision 1 · active <t> · waiting <t>         │                    │
 │                    │  Outcome: Interrupted before push acknowledgement                          │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
+│                    │unknown · output unknown · none yet                                         │                    │
+│                    │Resolution: human: owner · Owner closed the task                            │                    │
+│                    │Resolution: succeeded_override · human: owner · Owner closed the task ·     │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
 │                    │[Down] [Close] [Copy]                                                       │                    │
 ╰────────────────────│                                                                            │────────────────────╯

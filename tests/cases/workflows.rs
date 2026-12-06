@@ -577,7 +577,7 @@ fn queue_search_filter_navigation_history_and_selection_are_independent() -> Res
     t.send("o")?;
     t.send("\x1b[F")?;
     t.screen("details scrolled to the end", |s| {
-        s.contains("Review: approved") && !s.contains("Acceptance check:")
+        s.contains("Review: approved") && !s.contains("↓ More below")
     })?;
     t.send("\x1b")?;
     closed(&t, "Task details / attempts", "› #240 ")?;

@@ -38,18 +38,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │#1 v5 · Done · ai                                                           │                    │
 │                    │Recover direct push receipt                                                 │w tokens            │
 │                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Recover direct push receipt                            │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │cution / none       │
-│                    │Goal: Create result.txt containing verified                                 │ / none             │
-│                    │Acceptance: 1: result.txt contains verified                                 │lidation / none     │
-│                    │execution: codex/execution / none                                           │emediation / none   │
-│                    │review: codex/review / none                                                 │ctive <t> · waited <t>│
-│                    │validation: codex/validation / none                                         │80 · cache read 120 │
-│                    │remediation: codex/remediation / none                                       │tput 30 · 210 new   │
+│                    │Current Revision 1 · Recover direct push receipt                            │cution / none       │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ctive <t> · waited <t>│
+│                    │Goal: Create result.txt containing verified                                 │80 · cache read 120 │
+│                    │Acceptance: 1: result.txt contains verified                                 │tput 30 · 210 new   │
+│                    │execution: codex/execution / none                                           │                    │
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: 210 new tokens                                                  │                    │
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
+│                    │rounds; verified xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx on origin/main    │                    │
+│                    │  Usage: 5 calls · uncached 180 · cache read 120 · cache write 0 · output   │                    │
+│                    │30 · 210 new tokens                                                         │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯

@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │✓ Baseline · passed · <t> · fresh · executed                                │                    │
 │                    │✓ Baseline · passed · reused from task #1 · verify                          │w tokens            │
 │                    │✓ Implement · passed · <t>                                                  │                    │
-│                    │✓ Verify · passed · <t> · fresh · executed                                  │                    │
-│                    │✓ Verify · passed · <t> · verify · executed                                 │cution / none       │
-│                    │✓ Review · passed · <t>                                                     │ / none             │
-│                    │✓ Validate · passed · <t>                                                   │lidation / none     │
-│                    │✓ Commit · passed · <t>                                                     │emediation / none   │
-│                    │                                                                            │ctive <t>           │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │80 · cache read 120 │
-│                    │                                                                            │tput 30 · 210 new   │
+│                    │✓ Verify · passed · <t> · fresh · executed                                  │cution / none       │
+│                    │✓ Verify · passed · <t> · verify · executed                                 │ctive <t>           │
+│                    │✓ Review · passed · <t>                                                     │80 · cache read 120 │
+│                    │✓ Validate · passed · <t>                                                   │tput 30 · 210 new   │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
 │                    │[Copy] [Close] [Up] [Down]                                                  │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -110,14 +110,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Worker claim (unverified): Verified result                                  │                    │
 │                    │Step 4 · check · succeeded                                                  │w tokens            │
 │                    │Supervisor check fresh · succeeded: Check exited 0                          │                    │
-│                    │Step 5 · check · succeeded                                                  │                    │
-│                    │Supervisor check verify · succeeded: Check exited 0                         │cution / none       │
-│                    │Step 6 · review · succeeded · codex/review                                  │ / none             │
-│                    │review verdict · succeeded (open Reviews for findings)                      │lidation / none     │
-│                    │Step 7 · validation · succeeded · codex/validation                          │emediation / none   │
-│                    │validation verdict · succeeded (open Results for findings)                  │ctive <t>           │
-│                    │Accepted: validation passed                                                 │80 · cache read 120 │
-│                    │                                                                            │tput 30 · 210 new   │
+│                    │Step 5 · check · succeeded                                                  │cution / none       │
+│                    │Supervisor check verify · succeeded: Check exited 0                         │ctive <t>           │
+│                    │Step 6 · review · succeeded · codex/review                                  │80 · cache read 120 │
+│                    │review verdict · succeeded (open Reviews for findings)                      │tput 30 · 210 new   │
+│                    │Step 7 · validation · succeeded · codex/validation                          │                    │
+│                    │validation verdict · succeeded (open Results for findings)                  │                    │
+│                    │Accepted: validation passed                                                 │                    │
+│                    │                                                                            │                    │
 │                    │Artifacts (open text in Transcripts; ,/. selects file)                      │                    │
 │                    │#3 fresh · text/plain · 0 bytes                                             │                    │
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │

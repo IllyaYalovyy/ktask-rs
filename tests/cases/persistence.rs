@@ -489,6 +489,37 @@ fn question_state(db: &Database, question: i64) -> Result<(String, Option<String
 }
 
 #[test]
+fn a_run_takes_review_validation_and_remediation_from_the_current_defaults() -> Result {
+    let scratch = support::sandbox()?;
+    let mut writer = service(scratch.path())?;
+    let id = writer.create(&[runnable("Inherits oversight")], None, true)?[0];
+    let current = |role: &str| ModelConfig {
+        provider: "codex".into(),
+        model: format!("current-{role}"),
+        effort: None,
+    };
+    for role in ["review", "validation", "remediation"] {
+        writer.set_default(role, &current(role), false)?;
+    }
+    let start = target(&mut writer, id)?;
+    let run = writer.begin_run(start, "inherit-token", "base", true)?;
+    // The executor is the task's own; the other roles follow the defaults changed after it.
+    assert_eq!(run.definition.models[0], runnable("x").models[0]);
+    for (index, role) in ["review", "validation", "remediation"].iter().enumerate() {
+        assert_eq!(run.definition.models[index + 1], Some(current(role)));
+    }
+    let stored = writer.task(id)?.unwrap();
+    assert_eq!(
+        stored.definition().definition.models[1]
+            .as_ref()
+            .unwrap()
+            .model,
+        "fixture-judge-1"
+    );
+    Ok(())
+}
+
+#[test]
 fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();
@@ -810,6 +841,9 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
                         && s.contains("Attempt limit: 3 → 5")
                         && s.contains("Task limit: 10 min → 20 min")
                         && s.contains("Stage limit: Off → 2 min")
+                        && ["Review: ", "Validation: ", "Remediation: "]
+                            .iter()
+                            .all(|role| !s.contains(role))
                 };
                 if !has_changes(&text) {
                     if mouse {
@@ -1519,7 +1553,14 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     assert!(details.contains("Attempt inputs: revision 1"));
     assert!(details.contains("Usage: 2 calls"));
     assert!(details.contains("$0.000100 + 1 call(s) without cost"));
-    assert!(details.contains("new-review-model"));
+    // The newer ready revision's review model is not a task setting; the attempt's recorded
+    // provider and model stay.
+    assert!(!details.contains("new-review-model"), "{details}");
+    assert!(details.contains("review: codex/fixture-model"), "{details}");
+    assert!(
+        details.contains("validation: codex/fixture-model"),
+        "{details}"
+    );
     t.click("Close")?;
     t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
     t.click_action("S Stats")?;
@@ -2802,14 +2843,7 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
         "Approval: ready · ai: Evidence AI",
         "Original pinned goal",
         "Original pinned criterion",
-        "old-role-0",
-        "old-role-1",
-        "old-role-2",
-        "old-role-3",
-        "high",
-        "low",
-        "none",
-        "medium",
+        "execution: codex/old-role-0 / high",
         "Attempt limit: 7",
         "Task limit: 2 min 3 s",
         "New ready intent",
@@ -2832,6 +2866,10 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
             observed.contains(text),
             "historical inputs missing {text:?}:\n{observed}"
         );
+    }
+    // Review, validation and remediation are never a task's own setting.
+    for role in ["old-role-1", "old-role-2", "old-role-3"] {
+        assert!(!observed.contains(role), "{role} in {observed}");
     }
     result?;
     quit(&mut t)?;
@@ -6361,11 +6399,7 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
         &t.screen("models", |s| s.contains("Execution provider/model"))?,
     );
     key(&mut t, "malformed\r", "Use provider/model (for example")?;
-    key(
-        &mut t,
-        "\x01codex/executor\tlow\tcodex/reviewer\tmedium\tcodex/validator\thigh\tcodex/remediator\tmax\t\x017\t  ",
-        "< 6 h >",
-    )?;
+    key(&mut t, "\x01codex/executor\tlow\t\x017\t  ", "< 6 h >")?;
     key(&mut t, "\t ", "< 30 min >")?;
     crate::support::record(
         "STORED MODEL LIMITS",
@@ -6405,12 +6439,8 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
         d.stage_timeout_ms,
         Some(ktask_rs_mk3::application::limits::STAGE_LIMIT_MS)
     );
-    for (i, role) in ["executor", "reviewer", "validator", "remediator"]
-        .iter()
-        .enumerate()
-    {
-        assert_eq!(d.models[i].as_ref().unwrap().model, *role);
-    }
+    assert_eq!(d.models[0].as_ref().unwrap().model, "executor");
+    assert_eq!(d.models[0].as_ref().unwrap().effort.as_deref(), Some("low"));
     Ok(())
 }
 

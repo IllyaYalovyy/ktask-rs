@@ -242,7 +242,7 @@ fn repeat_checks_settings_in_real_terminal() -> Result {
                 })?;
                 terminal.click_after("Full-suite check runs", "1")?;
             } else {
-                terminal.send(&"\t".repeat(12))?;
+                terminal.send(&"\t".repeat(6))?;
             }
             terminal.send("\x013")?;
             let changed = terminal.screen("new repeat check count", |s| {

@@ -5,14 +5,17 @@ use crate::{
     storage::{Error, Result},
 };
 
+/// Applies the remediator's model changes. A task owns only its executor: the other roles
+/// use the project defaults, so a revision never changes them.
 pub fn apply_role_models(definition: &mut Definition, changes: &ModelOverrides) -> Result<()> {
     for (role, model) in changes.effective() {
-        let index = crate::application::ROLES
-            .iter()
-            .position(|candidate| candidate == role)
-            .ok_or_else(|| Error::Conflict(format!("Unknown revised model role {role}")))?;
+        if role != crate::application::ROLES[0] {
+            return Err(Error::Conflict(format!(
+                "The {role} model uses the project default and cannot be revised"
+            )));
+        }
         model.validate_for_role(role)?;
-        definition.models[index] = Some(model.clone());
+        definition.models[0] = Some(model.clone());
     }
     Ok(())
 }
@@ -81,28 +84,25 @@ mod tests {
             check_runs: 1,
         };
         let mut changes = std::collections::BTreeMap::new();
-        changes.insert("execution".into(), None);
-        changes.insert("review".into(), Some(model("review", "")));
-        changes.insert("validation".into(), None);
-        changes.insert("remediation".into(), None);
+        changes.insert("execution".into(), Some(model("execution", "")));
         let mut changes = ModelOverrides(Some(changes));
         assert!(
             apply_role_models(&mut definition, &changes)
                 .unwrap_err()
                 .to_string()
-                .contains("review effort must be nonempty")
+                .contains("execution effort must be nonempty")
         );
         changes
             .0
             .as_mut()
             .unwrap()
-            .insert("review".into(), Some(model("execution", "low")));
+            .insert("execution".into(), Some(model("execution", "low")));
         apply_role_models(&mut definition, &changes).unwrap();
-        assert_eq!(definition.models[1], Some(model("execution", "low")));
+        assert_eq!(definition.models[0], Some(model("execution", "low")));
     }
 
     #[test]
-    fn null_role_overrides_preserve_existing_models() {
+    fn null_execution_override_preserves_the_existing_models() {
         let model = |name: &str| ModelConfig {
             provider: "codex".into(),
             model: name.into(),
@@ -127,24 +127,51 @@ mod tests {
             check_runs: 1,
         };
         let original = definition.models.clone();
-        let changes = ModelOverrides(Some(std::collections::BTreeMap::from([
-            ("execution".into(), None),
-            ("review".into(), Some(model("strong-review"))),
-            ("validation".into(), None),
-            ("remediation".into(), None),
-        ])));
+        let changes = ModelOverrides(Some(std::collections::BTreeMap::from([(
+            "execution".into(),
+            Some(model("strong-worker")),
+        )])));
         apply_role_models(&mut definition, &changes).unwrap();
-        assert_eq!(definition.models[0], original[0]);
         assert_eq!(
-            definition.models[1].as_ref().unwrap().model,
-            "strong-review"
+            definition.models[0].as_ref().unwrap().model,
+            "strong-worker"
         );
-        assert_eq!(definition.models[2], original[2]);
-        assert_eq!(definition.models[3], original[3]);
+        assert_eq!(definition.models[1..], original[1..]);
         apply_role_models(&mut definition, &ModelOverrides(None)).unwrap();
         assert_eq!(
-            definition.models[1].as_ref().unwrap().model,
-            "strong-review"
+            definition.models[0].as_ref().unwrap().model,
+            "strong-worker"
         );
+    }
+
+    #[test]
+    fn oversight_roles_are_never_revised_per_task() {
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "strong".into(),
+            effort: None,
+        };
+        let mut definition = Definition {
+            title: "Task".into(),
+            goal: "Goal".into(),
+            kind: Kind::Ai,
+            category: None,
+            lenses: None,
+            criteria: vec!["Proof".into()],
+            models: std::array::from_fn(|_| None),
+            attempt_limit: Some(3),
+            timeout_ms: None,
+            stage_timeout_ms: None,
+            check_runs: 1,
+        };
+        for role in ["review", "validation", "remediation"] {
+            let changes = ModelOverrides(Some(std::collections::BTreeMap::from([(
+                role.into(),
+                Some(model.clone()),
+            )])));
+            let error = apply_role_models(&mut definition, &changes).unwrap_err();
+            assert!(error.to_string().contains("project default"), "{error}");
+        }
+        assert!(definition.models.iter().all(Option::is_none));
     }
 }

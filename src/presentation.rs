@@ -104,7 +104,7 @@ pub struct Revision {
 }
 impl Revision {
     pub fn summary(&self) -> String {
-        let models = role_models(&self.settings);
+        let models = executor_model(&self.settings);
         format!(
             "Revision {} · {}\n{models}\nAttempt limit: {} · task limit: {} · stage limit: {}",
             self.number,
@@ -339,17 +339,14 @@ pub(crate) fn model_setting(model: Option<&crate::application::ModelConfig>) -> 
     )
 }
 
-/// One role/model line per role.
-pub fn role_models(settings: &Settings) -> String {
-    ROLES
-        .iter()
-        .zip(&settings.models)
-        .map(|(role, m)| role_model(role, Some((&m.name, m.effort.as_deref()))))
-        .collect::<Vec<_>>()
-        .join("\n")
+/// The executor's model line: the only model a task's details show. Review, validation and
+/// remediation run with the defaults.
+pub fn executor_model(settings: &Settings) -> String {
+    let m = &settings.models[0];
+    role_model(ROLES[0], Some((&m.name, m.effort.as_deref())))
 }
 
-/// The execution model and effort a Queue row shows: "codex/gpt high"; details list every role.
+/// The execution model and effort a Queue row shows: "codex/gpt high"; details show the executor line.
 pub fn model_summary(settings: &Settings) -> String {
     let m = &settings.models[0];
     match &m.effort {
@@ -409,8 +406,8 @@ mod tests {
         );
         assert_eq!(role_setting("Execution", None), "Execution: unconfigured");
         assert_eq!(
-            role_models(&Settings::default()),
-            "Execution: economy / medium\nReview: capable / high\nValidation: capable / high\nRemediation: capable / high"
+            executor_model(&Settings::default()),
+            "Execution: economy / medium"
         );
         let mut settings = Settings::default();
         assert_eq!(model_summary(&settings), "economy medium");

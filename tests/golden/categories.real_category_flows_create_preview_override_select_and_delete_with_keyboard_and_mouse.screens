@@ -1365,13 +1365,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: unconfigured /   │
 │                                                                    ││none                        │
-│                                                                    ││Review: unconfigured / none │
-│                                                                    ││Validation: unconfigured /  │
-│                                                                    ││none                        │
-│                                                                    ││Remediation: unconfigured / │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │          ╭ Add task ──────────────────────────────────────────────────────────────────╮          │
 │          │Needs review saves a draft.                                                 │          │
 │          │Title                                                                       │          │
@@ -1436,13 +1436,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: unconfigured /   │
 │                                                                    ││none                        │
-│                                                                    ││Review: unconfigured / none │
-│          ╭ Task settings ─────────────────────────────────────────────────────────────╮igured /  │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│          ╭ Task settings ─────────────────────────────────────────────────────────────╮          │
 │          │Default execution: claude/opus / high                                       │          │
-│          │Blank model uses the project default. Entered effort overrides any default. │figured / │
+│          │Blank model uses the project default. Entered effort overrides any default. │          │
 │          │With a custom model, blank effort means none.                               │          │
 │          │Default category: AI → code, Docs → documents, Human → none                 │          │
 │          │Default review lenses: none (ordinary single review)                        │          │

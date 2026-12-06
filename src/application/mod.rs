@@ -704,6 +704,16 @@ impl Service {
                 .and_then(|row| row.model.clone())
         }))
     }
+    /// The definition as a run sees it: review, validation and remediation use the project's
+    /// current defaults, because a task owns only its executor model.
+    pub fn inheriting_oversight(&self, definition: &Definition) -> Result<Definition> {
+        let mut inherited = definition.clone();
+        let defaults = self.defaults()?;
+        for (model, default) in inherited.models.iter_mut().zip(defaults).skip(1) {
+            *model = default;
+        }
+        Ok(inherited)
+    }
     pub fn externally_changed(&self) -> Result<bool> {
         Ok(self.data_version()? != self.observed_data_version)
     }

@@ -1,5 +1,6 @@
 @@ DEMO REVISION REJECTION · 70x22 · keyboard+mouse
  demo workspace : ! #1 Review planned work
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Reject revision 1 · task #1 ───────────────────────────────────────╮
 │Proposed revision 1 · Review planned work                           │
 │Goal: Include every task on the final queue page.                   │
@@ -7,9 +8,6 @@
 │1. All 240 tasks are reachable.                                     │
 │AI · Revision 1 · Draft                                             │
 │Execution: economy / medium                                         │
-│Review: capable / high                                              │
-│Validation: capable / high                                          │
-│Remediation: capable / high                                         │
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
 │                                                                    │
 │No ready revision                                                   │
@@ -20,6 +18,8 @@
 │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                     │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
+Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEMO REVISION REJECTION · 120x34 · keyboard+mouse
  demo workspace : ! #1 Review planned work
@@ -29,16 +29,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                             │
 │Why: Pending revision 1                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮─────[Enter Details]╮
-│• Configuration appl│Proposed revision 1 · Review planned work                                   │queue page.         │
-│• Mock workspace res│Goal: Include every task on the final queue page.                           │                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Configuration appl╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮queue page.         │
+│• Mock workspace res│Proposed revision 1 · Review planned work                                   │                    │
+│                    │Goal: Include every task on the final queue page.                           │                    │
 │                    │Acceptance criteria                                                         │                    │
 │                    │1. All 240 tasks are reachable.                                             │                    │
 │                    │AI · Revision 1 · Draft                                                     │                    │
 │                    │Execution: economy / medium                                                 │                    │
-│                    │Review: capable / high                                                      │                    │
-│                    │Validation: capable / high                                                  │                    │
-│                    │Remediation: capable / high                                                 │                    │
 │                    │Attempt limit: 3 · task limit: Off · stage limit: Off                       │                    │
 │                    │                                                                            │                    │
 │                    │No ready revision                                                           │                    │
@@ -49,6 +47,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

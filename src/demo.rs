@@ -244,7 +244,8 @@ impl DemoWorkspace {
     fn models_form(task: &Task) -> Dialog {
         let revision = task.draft().unwrap_or_else(|| task.definition());
         let mut fields = Vec::new();
-        for (role, model) in ROLES.iter().zip(&revision.settings.models) {
+        // A task owns only its executor; the other roles use the defaults.
+        for (role, model) in ROLES.iter().zip(&revision.settings.models).take(1) {
             fields.push(Field::text(&format!("{role} model"), &model.name));
             fields.push(Field::choice(
                 &format!("{role} effort"),
@@ -256,17 +257,14 @@ impl DemoWorkspace {
         Dialog::new(
             DialogKind::Models(task.id),
             "Task models and limits",
-            "Save creates a Human-approved revision. Earlier attempts keep their inputs.\nTab or Fields +/- reaches every setting; none means no effort setting.\nTime limits are off unless chosen; the stage limit restarts with every agent result.",
+            "Save creates a Human-approved revision. Earlier attempts keep their inputs.\nTab reaches every setting; none means no effort setting.\nTime limits are off unless chosen; the stage limit restarts with every agent result.",
             fields,
         )
     }
 
     fn save_models(screen: &mut Screen, dialog: &Dialog, id: usize) -> Result<(), String> {
-        if ROLES
-            .iter()
-            .any(|role| dialog.get(&format!("{role} model")).is_empty())
-        {
-            return Err("Every role needs a model".into());
+        if dialog.get(&format!("{} model", ROLES[0])).is_empty() {
+            return Err("The execution role needs a model".into());
         }
         let attempt_limit = limit(dialog.get(forms::ATTEMPT_LIMIT))?;
         let ms = |label| {
@@ -279,7 +277,11 @@ impl DemoWorkspace {
             .find(|t| t.id == id && t.status().allows(TaskAction::Edit))
             .ok_or("Task is read-only")?;
         let mut revision = task.draft().unwrap_or_else(|| task.definition()).clone();
-        for (role, model) in ROLES.iter().zip(revision.settings.models.iter_mut()) {
+        for (role, model) in ROLES
+            .iter()
+            .zip(revision.settings.models.iter_mut())
+            .take(1)
+        {
             let effort = dialog.get(&format!("{role} effort"));
             model.name = dialog.get(&format!("{role} model")).into();
             model.effort = (effort != "none").then(|| effort.to_owned());

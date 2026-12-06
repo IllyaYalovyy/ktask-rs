@@ -556,7 +556,8 @@ impl StoredWorkspace {
             .ok_or("Task no longer available")?;
         let revision = models_revision(stored);
         let mut fields = Vec::new();
-        for (role, model) in ROLES.iter().zip(&revision.definition.models) {
+        // Only the executor is a task's own choice; the other roles use the project defaults.
+        for (role, model) in ROLES.iter().zip(&revision.definition.models).take(1) {
             fields.push(Field::text(
                 &format!("{role} provider/model"),
                 &model
@@ -593,7 +594,7 @@ impl StoredWorkspace {
             DialogKind::Models(task.id),
             "Task models and limits",
             &format!(
-                "Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank means unconfigured.\nApply current project defaults replaces all four role settings on Save. Effective defaults preview:\n{}\nSave approves a new revision.",
+                "Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank means unconfigured.\nReview, validation and remediation always use the project defaults.\nApply current project defaults replaces the executor setting on Save. Effective default:\n{}\nSave approves a new revision.",
                 defaults_preview(&defaults)
             ),
             fields,
@@ -854,7 +855,7 @@ impl StoredWorkspace {
         let mut definition = models_revision(task).definition.clone();
         let apply_defaults = dialog.get(PROJECT_DEFAULTS) == APPLY_DEFAULTS;
         if !apply_defaults {
-            for (role, model) in ROLES.iter().zip(definition.models.iter_mut()) {
+            for (role, model) in ROLES.iter().zip(definition.models.iter_mut()).take(1) {
                 *model = ModelConfig::from_fields(
                     dialog.get(&format!("{role} provider/model")),
                     dialog.get(&format!("{role} effort (blank = none)")),
@@ -876,7 +877,7 @@ impl StoredWorkspace {
             if !dialog.body.contains(&defaults_preview(&defaults)) {
                 return Err("Project defaults changed; reopen Models to preview them again".into());
             }
-            definition.models = defaults;
+            definition.models[0].clone_from(&defaults[0]);
         }
         self.service
             .revise(target, &definition, true)
@@ -1752,10 +1753,12 @@ fn breakdown_review(
     dialog
 }
 
+/// The executor default a task can take; the other roles are never a task's setting.
 fn defaults_preview(defaults: &[Option<ModelConfig>; 4]) -> String {
     ROLES
         .iter()
         .zip(defaults.iter())
+        .take(1)
         .map(|(role, value)| model::role_setting(role, value.as_ref()))
         .collect::<Vec<_>>()
         .join("\n")

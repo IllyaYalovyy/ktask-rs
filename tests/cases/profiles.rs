@@ -530,7 +530,8 @@ fn cli_manages_profiles_and_reports_effective_values_with_sources() -> Result {
     assert_eq!(exec["pinned"]["model"], "vendor/qwen");
     assert_eq!(exec["current"]["model"], "vendor/qwen-3");
     assert_eq!(exec["differs"], true);
-    assert_eq!(pinned["data"]["roles"][1]["differs"], false);
+    // Only the executor is pinned to a task; the other roles are never a task's setting.
+    assert_eq!(pinned["data"]["roles"].as_array().unwrap().len(), 1);
     let task = run(&["show", &id], 0)?;
     assert_eq!(
         task["data"]["definition"]["models"]["execution"]["model"],

@@ -889,7 +889,9 @@ impl Service {
             } else {
                 &task.definition().definition
             };
-        for (role, model) in ROLES.iter().zip(&effective.models) {
+        // Review, validation and remediation always run with the project's current defaults.
+        let definition = self.inheriting_oversight(effective)?;
+        for (role, model) in ROLES.iter().zip(&definition.models) {
             let model = model.as_ref().ok_or_else(|| {
                 Error::Conflict(format!("Configure {role} provider/model before running"))
             })?;
@@ -939,7 +941,7 @@ impl Service {
             task: task.id,
             revision,
             token,
-            definition: pinned.definition.clone(),
+            definition,
             category: pinned.category.clone(),
             lenses: pinned.lenses.clone(),
             active_ms,

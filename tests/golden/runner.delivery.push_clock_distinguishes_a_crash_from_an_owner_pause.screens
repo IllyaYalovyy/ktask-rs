@@ -76,14 +76,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                          │✓ Review · passed · <t>                                                     │                          │
 │                          │✓ Validate · passed · <t>                                                   │new tokens                │
 │                          │✓ Commit · passed · <t>                                                     │                          │
-│                          │× Push · interrupted · time unknown                                         │                          │
-│                          │✓ Commit · passed · <t>                                                     │xecution / none           │
-│                          │✓ Push · passed · <t>                                                       │ew / none                 │
-│                          │                                                                            │validation / none         │
-│                          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │/remediation / none       │
-│                          │                                                                            │ Active <t> · waited <t>  │
-│                          │[Copy] [Close] [Up] [Down]                                                  │ 180 · cache read 120 ·   │
+│                          │× Push · interrupted · time unknown                                         │xecution / none           │
+│                          │✓ Commit · passed · <t>                                                     │ Active <t> · waited <t>  │
+│                          │✓ Push · passed · <t>                                                       │ 180 · cache read 120 ·   │
 │                          │                                                                            │tput 30 · 210 new tokens  │
+│                          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                          │
+│                          │                                                                            │                          │
+│                          │[Copy] [Close] [Up] [Down]                                                  │                          │
+│                          │                                                                            │                          │
 │                          ╰────────────────────────────────────────────────────────────────────────────╯                          │
 │                                                                                    ││                                            │
 │                                                                                    ││                                            │

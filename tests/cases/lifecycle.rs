@@ -103,24 +103,31 @@ fn model_form_all_fields_mouse_keyboard_validation_and_attempt_snapshot() -> Res
     );
     // Space cycles medium → high → xhigh → max → none.
     key(&mut t, "\x01worker-v2\t    ", "< none >")?;
-    // Tab reaches all fields even when they don't fit; page buttons support mouse-only access.
-    key(&mut t, "\t\t\t\t\t\t\t", "Attempt limit")?;
+    // Only the executor's model is a task's own: every field fits and the next one is the limits.
+    let form = t.screen("no oversight model fields", |s| {
+        s.contains("Stage time limit")
+    })?;
+    assert!(
+        !form.contains("Review model") && !form.contains("Validation model"),
+        "{form}"
+    );
+    t.send("\t")?;
     key(&mut t, "\x010\r", "Limits must be positive")?;
     // Both time limits are off until chosen; switching on picks 6 h and 30 min.
-    key(&mut t, "\x014\t", "< Off >")?;
+    t.send("\x014\t")?;
+    t.screen("limit corrected", |s| {
+        !s.contains("Limits must be positive")
+    })?;
     key(&mut t, " ", "< 6 h >")?;
-    key(&mut t, "\t ", "< 30 min >")?;
-    crate::support::record(
-        "MODEL LIMITS",
-        true,
-        &t.screen("last model fields", |s| s.contains("Stage time limit"))?,
-    );
-    click(&mut t, "Fields -", "Validation model")?;
-    click(&mut t, "Fields -", "Execution model")?;
+    let limits = key(&mut t, "\t ", "< 30 min >")?;
+    crate::support::record("MODEL LIMITS", true, &limits);
     click(&mut t, "Apply", "new approved revision")?;
     key(&mut t, "\r\x1b[F", "Attempt inputs: revision 1")?;
     t.screen("old snapshot retained", |s| {
         s.contains("Execution: economy / medium")
+            && ["Review: ", "Validation: ", "Remediation: "]
+                .iter()
+                .all(|role| !s.contains(role))
     })?;
     t.send("\x1b")?;
     t.screen("attempt details closed", |s| {
@@ -137,9 +144,9 @@ fn model_form_all_fields_mouse_keyboard_validation_and_attempt_snapshot() -> Res
     key(&mut t, "o\x01/demo/export.tsv\r\r", "Imported 120 tasks")?;
     key(&mut t, "c", "worker-v2")?;
     t.screen("effort roundtrip", |s| s.contains("< none >"))?;
-    key(&mut t, "\t\t\t\t\t\t\t\t\t", "Task time limit")?;
-    t.screen("task limit roundtrip", |s| s.contains("< 6 h >"))?;
-    key(&mut t, "\t", "< 30 min >")?;
+    t.screen("limits roundtrip", |s| {
+        s.contains("< 6 h >") && s.contains("< 30 min >")
+    })?;
     quit(&mut t)
 }
 

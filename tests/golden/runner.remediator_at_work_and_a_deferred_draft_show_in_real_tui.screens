@@ -86,7 +86,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││Follow-up from task #1,     │
 │                                                                    ││attempt #1                  │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
+│                                                                    ││Execution: codex/execution /│
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
 Run started

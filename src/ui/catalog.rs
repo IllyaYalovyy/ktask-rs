@@ -7,7 +7,7 @@ use crate::{
     app::{Action, App, View},
     application::{discussion, situation::Situation},
     backend::Column,
-    presentation::{Kind, Revision, Status, Task, model_summary, role_models},
+    presentation::{Kind, Revision, Status, Task, executor_model, model_summary},
 };
 use ratatui::{
     Frame,
@@ -244,7 +244,7 @@ fn details(app: &App, task: &Task) -> String {
         String::new()
     };
     format!(
-        "{marker}{}\n#{} · {} · {}{}{discussion}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\nModels:\n{}{}",
+        "{marker}{}\n#{} · {} · {}{}{discussion}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\n{}{}",
         revision.title,
         task.id,
         status,
@@ -258,7 +258,7 @@ fn details(app: &App, task: &Task) -> String {
         task.attempts.len(),
         app.backend.task_cost(task),
         links,
-        role_models(&revision.settings),
+        executor_model(&revision.settings),
         app.backend.attempt_lines(task),
     )
 }

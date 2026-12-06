@@ -24,15 +24,12 @@ pub fn usage(task: &Task) -> UsageTotals {
     total
 }
 
-/// "Revision 2 · Title", then its approval, goal, criteria, one line per role and its limits.
+/// "Revision 2 · Title", then its approval, goal, criteria, the executor model and its limits.
 pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
     let definition = &revision.definition;
-    let models = ROLES
-        .iter()
-        .zip(&definition.models)
-        .map(|(role, model)| escape(&role_setting(role, model.as_ref())))
-        .collect::<Vec<_>>()
-        .join("\n");
+    // Review, validation and remediation always run with the defaults: only the executor is
+    // a task's own choice.
+    let models = escape(&role_setting(ROLES[0], definition.models[0].as_ref()));
     // On the approval line: a row of its own would push the models out of a short pane.
     let category = revision.category.as_ref().map_or(String::new(), |c| {
         format!(" · Category: {}", category_text(c, escape))
@@ -152,12 +149,10 @@ fn execution_settings(revision: &Revision, show_check_runs: bool) -> Vec<(&'stat
         ("Work category", category),
         ("Review lenses", lenses),
     ];
-    settings.extend(
-        super::ROLES
-            .iter()
-            .zip(&definition.models)
-            .map(|(&role, model)| (role, model_setting(model.as_ref()))),
-    );
+    settings.push((
+        super::ROLES[0],
+        model_setting(definition.models[0].as_ref()),
+    ));
     settings.extend(execution_limits(definition));
     if show_check_runs {
         settings.push(("Full-suite check runs", definition.check_runs.to_string()));
@@ -599,8 +594,37 @@ mod tests {
     fn revision_lists_approval_criteria_roles_and_limits() {
         assert_eq!(
             revision(&revision_with(2, "ready", "Take"), str::to_owned),
-            "Revision 2 · Take\nApproval: ready · Human: owner\nGoal: Take goal\nAcceptance: 1: First; 2: Second\nexecution: codex/m0 / high\nreview: codex/m1 / none\nvalidation: codex/m2 / none\nremediation: unconfigured\nAttempt limit: 3 · Task limit: 2 min 3 s · Stage limit: Off"
+            "Revision 2 · Take\nApproval: ready · Human: owner\nGoal: Take goal\nAcceptance: 1: First; 2: Second\nexecution: codex/m0 / high\nAttempt limit: 3 · Task limit: 2 min 3 s · Stage limit: Off"
         );
+    }
+
+    #[test]
+    fn task_details_show_only_the_executor_model_for_every_revision() {
+        let text = task(&sample(), Detail::Full, str::to_owned);
+        for title in ["First take", "Current take", "Proposed take"] {
+            assert!(text.contains(title), "{text}");
+        }
+        assert_eq!(
+            text.matches("execution: codex/m0 / high").count(),
+            3,
+            "{text}"
+        );
+        for role in ["review", "validation", "remediation"] {
+            assert!(!text.contains(&format!("{role}: ")), "{role} in {text}");
+        }
+        // Per-task oversight settings stay out of the draft-against-ready comparison too.
+        let ready = revision_with(1, "ready", "Take");
+        let mut draft = revision_with(2, "draft", "Take");
+        draft.definition.models[1].as_mut().unwrap().model = "other".into();
+        draft.definition.models[0].as_mut().unwrap().model = "executor".into();
+        let decision = revision_decision(&draft, Some(&ready));
+        assert!(
+            decision.contains("Execution: codex/m0 / high → codex/executor / high"),
+            "{decision}"
+        );
+        for role in ["Review", "Validation", "Remediation"] {
+            assert!(!decision.contains(&format!("{role}: ")), "{decision}");
+        }
     }
 
     #[test]

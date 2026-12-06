@@ -15,14 +15,14 @@
 │                    │Attempt 1 / 1 · #1 · revision 1 · succeeded                                 │                    │
 │                    │Outcome: Checks, independent review and validation passed after 0 repair    │w tokens            │
 │                    │rounds                                                                      │                    │
-│                    │                                                                            │                    │
-│                    │Recorded steps (select Reviews for findings)                                │cution / none       │
-│                    │Step 1 · execution · succeeded · codex/execution                            │ / none             │
-│                    │Worker claim (unverified): Verified result                                  │lidation / none     │
-│                    │Step 2 · check · succeeded                                                  │emediation / none   │
-│                    │Supervisor check build · succeeded: Check exited 0                          │ctive <t>           │
-│                    │Step 3 · review · succeeded · codex/review                                  │80 · cache read 120 │
-│                    │review verdict · succeeded (open Reviews for findings)                      │tput 30 · 210 new   │
+│                    │                                                                            │cution / none       │
+│                    │Recorded steps (select Reviews for findings)                                │ctive <t>           │
+│                    │Step 1 · execution · succeeded · codex/execution                            │80 · cache read 120 │
+│                    │Worker claim (unverified): Verified result                                  │tput 30 · 210 new   │
+│                    │Step 2 · check · succeeded                                                  │                    │
+│                    │Supervisor check build · succeeded: Check exited 0                          │                    │
+│                    │Step 3 · review · succeeded · codex/review                                  │                    │
+│                    │review verdict · succeeded (open Reviews for findings)                      │                    │
 │                    │Step 4 · validation · succeeded · codex/validation                          │                    │
 │                    │validation verdict · succeeded (open Results for findings)                  │                    │
 │                    │Accepted: validation passed                                                 │                    │

@@ -90,19 +90,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Attempts: 1 · 70 new tokens + 1   │
 │                                                                                  ││call(s) unreported                │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/execution / none │
-│                                                                                  ││Review: codex/review / none       │
-│                                                                                  ││Validation: codex/validation /    │
-│                                                                                  ││none                              │
-│                                                                                  ││Remediation: codex/remediation /  │
-│                                                                                  ││none                              │
 │                                                                                  ││Attempt 1 · Paused · Active <t> · │
 │                                                                                  ││waited <t>                        │
 │                                                                                  ││2 calls · uncached 60 · cache read│
 │                                                                                  ││40 · cache write 0 · output 10 (+1│
 │                                                                                  ││call(s) unreported) · 70 new      │
 │                                                                                  ││tokens + 1 call(s) unreported     │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
@@ -127,19 +127,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │needed 3002368 bytes.                                                       │70 new tokens + 1   │
 │                    │Raise this project's scratch_bytes (ceiling 4194304) and resume the same    │rted                │
 │                    │attempt. Recorded results are not repeated.                                 │                    │
-│                    │New value                                                                   │                    │
-│                    │4194304▏                                                                    │ex/execution / none │
-│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │review / none       │
-│                    │                                                                            │dex/validation /    │
-│                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │                    │
-│                    │                                                                            │odex/remediation /  │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││Attempt 1 · Paused · Active <t> · │
-│                                                                                  ││waited <t>                        │
-│                                                                                  ││2 calls · uncached 60 · cache read│
-│                                                                                  ││40 · cache write 0 · output 10 (+1│
-│                                                                                  ││call(s) unreported) · 70 new      │
-│                                                                                  ││tokens + 1 call(s) unreported     │
+│                    │New value                                                                   │ex/execution / none │
+│                    │4194304▏                                                                    │used · Active <t> · │
+│                    │Enter / Ctrl-S: raise and resume · Esc: cancel                              │                    │
+│                    │                                                                            │ched 60 · cache read│
+│                    │[Copy] [Raise and resume] [Cancel] [Up] [Down]                              │te 0 · output 10 (+1│
+│                    │                                                                            │rted) · 70 new      │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯l(s) unreported     │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯

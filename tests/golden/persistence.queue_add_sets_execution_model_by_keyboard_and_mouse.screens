@@ -45,14 +45,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/worker /   │
 │                                                                    ││high                        │
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
@@ -76,13 +76,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Acceptance criteria (one per line) · 0                                      │          │
 │          │                                                                            │ yet      │
 │          │                                                                            │          │
-│          │                                                                            │          │
-│          │Kind                                                                        │orker /   │
+│          │                                                                            │orker /   │
+│          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
-│          │Approval                                                                    │s / high  │
-│          │< Ready >   click / Space to change                                         │/sonnet / │
+│          │Approval                                                                    │          │
+│          │< Ready >   click / Space to change                                         │          │
 │          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
-│          │Tab: field · Ctrl-A: clear                                                  │e/fable / │
+│          │Tab: field · Ctrl-A: clear                                                  │          │
 │          │[Task settings] [Copy] [Apply] [Cancel]                                     │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
@@ -106,13 +106,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/mouse / low│
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
@@ -138,14 +138,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/insert /   │
 │                                                                    ││max                         │
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
@@ -169,13 +169,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Acceptance criteria (one per line) · 0                                      │          │
 │          │                                                                            │ yet      │
 │          │                                                                            │          │
-│          │                                                                            │          │
-│          │Kind                                                                        │nsert /   │
+│          │                                                                            │nsert /   │
+│          │Kind                                                                        │          │
 │          │< AI >   click / Space to change                                            │          │
-│          │Before task ID                                                              │s / high  │
-│          │                                                                            │/sonnet / │
+│          │Before task ID                                                              │          │
+│          │                                                                            │          │
 │          │Approval                                                                    │          │
-│          │< Ready >   click / Space to change                                         │e/fable / │
+│          │< Ready >   click / Space to change                                         │          │
 │          │Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
 │          │Tab: field · Ctrl-A: clear · Alt-Up/Down: position · Esc: cancel            │          │
 │          │[Task settings] [Copy] [Apply] [Cancel] [Earlier] [Later]                   │          │
@@ -199,14 +199,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution:                  │
 │                                                                    ││codex/mouse-insert / medium │
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │

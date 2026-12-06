@@ -95,11 +95,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Draft                                                                                                                 │
-│‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
-│Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
-╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯
-╭ Activity ──────────│Acceptance criteria                                                         │─────[Enter Details]╮
-│• Task created      │1. Survives restart                                                         │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revisio╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 1 · Draft only                                            │────────────────────╯
+╭ Activity ──────────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• Task created      │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │No ready revision                                                           │                    │
 │                    │                                                                            │                    │
@@ -108,9 +109,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Work category: code (built-in, checks apply)                                │                    │
 │                    │Review lenses: none                                                         │                    │
 │                    │Execution: unconfigured                                                     │                    │
-│                    │Review: unconfigured                                                        │                    │
-│                    │Validation: unconfigured                                                    │                    │
-│                    │Remediation: unconfigured                                                   │                    │
 │                    │Attempt limit: 3                                                            │                    │
 │                    │Task limit: 10 min                                                          │                    │
 │                    │Stage limit: Off                                                            │                    │
@@ -121,6 +119,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
@@ -130,11 +130,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Draft                                                                                                                 │
-│‖ Setup → ○ Baseline╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
-│Why: Pending revisio│Proposed revision 1 · Draft only                                            │                    │
-╰────────────────────│Goal: Persist a real task                                                   │────────────────────╯
-╭ Activity ──────────│Acceptance criteria                                                         │─────[Enter Details]╮
-│• Task created      │1. Survives restart                                                         │                    │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revisio╭ Reject revision 1 · task #1 ───────────────────────────────────────────────╮                    │
+╰────────────────────│Proposed revision 1 · Draft only                                            │────────────────────╯
+╭ Activity ──────────│Goal: Persist a real task                                                   │─────[Enter Details]╮
+│• Task created      │Acceptance criteria                                                         │                    │
+│                    │1. Survives restart                                                         │                    │
 │                    │                                                                            │                    │
 │                    │No ready revision                                                           │                    │
 │                    │                                                                            │                    │
@@ -143,9 +144,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Work category: code (built-in, checks apply)                                │                    │
 │                    │Review lenses: none                                                         │                    │
 │                    │Execution: unconfigured                                                     │                    │
-│                    │Review: unconfigured                                                        │                    │
-│                    │Validation: unconfigured                                                    │                    │
-│                    │Remediation: unconfigured                                                   │                    │
 │                    │Attempt limit: 3                                                            │                    │
 │                    │Task limit: 10 min                                                          │                    │
 │                    │Stage limit: Off                                                            │                    │
@@ -156,6 +154,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Reject revision 1] [Cancel] [Up] [Down] [Copy]                             │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
@@ -176,11 +176,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││Attempts: 0 · none yet                  │
 │                                                                            ││                                        │
-│                                                                            ││Models:                                 │
 │                                                                            ││Execution: unconfigured / none          │
-│                                                                            ││Review: unconfigured / none             │
-│                                                                            ││Validation: unconfigured / none         │
-│                                                                            ││Remediation: unconfigured / none        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │

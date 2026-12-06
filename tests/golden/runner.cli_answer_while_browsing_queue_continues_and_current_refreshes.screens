@@ -16,15 +16,15 @@
 │                                                                    ││Attempts: 1 · 70 new tokens │
 │                                                                    ││+ 1 call(s) unreported      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/execution /│
 │                                                                    ││none                        │
-│                                                                    ││Review: codex/review / none │
-│                                                                    ││Validation: codex/validation│
-│                                                                    ││/ none                      │
-│                                                                    ││Remediation:                │
-│                                                                    ││codex/remediation / none    │
 │                                                                    ││Attempt 1 · Needs input ·   │
+│                                                                    ││Active <t> · waited <t>     │
+│                                                                    ││3 calls · uncached 60 ·     │
+│                                                                    ││cache read 40 · cache write │
+│                                                                    ││0 · output 10 (+1 call(s)   │
+│                                                                    ││unreported) · 70 new tokens │
+│                                                                    ││+ 1 call(s) unreported      │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
 

@@ -53,12 +53,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / none                               │
-│review: codex/fixture-judge-1 / none                                │
-│validation: codex/fixture-judge-2 / none                            │
-│remediation: codex/fixture-judge-3 / none                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
 │Active <t> · waiting <t>                                            │
 │Usage: 1 calls · uncached 123,456,789,012 · cache read              │
+│98,765,432,109 · cache write 87,654,321,098 · output 76,543,210,987 │
+│· 199G new tokens                                                   │
+│execution: codex/fixture-model / none · 1 calls · uncached          │
 │Find output                                                         │
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
@@ -70,14 +70,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING USAGE EXACT MINIMUM · 70x22 · mouse
  project : ‖ #1 Running usage
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│                                                                    │
+│Attempt inputs: revision 1 · session 1                              │
+│Revision 1 · Running usage                                          │
 │Approval: ready · human: owner · Category: code (built-in, checks   │
 │apply)                                                              │
 │Goal: Persist a real task                                           │
 │Acceptance: 1: Survives restart                                     │
 │execution: codex/fixture-model / none                               │
-│review: codex/fixture-judge-1 / none                                │
-│validation: codex/fixture-judge-2 / none                            │
-│remediation: codex/fixture-judge-3 / none                           │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
 │Active <t> · waiting <t>                                            │
 │Usage: 1 calls · uncached 123,456,789,012 · cache read              │

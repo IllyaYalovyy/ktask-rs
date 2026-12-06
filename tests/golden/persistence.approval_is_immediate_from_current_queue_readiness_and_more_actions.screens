@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness before approving revision 1 · 70x22 · keyboard+mouse
  project : ! #1 Draft to approve
 ╭ Execution readiness ───────────────────────────────────────────────╮
-│Run blocked · 11 blocker(s)                                         │
+│Run blocked · 9 blocker(s)                                          │
 │                                                                    │
 │BLOCK · Execution state: Approve a revision before Run → v Approve  │
 │/ w Answer / r Run                                                  │
@@ -193,9 +193,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject  │
 │OK · Task                                                           │
 │BLOCK · execution model: No model selected → m Models               │
-│BLOCK · review model: No model selected → m Models                  │
-│BLOCK · validation model: No model selected → m Models              │
-│BLOCK · remediation model: No model selected → m Models             │
+│OK · review model                                                   │
+│OK · validation model                                               │
+│OK · remediation model                                              │
 │OK · Writable workers (execution and repair) · Agent network On ·   │
 │provider unset                                                      │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
@@ -231,7 +231,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness before approving revision 2 · 70x22 · keyboard+mouse
  project : ! #1 Effective ready task
 ╭ Execution readiness ───────────────────────────────────────────────╮
-│Run blocked · 10 blocker(s)                                         │
+│Run blocked · 8 blocker(s)                                          │
 │                                                                    │
 │BLOCK · Execution state: Approve a revision before Run → v Approve  │
 │/ w Answer / r Run                                                  │
@@ -240,9 +240,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Draft: Draft to approve                                             │
 │OK · Task                                                           │
 │BLOCK · execution model: No model selected → m Models               │
-│BLOCK · review model: No model selected → m Models                  │
-│BLOCK · validation model: No model selected → m Models              │
-│BLOCK · remediation model: No model selected → m Models             │
+│OK · review model                                                   │
+│OK · validation model                                               │
+│OK · remediation model                                              │
 │OK · Writable workers (execution and repair) · Agent network On ·   │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
@@ -521,11 +521,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -556,11 +556,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -591,11 +591,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -626,11 +626,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -649,7 +649,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness before approving revision 1 · 120x34 · keyboard+mouse
  project : ! #1 Draft to approve
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Run blocked · 11 blocker(s)                                                 │────────────────────╮
+╭ Workflow ──────────│Run blocked · 9 blocker(s)                                                  │────────────────────╮
 │Draft               │                                                                            │                    │
 │‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
 │Why: Pending revisio│Answer / r Run                                                              │                    │
@@ -657,11 +657,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │─────[Enter Details]╮
 │• Task created      │OK · Task                                                                   │                    │
 │                    │BLOCK · execution model: No model selected → m Models                       │                    │
-│                    │BLOCK · review model: No model selected → m Models                          │                    │
-│                    │BLOCK · validation model: No model selected → m Models                      │                    │
-│                    │BLOCK · remediation model: No model selected → m Models                     │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network On · provider  │                    │
 │                    │unset                                                                       │                    │
+│                    │BLOCK · Claude Code CLI: command conflict: claude executable not found on   │                    │
+│                    │PATH → install/sign in to Claude Code, then Refresh                         │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
 │                    │configured for this project → git config user.name 'Your Name' && git       │                    │
@@ -672,8 +674,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Git worktree                                                                │                    │
 │                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
 │                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
-│                    │                                                                            │                    │
-│                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │
@@ -719,7 +719,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness before approving revision 2 · 120x34 · keyboard+mouse
  project : ! #1 Effective ready task
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Run blocked · 10 blocker(s)                                                 │────────────────────╮
+╭ Workflow ──────────│Run blocked · 8 blocker(s)                                                  │────────────────────╮
 │Draft               │                                                                            │                    │
 │‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
 │Why: Pending revisio│Answer / r Run                                                              │                    │
@@ -728,11 +728,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 2 saved  │Draft: Draft to approve                                                     │                    │
 │• Task created      │OK · Task                                                                   │                    │
 │                    │BLOCK · execution model: No model selected → m Models                       │                    │
-│                    │BLOCK · review model: No model selected → m Models                          │                    │
-│                    │BLOCK · validation model: No model selected → m Models                      │                    │
-│                    │BLOCK · remediation model: No model selected → m Models                     │                    │
+│                    │OK · review model                                                           │                    │
+│                    │OK · validation model                                                       │                    │
+│                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network On · provider  │                    │
 │                    │unset                                                                       │                    │
+│                    │BLOCK · Claude Code CLI: command conflict: claude executable not found on   │                    │
+│                    │PATH → install/sign in to Claude Code, then Refresh                         │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │BLOCK · Git commit identity: Git user.name and user.email must be           │                    │
 │                    │configured for this project → git config user.name 'Your Name' && git       │                    │
@@ -742,8 +744,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
 │                    │Git worktree                                                                │                    │
 │                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
-│                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
-│                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │

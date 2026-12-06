@@ -164,72 +164,64 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
  project : ○ #1 Stop invalid effort
- 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
-│Run blocked                   │means unconfigured.                                                         │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
-│Why: Stopped: Correct the effo│Effective defaults preview:                                                 │                              │
-╰──────────────────────────────│Execution: codex/execution / none                                           │──────────────────────────────╯
-╭ Activity ────────────────────│Review: codex/review / none                                                 │───────────────[Enter Details]╮
-│• Back to Pending; the next Ru│Validation: codex/validation / none                                         │ified                         │
-│• Stopped: Correct the effort │Remediation: codex/remediation / none                                       │                              │
-│• Uncommitted changes saved as│Save approves a new revision.                                               │                              │
-│• Supervisor yielded this atte│                                                                            │                              │
-│• Paused; useful work and sess│                                                                            │                              │
-│• Pause requested; stopping wo│                                                                            │                              │
-│• Entered Verify              │                                                                            │                              │
-│• Entered Implement           │                                                                            │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• Task created                │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Execution provider/model                                                    │                              │
-│                              │codex/execution▏                                                            │                              │
-│                              │Execution effort (blank = none)                                             │                              │
-│                              │                                                                            │                              │
-│                              │Review provider/model                                                       │                              │
-│                              │codex/review                                                                │                              │
-│                              │Review effort (blank = none)                                                │                              │
-│                              │hight                                                                       │                              │
-│                              │Validation provider/model                                                   │                              │
-│                              │codex/validation                                                            │                              │
-│                              │Validation effort (blank = none)                                            │                              │
-│                              │                                                                            │                              │
-│                              │Remediation provider/model                                                  │                              │
-│                              │codex/remediation                                                           │                              │
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Run blocked                                                                                                                               │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
+│Why: Stopped: Correct the effort                                                                                                          │
+╰──────────────────────────────╭ Task models and limits ────────────────────────────────────────────────────╮──────────────────────────────╯
+╭ Activity ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────────[Enter Details]╮
+│• Back to Pending; the next Ru│means unconfigured.                                                         │ified                         │
+│• Stopped: Correct the effort │Review, validation and remediation always use the project defaults.         │                              │
+│• Uncommitted changes saved as│Apply current project defaults replaces the executor setting on Save.       │                              │
+│• Supervisor yielded this atte│Effective default:                                                          │                              │
+│• Paused; useful work and sess│Execution: codex/execution / none                                           │                              │
+│• Pause requested; stopping wo│Save approves a new revision.                                               │                              │
+│• Entered Verify              │Execution provider/model                                                    │                              │
+│• Entered Implement           │codex/execution▏                                                            │                              │
+│• Current task attempt recorde│Execution effort (blank = none)                                             │                              │
+│• Task created                │hight                                                                       │                              │
+│                              │Attempt limit (blank = unlimited)                                           │                              │
+│                              │3                                                                           │                              │
+│                              │Task time limit (all attempts)                                              │                              │
+│                              │< Off >   click / Space to change                                           │                              │
+│                              │Stage time limit (one agent turn)                                           │                              │
+│                              │< Off >   click / Space to change                                           │                              │
+│                              │Project defaults                                                            │                              │
+│                              │< Keep task settings >   click / Space to change                            │                              │
+│                              │Full-suite check runs                                                       │                              │
+│                              │1                                                                           │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
-╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
-#1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+#1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
  project : ○ #1 Stop invalid effort
- 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
-│Run blocked                   │means unconfigured.                                                         │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
-│Why: Stopped: Correct the effo│Effective defaults preview:                                                 │                              │
-╰──────────────────────────────│Execution: codex/execution / none                                           │──────────────────────────────╯
-╭ Activity ────────────────────│Review: codex/review / none                                                 │───────────────[Enter Details]╮
-│• Back to Pending; the next Ru│Validation: codex/validation / none                                         │ified                         │
-│• Stopped: Correct the effort │Remediation: codex/remediation / none                                       │                              │
-│• Uncommitted changes saved as│Save approves a new revision.                                               │                              │
-│• Supervisor yielded this atte│                                                                            │                              │
-│• Paused; useful work and sess│                                                                            │                              │
-│• Pause requested; stopping wo│                                                                            │                              │
-│• Entered Verify              │                                                                            │                              │
-│• Entered Implement           │                                                                            │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• Task created                │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Validation effort (blank = none)                                            │                              │
-│                              │                                                                            │                              │
-│                              │Remediation provider/model                                                  │                              │
-│                              │codex/remediation                                                           │                              │
-│                              │Remediation effort (blank = none)                                           │                              │
-│                              │                                                                            │                              │
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Run blocked                                                                                                                               │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
+│Why: Stopped: Correct the effort                                                                                                          │
+╰──────────────────────────────╭ Task models and limits ────────────────────────────────────────────────────╮──────────────────────────────╯
+╭ Activity ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────────[Enter Details]╮
+│• Back to Pending; the next Ru│means unconfigured.                                                         │ified                         │
+│• Stopped: Correct the effort │Review, validation and remediation always use the project defaults.         │                              │
+│• Uncommitted changes saved as│Apply current project defaults replaces the executor setting on Save.       │                              │
+│• Supervisor yielded this atte│Effective default:                                                          │                              │
+│• Paused; useful work and sess│Execution: codex/execution / none                                           │                              │
+│• Pause requested; stopping wo│Save approves a new revision.                                               │                              │
+│• Entered Verify              │Execution provider/model                                                    │                              │
+│• Entered Implement           │codex/execution                                                             │                              │
+│• Current task attempt recorde│Execution effort (blank = none)                                             │                              │
+│• Task created                │hight                                                                       │                              │
 │                              │Attempt limit (blank = unlimited)                                           │                              │
 │                              │3                                                                           │                              │
 │                              │Task time limit (all attempts)                                              │                              │
@@ -238,11 +230,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │< Off >   click / Space to change                                           │                              │
 │                              │Project defaults                                                            │                              │
 │                              │< Apply current project defaults >   click / Space to change                │                              │
+│                              │Full-suite check runs                                                       │                              │
+│                              │1                                                                           │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
-╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
-#1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+#1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP EXPLICIT RUN COMPLETE · 140x40 · keyboard+mouse
  project : No current task
@@ -302,24 +302,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Actions: Copy to queue                                                      │ new tokens + 1 call(s)       │
 │                              │Current Revision 3 · Stop invalid effort                                    │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│                              │Goal: Verify the revised goal after Stop                                    │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │execution / none              │
-│                              │execution: codex/execution / none                                           │iew / none                    │
-│                              │review: codex/review / none                                                 │/validation / none            │
-│                              │validation: codex/validation / none                                         │x/remediation / none          │
-│                              │remediation: codex/remediation / none                                       │lled · Active <t> · waited <t>│
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │d 60 · cache read 40 · cache  │
-│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │10 (+1 call(s) unreported) ·  │
-│                              │Earlier Revision 1 · Stop invalid effort                                    │ call(s) unreported           │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t>                  │
-│                              │Goal: Create result.txt containing verified                                 │d 180 · cache read 120 · cache│
-│                              │Acceptance: 1: result.txt contains verified                                 │30 · 210 new tokens           │
-│                              │execution: codex/execution / none                                           │                              │
-│                              │review: codex/review / hight                                                │                              │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │remediation: codex/remediation / none                                       │                              │
+│                              │Goal: Verify the revised goal after Stop                                    │execution / none              │
+│                              │Acceptance: 1: result.txt contains verified                                 │lled · Active <t> · waited <t>│
+│                              │execution: codex/execution / none                                           │d 60 · cache read 40 · cache  │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │10 (+1 call(s) unreported) ·  │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │ call(s) unreported           │
+│                              │Earlier Revision 1 · Stop invalid effort                                    │· Active <t>                  │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │d 180 · cache read 120 · cache│
+│                              │Goal: Create result.txt containing verified                                 │30 · 210 new tokens           │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / hight                                          │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Attempt 1 · #1: interrupted · revision 1 · active <t> · waiting <t>         │                              │
 │                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯
@@ -369,70 +369,64 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
  project : ○ #1 Stop invalid effort
- 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
-│Run blocked                   │means unconfigured.                                                         │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
-│Why: Stopped by owner         │Effective defaults preview:                                                 │                              │
-╰──────────────────────────────│Execution: codex/execution / none                                           │──────────────────────────────╯
-╭ Activity ────────────────────│Review: codex/review / none                                                 │───────────────[Enter Details]╮
-│• Back to Pending; the next Ru│Validation: codex/validation / none                                         │ified                         │
-│• Stopped by owner            │Remediation: codex/remediation / none                                       │                              │
-│• Uncommitted changes saved as│Save approves a new revision.                                               │                              │
-│• Supervisor yielded this atte│                                                                            │                              │
-│• Paused; useful work and sess│                                                                            │                              │
-│• Pause requested; stopping wo│                                                                            │                              │
-│• Entered Verify              │                                                                            │                              │
-│• Entered Implement           │                                                                            │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• Task created                │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Execution provider/model                                                    │                              │
-│                              │codex/execution▏                                                            │                              │
-│                              │Execution effort (blank = none)                                             │                              │
-│                              │                                                                            │                              │
-│                              │Review provider/model                                                       │                              │
-│                              │codex/review                                                                │                              │
-│                              │Review effort (blank = none)                                                │                              │
-│                              │hight                                                                       │                              │
-│                              │Validation provider/model                                                   │                              │
-│                              │codex/validation                                                            │                              │
-│                              │Validation effort (blank = none)                                            │                              │
-│                              │                                                                            │                              │
-│                              │Remediation provider/model                                                  │                              │
-│                              │codex/remediation                                                           │                              │
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Run blocked                                                                                                                               │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
+│Why: Stopped by owner                                                                                                                     │
+╰──────────────────────────────╭ Task models and limits ────────────────────────────────────────────────────╮──────────────────────────────╯
+╭ Activity ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────────[Enter Details]╮
+│• Back to Pending; the next Ru│means unconfigured.                                                         │ified                         │
+│• Stopped by owner            │Review, validation and remediation always use the project defaults.         │                              │
+│• Uncommitted changes saved as│Apply current project defaults replaces the executor setting on Save.       │                              │
+│• Supervisor yielded this atte│Effective default:                                                          │                              │
+│• Paused; useful work and sess│Execution: codex/execution / none                                           │                              │
+│• Pause requested; stopping wo│Save approves a new revision.                                               │                              │
+│• Entered Verify              │Execution provider/model                                                    │                              │
+│• Entered Implement           │codex/execution▏                                                            │                              │
+│• Current task attempt recorde│Execution effort (blank = none)                                             │                              │
+│• Task created                │hight                                                                       │                              │
+│                              │Attempt limit (blank = unlimited)                                           │                              │
+│                              │3                                                                           │                              │
+│                              │Task time limit (all attempts)                                              │                              │
+│                              │< Off >   click / Space to change                                           │                              │
+│                              │Stage time limit (one agent turn)                                           │                              │
+│                              │< Off >   click / Space to change                                           │                              │
+│                              │Project defaults                                                            │                              │
+│                              │< Keep task settings >   click / Space to change                            │                              │
+│                              │Full-suite check runs                                                       │                              │
+│                              │1                                                                           │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
-╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
-#1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+#1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
  project : ○ #1 Stop invalid effort
- 1 Current  2 Queue  3 History ╭ Task models and limits ────────────────────────────────────────────────────╮          9 Config  0 Projects
-╭ Workflow ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │──────────[g Path]─[o Results]╮
-│Run blocked                   │means unconfigured.                                                         │                              │
-│‖ Setup <t> → – Baseline → ✓ I│Apply current project defaults replaces all four role settings on Save.     │                              │
-│Why: Stopped by owner         │Effective defaults preview:                                                 │                              │
-╰──────────────────────────────│Execution: codex/execution / none                                           │──────────────────────────────╯
-╭ Activity ────────────────────│Review: codex/review / none                                                 │───────────────[Enter Details]╮
-│• Back to Pending; the next Ru│Validation: codex/validation / none                                         │ified                         │
-│• Stopped by owner            │Remediation: codex/remediation / none                                       │                              │
-│• Uncommitted changes saved as│Save approves a new revision.                                               │                              │
-│• Supervisor yielded this atte│                                                                            │                              │
-│• Paused; useful work and sess│                                                                            │                              │
-│• Pause requested; stopping wo│                                                                            │                              │
-│• Entered Verify              │                                                                            │                              │
-│• Entered Implement           │                                                                            │                              │
-│• Current task attempt recorde│                                                                            │                              │
-│• Task created                │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Remediation provider/model                                                  │                              │
-│                              │codex/remediation                                                           │                              │
-│                              │Remediation effort (blank = none)                                           │                              │
-│                              │                                                                            │                              │
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Run blocked                                                                                                                               │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → × Review <t> → ○ Validate → ○ Commit → – Push                                 │
+│Why: Stopped by owner                                                                                                                     │
+╰──────────────────────────────╭ Task models and limits ────────────────────────────────────────────────────╮──────────────────────────────╯
+╭ Activity ────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │───────────────[Enter Details]╮
+│• Back to Pending; the next Ru│means unconfigured.                                                         │ified                         │
+│• Stopped by owner            │Review, validation and remediation always use the project defaults.         │                              │
+│• Uncommitted changes saved as│Apply current project defaults replaces the executor setting on Save.       │                              │
+│• Supervisor yielded this atte│Effective default:                                                          │                              │
+│• Paused; useful work and sess│Execution: codex/execution / none                                           │                              │
+│• Pause requested; stopping wo│Save approves a new revision.                                               │                              │
+│• Entered Verify              │Execution provider/model                                                    │                              │
+│• Entered Implement           │codex/execution                                                             │                              │
+│• Current task attempt recorde│Execution effort (blank = none)                                             │                              │
+│• Task created                │hight                                                                       │                              │
 │                              │Attempt limit (blank = unlimited)                                           │                              │
 │                              │3                                                                           │                              │
 │                              │Task time limit (all attempts)                                              │                              │
@@ -445,9 +439,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │1                                                                           │                              │
 │                              │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
 │                              │                                                                            │                              │
-╰──────────────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────────────────────────╯
-[u Readiness] [r Run] [o Result│                                                                            │b Break down] [a Add] [F8 More]
-#1 stopped · back to Pending · ╰────────────────────────────────────────────────────────────────────────────╯
+│                              │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [a Add] [F8 More]
+#1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP HISTORY TERMINAL ATTEMPT · 140x40 · mouse
  project : No current task
@@ -466,24 +466,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │Actions: Copy to queue                                                      │ new tokens + 1 call(s)       │
 │                              │Current Revision 3 · Stop invalid effort                                    │                              │
 │                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
-│                              │Goal: Verify the revised goal after Stop                                    │                              │
-│                              │Acceptance: 1: result.txt contains verified                                 │execution / none              │
-│                              │execution: codex/execution / none                                           │iew / none                    │
-│                              │review: codex/review / none                                                 │/validation / none            │
-│                              │validation: codex/validation / none                                         │x/remediation / none          │
-│                              │remediation: codex/remediation / none                                       │lled · Active <t> · waited <t>│
-│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │d 60 · cache read 40 · cache  │
-│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │10 (+1 call(s) unreported) ·  │
-│                              │Earlier Revision 1 · Stop invalid effort                                    │ call(s) unreported           │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t>                  │
-│                              │Goal: Create result.txt containing verified                                 │d 180 · cache read 120 · cache│
-│                              │Acceptance: 1: result.txt contains verified                                 │30 · 210 new tokens           │
-│                              │execution: codex/execution / none                                           │                              │
-│                              │review: codex/review / hight                                                │                              │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │remediation: codex/remediation / none                                       │                              │
+│                              │Goal: Verify the revised goal after Stop                                    │execution / none              │
+│                              │Acceptance: 1: result.txt contains verified                                 │lled · Active <t> · waited <t>│
+│                              │execution: codex/execution / none                                           │d 60 · cache read 40 · cache  │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │10 (+1 call(s) unreported) ·  │
+│                              │Task usage: 280 new tokens + 1 call(s) unreported                           │ call(s) unreported           │
+│                              │Earlier Revision 1 · Stop invalid effort                                    │· Active <t>                  │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │d 180 · cache read 120 · cache│
+│                              │Goal: Create result.txt containing verified                                 │30 · 210 new tokens           │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / hight                                          │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Earlier Revision 2 · Stop invalid effort                                    │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Attempt 1 · #1: interrupted · revision 1 · active <t> · waiting <t>         │                              │
 │                              │←/→ section · [ ] attempt · PgUp/PgDn · Esc close                           │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
 ╰──────────────────────────────│[Next attempt] [Down] [Close] [Copy]                                        │──────────────────────────────╯

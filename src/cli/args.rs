@@ -364,8 +364,8 @@ pub enum Command {
     /// Without --background it blocks until the run stops, then prints why.
     /// resume and retry are aliases.
     ///
-    /// Needs a Git repository with a commit, at least one check (check-set) and a
-    /// model for all four roles. For a fresh task, ktask preserves unrelated
+    /// Needs a Git repository with a commit, at least one check (check-set) and an
+    /// execution model, with defaults for the other roles. For a fresh task, ktask preserves unrelated
     /// checkout changes in a named Git stash before starting work.
     #[command(visible_aliases = ["resume", "retry"])]
     Run {
@@ -582,7 +582,8 @@ pub enum Command {
     /// Set the project's default model for a role; only tasks added later use it.
     ///
     /// Roles: planning (used by breakdown), execution, review, validation, and remediation.
-    /// To change existing tasks, use edit --model ROLE=PROVIDER/MODEL.
+    /// Review, validation and remediation always use these defaults. To change an existing
+    /// task's executor, use edit --model execution=PROVIDER/MODEL.
     ModelDefault {
         /// planning, execution, review, validation, or remediation.
         #[arg(value_parser=nonempty)]
@@ -1169,14 +1170,14 @@ impl LensChoice {
 
 #[derive(Args, Default)]
 pub struct Settings {
-    /// ROLE=PROVIDER/MODEL, such as review=codex/gpt-6-sol; repeat per role.
-    /// Roles: execution, review, validation, remediation.
+    /// execution=PROVIDER/MODEL, such as execution=codex/gpt-6-sol. A task sets only its
+    /// executor; review, validation and remediation use the project defaults (model-default).
     #[arg(long, value_parser = model_setting)]
     pub model: Vec<ModelSetting>,
-    /// ROLE=EFFORT or ROLE=none. Omitted effort is preserved.
+    /// execution=EFFORT or execution=none. Omitted effort is preserved.
     #[arg(long, value_parser = effort_setting)]
     pub effort: Vec<EffortSetting>,
-    /// Remove a role's model and effort. Execution needs all four roles configured.
+    /// Remove the execution model and effort; the task needs one to run.
     #[arg(long, value_parser = role)]
     pub clear_model: Vec<usize>,
     /// Positive count or unlimited. New tasks default to 3.
@@ -1257,11 +1258,16 @@ fn limit(s: &str) -> Result<Limit, String> {
         positive(s).map(|n| Limit(Some(n)))
     }
 }
+/// The one role a task sets itself; review, validation and remediation use the project's
+/// defaults.
 fn role(s: &str) -> Result<usize, String> {
-    crate::application::ROLES
-        .iter()
-        .position(|r| *r == s)
-        .ok_or_else(|| "expected execution, review, validation, or remediation".into())
+    match crate::application::ROLES.iter().position(|r| *r == s) {
+        Some(0) => Ok(0),
+        Some(_) => Err(format!(
+            "{s} uses the project default; set it with model-default, not per task"
+        )),
+        None => Err("expected execution".into()),
+    }
 }
 fn model_role(s: &str) -> Result<usize, String> {
     crate::application::configuration::MODEL_ROLES

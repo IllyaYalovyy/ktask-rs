@@ -13,15 +13,15 @@
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution:                  │
 │                                                                    ││codex/fixture-model / none  │
-│                                                                    ││Review:                     │
-│                                                                    ││codex/fixture-judge-1 / none│
-│                                                                    ││Validation:                 │
-│                                                                    ││codex/fixture-judge-2 / none│
-│                                                                    ││Remediation:                │
-│                                                                    ││codex/fixture-judge-3 / none│
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
@@ -75,17 +75,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 1 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution:                  │
 │                                                                    ││codex/fixture-model / none  │
-│                                                                    ││Review:                     │
-│                                                                    ││codex/fixture-judge-1 / none│
-│                                                                    ││Validation:                 │
-│                                                                    ││codex/fixture-judge-2 / none│
-│                                                                    ││Remediation:                │
-│                                                                    ││codex/fixture-judge-3 / none│
 │                                                                    ││Attempt 1 · Running · Active <t>│
 │                                                                    ││0 calls · uncached unknown ·│
+│                                                                    ││cache read unknown · cache  │
+│                                                                    ││write unknown · output      │
+│                                                                    ││unknown · none yet          │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]

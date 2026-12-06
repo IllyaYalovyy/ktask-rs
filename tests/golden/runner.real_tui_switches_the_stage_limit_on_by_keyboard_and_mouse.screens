@@ -1,31 +1,21 @@
 @@ STAGE LIMIT OFF · 120x40 · keyboard+mouse
  project : ○ #1 Limit me
- 1 Current  2 Queue  ╭ Task models and limits ────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │────────────────────╮
-│Ready               │means unconfigured.                                                         │                    │
-│○ Setup → – Baseline│Apply current project defaults replaces all four role settings on Save.     │                    │
-╰────────────────────│Effective defaults preview:                                                 │────────────────────╯
-╭ Activity ──────────│Execution: codex/execution / none                                           │─────[Enter Details]╮
-│• Task created      │Review: codex/review / none                                                 │ified               │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │                    │
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────╭ Task models and limits ────────────────────────────────────────────────────╮─────[Enter Details]╮
+│• Task created      │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │ified               │
+│                    │means unconfigured.                                                         │                    │
+│                    │Review, validation and remediation always use the project defaults.         │                    │
+│                    │Apply current project defaults replaces the executor setting on Save.       │                    │
+│                    │Effective default:                                                          │                    │
+│                    │Execution: codex/execution / none                                           │                    │
 │                    │Save approves a new revision.                                               │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │Validation provider/model                                                   │                    │
-│                    │codex/validation                                                            │                    │
-│                    │Validation effort (blank = none)                                            │                    │
-│                    │                                                                            │                    │
-│                    │Remediation provider/model                                                  │                    │
-│                    │codex/remediation                                                           │                    │
-│                    │Remediation effort (blank = none)                                           │                    │
+│                    │Execution provider/model                                                    │                    │
+│                    │codex/execution                                                             │                    │
+│                    │Execution effort (blank = none)                                             │                    │
 │                    │                                                                            │                    │
 │                    │Attempt limit (blank = unlimited)                                           │                    │
 │                    │3                                                                           │                    │
@@ -33,9 +23,19 @@
 │                    │< Off >   click / Space to change                                           │                    │
 │                    │Stage time limit (one agent turn)                                           │                    │
 │                    │< Off >   click / Space to change                                           │                    │
+│                    │Project defaults                                                            │                    │
+│                    │< Keep task settings >   click / Space to change                            │                    │
+│                    │Full-suite check runs                                                       │                    │
+│                    │1                                                                           │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

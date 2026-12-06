@@ -14,11 +14,11 @@
 │                    │Adds a new pending task with the same definition. The original stays in     │                    │
 │                    │History unchanged.                                                          │et                  │
 │                    │                                                                            │                    │
+│                    │                                                                            │red / none          │
+│                    │Before task ID (blank = end of Queue)                                       │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-│                    │Before task ID (blank = end of Queue)                                       │red / none          │
-│                    │▏                                                                           │ / none             │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ured / none         │
-│                    │                                                                            │gured / none        │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -48,11 +48,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -84,11 +84,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Adds a new pending task with the same definition. The original stays in     │                    │
 │                    │History unchanged.                                                          │et                  │
 │                    │                                                                            │                    │
+│                    │                                                                            │red / none          │
+│                    │Before task ID (blank = end of Queue)                                       │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-│                    │Before task ID (blank = end of Queue)                                       │red / none          │
-│                    │▏                                                                           │ / none             │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ured / none         │
-│                    │                                                                            │gured / none        │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -118,11 +118,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -154,11 +154,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Adds a new pending task with the same definition. The original stays in     │                    │
 │                    │History unchanged.                                                          │et                  │
 │                    │                                                                            │                    │
+│                    │                                                                            │red / none          │
+│                    │Before task ID (blank = end of Queue)                                       │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-│                    │Before task ID (blank = end of Queue)                                       │red / none          │
-│                    │▏                                                                           │ / none             │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ured / none         │
-│                    │                                                                            │gured / none        │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -188,11 +188,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -224,11 +224,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -259,11 +259,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Adds a new pending task with the same definition. The original stays in     │                    │
 │                    │History unchanged.                                                          │et                  │
 │                    │                                                                            │                    │
+│                    │                                                                            │red / none          │
+│                    │Before task ID (blank = end of Queue)                                       │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-│                    │Before task ID (blank = end of Queue)                                       │red / none          │
-│                    │▏                                                                           │ / none             │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ured / none         │
-│                    │                                                                            │gured / none        │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -293,11 +293,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -329,11 +329,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Adds a new pending task with the same definition. The original stays in     │                    │
 │                    │History unchanged.                                                          │et                  │
 │                    │                                                                            │                    │
+│                    │                                                                            │red / none          │
+│                    │Before task ID (blank = end of Queue)                                       │                    │
+│                    │▏                                                                           │                    │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-│                    │Before task ID (blank = end of Queue)                                       │red / none          │
-│                    │▏                                                                           │ / none             │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │ured / none         │
-│                    │                                                                            │gured / none        │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
@@ -363,11 +363,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: unconfigured / none    │
-│                                                                                  ││Review: unconfigured / none       │
-│                                                                                  ││Validation: unconfigured / none   │
-│                                                                                  ││Remediation: unconfigured / none  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

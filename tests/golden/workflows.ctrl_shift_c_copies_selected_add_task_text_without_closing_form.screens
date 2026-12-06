@@ -15,11 +15,11 @@
 │  #9   Pen│                                                                            │          │
 │  #10  Pen│                                                                            │8         │
 │  #11  Pen│                                                                            │          │
-│  #12  Pen│Kind                                                                        │          │
-│  #13  Pen│< AI >   click / Space to change                                            │ / medium │
-│  #14  Pen│Enter / Ctrl-S: save · Ctrl-T: settings                                     │high      │
-│  #15  Pen│Tab: field · Ctrl-A: clear                                                  │e / high  │
-│  #16  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │le / high │
+│  #12  Pen│Kind                                                                        │ / medium │
+│  #13  Pen│< AI >   click / Space to change                                            │          │
+│  #14  Pen│Enter / Ctrl-S: save · Ctrl-T: settings                                     │          │
+│  #15  Pen│Tab: field · Ctrl-A: clear                                                  │          │
+│  #16  Pen│[Task settings] [Copy] [Apply] [Cancel]                                     │          │
 │  #17  Pen│                                                                            │          │
 │  #18  Pen╰────────────────────────────────────────────────────────────────────────────╯          │
 │  #19  Pending  Queue pagination · case 19                          ││                            │

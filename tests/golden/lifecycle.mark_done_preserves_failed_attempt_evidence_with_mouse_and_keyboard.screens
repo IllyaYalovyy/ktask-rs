@@ -47,19 +47,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY RESOLUTION · 70x22 · mouse
  demo workspace : ○ #2 Approve the queue interaction
 ╭ Task details / attempts ───────────────────────────────────────────╮
+│PASS  queue fixture 64                                              │
+│FAIL  final_page_includes_last_row                                  │
+│Expected 240 tasks; received 239.                                   │
+│Execution stopped after a failing check.                            │
+│                                                                    │
+│Revision 1 · Human: owner                                           │
 │Execution: economy / medium                                         │
-│Review: capable / high                                              │
-│Validation: capable / high                                          │
-│Remediation: capable / high                                         │
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
 │Resolution: Human: owner · Marked done: Accepted with evidence      │
 │Attempt inputs: revision 1 · session 1                              │
 │Failed: final row omitted                                           │
 │Revision 1 · Human: owner                                           │
 │Execution: economy / medium                                         │
-│Review: capable / high                                              │
-│Validation: capable / high                                          │
-│Remediation: capable / high                                         │
 │Attempt limit: 3 · task limit: Off · stage limit: Off               │
 │←/→ section · PgUp/PgDn · Esc close                                 │
 │[Overview] [Summary] [Failures] [Results] [Up] [Close] [Copy]       │

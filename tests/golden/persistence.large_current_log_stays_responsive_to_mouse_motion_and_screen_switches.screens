@@ -159,18 +159,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #7   Pending        Pending 5                                    unconfigured   ││                                  │
 │  #8   Pending        Pending 6                                    unconfigured   ││Attempts: 1 · none yet            │
 │  #9   Pending        Pending 7                                    unconfigured   ││                                  │
-│  #10  Pending        Pending 8                                    unconfigured   ││Models:                           │
-│  #11  Pending        Pending 9                                    unconfigured   ││Execution: codex/fixture-model /  │
-│  #12  Pending        Pending 10                                   unconfigured   ││none                              │
-│  #13  Pending        Pending 11                                   unconfigured   ││Review: codex/fixture-judge-1 /   │
-│  #14  Pending        Pending 12                                   unconfigured   ││none                              │
-│  #15  Pending        Pending 13                                   unconfigured   ││Validation: codex/fixture-judge-2 │
-│  #16  Pending        Pending 14                                   unconfigured   ││/ none                            │
-│  #17  Pending        Pending 15                                   unconfigured   ││Remediation: codex/fixture-judge-3│
-│  #18  Pending        Pending 16                                   unconfigured   ││/ none                            │
-│  #19  Pending        Pending 17                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
-│  #20  Pending        Pending 18                                   unconfigured   ││0 calls · uncached unknown · cache│
-│  #21  Pending        Pending 19                                   unconfigured   ││read unknown · cache write unknown│
+│  #10  Pending        Pending 8                                    unconfigured   ││Execution: codex/fixture-model /  │
+│  #11  Pending        Pending 9                                    unconfigured   ││none                              │
+│  #12  Pending        Pending 10                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
+│  #13  Pending        Pending 11                                   unconfigured   ││0 calls · uncached unknown · cache│
+│  #14  Pending        Pending 12                                   unconfigured   ││read unknown · cache write unknown│
+│  #15  Pending        Pending 13                                   unconfigured   ││· output unknown · none yet       │
+│  #16  Pending        Pending 14                                   unconfigured   ││                                  │
+│  #17  Pending        Pending 15                                   unconfigured   ││                                  │
+│  #18  Pending        Pending 16                                   unconfigured   ││                                  │
+│  #19  Pending        Pending 17                                   unconfigured   ││                                  │
+│  #20  Pending        Pending 18                                   unconfigured   ││                                  │
+│  #21  Pending        Pending 19                                   unconfigured   ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 
@@ -190,18 +190,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #7   Pending        Pending 5                                    unconfigured   ││                                  │
 │  #8   Pending        Pending 6                                    unconfigured   ││Attempts: 1 · none yet            │
 │  #9   Pending        Pending 7                                    unconfigured   ││                                  │
-│  #10  Pending        Pending 8                                    unconfigured   ││Models:                           │
-│  #11  Pending        Pending 9                                    unconfigured   ││Execution: codex/fixture-model /  │
-│  #12  Pending        Pending 10                                   unconfigured   ││none                              │
-│  #13  Pending        Pending 11                                   unconfigured   ││Review: codex/fixture-judge-1 /   │
-│  #14  Pending        Pending 12                                   unconfigured   ││none                              │
-│  #15  Pending        Pending 13                                   unconfigured   ││Validation: codex/fixture-judge-2 │
-│  #16  Pending        Pending 14                                   unconfigured   ││/ none                            │
-│  #17  Pending        Pending 15                                   unconfigured   ││Remediation: codex/fixture-judge-3│
-│  #18  Pending        Pending 16                                   unconfigured   ││/ none                            │
-│  #19  Pending        Pending 17                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
-│  #20  Pending        Pending 18                                   unconfigured   ││0 calls · uncached unknown · cache│
-│  #21  Pending        Pending 19                                   unconfigured   ││read unknown · cache write unknown│
+│  #10  Pending        Pending 8                                    unconfigured   ││Execution: codex/fixture-model /  │
+│  #11  Pending        Pending 9                                    unconfigured   ││none                              │
+│  #12  Pending        Pending 10                                   unconfigured   ││Attempt 1 · Running · Active <t>  │
+│  #13  Pending        Pending 11                                   unconfigured   ││0 calls · uncached unknown · cache│
+│  #14  Pending        Pending 12                                   unconfigured   ││read unknown · cache write unknown│
+│  #15  Pending        Pending 13                                   unconfigured   ││· output unknown · none yet       │
+│  #16  Pending        Pending 14                                   unconfigured   ││                                  │
+│  #17  Pending        Pending 15                                   unconfigured   ││                                  │
+│  #18  Pending        Pending 16                                   unconfigured   ││                                  │
+│  #19  Pending        Pending 17                                   unconfigured   ││                                  │
+│  #20  Pending        Pending 18                                   unconfigured   ││                                  │
+│  #21  Pending        Pending 19                                   unconfigured   ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 

@@ -38,18 +38,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Deliver verified work                                                       │                    │
 │                    │Actions: Copy to queue                                                      │w tokens            │
 │                    │Current Revision 1 · Deliver verified work                                  │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Create result.txt containing verified                                 │cution / none       │
-│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
-│                    │execution: codex/execution / none                                           │lidation / none     │
-│                    │review: codex/review / none                                                 │emediation / none   │
-│                    │validation: codex/validation / none                                         │ctive <t>           │
-│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │cution / none       │
+│                    │Goal: Create result.txt containing verified                                 │ctive <t>           │
+│                    │Acceptance: 1: result.txt contains verified                                 │80 · cache read 120 │
+│                    │execution: codex/execution / none                                           │tput 30 · 210 new   │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: 210 new tokens                                                  │                    │
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
 │                    │rounds; published xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main   │                    │
+│                    │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │                    │
+│                    │30 · 210 new tokens                                                         │                    │
+│                    │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯

@@ -13,9 +13,6 @@
 │• Current task │Goal: Original pinned goal                                                  │               │
 │• revision 1 ap│Acceptance: 1: Original pinned criterion                                    │               │
 │• Task created │execution: codex/old-role-0 / high                                          │               │
-│               │review: codex/old-role-1 / low                                              │               │
-│               │validation: codex/old-role-2 / none                                         │               │
-│               │remediation: codex/old-role-3 / medium                                      │               │
 │               │Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │               │
 │               │Active <t> · waiting <t>                                                    │               │
 │               │Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
@@ -29,6 +26,9 @@
 │               │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │               │completion                                                                  │               │
 │               │Current Revision 2 · New ready intent                                       │               │
+│               │Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
+│               │Goal: New ready goal                                                        │               │
+│               │Acceptance: 1: Survives restart                                             │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
@@ -44,17 +44,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Draft          │Goal: Original pinned goal                                                  │               │
 │‖ Setup <t> → ○│Acceptance: 1: Original pinned criterion                                    │Push           │
 │Why: Pending re│execution: codex/old-role-0 / high                                          │               │
-╰───────────────│review: codex/old-role-1 / low                                              │───────────────╯
-╭ Activity ─────│validation: codex/old-role-2 / none                                         │[Enter Details]╮
-│• revision 3 sa│remediation: codex/old-role-3 / medium                                      │               │
-│• revision 2 sa│Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │               │
-│• Historical fa│Active <t> · waiting <t>                                                    │               │
-│• Current task │Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
-│• revision 1 ap│unknown · output unknown · ? new tokens                                     │               │
-│• Task created │execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
-│               │read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
-│               │provider time <t>                                                           │               │
-│               │                                                                            │               │
+╰───────────────│Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │───────────────╯
+╭ Activity ─────│Active <t> · waiting <t>                                                    │[Enter Details]╮
+│• revision 3 sa│Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
+│• revision 2 sa│unknown · output unknown · ? new tokens                                     │               │
+│• Historical fa│execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
+│• Current task │read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
+│• revision 1 ap│provider time <t>                                                           │               │
+│• Task created │                                                                            │               │
 │               │#1 v6 · Draft · ai                                                          │               │
 │               │New ready intent                                                            │               │
 │               │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
@@ -64,10 +61,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Goal: New ready goal                                                        │               │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/new-default-1 / xhigh                                      │               │
-│               │review: codex/new-default-2 / xhigh                                         │               │
-│               │validation: codex/new-default-3 / xhigh                                     │               │
-│               │remediation: codex/new-default-4 / xhigh                                    │               │
 │               │Attempt limit: 9 · Task limit: 16 min 39 s · Stage limit: Off               │               │
+│               │Task usage: ? new tokens                                                    │               │
+│               │Earlier Revision 1 · Historical intent                                      │               │
+│               │Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
+│               │Goal: Original pinned goal                                                  │               │
+│               │Acceptance: 1: Original pinned criterion                                    │               │
+│               │execution: codex/old-role-0 / high                                          │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
@@ -79,25 +79,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 2 · 110x38 · keyboard
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│Active <t> · waiting <t>                                                    │th]─[o Results]╮
-│Draft          │Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
-│‖ Setup <t> → ○│unknown · output unknown · ? new tokens                                     │Push           │
-│Why: Pending re│execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
-╰───────────────│read unknown · cache write unknown · output unknown · ? new tokens ·        │───────────────╯
-╭ Activity ─────│provider time <t>                                                           │[Enter Details]╮
-│• revision 3 sa│                                                                            │               │
-│• revision 2 sa│#1 v6 · Draft · ai                                                          │               │
-│• Historical fa│New ready intent                                                            │               │
-│• Current task │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
-│• revision 1 ap│completion                                                                  │               │
-│• Task created │Current Revision 2 · New ready intent                                       │               │
-│               │Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
-│               │Goal: New ready goal                                                        │               │
-│               │Acceptance: 1: Survives restart                                             │               │
+╭ Workflow ─────│execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │th]─[o Results]╮
+│Draft          │read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
+│‖ Setup <t> → ○│provider time <t>                                                           │Push           │
+│Why: Pending re│                                                                            │               │
+╰───────────────│#1 v6 · Draft · ai                                                          │───────────────╯
+╭ Activity ─────│New ready intent                                                            │[Enter Details]╮
+│• revision 3 sa│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
+│• revision 2 sa│completion                                                                  │               │
+│• Historical fa│Current Revision 2 · New ready intent                                       │               │
+│• Current task │Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
+│• revision 1 ap│Goal: New ready goal                                                        │               │
+│• Task created │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/new-default-1 / xhigh                                      │               │
-│               │review: codex/new-default-2 / xhigh                                         │               │
-│               │validation: codex/new-default-3 / xhigh                                     │               │
-│               │remediation: codex/new-default-4 / xhigh                                    │               │
 │               │Attempt limit: 9 · Task limit: 16 min 39 s · Stage limit: Off               │               │
 │               │Task usage: ? new tokens                                                    │               │
 │               │Earlier Revision 1 · Historical intent                                      │               │
@@ -105,40 +99,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Goal: Original pinned goal                                                  │               │
 │               │Acceptance: 1: Original pinned criterion                                    │               │
 │               │execution: codex/old-role-0 / high                                          │               │
-│               │review: codex/old-role-1 / low                                              │               │
-│               │validation: codex/old-role-2 / none                                         │               │
-│               │Find output                                                                 │               │
-│               │▏                                                                           │               │
-│               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
-│               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
-╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │ion] [F8 More]
-                ╰────────────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ HISTORICAL INPUTS PAGE 3 · 110x38 · keyboard
- project : ! #1 New ready intent
- 1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│New ready intent                                                            │th]─[o Results]╮
-│Draft          │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
-│‖ Setup <t> → ○│completion                                                                  │Push           │
-│Why: Pending re│Current Revision 2 · New ready intent                                       │               │
-╰───────────────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │───────────────╯
-╭ Activity ─────│Goal: New ready goal                                                        │[Enter Details]╮
-│• revision 3 sa│Acceptance: 1: Survives restart                                             │               │
-│• revision 2 sa│execution: codex/new-default-1 / xhigh                                      │               │
-│• Historical fa│review: codex/new-default-2 / xhigh                                         │               │
-│• Current task │validation: codex/new-default-3 / xhigh                                     │               │
-│• revision 1 ap│remediation: codex/new-default-4 / xhigh                                    │               │
-│• Task created │Attempt limit: 9 · Task limit: 16 min 39 s · Stage limit: Off               │               │
-│               │Task usage: ? new tokens                                                    │               │
-│               │Earlier Revision 1 · Historical intent                                      │               │
-│               │Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
-│               │Goal: Original pinned goal                                                  │               │
-│               │Acceptance: 1: Original pinned criterion                                    │               │
-│               │execution: codex/old-role-0 / high                                          │               │
-│               │review: codex/old-role-1 / low                                              │               │
-│               │validation: codex/old-role-2 / none                                         │               │
-│               │remediation: codex/old-role-3 / medium                                      │               │
 │               │Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │               │
 │               │Newer draft revision 3 (needs approval)                                     │               │
 │               │Revision 3 · New draft intent                                               │               │
@@ -146,6 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Goal: New draft goal                                                        │               │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/new-default-1 / xhigh                                      │               │
+│               │Attempt limit: 9 · Task limit: 16 min 39 s · Stage limit: Off               │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │

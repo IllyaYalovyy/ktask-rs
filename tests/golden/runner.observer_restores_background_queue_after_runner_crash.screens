@@ -45,13 +45,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                         ││                             │
 │                                                         ││Attempts: 1 · 210 new tokens │
 │                                                         ││                             │
-│                                                         ││Models:                      │
 │                                                         ││Execution: codex/execution / │
 │                                                         ││none                         │
-│                                                         ││Review: codex/review / none  │
-│                                                         ││Validation: codex/validation │
-│                                                         ││/ none                       │
-│                                                         ││Remediation:                 │
+│                                                         ││Attempt 1 · Done · Active <t>│
+│                                                         ││3 calls · uncached 180 ·     │
+│                                                         ││cache read 120 · cache write │
+│                                                         ││0 · output 30 · 210 new      │
+│                                                         ││tokens                       │
 ╰─────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [F8 More]
 
@@ -106,16 +106,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││Attempts: 1 · 210 new tokens        │
 │                                                                      ││                                    │
-│                                                                      ││Models:                             │
 │                                                                      ││Execution: codex/execution / none   │
-│                                                                      ││Review: codex/review / none         │
-│                                                                      ││Validation: codex/validation / none │
-│                                                                      ││Remediation: codex/remediation /    │
-│                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Done · Active <t>       │
 │                                                                      ││3 calls · uncached 180 · cache read │
 │                                                                      ││120 · cache write 0 · output 30 ·   │
 │                                                                      ││210 new tokens                      │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 │                                                                      ││                                    │
 │                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯

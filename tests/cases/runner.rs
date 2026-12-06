@@ -5470,7 +5470,7 @@ fn start_and_pause_worker(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result<
     assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
     // Reproduce an invalid stored setting only after the worker has made progress.
     f.db()?.connection().execute(
-        "UPDATE revision_models SET effort='hight' WHERE task_id=1 AND revision=1 AND role='review'",
+        "UPDATE revision_models SET effort='hight' WHERE task_id=1 AND revision=1 AND role='execution'",
         [],
     )?;
     if mouse {
@@ -5657,26 +5657,17 @@ fn stop_and_correct_task(
         t.send("c")?;
     }
     let preview = t.screen("defaults preview", |s| {
-        s.contains("Effective defaults preview")
+        s.contains("Effective default")
             && s.contains("Execution: codex/execution")
-            && s.contains("Review: codex/review")
-            && s.contains("Validation: codex/validation")
-            && s.contains("Remediation: codex/remediation")
+            && !s.contains("Review: codex/review")
+            && !s.contains("Remediation: codex/remediation")
             && s.contains("hight")
     })?;
     crate::support::record("STOP DEFAULTS", mouse, &preview);
     if mouse {
-        t.click("Fields +")?;
-        t.screen("model field page advanced", |s| {
-            s.contains("Remediation effort (blank = none)")
-        })?;
-        t.click("Fields +")?;
-        t.screen("defaults field visible", |s| {
-            s.contains("Keep task settings")
-        })?;
         t.click("Keep task settings")?;
     } else {
-        t.send(&"\t".repeat(11))?;
+        t.send(&"\t".repeat(5))?;
         t.send(" ")?;
     }
     crate::support::record(
@@ -5695,7 +5686,7 @@ fn stop_and_correct_task(
         s.contains(" : ○ #1 ") && !s.contains("Task models and limits")
     })?;
     assert_eq!(
-        f.ok(&["show", "1"])?["definition"]["models"]["review"]["effort"],
+        f.ok(&["show", "1"])?["definition"]["models"]["execution"]["effort"],
         Value::Null
     );
     f.ok(&["edit", "1", "--goal", "Verify the revised goal after Stop"])?;
@@ -8100,14 +8091,17 @@ fn an_arbitrary_model_name_reaches_the_provider_command_line_unchanged() -> Resu
     let f = Fixture::new()?;
     f.provider_roles_from_prompt()?;
     f.add("Honor any model name")?;
-    f.ok(&["edit", "1", "--model", "review=codex/execution-alias"])?;
+    f.ok(&[
+        "model-default",
+        "review",
+        "--provider",
+        "codex",
+        "--model",
+        "execution-alias",
+    ])?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["state"], "done");
-    assert_eq!(
-        task["definition"]["models"]["review"]["model"],
-        "execution-alias"
-    );
     assert!(
         fs::read_to_string(f.scratch.path().join("provider-network"))?
             .contains("execution-alias off")
@@ -8138,7 +8132,12 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
                         .execute("UPDATE attempts SET state='paused' WHERE id=?1", [attempt])?;
                     db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) SELECT project_id,task_id,id,started_at_ms,'supervisor.released','info','Fixture handoff' FROM attempts WHERE id=?1", [attempt])?;
                 }
-                db.connection().execute("UPDATE revision_models SET model='typo-model', effort='hight' WHERE task_id=1 AND revision=1 AND role=?1", [role])?;
+                // The executor is the task's own; the other roles are the project defaults.
+                if role == "execution" {
+                    db.connection().execute("UPDATE revision_models SET model='typo-model', effort='hight' WHERE task_id=1 AND revision=1 AND role=?1", [role])?;
+                } else {
+                    db.connection().execute("INSERT INTO project_models(project_id,role,provider,model,effort) SELECT id,?1,'codex','typo-model','hight' FROM projects WHERE true ON CONFLICT(project_id,role) DO UPDATE SET provider=excluded.provider, model=excluded.model, effort=excluded.effort", [role])?;
+                }
                 drop(db);
                 let rejected = f.process().args(["--json", "run"]).output()?;
                 assert_eq!(rejected.status.code(), Some(4));
@@ -8398,13 +8397,13 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
     db.connection()
         .execute("UPDATE attempts SET state='paused' WHERE id=?1", [attempt])?;
     // Simulate a definition written by an older binary.
-    db.connection().execute("UPDATE revision_models SET effort='hight' WHERE task_id=1 AND revision=1 AND role='review'", [])?;
+    db.connection().execute("UPDATE revision_models SET effort='hight' WHERE task_id=1 AND revision=1 AND role='execution'", [])?;
     drop(db);
     let rejected = f.process().args(["--json", "run"]).output()?;
     assert!(!rejected.status.success());
     let error = String::from_utf8_lossy(&rejected.stderr);
     assert!(
-        error.contains("review") && error.contains("hight") && error.contains("accepted values"),
+        error.contains("execution") && error.contains("hight") && error.contains("accepted values"),
         "{error}"
     );
     let attempts = |f: &Fixture| -> Result<Vec<(String, i64)>> {
@@ -8426,7 +8425,7 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
         }
         let screen = terminal.screen("pinned effort readiness", |s| {
             s.contains("Execution readiness")
-                && s.contains("review")
+                && s.contains("execution")
                 && s.contains("hight")
                 && s.contains("accepted values")
         })?;
@@ -8456,7 +8455,7 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
     )?;
     db.connection().execute("INSERT INTO revision_models SELECT task_id,2,role,provider,model,effort FROM revision_models WHERE task_id=1 AND revision=1", [])?;
     db.connection().execute(
-        "UPDATE revision_models SET effort='high' WHERE task_id=1 AND revision=2 AND role='review'",
+        "UPDATE revision_models SET effort='high' WHERE task_id=1 AND revision=2 AND role='execution'",
         [],
     )?;
     db.connection().execute("INSERT INTO acceptance_criteria SELECT task_id,2,ordinal,description FROM acceptance_criteria WHERE task_id=1 AND revision=1", [])?;
@@ -8468,7 +8467,7 @@ fn resume_preflights_the_revision_it_will_run() -> Result {
         s.contains("Can run · 0 blocker")
     })?;
     crate::support::record("EDITED REVISION READINESS", false, &screen);
-    assert!(screen.contains("OK · review model"), "{screen}");
+    assert!(screen.contains("OK · execution model"), "{screen}");
     terminal.send("\x1b")?;
     terminal.screen("edited readiness closed", |s| {
         !s.contains("Execution readiness")
@@ -10829,7 +10828,6 @@ fn explicitly_selected_execution_model_can_fill_each_judge_role() -> Result {
             let f = Fixture::new()?;
             f.provider_roles_from_prompt()?;
             f.add("Honor explicit role models")?;
-            f.ok(&["edit", "1", "--model", &format!("{role}=codex/execution")])?;
             f.ok(&[
                 "model-default",
                 role,
@@ -11994,7 +11992,8 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
                 "check-set",
                 "build",
                 "--command",
-                r#"if [ -f result.txt ] && [ ! -f "$HOME/release-verify" ]; then
+                r#"if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ]; then
+                    : > "$HOME/verify-ran"
                     until [ -f "$HOME/release-verify" ]; do sleep 0.05; done
                     echo 'Verify needs one repair'
                     exit 7
@@ -13893,7 +13892,7 @@ fn real_tui_switches_the_stage_limit_on_by_keyboard_and_mouse() -> Result {
             t.send("c")?;
         }
         t.screen("models", |s| s.contains("Task models and limits"))?;
-        t.send(&"\t".repeat(10))?;
+        t.send(&"\t".repeat(4))?;
         // Focus on a choice field has no text cursor; the model field had one.
         let off = t.screen("stage limit field", |s| {
             s.contains("Stage time limit") && s.contains("< Off >") && !s.contains('▏')
@@ -13927,14 +13926,12 @@ fn queue_shows_the_model_each_task_will_use_by_keyboard_and_mouse() -> Result {
         f.add("Mixed models")?;
         f.add("Sol everywhere")?;
         let mut args = vec!["edit".to_owned(), "2".to_owned()];
-        for role in ["execution", "review", "validation", "remediation"] {
-            args.extend([
-                "--model".into(),
-                format!("{role}=codex/gpt-6-sol"),
-                "--effort".into(),
-                format!("{role}=high"),
-            ]);
-        }
+        args.extend([
+            "--model".into(),
+            "execution=codex/gpt-6-sol".into(),
+            "--effort".into(),
+            "execution=high".into(),
+        ]);
         f.ok(&args.iter().map(String::as_str).collect::<Vec<_>>())?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 36)?;
         t.screen("ready", |s| s.contains("r Run"))?;
@@ -13962,8 +13959,14 @@ fn queue_shows_the_model_each_task_will_use_by_keyboard_and_mouse() -> Result {
         );
         let sol = row("2").unwrap();
         assert!(sol.contains("codex/gpt-6-sol high"), "{sol}");
-        // The details pane lists every role of the selected task.
-        assert!(queue.contains("Review: codex/review / none"), "{queue}");
+        // The details pane shows the executor only: the other roles run with the defaults.
+        assert!(
+            queue.contains("Execution: codex/execution / none"),
+            "{queue}"
+        );
+        for role in ["Review: ", "Validation: ", "Remediation: "] {
+            assert!(!queue.contains(role), "{queue}");
+        }
         t.send("q")?;
         t.finish()?;
     }
@@ -14966,7 +14969,7 @@ fn real_tui_configuration_errors_and_live_check_guard() -> Result {
         "MISSING MODELS",
         false,
         &t.screen("missing models", |s| {
-            s.contains("Configure all four task roles")
+            s.contains("Configure the execution model")
         })?,
     );
     let attempts = service.task(1)?.unwrap().attempts;
@@ -15105,7 +15108,7 @@ fn readiness_lists_independent_blockers_and_ignores_a_dead_workers_marker() -> R
     let mut service = Service::open(f.db()?, &f.root, None)?;
     let task = service.task(1)?.unwrap();
     let mut definition = task.definition().definition.clone();
-    definition.models[2] = None;
+    definition.models[0] = None;
     service.revise(
         VersionedTask {
             id: 1,
@@ -15130,7 +15133,7 @@ fn readiness_lists_independent_blockers_and_ignores_a_dead_workers_marker() -> R
     assert!(details.contains("OK · Worker ownership"), "{details}");
     for cause in [
         "No enabled check",
-        "validation model",
+        "execution model",
         "codex executable not found",
         "OK · Workspace baseline",
     ] {
@@ -15452,11 +15455,11 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.add("First task succeeds")?;
-        f.add("Second task needs review model")?;
+        f.add("Second task needs execution model")?;
         let mut service = Service::open(f.db()?, &f.root, None)?;
         let second = service.task(2)?.unwrap();
         let mut definition = second.definition().definition.clone();
-        definition.models[1] = None;
+        definition.models[0] = None;
         service.revise(
             VersionedTask {
                 id: 2,
@@ -15473,8 +15476,8 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
             t.send("r")?;
         }
         let stopped = t.screen("next task preflight stopped", |s| {
-            s.contains("Why: Configure all four task roles")
-                && s.contains("Second task needs review model")
+            s.contains("Why: Configure the execution model")
+                && s.contains("Second task needs execution model")
                 && s.contains("Run blocked")
         })?;
         crate::support::record("READINESS NEXT TASK STOPPED", mouse, &stopped);
@@ -15489,7 +15492,7 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
 
         let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         reopened.screen("second task reopened", |s| {
-            s.contains("Second task needs review model")
+            s.contains("Second task needs execution model")
         })?;
         if mouse {
             reopened.click_action("u Readiness")?;
@@ -15497,7 +15500,7 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
             reopened.send("u")?;
         }
         let retained = reopened.screen("next task reason retained", |s| {
-            s.contains("review model") && s.contains("Queue: stopped")
+            s.contains("execution model") && s.contains("Queue: stopped")
         })?;
         crate::support::record("READINESS NEXT TASK REOPENED", mouse, &retained);
         if mouse {
@@ -15516,15 +15519,15 @@ fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
             .open(f.scratch.path().join("state/ktask-dev/runners/1.lock"))?;
         admission.lock()?;
         if mouse {
-            reopened.click("Review provider/model")?;
+            reopened.click("Execution provider/model")?;
             reopened.send("codex/review")?;
             reopened.click("Apply")?;
         } else {
-            reopened.send("\t\tcodex/review\x13")?;
+            reopened.send("codex/review\x13")?;
         }
         let saved = reopened.screen("second model saved before launch", |s| {
             s.contains("Saved")
-                && s.contains("#2 Second task needs review model")
+                && s.contains("#2 Second task needs execution model")
                 && !s.contains("Run blocked")
         })?;
         crate::support::record("READINESS NEXT TASK REPAIRED", mouse, &saved);
@@ -19195,7 +19198,7 @@ fn readiness_refreshes_external_models_and_reports_reload_errors() -> Result {
         let task = service.task(1)?.unwrap();
         let ready = task.definition().definition.clone();
         let mut missing = ready.clone();
-        missing.models[1] = None;
+        missing.models[0] = None;
         service.revise(
             VersionedTask {
                 id: 1,
@@ -19214,7 +19217,7 @@ fn readiness_refreshes_external_models_and_reports_reload_errors() -> Result {
             t.send("u")?;
         }
         let blocked = t.screen("external missing role", |s| {
-            s.contains("review model: No model selected")
+            s.contains("execution model: No model selected")
         })?;
         crate::support::record("READINESS EXTERNAL MODEL BLOCKED", mouse, &blocked);
         let task = service.task(1)?.unwrap();

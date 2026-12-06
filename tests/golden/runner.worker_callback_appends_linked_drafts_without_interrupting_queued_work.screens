@@ -50,12 +50,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                        ││Follow-up #4: Second         │
 │                                                                        ││discovery                    │
 │                                                                        ││                             │
-│                                                                        ││Models:                      │
 │                                                                        ││Execution: codex/execution / │
 │                                                                        ││none                         │
-│                                                                        ││Review: codex/review / none  │
-│                                                                        ││Validation: codex/validation │
-│                                                                        ││/ none                       │
+│                                                                        ││Attempt 1 · Running · Active <t>│
+│                                                                        ││1 calls · uncached unknown · │
+│                                                                        ││cache read unknown · cache   │
+│                                                                        ││                             │
 ╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [T Restart] [a Add] [i Insert] [F8 More]
 
@@ -63,15 +63,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 105x30 · keyboard
  project : ▶ #1 Origin task
  1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
-╭ Workflow ──│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│Path]─[o Log]╮
-│Running · <t>│Current Revision 1 · Origin task                                            │             │
-│✓ Setup <t> │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ – Push      │
-╰────────────│Goal: Create result.txt containing verified                                 │─────────────╯
-╭ Activity ──│Acceptance: 1: result.txt contains verified                                 │nter Details]╮
-│• Follow-up │execution: codex/execution / none                                           │rified       │
-│• Follow-up │review: codex/review / none                                                 │             │
-│• Current ta│validation: codex/validation / none                                         │             │
-│• Task creat│remediation: codex/remediation / none                                       │             │
+╭ Workflow ──│                                                                            │Path]─[o Log]╮
+│Running · <t>│#1 v2 · Running · ai                                                        │             │
+│✓ Setup <t> │Origin task                                                                 │ – Push      │
+╰────────────│Actions: Pause, Stop, Restart, Mark done, Set or clear stop after completion│─────────────╯
+╭ Activity ──│Current Revision 1 · Origin task                                            │nter Details]╮
+│• Follow-up │Approval: ready · human: owner · Category: code (built-in, checks apply)    │rified       │
+│• Follow-up │Goal: Create result.txt containing verified                                 │             │
+│• Current ta│Acceptance: 1: result.txt contains verified                                 │             │
+│• Task creat│execution: codex/execution / none                                           │             │
 │            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
 │            │Task usage: ? new tokens                                                    │             │
 │            │Follow-up #3: Discovered follow-up                                          │             │
@@ -140,7 +140,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP RUNNING SOURCE DETAIL · 70x22 · mouse
  project : ▶ #1 Origin task
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│remediation: codex/remediation / none                               │
+│execution: codex/execution / none                                   │
 │Attempt limit: 3 · Task limit: Off · Stage limit: Off               │
 │Task usage: ? new tokens                                            │
 │Follow-up #3: Discovered follow-up                                  │
@@ -209,14 +209,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                        ││Follow-up from task #1,      │
 │                                                                        ││attempt #1                   │
 │                                                                        ││                             │
-│                                                                        ││Models:                      │
 │                                                                        ││Execution: codex/execution / │
 │                                                                        ││none                         │
-│                                                                        ││Review: codex/review / none  │
-│                                                                        ││Validation: codex/validation │
-│                                                                        ││/ none                       │
-│                                                                        ││Remediation:                 │
-│                                                                        ││codex/remediation / none     │
+│                                                                        ││                             │
+│                                                                        ││                             │
+│                                                                        ││                             │
+│                                                                        ││                             │
+│                                                                        ││                             │
+│                                                                        ││                             │
 │                                                                        ││                             │
 ╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
@@ -225,31 +225,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP DETAIL KEYBOARD · 105x30 · keyboard
  project : ! #3 Discovered follow-up
  1 Current  2 Queue  3 History                                                      9 Config  0 Projects
- Queue · 2 sh╭ Task details / attempts ───────────────────────────────────────────────────╮
-[f Filter: Al│#3 v1 · Draft · ai                                                          │
-╭ Queue · 1 /│Discovered follow-up                                                        │─────────────╮
-│› #3   Draft│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │w-up         │
-│  #4   Draft│completion                                                                  │             │
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 /╭ Task details / attempts ───────────────────────────────────────────────────╮─────────────╮
+│› #3   Draft│#3 v1 · Draft · ai                                                          │w-up         │
+│  #4   Draft│Discovered follow-up                                                        │             │
+│            │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │             │
+│            │completion                                                                  │e discovered │
 │            │Current Revision 1 · Discovered follow-up                                   │             │
-│            │Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │e discovered │
-│            │apply)                                                                      │             │
+│            │Approval: draft · ai: worker attempt #1 · Category: code (built-in, checks  │             │
+│            │apply)                                                                      │e discovery  │
 │            │Goal: Investigate discovered work                                           │             │
-│            │Acceptance: 1: Review the discovery                                         │e discovery  │
-│            │execution: codex/execution / none                                           │             │
-│            │review: codex/review / none                                                 │ne yet       │
-│            │validation: codex/validation / none                                         │ask #1,      │
-│            │remediation: codex/remediation / none                                       │             │
+│            │Acceptance: 1: Review the discovery                                         │ne yet       │
+│            │execution: codex/execution / none                                           │ask #1,      │
 │            │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
 │            │Task usage: none yet                                                        │             │
 │            │Follow-up from task #1, attempt #1                                          │/execution / │
 │            │No attempt evidence recorded.                                               │             │
-│            │Find output                                                                 │view / none  │
-│            │▏                                                                           │x/validation │
+│            │Find output                                                                 │             │
+│            │▏                                                                           │             │
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
 │            │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │             │
-│            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │n / none     │
+│            │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │             │
 │            │[Refresh] [Up] [Down] [Close] [Copy]                                        │             │
-╰────────────╰────────────────────────────────────────────────────────────────────────────╯─────────────╯
+│            ╰────────────────────────────────────────────────────────────────────────────╯             │
+╰────────────────────────────────────────────────────────────────────────╯╰─────────────────────────────╯
 #3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [i Insert] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -272,14 +272,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                  ││Follow-up #3: Discovered follow-up │
 │                                                                  ││Follow-up #4: Second discovery     │
 │                                                                  ││                                   │
-│                                                                  ││Models:                            │
 │                                                                  ││Execution: codex/execution / none  │
-│                                                                  ││Review: codex/review / none        │
-│                                                                  ││Validation: codex/validation / none│
-│                                                                  ││Remediation: codex/remediation /   │
-│                                                                  ││none                               │
 │                                                                  ││Attempt 1 · Done · Active <t>      │
 │                                                                  ││3 calls · uncached 180 · cache read│
+│                                                                  ││120 · cache write 0 · output 30 ·  │
+│                                                                  ││210 new tokens                     │
+│                                                                  ││                                   │
+│                                                                  ││                                   │
+│                                                                  ││                                   │
 ╰──────────────────────────────────────────────────────────────────╯╰───────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [S Stats] [F8 More]
 
@@ -287,9 +287,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ FOLLOW-UP SOURCE DETAIL MOUSE · 105x30 · mouse
  project : ! #3 Discovered follow-up
  1 Current  2╭ Task details / attempts ───────────────────────────────────────────────────╮g  0 Projects
- History · 2 │review: codex/review / none                                                 │
-[f Filter: Al│validation: codex/validation / none                                         │
-╭ History · 2│remediation: codex/remediation / none                                       │─────────────╮
+ History · 2 │Goal: Create result.txt containing verified                                 │
+[f Filter: Al│Acceptance: 1: result.txt contains verified                                 │
+╭ History · 2│execution: codex/execution / none                                           │─────────────╮
 │  #2   Done │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │             │
 │› #1   Done │Task usage: 210 new tokens                                                  │ss · AI ·    │
 │            │Follow-up #3: Discovered follow-up                                          │             │
@@ -303,14 +303,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │            │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │ed follow-up │
 │            │  review: codex/review / none · 1 calls · uncached 60 · cache read 40 ·     │iscovery     │
 │            │cache write 0 · output 10 · 70 new tokens · provider time <t>               │             │
-│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │             │
-│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │tion / none  │
-│            │Resolution: system: runner · Checks, independent review and validation      │ none        │
-│            │passed after 0 repair rounds                                                │dation / none│
-│            │Resolution: succeeded · system: runner · Checks, independent review and     │ediation /   │
+│            │  validation: codex/validation / none · 1 calls · uncached 60 · cache read  │tion / none  │
+│            │40 · cache write 0 · output 10 · 70 new tokens · provider time <t>          │ive <t>      │
+│            │Resolution: system: runner · Checks, independent review and validation      │ · cache read│
+│            │passed after 0 repair rounds                                                │output 30 ·  │
+│            │Resolution: succeeded · system: runner · Checks, independent review and     │             │
 │            │validation passed after 0 repair rounds · <epoch>                           │             │
-│            │←/→ section · PgUp/PgDn · Esc close                                         │ive <t>      │
-│            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │ · cache read│
+│            │←/→ section · PgUp/PgDn · Esc close                                         │             │
+│            │[Summary] [Reviews] [Results] [Output] [Transcripts] [Up] [Close] [Copy]    │             │
 ╰────────────│                                                                            │─────────────╯
 #1 [Enter Det│                                                                            │ats] [F8 More]
              ╰────────────────────────────────────────────────────────────────────────────╯

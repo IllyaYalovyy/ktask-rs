@@ -59,9 +59,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
-│          │remediation: codex/fixture-judge-3 / high                                   │          │
 │          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
 │          │Active <t> · waiting <t>                                                    │          │
 │          │Usage: 2 calls · uncached 2,000 · cache read 1,000 · cache write 0 · output │          │
@@ -80,8 +77,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │Goal: Persist a real task                                                   │          │
 │          │Acceptance: 1: Survives restart                                             │          │
 │          │execution: codex/fixture-model / high                                       │          │
-│          │review: codex/fixture-judge-1 / high                                        │          │
-│          │validation: codex/fixture-judge-2 / high                                    │          │
+│          │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │          │
+│          │Task usage: 2k new tokens                                                   │          │
+│          │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │          │
+│          │  Outcome: Failed check with review finding                                 │          │
+│          │  Usage: 2 calls · uncached 2,000 · cache read 1,000 · cache write 0 ·      │          │
 │          │Find output                                                                 │          │
 │          │▏                                                                           │          │
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
@@ -152,19 +152,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 │                                                               ││Attempts: 1 · 2k new tokens      │
 │                                                               ││                                 │
-│                                                               ││Models:                          │
 │                                                               ││Execution: codex/fixture-model / │
 │                                                               ││high                             │
-│                                                               ││Review: codex/fixture-judge-1 /  │
-│                                                               ││high                             │
-│                                                               ││Validation: codex/fixture-judge-2│
-│                                                               ││/ high                           │
-│                                                               ││Remediation:                     │
-│                                                               ││codex/fixture-judge-3 / high     │
 │                                                               ││Attempt 1 · Failed · Active <t>  │
 │                                                               ││2 calls · uncached 2,000 · cache │
 │                                                               ││read 1,000 · cache write 0 ·     │
 │                                                               ││output 100 · 2k new tokens       │
+│                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
+│                                                               ││                                 │
 │                                                               ││                                 │
 │                                                               ││                                 │
 │                                                               ││                                 │

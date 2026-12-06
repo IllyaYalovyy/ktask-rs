@@ -179,14 +179,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Worker claim (unverified): all checks pass                                  │                    │
 │                    │Step 4 · check · failed                                                     │w tokens            │
 │                    │Supervisor check build · failed: Check build failed (exit 1)                │                    │
-│                    │Step 5 · execution · succeeded · codex/execution                            │                    │
-│                    │Worker claim (unverified): all checks pass                                  │cution / none       │
-│                    │Step 6 · check · failed                                                     │ / none             │
-│                    │Supervisor check build · failed: Check build failed (exit 1)                │lidation / none     │
-│                    │Step 7 · execution · succeeded · codex/execution                            │emediation / none   │
+│                    │Step 5 · execution · succeeded · codex/execution                            │cution / none       │
 │                    │Worker claim (unverified): all checks pass                                  │ Active <t>         │
-│                    │Step 8 · check · failed                                                     │120 · cache read 80 │
+│                    │Step 6 · check · failed                                                     │120 · cache read 80 │
 │                    │Supervisor check build · failed: Check build failed (exit 1)                │tput 20 · 140 new   │
+│                    │Step 7 · execution · succeeded · codex/execution                            │                    │
+│                    │Worker claim (unverified): all checks pass                                  │                    │
+│                    │Step 8 · check · failed                                                     │                    │
+│                    │Supervisor check build · failed: Check build failed (exit 1)                │                    │
 │                    │Step 9 · execution · succeeded · codex/execution                            │                    │
 │                    │Worker claim (unverified): all checks pass                                  │                    │
 │                    │Step 10 · check · failed                                                    │                    │

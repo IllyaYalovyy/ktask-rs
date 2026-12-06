@@ -86,16 +86,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │✓ Verify · passed · <t> · build · executed                                  │w tokens + 1 call(s)│
 │                    │✓ Review · passed · <t>                                                     │                    │
 │                    │× Review · interrupted · <t>                                                │                    │
-│                    │✓ Review · passed · <t>                                                     │                    │
-│                    │✓ Validate · passed · <t>                                                   │cution / none       │
-│                    │✓ Commit · passed · <t>                                                     │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │emediation / none   │
-│                    │                                                                            │ctive <t> · waited <t>│
-│                    │[Copy] [Close] [Up] [Down]                                                  │40 · cache read 160 │
+│                    │✓ Review · passed · <t>                                                     │cution / none       │
+│                    │✓ Validate · passed · <t>                                                   │ctive <t> · waited <t>│
+│                    │✓ Commit · passed · <t>                                                     │40 · cache read 160 │
 │                    │                                                                            │tput 40 (+1 call(s) │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯w tokens + 1 call(s)│
-│                                                                            ││unreported                              │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │w tokens + 1 call(s)│
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
@@ -121,15 +121,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Exit code: 0                                                                │w tokens + 1 call(s)│
 │                    │                                                                            │                    │
 │                    │Step 3 · review (concurrency lens) · codex/review · succeeded               │                    │
-│                    │Review verdict: concurrency lens: concurrency has only a polish note        │                    │
-│                    │Minor: result.txt:1: optional concurrency polish                            │cution / none       │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Step 4 · review · codex/review · interrupted                                │emediation / none   │
-│                    │Review verdict: Paused; useful work and session retained                    │ctive <t> · waited <t>│
-│                    │                                                                            │40 · cache read 160 │
-│                    │Step 5 · review (security lens) · codex/review · succeeded                  │tput 40 (+1 call(s) │
-│                    │Review verdict: security lens: security review passed                       │w tokens + 1 call(s)│
+│                    │Review verdict: concurrency lens: concurrency has only a polish note        │cution / none       │
+│                    │Minor: result.txt:1: optional concurrency polish                            │ctive <t> · waited <t>│
+│                    │Criterion 1 · passed: Inspected result.txt                                  │40 · cache read 160 │
+│                    │                                                                            │tput 40 (+1 call(s) │
+│                    │Step 4 · review · codex/review · interrupted                                │w tokens + 1 call(s)│
+│                    │Review verdict: Paused; useful work and session retained                    │                    │
+│                    │                                                                            │                    │
+│                    │Step 5 · review (security lens) · codex/review · succeeded                  │                    │
+│                    │Review verdict: security lens: security review passed                       │                    │
 │                    │Find results                                                                │                    │
 │                    │▏                                                                           │                    │
 │                    │←/→ section · / find · PgUp/PgDn · Esc close                                │                    │
@@ -156,15 +156,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Step 4 · review · interrupted · codex/review                                │w tokens + 1 call(s)│
 │                    │review verdict · interrupted (open Reviews for findings)                    │                    │
 │                    │Step 5 · review (security lens) · succeeded · codex/review                  │                    │
-│                    │review verdict · succeeded (open Reviews for findings)                      │                    │
-│                    │Step 6 · validation · succeeded · codex/validation                          │cution / none       │
-│                    │validation verdict · succeeded (open Results for findings)                  │ / none             │
-│                    │Accepted: validation passed                                                 │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │Artifacts (open text in Transcripts)                                        │ctive <t> · waited <t>│
-│                    │#1 build · text/plain · 0 bytes                                             │40 · cache read 160 │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │tput 40 (+1 call(s) │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │w tokens + 1 call(s)│
+│                    │review verdict · succeeded (open Reviews for findings)                      │cution / none       │
+│                    │Step 6 · validation · succeeded · codex/validation                          │ctive <t> · waited <t>│
+│                    │validation verdict · succeeded (open Results for findings)                  │40 · cache read 160 │
+│                    │Accepted: validation passed                                                 │tput 40 (+1 call(s) │
+│                    │                                                                            │w tokens + 1 call(s)│
+│                    │Artifacts (open text in Transcripts)                                        │                    │
+│                    │#1 build · text/plain · 0 bytes                                             │                    │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │                                                                            │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Overview] [Reviews] [Failures] [Results] [Output] [Transcripts] [Close]    │                    │

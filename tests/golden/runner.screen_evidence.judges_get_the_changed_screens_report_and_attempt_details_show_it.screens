@@ -15,14 +15,14 @@
 │                    │Supervisor check build · succeeded: Check exited 0                          │                    │
 │                    │Step 3 · review · succeeded · codex/review                                  │w tokens            │
 │                    │review verdict · succeeded (open Reviews for findings)                      │                    │
-│                    │Step 4 · validation · succeeded · codex/validation                          │                    │
-│                    │validation verdict · succeeded (open Results for findings)                  │cution / none       │
-│                    │Accepted: validation passed                                                 │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │emediation / none   │
-│                    │#1 frame-delta.snapshot · text/plain · 106 bytes                            │ctive <t>           │
-│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │80 · cache read 120 │
-│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │tput 30 · 210 new   │
+│                    │Step 4 · validation · succeeded · codex/validation                          │cution / none       │
+│                    │validation verdict · succeeded (open Results for findings)                  │ctive <t>           │
+│                    │Accepted: validation passed                                                 │80 · cache read 120 │
+│                    │                                                                            │tput 30 · 210 new   │
+│                    │Artifacts (open text in Transcripts; ,/. selects file)                      │                    │
+│                    │#1 frame-delta.snapshot · text/plain · 106 bytes                            │                    │
+│                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
+│                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
 │                    │#2 build · text/plain · 387 bytes                                           │                    │
 │                    │  sha256 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · │                    │
 │                    │tree xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                               │                    │
@@ -52,18 +52,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │Attempt inputs: revision 1 · session 1                                      │w tokens            │
 │                    │Revision 1 · Change a screen                                                │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Create result.txt containing verified                                 │cution / none       │
-│                    │Acceptance: 1: result.txt contains verified                                 │ / none             │
-│                    │execution: codex/execution / none                                           │lidation / none     │
-│                    │review: codex/review / none                                                 │emediation / none   │
-│                    │validation: codex/validation / none                                         │ctive <t>           │
-│                    │remediation: codex/remediation / none                                       │80 · cache read 120 │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │tput 30 · 210 new   │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │cution / none       │
+│                    │Goal: Create result.txt containing verified                                 │ctive <t>           │
+│                    │Acceptance: 1: result.txt contains verified                                 │80 · cache read 120 │
+│                    │execution: codex/execution / none                                           │tput 30 · 210 new   │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Active <t> · waiting <t>                                                    │                    │
 │                    │Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output 30  │                    │
 │                    │· 210 new tokens                                                            │                    │
 │                    │execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 · │                    │
+│                    │cache write 0 · output 10 · 70 new tokens · provider time <t>               │                    │
+│                    │review: codex/review / none · 1 calls · uncached 60 · cache read 40 · cache │                    │
+│                    │write 0 · output 10 · 70 new tokens · provider time <t>                     │                    │
 │                    │Find transcript                                                             │                    │
 │                    │▏                                                                           │                    │
 │                    │←/→ section · ,/. transcript · / find · PgUp/PgDn · Esc close               │                    │

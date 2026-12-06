@@ -13,19 +13,19 @@
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 1 · ? new tokens        │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/fixture-model /  │
 │                                                                                  ││high                              │
-│                                                                                  ││Review: codex/fixture-judge-1 /   │
-│                                                                                  ││high                              │
-│                                                                                  ││Validation: codex/fixture-judge-2 │
-│                                                                                  ││/ high                            │
-│                                                                                  ││Remediation: codex/fixture-judge-3│
-│                                                                                  ││/ high                            │
 │                                                                                  ││Attempt 1 · Failed · Active <t>   │
 │                                                                                  ││2 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · ? new tokens   │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -48,15 +48,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/fixture-model /  │
 │                                                                                  ││none                              │
-│                                                                                  ││Review: codex/fixture-judge-1 /   │
-│                                                                                  ││none                              │
-│                                                                                  ││Validation: codex/fixture-judge-2 │
-│                                                                                  ││/ none                            │
-│                                                                                  ││Remediation: codex/fixture-judge-3│
-│                                                                                  ││/ none                            │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -83,19 +83,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 1 · ? new tokens        │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/fixture-model /  │
 │                                                                                  ││high                              │
-│                                                                                  ││Review: codex/fixture-judge-1 /   │
-│                                                                                  ││high                              │
-│                                                                                  ││Validation: codex/fixture-judge-2 │
-│                                                                                  ││/ high                            │
-│                                                                                  ││Remediation: codex/fixture-judge-3│
-│                                                                                  ││/ high                            │
 │                                                                                  ││Attempt 1 · Cancelled · Active <t>│
 │                                                                                  ││2 calls · uncached unknown · cache│
 │                                                                                  ││read unknown · cache write unknown│
 │                                                                                  ││· output unknown · ? new tokens   │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -118,15 +118,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/fixture-model /  │
 │                                                                                  ││none                              │
-│                                                                                  ││Review: codex/fixture-judge-1 /   │
-│                                                                                  ││none                              │
-│                                                                                  ││Validation: codex/fixture-judge-2 │
-│                                                                                  ││/ none                            │
-│                                                                                  ││Remediation: codex/fixture-judge-3│
-│                                                                                  ││/ none                            │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

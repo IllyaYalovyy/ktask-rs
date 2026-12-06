@@ -279,20 +279,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Create result.txt containing│
 │                                                                                  ││verified                          │
-│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
-│                    │#1 v1 · Pending · ai                                                        │txt contains        │
+│                                                                                  ││                                  │
+│                    ╭ Task details / attempts ───────────────────────────────────────────────────╮txt contains        │
+│                    │#1 v1 · Pending · ai                                                        │                    │
 │                    │Chosen lenses                                                               │                    │
-│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │                    │
-│                    │after completion                                                            │none yet            │
-│                    │Current Revision 1 · Chosen lenses                                          │                    │
+│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │none yet            │
+│                    │after completion                                                            │                    │
+│                    │Current Revision 1 · Chosen lenses                                          │ex/execution / none │
 │                    │Approval: ready · human: owner · Category: code (built-in, checks apply) ·  │                    │
-│                    │Review lenses: test-quality, security                                       │ex/execution / none │
-│                    │Goal: Create result.txt containing verified                                 │review / none       │
-│                    │Acceptance: 1: result.txt contains verified                                 │dex/validation /    │
+│                    │Review lenses: test-quality, security                                       │                    │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
 │                    │execution: codex/execution / none                                           │                    │
-│                    │review: codex/review / none                                                 │odex/remediation /  │
-│                    │validation: codex/validation / none                                         │                    │
-│                    │remediation: codex/remediation / none                                       │                    │
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │No attempt evidence recorded.                                               │                    │
@@ -303,6 +301,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                    │
 │                    │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

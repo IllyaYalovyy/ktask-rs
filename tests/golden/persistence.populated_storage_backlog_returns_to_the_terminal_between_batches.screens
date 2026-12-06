@@ -100,18 +100,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │#77 [stdout] row                                                            │               │
 │               │#76 [stdout] row                                                            │okens          │
 │               │#75 [stdout] row                                                            │               │
-│               │#74 [stdout] row                                                            │               │
-│               │#73 [stdout] row                                                            │ure-model /    │
-│               │#72 [stdout] row                                                            │               │
-│               │#71 [stdout] row                                                            │-judge-1 / high│
-│               │#70 [stdout] row                                                            │ture-judge-2 / │
-│               │#69 [stdout] row                                                            │               │
-│               │#68 [stdout] row                                                            │xture-judge-3 /│
+│               │#74 [stdout] row                                                            │ure-model /    │
+│               │#73 [stdout] row                                                            │               │
+│               │#72 [stdout] row                                                            │Active <t>     │
+│               │#71 [stdout] row                                                            │known · cache  │
+│               │#70 [stdout] row                                                            │write unknown ·│
+│               │#69 [stdout] row                                                            │w tokens       │
+│               │#68 [stdout] row                                                            │               │
 │               │#67 [stdout] row                                                            │               │
-│               │#66 [stdout] row                                                            │Active <t>     │
-│               │#65 [stdout] row                                                            │known · cache  │
-│               │#64 [stdout] row                                                            │write unknown ·│
-│               │#63 [stdout] row                                                            │w tokens       │
+│               │#66 [stdout] row                                                            │               │
+│               │#65 [stdout] row                                                            │               │
+│               │#64 [stdout] row                                                            │               │
+│               │#63 [stdout] row                                                            │               │
 │               │#62 [stdout] row                                                            │               │
 │               │#61 [stdout] row                                                            │               │
 │               │#60 [stdout] row                                                            │               │

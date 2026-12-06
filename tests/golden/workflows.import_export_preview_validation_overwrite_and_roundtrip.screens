@@ -15,11 +15,11 @@
 │  #9   Pending  Sear│                                                                            │                    │
 │  #10  Pending  Fail│Before task ID                                                              │$0.08               │
 │  #11  Pending  Work│3▏                                                                          │                    │
-│  #12  Pending  Inst│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │                    │
-│  #13  Pending  Queu│                                                                            │nomy / medium       │
-│  #14  Pending  Keyb│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]                       │e / high            │
-│  #15  Pending  Sear│                                                                            │pable / high        │
-│  #16  Pending  Fail╰────────────────────────────────────────────────────────────────────────────╯apable / high       │
+│  #12  Pending  Inst│Alt-Up/Down: position · Ctrl-S: apply · Esc: cancel                         │nomy / medium       │
+│  #13  Pending  Queu│                                                                            │                    │
+│  #14  Pending  Keyb│[Copy] [Apply] [Cancel] [Up] [Down] [Earlier] [Later]                       │                    │
+│  #15  Pending  Sear│                                                                            │                    │
+│  #16  Pending  Fail╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
@@ -44,11 +44,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #5   Pending  Work│Confirm replaces it; cancel preserves its contents.                         │                    │
 │  #6   Pending  Inst│                                                                            │$0.00               │
 │  #7   Pending  Queu│                                                                            │                    │
-│  #8   Pending  Keyb│                                                                            │                    │
-│  #9   Pending  Sear│                                                                            │nomy / medium       │
-│  #10  Pending  Fail│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │e / high            │
-│  #11  Pending  Work│                                                                            │pable / high        │
-│  #12  Pending  Inst│[Copy] [Apply] [Cancel] [Up] [Down]                                         │apable / high       │
+│  #8   Pending  Keyb│                                                                            │nomy / medium       │
+│  #9   Pending  Sear│                                                                            │                    │
+│  #10  Pending  Fail│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  #11  Pending  Work│                                                                            │                    │
+│  #12  Pending  Inst│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │  #13  Pending  Queu│                                                                            │                    │
 │  #14  Pending  Keyb╰────────────────────────────────────────────────────────────────────────────╯                    │
 │  #15  Pending  Search matching · case 15                           economy medium││                                  │

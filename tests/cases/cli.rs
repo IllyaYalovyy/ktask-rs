@@ -1006,32 +1006,32 @@ fn cli_models_drafts_approval_rejection_and_actor_attribution() -> Result {
         approved["data"]["revisions"][3]["actor"],
         "ai: planner-session-7"
     );
-    json(
-        root,
-        &[
-            "edit",
-            "1",
-            "--model",
-            "review=codex/reviewer",
-            "--model",
-            "validation=codex/validator",
-            "--model",
-            "remediation=codex/strong",
-            "--effort",
-            "execution=none",
-        ],
-        0,
-    )?;
+    json(root, &["edit", "1", "--effort", "execution=none"], 0)?;
     let task = json(root, &["show", "1"], 0)?;
-    for role in ["execution", "review", "validation", "remediation"] {
-        assert_eq!(
-            task["data"]["definition"]["models"][role]["provider"],
-            "codex"
-        );
-    }
+    assert_eq!(
+        task["data"]["definition"]["models"]["execution"]["provider"],
+        "codex"
+    );
     assert!(task["data"]["definition"]["models"]["execution"]["effort"].is_null());
-    json(root, &["edit", "1", "--clear-model", "review"], 0)?;
-    assert!(json(root, &["show", "1"], 0)?["data"]["definition"]["models"]["review"].is_null());
+    // A task sets only its executor: the other roles use the project defaults.
+    let before = json(root, &["show", "1"], 0)?["data"]["definition"]["models"].clone();
+    for role in ["review", "validation", "remediation"] {
+        for args in [
+            vec!["edit", "1", "--model", &format!("{role}=codex/other")],
+            vec!["edit", "1", "--effort", &format!("{role}=high")],
+            vec!["edit", "1", "--clear-model", role],
+        ] {
+            let refused = json(root, &args, 2)?;
+            assert!(
+                refused.to_string().contains("project default"),
+                "{role}: {refused}"
+            );
+        }
+    }
+    assert_eq!(
+        json(root, &["show", "1"], 0)?["data"]["definition"]["models"],
+        before
+    );
     for args in [
         vec![
             "edit",
@@ -1045,11 +1045,10 @@ fn cli_models_drafts_approval_rejection_and_actor_attribution() -> Result {
             "edit",
             "1",
             "--clear-model",
-            "review",
+            "execution",
             "--effort",
-            "review=high",
+            "execution=high",
         ],
-        vec!["edit", "1", "--effort", "review=high"],
         vec!["edit", "1", "--model", "bad=p/m"],
     ] {
         json(root, &args, 2)?;
@@ -1414,12 +1413,6 @@ fn cli_running_guards_and_marking_failed_done_keep_attempts_immutable() -> Resul
             "Check",
             "--model",
             "execution=codex/worker",
-            "--model",
-            "review=codex/reviewer",
-            "--model",
-            "validation=codex/validator",
-            "--model",
-            "remediation=codex/strong",
         ],
         0,
     )?;
@@ -1558,12 +1551,6 @@ fn cli_stop_and_done_leave_paused_prerequisite_index_and_worktree_alone() -> Res
                     "Check",
                     "--model",
                     "execution=codex/worker",
-                    "--model",
-                    "review=codex/reviewer",
-                    "--model",
-                    "validation=codex/validator",
-                    "--model",
-                    "remediation=codex/strong",
                 ];
                 if before {
                     args.extend(["--before", "1"]);
@@ -1672,12 +1659,6 @@ fn cli_stop_and_done_stash_latest_attempt_behind_unstarted_prerequisite() -> Res
                     "Check",
                     "--model",
                     "execution=codex/worker",
-                    "--model",
-                    "review=codex/reviewer",
-                    "--model",
-                    "validation=codex/validator",
-                    "--model",
-                    "remediation=codex/strong",
                 ],
                 0,
             )?;
@@ -1707,12 +1688,6 @@ fn cli_stop_and_done_stash_latest_attempt_behind_unstarted_prerequisite() -> Res
                     "Check",
                     "--model",
                     "execution=codex/worker",
-                    "--model",
-                    "review=codex/reviewer",
-                    "--model",
-                    "validation=codex/validator",
-                    "--model",
-                    "remediation=codex/strong",
                     "--before",
                     "1",
                 ],

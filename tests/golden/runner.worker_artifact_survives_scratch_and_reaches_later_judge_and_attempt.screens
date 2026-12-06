@@ -16,11 +16,11 @@
 │• Entered Re│Goal: Create result.txt containing verified                                 │             │
 │• Current ta│Acceptance: 1: result.txt contains verified                                 │             │
 │• command co│execution: codex/execution / none                                           │             │
-│  while pars│review: codex/review / none                                                 │             │
-│• Entered Im│validation: codex/validation / none                                         │             │
-│• Current ta│remediation: codex/remediation / none                                       │             │
-│• revision 2│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │             │
-│• Task creat│Active <t> · waiting <t>                                                    │             │
+│  while pars│Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │             │
+│• Entered Im│Active <t> · waiting <t>                                                    │             │
+│• Current ta│Usage: 5 calls · uncached 0 · cache read 0 · cache write 0 · output 0 (+4   │             │
+│• revision 2│call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │             │
+│• Task creat│remediation: codex/remediation / none · 2 calls · uncached 0 · cache read 0 │             │
 │            │Find transcript                                                             │             │
 │            │▏                                                                           │             │
 │            │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │             │
@@ -78,13 +78,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current task attempt│Goal: Create result.txt containing verified                                 │                       │
 │• command conflict: In│Acceptance: 1: result.txt contains verified                                 │                       │
 │  parsing a value at l│execution: codex/execution / none                                           │                       │
-│• Entered Implement   │review: codex/review / none                                                 │                       │
-│• Current task attempt│validation: codex/validation / none                                         │                       │
-│• revision 2 saved    │remediation: codex/remediation / none                                       │                       │
-│• Task created        │Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │                       │
-│                      │Active <t> · waiting <t>                                                    │                       │
-│                      │Usage: 5 calls · uncached 0 · cache read 0 · cache write 0 · output 0 (+4   │                       │
-│                      │call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │                       │
+│• Entered Implement   │Attempt limit: 1 · Task limit: Off · Stage limit: Off                       │                       │
+│• Current task attempt│Active <t> · waiting <t>                                                    │                       │
+│• revision 2 saved    │Usage: 5 calls · uncached 0 · cache read 0 · cache write 0 · output 0 (+4   │                       │
+│• Task created        │call(s) unreported) · 0 new tokens + 4 call(s) unreported                   │                       │
 │                      │remediation: codex/remediation / none · 2 calls · uncached 0 · cache read 0 │                       │
 │                      │· cache write 0 · output 0 (+1 call(s) unreported) · 0 new tokens + 1       │                       │
 │                      │call(s) unreported · provider time <t>                                      │                       │
@@ -95,6 +92,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                      │Archive worker evidence                                                     │                       │
 │                      │Actions: Retry, Edit, Stop, Restart, Mark done, Set or clear stop after     │                       │
 │                      │completion                                                                  │                       │
+│                      │Current Revision 2 · Archive worker evidence                                │                       │
+│                      │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                       │
+│                      │Goal: Create result.txt containing verified                                 │                       │
 │                      │Find transcript                                                             │                       │
 │                      │▏                                                                           │                       │
 │                      │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                       │

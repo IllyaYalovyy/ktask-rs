@@ -357,10 +357,11 @@ fn candidate(
 ) -> Result<Option<Candidate>> {
     let revision = task.definition();
     let definition = &revision.definition;
+    let inherited = service.inheriting_oversight(definition)?;
     if !definition.kind.runs_ai()
         || revision.lifecycle != "ready"
-        || definition.models.iter().any(Option::is_none)
-        || service.validate_definition_models(definition).is_err()
+        || inherited.models.iter().any(Option::is_none)
+        || service.validate_definition_models(&inherited).is_err()
     {
         return Ok(None);
     }

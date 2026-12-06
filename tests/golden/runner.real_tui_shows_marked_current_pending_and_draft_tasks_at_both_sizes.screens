@@ -118,13 +118,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/execution / none │
-│                                                                                  ││Review: codex/review / none       │
-│                                                                                  ││Validation: codex/validation /    │
-│                                                                                  ││none                              │
-│                                                                                  ││Remediation: codex/remediation /  │
-│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Clear stop after] [a Add] #1 [r Run] [? Help] [F8 More]
 Stop after completion set
@@ -147,13 +147,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
-│                                                                                  ││Models:                           │
 │                                                                                  ││Execution: codex/execution / none │
-│                                                                                  ││Review: codex/review / none       │
-│                                                                                  ││Validation: codex/validation /    │
-│                                                                                  ││none                              │
-│                                                                                  ││Remediation: codex/remediation /  │
-│                                                                                  ││none                              │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯

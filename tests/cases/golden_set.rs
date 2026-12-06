@@ -333,7 +333,7 @@ fn every_screen_recorded_before_the_golden_set_is_in_it() {
             missing.push(format!("{test} · {step}: {have} of {times}"));
         }
     }
-    assert_eq!(rows, 836);
+    assert_eq!(rows, 835);
     assert!(
         missing.is_empty(),
         "screens dropped:\n{}",

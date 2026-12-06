@@ -350,12 +350,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Goal: Use the ready goal                                                    │                    │
 │                    │Acceptance criteria                                                         │none yet            │
 │                    │1. Confirm the ready behavior                                               │                    │
-│                    │                                                                            │                    │
-│                    │Execution setting changes (ready → proposed)                                │ex/draft-model /    │
+│                    │                                                                            │ex/draft-model /    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
-│                    │Attempt limit: 3 → 5                                                        │igured / none       │
-│                    │Task limit: 10 min → 20 min                                                 │configured / none   │
-│                    │Stage limit: Off → 2 min                                                    │nconfigured / none  │
+│                    │Attempt limit: 3 → 5                                                        │                    │
+│                    │Task limit: 10 min → 20 min                                                 │                    │
+│                    │Stage limit: Off → 2 min                                                    │                    │
 │                    │Reason · Rejecting keeps the ready revision.                                │                    │
 │                    │▏                                                                           │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │
@@ -385,12 +385,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Goal: Use the ready goal                                                    │                    │
 │                    │Acceptance criteria                                                         │none yet            │
 │                    │1. Confirm the ready behavior                                               │                    │
-│                    │                                                                            │                    │
-│                    │Execution setting changes (ready → proposed)                                │ex/draft-model /    │
+│                    │                                                                            │ex/draft-model /    │
+│                    │Execution setting changes (ready → proposed)                                │                    │
 │                    │Execution: codex/ready-model / low → codex/draft-model / high               │                    │
-│                    │Attempt limit: 3 → 5                                                        │igured / none       │
-│                    │Task limit: 10 min → 20 min                                                 │configured / none   │
-│                    │Stage limit: Off → 2 min                                                    │nconfigured / none  │
+│                    │Attempt limit: 3 → 5                                                        │                    │
+│                    │Task limit: 10 min → 20 min                                                 │                    │
+│                    │Stage limit: Off → 2 min                                                    │                    │
 │                    │Reason · Rejecting keeps the ready revision.                                │                    │
 │                    │Keep ready▏                                                                 │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel         │                    │

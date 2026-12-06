@@ -573,24 +573,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │  Repair round 3 · Validate · Two blockers remain: missing last row and     │ new tokens + 1 call(s)       │
 │                              │duplicate header. Keep the row and emit one header so exports can be        │                              │
 │                              │imported.                                                                   │                              │
-│                              │                                                                            │                              │
-│                              │#1 v5 · Done · ai                                                           │execution / none              │
-│                              │Repair tests, screens and the export                                        │iew / none                    │
-│                              │Actions: Copy to queue                                                      │/validation / none            │
-│                              │Current Revision 1 · Repair tests, screens and the export                   │x/remediation / none          │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t> · waited <t>     │
-│                              │Goal: Create result.txt containing verified                                 │d 544 · cache read 96 · cache │
-│                              │Acceptance: 1: result.txt contains verified                                 │160 (+1 call(s) unreported) · │
-│                              │execution: codex/execution / none                                           │1 call(s) unreported          │
-│                              │review: codex/review / none                                                 │                              │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │remediation: codex/remediation / none                                       │                              │
+│                              │                                                                            │execution / none              │
+│                              │#1 v5 · Done · ai                                                           │· Active <t> · waited <t>     │
+│                              │Repair tests, screens and the export                                        │d 544 · cache read 96 · cache │
+│                              │Actions: Copy to queue                                                      │160 (+1 call(s) unreported) · │
+│                              │Current Revision 1 · Repair tests, screens and the export                   │1 call(s) unreported          │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Task usage: 704 new tokens + 1 call(s) unreported                           │                              │
 │                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │
 │                              │  Outcome: Checks, independent review and validation passed after 3 repair  │                              │
 │                              │rounds                                                                      │                              │
 │                              │  Usage: 9 calls · uncached 544 · cache read 96 · cache write 0 · output    │                              │
+│                              │160 (+1 call(s) unreported) · 704 new tokens + 1 call(s) unreported         │                              │
+│                              │  execution: codex/execution / none · 5 calls · uncached 272 · cache read   │                              │
+│                              │48 · cache write 0 · output 80 (+1 call(s) unreported) · 352 new tokens + 1 │                              │
 │                              │←/→ section · PgUp/PgDn · Esc close                                         │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                              │
 ╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯
@@ -614,24 +614,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │  Repair round 3 · Validate · Two blockers remain: missing last row and     │ new tokens + 1 call(s)       │
 │                              │duplicate header. Keep the row and emit one header so exports can be        │                              │
 │                              │imported.                                                                   │                              │
-│                              │                                                                            │                              │
-│                              │#1 v5 · Done · ai                                                           │execution / none              │
-│                              │Repair tests, screens and the export                                        │iew / none                    │
-│                              │Actions: Copy to queue                                                      │/validation / none            │
-│                              │Current Revision 1 · Repair tests, screens and the export                   │x/remediation / none          │
-│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │· Active <t> · waited <t>     │
-│                              │Goal: Create result.txt containing verified                                 │d 544 · cache read 96 · cache │
-│                              │Acceptance: 1: result.txt contains verified                                 │160 (+1 call(s) unreported) · │
-│                              │execution: codex/execution / none                                           │1 call(s) unreported          │
-│                              │review: codex/review / none                                                 │                              │
-│                              │validation: codex/validation / none                                         │                              │
-│                              │remediation: codex/remediation / none                                       │                              │
+│                              │                                                                            │execution / none              │
+│                              │#1 v5 · Done · ai                                                           │· Active <t> · waited <t>     │
+│                              │Repair tests, screens and the export                                        │d 544 · cache read 96 · cache │
+│                              │Actions: Copy to queue                                                      │160 (+1 call(s) unreported) · │
+│                              │Current Revision 1 · Repair tests, screens and the export                   │1 call(s) unreported          │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
 │                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
 │                              │Task usage: 704 new tokens + 1 call(s) unreported                           │                              │
 │                              │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                              │
 │                              │  Outcome: Checks, independent review and validation passed after 3 repair  │                              │
 │                              │rounds                                                                      │                              │
 │                              │  Usage: 9 calls · uncached 544 · cache read 96 · cache write 0 · output    │                              │
+│                              │160 (+1 call(s) unreported) · 704 new tokens + 1 call(s) unreported         │                              │
+│                              │  execution: codex/execution / none · 5 calls · uncached 272 · cache read   │                              │
+│                              │48 · cache write 0 · output 80 (+1 call(s) unreported) · 352 new tokens + 1 │                              │
 │                              │←/→ section · PgUp/PgDn · Esc close                                         │                              │
 │                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                              │
 ╰──────────────────────────────│[Close] [Copy]                                                              │──────────────────────────────╯

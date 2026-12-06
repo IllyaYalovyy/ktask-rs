@@ -24,9 +24,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORED RESOLUTION · 70x22 · keyboard
  project : No current task
 ╭ Task details / attempts ───────────────────────────────────────────╮
-│review: codex/worker / medium                                       │
-│validation: codex/worker / medium                                   │
-│remediation: codex/worker / medium                                  │
+│Goal: Persist a real task                                           │
+│Acceptance: 1: Survives restart                                     │
+│execution: codex/worker / medium                                    │
 │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off            │
 │Task usage: none yet                                                │
 │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>      │

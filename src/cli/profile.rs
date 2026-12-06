@@ -114,9 +114,12 @@ fn pinned_reply(service: &mut Service, id: i64) -> Result<Reply> {
         .task(id)?
         .ok_or_else(|| Failure::missing(format!("Task #{id} does not exist in this project")))?;
     let revision = task.definition();
-    let rows = profiles::pinned_rows(&revision.definition.models, &service.effective_models()?);
+    let rows = profiles::pinned_rows(
+        &revision.definition.models[..1],
+        &service.effective_models()?,
+    );
     let mut text = format!(
-        "Task #{id} revision {}: models pinned when it was defined\n",
+        "Task #{id} revision {}: executor model pinned when it was defined\n",
         revision.number
     );
     for row in &rows {

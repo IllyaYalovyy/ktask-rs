@@ -54,18 +54,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Goal: Create result.txt containing verified                                 │                    │
 │                    │Acceptance: 1: result.txt contains verified                                 │2 of 5 files        │
 │                    │execution: codex/execution / none                                           │es), 3 not archived │
-│                    │review: codex/review / none                                                 │                    │
-│                    │validation: codex/validation / none                                         │                    │
-│                    │remediation: codex/remediation / none                                       │cution / none       │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ / none             │
-│                    │Task usage: 210 new tokens + 1 call(s) unreported                           │lidation / none     │
-│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │emediation / none   │
-│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │ctive <t> · waited <t>│
-│                    │rounds                                                                      │80 · cache read 120 │
-│                    │  Usage: 4 calls · uncached 180 · cache read 120 · cache write 0 · output   │tput 30 (+1 call(s) │
-│                    │30 (+1 call(s) unreported) · 210 new tokens + 1 call(s) unreported          │w tokens + 1 call(s)│
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
+│                    │Task usage: 210 new tokens + 1 call(s) unreported                           │cution / none       │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │ctive <t> · waited <t>│
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │80 · cache read 120 │
+│                    │rounds                                                                      │tput 30 (+1 call(s) │
+│                    │  Usage: 4 calls · uncached 180 · cache read 120 · cache write 0 · output   │w tokens + 1 call(s)│
+│                    │30 (+1 call(s) unreported) · 210 new tokens + 1 call(s) unreported          │                    │
 │                    │  execution: codex/execution / none · 1 calls · uncached 60 · cache read 40 │                    │
 │                    │· cache write 0 · output 10 · 70 new tokens · provider time <t>             │                    │
+│                    │  remediation: codex/remediation / none · 1 calls · uncached unknown ·      │                    │
+│                    │cache read unknown · cache write 0 · output unknown · ? new tokens ·        │                    │
+│                    │provider time <t>                                                           │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
 ╰────────────────────│[Close] [Copy]                                                              │────────────────────╯

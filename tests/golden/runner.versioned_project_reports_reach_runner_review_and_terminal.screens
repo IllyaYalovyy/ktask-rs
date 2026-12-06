@@ -74,14 +74,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Suite unit · passed                                                         │                    │
 │                    │Command: sh shell-check                                                     │w tokens            │
 │                    │Exit code: 0                                                                │                    │
+│                    │                                                                            │cution / none       │
+│                    │Step 3 · execution · codex/execution · succeeded                            │ctive <t>           │
+│                    │Worker claim (unverified): Verified result                                  │80 · cache read 120 │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │tput 30 · 210 new   │
 │                    │                                                                            │                    │
-│                    │Step 3 · execution · codex/execution · succeeded                            │cution / none       │
-│                    │Worker claim (unverified): Verified result                                  │ / none             │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │lidation / none     │
-│                    │                                                                            │emediation / none   │
-│                    │Step 4 · check · build · failed                                             │ctive <t>           │
-│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │80 · cache read 120 │
-│                    │passed, 1 failed, 0 ignored                                                 │tput 30 · 210 new   │
+│                    │Step 4 · check · build · failed                                             │                    │
+│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │                    │
+│                    │passed, 1 failed, 0 ignored                                                 │                    │
 │                    │Suite unit · passed                                                         │                    │
 │                    │Suite probe · failed                                                        │                    │
 │                    │request timed out                                                           │                    │
@@ -110,14 +110,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Command: sh shell-check                                                     │                    │
 │                    │Exit code: 0                                                                │w tokens            │
 │                    │                                                                            │                    │
-│                    │Step 3 · execution · codex/execution · succeeded                            │                    │
-│                    │Worker claim (unverified): Verified result                                  │cution / none       │
-│                    │Criterion 1 · passed: Inspected result.txt                                  │ / none             │
-│                    │                                                                            │lidation / none     │
-│                    │Step 4 · check · build · failed                                             │emediation / none   │
-│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │ctive <t>           │
-│                    │passed, 1 failed, 0 ignored                                                 │80 · cache read 120 │
-│                    │Suite unit · passed                                                         │tput 30 · 210 new   │
+│                    │Step 3 · execution · codex/execution · succeeded                            │cution / none       │
+│                    │Worker claim (unverified): Verified result                                  │ctive <t>           │
+│                    │Criterion 1 · passed: Inspected result.txt                                  │80 · cache read 120 │
+│                    │                                                                            │tput 30 · 210 new   │
+│                    │Step 4 · check · build · failed                                             │                    │
+│                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │                    │
+│                    │passed, 1 failed, 0 ignored                                                 │                    │
+│                    │Suite unit · passed                                                         │                    │
 │                    │Suite probe · failed                                                        │                    │
 │                    │request timed out                                                           │                    │
 │                    │Evidence: artifact:probe.txt                                                │                    │
@@ -146,14 +146,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Step 4 · check · build · failed                                             │                    │
 │                    │Supervisor check result: Check build exited 0 but its tests failed · 7      │w tokens            │
 │                    │passed, 1 failed, 0 ignored                                                 │                    │
-│                    │Suite unit · passed                                                         │                    │
-│                    │Suite probe · failed                                                        │cution / none       │
-│                    │request timed out                                                           │ / none             │
-│                    │Evidence: artifact:probe.txt                                                │lidation / none     │
-│                    │Command: sh shell-check                                                     │emediation / none   │
-│                    │Exit code: 0                                                                │ctive <t>           │
-│                    │Check counts: 7 passed, 1 failed, 0 ignored                                 │80 · cache read 120 │
-│                    │                                                                            │tput 30 · 210 new   │
+│                    │Suite unit · passed                                                         │cution / none       │
+│                    │Suite probe · failed                                                        │ctive <t>           │
+│                    │request timed out                                                           │80 · cache read 120 │
+│                    │Evidence: artifact:probe.txt                                                │tput 30 · 210 new   │
+│                    │Command: sh shell-check                                                     │                    │
+│                    │Exit code: 0                                                                │                    │
+│                    │Check counts: 7 passed, 1 failed, 0 ignored                                 │                    │
+│                    │                                                                            │                    │
 │                    │Step 5 · execution · codex/execution · succeeded                            │                    │
 │                    │Worker claim (unverified): Verified result                                  │                    │
 │                    │Criterion 1 · passed: Inspected result.txt                                  │                    │

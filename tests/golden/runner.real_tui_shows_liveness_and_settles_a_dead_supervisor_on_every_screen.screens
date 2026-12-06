@@ -81,18 +81,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                           ││                               │
 │                                                                           ││Attempts: 1 · ? new tokens     │
 │                                                                           ││                               │
-│                                                                           ││Models:                        │
 │                                                                           ││Execution: codex/execution /   │
 │                                                                           ││none                           │
-│                                                                           ││Review: codex/review / none    │
-│                                                                           ││Validation: codex/validation / │
-│                                                                           ││none                           │
-│                                                                           ││Remediation: codex/remediation │
-│                                                                           ││/ none                         │
 │                                                                           ││Attempt 1 · Paused · Active <t>│
 │                                                                           ││· waited <t>                   │
 │                                                                           ││1 calls · uncached unknown ·   │
 │                                                                           ││cache read unknown · cache     │
+│                                                                           ││write unknown · output unknown │
+│                                                                           ││· ? new tokens                 │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
+│                                                                           ││                               │
 ╰───────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────╯
 #1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 

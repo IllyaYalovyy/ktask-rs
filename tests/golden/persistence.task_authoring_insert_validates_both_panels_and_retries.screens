@@ -129,11 +129,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Acceptance criteria (one per line) · 0                                      │                    │
 │                    │                                                                            │none yet            │
 │                    │                                                                            │                    │
+│                    │                                                                            │onfigured / none    │
+│                    │Kind                                                                        │                    │
+│                    │< AI >   click / Space to change                                            │                    │
+│                    │Before task ID                                                              │                    │
 │                    │                                                                            │                    │
-│                    │Kind                                                                        │onfigured / none    │
-│                    │< AI >   click / Space to change                                            │igured / none       │
-│                    │Before task ID                                                              │configured / none   │
-│                    │                                                                            │nconfigured / none  │
 │                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
 │                    │Enter / Ctrl-S: save · Ctrl-T: settings                                     │                    │
@@ -160,11 +160,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │< Default >   click / Space to change                                       │                    │
 │                    │Review lens 1                                                               │none yet            │
 │                    │< Project default >   click / Space to change                               │                    │
-│                    │Review lens 2                                                               │                    │
-│                    │< - >   click / Space to change                                             │onfigured / none    │
-│                    │Review lens 3                                                               │igured / none       │
-│                    │< - >   click / Space to change                                             │configured / none   │
-│                    │Review lens 4                                                               │nconfigured / none  │
+│                    │Review lens 2                                                               │onfigured / none    │
+│                    │< - >   click / Space to change                                             │                    │
+│                    │Review lens 3                                                               │                    │
+│                    │< - >   click / Space to change                                             │                    │
+│                    │Review lens 4                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
 │                    │Review lens 5                                                               │                    │
 │                    │< - >   click / Space to change                                             │                    │
@@ -191,11 +191,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Acceptance criteria (one per line) · 0                                      │                    │
 │                    │                                                                            │none yet            │
 │                    │                                                                            │                    │
+│                    │                                                                            │onfigured / none    │
+│                    │Kind                                                                        │                    │
+│                    │< AI >   click / Space to change                                            │                    │
+│                    │Before task ID                                                              │                    │
 │                    │                                                                            │                    │
-│                    │Kind                                                                        │onfigured / none    │
-│                    │< AI >   click / Space to change                                            │igured / none       │
-│                    │Before task ID                                                              │configured / none   │
-│                    │                                                                            │nconfigured / none  │
 │                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
 │                    │Goal: paste shortened to the 8000-character limit                           │                    │
@@ -222,11 +222,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Criterion▏                                                                  │                    │
 │                    │                                                                            │none yet            │
 │                    │                                                                            │                    │
-│                    │Kind                                                                        │                    │
-│                    │< AI >   click / Space to change                                            │onfigured / none    │
-│                    │Before task ID                                                              │igured / none       │
-│                    │                                                                            │configured / none   │
-│                    │Approval                                                                    │nconfigured / none  │
+│                    │Kind                                                                        │onfigured / none    │
+│                    │< AI >   click / Space to change                                            │                    │
+│                    │Before task ID                                                              │                    │
+│                    │                                                                            │                    │
+│                    │Approval                                                                    │                    │
 │                    │< Ready >   click / Space to change                                         │                    │
 │                    │Task settings · Choose a lens in Review lens 1 before adding more, or clear │                    │
 │                    │the later lenses                                                            │                    │

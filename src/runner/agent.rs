@@ -84,13 +84,10 @@ impl<'de> Deserialize<'de> for ModelOverrides {
                 deserializer,
             )?;
         if let Some(models) = &models
-            && (models.len() != crate::application::ROLES.len()
-                || models
-                    .keys()
-                    .any(|role| !crate::application::ROLES.contains(&role.as_str())))
+            && (models.len() != 1 || !models.contains_key(crate::application::ROLES[0]))
         {
             return Err(serde::de::Error::custom(
-                "revise models must contain execution, review, validation and remediation roles",
+                "revise models must contain only the execution role",
             ));
         }
         Ok(Self(models))
@@ -163,7 +160,7 @@ pub(super) fn owner_question_schema() -> Value {
 pub fn judge_schema() -> Value {
     let task = json!({"type":"object","additionalProperties":false,"required":["title","goal","criteria"],"properties":{"title":{"type":"string"},"goal":{"type":"string"},"criteria":{"type":"array","minItems":1,"items":{"type":"string"}}}});
     let model = json!({"type":"object","additionalProperties":false,"required":["provider","model","effort"],"properties":{"provider":{"type":"string"},"model":{"type":"string"},"effort":{"type":["string","null"]}}});
-    let models = json!({"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["execution","review","validation","remediation"],"properties":{"execution":{"anyOf":[model,{"type":"null"}]},"review":{"anyOf":[model,{"type":"null"}]},"validation":{"anyOf":[model,{"type":"null"}]},"remediation":{"anyOf":[model,{"type":"null"}]}}}]});
+    let models = json!({"anyOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["execution"],"properties":{"execution":{"anyOf":[model,{"type":"null"}]}}}]});
     json!({"type":"object","additionalProperties":false,"required":["judgment","deferred"],"properties":{"deferred":{"type":"array","items":follow_up_schema()},"judgment":{"anyOf":[
         {"type":"object","additionalProperties":false,"required":["action","reason"],"properties":{"action":{"type":"string","enum":["accept"]},"reason":{"type":"string"}}},
         {"type":"object","additionalProperties":false,"required":["action","summary","reason"],"properties":{"action":{"type":"string","enum":["fixed"]},"summary":{"type":"string"},"reason":{"type":"string"}}},
@@ -723,7 +720,7 @@ mod tests {
     }
 
     #[test]
-    fn revise_schema_requires_nullable_complete_role_overrides() {
+    fn revise_schema_requires_a_nullable_execution_override() {
         let schema = judge_schema();
         let variants = schema["properties"]["judgment"]["anyOf"]
             .as_array()
@@ -745,17 +742,19 @@ mod tests {
             .find(|choice| choice["type"] == "object")
             .unwrap();
         assert_eq!(roles["additionalProperties"], false);
-        for role in crate::application::ROLES {
-            assert!(roles["required"].as_array().unwrap().contains(&json!(role)));
-            let values = roles["properties"][role]["anyOf"].as_array().unwrap();
-            assert!(values.iter().any(|value| value["type"] == "null"));
-            assert!(values.iter().any(|value| value["type"] == "object"
-                && value["required"] == json!(["provider", "model", "effort"])));
-        }
+        // Review, validation and remediation use the project defaults: only the executor can change.
+        assert_eq!(roles["required"], json!(["execution"]));
+        assert_eq!(roles["properties"].as_object().unwrap().len(), 1);
+        let values = roles["properties"]["execution"]["anyOf"]
+            .as_array()
+            .unwrap();
+        assert!(values.iter().any(|value| value["type"] == "null"));
+        assert!(values.iter().any(|value| value["type"] == "object"
+            && value["required"] == json!(["provider", "model", "effort"])));
     }
 
     #[test]
-    fn revise_parsing_requires_models_and_all_roles_when_not_null() {
+    fn revise_parsing_requires_models_and_only_the_execution_role_when_not_null() {
         let base = json!({"judgment":{"action":"revise","title":"Correct task","goal":"Verify it","criteria":["Proof"],"reason":"Correction"}});
         assert!(parse_judgment(&base.to_string()).is_err());
         let mut value = base.clone();
@@ -771,7 +770,11 @@ mod tests {
             json!({"review":{"provider":"codex","model":"strong","effort":null}});
         assert!(parse_judgment(&value.to_string()).is_err());
         assert!(serde_json::from_value::<Judgment>(value["judgment"].clone()).is_err());
-        value["judgment"]["models"] = json!({"execution":null,"review":{"provider":"codex","model":"strong","effort":null},"validation":null,"remediation":null});
+        value["judgment"]["models"] =
+            json!({"execution":null,"review":null,"validation":null,"remediation":null});
+        assert!(parse_judgment(&value.to_string()).is_err());
+        value["judgment"]["models"] =
+            json!({"execution":{"provider":"codex","model":"strong","effort":null}});
         let Judgment::Revise { models, .. } = parse_judgment(&value.to_string()).unwrap() else {
             panic!("expected revise")
         };

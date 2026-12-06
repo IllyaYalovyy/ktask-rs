@@ -94,24 +94,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
-[f Filter: All] [/ Se╭ Task details / attempts ───────────────────────────────────────────────────╮
-╭ History · 1 / 4 · F│#4 Replaced task                                                            │────────────────────╮
-│› #4   Superseded Re│Outcome: Superseded                                                         │                    │
-│  #3   Cancelled  Ca│Delivery: No attempt recorded                                               │ · finished <date>  │
-│  #2   Done       [H│Reason: Superseded by #5: Requirements changed                              │                    │
-│  #1   Done       Fa│Resolved by: human: owner                                                   │                    │
-│                    │                                                                            │ task               │
-│                    │#4 v2 · Superseded · ai                                                     │                    │
-│                    │Replaced task                                                               │art                 │
-│                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Replaced task                                          │et                  │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 1 / 4 · F╭ Task details / attempts ───────────────────────────────────────────────────╮────────────────────╮
+│› #4   Superseded Re│#4 Replaced task                                                            │                    │
+│  #3   Cancelled  Ca│Outcome: Superseded                                                         │ · finished <date>  │
+│  #2   Done       [H│Delivery: No attempt recorded                                               │                    │
+│  #1   Done       Fa│Reason: Superseded by #5: Requirements changed                              │                    │
+│                    │Resolved by: human: owner                                                   │ task               │
+│                    │                                                                            │                    │
+│                    │#4 v2 · Superseded · ai                                                     │art                 │
+│                    │Replaced task                                                               │                    │
+│                    │Actions: Copy to queue                                                      │et                  │
+│                    │Current Revision 1 · Replaced task                                          │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │red / none          │
 │                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │red / none          │
-│                    │execution: unconfigured                                                     │ / none             │
-│                    │review: unconfigured                                                        │ured / none         │
-│                    │validation: unconfigured                                                    │gured / none        │
-│                    │remediation: unconfigured                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Resolution: human: owner · Superseded by #5: Requirements changed           │                    │
@@ -121,7 +119,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Close] [Copy]                                                              │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #4 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -129,24 +129,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
-[f Filter: All] [/ Se╭ Task details / attempts ───────────────────────────────────────────────────╮
-╭ History · 2 / 4 · F│#3 Cancelled task                                                           │────────────────────╮
-│  #4   Superseded Re│Outcome: Cancelled                                                          │                    │
-│› #3   Cancelled  Ca│Delivery: No attempt recorded                                               │· finished <date>   │
-│  #2   Done       [H│Reason: Request withdrawn                                                   │                    │
-│  #1   Done       Fa│Resolved by: human: owner                                                   │                    │
-│                    │                                                                            │ task               │
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 2 / 4 · Finished Attempts Time Usage ────────────────────────────╮╭ Details ───────────────────────────────╮
+│  #4   Superseded Re╭ Task details / attempts ───────────────────────────────────────────────────╮                    │
+│› #3   Cancelled  Ca│#3 Cancelled task                                                           │· finished <date>   │
+│  #2   Done       [H│Outcome: Cancelled                                                          │                    │
+│  #1   Done       Fa│Delivery: No attempt recorded                                               │                    │
+│                    │Reason: Request withdrawn                                                   │ task               │
+│                    │Resolved by: human: owner                                                   │                    │
+│                    │                                                                            │art                 │
 │                    │#3 v2 · Cancelled · ai                                                      │                    │
-│                    │Cancelled task                                                              │art                 │
+│                    │Cancelled task                                                              │et                  │
 │                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Cancelled task                                         │et                  │
+│                    │Current Revision 1 · Cancelled task                                         │red / none          │
 │                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
 │                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │red / none          │
-│                    │execution: unconfigured                                                     │ / none             │
-│                    │review: unconfigured                                                        │ured / none         │
-│                    │validation: unconfigured                                                    │gured / none        │
-│                    │remediation: unconfigured                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Resolution: human: owner · Request withdrawn                                │                    │
@@ -156,6 +155,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #3 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 
@@ -164,24 +164,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
-[f Filter: All] [/ Se╭ Task details / attempts ───────────────────────────────────────────────────╮
-╭ History · 3 / 4 · F│#2 Human task                                                               │────────────────────╮
-│  #4   Superseded Re│Outcome: Owner completed                                                    │                    │
-│  #3   Cancelled  Ca│Delivery: No attempt recorded                                               │ · Human · finished │
-│› #2   Done       [H│Reason: Owner delivered the work                                            │                    │
-│  #1   Done       Fa│Resolved by: human: owner                                                   │                    │
-│                    │                                                                            │ task               │
-│                    │#2 v2 · Done · human                                                        │                    │
-│                    │Human task                                                                  │art                 │
-│                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Human task                                             │et                  │
-│                    │Approval: ready · human: owner                                              │                    │
+[f Filter: All] [/ Search: type to find] [Enter Details]
+╭ History · 3 / 4 · F╭ Task details / attempts ───────────────────────────────────────────────────╮────────────────────╮
+│  #4   Superseded Re│#2 Human task                                                               │                    │
+│  #3   Cancelled  Ca│Outcome: Owner completed                                                    │ · Human · finished │
+│› #2   Done       [H│Delivery: No attempt recorded                                               │                    │
+│  #1   Done       Fa│Reason: Owner delivered the work                                            │                    │
+│                    │Resolved by: human: owner                                                   │ task               │
+│                    │                                                                            │                    │
+│                    │#2 v2 · Done · human                                                        │art                 │
+│                    │Human task                                                                  │                    │
+│                    │Actions: Copy to queue                                                      │et                  │
+│                    │Current Revision 1 · Human task                                             │                    │
+│                    │Approval: ready · human: owner                                              │red / none          │
 │                    │Goal: Persist a real task                                                   │                    │
-│                    │Acceptance: 1: Survives restart                                             │red / none          │
-│                    │execution: unconfigured                                                     │ / none             │
-│                    │review: unconfigured                                                        │ured / none         │
-│                    │validation: unconfigured                                                    │gured / none        │
-│                    │remediation: unconfigured                                                   │                    │
+│                    │Acceptance: 1: Survives restart                                             │                    │
+│                    │execution: unconfigured                                                     │                    │
 │                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
 │                    │Task usage: none yet                                                        │                    │
 │                    │Resolution: human: owner · Owner delivered the work                         │                    │
@@ -191,7 +189,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[Close] [Copy]                                                              │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                            ││                                        │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
 #2 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -211,19 +211,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Failed current                                                              │                    │
 │                    │Actions: Copy to queue                                                      │tokens              │
 │                    │Current Revision 1 · Failed current                                         │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Persist a real task                                                   │ture-model / high   │
-│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / high    │
-│                    │execution: codex/fixture-model / high                                       │xture-judge-2 / high│
-│                    │review: codex/fixture-judge-1 / high                                        │ixture-judge-3 /    │
-│                    │validation: codex/fixture-judge-2 / high                                    │                    │
-│                    │remediation: codex/fixture-judge-3 / high                                   │ Active <t>         │
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: ? new tokens                                                    │e unknown · output  │
-│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │ns                  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / high   │
+│                    │Goal: Persist a real task                                                   │ Active <t>         │
+│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
+│                    │execution: codex/fixture-model / high                                       │e unknown · output  │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │ns                  │
+│                    │Task usage: ? new tokens                                                    │                    │
+│                    │Attempt 1 · #1: failed · revision 1 · active <t> · waiting <t>              │                    │
 │                    │  Outcome: Failed check with review finding                                 │                    │
 │                    │  Usage: 2 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · ? new tokens                                     │                    │
+│                    │  review: codex/fixture-model / none · 1 calls · uncached unknown · cache   │                    │
+│                    │read unknown · cache write unknown · output unknown · ? new tokens ·        │                    │
+│                    │provider time <t>                                                           │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Down] [Close] [Copy]     │                    │
 ╰────────────────────│                                                                            │────────────────────╯

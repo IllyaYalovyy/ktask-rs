@@ -3,19 +3,19 @@
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
-│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Missing check a╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-╰────────────────────│Run blocked · 3 blocker(s)                                                  │────────────────────╯
-╭ Activity ──────────│                                                                            │─────[Enter Details]╮
-│• revision 2 saved  │OK · Execution state                                                        │ified               │
-│• Task created      │BLOCK · Project checks: No enabled check → c Checks                         │                    │
-│                    │OK · Approval                                                               │                    │
+│‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
+│Why: Missing check a│Run blocked · 3 blocker(s)                                                  │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
+│• revision 2 saved  │BLOCK · Project checks: No enabled check → c Checks                         │ified               │
+│• Task created      │OK · Approval                                                               │                    │
 │                    │OK · Task                                                                   │                    │
-│                    │OK · execution model                                                        │                    │
+│                    │BLOCK · execution model: No model selected → m Models                       │                    │
 │                    │OK · review model                                                           │                    │
-│                    │BLOCK · validation model: No model selected → m Models                      │                    │
+│                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · provider │                    │
+│                    │unset                                                                       │                    │
 │                    │BLOCK · Codex CLI: command conflict: codex executable not found on PATH →   │                    │
 │                    │install/sign in to Codex, then Refresh                                      │                    │
 │                    │OK · Read-only sandbox                                                      │                    │

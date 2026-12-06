@@ -4,15 +4,16 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Paused · <t> · attemp╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │‖ Setup   ? → – Base│Run blocked · 1 blocker(s)                                                  │                    │
-│Why: review effort "│                                                                            │ra Model            │
-│codex/review        │OK · Execution state                                                        │                    │
+│Why: execution effor│                                                                            │ultra Model         │
+│codex/execution     │OK · Execution state                                                        │                    │
 ╰────────────────────│OK · Project checks                                                         │────────────────────╯
 ╭ Activity ──────────│OK · Approval                                                               │─────[Enter Details]╮
 │• Current task attem│OK · Task                                                                   │ified               │
-│• Task created      │OK · execution model                                                        │                    │
-│                    │BLOCK · review model: command conflict: review effort "hight" is invalid    │                    │
+│• Task created      │BLOCK · execution model: command conflict: execution effort "hight" is      │                    │
+│                    │invalid                                                                     │                    │
 │                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
-│                    │Model codex/review → m Models                                               │                    │
+│                    │Model codex/execution → m Models                                            │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
 │                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
@@ -23,9 +24,9 @@
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
+│                    │Queue: stopped · command conflict: execution effort "hight" is invalid      │                    │
 │                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
-│                    │Model codex/review                                                          │                    │
+│                    │Model codex/execution                                                       │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -34,8 +35,7 @@
 │                    │[c Checks] [m Models] [p Pause] [s Stop] [r Resume] [u Refresh] [Close]     │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
 [r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -45,8 +45,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Paused · <t> · attempt 1 of 3                                                                                         │
 │‖ Setup   ? → – Base╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Why: review effort "│Can run · 0 blocker(s)                                                      │ra Model            │
-│codex/review        │                                                                            │                    │
+│Why: execution effor│Can run · 0 blocker(s)                                                      │ultra Model         │
+│codex/execution     │                                                                            │                    │
 ╰────────────────────│OK · Execution state                                                        │────────────────────╯
 ╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
 │• Current task attem│OK · Approval                                                               │ified               │
@@ -63,9 +63,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Queue: stopped · command conflict: review effort "hight" is invalid         │                    │
+│                    │Queue: stopped · command conflict: execution effort "hight" is invalid      │                    │
 │                    │accepted values: minimal, low, medium, high, xhigh, max, ultra              │                    │
-│                    │Model codex/review                                                          │                    │
+│                    │Model codex/execution                                                       │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │

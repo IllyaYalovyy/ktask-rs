@@ -62,15 +62,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                            ││                                        │
 │                                                                            ││Attempts: 1 · 280 new tokens            │
 │                                                                            ││                                        │
-│                                                                            ││Models:                                 │
 │                                                                            ││Execution: codex/execution / none       │
-│                                                                            ││Review: codex/review / none             │
-│                                                                            ││Validation: codex/validation / none     │
-│                                                                            ││Remediation: codex/remediation / none   │
 │                                                                            ││Attempt 1 · Done · Active <t>           │
 │                                                                            ││15 calls · uncached 240 · cache read 160│
 │                                                                            ││· cache write 0 · output 40 · 280 new   │
 │                                                                            ││tokens                                  │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
+│                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
 │                                                                            ││                                        │
@@ -98,14 +98,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
 │                    │Current: w answer, o results / raw log, u readiness, B stop after completion│w tokens            │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
-│                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
-│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │cution / none       │
-│                    │Queue/History: / search, f filter, Esc clear                                │ / none             │
-│                    │History: C copy to queue, V reviews, F failures                             │lidation / none     │
-│                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │emediation / none   │
-│                    │Home/End: first/last; End follows current output                            │ctive <t>           │
-│                    │Enter: inspect selected task; [ / ]: inspect attempts                       │240 · cache read 160│
-│                    │Details: s summary, v reviews, f failures, g results, o output, t           │tput 40 · 280 new   │
+│                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │cution / none       │
+│                    │Queue: c models/limits, B stop after completion, v approve, n reject        │ctive <t>           │
+│                    │Queue/History: / search, f filter, Esc clear                                │240 · cache read 160│
+│                    │History: C copy to queue, V reviews, F failures                             │tput 40 · 280 new   │
+│                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
+│                    │Home/End: first/last; End follows current output                            │                    │
+│                    │Enter: inspect selected task; [ / ]: inspect attempts                       │                    │
+│                    │Details: s summary, v reviews, f failures, g results, o output, t           │                    │
 │                    │transcripts                                                                 │                    │
 │                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
 │                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │

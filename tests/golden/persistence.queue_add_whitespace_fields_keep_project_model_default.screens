@@ -45,14 +45,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/default /  │
 │                                                                    ││medium                      │
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
@@ -65,31 +65,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current ╭ Task models and limits ────────────────────────────────────────────────────╮0 Projects
  Queue · 1 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
 [f Filter: │means unconfigured.                                                         │
-╭ Queue · 1│Apply current project defaults replaces all four role settings on Save.     │──────────╮
-│› #1   Pen│Effective defaults preview:                                                 │ task     │
-│          │Execution: codex/default / medium                                           │ct check ·│
-│          │Review: claude/opus / high                                                  │          │
-│          │Validation: claude/sonnet / high                                            │          │
-│          │Remediation: claude/fable / high                                            │          │
+╭ Queue · 1│Review, validation and remediation always use the project defaults.         │──────────╮
+│› #1   Pen│Apply current project defaults replaces the executor setting on Save.       │ task     │
+│          │Effective default:                                                          │ct check ·│
+│          │Execution: codex/default / medium                                           │          │
+│          │Save approves a new revision.                                               │          │
 │          │Execution provider/model                                                    │          │
 │          │codex/default▏                                                              │          │
 │          │Execution effort (blank = none)                                             │          │
-│          │medium                                                                      │ yet      │
-│          │Review provider/model                                                       │          │
-│          │claude/opus                                                                 │          │
-│          │Review effort (blank = none)                                                │efault /  │
-│          │high                                                                        │          │
-│          │Validation provider/model                                                   │s / high  │
-│          │claude/sonnet                                                               │/sonnet / │
-│          │Validation effort (blank = none)                                            │          │
-│          │high                                                                        │e/fable / │
-│          │Remediation provider/model                                                  │          │
-│          │claude/fable                                                                │          │
+│          │medium                                                                      │          │
+│          │Attempt limit (blank = unlimited)                                           │ yet      │
+│          │3                                                                           │          │
+│          │Task time limit (all attempts)                                              │efault /  │
+│          │< Off >   click / Space to change                                           │          │
+│          │Stage time limit (one agent turn)                                           │          │
+│          │< Off >   click / Space to change                                           │          │
+│          │Project defaults                                                            │          │
+│          │< Keep task settings >   click / Space to change                            │          │
+│          │Full-suite check runs                                                       │          │
+│          │1                                                                           │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │          │                                                                            │          │
-╰──────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │──────────╯
-#1 [Enter D│                                                                            │[F8 More]
-Saved      ╰────────────────────────────────────────────────────────────────────────────╯
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+╰──────────│                                                                            │──────────╯
+#1 [Enter D╰────────────────────────────────────────────────────────────────────────────╯[F8 More]
+Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE EFFORT FORM · 100x30 · keyboard
  project : ○ #1 Default whitespace task
@@ -107,13 +107,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │< Default >   click / Space to change                                       │          │
 │          │Review lens 1                                                               │ yet      │
 │          │< Project default >   click / Space to change                               │          │
-│          │Review lens 2                                                               │          │
-│          │< - >   click / Space to change                                             │efault /  │
-│          │Review lens 3                                                               │          │
-│          │< - >   click / Space to change                                             │s / high  │
-│          │Review lens 4                                                               │/sonnet / │
+│          │Review lens 2                                                               │efault /  │
 │          │< - >   click / Space to change                                             │          │
-│          │Review lens 5                                                               │e/fable / │
+│          │Review lens 3                                                               │          │
+│          │< - >   click / Space to change                                             │          │
+│          │Review lens 4                                                               │          │
+│          │< - >   click / Space to change                                             │          │
+│          │Review lens 5                                                               │          │
 │          │< - >   click / Space to change                                             │          │
 │          │Enter / Ctrl-S: save task · Esc / Ctrl-T: task text                         │          │
 │          │Tab: field · Space: choice · Ctrl-A: clear                                  │          │
@@ -137,14 +137,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                            │
 │                                                                    ││Attempts: 0 · none yet      │
 │                                                                    ││                            │
-│                                                                    ││Models:                     │
 │                                                                    ││Execution: codex/default /  │
 │                                                                    ││high                        │
-│                                                                    ││Review: claude/opus / high  │
-│                                                                    ││Validation: claude/sonnet / │
-│                                                                    ││high                        │
-│                                                                    ││Remediation: claude/fable / │
-│                                                                    ││high                        │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
+│                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │
 │                                                                    ││                            │

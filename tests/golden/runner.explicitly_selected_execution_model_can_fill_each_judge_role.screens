@@ -6,8 +6,8 @@
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• revision 2 saved            │Can run · 0 blocker(s)                                                      │ified                         │
-│• Task created                │                                                                            │                              │
+│• Task created                │Can run · 0 blocker(s)                                                      │ified                         │
+│                              │                                                                            │                              │
 │                              │OK · Execution state                                                        │                              │
 │                              │OK · Project checks                                                         │                              │
 │                              │OK · Approval                                                               │                              │
@@ -88,8 +88,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• revision 2 saved            │Can run · 0 blocker(s)                                                      │ified                         │
-│• Task created                │                                                                            │                              │
+│• Task created                │Can run · 0 blocker(s)                                                      │ified                         │
+│                              │                                                                            │                              │
 │                              │OK · Execution state                                                        │                              │
 │                              │OK · Project checks                                                         │                              │
 │                              │OK · Approval                                                               │                              │
@@ -170,8 +170,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────╭ Execution readiness ───────────────────────────────────────────────────────╮───────────────[Enter Details]╮
-│• revision 2 saved            │Can run · 0 blocker(s)                                                      │ified                         │
-│• Task created                │                                                                            │                              │
+│• Task created                │Can run · 0 blocker(s)                                                      │ified                         │
+│                              │                                                                            │                              │
 │                              │OK · Execution state                                                        │                              │
 │                              │OK · Project checks                                                         │                              │
 │                              │OK · Approval                                                               │                              │

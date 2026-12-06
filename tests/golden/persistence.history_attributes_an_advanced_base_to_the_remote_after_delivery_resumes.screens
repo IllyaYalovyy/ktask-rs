@@ -60,21 +60,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PR without edits                                                            │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · PR without edits                                       │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Persist a real task                                                   │ture-model / none   │
-│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
-│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
-│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
-│                    │validation: codex/fixture-judge-2 / none                                    │                    │
-│                    │remediation: codex/fixture-judge-3 / none                                   │ctive <t> · waited <t>│
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
+│                    │Goal: Persist a real task                                                   │ctive <t> · waited <t>│
+│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
+│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #2: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Verified without edits after remote advance                      │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
+│                    │Resolution: system: runner · Verified without edits after remote advance    │                    │
+│                    │Resolution: succeeded · system: runner · Verified without edits after       │                    │
+│                    │remote advance · <epoch>                                                    │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
-│                    │[Down] [Close] [Copy]                                                       │                    │
+│                    │[Close] [Copy]                                                              │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #2 [Enter Details] [C│                                                                            │vents] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
@@ -95,21 +95,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Direct without edits                                                        │                    │
 │                    │Actions: Copy to queue                                                      │et                  │
 │                    │Current Revision 1 · Direct without edits                                   │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
-│                    │Goal: Persist a real task                                                   │ture-model / none   │
-│                    │Acceptance: 1: Survives restart                                             │e-judge-1 / none    │
-│                    │execution: codex/fixture-model / none                                       │xture-judge-2 / none│
-│                    │review: codex/fixture-judge-1 / none                                        │ixture-judge-3 /    │
-│                    │validation: codex/fixture-judge-2 / none                                    │                    │
-│                    │remediation: codex/fixture-judge-3 / none                                   │ctive <t> · waited <t>│
-│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │nknown · cache read │
-│                    │Task usage: none yet                                                        │e unknown · output  │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ture-model / none   │
+│                    │Goal: Persist a real task                                                   │ctive <t> · waited <t>│
+│                    │Acceptance: 1: Survives restart                                             │nknown · cache read │
+│                    │execution: codex/fixture-model / none                                       │e unknown · output  │
+│                    │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │                    │
+│                    │Task usage: none yet                                                        │                    │
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
 │                    │  Outcome: Verified without edits after remote advance                      │                    │
 │                    │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │                    │
 │                    │unknown · output unknown · none yet                                         │                    │
+│                    │Resolution: system: runner · Verified without edits after remote advance    │                    │
+│                    │Resolution: succeeded · system: runner · Verified without edits after       │                    │
+│                    │remote advance · <epoch>                                                    │                    │
 │                    │PgUp/PgDn · Esc close                                                       │                    │
-│                    │[Down] [Close] [Copy]                                                       │                    │
+│                    │[Close] [Copy]                                                              │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 #1 [Enter Details] [C│                                                                            │vents] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯

@@ -1,10 +1,10 @@
 @@ READINESS NEXT TASK STOPPED · 120x36 · keyboard+mouse
- project : ○ #2 Second task needs review model
+ project : ○ #2 Second task needs execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
 │‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
-│Why: Configure all four task roles in Models (codex, claude or opencode); defaults only apply to new tasks            │
+│Why: Configure the execution model in Models (codex, claude or opencode)                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 saved                                        ││Goal: Create result.txt containing verified               │
@@ -36,21 +36,21 @@
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS NEXT TASK REOPENED · 120x36 · keyboard+mouse
- project : ○ #2 Second task needs review model
+ project : ○ #2 Second task needs execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Run blocked         ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│‖ Setup → – Baseline│Run blocked · 1 blocker(s)                                                  │                    │
-│Why: Configure all f│                                                                            │ew tasks            │
-╰────────────────────│OK · Execution state                                                        │────────────────────╯
-╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
-│• revision 2 saved  │OK · Approval                                                               │ified               │
-│• Task created      │OK · Task                                                                   │                    │
-│                    │OK · execution model                                                        │                    │
-│                    │BLOCK · review model: No model selected → m Models                          │                    │
+╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮────────────────────╮
+│Run blocked         │Run blocked · 1 blocker(s)                                                  │                    │
+│‖ Setup → – Baseline│                                                                            │                    │
+│Why: Configure the e│OK · Execution state                                                        │                    │
+╰────────────────────│OK · Project checks                                                         │────────────────────╯
+╭ Activity ──────────│OK · Approval                                                               │─────[Enter Details]╮
+│• revision 2 saved  │OK · Task                                                                   │ified               │
+│• Task created      │BLOCK · execution model: No model selected → m Models                       │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · provider │                    │
+│                    │unset                                                                       │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
@@ -58,8 +58,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │OK · Worker ownership                                                       │                    │
 │                    │OK · Workspace baseline                                                     │                    │
 │                    │                                                                            │                    │
-│                    │Queue: stopped · command conflict: Configure all four task roles in Models  │                    │
-│                    │(codex, claude or opencode); defaults only apply to new tasks               │                    │
+│                    │Queue: stopped · command conflict: Configure the execution model in Models  │                    │
+│                    │(codex, claude or opencode)                                                 │                    │
 │                    │                                                                            │                    │
 │                    │After fixing setup, Refresh here or press r on Current. Inspection creates  │                    │
 │                    │no attempt.                                                                 │                    │
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS NEXT TASK REPAIRED · 120x36 · keyboard+mouse
- project : ▶ #2 Second task needs review model
+ project : ▶ #2 Second task needs execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Starting                                                                                                              │

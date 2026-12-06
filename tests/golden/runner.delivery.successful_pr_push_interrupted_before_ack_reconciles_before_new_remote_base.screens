@@ -156,14 +156,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │✓ Commit · passed · <t>                                                     │                    │
 │                    │✓ Push · passed · <t>                                                       │w tokens            │
 │                    │× PR · interrupted · <t>                                                    │                    │
-│                    │✓ Sync · passed · <t>                                                       │                    │
-│                    │↶ Sync → Verify · Remote base advanced; rebased checkpoint requires new     │cution / none       │
-│                    │checks and independent review                                               │ / none             │
-│                    │✓ Verify · passed · <t> · build · executed                                  │lidation / none     │
-│                    │✓ Review · passed · <t>                                                     │emediation / none   │
-│                    │✓ Validate · passed · <t>                                                   │ctive <t> · waited <t>│
-│                    │✓ Commit · passed · <t>                                                     │80 · cache read 120 │
-│                    │✓ Push · passed · <t>                                                       │tput 30 · 210 new   │
+│                    │✓ Sync · passed · <t>                                                       │cution / none       │
+│                    │↶ Sync → Verify · Remote base advanced; rebased checkpoint requires new     │ctive <t> · waited <t>│
+│                    │checks and independent review                                               │80 · cache read 120 │
+│                    │✓ Verify · passed · <t> · build · executed                                  │tput 30 · 210 new   │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │✓ Push · passed · <t>                                                       │                    │
 │                    │✓ PR · passed · <t>                                                         │                    │
 │                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │

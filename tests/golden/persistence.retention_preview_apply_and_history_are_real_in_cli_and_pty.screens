@@ -529,26 +529,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Goal: Persist a real task                                                   │rt             │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/fixture-model / none                                       │t              │
-│               │review: codex/fixture-model / none                                          │               │
-│               │validation: codex/fixture-model / none                                      │               │
-│               │remediation: codex/fixture-model / none                                     │ure-model /    │
 │               │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │               │
-│               │Active <t> · waiting <t>                                                    │-model / none  │
-│               │Usage: 0 calls · uncached unknown · cache read unknown · cache write        │ture-model /   │
-│               │unknown · output unknown · none yet                                         │               │
-│               │                                                                            │xture-model /  │
-│               │                                                                            │               │
-│               │#2 v4 · Done · ai                                                           │Active <t>     │
-│               │Unresolved failure                                                          │known · cache  │
-│               │Actions: Copy to queue                                                      │write unknown ·│
-│               │Current Revision 1 · Unresolved failure                                     │ yet           │
+│               │Active <t> · waiting <t>                                                    │ure-model /    │
+│               │Usage: 0 calls · uncached unknown · cache read unknown · cache write        │               │
+│               │unknown · output unknown · none yet                                         │Active <t>     │
+│               │                                                                            │known · cache  │
+│               │                                                                            │write unknown ·│
+│               │#2 v4 · Done · ai                                                           │ yet           │
+│               │Unresolved failure                                                          │               │
+│               │Actions: Copy to queue                                                      │               │
+│               │Current Revision 1 · Unresolved failure                                     │               │
 │               │Approval: ready · human: owner · Category: code (built-in, checks apply)    │               │
 │               │Goal: Persist a real task                                                   │               │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/fixture-model / none                                       │               │
-│               │review: codex/fixture-model / none                                          │               │
-│               │validation: codex/fixture-model / none                                      │               │
-│               │remediation: codex/fixture-model / none                                     │               │
+│               │Attempt limit: 3 · Task limit: 10 min · Stage limit: Off                    │               │
+│               │Task usage: none yet                                                        │               │
+│               │Attempt 1 · #2: failed · revision 1 · active <t> · waiting <t>              │               │
+│               │  Outcome: Keep live evidence                                               │               │
+│               │  Usage: 0 calls · uncached unknown · cache read unknown · cache write      │               │
+│               │unknown · output unknown · none yet                                         │               │
 │               │Find output                                                                 │               │
 │               │▏                                                                           │               │
 │               │←/→ section · / find · PgUp/PgDn · Esc close                                │               │

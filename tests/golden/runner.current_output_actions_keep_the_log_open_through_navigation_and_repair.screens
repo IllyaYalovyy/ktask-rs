@@ -54,10 +54,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│Worker criterion claim (unverified) #1 · claimed pass: Inspected    │
 │result.txt                                                          │
-│Check build: if [ -f result.txt ] && [ ! -f "$HOME/release-verify"  │
-│]; then                                                             │
+│Check build: if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ];   │
+│then                                                                │
+│                    : > "$HOME/verify-ran"                          │
 │                    until [ -f "$HOME/release-verify" ]; do sleep   │
 │0.05; done                                                          │
 │                    echo 'Verify needs one repair'                  │
@@ -77,7 +77,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify check build failed. Repair summary pending. See the log.     │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│]; then                                                             │
+│                    : > "$HOME/verify-ran"                          │
 │                    until [ -f "$HOME/release-verify" ]; do sleep   │
 │0.05; done                                                          │
 │                    echo 'Verify needs one repair'                  │
@@ -211,12 +211,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
-│Check build: if [ -f result.txt ] && [ ! -f "$HOME/release-verify" ]; then                                            │
+│Check build: if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ]; then                                                │
+│                    : > "$HOME/verify-ran"                                                                            │
 │                    until [ -f "$HOME/release-verify" ]; do sleep 0.05; done                                          │
 │                    echo 'Verify needs one repair'                                                                    │
 │                    exit 7                                                                                            │
 │                fi (timeout 3600000 ms)                                                                               │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -242,7 +242,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
-│Check build: if [ -f result.txt ] && [ ! -f "$HOME/release-verify" ]; then                                            │
+│Check build: if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ]; then                                                │
+│                    : > "$HOME/verify-ran"                                                                            │
 │                    until [ -f "$HOME/release-verify" ]; do sleep 0.05; done                                          │
 │                    echo 'Verify needs one repair'                                                                    │
 │                    exit 7                                                                                            │
@@ -250,7 +251,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify needs one repair                                                                                               │
 │                                                                                                                      │
 │repair: codex/execution · resume session                                                                              │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

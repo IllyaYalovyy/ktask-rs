@@ -4,17 +4,18 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│Why: Missing review │Run blocked · 1 blocker(s)                                                  │                    │
+│Why: Missing executi│Run blocked · 1 blocker(s)                                                  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
 ╭ Activity ──────────│OK · Execution state                                                        │─────[Enter Details]╮
 │• revision 2 saved  │OK · Project checks                                                         │ified               │
 │• Task created      │OK · Approval                                                               │                    │
 │                    │OK · Task                                                                   │                    │
-│                    │OK · execution model                                                        │                    │
-│                    │BLOCK · review model: No model selected → m Models                          │                    │
+│                    │BLOCK · execution model: No model selected → m Models                       │                    │
+│                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
-│                    │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                    │
+│                    │OK · Writable workers (execution and repair) · Agent network Off · provider │                    │
+│                    │unset                                                                       │                    │
 │                    │OK · Codex CLI                                                              │                    │
 │                    │OK · Read-only sandbox                                                      │                    │
 │                    │OK · Commit identity: Project Author <project@example.com>                  │                    │
@@ -30,7 +31,6 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [F8 More]
 

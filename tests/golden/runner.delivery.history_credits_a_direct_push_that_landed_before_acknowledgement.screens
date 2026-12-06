@@ -38,18 +38,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │                                                                            │                    │
 │                    │#1 v5 · Done · ai                                                           │w tokens            │
 │                    │Keep credit for the delivered commit                                        │                    │
-│                    │Actions: Copy to queue                                                      │                    │
-│                    │Current Revision 1 · Keep credit for the delivered commit                   │cution / none       │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │ / none             │
-│                    │Goal: Create result.txt containing verified                                 │lidation / none     │
-│                    │Acceptance: 1: result.txt contains verified                                 │emediation / none   │
-│                    │execution: codex/execution / none                                           │ctive <t> · waited <t>│
-│                    │review: codex/review / none                                                 │80 · cache read 120 │
-│                    │validation: codex/validation / none                                         │tput 30 · 210 new   │
-│                    │remediation: codex/remediation / none                                       │                    │
+│                    │Actions: Copy to queue                                                      │cution / none       │
+│                    │Current Revision 1 · Keep credit for the delivered commit                   │ctive <t> · waited <t>│
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │80 · cache read 120 │
+│                    │Goal: Create result.txt containing verified                                 │tput 30 · 210 new   │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
+│                    │execution: codex/execution / none                                           │                    │
 │                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
 │                    │Task usage: 210 new tokens                                                  │                    │
 │                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │                    │
+│                    │  Outcome: Checks, independent review and validation passed after 0 repair  │                    │
+│                    │rounds; published xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx to origin/main   │                    │
+│                    │  Usage: 3 calls · uncached 180 · cache read 120 · cache write 0 · output   │                    │
 │                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
 │                    │[Summary] [Reviews] [Results] [Output] [Transcripts] [Down] [Close] [Copy]  │                    │
 ╰────────────────────│                                                                            │────────────────────╯

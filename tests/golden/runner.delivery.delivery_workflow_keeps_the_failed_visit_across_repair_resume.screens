@@ -180,15 +180,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │× Repair · interrupted · <t>                                                │w tokens + 2 call(s)│
 │                    │✓ Repair · passed · <t>                                                     │                    │
 │                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │cution / none       │
-│                    │release-manifest · rerunning checks, review and validation; repair count    │ / none             │
-│                    │retained                                                                    │lidation / none     │
-│                    │✓ Verify · passed · <t> · build · executed                                  │emediation / none   │
-│                    │✓ Review · passed · <t>                                                     │ctive <t> · waited <t>│
-│                    │✓ Validate · passed · <t>                                                   │80 · cache read 120 │
-│                    │✓ Commit · passed · <t>                                                     │tput 30 (+2 call(s) │
-│                    │✓ Push · passed · <t>                                                       │w tokens + 2 call(s)│
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │cution / none       │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │ctive <t> · waited <t>│
+│                    │release-manifest · rerunning checks, review and validation; repair count    │80 · cache read 120 │
+│                    │retained                                                                    │tput 30 (+2 call(s) │
+│                    │✓ Verify · passed · <t> · build · executed                                  │w tokens + 2 call(s)│
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
+│                    │✓ Push · passed · <t>                                                       │                    │
 │                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
@@ -380,15 +380,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │↶ Push → Repair · The checked release manifest is missing                   │w tokens + 2 call(s)│
 │                    │× Repair · interrupted · <t>                                                │                    │
 │                    │✓ Repair · passed · <t>                                                     │                    │
-│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │cution / none       │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │ / none             │
-│                    │release-manifest · rerunning checks, review and validation; repair count    │lidation / none     │
-│                    │retained                                                                    │emediation / none   │
-│                    │✓ Verify · passed · <t> · build · executed                                  │ctive <t> · waited <t>│
-│                    │✓ Review · passed · <t>                                                     │80 · cache read 120 │
-│                    │✓ Validate · passed · <t>                                                   │tput 30 (+2 call(s) │
-│                    │✓ Commit · passed · <t>                                                     │w tokens + 2 call(s)│
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │cution / none       │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │ctive <t> · waited <t>│
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │80 · cache read 120 │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │tput 30 (+2 call(s) │
+│                    │retained                                                                    │w tokens + 2 call(s)│
+│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
 │                    │✓ Push · passed · <t>                                                       │                    │
 │                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
@@ -580,15 +580,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │↶ PR → Repair · The checked release manifest is missing                     │w tokens + 2 call(s)│
 │                    │× Repair · interrupted · <t>                                                │                    │
 │                    │✓ Repair · passed · <t>                                                     │                    │
-│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │cution / none       │
-│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │ / none             │
-│                    │release-manifest · rerunning checks, review and validation; repair count    │lidation / none     │
-│                    │retained                                                                    │emediation / none   │
-│                    │✓ Verify · passed · <t> · build · executed                                  │ctive <t> · waited <t>│
-│                    │✓ Review · passed · <t>                                                     │80 · cache read 120 │
-│                    │✓ Validate · passed · <t>                                                   │tput 30 (+2 call(s) │
-│                    │✓ Commit · passed · <t>                                                     │w tokens + 2 call(s)│
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │cution / none       │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │ctive <t> · waited <t>│
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │80 · cache read 120 │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │tput 30 (+2 call(s) │
+│                    │retained                                                                    │w tokens + 2 call(s)│
+│                    │✓ Verify · passed · <t> · build · executed                                  │                    │
+│                    │✓ Review · passed · <t>                                                     │                    │
+│                    │✓ Validate · passed · <t>                                                   │                    │
+│                    │✓ Commit · passed · <t>                                                     │                    │
 │                    │✓ Push · passed · <t>                                                       │                    │
 │                    │✓ PR · passed · <t>                                                         │                    │
 │                    │                                                                            │                    │

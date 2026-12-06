@@ -32,10 +32,10 @@ pub(super) fn reconsider(
     evidence: &str,
     stop: &AtomicBool,
 ) -> Result<()> {
-    let Some(model) = remediation_model(task) else {
+    let Some(model) = remediation_model(service)? else {
         return Ok(());
     };
-    let provider = Provider::of(model)?;
+    let provider = Provider::of(&model)?;
     let Some(claim) = registration::claim(paths, service.project_id)? else {
         return Ok(());
     };
@@ -216,11 +216,10 @@ fn record(
     )
 }
 
-fn remediation_model(task: &Task) -> Option<&crate::application::ModelConfig> {
-    crate::application::ROLES
-        .iter()
-        .position(|role| *role == "remediation")
-        .and_then(|index| task.definition().definition.models[index].as_ref())
+/// The project's current remediation default: a task never carries its own.
+fn remediation_model(service: &Service) -> Result<Option<crate::application::ModelConfig>> {
+    let [.., remediation] = service.defaults()?;
+    Ok(remediation)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -236,7 +235,7 @@ fn diagnose(
     generation: i64,
     stop: &AtomicBool,
 ) -> Result<ResultOfTurn> {
-    let model = remediation_model(task).expect("observer model");
+    let model = remediation_model(service)?.expect("observer model");
     let packet = Scratch::new(&paths.state.join("review-packets"))?;
     let packet_index = match task.attempts.last() {
         Some(attempt) => service.review_bundle(
@@ -256,7 +255,7 @@ fn diagnose(
         task.id, definition.title, definition.goal, definition.criteria
     );
     let launch = provider.launch(
-        model,
+        &model,
         None,
         Access::ReadOnly,
         false,

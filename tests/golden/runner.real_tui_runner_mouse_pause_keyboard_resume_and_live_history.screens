@@ -115,17 +115,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││Attempts: 1 · 210 new tokens + 1    │
 │                                                                      ││call(s) unreported                  │
 │                                                                      ││                                    │
-│                                                                      ││Models:                             │
 │                                                                      ││Execution: codex/execution / none   │
-│                                                                      ││Review: codex/review / none         │
-│                                                                      ││Validation: codex/validation / none │
-│                                                                      ││Remediation: codex/remediation /    │
-│                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Done · Active <t> ·     │
 │                                                                      ││waited <t>                          │
 │                                                                      ││4 calls · uncached 180 · cache read │
 │                                                                      ││120 · cache write 0 · output 30 (+1 │
 │                                                                      ││call(s) unreported) · 210 new tokens│
+│                                                                      ││+ 1 call(s) unreported              │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [F8 More]
 Run started

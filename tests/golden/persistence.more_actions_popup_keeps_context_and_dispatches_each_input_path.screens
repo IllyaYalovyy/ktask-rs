@@ -237,7 +237,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                               ││                                 │
 │                                                               ││Attempts: 1 · ? new tokens       │
 │                                                               ││                                 │
-│                                                               ││Models:                          │
+│                                                               ││Execution: codex/fixture-model / │
 │                                                               │╰─────────────────────────────────╯
 │                                                               │                   ╭ More actions ╮
 │                                                               │                   │ History      │

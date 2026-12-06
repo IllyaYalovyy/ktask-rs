@@ -14,14 +14,14 @@
 │                              │#12 [system] review: codex/review · resume session                          │                              │
 │                              │#11 [system] Check build: test -f result.txt (timeout 3600000 ms)           │ new tokens                   │
 │                              │#10 [system] Commit hooks changed checkpoint                                │                              │
-│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │                              │
-│                              │paths: A stamp.txt · rerunning checks, review and validation before         │execution / none              │
-│                              │delivery; repair count retained                                             │iew / none                    │
-│                              │#9 [system] Execution started; results require checks, review and validation│/validation / none            │
-│                              │#8 [stdout] Validation verdict · complete: Verified result                  │x/remediation / none          │
-│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │· Active <t> · waited <t>     │
-│                              │#7 [system] validation: codex/validation · new session                      │d 180 · cache read 120 · cache│
-│                              │#6 [stdout] Review verdict · complete: Verified result                      │30 · 210 new tokens           │
+│                              │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx before it was recorded; differing  │execution / none              │
+│                              │paths: A stamp.txt · rerunning checks, review and validation before         │· Active <t> · waited <t>     │
+│                              │delivery; repair count retained                                             │d 180 · cache read 120 · cache│
+│                              │#9 [system] Execution started; results require checks, review and validation│30 · 210 new tokens           │
+│                              │#8 [stdout] Validation verdict · complete: Verified result                  │                              │
+│                              │Validation criterion verdict #1 · claimed pass: Inspected result.txt        │                              │
+│                              │#7 [system] validation: codex/validation · new session                      │                              │
+│                              │#6 [stdout] Review verdict · complete: Verified result                      │                              │
 │                              │Review criterion verdict #1 · claimed pass: Inspected result.txt            │                              │
 │                              │#5 [system] review: codex/review · new session                              │                              │
 │                              │#4 [system] Check build: test -f result.txt (timeout 3600000 ms)            │                              │

@@ -221,16 +221,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││Attempts: 1 · ? new tokens          │
 │                                                                      ││                                    │
-│                                                                      ││Models:                             │
 │                                                                      ││Execution: codex/execution / none   │
-│                                                                      ││Review: codex/review / none         │
-│                                                                      ││Validation: codex/validation / none │
-│                                                                      ││Remediation: codex/remediation /    │
-│                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Cancelled · Active <t> ·│
 │                                                                      ││waited <t>                          │
 │                                                                      ││1 calls · uncached unknown · cache  │
 │                                                                      ││read unknown · cache write unknown ·│
+│                                                                      ││output unknown · ? new tokens       │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 
@@ -324,16 +324,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││Attempts: 1 · ? new tokens          │
 │                                                                      ││                                    │
-│                                                                      ││Models:                             │
 │                                                                      ││Execution: codex/execution / none   │
-│                                                                      ││Review: codex/review / none         │
-│                                                                      ││Validation: codex/validation / none │
-│                                                                      ││Remediation: codex/remediation /    │
-│                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Cancelled · Active <t> ·│
 │                                                                      ││waited <t>                          │
 │                                                                      ││1 calls · uncached unknown · cache  │
 │                                                                      ││read unknown · cache write unknown ·│
+│                                                                      ││output unknown · ? new tokens       │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 
@@ -427,16 +427,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                    │
 │                                                                      ││Attempts: 1 · ? new tokens          │
 │                                                                      ││                                    │
-│                                                                      ││Models:                             │
 │                                                                      ││Execution: codex/execution / none   │
-│                                                                      ││Review: codex/review / none         │
-│                                                                      ││Validation: codex/validation / none │
-│                                                                      ││Remediation: codex/remediation /    │
-│                                                                      ││none                                │
 │                                                                      ││Attempt 1 · Cancelled · Active <t> ·│
 │                                                                      ││waited <t>                          │
 │                                                                      ││1 calls · uncached unknown · cache  │
 │                                                                      ││read unknown · cache write unknown ·│
+│                                                                      ││output unknown · ? new tokens       │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
+│                                                                      ││                                    │
 ╰──────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────╯
 #1 [Enter Details] [C Copy to queue] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
 

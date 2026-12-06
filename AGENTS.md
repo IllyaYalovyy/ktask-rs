@@ -103,8 +103,10 @@
 - Task, revision, and attempt have separate lifecycles. Planner/remediator work uses ordinary
   tasks; approval is required only by policy. Select the latest ready revision and show newer
   drafts separately. Store execution state only on attempts; derive the displayed task status.
-  Keep per-role model/optional effort and attempt/time limits on each revision. Rate-limit
-  waits resume the same attempt; infrastructure failures do not consume the coding budget.
+  Keep the executor model/optional effort and attempt/time limits on each revision; review,
+  validation and remediation always use the project's current defaults when they run.
+  Rate-limit waits resume the same attempt; infrastructure failures do not consume the coding
+  budget.
 - Agent network is on by default: for new projects, in the user defaults, and for every agent
   that can change a project (worker and remediator). Never ship an Off default and
   never make the owner switch it on. Off stays an explicit per-project choice.

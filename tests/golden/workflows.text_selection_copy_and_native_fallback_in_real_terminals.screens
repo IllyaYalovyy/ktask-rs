@@ -130,11 +130,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Search matching · case 9                            economy medium││                                  │
 │  #10  Pending  Failure recovery · case 10                          economy medium││Attempts: 1 · $0.08               │
 │  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
-│  #12  Pending  Instance isolation · case 12                        economy medium││Models:                           │
-│  #13  Pending  Queue pagination · case 13                          economy medium││Execution: economy / medium       │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium││Review: capable / high            │
-│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
-│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #12  Pending  Instance isolation · case 12                        economy medium││Execution: economy / medium       │
+│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #15  Pending  Search matching · case 15                           economy medium││                                  │
+│  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
@@ -161,11 +161,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Search matching · case 9                            economy medium││                                  │
 │  #10  Pending  Failure recovery · case 10                          economy medium││Attempts: 1 · $0.08               │
 │  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
-│  #12  Pending  Instance isolation · case 12                        economy medium││Models:                           │
-│  #13  Pending  Queue pagination · case 13                          economy medium││Execution: economy / medium       │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium││Review: capable / high            │
-│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
-│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #12  Pending  Instance isolation · case 12                        economy medium││Execution: economy / medium       │
+│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #15  Pending  Search matching · case 15                           economy medium││                                  │
+│  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
@@ -192,11 +192,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Search matching · case 9                            economy medium││                                  │
 │  #10  Pending  Failure recovery · case 10                          economy medium││Attempts: 0 · $0.00               │
 │  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
-│  #12  Pending  Instance isolation · case 12                        economy medium││Models:                           │
-│  #13  Pending  Queue pagination · case 13                          economy medium││Execution: economy / medium       │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium││Review: capable / high            │
-│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
-│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #12  Pending  Instance isolation · case 12                        economy medium││Execution: economy / medium       │
+│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #15  Pending  Search matching · case 15                           economy medium││                                  │
+│  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
@@ -221,11 +221,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #127 Done     Queue pagination · case 127                       1 <t> $0.03││                                        │
 │  #128 Done     Keyboard navigation · case 128                    1 <t> $0.03││Attempts: 1 · $0.03                     │
 │  #129 Done     Search matching · case 129                        1 <t> $0.03││                                        │
-│  #130 Done     Failure recovery · case 130                       1 <t> $0.03││Models:                                 │
-│  #131 Done     Workspace cleanup · case 131                      1 <t> $0.03││Execution: economy / medium             │
-│  #132 Done     Instance isolation · case 132                     1 <t> $0.03││Review: capable / high                  │
-│  #133 Done     Queue pagination · case 133                       1 <t> $0.03││Validation: capable / high              │
-│  #134 Done     Keyboard navigation · case 134                    1 <t> $0.03││Remediation: capable / high             │
+│  #130 Done     Failure recovery · case 130                       1 <t> $0.03││Execution: economy / medium             │
+│  #131 Done     Workspace cleanup · case 131                      1 <t> $0.03││                                        │
+│  #132 Done     Instance isolation · case 132                     1 <t> $0.03││                                        │
+│  #133 Done     Queue pagination · case 133                       1 <t> $0.03││                                        │
+│  #134 Done     Keyboard navigation · case 134                    1 <t> $0.03││                                        │
 │  #135 Done     Search matching · case 135                        1 <t> $0.03││                                        │
 │  #136 Done     Failure recovery · case 136                       1 <t> $0.03││                                        │
 │  #137 Done     Workspace cleanup · case 137                      1 <t> $0.03││                                        │
@@ -254,11 +254,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #9   Pending  Search matching · case 9                            economy medium││                                  │
 │  #10  Pending  Failure recovery · case 10                          economy medium││Attempts: 0 · $0.00               │
 │  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
-│  #12  Pending  Instance isolation · case 12                        economy medium││Models:                           │
-│  #13  Pending  Queue pagination · case 13                          economy medium││Execution: economy / medium       │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium││Review: capable / high            │
-│  #15  Pending  Search matching · case 15                           economy medium││Validation: capable / high        │
-│  #16  Pending  Failure recovery · case 16                          economy medium││Remediation: capable / high       │
+│  #12  Pending  Instance isolation · case 12                        economy medium││Execution: economy / medium       │
+│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #15  Pending  Search matching · case 15                           economy medium││                                  │
+│  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
 │  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
 │  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
 │  #19  Pending  Queue pagination · case 19                          economy medium││                                  │

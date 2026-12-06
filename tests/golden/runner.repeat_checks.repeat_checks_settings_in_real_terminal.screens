@@ -1,22 +1,19 @@
 @@ REPEAT CHECK COUNT · 120x35 · keyboard+mouse
  project : ○ #1 Repeat verification
- 1 Current  2 Queue  ╭ Task models and limits ────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │────────────────────╮
-│Ready               │means unconfigured.                                                         │                    │
-│○ Setup → – Baseline│Apply current project defaults replaces all four role settings on Save.     │                    │
-╰────────────────────│Effective defaults preview:                                                 │────────────────────╯
-╭ Activity ──────────│Execution: codex/execution / none                                           │─────[Enter Details]╮
-│• Task created      │Review: codex/review / none                                                 │ified               │
-│                    │Validation: codex/validation / none                                         │                    │
-│                    │Remediation: codex/remediation / none                                       │                    │
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                 │
+│○ Setup → – Baseline╭ Task models and limits ────────────────────────────────────────────────────╮                    │
+╰────────────────────│Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │────────────────────╯
+╭ Activity ──────────│means unconfigured.                                                         │─────[Enter Details]╮
+│• Task created      │Review, validation and remediation always use the project defaults.         │ified               │
+│                    │Apply current project defaults replaces the executor setting on Save.       │                    │
+│                    │Effective default:                                                          │                    │
+│                    │Execution: codex/execution / none                                           │                    │
 │                    │Save approves a new revision.                                               │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │                                                                            │                    │
-│                    │Remediation provider/model                                                  │                    │
-│                    │codex/remediation                                                           │                    │
-│                    │Remediation effort (blank = none)                                           │                    │
+│                    │Execution provider/model                                                    │                    │
+│                    │codex/execution                                                             │                    │
+│                    │Execution effort (blank = none)                                             │                    │
 │                    │                                                                            │                    │
 │                    │Attempt limit (blank = unlimited)                                           │                    │
 │                    │3                                                                           │                    │
@@ -30,9 +27,12 @@
 │                    │3▏                                                                          │                    │
 │                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
-╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │────────────────────╯
-[r Run] [D Mark done]│                                                                            │ Readiness] [F8 More]
-                     ╰────────────────────────────────────────────────────────────────────────────╯
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROPOSED CHECK COUNT · 120x35 · keyboard+mouse
  project : ! #1 Repeat verification
@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │
-│Remediation effort (blank = none)                                   │
+│Execution effort (blank = none)                                     │
 │                                                                    │
 │Attempt limit (blank = unlimited)                                   │
 │3                                                                   │

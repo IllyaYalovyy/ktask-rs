@@ -3,21 +3,21 @@
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Save creates a Human-approved revision. Earlier attempts keep their │
 │inputs.                                                             │
+│Tab reaches every setting; none means no effort setting.            │
+│Time limits are off unless chosen; the stage limit restarts with    │
 │Execution model                                                     │
 │economy▏                                                            │
 │Execution effort                                                    │
 │< medium >   click / Space to change                                │
-│Review model                                                        │
-│capable                                                             │
-│Review effort                                                       │
-│< high >   click / Space to change                                  │
-│Validation model                                                    │
-│capable                                                             │
-│Validation effort                                                   │
-│< high >   click / Space to change                                  │
+│Attempt limit (blank = unlimited)                                   │
+│3                                                                   │
+│Task time limit (all attempts)                                      │
+│< Off >   click / Space to change                                   │
+│Stage time limit (one agent turn)                                   │
+│< Off >   click / Space to change                                   │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -26,12 +26,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Save creates a Human-approved revision. Earlier attempts keep their │
 │inputs.                                                             │
-│Validation effort                                                   │
-│< high >   click / Space to change                                  │
-│Remediation model                                                   │
-│capable                                                             │
-│Remediation effort                                                  │
-│< high >   click / Space to change                                  │
+│Tab reaches every setting; none means no effort setting.            │
+│Time limits are off unless chosen; the stage limit restarts with    │
+│Execution model                                                     │
+│worker-v2                                                           │
+│Execution effort                                                    │
+│< none >   click / Space to change                                  │
 │Attempt limit (blank = unlimited)                                   │
 │4                                                                   │
 │Task time limit (all attempts)                                      │
@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │< 30 min >   click / Space to change                                │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

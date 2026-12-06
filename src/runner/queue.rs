@@ -696,27 +696,30 @@ fn red_start(task: &Task) -> bool {
     })
 }
 
+fn missing_model(role: &str) -> Error {
+    let supported = provider::SUPPORTED;
+    Error::Conflict(if role == ROLES[0] {
+        format!("Configure the {role} model in Models ({supported})")
+    } else {
+        format!("Configure the default {role} model in Configuration ({supported})")
+    })
+}
+
 fn configured_models(definition: &Definition) -> Result<()> {
-    require(
-        definition.models.iter().all(Option::is_some),
-        &format!(
-            "Configure all four task roles in Models ({}); defaults only apply to new tasks",
-            provider::SUPPORTED
-        ),
-    )
+    definition.models[0]
+        .as_ref()
+        .map(drop)
+        .ok_or_else(|| missing_model(ROLES[0]))
 }
 
 /// Everything a task's definition needs before a supervisor can run it: every role names
-/// a supported provider whose CLI is installed.
+/// a supported provider whose CLI is installed. Review, validation and remediation are the
+/// project's current defaults, never the task's own.
 pub(super) fn preflight(service: &Service, definition: &Definition) -> Result<()> {
-    service.validate_definition_models(definition)?;
+    let definition = service.inheriting_oversight(definition)?;
+    service.validate_definition_models(&definition)?;
     for (index, (role, model)) in ROLES.iter().zip(&definition.models).enumerate() {
-        let model = model.as_ref().ok_or_else(|| {
-            Error::Conflict(format!(
-                "Configure all four task roles in Models ({}); defaults only apply to new tasks",
-                provider::SUPPORTED
-            ))
-        })?;
+        let model = model.as_ref().ok_or_else(|| missing_model(role))?;
         model.validate_for_role(role)?;
         let provider = Provider::of(model)?;
         provider.executable()?;
