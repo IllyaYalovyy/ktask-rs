@@ -189,7 +189,6 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
             let f = Fixture::new()?;
-            let _observer = hold_fixture_observer(&f)?;
             f.provider("irrelevant-dependency")?;
             f.add("Verify a local text file without Android")?;
             f.ok(&[
@@ -1070,7 +1069,7 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
         sys::signal::{Signal, kill},
         unistd::Pid,
     };
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.provider("dependency-crash")?;
     f.add("Recover committed prerequisite request")?;
     f.add("Later task must stay queued")?;
@@ -1210,7 +1209,7 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
 fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Result {
     for (cols, rows) in [(70, 22), (100, 28)] {
         for mouse in [false, true] {
-            let f = Fixture::new()?;
+            let f = Fixture::with_observer()?;
             f.provider("dependency-with-owner-update")?;
             let setup = f.root.join("ktask-dependencies.json");
             fs::write(
@@ -2121,8 +2120,7 @@ fn queued_run_uses_space_recovered_by_multiple_sqlite_vacuum_batches() -> Result
 /// over its launch reserve: nothing may be deleted and the runner must say why it stops.
 fn young_evidence_fixture() -> Result<(Fixture, PathBuf, PathBuf)> {
     let f = Fixture::new()?;
-    // Keep the observer's SQLite connection out of the retained allocation measurement.
-    let observer = hold_fixture_observer(&f)?;
+    // The observer's SQLite connection stays out of the retained allocation measurement.
     f.add("Produce young evidence")?;
     let first = f.process().args(["run"]).output()?;
     assert!(
@@ -2166,7 +2164,7 @@ fn young_evidence_fixture() -> Result<(Fixture, PathBuf, PathBuf)> {
         &(allocated + 65_536).to_string(),
     ])?;
     f.add("Must wait for the minimum age")?;
-    drop(observer);
+    f.scratch.release_observer();
     Ok((f, state, proof))
 }
 
@@ -2414,7 +2412,10 @@ const CAPACITY_TERMINALS: [(u16, u16, bool); 4] = [
 ];
 
 fn launch_capacity_fixture() -> Result<Fixture> {
-    let f = Fixture::new()?;
+    capacity_fixture(Fixture::new()?)
+}
+
+fn capacity_fixture(f: Fixture) -> Result<Fixture> {
     f.add("Wait for shared capacity")?;
     f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
     fs::write(
@@ -2424,13 +2425,8 @@ fn launch_capacity_fixture() -> Result<Fixture> {
     Ok(f)
 }
 
-/// Reserve the observer lease while a test drives continuation through another entry point.
-fn hold_fixture_observer(f: &Fixture) -> Result<std::fs::File> {
-    support::hold_observer(&f.scratch.path().join("state/ktask-dev"))
-}
-
 fn terminal_with_capacity_wait(mouse: bool) -> Result<(Fixture, Terminal, String)> {
-    let f = launch_capacity_fixture()?;
+    let f = capacity_fixture(Fixture::with_observer()?)?;
     support::write_executable(
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
@@ -2636,7 +2632,6 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
 fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
         let f = launch_capacity_fixture()?;
-        let _observer = hold_fixture_observer(&f)?;
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let run = |terminal: &mut Terminal| {
             if mouse {
@@ -2677,7 +2672,6 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
 fn stop_after_completion_survives_a_storage_wait() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
         let f = launch_capacity_fixture()?;
-        let _observer = hold_fixture_observer(&f)?;
         f.add("Successor stays ready")?;
         assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
 
@@ -2745,7 +2739,6 @@ fn use_baseline_storage_wait_schema(f: &Fixture) -> Result {
 fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_cli() -> Result {
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
         let f = launch_capacity_fixture()?;
-        let _observer = hold_fixture_observer(&f)?;
         assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
         use_baseline_storage_wait_schema(&f)?;
 
@@ -3210,7 +3203,6 @@ fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
 fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
     for (mouse, crash) in [(false, false), (true, false), (false, true), (true, true)] {
         let f = Fixture::new()?;
-        let _observer = crash.then(|| hold_fixture_observer(&f)).transpose()?;
         f.add("Pause while protected storage is counted")?;
         f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
         let evidence = f.scratch.path().join("state/ktask-dev/evidence");
@@ -3329,7 +3321,6 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
 fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result {
     for (mouse, nested) in [(false, false), (true, true)] {
         let f = launch_capacity_fixture()?;
-        let _observer = hold_fixture_observer(&f)?;
         assert!(f.ok(&["run"])?["storage_pause"].is_object());
         let parent = f.scratch.path().join(".git");
         let _parent_supervisor = if nested {
@@ -6252,7 +6243,7 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
         sys::signal::{Signal, kill},
         unistd::Pid,
     };
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     let other = f.second_project("never-started")?;
     f.ok_in(
         &other,
@@ -6339,7 +6330,7 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
 
 #[test]
 fn observer_runs_dependency_remediation_before_waiting_for_project_setup() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.add("Continue when Git identity is restored")?;
     f.git(&["config", "--unset", "user.name"])?;
     let mut service = Service::open(f.db()?, &f.root, None)?;
@@ -6369,7 +6360,7 @@ fn observer_runs_dependency_remediation_before_waiting_for_project_setup() -> Re
 
 #[test]
 fn observer_rechecks_a_git_operation_that_starts_after_reservation() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     let branch = f.git(&["branch", "--show-current"])?;
     f.git(&["switch", "-c", "owner-topic"])?;
     fs::write(f.root.join("owner.txt"), "Owner work\n")?;
@@ -6490,9 +6481,8 @@ fn observer_continues_a_consumed_startup_after_storage_capacity_is_raised() -> R
 
 const STORAGE_REPAIR_KEY: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
-fn observer_plan_at_storage_wait(before_workflow: bool) -> Result<(Fixture, fs::File)> {
+fn observer_plan_at_storage_wait(before_workflow: bool) -> Result<Fixture> {
     let f = Fixture::new()?;
-    let observer = hold_fixture_observer(&f)?;
     f.provider("observer-second-look")?;
     f.add("Finish the checked work with the approved repair")?;
     f.add("Leave the successor queued")?;
@@ -6571,13 +6561,13 @@ exec /usr/bin/git "$@"
          SELECT project_id,task_id,id,coalesce(finished_at_ms,started_at_ms),'observer.repair_approved','info','Approved before launch' FROM attempts WHERE id=?1",
         [attempt],
     )?;
-    Ok((f, observer))
+    Ok(f)
 }
 
 #[test]
 fn owner_storage_resume_adopts_the_approved_repair_once_with_a_marker() -> Result {
     for raise in [false, true] {
-        let (f, observer) = observer_plan_at_storage_wait(raise)?;
+        let f = observer_plan_at_storage_wait(raise)?;
         f.ok(&["stop-after", "1"])?;
         if raise {
             f.ok(&["run", "--raise"])?;
@@ -6661,7 +6651,7 @@ fn owner_storage_resume_adopts_the_approved_repair_once_with_a_marker() -> Resul
             if raise { "succeeded" } else { "failed" }
         );
         assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-        drop(observer);
+        f.scratch.release_observer();
         f.no_scratch()?;
     }
     Ok(())
@@ -6670,7 +6660,7 @@ fn owner_storage_resume_adopts_the_approved_repair_once_with_a_marker() -> Resul
 #[test]
 fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> Result {
     for unpublished in [false, true] {
-        let (f, observer) = observer_plan_at_storage_wait(true)?;
+        let f = observer_plan_at_storage_wait(true)?;
         let bare = f.scratch.path().join("remote.git");
         let remote = f.git_in(&bare, &["rev-parse", "main"])?;
         fs::write(f.root.join("owner-work.txt"), "Owner's unrelated work\n")?;
@@ -6702,7 +6692,7 @@ fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> 
         );
         assert_eq!(f.git_in(&bare, &["rev-parse", "main"])?, remote);
         assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-        drop(observer);
+        f.scratch.release_observer();
         f.no_scratch()?;
     }
     Ok(())
@@ -6711,7 +6701,7 @@ fn preparation_repair_cannot_publish_owner_dirt_or_an_unpublished_baseline() -> 
 #[test]
 fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> Result {
     for control in ["revision", "pause", "stop"] {
-        let (f, observer) = observer_plan_at_storage_wait(false)?;
+        let f = observer_plan_at_storage_wait(false)?;
         f.ok(&["stop-after", "1"])?;
         match control {
             "revision" => f.ok(&["edit", "1", "--goal", "Finish the revised work"]),
@@ -6743,7 +6733,7 @@ fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> R
             "{control}"
         );
         assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-        drop(observer);
+        f.scratch.release_observer();
         f.no_scratch()?;
     }
     Ok(())
@@ -6752,7 +6742,7 @@ fn storage_resume_drops_an_observer_approval_after_revision_pause_or_stop() -> R
 #[test]
 fn observer_recovers_after_remediator_escalates() -> Result {
     use nix::sys::signal::Signal;
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.provider("observer-second-look")?;
     f.add("Recover a failed delivery")?;
     f.observer_hook()?;
@@ -6824,7 +6814,7 @@ fn observer_recovers_after_remediator_escalates() -> Result {
 #[test]
 fn delivery_supervisor_and_observer_share_repair_history() -> Result {
     for scenario in ["supervisor-first", "observer-first", "changed-tree"] {
-        let f = Fixture::new()?;
+        let f = Fixture::with_observer()?;
         f.provider("shared-delivery-repair")?;
         fs::write(f.scratch.path().join("shared-repair-scenario"), scenario)?;
         f.add("Repair the project without bypassing the delivery hook")?;
@@ -6908,7 +6898,6 @@ fn delivery_supervisor_and_observer_share_repair_history() -> Result {
 fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
     let f = Fixture::new()?;
     // Keep the paused fixture under test control until the explicit retry owns it.
-    let observer = hold_fixture_observer(&f)?;
     f.provider("shared-delivery-repair")?;
     fs::write(
         f.scratch.path().join("shared-repair-scenario"),
@@ -6923,7 +6912,7 @@ fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
         .execute("UPDATE attempt_progress SET repair_round=9", [])?;
     fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
     f.ok(&["run", "--background"])?;
-    drop(observer);
+    f.scratch.release_observer();
     support::eventually("remediator sees all ten repair rounds consumed", || {
         Ok(f.scratch
             .path()
@@ -6951,7 +6940,6 @@ fn delivery_recovery_uses_the_last_shared_round_only_once() -> Result {
 fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
     let f = Fixture::new()?;
     // Keep the observer away from the paused attempt until its old decision is on record.
-    let observer = hold_fixture_observer(&f)?;
     f.provider("shared-delivery-repair")?;
     fs::write(
         f.scratch.path().join("shared-repair-scenario"),
@@ -6968,7 +6956,7 @@ fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
         ["Instance observer approves an in-scope recovery: old decision\nConfirm the hook can see the required marker."],
     )?;
     fs::write(f.scratch.path().join("shared-repair-prepared"), "")?;
-    drop(observer);
+    f.scratch.release_observer();
     f.ok(&["run", "--background"])?;
     support::eventually("supervisor rejects the historical observer plan", || {
         Ok(f.scratch
@@ -6992,7 +6980,7 @@ fn legacy_observer_approval_remains_a_tried_delivery_repair() -> Result {
 
 #[test]
 fn owner_pause_cancels_observer_second_look() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.provider("observer-second-look")?;
     f.add("Pause observer before it can apply its plan")?;
     f.observer_hook()?;
@@ -7879,7 +7867,6 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         (70, 22, true),
     ] {
         let f = Fixture::new()?;
-        let _observer = hold_fixture_observer(&f)?;
         f.provider("slow-review")?;
         f.add("Survive a killed runner")?;
         f.ok(&["run", "--background"])?;
@@ -8388,7 +8375,6 @@ exit 2
 fn resume_preflights_the_revision_it_will_run() -> Result {
     use ktask_rs_mk3::storage::execution::StartAttempt;
     let f = Fixture::new()?;
-    let _observer = hold_fixture_observer(&f)?;
     f.add("Pinned settings")?;
     let mut db = f.db()?;
     let attempt = db.start_attempt(StartAttempt {
@@ -9101,8 +9087,19 @@ pub(super) struct Fixture {
     pub(super) root: PathBuf,
 }
 impl Fixture {
+    /// A fixture whose instance observer never starts, so that only the test settles or
+    /// relaunches its attempts.
     pub(super) fn new() -> Result<Self> {
         let scratch = support::sandbox()?;
+        scratch.hold_observer()?;
+        Self::open(scratch)
+    }
+    /// A fixture whose instance observer starts as it does for a user: for a test of the
+    /// observer.
+    pub(super) fn with_observer() -> Result<Self> {
+        Self::open(support::sandbox()?)
+    }
+    fn open(scratch: support::Sandbox) -> Result<Self> {
         let root = scratch.path().join("project");
         fs::create_dir(&root)?;
         fs::create_dir(scratch.path().join("bin"))?;
@@ -9280,6 +9277,11 @@ impl Fixture {
     }
     pub(super) fn ok(&self, args: &[&str]) -> Result<Value> {
         self.ok_in(&self.root, args)
+    }
+    /// `ktask shutdown`, which waits for the observer's lease to be free.
+    pub(super) fn shutdown(&self) -> Result<Value> {
+        self.scratch
+            .without_observer_hold(|| self.ok(&["shutdown"]))?
     }
     fn wait_task_state(&self, state: &str) -> Result<Value> {
         support::eventually(state, || {
@@ -12521,7 +12523,6 @@ fn check_failure_is_real_and_remediation_stays_with_current() -> Result {
     let f = Fixture::new()?;
     // This test counts the foreground supervisor's turns and scratch cleanup.
     // Separate stalled-check tests cover the observer's second judgment.
-    let _observer = hold_fixture_observer(&f)?;
     f.ok(&["check-set", "build", "--command", "exit 7"])?;
     f.add("Failure")?;
     f.add("Must not start")?;
@@ -12700,7 +12701,6 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
     const QUESTION: &str = "Keep or drop the legacy export?";
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        let _observer = hold_fixture_observer(&f)?;
         f.provider("judge-ask")?;
         // Only a worker given the answer passes the check.
         fs::write(f.scratch.path().join("change-source-each-turn"), "")?;
@@ -13178,7 +13178,6 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
 #[test]
 fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
     let f = Fixture::new()?;
-    let _observer = hold_fixture_observer(&f)?;
     f.provider("slow-interrupt")?;
     f.add("Crash")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
@@ -13223,7 +13222,6 @@ fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
 fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Result {
     for mouse in [true, false] {
         let f = Fixture::new()?;
-        let _observer = hold_fixture_observer(&f)?;
         // The turn is held, so the task still runs however long its screen takes to settle.
         f.provider("slow-interrupt")?;
         f.add("Settle orphaned attempt")?;
@@ -13302,7 +13300,6 @@ fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Re
 #[test]
 fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result {
     let f = Fixture::new()?;
-    let _observer = hold_fixture_observer(&f)?;
     // The turn is held, so the task still runs however long its screen takes to settle.
     f.provider("slow-interrupt")?;
     f.add("Settle after guardian cleanup")?;
@@ -13405,7 +13402,6 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
 fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
     for (state, mouse) in [("paused", false), ("waiting", true)] {
         let f = Fixture::new()?;
-        let _observer = hold_fixture_observer(&f)?;
         f.provider(if state == "paused" { "slow" } else { "rate" })?;
         f.add("Lost supervisor")?;
         let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
@@ -14358,7 +14354,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     f.add("Reuse check")?;
     f.ok(&["stop-after", "1"])?;
     f.ok(&["run"])?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
 
     // A different ID, name and timeout leave the verification inputs identical.
     let mut service = Service::open(f.db()?, &f.root, None)?;
@@ -15486,7 +15482,7 @@ fn open_projects_follows_changes_to_checks_models_and_checkout() -> Result {
 fn readiness_retains_next_task_preflight_failure_after_reopen() -> Result {
     use ktask_rs_mk3::application::{Service, VersionedTask};
     for mouse in [false, true] {
-        let f = Fixture::new()?;
+        let f = Fixture::with_observer()?;
         f.add("First task succeeds")?;
         f.add("Second task needs execution model")?;
         let mut service = Service::open(f.db()?, &f.root, None)?;
@@ -16674,7 +16670,7 @@ fn marked_task_answer_continues_that_task_and_never_the_next() -> Result {
 
 #[test]
 fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.add("Complete before gate")?;
     f.ok(&[
         "add",
@@ -17149,7 +17145,7 @@ fn cli_marked_completion_allows_an_answer_to_resume_the_current_task() -> Result
 #[test]
 fn observer_recovers_interrupted_marked_task_and_stops_before_successor() -> Result {
     use nix::sys::signal::Signal;
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.add("Interrupted marked task")?;
     f.add("Successor waits for Run")?;
     f.provider("slow-interrupt")?;
@@ -18516,7 +18512,6 @@ fn background_startup_reports_project_setup_in_cli_and_tui() -> Result {
 #[test]
 fn dependency_remediator_rechecks_git_initialization_and_baseline_setup() -> Result {
     let f = Fixture::new()?;
-    let _observer = hold_fixture_observer(&f)?;
     f.add("Wait until the repository has a baseline")?;
     fs::rename(f.root.join(".git"), f.scratch.path().join("original-git"))?;
     f.ok(&["run"])?;
@@ -18881,7 +18876,7 @@ fn real_tui_check_launch_failure_recovers_same_attempt_and_continues_queue() -> 
 #[test]
 fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> Result {
     for mouse in [false, true] {
-        let f = Fixture::new()?;
+        let f = Fixture::with_observer()?;
         let binary = f.fail_check_launch()?;
         let mut t =
             Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
@@ -19913,7 +19908,6 @@ fn each_accepted_minor_finding_is_its_own_draft_and_one_without_a_task_is_not_fi
 #[test]
 fn history_marks_remediated_tasks_beside_the_status() -> Result {
     let f = Fixture::new()?;
-    let _observer = hold_fixture_observer(&f)?;
     f.add("Completed after ordinary repairs")?;
     f.fail_checks(2)?;
     f.ok(&["run"])?;

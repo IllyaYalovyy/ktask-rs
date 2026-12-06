@@ -315,7 +315,6 @@ fn a_better_direction_that_changes_a_requirement_asks_the_owner_and_waits() -> R
         )?;
         release(&f, "ask-first")?;
         f.add("Export every edge case")?;
-        let _observer = super::hold_fixture_observer(&f)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Export every edge case"))?;
         press(&mut t, mouse, "r Run", "r")?;

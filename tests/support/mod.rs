@@ -104,7 +104,7 @@ pub fn write_executable(to: &Path, script: impl AsRef<[u8]>) -> Result {
 
 /// Holds the instance observer's lease of the instance whose state is in `state`, so that
 /// no observer starts there until the returned file is dropped.
-pub fn hold_observer(state: &Path) -> Result<std::fs::File> {
+fn hold_observer(state: &Path) -> Result<std::fs::File> {
     let runners = state.join("runners");
     std::fs::create_dir_all(&runners)?;
     let lease = std::fs::OpenOptions::new()
@@ -829,16 +829,57 @@ pub fn sandbox() -> std::io::Result<Sandbox> {
         }
     };
     screens::sandbox_opened(scratch.path());
-    Ok(Sandbox(Some(scratch)))
+    Ok(Sandbox {
+        scratch: Some(scratch),
+        lease: Mutex::new(None),
+    })
 }
 
 /// A test's private directory. A test must stop everything it starts: when the sandbox
 /// goes, every process that still refers to it must exit, or the test fails naming them.
-pub struct Sandbox(Option<Scratch>);
+pub struct Sandbox {
+    scratch: Option<Scratch>,
+    /// The observer lease, while the sandbox holds it.
+    lease: Mutex<Option<std::fs::File>>,
+}
 
 impl Sandbox {
     pub fn path(&self) -> &Path {
-        self.0.as_ref().expect("open sandbox").path()
+        self.scratch.as_ref().expect("open sandbox").path()
+    }
+
+    /// Holds the lease of the `ktask-dev` instance observer, so that no observer starts in
+    /// this sandbox until the test releases it or the sandbox goes. Without it an observer
+    /// that settles or relaunches an attempt takes the workspace lease from the test's next
+    /// command. Holding again takes the lease on the lock file as it is now, which matters
+    /// after a test removed the state directory.
+    pub fn hold_observer(&self) -> Result {
+        let mut lease = self.lease.lock().unwrap();
+        lease.take();
+        *lease = Some(hold_observer(&self.path().join("state/ktask-dev"))?);
+        Ok(())
+    }
+
+    /// Runs `command` with the lease free, as `ktask shutdown` waits for the observer's
+    /// lease, and holds it again afterwards when the sandbox held it before.
+    pub fn without_observer_hold<T>(&self, command: impl FnOnce() -> T) -> Result<T> {
+        // The lock is not held while the command runs: a command that panics must not
+        // poison it for the sandbox's drop.
+        let held = self.lease.lock().unwrap().take();
+        if let Some(lease) = &held {
+            lease.unlock()?;
+        }
+        let output = command();
+        if let Some(lease) = &held {
+            lease.try_lock()?;
+        }
+        *self.lease.lock().unwrap() = held;
+        Ok(output)
+    }
+
+    /// Lets the instance observer start from now on.
+    pub fn release_observer(&self) {
+        self.lease.lock().unwrap().take();
     }
 
     pub fn signal_process(
@@ -858,7 +899,8 @@ impl Sandbox {
     }
 
     fn release(&mut self) -> Result {
-        let Some(scratch) = self.0.take() else {
+        self.release_observer();
+        let Some(scratch) = self.scratch.take() else {
             return Ok(());
         };
         // A queue may intentionally remain waiting for its owner when a test ends.

@@ -42,6 +42,10 @@ impl Computer {
         Ok(Self { fixture, clone })
     }
     fn ok(&self, args: &[&str]) -> Result<Value> {
+        if args.first() == Some(&"run") {
+            // The state this computer started without held the fixture's observer lease.
+            self.fixture.scratch.hold_observer()?;
+        }
         self.fixture.ok_in(&self.clone, args)
     }
     /// Runs a command that must fail and returns its exit code and error message.

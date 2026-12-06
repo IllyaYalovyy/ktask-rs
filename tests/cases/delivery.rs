@@ -39,7 +39,7 @@ fn checkpoint_intent(f: &Fixture, advance: bool) -> Result<(String, String)> {
 #[test]
 fn observer_repair_runs_before_the_delivery_operation_it_unblocks() -> Result {
     for mode in ["direct", "pr"] {
-        let f = Fixture::new()?;
+        let f = Fixture::with_observer()?;
         f.provider("observer-second-look")?;
         let bare = remote(&f)?;
         let main = f.git_in(&bare, &["rev-parse", "main"])?;
@@ -101,7 +101,7 @@ exec /usr/bin/git "$@"
 #[test]
 fn observer_repair_runs_before_adoption_and_reconciliation_of_retained_checkpoints() -> Result {
     for gate in ["adopt", "reconcile"] {
-        let f = Fixture::new()?;
+        let f = Fixture::with_observer()?;
         fs::write(f.root.join(".gitignore"), "observer-repaired\n")?;
         f.git(&["add", ".gitignore"])?;
         f.git(&["commit", "-qm", "Ignore generated preparation marker"])?;
@@ -1405,7 +1405,6 @@ fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
 
 fn assert_push_clock(cols: u16, rows: u16, mouse: bool, crashed: bool) -> Result {
     let f = Fixture::new()?;
-    let _observer = super::hold_fixture_observer(&f)?;
     let bare = remote(&f)?;
     support::write_executable(
         &f.scratch.path().join("bin/git"),
@@ -1659,7 +1658,6 @@ fn history_credits_a_direct_push_after_a_crash_and_remote_advance() -> Result {
 
 fn assert_direct_push_after_remote_advance(cols: u16, rows: u16, mouse: bool) -> Result {
     let f = Fixture::new()?;
-    let _observer = super::hold_fixture_observer(&f)?;
     let bare = remote(&f)?;
     f.git(&["remote", "set-url", "origin", "../remote.git"])?;
     f.ok(&["delivery", "--mode", "direct"])?;
@@ -1912,7 +1910,6 @@ fi
 fn completed_rebase_interrupted_before_state_save_regenerates_proof() -> Result {
     let f = Fixture::new()?;
     // The second Run recovers the crash here; the observer would race it for the leases.
-    let _observer = super::hold_fixture_observer(&f)?;
     remote(&f)?;
     advance_during_check(&f, false)?;
     support::write_executable(
@@ -2094,7 +2091,6 @@ fn changed_delivery_policy_never_publishes_a_failed_local_tasks_unreviewed_basel
 #[test]
 fn repeated_remote_churn_has_a_durable_bound_and_explicit_restart() -> Result {
     let f = Fixture::new()?;
-    let _observer = super::hold_fixture_observer(&f)?;
     remote(&f)?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.ok(&[
@@ -2293,7 +2289,6 @@ fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
 fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resume() -> Result {
     let f = Fixture::new()?;
     // The second Run recovers the crash here; the observer would race it for the leases.
-    let _observer = super::hold_fixture_observer(&f)?;
     mutating_hook(&f, "stamp")?;
     support::write_executable(
         &f.scratch.path().join("hooks/post-commit"),
@@ -2388,7 +2383,6 @@ fn remote_ref(bare: &Path, reference: &str) -> Result<Option<String>> {
 }
 
 fn assert_hook_rejection_then_retry(f: &Fixture, bare: &Path, reference: &str) -> Result {
-    let _observer = super::hold_fixture_observer(f)?;
     let before = remote_ref(bare, reference)?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
@@ -2434,7 +2428,6 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     let bare = f.scratch.path().join("remote.git");
     rejecting_pre_push_hook(&f)?;
     f.add("PR delivery behind a hook")?;
-    let _observer = super::hold_fixture_observer(&f)?;
     let branch = {
         f.ok(&["run"])?;
         f.git(&["branch", "--show-current"])?
@@ -2699,7 +2692,6 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
 #[test]
 fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     let f = Fixture::new()?;
-    let _observer = super::hold_fixture_observer(&f)?;
     let bare = delivery_repair_fixture(&f)?;
     let scratch = f.scratch.path();
     fs::write(scratch.join("count-delivery-repair"), "")?;

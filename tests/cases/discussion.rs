@@ -74,7 +74,15 @@ reply '{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":nu
 "#;
 
 fn setup() -> Result<Fixture> {
-    let f = Fixture::new()?;
+    planned(Fixture::new()?)
+}
+
+/// A fixture whose instance observer runs: it starts the planner of the discussion.
+fn setup_with_observer() -> Result<Fixture> {
+    planned(Fixture::with_observer()?)
+}
+
+fn planned(f: Fixture) -> Result<Fixture> {
     support::write_executable(&f.scratch.path().join("bin/codex"), PROVIDER)?;
     f.ok(&[
         "model-default",
@@ -156,7 +164,7 @@ fn owner_print_acknowledges_discussion_after_successful_output() -> Result {
     assert_eq!(counts(&after["tasks"][1]), (1, 1));
     assert_eq!(f.ok(&["show", "1"])?["version"], version);
     f.ok(&["discussion", "2"])?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     assert_eq!(counts(&f.ok(&["show", "1"])?), (1, 0));
     assert_eq!(counts(&f.ok(&["show", "2"])?), (1, 0));
     Ok(())
@@ -283,7 +291,7 @@ fn queue_count(screen: &str, count: &str) -> bool {
 
 #[test]
 fn cli_topics_planner_and_summary_survive_restart() -> Result {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     f.ok(&[
         "discussion",
         "1",
@@ -384,7 +392,7 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
         "--kind",
         "proposal",
     ])?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     let restarted = discussion(&f)?;
     assert_eq!(restarted[0], topics[0]);
     assert_eq!(restarted[1], topics[1]);
@@ -409,13 +417,13 @@ fn cli_topics_planner_and_summary_survive_restart() -> Result {
         assert!(prompt.contains(needle), "missing {needle}: {prompt}");
     }
     assert!(!prompt.contains("Which encoding?"));
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
 fn planner_receives_category_targeted_guidance_for_an_unpinned_revision() -> Result {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     let other = f.second_project("another")?;
     let guidance = "Write recovery checkpoints atomically.";
     let id = propose_file_rule(&f, &other, "checkpoint-rule", "Checkpoint rule", guidance)?;
@@ -453,7 +461,7 @@ fn planner_receives_category_targeted_guidance_for_an_unpinned_revision() -> Res
     status(&f, 0, "planning", "ready")?;
     let prompt = fs::read_to_string(file(&f, "discussion-prompt-planning"))?;
     assert!(prompt.contains(&id) && prompt.contains(guidance));
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     let events: i64 = f.db()?.connection().query_row(
         "SELECT count(*) FROM events WHERE task_id=1 AND kind='discussion.knowledge' AND message=?1",
         [format!("Shared knowledge used (planning): {id}")],
@@ -739,7 +747,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             t.screen("knowledge closed", |s| !s.contains("Project knowledge"))?;
             t.send("q")?;
             t.finish()?;
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -749,7 +757,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
 fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup()?;
+            let f = setup_with_observer()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let empty = t.still("empty discussion", |s| {
@@ -838,7 +846,7 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
 
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
@@ -886,7 +894,7 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             t.send("q")?;
             t.finish()?;
             assert_eq!(discussion(&f)?[2]["origin"]["topic"], 2);
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -896,7 +904,7 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
 fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup()?;
+            let f = setup_with_observer()?;
             f.ok(&[
                 "discussion",
                 "1",
@@ -964,7 +972,7 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
                         .contains("FINAL-MARKER")
                 );
             }
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -974,7 +982,7 @@ fn pty_live_comment_survives_pause_before_and_after_ack() -> Result {
 fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = Fixture::new()?;
+            let f = Fixture::with_observer()?;
             support::write_executable(&file(&f, "bin/codex"), PROVIDER)?;
             Service::open(f.db()?, &f.root, None)?.save_new_project_defaults(&Default::default())?;
             f.add("Plan the result")?;
@@ -1063,7 +1071,7 @@ fn pty_discussion_retries_a_stale_editor_and_shows_planner_failure_and_question(
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -1087,7 +1095,7 @@ fn live_constraint(f: &Fixture) -> Result<Value> {
 fn pty_final_boundary_shows_planner_wait_and_forwards_failed_constraint() -> Result {
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup()?;
+            let f = setup_with_observer()?;
             f.ok(&[
                 "discussion",
                 "1",
@@ -1196,7 +1204,7 @@ while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
             )?;
             assert_eq!(waits, 2);
             drop(db);
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -1205,7 +1213,7 @@ while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
 #[test]
 fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh_session() -> Result
 {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     f.ok(&[
         "discussion",
         "1",
@@ -1304,13 +1312,13 @@ fn late_comment_reopens_verification_and_unacknowledged_input_retries_in_a_fresh
     let relays = fs::read_to_string(file(&f, "discussion-relays"))?;
     assert_eq!(relays.matches("message #4 by human Mira").count(), 2);
     drop(db);
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
 fn failed_constraint_retries_if_paused_before_executor_acknowledgement() -> Result {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     f.ok(&[
         "discussion",
         "1",
@@ -1354,13 +1362,13 @@ fn failed_constraint_retries_if_paused_before_executor_acknowledgement() -> Resu
         f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
         1
     );
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
 fn briefing_planner_wait_ends_on_pause_and_is_recorded_again_on_resume() -> Result {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     f.ok(&[
         "discussion",
         "1",
@@ -1404,13 +1412,13 @@ fn briefing_planner_wait_ends_on_pause_and_is_recorded_again_on_resume() -> Resu
             "Planner wait ended for message #1",
         ]
     );
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
 fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> Result {
-    let f = setup()?;
+    let f = setup_with_observer()?;
     f.ok(&[
         "discussion",
         "1",
@@ -1429,7 +1437,7 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
         "--plan",
     ])?;
     marker(&f, "planning-live")?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     let queued: String =
         f.db()?
             .connection()
@@ -1472,7 +1480,7 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
     assert!(prompt.contains("Revision-two constraint"));
     assert!(!prompt.contains("Revision-one hint"));
     assert!(!prompt.contains("FINAL-MARKER"));
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
 
     f.ok(&["project-delete", "1", "--confirm", "project"])?;
     let db = f.db()?;
@@ -1498,7 +1506,7 @@ fn pty_owner_answers_an_ai_question_and_reads_replies_that_arrive_while_open() -
     let ai = ["--actor-kind", "ai", "--actor", "worker"];
     for (width, height) in [(70, 22), (100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup()?;
+            let f = setup_with_observer()?;
             f.ok(&[
                 "discussion",
                 "1",
@@ -1581,7 +1589,7 @@ fn pty_owner_answers_an_ai_question_and_reads_replies_that_arrive_while_open() -
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;
-            f.ok(&["shutdown"])?;
+            f.shutdown()?;
         }
     }
     Ok(())

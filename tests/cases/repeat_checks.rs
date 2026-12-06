@@ -108,7 +108,7 @@ echo build transcript
         f.ok(&["pause"])?;
         assert!(runner.0.wait()?.success());
         f.state("paused")?;
-        f.ok(&["shutdown"])?;
+        f.shutdown()?;
         if edit_tree {
             fs::write(f.root.join("README.md"), "Edited during pause\n")?;
         }

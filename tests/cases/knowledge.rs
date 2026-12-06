@@ -170,7 +170,7 @@ fn owner_preview_binds_exact_wording_and_scope_and_withdrawal_keeps_local_advice
         .output()?;
     assert_eq!(wrong.status.code(), Some(4), "{wrong:?}");
     missing(&f, &other, &id)?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     let mut apply = args.to_vec();
     apply.extend(["--apply", token]);
     let local = f.ok(&apply)?;
@@ -747,7 +747,7 @@ fi
 
 #[test]
 fn discussion_proposes_a_linked_entry_and_the_observer_reviews_it_after_restart() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.add("Agree on atomic writes")?;
     f.ok(&[
         "model-default",
@@ -825,7 +825,7 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
     );
 
     fs::write(f.scratch.path().join("planning-entry"), &proposed)?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     f.db()?
         .connection()
         .execute("UPDATE knowledge_catalogs SET due_at_ms=1", [])?;
@@ -860,7 +860,7 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
 
 #[test]
 fn rejected_discussion_knowledge_keeps_the_answer_brief_and_note() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     f.add("Choose checkpoint recovery")?;
     f.ok(&[
         "model-default",
@@ -985,7 +985,7 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
         f.ok(&["knowledge", "search", "atomic", "--all"])?["entries"],
         serde_json::json!([])
     );
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
@@ -1014,13 +1014,13 @@ fn knowledge_schedule_cli_sets_hours_and_disables_review() -> Result {
     assert_eq!(disabled["schedule"]["interval_ms"], 0);
     assert!(disabled["schedule"]["due_at_ms"].is_null());
     assert_eq!(f.ok(&["knowledge", "schedule"])?, disabled);
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
 fn periodic_review_narrows_shared_advice_and_keeps_the_project_card() -> Result {
-    let f = Fixture::new()?;
+    let f = Fixture::with_observer()?;
     let other = f.second_project("another")?;
     f.ok(&[
         "model-default",
@@ -1054,7 +1054,7 @@ printf '{"type":"item.completed","item":{"type":"agent_message","text":"{\\"deci
 printf '%s\n' '{"type":"turn.completed","usage":{}}'
 "#,
     )?;
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     f.db()?
         .connection()
         .execute("UPDATE knowledge_catalogs SET due_at_ms=1", [])?;
@@ -1080,6 +1080,6 @@ printf '%s\n' '{"type":"turn.completed","usage":{}}'
             .any(|record| record["action"] == "sharing_narrowed_to_project"
                 && record["actor_kind"] == "ai")
     );
-    f.ok(&["shutdown"])?;
+    f.shutdown()?;
     Ok(())
 }

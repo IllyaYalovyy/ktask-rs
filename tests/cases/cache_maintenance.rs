@@ -418,7 +418,6 @@ fn lost_runner_reaps_maintenance_and_resume_checks_its_worktree() -> Result {
 
 fn interrupt_maintenance(kill: bool) -> Result {
     let f = Fixture::new()?;
-    let _observer = super::hold_fixture_observer(&f)?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
     fs::write(f.root.join("target/current"), "warm")?;
