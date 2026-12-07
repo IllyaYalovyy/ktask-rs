@@ -89,6 +89,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
+│  Ops model: claude/opus / high [project override]                                                │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
@@ -100,7 +101,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -160,18 +160,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review l╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│  Build ca│A work category tells AI turns how to execute, review, validate and         │          │
-│  scratch_│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Ops model: claude/opus / high [project override]                                                │
+│  Work cat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Review l│A work category tells AI turns how to execute, review, validate and         │          │
+│  Build ca│remediate a kind of work. A project's own category overrides the user scope │          │
 │  scratch_│and the built-in code, documents and art categories of the same name;       │          │
-│  artifact│choose one on a task's form.                                                │          │
+│  scratch_│choose one on a task's form.                                                │          │
 │  artifact│                                                                            │          │
 │  artifact│Categories:                                                                 │          │
-│  output_b│code · built-in scope · project checks apply · Source code: project checks  │          │
-│  output_r│gate it and the diff is held to the Clean Code bar.                         │          │
-│  runner_l│documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
+│  artifact│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  output_b│gate it and the diff is held to the Clean Code bar.                         │          │
+│  output_r│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  runner_l│and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Changes reach only tasks defined afterwards; a task revision keeps the      │          │
@@ -231,18 +231,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ New category ──────────────────────────────────────────────────────────────╮          │
 │  Remediat│A new category starts as a copy of the code category; change what differs.  │          │
-│  Work cat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Review l│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Build ca│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  scratch_│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Ops mode│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
+│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
 │  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
-│  artifact│around every template and cannot be edited here.                            │          │
+│  scratch_│around every template and cannot be edited here.                            │          │
 │  artifact│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
-│  output_b│documents or art-only work.                                                 │          │
-│  output_r│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  runner_l│labelled; nothing is saved until Save.                                      │          │
-│          │Category name                                                               │          │
+│  artifact│documents or art-only work.                                                 │          │
+│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_r│labelled; nothing is saved until Save.                                      │          │
+│  runner_l│Category name                                                               │          │
 │          │▏                                                                           │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
@@ -302,18 +302,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m╭ New category ──────────────────────────────────────────────────────────────╮          │
 │  Validati│A new category starts as a copy of the code category; change what differs.  │          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art                                                                  │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art                                                                  │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -373,18 +373,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
 │  Validati│safety or data, performance, or long-term maintenance, for example a test   │          │
 │  Remediat│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│  Work cat│instead of reused, structure that makes the next change harder, or a        │          │
-│  Review l│criterion without proof. Each critical finding must identify file:line, a   │          │
-│  Build ca│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│  scratch_│focused correction. Review the full diff once and report all substantiated  │          │
+│  Ops mode│instead of reused, structure that makes the next change harder, or a        │          │
+│  Work cat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Review l│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Build ca│focused correction. Review the full diff once and report all substantiated  │          │
 │  scratch_│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│  artifact│judged on their merits, not rejected merely for touching another file.      │          │
+│  scratch_│judged on their merits, not rejected merely for touching another file.      │          │
 │  artifact│Task: Existing                                                              │          │
 │  artifact│Goal: Goal with {{context}} kept literally                                  │          │
-│  output_b│Criteria:                                                                   │          │
-│  output_r│1. First                                                                    │          │
-│  runner_l│2. Second                                                                   │          │
-│          │Context:                                                                    │          │
+│  artifact│Criteria:                                                                   │          │
+│  output_b│1. First                                                                    │          │
+│  output_r│2. Second                                                                   │          │
+│  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
 │          │plan and answered questions]                                                │          │
@@ -444,18 +444,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
 │  Validati│safety or data, performance, or long-term maintenance, for example a test   │          │
 │  Remediat│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│  Work cat│instead of reused, structure that makes the next change harder, or a        │          │
-│  Review l│criterion without proof. Each critical finding must identify file:line, a   │          │
-│  Build ca│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│  scratch_│focused correction. Review the full diff once and report all substantiated  │          │
+│  Ops mode│instead of reused, structure that makes the next change harder, or a        │          │
+│  Work cat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Review l│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Build ca│focused correction. Review the full diff once and report all substantiated  │          │
 │  scratch_│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│  artifact│judged on their merits, not rejected merely for touching another file.      │          │
+│  scratch_│judged on their merits, not rejected merely for touching another file.      │          │
 │  artifact│Task: Existing                                                              │          │
 │  artifact│Goal: Goal with {{context}} kept literally                                  │          │
-│  output_b│Criteria:                                                                   │          │
-│  output_r│1. First                                                                    │          │
-│  runner_l│2. Second                                                                   │          │
-│          │Context:                                                                    │          │
+│  artifact│Criteria:                                                                   │          │
+│  output_b│1. First                                                                    │          │
+│  output_r│2. Second                                                                   │          │
+│  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
 │          │plan and answered questions]                                                │          │
@@ -515,18 +515,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
 │  Validati│safety or data, performance, or long-term maintenance, for example a test   │          │
 │  Remediat│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│  Work cat│instead of reused, structure that makes the next change harder, or a        │          │
-│  Review l│criterion without proof. Each critical finding must identify file:line, a   │          │
-│  Build ca│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│  scratch_│focused correction. Review the full diff once and report all substantiated  │          │
+│  Ops mode│instead of reused, structure that makes the next change harder, or a        │          │
+│  Work cat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Review l│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Build ca│focused correction. Review the full diff once and report all substantiated  │          │
 │  scratch_│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│  artifact│judged on their merits, not rejected merely for touching another file.      │          │
+│  scratch_│judged on their merits, not rejected merely for touching another file.      │          │
 │  artifact│Task: Existing                                                              │          │
 │  artifact│Goal: Goal with {{context}} kept literally                                  │          │
-│  output_b│Criteria:                                                                   │          │
-│  output_r│1. First                                                                    │          │
-│  runner_l│2. Second                                                                   │          │
-│          │Context:                                                                    │          │
+│  artifact│Criteria:                                                                   │          │
+│  output_b│1. First                                                                    │          │
+│  output_r│2. Second                                                                   │          │
+│  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
 │          │plan and answered questions]                                                │          │
@@ -586,18 +586,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│impact. Mark a finding critical only when it harms correctness, behavior,   │          │
 │  Validati│safety or data, performance, or long-term maintenance, for example a test   │          │
 │  Remediat│that cannot fail or does not exercise what it claims, logic duplicated      │          │
-│  Work cat│instead of reused, structure that makes the next change harder, or a        │          │
-│  Review l│criterion without proof. Each critical finding must identify file:line, a   │          │
-│  Build ca│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
-│  scratch_│focused correction. Review the full diff once and report all substantiated  │          │
+│  Ops mode│instead of reused, structure that makes the next change harder, or a        │          │
+│  Work cat│criterion without proof. Each critical finding must identify file:line, a   │          │
+│  Review l│reachable trigger or demonstrated maintenance cost, the consequence, and a  │          │
+│  Build ca│focused correction. Review the full diff once and report all substantiated  │          │
 │  scratch_│blockers together. Diagnostic changes that a repair plan authorizes are     │          │
-│  artifact│judged on their merits, not rejected merely for touching another file.      │          │
+│  scratch_│judged on their merits, not rejected merely for touching another file.      │          │
 │  artifact│Task: Existing                                                              │          │
 │  artifact│Goal: Goal with {{context}} kept literally                                  │          │
-│  output_b│Criteria:                                                                   │          │
-│  output_r│1. First                                                                    │          │
-│  runner_l│2. Second                                                                   │          │
-│          │Context:                                                                    │          │
+│  artifact│Criteria:                                                                   │          │
+│  output_b│1. First                                                                    │          │
+│  output_r│2. Second                                                                   │          │
+│  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
 │          │review scope, check results, evidence paths, earlier findings, the repair   │          │
 │          │plan and answered questions]                                                │          │
@@ -657,6 +657,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
+│  Ops model: claude/opus / high [project override]                                                │
 │  Work categories: 0 project overrides · 1 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
@@ -668,7 +669,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -728,18 +728,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Work cat╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│  Review l│A work category tells AI turns how to execute, review, validate and         │          │
-│  Build ca│remediate a kind of work. A project's own category overrides the user scope │          │
-│  scratch_│and the built-in code, documents and art categories of the same name;       │          │
+│  Ops mode╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Work cat│A work category tells AI turns how to execute, review, validate and         │          │
+│  Review l│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Build ca│and the built-in code, documents and art categories of the same name;       │          │
 │  scratch_│choose one on a task's form.                                                │          │
-│  artifact│                                                                            │          │
+│  scratch_│                                                                            │          │
 │  artifact│Categories:                                                                 │          │
 │  artifact│code · built-in scope · project checks apply · Source code: project checks  │          │
-│  output_b│gate it and the diff is held to the Clean Code bar.                         │          │
-│  output_r│documents · built-in scope · project checks do not apply · Documents, plans │          │
-│  runner_l│and other non-code files: no project checks.                                │          │
-│          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
+│  artifact│gate it and the diff is held to the Clean Code bar.                         │          │
+│  output_b│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  output_r│and other non-code files: no project checks.                                │          │
+│  runner_l│art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Banner · user scope · project checks do not apply · Test category           │          │
 │          │Poster art · user scope · project checks do not apply · Print posters       │          │
@@ -799,18 +799,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -870,18 +870,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Banner▏                                                                     │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Banner▏                                                                     │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -941,18 +941,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Work categories: 0 project overrides · 1 user · 3 built-in                                      │
-│  Review l╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│  Build ca│A work category tells AI turns how to execute, review, validate and         │          │
-│  scratch_│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Ops model: claude/opus / high [project override]                                                │
+│  Work cat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Review l│A work category tells AI turns how to execute, review, validate and         │          │
+│  Build ca│remediate a kind of work. A project's own category overrides the user scope │          │
 │  scratch_│and the built-in code, documents and art categories of the same name;       │          │
-│  artifact│choose one on a task's form.                                                │          │
+│  scratch_│choose one on a task's form.                                                │          │
 │  artifact│                                                                            │          │
 │  artifact│Categories:                                                                 │          │
-│  output_b│code · built-in scope · project checks apply · Source code: project checks  │          │
-│  output_r│gate it and the diff is held to the Clean Code bar.                         │          │
-│  runner_l│documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
+│  artifact│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  output_b│gate it and the diff is held to the Clean Code bar.                         │          │
+│  output_r│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  runner_l│and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Poster art · user scope · project checks do not apply · Print posters       │          │
@@ -1012,18 +1012,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (user) ────────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -1083,6 +1083,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
+│  Ops model: claude/opus / high [project override]                                                │
 │  Work categories: 1 project override · 0 user · 3 built-in                                       │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
@@ -1094,7 +1095,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1154,18 +1154,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Work categories: 1 project override · 0 user · 3 built-in                                       │
-│  Review l╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│  Build ca│A work category tells AI turns how to execute, review, validate and         │          │
-│  scratch_│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Ops model: claude/opus / high [project override]                                                │
+│  Work cat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Review l│A work category tells AI turns how to execute, review, validate and         │          │
+│  Build ca│remediate a kind of work. A project's own category overrides the user scope │          │
 │  scratch_│and the built-in code, documents and art categories of the same name;       │          │
-│  artifact│choose one on a task's form.                                                │          │
+│  scratch_│choose one on a task's form.                                                │          │
 │  artifact│                                                                            │          │
 │  artifact│Categories:                                                                 │          │
-│  output_b│code · built-in scope · project checks apply · Source code: project checks  │          │
-│  output_r│gate it and the diff is held to the Clean Code bar.                         │          │
-│  runner_l│documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
+│  artifact│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  output_b│gate it and the diff is held to the Clean Code bar.                         │          │
+│  output_r│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  runner_l│and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Poster art · project scope · project checks apply · Print posters           │          │
@@ -1225,18 +1225,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -1296,18 +1296,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art                                                                  │          │
+│  artifact│Preview shows the effective prompt for task #1, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art                                                                  │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -1509,6 +1509,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
+│  Ops model: claude/opus / high [project override]                                                │
 │  Work categories: 1 project override · 0 user · 3 built-in                                       │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
@@ -1520,7 +1521,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
@@ -1580,18 +1580,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
-│  Work categories: 1 project override · 0 user · 3 built-in                                       │
-│  Review l╭ Work categories ───────────────────────────────────────────────────────────╮          │
-│  Build ca│A work category tells AI turns how to execute, review, validate and         │          │
-│  scratch_│remediate a kind of work. A project's own category overrides the user scope │          │
+│  Ops model: claude/opus / high [project override]                                                │
+│  Work cat╭ Work categories ───────────────────────────────────────────────────────────╮          │
+│  Review l│A work category tells AI turns how to execute, review, validate and         │          │
+│  Build ca│remediate a kind of work. A project's own category overrides the user scope │          │
 │  scratch_│and the built-in code, documents and art categories of the same name;       │          │
-│  artifact│choose one on a task's form.                                                │          │
+│  scratch_│choose one on a task's form.                                                │          │
 │  artifact│                                                                            │          │
 │  artifact│Categories:                                                                 │          │
-│  output_b│code · built-in scope · project checks apply · Source code: project checks  │          │
-│  output_r│gate it and the diff is held to the Clean Code bar.                         │          │
-│  runner_l│documents · built-in scope · project checks do not apply · Documents, plans │          │
-│          │and other non-code files: no project checks.                                │          │
+│  artifact│code · built-in scope · project checks apply · Source code: project checks  │          │
+│  output_b│gate it and the diff is held to the Clean Code bar.                         │          │
+│  output_r│documents · built-in scope · project checks do not apply · Documents, plans │          │
+│  runner_l│and other non-code files: no project checks.                                │          │
 │          │art · built-in scope · project checks do not apply · Images, icons, sound   │          │
 │          │and other assets: no project checks; judged on the deliverables.            │          │
 │          │Poster art · project scope · project checks apply · Print posters           │          │
@@ -1651,18 +1651,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validati╭ Category Poster art (project) ─────────────────────────────────────────────╮          │
 │  Remediat│Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │          │
-│  Work cat│Task fields and context are always delivered; a placeholder only chooses    │          │
-│  Review l│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
-│  Build ca│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
-│  scratch_│The supervisor's rules, evidence handling and response schema are added     │          │
+│  Ops mode│Task fields and context are always delivered; a placeholder only chooses    │          │
+│  Work cat│where. {{context}} is runtime-only: previews show a labelled stand-in.      │          │
+│  Review l│In a template line, \n is a line break; write \{{ for a literal {{.         │          │
+│  Build ca│The supervisor's rules, evidence handling and response schema are added     │          │
 │  scratch_│around every template and cannot be edited here.                            │          │
-│  artifact│Save in the project scope to override a user or built-in category of the    │          │
+│  scratch_│Save in the project scope to override a user or built-in category of the    │          │
 │  artifact│same name for this project only. Choose Project checks Do not apply for     │          │
 │  artifact│documents or art-only work.                                                 │          │
-│  output_b│Preview shows the effective prompt for task #2, with runtime-only parts     │          │
-│  output_r│labelled; nothing is saved until Save.                                      │          │
-│  runner_l│Category name                                                               │          │
-│          │Poster art▏                                                                 │          │
+│  artifact│Preview shows the effective prompt for task #2, with runtime-only parts     │          │
+│  output_b│labelled; nothing is saved until Save.                                      │          │
+│  output_r│Category name                                                               │          │
+│  runner_l│Poster art▏                                                                 │          │
 │          │Action                                                                      │          │
 │          │< Save >   click / Space to change                                          │          │
 │          │Save in                                                                     │          │
@@ -1722,6 +1722,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [project override]                                             │
 │  Validation model: claude/opus / high [project override]                                         │
 │  Remediation model: claude/opus / high [project override]                                        │
+│  Ops model: claude/opus / high [project override]                                                │
 │  Work categories: 0 project overrides · 1 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
@@ -1733,7 +1734,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                         │
 │  output_rows: 100000 rows [built-in]                                                             │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                      │
-│                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │
 │                                                                                                  │

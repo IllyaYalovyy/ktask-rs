@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │                                                                            │                                        │
 │                                        │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                                        │
 ╰────────────────────────────────────────│                                                                            │────────────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Results│                                                                            │[? Help] [q Quit]
+[r Recheck] [p Pause] [s Stop] [o Results│                                                                            │[? Help] [q Quit] [O Ask ops]
                                          ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

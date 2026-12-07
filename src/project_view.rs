@@ -494,13 +494,16 @@ pub(crate) fn inspect_attempt(
     else {
         return String::new();
     };
-    let outcome = record
-        .outcome
-        .as_deref()
-        .unwrap_or("No outcome recorded")
-        .lines()
-        .next()
-        .unwrap_or_default();
+    let outcome = outcome_line(record).unwrap_or_else(|| {
+        record
+            .outcome
+            .as_deref()
+            .unwrap_or("No outcome recorded")
+            .lines()
+            .next()
+            .unwrap_or_default()
+            .to_owned()
+    });
     let truncated = record
         .truncated_evidence
         .as_ref()
@@ -543,6 +546,8 @@ pub(crate) fn inspect_attempt(
             .report
             .as_deref()
             .filter(|report| Some(*report) != record.outcome.as_deref())
+            // The sentence above stands in for it.
+            .filter(|_| record.summary.is_none())
             .map_or(String::new(), |report| format!(
                 "Supervisor outcome: {}\n",
                 report.lines().next().unwrap_or_default()
@@ -568,6 +573,14 @@ pub(crate) fn inspect_attempt(
             .join("\n"),
         task_text::task(task, Detail::Overview, str::to_owned).trim_end(),
     )
+}
+
+/// Ops' sentence for an attempt, marked as its own.
+fn outcome_line(record: &domain::Attempt) -> Option<String> {
+    record
+        .summary
+        .as_deref()
+        .map(|sentence| format!("{sentence} (ops summary)"))
 }
 
 /// The details body of a task without the attempt asked for.
@@ -650,13 +663,22 @@ pub(crate) fn history_details(
             let _ = writeln!(text, "Resolved by: {actor}");
         }
     }
+    for (number, sentence, _) in task
+        .summarized()
+        .filter(|(number, ..)| *number < task.attempts.len())
+    {
+        let _ = writeln!(text, "Attempt {number}: {sentence} (ops summary)");
+    }
     if let Some(last) = task.attempts.last() {
         let _ = writeln!(
             text,
             "Last attempt #{}: {} · {}",
             last.id,
             last.state,
-            last.outcome.as_deref().unwrap_or("No outcome recorded")
+            outcome_line(last).unwrap_or_else(|| last
+                .outcome
+                .clone()
+                .unwrap_or_else(|| "No outcome recorded".into()))
         );
         if let Some(evidence) = &last.truncated_evidence {
             let _ = writeln!(text, "{}", evidence.label());
@@ -672,7 +694,9 @@ pub(crate) fn history_details(
             task.attempts.len(),
             selected.state,
         );
+        // A summarized attempt already has its sentence above.
         if selected_attempt + 1 < task.attempts.len()
+            && selected.summary.is_none()
             && let Some(outcome) = &selected.outcome
         {
             let _ = writeln!(text, "{outcome}");

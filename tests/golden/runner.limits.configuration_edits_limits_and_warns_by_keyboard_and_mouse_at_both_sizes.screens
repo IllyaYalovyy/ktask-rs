@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
-│                                                                                                                      │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -138,15 +138,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
 │  Validation model: │738 bytes                                                                   │                    │
 │  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
-│  Work categories: 0│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
-│  Review lens overri│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
-│  Build cache: Off  │successful task needed                                                      │                    │
-│  scratch_bytes: 429│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
-│  scratch_entries: 2│successful task needed                                                      │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b│Limit to edit                                                               │                    │
-│  artifact_attempt_f│< scratch_bytes >   click / Space to change                                 │                    │
-│  output_bytes: 6710│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Ops model: claude/│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
+│  Work categories: 0│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
+│  Review lens overri│successful task needed                                                      │                    │
+│  Build cache: Off  │Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+│  scratch_bytes: 429│successful task needed                                                      │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│Limit to edit                                                               │                    │
+│  artifact_attempt_b│< scratch_bytes >   click / Space to change                                 │                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Mouse               │                                                                            │                    │
 │Enabled             │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -175,15 +175,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│                                                                            │                    │
 │  Validation model: │Instance default value (blank = built-in)                                   │                    │
 │  Remediation model:│6                                                                           │                    │
-│  Work categories: 0│Instance default ceiling (blank = built-in)                                 │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Instance default ceiling (blank = built-in)                                 │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │  artifact_attempt_files: ! 6 files [instance default]                                                                │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -212,6 +212,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -220,7 +221,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │  artifact_attempt_files: ! 6 files [project override]                                                                │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -249,15 +249,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│output_bytes: 67108864 bytes (built-in) · ceiling 268435456 bytes · used    │                    │
 │  Validation model: │738 bytes                                                                   │                    │
 │  Remediation model:│output_rows: 100000 rows (built-in) · ceiling 400000 rows · used 8 rows     │                    │
-│  Work categories: 0│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
-│  Review lens overri│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
-│  Build cache: Off  │successful task needed                                                      │                    │
-│  scratch_bytes: 429│Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
-│  scratch_entries: 2│successful task needed                                                      │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b│Limit to edit                                                               │                    │
-│  artifact_attempt_f│< scratch_bytes >   click / Space to change                                 │                    │
-│  output_bytes: 6710│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Ops model: claude/│runner_log_bytes: 8388608 bytes (built-in) · ceiling 33554432 bytes         │                    │
+│  Work categories: 0│Warning: artifact_attempt_bytes is 3 bytes, less than twice the 3 bytes a   │                    │
+│  Review lens overri│successful task needed                                                      │                    │
+│  Build cache: Off  │Warning: artifact_attempt_files is 6 files, less than twice the 4 files a   │                    │
+│  scratch_bytes: 429│successful task needed                                                      │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte│Limit to edit                                                               │                    │
+│  artifact_attempt_b│< scratch_bytes >   click / Space to change                                 │                    │
+│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │Mouse               │                                                                            │                    │
 │Enabled             │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -286,15 +286,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│                                                                            │                    │
 │  Validation model: │Instance default value (blank = built-in)                                   │                    │
 │  Remediation model:│6                                                                           │                    │
-│  Work categories: 0│Instance default ceiling (blank = built-in)                                 │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  artifact_file_byte│                                                                            │                    │
-│  artifact_attempt_b╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Instance default ceiling (blank = built-in)                                 │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  scratch_entries: 2│                                                                            │                    │
+│  artifact_file_byte╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │  artifact_attempt_files: ! 6 files [project override]                                                                │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -323,6 +323,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -331,7 +332,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: ! 3 bytes [project override]                                                                │
 │  artifact_attempt_files: ! 7 files [project override]                                                                │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -680,13 +680,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
+│  Work categories: 0 project overrides · 0 user · 3 built-in        │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in  │
 │  Build cache: Off                                                  │
 │  scratch_bytes: 4294967296 bytes [built-in]                        │
 │  scratch_entries: 200000 entries [built-in]                        │
 │  artifact_file_bytes: 134217728 bytes [built-in]                   │
 │› artifact_attempt_bytes: ! 3 bytes [project override]              │
-│  artifact_attempt_files: ! 7 files [project override]              │
 │artifact_attempt_bytes                                              │
 │Value: 3 bytes [project override] · Ceiling: 12 bytes               │
 │                                                                    │

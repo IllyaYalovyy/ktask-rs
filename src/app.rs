@@ -60,6 +60,10 @@ pub enum Action {
     Copy,
     /// The current task's forward move: Run, Resume, Retry, or Answer when it needs input.
     Run,
+    /// The stored text behind the ops summaries of the selected task.
+    FullText,
+    /// Ask ops, in plain words, to stop, resume, retry or recheck the current task.
+    AskOps,
     Readiness,
     Pause,
     /// Return the task to Pending; its attempt ends and its changes are stashed.
@@ -759,6 +763,9 @@ impl App {
         if code == KeyCode::Char('d') && self.enabled(Action::Discussion) {
             return Some(Action::Discussion);
         }
+        if code == KeyCode::Char('!') {
+            return self.enabled(Action::FullText).then_some(Action::FullText);
+        }
         if code == KeyCode::Char('+') {
             return self
                 .enabled(Action::RaiseResume)
@@ -768,6 +775,7 @@ impl App {
             View::Current => match code {
                 KeyCode::Char('u') => Some(Action::Readiness),
                 KeyCode::Char('r') => Some(Action::Run),
+                KeyCode::Char('O') => Some(Action::AskOps),
                 KeyCode::Char('B') => Some(Action::SetStopAfter),
                 KeyCode::Char('p') => Some(Action::Pause),
                 KeyCode::Char('s') => Some(Action::Stop),

@@ -54,6 +54,7 @@ pub(crate) struct StoredWorkspace {
     pending_control: Option<PendingControl>,
     pending_queue_launch: Option<ExecutionSession>,
     pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
+    ops_job: Option<Job<(), (crate::runner::ops::Request, crate::runner::ops::Understood)>>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
@@ -111,6 +112,7 @@ impl StoredWorkspace {
             pending_control: None,
             pending_queue_launch: None,
             pr_check: None,
+            ops_job: None,
             saved_notice: None,
             launch_issue: None,
             review_required: false,
@@ -445,10 +447,88 @@ impl StoredWorkspace {
         self.start(screen, false);
     }
 
-    /// `restarted` marks the start that completes a Restart.
-    fn start(&mut self, screen: &mut Screen, restarted: bool) {
+    fn ask_ops(&mut self, screen: &Screen, words: &str) -> Result<Dialog, String> {
+        let request = crate::runner::ops::request(&mut self.service, words)
+            .map_err(|error| error.to_string())?;
+        let paths = screen.instance.paths().map_err(|e| e.to_string())?;
+        self.ops_job = Some(Job::spawn((), move |stop| {
+            let understood = request.understand(&paths, || Ok(!stop.load(Ordering::Relaxed)));
+            (request, understood)
+        }));
+        Ok(Dialog::new(
+            DialogKind::OpsPending,
+            "Ops is reading the request",
+            "Cancel stops it and changes nothing. Timeout: 60 seconds.",
+            vec![],
+        ))
+    }
+
+    fn poll_ops(&mut self, screen: &mut Screen) -> bool {
+        let Some(job) = &self.ops_job else {
+            return false;
+        };
+        if !matches!(
+            screen.dialog.as_ref().map(|d| &d.kind),
+            Some(DialogKind::OpsPending)
+        ) {
+            self.ops_job.take();
+            return true;
+        }
+        if !job.is_finished() {
+            return false;
+        }
+        let mut job = self.ops_job.take().expect("ops job");
+        screen.dialog = None;
+        let result = job
+            .join()
+            .map_err(|_| "Ops worker panicked".to_owned())
+            .and_then(|(request, understood)| self.obey(screen, &request, understood));
+        if let Err(error) = result {
+            let _ = self.reload(screen);
+            screen.message(error);
+        }
+        true
+    }
+
+    /// Carry out what ops understood with the command this screen's own control uses.
+    fn obey(
+        &mut self,
+        screen: &mut Screen,
+        request: &crate::runner::ops::Request,
+        understood: crate::runner::ops::Understood,
+    ) -> Result<(), String> {
+        let order = crate::runner::ops::decide(&mut self.service, request, understood)
+            .map_err(|error| error.to_string())?;
+        self.reload(screen)?;
+        let id = order.target.id as usize;
+        let owner = order
+            .begin(&mut self.service)
+            .map_err(|error| error.to_string())?;
+        let done = if order.action == domain::lifecycle::Action::Stop {
+            self.control(screen, Action::Stop, id, order.target, &order.reason)
+        } else {
+            self.start(screen, false).map_or(Ok(()), Err)
+        };
+        order
+            .finish(
+                &mut self.service,
+                owner,
+                done.as_ref().err().map(String::as_str),
+            )
+            .map_err(|error| error.to_string())?;
+        done?;
+        let outcome = self
+            .saved_notice
+            .take()
+            .unwrap_or_else(|| screen.notice.clone());
+        self.committed(screen, &format!("Ops: {outcome}"));
+        Ok(())
+    }
+
+    /// `restarted` marks the start that completes a Restart. Returns the refusal shown.
+    fn start(&mut self, screen: &mut Screen, restarted: bool) -> Option<String> {
         if self.pending_queue_launch.is_some() {
-            return;
+            return None;
         }
         if screen
             .current()
@@ -466,16 +546,19 @@ impl StoredWorkspace {
                 });
             match result {
                 Ok(()) => self.committed(screen, "Dependency recheck started"),
-                Err(error) => screen.message(error),
+                Err(error) => {
+                    screen.message(error.clone());
+                    return Some(error);
+                }
             }
-            return;
+            return None;
         }
         if screen.current().is_some_and(Task::awaits_answer) {
             match self.open(screen, Action::Answer) {
                 Ok(dialog) => screen.dialog = dialog,
                 Err(error) => screen.message(error),
             }
-            return;
+            return None;
         }
         let result = screen
             .instance
@@ -510,9 +593,11 @@ impl StoredWorkspace {
                         screen.dialog = Some(dialog);
                     }
                 }
-                screen.message(error);
+                screen.message(error.clone());
+                return Some(error);
             }
         }
+        None
     }
 
     fn poll_queue_launch(&mut self, screen: &mut Screen) -> bool {
@@ -717,12 +802,11 @@ impl StoredWorkspace {
     fn control(
         &mut self,
         screen: &mut Screen,
-        dialog: &Dialog,
         action: Action,
         id: usize,
         target: VersionedTask,
+        reason: &str,
     ) -> Result<(), String> {
-        let reason = dialog.get(forms::REASON).to_owned();
         let running = self
             .stored
             .get(&id)
@@ -742,7 +826,7 @@ impl StoredWorkspace {
                         Action::Stop => domain::lifecycle::Action::Stop,
                         _ => domain::lifecycle::Action::MarkDone,
                     },
-                    &reason,
+                    reason,
                 )
                 .map_err(|e| e.to_string())?;
             self.pending_control = Some(PendingControl { action, id });
@@ -757,11 +841,11 @@ impl StoredWorkspace {
         } else {
             let paths = screen.instance.paths().map_err(|error| error.to_string())?;
             let saved = if action == Action::Restart {
-                crate::runner::control::restart(&mut self.service, &paths, target, &reason)
+                crate::runner::control::restart(&mut self.service, &paths, target, reason)
             } else if action == Action::Stop {
-                crate::runner::control::stop(&mut self.service, &paths, target, &reason)
+                crate::runner::control::stop(&mut self.service, &paths, target, reason)
             } else {
-                crate::runner::control::mark_done(&mut self.service, target, &reason)
+                crate::runner::control::mark_done(&mut self.service, target, reason)
             }
             .map_err(|e| e.to_string())?;
             self.saved_notice = Some(control_notice(target.id, action, saved.stash));
@@ -972,14 +1056,16 @@ impl StoredWorkspace {
         let expected = dialog.expected;
         let target = || expected.ok_or_else(|| "Missing task version; reopen the form".to_owned());
         match dialog.kind.clone() {
-            DialogKind::BreakdownPending | DialogKind::QueueReviewPending => return Ok(false),
+            DialogKind::BreakdownPending
+            | DialogKind::QueueReviewPending
+            | DialogKind::OpsPending => return Ok(false),
             DialogKind::Stop(id) | DialogKind::Restart(id) | DialogKind::MarkDone(id) => {
                 let action = match dialog.kind {
                     DialogKind::Stop(_) => Action::Stop,
                     DialogKind::Restart(_) => Action::Restart,
                     _ => Action::MarkDone,
                 };
-                self.control(screen, dialog, action, id, target()?)?
+                self.control(screen, action, id, target()?, dialog.get(forms::REASON))?
             }
             DialogKind::CancelTask(_) => self
                 .service
@@ -1042,6 +1128,8 @@ impl StoredWorkspace {
             | DialogKind::Help
             | DialogKind::Stats
             | DialogKind::Events
+            | DialogKind::FullText
+            | DialogKind::OpsRequest
             // The application applies these: they act on projects, not on this one's tasks.
             | DialogKind::RegisterProject
             | DialogKind::MoveProject
@@ -1339,6 +1427,9 @@ impl Backend for StoredWorkspace {
                     .map(|dialog| project_view::with_version(dialog, &self.stored, task.id))
             }),
             Action::Answer => self.answer_form(screen)?,
+            Action::AskOps => screen
+                .current()
+                .map(|task| forms::ask_ops(task.id, &task.definition().title)),
             Action::DeclineDependency => self.decline_form(screen)?,
             Action::Help => Some(forms::help(&format!(
                 "Changes save immediately. {}",
@@ -1411,6 +1502,10 @@ impl Backend for StoredWorkspace {
             DialogKind::Limits(_) | DialogKind::Limit { .. }
         ) {
             return self.save_limits_form(screen, dialog);
+        }
+        if matches!(dialog.kind, DialogKind::OpsRequest) {
+            *dialog = self.ask_ops(screen, dialog.get(forms::REQUEST))?;
+            return Ok(false);
         }
         if let DialogKind::RaiseLimit(id) = dialog.kind {
             return self.raise_and_resume(screen, dialog, id);
@@ -1488,6 +1583,7 @@ impl Backend for StoredWorkspace {
             || self.poll_proposal(screen)
             || self.poll_queue_review(screen)
             || self.poll_control(screen)
+            || self.poll_ops(screen)
         {
             return true;
         }

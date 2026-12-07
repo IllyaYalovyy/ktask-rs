@@ -1,4 +1,7 @@
-use crate::application::{Definition, ROLES, Task, retention::LaunchStoragePause};
+use crate::{
+    application::{Definition, ROLES, Task, retention::LaunchStoragePause},
+    presentation::task_text::Detail,
+};
 use serde_json::{Value, json};
 
 pub struct Reply {
@@ -27,10 +30,16 @@ impl Reply {
         }
         self
     }
-    pub fn task(task: &Task) -> Self {
+    /// `raw` prints the stored failure texts in place of ops' sentences.
+    pub fn task(task: &Task, raw: bool) -> Self {
+        let detail = if raw { Detail::Raw } else { Detail::Full };
+        let mut text = crate::presentation::task_text::task(task, detail, safe);
+        if !raw && task.attempts.iter().any(|a| a.summary.is_some()) {
+            text.push_str(&format!("Full text: ktask show {} --raw\n", task.id));
+        }
         Self {
             data: task_value(task),
-            text: task_text(task),
+            text,
         }
     }
     pub fn list(tasks: &[Task]) -> Self {
@@ -43,7 +52,7 @@ impl Reply {
                     .iter()
                     .map(|t| {
                         format!(
-                            "{}\tv{}\t{}\t{}\t{}{}\n",
+                            "{}\tv{}\t{}\t{}\t{}{}{}\n",
                             t.id,
                             t.version,
                             t.state().label(),
@@ -53,13 +62,18 @@ impl Reply {
                                 " [Stop after completion]"
                             } else {
                                 ""
-                            }
+                            },
+                            latest_summary(t).map_or(String::new(), |s| format!("\t{}", safe(s))),
                         )
                     })
                     .collect()
             },
         }
     }
+}
+/// Ops' sentence for what the task's latest attempt asks the owner to read.
+fn latest_summary(task: &Task) -> Option<&str> {
+    task.attempts.last().and_then(|a| a.summary.as_deref())
 }
 pub fn safe(s: &str) -> String {
     s.chars()
@@ -84,7 +98,7 @@ pub fn summary(task: &Task) -> Value {
     let selected = task.definition();
     let pending = task.pending_revision();
     let state = task.state();
-    json!({"id":task.id,"version":task.version,"state":state,"actions":state.actions().iter().map(|a| a.label()).collect::<Vec<_>>(),"lifecycle":task.lifecycle,"status":task.status,"order_key":task.order_key,"stop_after_completion":task.stop_after_completion,
+    json!({"id":task.id,"version":task.version,"state":state,"summary":latest_summary(task),"actions":state.actions().iter().map(|a| a.label()).collect::<Vec<_>>(),"lifecycle":task.lifecycle,"status":task.status,"order_key":task.order_key,"stop_after_completion":task.stop_after_completion,
         "discussion_messages":task.discussion.total,"new_discussion_messages":task.discussion.new,"remediated":task.remediated,
         "title":selected.definition.title,"kind":selected.definition.kind,"category":selected.definition.category,"lenses":selected.definition.lenses,"selected_revision":selected.number,"pending_revision":pending.map(|r| r.number), "attempts_used":task.attempts_used,
         "origin_task_id":task.origin_task_id,"origin_attempt_id":task.origin_attempt_id,"follow_ups":task.follow_ups.iter().map(|(id,title)| json!({"id":id,"title":title})).collect::<Vec<_>>()})
@@ -125,7 +139,4 @@ pub fn task_value(task: &Task) -> Value {
     object.insert("dependency_history".into(), json!(task.dependency_history));
     object.insert("output_limit_per_attempt".into(), json!(2000));
     value
-}
-fn task_text(task: &Task) -> String {
-    crate::presentation::task_text::task(task, crate::presentation::task_text::Detail::Full, safe)
 }

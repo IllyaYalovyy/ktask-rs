@@ -121,6 +121,7 @@ fn available(app: &App) -> Vec<Control> {
         ScreenView::Queue => queue_controls(app),
         ScreenView::History => vec![
             ("Enter Details", Inspect),
+            ("! Full text", FullText),
             ("C Copy to queue", CopyToQueue),
             ("V Reviews", InspectSection(Section::Reviews.index())),
             ("F Failures", InspectSection(Section::Failures.index())),
@@ -144,6 +145,10 @@ fn available(app: &App) -> Vec<Control> {
         commands.push(("l Events", Events));
     }
     commands.extend([("? Help", Help), ("q Quit", Quit)]);
+    // Last, so it moves to More before any button the bar already showed.
+    if app.view == ScreenView::Current {
+        commands.push(("O Ask ops", AskOps));
+    }
     commands
         .into_iter()
         .filter(|&(_, action)| {

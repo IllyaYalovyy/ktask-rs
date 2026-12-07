@@ -18,6 +18,7 @@
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -29,7 +30,6 @@
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -63,18 +63,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│security · built-in scope · Trust boundaries, injection, permissions and    │                    │
 │  Validation model: │secrets, each with a reachable abuse.                                       │                    │
 │  Remediation model:│simplicity · built-in scope · Unrequested capabilities and speculative      │                    │
-│  Work categories: 0│design layers, each with its maintenance cost.                              │                    │
-│  Review lens overri│architecture · built-in scope · Wrong design decisions, duplicated tool or  │                    │
-│  Build cache: Off  │platform behaviour and what to delete, with the replacement.                │                    │
-│  scratch_bytes: 429│clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
-│  scratch_entries: 2│rules, each with its maintenance cost.                                      │                    │
-│  artifact_file_byte│libraries · built-in scope · Maintained library APIs that replace           │                    │
-│  artifact_attempt_b│handwritten code, and unmaintained dependencies.                            │                    │
-│  artifact_attempt_f│test-quality · built-in scope · Tests that add little proof or cost too     │                    │
-│  output_bytes: 6710│much, with effective coverage preserved.                                    │                    │
-│  output_rows: 10000│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
-│  runner_log_bytes: │instructions it was defined with.                                           │                    │
-│                    │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
+│  Ops model: claude/│design layers, each with its maintenance cost.                              │                    │
+│  Work categories: 0│architecture · built-in scope · Wrong design decisions, duplicated tool or  │                    │
+│  Review lens overri│platform behaviour and what to delete, with the replacement.                │                    │
+│  Build cache: Off  │clean-code · built-in scope · Misleading code, dead paths and repeated      │                    │
+│  scratch_bytes: 429│rules, each with its maintenance cost.                                      │                    │
+│  scratch_entries: 2│libraries · built-in scope · Maintained library APIs that replace           │                    │
+│  artifact_file_byte│handwritten code, and unmaintained dependencies.                            │                    │
+│  artifact_attempt_b│test-quality · built-in scope · Tests that add little proof or cost too     │                    │
+│  artifact_attempt_f│much, with effective coverage preserved.                                    │                    │
+│  output_bytes: 6710│Changes reach only tasks defined afterwards; a task revision keeps the      │                    │
+│  output_rows: 10000│instructions it was defined with.                                           │                    │
+│  runner_log_bytes: │Select a lens and choose Apply to edit, preview, override or delete it.     │                    │
 │                    │Placeholders: {{title}}, {{goal}}, {{criteria}}, {{category}}, {{context}}. │                    │
 │                    │Task fields and context are always delivered; a placeholder only chooses    │                    │
 │                    │where. {{context}} is runtime-only: previews show a labelled stand-in.      │                    │
@@ -108,18 +108,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│Review lens 1                                                               │                    │
 │  Validation model: │< None (ordinary review) >   click / Space to change                        │                    │
 │  Remediation model:│Review lens 2                                                               │                    │
-│  Work categories: 0│< - >   click / Space to change                                             │                    │
-│  Review lens overri│Review lens 3                                                               │                    │
-│  Build cache: Off  │< - >   click / Space to change                                             │                    │
-│  scratch_bytes: 429│Review lens 4                                                               │                    │
-│  scratch_entries: 2│< - >   click / Space to change                                             │                    │
-│  artifact_file_byte│Review lens 5                                                               │                    │
-│  artifact_attempt_b│< - >   click / Space to change                                             │                    │
-│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  runner_log_bytes: │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│< - >   click / Space to change                                             │                    │
+│  Work categories: 0│Review lens 3                                                               │                    │
+│  Review lens overri│< - >   click / Space to change                                             │                    │
+│  Build cache: Off  │Review lens 4                                                               │                    │
+│  scratch_bytes: 429│< - >   click / Space to change                                             │                    │
+│  scratch_entries: 2│Review lens 5                                                               │                    │
+│  artifact_file_byte│< - >   click / Space to change                                             │                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  artifact_attempt_f│                                                                            │                    │
+│  output_bytes: 6710│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  output_rows: 10000│                                                                            │                    │
+│  runner_log_bytes: ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -153,6 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -164,7 +165,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

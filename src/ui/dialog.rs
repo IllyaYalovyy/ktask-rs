@@ -71,7 +71,8 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
         DialogKind::RaiseLimit(_) | DialogKind::RaiseStorage(_) => {
             "Enter / Ctrl-S: raise and resume · Esc: cancel"
         }
-        DialogKind::QueueReviewPending => "Esc: cancel",
+        DialogKind::QueueReviewPending | DialogKind::OpsPending => "Esc: cancel",
+        DialogKind::OpsRequest => "Enter / Ctrl-S: ask · Ctrl-A: clear · Esc: cancel",
         _ if dialog.read_only() => "Wheel / PgUp / PgDn: scroll · Esc: close",
         _ => "Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply",
     }
@@ -349,9 +350,10 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
                 ("Close", Cancel),
             ];
         }
-        BreakdownPending | QueueReviewPending => return vec![("Cancel", Cancel)],
+        BreakdownPending | QueueReviewPending | OpsPending => return vec![("Cancel", Cancel)],
         _ if dialog.read_only() => return vec![("Close", Cancel)],
         DiscussionEdit { .. } => "Save",
+        OpsRequest => "Ask",
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
         Quit => "Quit",

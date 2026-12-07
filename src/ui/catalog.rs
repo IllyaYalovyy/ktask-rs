@@ -243,8 +243,13 @@ fn details(app: &App, task: &Task) -> String {
     } else {
         String::new()
     };
+    let summaries: String = app
+        .summarized(task.id)
+        .iter()
+        .map(|(source, sentence, _)| format!("\n\n{source}: {sentence} (ops summary)"))
+        .collect();
     format!(
-        "{marker}{}\n#{} · {} · {}{}{discussion}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\n{}{}",
+        "{marker}{}\n#{} · {} · {}{}{discussion}{summaries}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\n{}{}",
         revision.title,
         task.id,
         status,

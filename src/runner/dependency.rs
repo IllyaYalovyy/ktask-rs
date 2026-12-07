@@ -1,11 +1,12 @@
 //! The remediation model settles prerequisites before execution can wait for the owner.
-use super::{Context, Outcome, judge::dependency_turn, process, sandbox, turn::role_model};
+use super::{Context, Outcome, judge::dependency_turn, ops, process, sandbox, turn::role_model};
 use crate::application::prompt::TemplateHash;
 use crate::{
     application::{
         Service,
-        dependency::{Action, Dependency, Resolution},
+        dependency::{Action, Dependency, Resolution, SETUP_AVAILABLE},
         execution::{Check, Run, Step},
+        ops::digest,
     },
     storage::{Error, Result},
 };
@@ -106,6 +107,49 @@ fn resolve_pending(
             serde_json::to_string(&history).expect("dependency history serialization"),
             service.answers(run)?,
         );
+        // Ops can only agree that the prerequisite the probe found is enough; every other
+        // answer needs the remediator.
+        let found = if dependency.is_project_setup() {
+            observation == SETUP_AVAILABLE
+        } else {
+            observation.starts_with("OK:") || observation.starts_with("FOUND:")
+        };
+        if found {
+            let case = ops::Case {
+                // New probe output is a new case.
+                subject: format!("met:{}:{}", dependency.id, digest(&observation)),
+                settlement: ops::Settlement::Met,
+                evidence: &context,
+            };
+            match ops::first(service, run, ctx, &case)? {
+                ops::Ruling::Settled(evidence) => {
+                    let decision = Decision::Met {
+                        reason: format!("Ops: {evidence}"),
+                    };
+                    let (action, message) =
+                        apply(service, run, ctx, &dependency, &observation, decision)?;
+                    service.decide_dependency(
+                        run,
+                        &dependency,
+                        Resolution {
+                            action,
+                            message: &message,
+                            observation: &observation,
+                            // Ops' own record and Activity name it; it posts no reply.
+                            model: None,
+                        },
+                    )?;
+                    if matches!(action, Action::Wait | Action::Failed) {
+                        return Ok(Some(Outcome::Dependency(message)));
+                    }
+                    service.note(run, &message)?;
+                    continue;
+                }
+                ops::Ruling::PassOn(reading) => {
+                    context.push_str(&ops::reading(reading.as_deref()));
+                }
+            }
+        }
         let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
         let tree = if ctx.workspace.setup_problem.is_some() {
             String::new()
@@ -277,7 +321,7 @@ fn apply(
     decision: Decision,
 ) -> Result<(Action, String)> {
     if dependency.is_project_setup()
-        && observation != "Project setup is now available"
+        && observation != SETUP_AVAILABLE
         && !matches!(decision, Decision::Ask { .. })
     {
         return Ok(failure(

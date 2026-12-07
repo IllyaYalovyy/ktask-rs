@@ -661,7 +661,8 @@ impl Terminal {
         let mut screen = self.current_screen();
         let has_shortcut = label.split_once(' ').is_some_and(|(key, _)| {
             (key.len() == 1
-                && (key.as_bytes()[0].is_ascii_alphabetic() || matches!(key, "/" | "?" | "+")))
+                && (key.as_bytes()[0].is_ascii_alphabetic()
+                    || matches!(key, "/" | "?" | "+" | "!")))
                 || matches!(key, "Enter" | "Esc" | "End")
         });
         if has_shortcut && screen.contains("[F8 More]") {

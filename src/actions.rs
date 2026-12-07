@@ -22,6 +22,45 @@ impl App {
             && self.backend.history_pr_checking().is_none()
     }
 
+    /// What ops summarized about a task, newest first: where each text came from, its
+    /// sentence and the text itself. A queue's refusal to start belongs to the current task.
+    pub(crate) fn summarized(&self, id: usize) -> Vec<(String, &str, &str)> {
+        let Some(task) = self.backend.stored_task(id) else {
+            return Vec::new();
+        };
+        let refusal = self
+            .execution_session
+            .as_ref()
+            .filter(|_| self.current().is_some_and(|current| current.id == id))
+            .filter(|session| task.summarized().all(|(.., raw)| raw != session.reason))
+            .and_then(|session| {
+                let sentence = task.sentence(&session.reason)?;
+                Some(("Queue".to_owned(), sentence, session.reason.as_str()))
+            });
+        let attempts = task
+            .summarized()
+            .map(|(number, sentence, raw)| (format!("Attempt {number}"), sentence, raw));
+        refusal.into_iter().chain(attempts).collect()
+    }
+
+    fn open_full_text(&mut self) {
+        let Some(id) = self.selected_task().map(|task| task.id) else {
+            return;
+        };
+        let text = self
+            .summarized(id)
+            .iter()
+            .map(|(source, sentence, raw)| format!("{source} · ops summary: {sentence}\n\n{raw}"))
+            .collect::<Vec<_>>()
+            .join("\n\n");
+        self.dialog = Some(Dialog::new(
+            DialogKind::FullText,
+            &format!("Full text · #{id}"),
+            &text,
+            vec![],
+        ));
+    }
+
     pub fn enabled(&self, action: Action) -> bool {
         if action == Action::Run
             && self
@@ -63,6 +102,22 @@ impl App {
                         .is_some_and(|step| step != TaskAction::Approve)
             }
             Action::Answer => self.view == View::Current && allows(current, TaskAction::Answer),
+            Action::FullText => {
+                matches!(self.view, View::Current | View::Queue | View::History)
+                    && selected.is_some_and(|task| !self.summarized(task.id).is_empty())
+            }
+            Action::AskOps => {
+                self.view == View::Current
+                    && self.backend.discussion_available()
+                    && [
+                        TaskAction::Stop,
+                        TaskAction::Resume,
+                        TaskAction::Retry,
+                        TaskAction::Recheck,
+                    ]
+                    .into_iter()
+                    .any(|step| allows(current, step))
+            }
             Action::DeclineDependency => {
                 self.view == View::Current
                     && self.dependency_decline_restriction.is_none()
@@ -156,6 +211,12 @@ impl App {
             Action::RaiseResume => {
                 return "Raise and resume applies to a current task waiting on a resource limit or storage budget"
                     .into();
+            }
+            Action::FullText => {
+                return "No ops summary here · Enter Details shows the stored text".into();
+            }
+            Action::AskOps => {
+                return "Ops acts on a current task that can stop, resume, retry or recheck".into();
             }
             Action::Answer => TaskAction::Answer,
             Action::DeclineDependency => {
@@ -441,6 +502,7 @@ impl App {
                     self.open_inspect(id, index, section);
                 }
             }
+            Action::FullText => self.open_full_text(),
             Action::Copy | Action::MoreActions => unreachable!("handled before dispatch"),
             Action::Readiness => {
                 // Readiness describes current, so its task actions use Current's targeting.
@@ -464,6 +526,7 @@ impl App {
             | Action::QueueReview
             | Action::Discussion
             | Action::Answer
+            | Action::AskOps
             | Action::DeclineDependency
             | Action::Models
             | Action::Reject

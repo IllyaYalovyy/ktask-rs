@@ -146,6 +146,18 @@ impl Fixture {
                 &model,
             ])?;
         }
+        if provider == "claude" {
+            // Ops has its own tests; here its provider is absent, so every recorded call is
+            // one of these roles' turns.
+            self.ok(&[
+                "model-default",
+                "ops",
+                "--provider",
+                "opencode",
+                "--model",
+                "test/ops",
+            ])?;
+        }
         Ok(())
     }
 

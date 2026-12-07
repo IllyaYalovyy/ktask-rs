@@ -494,6 +494,25 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             cli.json,
         );
     }
+    if let Command::Ops { request } = command {
+        let session = crate::instance::Session::register(&paths)?;
+        let stopped = crate::runner::process::stopped()?;
+        let request = crate::runner::ops::request(&mut service, request)?;
+        let understood =
+            request.understand(&paths, || {
+                Ok(!stopped.load(std::sync::atomic::Ordering::Relaxed)
+                    && !session.close_requested()?)
+            });
+        let done = crate::runner::ops::perform(&mut service, &paths, &request, understood)?;
+        session.close()?;
+        return emit(
+            output::Reply {
+                data: json!({"action":done.action,"id":done.task,"message":done.message}),
+                text: format!("{}\n", done.message),
+            },
+            cli.json,
+        );
+    }
     if matches!(command, Command::QueueReview) {
         let request = crate::runner::queue_review::Request::prepare(&service)?;
         let session = crate::instance::Session::register(&paths)?;

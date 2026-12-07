@@ -6,6 +6,7 @@ use super::{
     checks::{Transcript, archive_transcript},
     cycle,
     diagnosis::{self, Diagnosed, Inquiry, Judgment},
+    ops,
 };
 use crate::{
     application::{
@@ -73,7 +74,7 @@ pub(super) fn resolve(
     } else {
         configured_cap.and_then(|cap| extension(ctx, run, timeout, cap))
     };
-    let context = format!(
+    let mut context = format!(
         "{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
         progress.context,
         report,
@@ -90,26 +91,45 @@ pub(super) fn resolve(
         ),
         service.answers(run)?,
     );
-    let judgment = match diagnosis::diagnose(
-        service,
-        run,
-        ctx,
-        &Inquiry {
-            turn: Turn::CheckTimeout,
-            context: &context,
-            names: ("read-only-check-timeout", "Diagnosing check timeout"),
-            notice: Notice {
-                failed: "Check timeout diagnosis failed",
-                retained: "timed-out check and evidence retained",
+    let mut settled = None;
+    if max_extension.is_some() {
+        let case = ops::Case {
+            subject: format!("extend:check:{}", timeout.step),
+            settlement: ops::Settlement::Extend,
+            evidence: &context,
+        };
+        match ops::first(service, run, ctx, &case)? {
+            ops::Ruling::Settled(evidence) => {
+                settled = Some(Judgment::Extend {
+                    reason: format!("Ops: {evidence}"),
+                });
+            }
+            ops::Ruling::PassOn(reading) => context.push_str(&ops::reading(reading.as_deref())),
+        }
+    }
+    let judgment = match settled {
+        Some(judgment) => judgment,
+        None => match diagnosis::diagnose(
+            service,
+            run,
+            ctx,
+            &Inquiry {
+                turn: Turn::CheckTimeout,
+                context: &context,
+                names: ("read-only-check-timeout", "Diagnosing check timeout"),
+                notice: Notice {
+                    failed: "Check timeout diagnosis failed",
+                    retained: "timed-out check and evidence retained",
+                },
+                subject: "Check timeout",
+                report: &report,
+                repair_available,
+                extension_available: max_extension.is_some(),
             },
-            subject: "Check timeout",
-            report: &report,
-            repair_available,
-            extension_available: max_extension.is_some(),
+        )? {
+            Diagnosed::Judgment(judgment) => judgment,
+            Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
         },
-    )? {
-        Diagnosed::Judgment(judgment) => judgment,
-        Diagnosed::Stop(outcome) => return Ok(Some(outcome)),
     };
 
     let extension = max_extension.and_then(|cap| extension(ctx, run, timeout, cap));

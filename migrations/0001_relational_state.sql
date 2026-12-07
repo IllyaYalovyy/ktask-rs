@@ -13,7 +13,7 @@ CREATE TABLE model_profiles (
 
 CREATE TABLE model_profile_roles (
     profile_id INTEGER NOT NULL REFERENCES model_profiles(id),
-    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation')),
+    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation', 'ops')),
     provider TEXT NOT NULL CHECK (length(trim(provider)) > 0),
     model TEXT NOT NULL CHECK (length(trim(model)) > 0),
     effort TEXT CHECK (length(trim(effort)) > 0),
@@ -156,7 +156,7 @@ CREATE TABLE pending_controls (
 -- never followed through a mutable reference.
 CREATE TABLE project_models (
     project_id INTEGER NOT NULL REFERENCES projects(id),
-    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation')),
+    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation', 'ops')),
     provider TEXT NOT NULL CHECK (length(trim(provider)) > 0),
     model TEXT NOT NULL CHECK (length(trim(model)) > 0),
     effort TEXT CHECK (length(trim(effort)) > 0),
@@ -214,7 +214,7 @@ CREATE TABLE project_lens_defaults (
 
 -- The user-wide model defaults, the lowest layer every project inherits.
 CREATE TABLE default_models (
-    role TEXT PRIMARY KEY CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation')),
+    role TEXT PRIMARY KEY CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation', 'ops')),
     provider TEXT NOT NULL CHECK (length(trim(provider)) > 0),
     model TEXT NOT NULL CHECK (length(trim(model)) > 0),
     effort TEXT CHECK (length(trim(effort)) > 0)
@@ -938,7 +938,7 @@ CREATE TABLE model_calls (
     revision INTEGER,
     step_id INTEGER,
     session_id INTEGER,
-    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation')),
+    role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation', 'ops')),
     provider TEXT NOT NULL CHECK (length(trim(provider)) > 0),
     model TEXT NOT NULL CHECK (length(trim(model)) > 0),
     effort TEXT CHECK (length(trim(effort)) > 0),
@@ -1053,6 +1053,29 @@ CREATE TABLE direction_calls (
     CHECK ((call = 'redirect') = (plan IS NOT NULL) AND (call = 'question') = (question IS NOT NULL)),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
 ) STRICT;
+
+-- What the ops model wrote or did: the sentence for a failure, fault or owner-needed item, a
+-- routine case it settled or passed on, and an owner request it carried out or declined. The
+-- AI author is `author`; `evidence` is what it rested on. `subject` is the SHA-256 of a
+-- summarized raw text, or names the routine case, so neither is asked about twice. A summary
+-- without a sentence records that ops gave no usable one: the raw text keeps showing.
+CREATE TABLE ops_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    task_id INTEGER NOT NULL,
+    attempt_id INTEGER,
+    kind TEXT NOT NULL CHECK (kind IN ('summary', 'settled', 'passed_on', 'action', 'declined')),
+    subject TEXT NOT NULL CHECK (length(trim(subject)) > 0),
+    sentence TEXT CHECK (sentence IS NULL OR length(trim(sentence)) > 0),
+    evidence TEXT CHECK (evidence IS NULL OR length(trim(evidence)) > 0),
+    author TEXT NOT NULL CHECK (length(trim(author)) > 0),
+    recorded_at_ms INTEGER NOT NULL CHECK (recorded_at_ms >= 0),
+    CHECK (kind = 'summary' OR sentence IS NOT NULL),
+    CHECK (kind NOT IN ('settled', 'action') OR evidence IS NOT NULL),
+    FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
+) STRICT;
+CREATE INDEX ix_ops_records_task ON ops_records(task_id, kind, subject);
 
 CREATE TABLE attempt_output (
     attempt_id INTEGER NOT NULL REFERENCES attempts(id),

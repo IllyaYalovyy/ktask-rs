@@ -18,6 +18,7 @@
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
@@ -29,7 +30,6 @@
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -61,6 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
@@ -72,7 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -104,6 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
@@ -115,7 +116,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

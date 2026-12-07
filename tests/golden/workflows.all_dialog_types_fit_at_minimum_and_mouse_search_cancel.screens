@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │F7 releases mouse capture for native terminal selection.            │
 │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to  │
 │Pending)                                                            │
-│Current: D mark done, x cancel pending, R supersede pending         │
+│Current: D mark done, x cancel, R supersede pending, O ask ops      │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │

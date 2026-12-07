@@ -81,6 +81,7 @@ pub(crate) mod knowledge;
 pub mod lenses;
 pub mod lifecycle;
 pub mod limits;
+pub(crate) mod ops;
 pub mod overview;
 pub mod preferences;
 pub mod profiles;
@@ -343,6 +344,8 @@ pub struct Attempt {
     pub worker_claim: Option<String>,
     /// Open question text while the attempt waits for an answer.
     pub question: Option<String>,
+    /// The ops model's one sentence for what the owner has to read about this attempt.
+    pub summary: Option<String>,
     pub steps: Vec<Step>,
     /// Every specialist review of this attempt, each attributed to its lens.
     pub lens_reviews: Vec<lenses::Review>,
@@ -429,6 +432,7 @@ pub struct Task {
     pub counted_from: i64,
     /// When the task completed, failed-skipped, was cancelled or superseded; None while open.
     pub closed_at_ms: Option<i64>,
+    pub(crate) ops_summaries: Vec<ops::Summary>,
 }
 #[derive(Clone, Debug, Serialize)]
 pub struct LifecycleEvent {

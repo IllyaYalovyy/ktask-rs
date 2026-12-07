@@ -22,6 +22,7 @@ pub const REASON: &str = "Reason (optional)";
 pub const REPLACED_BY: &str = "Replaced by task IDs (comma separated)";
 pub const COPY_BEFORE: &str = "Before task ID (blank = end of Queue)";
 pub const ANSWER: &str = "Answer";
+pub const REQUEST: &str = "Request";
 pub const REJECT_REASON: &str = "Reason";
 pub const ATTEMPT_LIMIT: &str = "Attempt limit (blank = unlimited)";
 pub const TASK_TIME: &str = "Task time limit (all attempts)";
@@ -172,6 +173,15 @@ pub fn answer(id: usize, question: &str) -> Dialog {
     )
 }
 
+pub fn ask_ops(id: usize, title: &str) -> Dialog {
+    Dialog::new(
+        DialogKind::OpsRequest,
+        &format!("Ask ops · #{id} {title}"),
+        "Say what to do with this task: stop, resume, retry or recheck.\nA small model reads your words and ktask runs that one command as ops; anything else changes nothing.",
+        vec![Field::text(REQUEST, "")],
+    )
+}
+
 /// The form for a task control: Enter applies it, Esc changes nothing.
 pub fn control(action: Action, task: &Task) -> Option<Dialog> {
     let name = format!("#{} {}", task.id, task.definition().title);
@@ -259,7 +269,7 @@ pub fn help(note: &str) -> Dialog {
         &format!(
             "1 Current  2 Queue  3 History  9 Config  0 Projects\nTab / Shift-Tab: next / previous screen · Config: h About\n\
             Glyphs: ! needs owner (header) · ! Remediator took over (History)\n\
-            Click tabs, rows, buttons, and fields; wheel scrolls.\nF8 opens More. Use shown keys or arrows and Enter. Esc closes.\nDrag body text to select; click Copy or press F6 for OSC 52.\nCtrl-Shift-C copies selection when terminal reports modifiers.\nF2 selects a text pane; F2 again moves to the next pane.\nShift-arrows extend selection; Enter copies; Esc clears.\nF7 releases mouse capture for native terminal selection.\nCurrent: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending)\nCurrent: D mark done, x cancel pending, R supersede pending\nCurrent: c models/limits, e edit, b break down; v approve, n reject\nCurrent: w answer, o results / raw log, u readiness, B stop after completion\nQueue: a add, i insert, e edit, m move, b break down, r run current\nQueue: s stop, D mark done, x cancel, R supersede, o import, E export\nQueue: c models/limits, B stop after completion, v approve, n reject\nQueue/History: / search, f filter, Esc clear\nHistory: C copy to queue, V reviews, F failures\nj/k or arrows: move/scroll; PgUp/PgDn: page\nHome/End: first/last; End follows current output\nEnter: inspect selected task; [ / ]: inspect attempts\nDetails: s summary, v reviews, f failures, g results, o output, t transcripts\nDetails: n/p step, Left/Right section, < / > evidence page\nHistory Details: h overview, u check PR, {{ / }} chunk, , / . transcript\nS: project statistics; l: events; a: add; ?: help; q: quit\nForms: Tab/Shift-Tab focus · Space cycles choices\nTask forms: Ctrl-T switches task text/settings · Ctrl-S saves\nGoal/criteria: arrows move · PgUp/PgDn page · Enter adds a line\nCtrl-A clears the whole field · Enter applies outside multiline editors\nEsc cancels dialogs/search; Ctrl-C copies selection or quits\nSearch: Enter applies; Esc restores previous query\n{note}"
+            Click tabs, rows, buttons, and fields; wheel scrolls.\nF8 opens More. Use shown keys or arrows and Enter. Esc closes.\nDrag body text to select; click Copy or press F6 for OSC 52.\nCtrl-Shift-C copies selection when terminal reports modifiers.\nF2 selects a text pane; F2 again moves to the next pane.\nShift-arrows extend selection; Enter copies; Esc clears.\nF7 releases mouse capture for native terminal selection.\nCurrent: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending)\nCurrent: D mark done, x cancel, R supersede pending, O ask ops\nCurrent: c models/limits, e edit, b break down; v approve, n reject\nCurrent: w answer, o results / raw log, u readiness, B stop after completion\nQueue: a add, i insert, e edit, m move, b break down, r run current\nQueue: s stop, D mark done, x cancel, R supersede, o import, E export\nQueue: c models/limits, B stop after completion, v approve, n reject\nQueue/History: / search, f filter, Esc clear · !: full summary text\nHistory: C copy to queue, V reviews, F failures\nj/k or arrows: move/scroll; PgUp/PgDn: page\nHome/End: first/last; End follows current output\nEnter: inspect selected task; [ / ]: inspect attempts\nDetails: s summary, v reviews, f failures, g results, o output, t transcripts\nDetails: n/p step, Left/Right section, < / > evidence page\nHistory Details: h overview, u check PR, {{ / }} chunk, , / . transcript\nS: project statistics; l: events; a: add; ?: help; q: quit\nForms: Tab/Shift-Tab focus · Space cycles choices\nTask forms: Ctrl-T switches task text/settings · Ctrl-S saves\nGoal/criteria: arrows move · PgUp/PgDn page · Enter adds a line\nCtrl-A clears the whole field · Enter applies outside multiline editors\nEsc cancels dialogs/search; Ctrl-C copies selection or quits\nSearch: Enter applies; Esc restores previous query\n{note}"
         ),
         vec![],
     )

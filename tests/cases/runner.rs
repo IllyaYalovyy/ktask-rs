@@ -28,6 +28,8 @@ mod discussion;
 mod knowledge;
 #[path = "limits.rs"]
 mod limits;
+#[path = "ops.rs"]
+mod ops;
 #[path = "owner_effort.rs"]
 mod owner_effort;
 #[path = "queue_review.rs"]

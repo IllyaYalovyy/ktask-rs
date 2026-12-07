@@ -83,7 +83,7 @@ fn v1_reopens_with_running_legacy_report_and_fix_and_keeps_project_data() -> Res
     let old = format!(
         "{}\n{RETIRED_AGENT_TABLES}",
         CURRENT_V1.replace(
-            "('planning', 'execution', 'review', 'validation', 'remediation')",
+            "('planning', 'execution', 'review', 'validation', 'remediation', 'ops')",
             "('planning', 'execution', 'review', 'validation', 'remediation', 'operator')",
         )
     );

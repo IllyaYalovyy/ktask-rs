@@ -13,7 +13,7 @@
 │F7 releases mouse capture for native terminal selection.            │
 │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to  │
 │Pending)                                                            │
-│Current: D mark done, x cancel pending, R supersede pending         │
+│Current: D mark done, x cancel, R supersede pending, O ask ops      │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
@@ -81,13 +81,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
 │                    │F7 releases mouse capture for native terminal selection.                    │                    │
 │                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
-│                    │Current: D mark done, x cancel pending, R supersede pending                 │                    │
+│                    │Current: D mark done, x cancel, R supersede pending, O ask ops              │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
 │                    │Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
-│                    │Queue/History: / search, f filter, Esc clear                                │                    │
+│                    │Queue/History: / search, f filter, Esc clear · !: full summary text         │                    │
 │                    │History: C copy to queue, V reviews, F failures                             │                    │
 │                    │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │                    │
 │                    │Home/End: first/last; End follows current output                            │                    │

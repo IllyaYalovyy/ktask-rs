@@ -18,18 +18,18 @@
 │  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
 │  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
 │  Remediation model:│example task (select a task first to preview its content), with             │                    │
-│  Work categories: 0│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  Review lens overri│Lens name                                                                   │                    │
-│  Build cache: Off  │▏                                                                           │                    │
-│  scratch_bytes: 429│Action                                                                      │                    │
-│  scratch_entries: 2│< Save >   click / Space to change                                          │                    │
-│  artifact_file_byte│Save in                                                                     │                    │
-│  artifact_attempt_b│< User scope >   click / Space to change                                    │                    │
-│  artifact_attempt_f│Description                                                                 │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│Instructions                                                                │                    │
-│  runner_log_bytes: │Specialist review through the security lens: trust boundaries. Look at where│                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Ops model: claude/│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│▏                                                                           │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  scratch_bytes: 429│< Save >   click / Space to change                                          │                    │
+│  scratch_entries: 2│Save in                                                                     │                    │
+│  artifact_file_byte│< User scope >   click / Space to change                                    │                    │
+│  artifact_attempt_b│Description                                                                 │                    │
+│  artifact_attempt_f│                                                                            │                    │
+│  output_bytes: 6710│Instructions                                                                │                    │
+│  output_rows: 10000│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  runner_log_bytes: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -63,18 +63,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
 │  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
 │  Remediation model:│example task (select a task first to preview its content), with             │                    │
-│  Work categories: 0│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  Review lens overri│Lens name                                                                   │                    │
-│  Build cache: Off  │Lock misuse                                                                 │                    │
-│  scratch_bytes: 429│Action                                                                      │                    │
-│  scratch_entries: 2│< Save >   click / Space to change                                          │                    │
-│  artifact_file_byte│Save in                                                                     │                    │
-│  artifact_attempt_b│< User scope >   click / Space to change                                    │                    │
-│  artifact_attempt_f│Description                                                                 │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│Instructions                                                                │                    │
-│  runner_log_bytes: │Check {{nope}}▏                                                             │                    │
-│                    │command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
+│  Ops model: claude/│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│Lock misuse                                                                 │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  scratch_bytes: 429│< Save >   click / Space to change                                          │                    │
+│  scratch_entries: 2│Save in                                                                     │                    │
+│  artifact_file_byte│< User scope >   click / Space to change                                    │                    │
+│  artifact_attempt_b│Description                                                                 │                    │
+│  artifact_attempt_f│                                                                            │                    │
+│  output_bytes: 6710│Instructions                                                                │                    │
+│  output_rows: 10000│Check {{nope}}▏                                                             │                    │
+│  runner_log_bytes: │command conflict: The lens instructions: Unknown placeholder {{nope}};      │                    │
 │                    │valid placeholders are {{title}}, {{goal}}, {{criteria}}, {{category}},     │                    │
 │                    │{{context}}                                                                 │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
@@ -108,18 +108,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│                                                                            │                    │
 │  Validation model: │                                                                            │                    │
 │  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
-│  Work categories: 0│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
-│  Review lens overri│files, and you must not ask to; nobody will change it or grant permission.  │                    │
-│  Build cache: Off  │Evidence packets and artifact paths in Context are read-only. Read the      │                    │
-│  scratch_bytes: 429│criterion map and latest result/finding records before deciding, then       │                    │
-│  scratch_entries: 2│inspect their exact sources on demand. Never accept an executor claim,      │                    │
-│  artifact_file_byte│stale evidence or a summary alone as proof. Search and page with the        │                    │
-│  artifact_attempt_b│evidence command instead of dumping whole files. A visual criterion         │                    │
-│  artifact_attempt_f│requires inspecting the actual rendering: images opened at useful           │                    │
-│  output_bytes: 6710│resolution, or recorded terminal screens read as text. The supervisor check │                    │
-│  output_rows: 10000│Lens name                                                                   │                    │
-│  runner_log_bytes: │Lock misuse                                                                 │                    │
-│                    │Action                                                                      │                    │
+│  Ops model: claude/│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│  Work categories: 0│files, and you must not ask to; nobody will change it or grant permission.  │                    │
+│  Review lens overri│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│  Build cache: Off  │criterion map and latest result/finding records before deciding, then       │                    │
+│  scratch_bytes: 429│inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│  scratch_entries: 2│stale evidence or a summary alone as proof. Search and page with the        │                    │
+│  artifact_file_byte│evidence command instead of dumping whole files. A visual criterion         │                    │
+│  artifact_attempt_b│requires inspecting the actual rendering: images opened at useful           │                    │
+│  artifact_attempt_f│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│  output_bytes: 6710│Lens name                                                                   │                    │
+│  output_rows: 10000│Lock misuse                                                                 │                    │
+│  runner_log_bytes: │Action                                                                      │                    │
 │                    │< Preview prompt >   click / Space to change                                │                    │
 │                    │Save in                                                                     │                    │
 │                    │< User scope >   click / Space to change                                    │                    │
@@ -153,6 +153,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -164,7 +165,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -198,18 +198,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│Save in the project scope to override a user or built-in lens of the same   │                    │
 │  Validation model: │name for this project only. Preview shows the effective prompt for an       │                    │
 │  Remediation model:│example task (select a task first to preview its content), with             │                    │
-│  Work categories: 0│runtime-only parts labelled; nothing is saved until Save.                   │                    │
-│  Review lens overri│Lens name                                                                   │                    │
-│  Build cache: Off  │clean-code▏                                                                 │                    │
-│  scratch_bytes: 429│Action                                                                      │                    │
-│  scratch_entries: 2│< Save >   click / Space to change                                          │                    │
-│  artifact_file_byte│Save in                                                                     │                    │
-│  artifact_attempt_b│< User scope >   click / Space to change                                    │                    │
-│  artifact_attempt_f│Description                                                                 │                    │
-│  output_bytes: 6710│Misleading code, dead paths and repeated rules, each with its maintenance co│                    │
-│  output_rows: 10000│Instructions                                                                │                    │
-│  runner_log_bytes: │Specialist review through the clean-code lens examines how the required beha│                    │
-│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Ops model: claude/│runtime-only parts labelled; nothing is saved until Save.                   │                    │
+│  Work categories: 0│Lens name                                                                   │                    │
+│  Review lens overri│clean-code▏                                                                 │                    │
+│  Build cache: Off  │Action                                                                      │                    │
+│  scratch_bytes: 429│< Save >   click / Space to change                                          │                    │
+│  scratch_entries: 2│Save in                                                                     │                    │
+│  artifact_file_byte│< User scope >   click / Space to change                                    │                    │
+│  artifact_attempt_b│Description                                                                 │                    │
+│  artifact_attempt_f│Misleading code, dead paths and repeated rules, each with its maintenance co│                    │
+│  output_bytes: 6710│Instructions                                                                │                    │
+│  output_rows: 10000│Specialist review through the clean-code lens examines how the required beha│                    │
+│  runner_log_bytes: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
@@ -243,18 +243,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: code│                                                                            │                    │
 │  Validation model: │                                                                            │                    │
 │  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
-│  Work categories: 0│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
-│  Review lens overri│files, and you must not ask to; nobody will change it or grant permission.  │                    │
-│  Build cache: Off  │Evidence packets and artifact paths in Context are read-only. Read the      │                    │
-│  scratch_bytes: 429│criterion map and latest result/finding records before deciding, then       │                    │
-│  scratch_entries: 2│inspect their exact sources on demand. Never accept an executor claim,      │                    │
-│  artifact_file_byte│stale evidence or a summary alone as proof. Search and page with the        │                    │
-│  artifact_attempt_b│evidence command instead of dumping whole files. A visual criterion         │                    │
-│  artifact_attempt_f│requires inspecting the actual rendering: images opened at useful           │                    │
-│  output_bytes: 6710│resolution, or recorded terminal screens read as text. The supervisor check │                    │
-│  output_rows: 10000│Lens name                                                                   │                    │
-│  runner_log_bytes: │clean-code                                                                  │                    │
-│                    │Action                                                                      │                    │
+│  Ops model: claude/│Your sandbox is read-only by design: you cannot build, run tests, or edit   │                    │
+│  Work categories: 0│files, and you must not ask to; nobody will change it or grant permission.  │                    │
+│  Review lens overri│Evidence packets and artifact paths in Context are read-only. Read the      │                    │
+│  Build cache: Off  │criterion map and latest result/finding records before deciding, then       │                    │
+│  scratch_bytes: 429│inspect their exact sources on demand. Never accept an executor claim,      │                    │
+│  scratch_entries: 2│stale evidence or a summary alone as proof. Search and page with the        │                    │
+│  artifact_file_byte│evidence command instead of dumping whole files. A visual criterion         │                    │
+│  artifact_attempt_b│requires inspecting the actual rendering: images opened at useful           │                    │
+│  artifact_attempt_f│resolution, or recorded terminal screens read as text. The supervisor check │                    │
+│  output_bytes: 6710│Lens name                                                                   │                    │
+│  output_rows: 10000│clean-code                                                                  │                    │
+│  runner_log_bytes: │Action                                                                      │                    │
 │                    │< Preview prompt >   click / Space to change                                │                    │
 │                    │Save in                                                                     │                    │
 │                    │< Project scope >   click / Space to change                                 │                    │
@@ -288,6 +288,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -299,7 +300,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
 │  output_rows: 100000 rows [built-in]                                                                                 │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                          │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

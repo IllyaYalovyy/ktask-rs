@@ -4,15 +4,15 @@
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
-│→ ✗ Validate <t> → ○ Commit → ○ Push                                │
-│Why: Failed check with review finding              ╭ More actions ──╮
-╰───────────────────────────────────────────────────│ Current        │
-╭ Activity ─────────────[l Events]╮╭ Task brief ────│› T  Restart    │
-│• Current task attempt recorded  ││Goal: Persist a │  c  Models     │
-│• Task created                   ││Proof: Survives │  e  Edit       │
-│                                 ││                │  d  Discussion │
+│→ ✗ Validate <t> → ○ Commit → ○ Push               ╭ More actions ──╮
+│Why: Failed check with review finding              │ Current        │
+╰───────────────────────────────────────────────────│› T  Restart    │
+╭ Activity ─────────────[l Events]╮╭ Task brief ────│  c  Models     │
+│• Current task attempt recorded  ││Goal: Persist a │  e  Edit       │
+│• Task created                   ││Proof: Survives │  d  Discussion │
 │                                 ││                │  u  Readiness  │
 │                                 ││                │  a  Add        │
+│                                 ││                │  O  Ask ops    │
 │                                 ││                │ ktask          │
 │                                 ││                │  S  Stats      │
 │                                 ││                │  ?  Help       │
@@ -176,12 +176,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
 │                                                ││                               ╭ More actions ──╮
 │                                                ││                               │ Current        │
 │                                                ││                               │› e  Edit       │
 │                                                ││                               │  d  Discussion │
 │                                                ││                               │  u  Readiness  │
+│                                                ││                               │  O  Ask ops    │
 │                                                ││                               │ ktask          │
 │                                                ││                               │  S  Stats      │
 │                                                ││                               │  ?  Help       │
@@ -272,10 +272,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                         ││  g  Git delivery    │
 │  Validation model: claude/sonnet / high [user defaults]                   ││  k  Storage         │
 │  Remediation model: claude/fable / high [user defaults]                   ││  R  Limits          │
-│  Work categories: 0 project overrides · 0 user · 3 built-in               ││  b  Build cache     │
-│  Review lens overrides: 0 project overrides · 0 user · 7 built-in         ││  E  Export settings │
-│  Build cache: Off                                                         ││  o  Import settings │
-│  scratch_bytes: 4294967296 bytes [built-in]                               ││ ktask               │
+│  Ops model: claude/haiku [user defaults]                                  ││  b  Build cache     │
+│  Work categories: 0 project overrides · 0 user · 3 built-in               ││  E  Export settings │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in         ││  o  Import settings │
+│  Build cache: Off                                                         ││ ktask               │
 │Mouse                                                                      ││  l  Events          │
 │Enabled                                                                    ││  ?  Help            │
 │                                                                           ││  q  Quit            │

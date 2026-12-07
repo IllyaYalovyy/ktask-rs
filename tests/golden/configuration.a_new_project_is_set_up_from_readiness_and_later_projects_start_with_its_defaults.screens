@@ -368,13 +368,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │review: unconfigured [unset]                                                │               │
 │               │validation: unconfigured [unset]                                            │               │
 │               │remediation: unconfigured [unset]                                           │               │
+│               │ops: claude/haiku [user defaults]                                           │               │
 │               │New tasks copy these; existing revisions stay pinned. Break down uses the   │               │
 │               │planning model.                                                             │               │
-│               │The fields below are this project's own overrides: blank inherits the       │               │
-│               │profile or user default. "Start with these" also makes the models you set   │               │
-│               │the user defaults for every project.                                        │               │
-│               │Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │               │
-│               │opencode/anthropic/claude-sonnet-5-5.                                       │               │
 │               │planning provider/model                                                     │               │
 │               │▏                                                                           │               │
 │               │planning effort (optional)                                                  │               │
@@ -395,6 +391,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │                                                                            │               │
 │               │remediation effort (optional)                                               │               │
 │               │                                                                            │               │
+│               │ops provider/model                                                          │               │
+│               │                                                                            │               │
+│               │ops effort (optional)                                                       │               │
+│               │                                                                            │               │
 │               │New projects                                                                │               │
 │               │< Keep their defaults >   click / Space to change                           │               │
 │               │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
@@ -413,13 +413,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │review: unconfigured [unset]                                                │               │
 │               │validation: unconfigured [unset]                                            │               │
 │               │remediation: unconfigured [unset]                                           │               │
+│               │ops: claude/haiku [user defaults]                                           │               │
 │               │New tasks copy these; existing revisions stay pinned. Break down uses the   │               │
 │               │planning model.                                                             │               │
-│               │The fields below are this project's own overrides: blank inherits the       │               │
-│               │profile or user default. "Start with these" also makes the models you set   │               │
-│               │the user defaults for every project.                                        │               │
-│               │Use provider/model: codex/gpt-6-sol, claude/sonnet,                         │               │
-│               │opencode/anthropic/claude-sonnet-5-5.                                       │               │
 │               │planning provider/model                                                     │               │
 │               │                                                                            │               │
 │               │planning effort (optional)                                                  │               │
@@ -439,6 +435,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │remediation provider/model                                                  │               │
 │               │codex/gpt-6-astra                                                           │               │
 │               │remediation effort (optional)                                               │               │
+│               │                                                                            │               │
+│               │ops provider/model                                                          │               │
+│               │                                                                            │               │
+│               │ops effort (optional)                                                       │               │
 │               │                                                                            │               │
 │               │New projects                                                                │               │
 │               │< Start with these >   click / Space to change                              │               │
@@ -603,6 +603,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/gpt-6-astra [project override]                                                        │
 │  Validation model: codex/gpt-6-astra [project override]                                                    │
 │  Remediation model: codex/gpt-6-astra [project override]                                                   │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
@@ -614,7 +615,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
@@ -648,18 +648,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model:│blocked.                                                                    │               │
 │  Validation mo│Check before task runs the project checks on a task's clean starting        │               │
 │  Remediation m│commit; a red start enters bounded automatic repair with the original task  │               │
-│  Work categori│goal.                                                                       │               │
-│  Review lens o│Mouse                                                                       │               │
-│  Build cache: │< Enabled >   click / Space to change                                       │               │
-│  scratch_bytes│Planner approval                                                            │               │
-│  scratch_entri│< Automatic >   click / Space to change                                     │               │
-│  artifact_file│Agent network                                                               │               │
-│  artifact_atte│< Off >   click / Space to change                                           │               │
+│  Ops model: cl│goal.                                                                       │               │
+│  Work categori│Mouse                                                                       │               │
+│  Review lens o│< Enabled >   click / Space to change                                       │               │
+│  Build cache: │Planner approval                                                            │               │
+│  scratch_bytes│< Automatic >   click / Space to change                                     │               │
+│  scratch_entri│Agent network                                                               │               │
+│  artifact_file│< Off >   click / Space to change                                           │               │
 │  artifact_atte│Check before task                                                           │               │
-│  output_bytes:│< On >   click / Space to change                                            │               │
-│  output_rows: │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
-│  runner_log_by│                                                                            │               │
-│               │[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
+│  artifact_atte│< On >   click / Space to change                                            │               │
+│  output_bytes:│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│  output_rows: │                                                                            │               │
+│  runner_log_by│[Copy] [Apply] [Cancel] [Up] [Down]                                         │               │
 │               │                                                                            │               │
 │               ╰────────────────────────────────────────────────────────────────────────────╯               │
 │                                                                                                            │
@@ -693,6 +693,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/gpt-6-astra [project override]                                                        │
 │  Validation model: codex/gpt-6-astra [project override]                                                    │
 │  Remediation model: codex/gpt-6-astra [project override]                                                   │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
@@ -704,7 +705,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                   │
 │  output_rows: 100000 rows [built-in]                                                                       │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                │
-│                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │
 │                                                                                                            │

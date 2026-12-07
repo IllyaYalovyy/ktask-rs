@@ -1,0 +1,128 @@
+@@ OPS SUMMARY IN HISTORY · 70x22 · keyboard+mouse
+ project : No current task
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Survive a provider outage                                        │
+│Outcome: Verified AI success                                        │
+│Delivery: Local only                                                │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Attempt 1: The provider answered 503 three times; ktask starts a    │
+│fresh attempt. (ops summary)                                        │
+│Last attempt #2: succeeded · Checks, independent review and         │
+│validation passed after 0 repair rounds                             │
+│Evidence: Attempt 2 / 2 · succeeded                                 │
+│                                                                    │
+│#1 v5 · Done · ai                                                   │
+│Survive a provider outage                                           │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Survive a provider outage                      │
+│←/→ section · [ ] attempt · PgUp/PgDn · Esc close                   │
+│[Summary] [Reviews] [Results] [Output] [Transcripts] [Prev attempt] │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ OPS FULL TEXT IN HISTORY · 70x22 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 · Finished Attempts Time Usage ────────────────────╮
+╭ Full text · #1 ────────────────────────────────────────────────────╮
+│Attempt 1 · ops summary: The provider answered 503 three times;     │
+│ktask starts a fresh attempt.                                       │
+│                                                                    │
+│Codex exited 1: upstream connect error: 503                         │
+│                                                                    │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [! Full text] [C Copy to queue] [S Stats] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ OPS SUMMARY IN HISTORY · 140x40 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 · Finished Attempts Time Usage ─────────────────────────────────────────╮╭ Details ──────────────────────────────────────╮
+│› #1   Done     Survive a provider outage <date> 2 <t> 210 tkn +3 ?                      ││Survive a provider outage                      │
+│                                                                                         ││#1 · Verified AI success · AI · finished <date>│
+│                                                                                         ││<date>                                         │
+│                                                                                         ││                                               │
+│                                                                                         ││Attempt 1: The provider answered 503 three     │
+│                                                                                         ││times; ktask starts a fresh attempt. (ops      │
+│                                                                                         ││summary)                                       │
+│                                                                                         ││                                               │
+│                                                                                         ││Goal: Create result.txt containing verified    │
+│                                                                                         ││                                               │
+│                                                                                         ││Check: result.txt contains verified            │
+│                                                                                         ││                                               │
+│                                                                                         ││Attempts: 2 · 210 new tokens + 3 call(s)       │
+│                                                                                         ││unreported                                     │
+│                                                                                         ││                                               │
+│                                                                                         ││Execution: codex/execution / none              │
+│                                                                                         ││Attempt 1 · Failed · Active <t>                │
+│                                                                                         ││3 calls · uncached unknown · cache read unknown│
+│                                                                                         ││· cache write unknown · output unknown · ? new │
+│                                                                                         ││tokens                                         │
+│                                                                                         ││Attempt 2 · Done · Active <t>                  │
+│                                                                                         ││3 calls · uncached 180 · cache read 120 · cache│
+│                                                                                         ││write 0 · output 30 · 210 new tokens           │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
+#1 [Enter Details] [! Full text] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ OPS FULL TEXT IN HISTORY · 140x40 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ History · 1 shown / 1 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 1 · Finished Attempts Time Usage ─────────────────────────────────────────╮╭ Details ──────────────────────────────────────╮
+│› #1   Done     Survive a provider outage <date> 2 <t> 210 tkn +3 ?                      ││Survive a provider outage                      │
+│                                                                                         ││#1 · Verified AI success · AI · finished <date>│
+│                                                                                         ││<date>                                         │
+│                                                                                         ││                                               │
+│                                                                                         ││Attempt 1: The provider answered 503 three     │
+│                                                                                         ││times; ktask starts a fresh attempt. (ops      │
+│                                                                                         ││summary)                                       │
+│                                                                                         ││                                               │
+│                                                                                         ││Goal: Create result.txt containing verified    │
+│                              ╭ Full text · #1 ────────────────────────────────────────────────────────────╮                              │
+│                              │Attempt 1 · ops summary: The provider answered 503 three times; ktask       │ contains verified            │
+│                              │starts a fresh attempt.                                                     │                              │
+│                              │                                                                            │ new tokens + 3 call(s)       │
+│                              │Codex exited 1: upstream connect error: 503                                 │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │execution / none              │
+│                              │Wheel / PgUp / PgDn: scroll · Esc: close                                    │d · Active <t>                │
+│                              │                                                                            │d unknown · cache read unknown│
+│                              │[Copy] [Close] [Up] [Down]                                                  │nown · output unknown · ? new │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯· Active <t>                  │
+│                                                                                         ││3 calls · uncached 180 · cache read 120 · cache│
+│                                                                                         ││write 0 · output 30 · 210 new tokens           │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+│                                                                                         ││                                               │
+╰─────────────────────────────────────────────────────────────────────────────────────────╯╰───────────────────────────────────────────────╯
+#1 [Enter Details] [! Full text] [C Copy to queue] [V Reviews] [F Failures] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

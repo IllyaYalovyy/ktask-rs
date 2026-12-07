@@ -2,7 +2,8 @@
 //! settles one attempt; `cycle` drives its workflow phases; `turn` runs AI turns and `judge`
 //! the remediator; `checks` runs project checks; `worker_io` streams a worker into the
 //! attempt; `backoff` bounds automatic retries and waits; `session` continues a detached
-//! supervisor; `log` keeps its runner log.
+//! supervisor; `log` keeps its runner log; `ops` is the small model's summaries, first look
+//! at routine cases and plain owner requests.
 pub(crate) mod agent;
 mod attempt;
 mod backoff;
@@ -24,6 +25,7 @@ mod log;
 mod maintenance;
 pub(crate) mod observer;
 mod observer_diagnosis;
+pub(crate) mod ops;
 mod output;
 pub(crate) mod process;
 pub(crate) mod provider;

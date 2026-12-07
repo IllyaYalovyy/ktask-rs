@@ -1048,6 +1048,9 @@ impl Backend for DemoWorkspace {
             | DialogKind::Help
             | DialogKind::Stats
             | DialogKind::Events
+            | DialogKind::FullText
+            | DialogKind::OpsRequest
+            | DialogKind::OpsPending
             | DialogKind::RegisterProject
             | DialogKind::MoveProject
             | DialogKind::DeleteProject

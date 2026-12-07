@@ -52,14 +52,17 @@ fn valid_ref_component(value: &str) -> bool {
 }
 
 /// The roles a project, profile or user default can set a model for: planning (breakdown),
-/// and the four task roles.
-pub const MODEL_ROLES: [&str; 5] = [
+/// the four task roles, and ops (summaries, routine calls and plain owner requests).
+pub const MODEL_ROLES: [&str; 6] = [
     "planning",
     "execution",
     "review",
     "validation",
     "remediation",
+    "ops",
 ];
+/// The cheapest model of the default provider, which ops runs on until another is chosen.
+const OPS_DEFAULT: (&str, &str) = ("claude", "haiku");
 pub type Defaults = [Option<ModelConfig>; MODEL_ROLES.len()];
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -130,20 +133,21 @@ pub(super) fn default_models(db: &Connection) -> Result<Defaults> {
         [],
         |row| row.get(0),
     )?;
-    if !configured {
-        for (role, value) in MODEL_ROLES.into_iter().zip(&mut values) {
-            let model = match role {
-                "planning" | "review" => "opus",
-                "execution" | "validation" => "sonnet",
-                "remediation" => "fable",
-                _ => continue,
-            };
-            value.get_or_insert_with(|| ModelConfig {
-                provider: "claude".into(),
-                model: model.into(),
-                effort: Some("high".into()),
-            });
-        }
+    for (role, value) in MODEL_ROLES.into_iter().zip(&mut values) {
+        let (model, effort) = match role {
+            // A model set saved before ops existed, or without one, still gets the default.
+            "ops" => (OPS_DEFAULT.1, None),
+            _ if configured => continue,
+            "planning" | "review" => ("opus", Some("high")),
+            "execution" | "validation" => ("sonnet", Some("high")),
+            "remediation" => ("fable", Some("high")),
+            _ => continue,
+        };
+        value.get_or_insert_with(|| ModelConfig {
+            provider: OPS_DEFAULT.0.into(),
+            model: model.into(),
+            effort: effort.map(str::to_owned),
+        });
     }
     Ok(values)
 }

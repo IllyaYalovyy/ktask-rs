@@ -10,26 +10,26 @@
 │  Check before task: Off ╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
 │  Delivery: Local        │Retained: 2097818 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │  Storage: task output · │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│  Project checks: 1 enabl│Allocated: 2019328 bytes in 22 files/directories · eligible files: 0 ·      │                         │
-│  Project profile: None  │reusable SQLite: 0 · protected: 2019328 bytes · WORK PAUSED AT CAPACITY     │                         │
+│  Project checks: 1 enabl│Allocated: 2027520 bytes in 22 files/directories · eligible files: 0 ·      │                         │
+│  Project profile: None  │reusable SQLite: 0 · protected: 2027520 bytes · WORK PAUSED AT CAPACITY     │                         │
 │  Default review lenses: │RESERVE                                                                     │                         │
-│  Planning model: claude/│SQLite: 937984 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
+│  Planning model: claude/│SQLite: 946176 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
 │  Execution model: codex/│8                                                                           │                         │
 │  Review model: codex/rev│Protected evidence: 2097818 bytes younger than the 30-day minimum age · 0   │                         │
 │  Validation model: codex│bytes referenced by reused checks · 0 bytes of open work                    │                         │
 │  Remediation model: code│Other links retain 0 allocated bytes after eligible paths are removed.      │                         │
-│  Work categories: 0 proj│                                                                            │                         │
-│  Review lens overrides: │Retain completed attempts (days)                                            │                         │
-│  Build cache: Off       │30▏                                                                         │                         │
-│  scratch_bytes: 42949672│Action                                                                      │                         │
-│  scratch_entries: 200000│< Save policy >   click / Space to change                                   │                         │
-│  artifact_file_bytes: 13│Maximum allocated bytes                                                     │                         │
-│  artifact_attempt_bytes:│2084864                                                                     │                         │
-│  artifact_attempt_files:│Maximum files and directories                                               │                         │
-│  output_bytes: 67108864 │100000                                                                      │                         │
-│  output_rows: 100000 row│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
-│  runner_log_bytes: 83886│                                                                            │                         │
-│                         │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                         │
+│  Ops model: claude/haiku│                                                                            │                         │
+│  Work categories: 0 proj│Retain completed attempts (days)                                            │                         │
+│  Review lens overrides: │30▏                                                                         │                         │
+│  Build cache: Off       │Action                                                                      │                         │
+│  scratch_bytes: 42949672│< Save policy >   click / Space to change                                   │                         │
+│  scratch_entries: 200000│Maximum allocated bytes                                                     │                         │
+│  artifact_file_bytes: 13│2093056                                                                     │                         │
+│  artifact_attempt_bytes:│Maximum files and directories                                               │                         │
+│  artifact_attempt_files:│100000                                                                      │                         │
+│  output_bytes: 67108864 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
+│  output_rows: 100000 row│                                                                            │                         │
+│  runner_log_bytes: 83886│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                         │
 │                         │                                                                            │                         │
 │                         ╰────────────────────────────────────────────────────────────────────────────╯                         │
 │                                                                                                                                │
@@ -50,10 +50,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E╭ Storage retention ─────────────────────────────────────────────────────────╮          │
 │  Planner │Retained: 2097818 logical bytes · eligible: 0 bytes in 0 attempt(s)         │          │
 │  Agent ne│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│  Check be│Allocated: 2019328 bytes in 22 files/directories · eligible files: 0 ·      │          │
-│  Delivery│reusable SQLite: 0 · protected: 2019328 bytes · WORK PAUSED AT CAPACITY     │          │
+│  Check be│Allocated: 2027520 bytes in 22 files/directories · eligible files: 0 ·      │          │
+│  Delivery│reusable SQLite: 0 · protected: 2027520 bytes · WORK PAUSED AT CAPACITY     │          │
 │  Storage:│RESERVE                                                                     │          │
-│  Project │SQLite: 937984 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
+│  Project │SQLite: 946176 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │  Project │8                                                                           │          │
 │  Default │Protected evidence: 2097818 bytes younger than the 30-day minimum age · 0   │          │
 │  Planning│bytes referenced by reused checks · 0 bytes of open work                    │          │
@@ -61,15 +61,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│                                                                            │          │
 │  Validati│Retain completed attempts (days)                                            │          │
 │  Remediat│30▏                                                                         │          │
-│  Work cat│Action                                                                      │          │
-│  Review l│< Save policy >   click / Space to change                                   │          │
-│  Build ca│Maximum allocated bytes                                                     │          │
-│  scratch_│2084864                                                                     │          │
+│  Ops mode│Action                                                                      │          │
+│  Work cat│< Save policy >   click / Space to change                                   │          │
+│  Review l│Maximum allocated bytes                                                     │          │
+│  Build ca│2093056                                                                     │          │
 │  scratch_│Maximum files and directories                                               │          │
-│  artifact│100000                                                                      │          │
+│  scratch_│100000                                                                      │          │
 │  artifact│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
 │  artifact│                                                                            │          │
-│  output_b│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  artifact│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
 │Mouse     │                                                                            │          │
 │Enabled   ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                                                                  │

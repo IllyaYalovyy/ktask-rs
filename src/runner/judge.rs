@@ -25,9 +25,25 @@ use crate::{
 };
 use std::ops::ControlFlow;
 
-/// One remediator turn, retried automatically after an operational provider failure. It
-/// takes over this attempt's work, or the task's last failed attempt when this attempt has
-/// run nothing else yet.
+/// The attempt a remediator called now takes over: this one, or the task's last failed
+/// attempt when this one has run nothing else yet.
+pub(super) fn taken_over(service: &mut Service, run: &Run) -> Result<i64> {
+    if service.attempt_worked(run)? {
+        return Ok(run.attempt);
+    }
+    Ok(service
+        .task(run.task)?
+        .and_then(|t| {
+            t.attempts
+                .iter()
+                .rev()
+                .find(|a| a.state == "failed")
+                .map(|a| a.id)
+        })
+        .unwrap_or(run.attempt))
+}
+
+/// One remediator turn, retried automatically after an operational provider failure.
 pub(super) fn remediate(
     service: &mut Service,
     run: &Run,
@@ -51,20 +67,7 @@ pub(super) fn remediate(
             ),
         ));
     }
-    let failed = if service.attempt_worked(run)? {
-        run.attempt
-    } else {
-        service
-            .task(run.task)?
-            .and_then(|t| {
-                t.attempts
-                    .iter()
-                    .rev()
-                    .find(|a| a.state == "failed")
-                    .map(|a| a.id)
-            })
-            .unwrap_or(run.attempt)
-    };
+    let failed = taken_over(service, run)?;
     backoff::bounded(
         service,
         run,

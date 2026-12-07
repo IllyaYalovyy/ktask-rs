@@ -73,6 +73,7 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
         resolved_by: r.get(7)?,
         lifecycle_events: Vec::new(),
         dependency_history: Vec::new(),
+        ops_summaries: Vec::new(),
         revisions: Vec::new(),
         attempts: Vec::new(),
         counted_from: r.get(10)?,
@@ -96,6 +97,7 @@ fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
         "Stored task has no revision; database needs repair",
     )?;
     task.attempts = attempts(db, task.id, true, None)?;
+    task.apply_summaries(super::ops::summaries(db, task.id)?);
     task.follow_ups = follow_ups(db, task.id)?;
     task.lifecycle_events = lifecycle_events(db, task.id)?;
     task.dependency_history = dependency_history(db, task.id)?;
@@ -965,6 +967,7 @@ impl Service {
                 let live_logs = closed.is_none() && queue.is_empty();
                 let live = live_logs.then_some(&mut self.live_output);
                 task.attempts = attempts(&tx, task.id, historical_logs, live)?;
+                task.apply_summaries(super::ops::summaries(&tx, task.id)?);
                 task.follow_ups = follow_ups(&tx, task.id)?;
                 task.lifecycle_events = lifecycle_events(&tx, task.id)?;
                 task.dependency_history = dependency_history(&tx, task.id)?;
@@ -1237,6 +1240,7 @@ fn attempts(
                 direction_calls: Vec::new(),
                 worker_claim: None,
                 question: r.get(10)?,
+                summary: None,
                 steps: Vec::new(),
                 lens_reviews: Vec::new(),
                 artifacts: Vec::new(),

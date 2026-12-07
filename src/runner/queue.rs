@@ -113,6 +113,11 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         service.disable_observer()?;
     }
     let requested = settle_session(service, &result)?;
+    if let Err(error) = &result
+        && let Ok(Some(current)) = service.current_id()
+    {
+        super::ops::summarize(service, paths, current, Some(&error.to_string()), &stop);
+    }
     if stop.load(Ordering::Relaxed) || session_paused(service)? {
         draft_preparation.finish();
     }
@@ -385,6 +390,7 @@ fn run_inner(
         }
         notified = true;
         let result = attempt::run(service, launch, begun);
+        super::ops::summarize(service, paths, task.id, None, stop);
         let between_tasks = match &result {
             Ok(Then::Continue) => service.current_id().is_ok_and(|id| id != Some(task.id)),
             Ok(Then::Repair) => false,

@@ -106,6 +106,12 @@ pub enum DialogKind {
     },
     Breakdown(usize),
     Answer(usize),
+    /// A plain request for ops about the current task.
+    OpsRequest,
+    /// Ops is reading the request.
+    OpsPending,
+    /// The stored text behind ops summaries.
+    FullText,
     DeclineDependency(Option<i64>),
     Readiness,
     /// Add the folder the TUI started in as a project, under the name entered.
@@ -763,6 +769,8 @@ impl Dialog {
                 | DialogKind::QueueReviewPending
                 | DialogKind::QueueReview { .. }
                 | DialogKind::BreakdownPending
+                | DialogKind::OpsPending
+                | DialogKind::FullText
                 | DialogKind::Help
                 | DialogKind::About
                 | DialogKind::Stats

@@ -77,7 +77,7 @@ fn dependency_recheck(
     };
     let dependencies = service.dependencies(target.id)?;
     if !passed {
-        let reply = task_with_dependencies(service, paths, target.id)?;
+        let reply = task_with_dependencies(service, paths, target.id, false)?;
         if let Some(explanation) = reply.data["explanation"].as_str() {
             text.push_str(&output::safe(explanation));
             text.push('\n');
@@ -93,9 +93,10 @@ fn task_with_dependencies(
     service: &mut Service,
     paths: &crate::instance::Paths,
     id: i64,
+    raw: bool,
 ) -> Result<Reply> {
     let task = task(service, id)?;
-    let mut reply = Reply::task(&task);
+    let mut reply = Reply::task(&task, raw);
     let pause = service
         .launch_storage_pause()?
         .filter(|pause| pause.task == id);
@@ -120,9 +121,15 @@ fn task_with_dependencies(
         let summary = explanation
             .message
             .summary(&format!("ktask dependency-recheck {id}"));
+        let shown = task
+            .attempts
+            .last()
+            .and_then(|a| a.summary.as_deref())
+            .filter(|_| !raw)
+            .unwrap_or(&summary);
         reply
             .text
-            .push_str(&format!("Execution: {}\n", output::safe(&summary)));
+            .push_str(&format!("Execution: {}\n", output::safe(shown)));
         reply.data["explanation"] = json!(summary);
         if let Some(setup) = explanation.setup {
             for line in setup.lines() {
@@ -803,6 +810,7 @@ pub(super) fn command(
         Command::Category { action } => super::category::category(service, action),
         Command::Lens { action } => super::lens::lens(service, action),
         Command::Run { .. }
+        | Command::Ops { .. }
         | Command::Restart { .. }
         | Command::Storage { .. }
         | Command::Cache { .. }
@@ -1025,8 +1033,8 @@ pub(super) fn command(
             search,
             kind: filter,
         } => list_reply(service, paths, *scope, search.as_deref(), *filter),
-        Command::Show { id, manifest } => {
-            let mut reply = task_with_dependencies(service, paths, *id)?;
+        Command::Show { id, manifest, raw } => {
+            let mut reply = task_with_dependencies(service, paths, *id, *raw)?;
             if *manifest {
                 add_manifest(service, *id, &mut reply)?;
             }
@@ -1051,8 +1059,8 @@ pub(super) fn command(
                 text: content,
             })
         }
-        Command::Current => match service.current_id()? {
-            Some(id) => task_with_dependencies(service, paths, id),
+        Command::Current { raw } => match service.current_id()? {
+            Some(id) => task_with_dependencies(service, paths, id, *raw),
             None => Ok(Reply {
                 data: json!(null),
                 text: "No current task.\n".into(),

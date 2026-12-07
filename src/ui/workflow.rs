@@ -384,7 +384,14 @@ pub(super) fn lines(
             app.current_explanation.as_ref().map(|item| &item.message),
             Some(crate::application::explanation::Message::DependencyDecision(_))
         );
-    if !dependency && app.output != Output::Hidden && active.is_none() && review.is_none() {
+    // An ops sentence is written once for its text, so it can wrap in full.
+    let summarized = super::current::ops_reason(app, task).is_some();
+    if !dependency
+        && !summarized
+        && app.output != Output::Hidden
+        && active.is_none()
+        && review.is_none()
+    {
         // A changing cause must not move the open log and its selected cells.
         lines.push(reason.map_or_else(Line::default, |reason| {
             Line::styled(shortened(&reason, columns), Style::new().fg(tone))
@@ -393,7 +400,7 @@ pub(super) fn lines(
         use crate::application::explanation::RECHECK_HINT;
         let columns = columns.max(1);
         let mut rows = wrapped(&reason, columns);
-        let limit = if dependency { 4 } else { 2 };
+        let limit = if dependency || summarized { 4 } else { 2 };
         if rows.len() > limit {
             let message_limit = if dependency {
                 let reason = reason.strip_suffix(RECHECK_HINT).unwrap_or(&reason);

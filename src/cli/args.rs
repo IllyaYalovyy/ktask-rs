@@ -82,7 +82,7 @@ pub enum ProfileAction {
     },
     /// Create a profile from role models, or from this project's effective models.
     ///
-    /// Roles: planning, execution, review, validation, and remediation. Models are written
+    /// Roles: planning, execution, review, validation, remediation, and ops. Models are written
     /// ROLE=PROVIDER/MODEL with the providers and model names the provider CLI accepts; ktask
     /// checks the shape and effort spelling, never that a model exists. --from-project copies
     /// every effective model of this project, so a profile can capture the Claude/high
@@ -173,7 +173,7 @@ pub enum ProfileAction {
     },
     /// Clear this project's own model overrides so the roles inherit again.
     Inherit {
-        /// Roles to clear: planning, execution, review, validation, or remediation.
+        /// Roles to clear: planning, execution, review, validation, remediation, or ops.
         #[arg(value_parser = model_role)]
         roles: Vec<usize>,
         /// Clear every role.
@@ -583,11 +583,12 @@ pub enum Command {
     Checks,
     /// Set the project's default model for a role; only tasks added later use it.
     ///
-    /// Roles: planning (used by breakdown), execution, review, validation, and remediation.
-    /// Review, validation and remediation always use these defaults. To change an existing
-    /// task's executor, use edit --model execution=PROVIDER/MODEL.
+    /// Roles: planning (used by breakdown), execution, review, validation, remediation, and
+    /// ops (summaries, routine calls and plain requests; claude/haiku until set).
+    /// Review, validation, remediation and ops always use these defaults. To change an
+    /// existing task's executor, use edit --model execution=PROVIDER/MODEL.
     ModelDefault {
-        /// planning, execution, review, validation, or remediation.
+        /// planning, execution, review, validation, remediation, or ops.
         #[arg(value_parser=nonempty)]
         role: String,
         /// codex, claude or opencode.
@@ -669,6 +670,9 @@ pub enum Command {
         /// Also list every file of truncated evidence with its size and checksum.
         #[arg(long)]
         manifest: bool,
+        /// Print the full failure texts instead of the ops summaries.
+        #[arg(long)]
+        raw: bool,
     },
     /// Open a retained text artifact by ID (listed by show/current).
     Artifact {
@@ -677,7 +681,21 @@ pub enum Command {
         id: i64,
     },
     /// Show the current task like show; prints null when the queue is empty.
-    Current,
+    Current {
+        /// Print the full failure texts instead of the ops summaries.
+        #[arg(long)]
+        raw: bool,
+    },
+    /// Ask the ops model to carry out a plain request about the current task.
+    ///
+    /// It can stop, resume, retry or recheck, through the same commands and with the same
+    /// refusals as those named above, recorded as the AI actor "ops". Anything else, or an
+    /// unclear request, changes nothing and exits 4. Example: ktask ops "stop this one".
+    Ops {
+        /// What you want done, in your own words.
+        #[arg(value_parser = nonempty)]
+        request: String,
+    },
     /// Add a task at the end of the queue (or --before ID). Ready unless --approval draft.
     ///
     /// Models and effort come from the project defaults (model-default) unless --model or
@@ -1246,7 +1264,9 @@ fn model_role(s: &str) -> Result<usize, String> {
     crate::application::configuration::MODEL_ROLES
         .iter()
         .position(|r| *r == s)
-        .ok_or_else(|| "expected planning, execution, review, validation, or remediation".into())
+        .ok_or_else(|| {
+            "expected planning, execution, review, validation, remediation, or ops".into()
+        })
 }
 fn profile_model(s: &str) -> Result<ProfileModel, String> {
     let (r, value) = s.split_once('=').ok_or("expected ROLE=PROVIDER/MODEL")?;

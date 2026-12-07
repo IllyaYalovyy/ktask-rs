@@ -54,6 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: codex/review [project override]                                                                       │
 │  Validation model: codex/validation [project override]                                                               │
 │  Remediation model: codex/remediation [project override]                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -62,7 +63,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
-│  output_bytes: 67108864 bytes [built-in]                                                                             │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │

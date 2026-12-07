@@ -65,7 +65,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 26 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 70x22 · keyboard+mouse
  app : No current task
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 26 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 70x22 · keyboard+mouse
  app : No current task
@@ -111,7 +111,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 26 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 70x22 · keyboard+mouse
  app : No current task
@@ -134,12 +134,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/kta…
+Exported 26 settings to /tmp/ktask-screens-----------------------/kta…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 70x22 · keyboard+mouse
  app : No current task
 ╭ Import settings preview ───────────────────────────────────────────╮
-│Preview, nothing applied yet: 0 to add, 2 to change, 23 left as     │
+│Preview, nothing applied yet: 0 to add, 2 to change, 24 left as     │
 │they are                                                            │
 │Folder:                                                             │
 │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000│
@@ -271,6 +271,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -280,7 +281,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -308,16 +308,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Keep the file outside the project: an untracked file stops the next run.    │                    │
 │  Validation model: │Destination                                                                 │                    │
 │  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Work categories: 0│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -345,6 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -354,13 +355,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 26 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EXPORT AGAIN · 120x36 · keyboard+mouse
  app : No current task
@@ -382,22 +382,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Keep the file outside the project: an untracked file stops the next run.    │                    │
 │  Validation model: │Destination                                                                 │                    │
 │  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Work categories: 0│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 2000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 26 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIRM OVERWRITE · 120x36 · keyboard+mouse
  app : No current task
@@ -419,22 +419,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│                                                                            │                    │
 │  Validation model: │                                                                            │                    │
 │  Remediation model:│                                                                            │                    │
-│  Work categories: 0│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 2000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 26 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORT FORM · 120x36 · keyboard+mouse
  app : No current task
@@ -456,27 +456,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│history stay.                                                               │                    │
 │  Validation model: │Source                                                                      │                    │
 │  Remediation model:│-----------/ktask-test-scratch/run-000000/home/gina/app-ktask-settings.json▏│                    │
-│  Work categories: 0│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 2000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
-Exported 25 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
+Exported 26 settings to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW · 120x36 · keyboard+mouse
  app : No current task
  1 Current  2 Queue  ╭ Import settings preview ───────────────────────────────────────────────────╮9 Config  0 Projects
- This project   Defau│Preview, nothing applied yet: 0 to add, 2 to change, 23 left as they are    │            [h About]
+ This project   Defau│Preview, nothing applied yet: 0 to add, 2 to change, 24 left as they are    │            [h About]
 ← → Scope · ↑ ↓ Setti│Folder:                                                                     │         [Enter Edit]
 ╭ Config · This proje│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/home│────────────────────╮
 │› Mouse: Enabled    │/gina/app                                                                   │                    │
@@ -492,29 +492,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Execution model: c│{"ceiling":3000,"extended":null,"value":1000}                               │                    │
 │  Review model: clau│- unchanged shared model execution:                                         │                    │
 │  Validation model: │{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│  Remediation model:│- unchanged shared model planning:                                          │                    │
-│  Work categories: 0│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│  Review lens overri│- unchanged shared model remediation:                                       │                    │
-│  Build cache: Off  │{"effort":"high","model":"fable","provider":"claude"}                       │                    │
-│  scratch_bytes: 429│- unchanged shared model review:                                            │                    │
-│  scratch_entries: 2│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
-│  artifact_file_byte│- unchanged shared model validation:                                        │                    │
-│  artifact_attempt_b│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
-│  artifact_attempt_f│- unchanged shared user default agent_network: true                         │                    │
-│  output_bytes: 6710│- unchanged shared user default check_before_task: true                     │                    │
-│  output_rows: 2000 │- unchanged shared user default check_timeout_ms: 3600000                   │                    │
-│Mouse               │- unchanged shared user default default_profile: none                       │                    │
+│  Remediation model:│- unchanged shared model ops:                                               │                    │
+│  Ops model: claude/│{"effort":null,"model":"haiku","provider":"claude"}                         │                    │
+│  Work categories: 0│- unchanged shared model planning:                                          │                    │
+│  Review lens overri│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  Build cache: Off  │- unchanged shared model remediation:                                       │                    │
+│  scratch_bytes: 429│{"effort":"high","model":"fable","provider":"claude"}                       │                    │
+│  scratch_entries: 2│- unchanged shared model review:                                            │                    │
+│  artifact_file_byte│{"effort":"high","model":"opus","provider":"claude"}                        │                    │
+│  artifact_attempt_b│- unchanged shared model validation:                                        │                    │
+│  artifact_attempt_f│{"effort":"high","model":"sonnet","provider":"claude"}                      │                    │
+│  output_bytes: 6710│- unchanged shared user default agent_network: true                         │                    │
+│Mouse               │- unchanged shared user default check_before_task: true                     │                    │
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
 [Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
-Exported 25 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+Exported 26 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW END · 120x36 · keyboard+mouse
  app : No current task
  1 Current  2 Queue  ╭ Import settings preview ───────────────────────────────────────────────────╮9 Config  0 Projects
- This project   Defau│- unchanged shared model execution:                                         │            [h About]
-← → Scope · ↑ ↓ Setti│{"effort":"high","model":"sonnet","provider":"claude"}                      │         [Enter Edit]
+ This project   Defau│- unchanged shared model ops:                                               │            [h About]
+← → Scope · ↑ ↓ Setti│{"effort":null,"model":"haiku","provider":"claude"}                         │         [Enter Edit]
 ╭ Config · This proje│- unchanged shared model planning:                                          │────────────────────╮
 │› Mouse: Enabled    │{"effort":"high","model":"opus","provider":"claude"}                        │                    │
 │  Planner approval: │- unchanged shared model remediation:                                       │                    │
@@ -530,22 +530,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│- unchanged shared user default delivery_mode: direct                       │                    │
 │  Validation model: │- unchanged shared user default planner_approval: automatic                 │                    │
 │  Remediation model:│- unchanged selected profile: none                                          │                    │
-│  Work categories: 0│- unchanged agent network: true                                             │                    │
-│  Review lens overri│- unchanged check before task: true                                         │                    │
-│  Build cache: Off  │- unchanged preferences mouse: true                                         │                    │
-│  scratch_bytes: 429│- unchanged preferences planner_approval: automatic                         │                    │
-│  scratch_entries: 2│- unchanged default lenses: ["architecture"]                                │                    │
-│  artifact_file_byte│- unchanged delivery base_branch: master                                    │                    │
-│  artifact_attempt_b│- unchanged delivery mode: direct                                           │                    │
-│  artifact_attempt_f│- unchanged delivery remote: origin                                         │                    │
-│  output_bytes: 6710│- unchanged retention days: 30                                              │                    │
-│  output_rows: 2000 │- unchanged retention max_bytes: 8589934592                                 │                    │
+│  Ops model: claude/│- unchanged agent network: true                                             │                    │
+│  Work categories: 0│- unchanged check before task: true                                         │                    │
+│  Review lens overri│- unchanged preferences mouse: true                                         │                    │
+│  Build cache: Off  │- unchanged preferences planner_approval: automatic                         │                    │
+│  scratch_bytes: 429│- unchanged default lenses: ["architecture"]                                │                    │
+│  scratch_entries: 2│- unchanged delivery base_branch: master                                    │                    │
+│  artifact_file_byte│- unchanged delivery mode: direct                                           │                    │
+│  artifact_attempt_b│- unchanged delivery remote: origin                                         │                    │
+│  artifact_attempt_f│- unchanged retention days: 30                                              │                    │
+│  output_bytes: 6710│- unchanged retention max_bytes: 8589934592                                 │                    │
 │Mouse               │- unchanged retention max_files: 100000                                     │                    │
 │Enabled             │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Apply] [Cancel] [Up] [Down]                                         │────────────────────╯
 [Enter Edit] [Esc Bac│                                                                            │ies] [F8 More]
-Exported 25 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
+Exported 26 settings ╰────────────────────────────────────────────────────────────────────────────╯e/gina/app-ktask-set…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ IMPORTED · 120x36 · keyboard+mouse
  app : No current task
@@ -567,6 +567,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                    │
 │  Validation model: claude/sonnet / high [user defaults]                                                              │
 │  Remediation model: claude/fable / high [user defaults]                                                              │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: Off                                                                                                    │
@@ -576,7 +577,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -604,16 +604,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│history stay.                                                               │                    │
 │  Validation model: │Source                                                                      │                    │
 │  Remediation model:│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│  Work categories: 0│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  Review lens overri│                                                                            │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -641,16 +641,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│history stay.                                                               │                    │
 │  Validation model: │Source                                                                      │                    │
 │  Remediation model:│ask-screens-----------------------/ktask-test-scratch/run-000000/newer.json▏│                    │
-│  Work categories: 0│command conflict: Settings file format 2 is newer than this ktask reads     │                    │
-│  Review lens overri│(1); upgrade ktask to import it                                             │                    │
-│  Build cache: Off  │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│  scratch_bytes: 429│                                                                            │                    │
-│  scratch_entries: 2╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  Ops model: claude/│command conflict: Settings file format 2 is newer than this ktask reads     │                    │
+│  Work categories: 0│(1); upgrade ktask to import it                                             │                    │
+│  Review lens overri│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Build cache: Off  │                                                                            │                    │
+│  scratch_bytes: 429╰────────────────────────────────────────────────────────────────────────────╯                    │
+│  scratch_entries: 200000 entries [built-in]                                                                          │
 │  artifact_file_bytes: 134217728 bytes [built-in]                                                                     │
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 1000 rows [project override]                                                                           │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │

@@ -51,12 +51,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -84,12 +84,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│▏                                                                           │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│10000                                                                       │          │
-│  Work cat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -117,12 +117,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance                                                      │          │
 │  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Work cat│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│  Review l│                                                                            │          │
-│  Build ca╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Ops mode│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -150,12 +150,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -183,12 +183,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance▏                                                     │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│10000                                                                       │          │
-│  Work cat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -216,12 +216,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance                                                      │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│0▏                                                                          │          │
-│  Work cat│Enter a positive timeout in milliseconds                                    │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Enter a positive timeout in milliseconds                                    │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -249,12 +249,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│                                                                            │          │
 │  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Work cat│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│  Review l│                                                                            │          │
-│  Build ca╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Ops mode│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -282,12 +282,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -315,12 +315,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance▏                                                     │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│30000                                                                       │          │
-│  Work cat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -348,12 +348,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance                                                      │          │
 │  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Work cat│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│  Review l│                                                                            │          │
-│  Build ca╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Ops mode│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -381,12 +381,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -414,12 +414,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance▏                                                     │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│30000                                                                       │          │
-│  Work cat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -447,12 +447,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│make cache-maintenance                                                      │          │
 │  Validati│Enter / Ctrl-S: confirm · Esc: cancel                                       │          │
 │  Remediat│                                                                            │          │
-│  Work cat│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
-│  Review l│                                                                            │          │
-│  Build ca╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Ops mode│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │          │
+│  Work cat│                                                                            │          │
+│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Build cache: make cache-maintenance                                                             │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -480,12 +480,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
 │  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │  scratch_entries: 200000 entries [built-in]                                                      │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -513,12 +513,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│▏                                                                           │          │
 │  Validati│Timeout (ms)                                                                │          │
 │  Remediat│30000                                                                       │          │
-│  Work cat│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│  Review l│                                                                            │          │
-│  Build ca│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│  scratch_│                                                                            │          │
+│  Ops mode│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│  Work cat│                                                                            │          │
+│  Review l│[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│  Build ca│                                                                            │          │
 │  scratch_╰────────────────────────────────────────────────────────────────────────────╯          │
-│  artifact_file_bytes: 134217728 bytes [built-in]                                                 │
+│  scratch_entries: 200000 entries [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -592,6 +592,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                                        │
 │  Validation model: claude/sonnet / high [user defaults]                                                                                  │
 │  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Ops model: claude/haiku [user defaults]                                                                                                 │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                                        │
 │  Build cache: Off                                                                                                                        │
@@ -603,7 +604,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -638,18 +638,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: Off                                                            │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: Off            │Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│▏                                                                           │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│10000                                                                       │                              │
-│  artifact_attempt_bytes: 1073│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: Off            │▏                                                                           │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│10000                                                                       │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -684,18 +684,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / ╭ Enable build cache maintenance? ───────────────────────────────────────────╮                              │
 │  Validation model: claude/son│Project project                                                             │                              │
 │  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Work categories: 0 project o│ect                                                                         │                              │
-│  Review lens overrides: 0 pro│Run before fresh tasks from this folder                                     │                              │
-│  Build cache: Off            │Timeout: 10000 ms                                                           │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│make cache-maintenance                                                      │                              │
-│  artifact_file_bytes: 1342177│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  artifact_attempt_bytes: 1073│                                                                            │                              │
-│  artifact_attempt_files: 4096│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  output_bytes: 67108864 bytes│                                                                            │                              │
-│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  Ops model: claude/haiku [use│ect                                                                         │                              │
+│  Work categories: 0 project o│Run before fresh tasks from this folder                                     │                              │
+│  Review lens overrides: 0 pro│Timeout: 10000 ms                                                           │                              │
+│  Build cache: Off            │                                                                            │                              │
+│  scratch_bytes: 4294967296 by│make cache-maintenance                                                      │                              │
+│  scratch_entries: 200000 entr│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  artifact_file_bytes: 1342177│                                                                            │                              │
+│  artifact_attempt_bytes: 1073│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -730,6 +730,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                                        │
 │  Validation model: claude/sonnet / high [user defaults]                                                                                  │
 │  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Ops model: claude/haiku [user defaults]                                                                                                 │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                                        │
 │  Build cache: make cache-maintenance                                                                                                     │
@@ -741,7 +742,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -776,18 +776,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: On                                                             │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: make cache-main│Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│make cache-maintenance▏                                                     │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│10000                                                                       │                              │
-│  artifact_attempt_bytes: 1073│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│10000                                                                       │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -822,18 +822,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: On                                                             │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: make cache-main│Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│make cache-maintenance                                                      │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│0▏                                                                          │                              │
-│  artifact_attempt_bytes: 1073│Enter a positive timeout in milliseconds                                    │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance                                                      │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│0▏                                                                          │                              │
+│  artifact_file_bytes: 1342177│Enter a positive timeout in milliseconds                                    │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -868,18 +868,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / ╭ Change build cache timeout? ───────────────────────────────────────────────╮                              │
 │  Validation model: claude/son│Project project                                                             │                              │
 │  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Work categories: 0 project o│ect                                                                         │                              │
-│  Review lens overrides: 0 pro│Timeout: 10000 ms → 30000 ms                                                │                              │
+│  Ops model: claude/haiku [use│ect                                                                         │                              │
+│  Work categories: 0 project o│Timeout: 10000 ms → 30000 ms                                                │                              │
+│  Review lens overrides: 0 pro│                                                                            │                              │
 │  Build cache: make cache-main│                                                                            │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  artifact_file_bytes: 1342177│                                                                            │                              │
-│  artifact_attempt_bytes: 1073│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  scratch_bytes: 4294967296 by│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  scratch_entries: 200000 entr│                                                                            │                              │
+│  artifact_file_bytes: 1342177│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -914,6 +914,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                                        │
 │  Validation model: claude/sonnet / high [user defaults]                                                                                  │
 │  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Ops model: claude/haiku [user defaults]                                                                                                 │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                                        │
 │  Build cache: make cache-maintenance                                                                                                     │
@@ -925,7 +926,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -960,18 +960,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: On                                                             │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: make cache-main│Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│make cache-maintenance▏                                                     │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│30000                                                                       │                              │
-│  artifact_attempt_bytes: 1073│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│30000                                                                       │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1006,18 +1006,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
 │  Validation model: claude/son│Project project                                                             │                              │
 │  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Work categories: 0 project o│ect                                                                         │                              │
-│  Review lens overrides: 0 pro│Stop running this command                                                   │                              │
-│  Build cache: make cache-main│Saved timeout: 30000 ms                                                     │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│make cache-maintenance                                                      │                              │
-│  artifact_file_bytes: 1342177│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  artifact_attempt_bytes: 1073│                                                                            │                              │
-│  artifact_attempt_files: 4096│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  output_bytes: 67108864 bytes│                                                                            │                              │
-│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  Ops model: claude/haiku [use│ect                                                                         │                              │
+│  Work categories: 0 project o│Stop running this command                                                   │                              │
+│  Review lens overrides: 0 pro│Saved timeout: 30000 ms                                                     │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│make cache-maintenance                                                      │                              │
+│  scratch_entries: 200000 entr│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  artifact_file_bytes: 1342177│                                                                            │                              │
+│  artifact_attempt_bytes: 1073│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1052,6 +1052,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                                        │
 │  Validation model: claude/sonnet / high [user defaults]                                                                                  │
 │  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Ops model: claude/haiku [user defaults]                                                                                                 │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                                        │
 │  Build cache: make cache-maintenance                                                                                                     │
@@ -1063,7 +1064,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1098,18 +1098,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: On                                                             │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: make cache-main│Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│make cache-maintenance▏                                                     │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│30000                                                                       │                              │
-│  artifact_attempt_bytes: 1073│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: make cache-main│make cache-maintenance▏                                                     │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│30000                                                                       │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1144,18 +1144,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / ╭ Disable build cache maintenance? ──────────────────────────────────────────╮                              │
 │  Validation model: claude/son│Project project                                                             │                              │
 │  Remediation model: claude/fa│/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
-│  Work categories: 0 project o│ect                                                                         │                              │
-│  Review lens overrides: 0 pro│Stop running this command                                                   │                              │
-│  Build cache: make cache-main│Saved timeout: 30000 ms                                                     │                              │
-│  scratch_bytes: 4294967296 by│                                                                            │                              │
-│  scratch_entries: 200000 entr│make cache-maintenance                                                      │                              │
-│  artifact_file_bytes: 1342177│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
-│  artifact_attempt_bytes: 1073│                                                                            │                              │
-│  artifact_attempt_files: 4096│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
-│  output_bytes: 67108864 bytes│                                                                            │                              │
-│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  Ops model: claude/haiku [use│ect                                                                         │                              │
+│  Work categories: 0 project o│Stop running this command                                                   │                              │
+│  Review lens overrides: 0 pro│Saved timeout: 30000 ms                                                     │                              │
+│  Build cache: make cache-main│                                                                            │                              │
+│  scratch_bytes: 4294967296 by│make cache-maintenance                                                      │                              │
+│  scratch_entries: 200000 entr│Enter / Ctrl-S: confirm · Esc: cancel                                       │                              │
+│  artifact_file_bytes: 1342177│                                                                            │                              │
+│  artifact_attempt_bytes: 1073│[Copy] [Confirm] [Cancel] [Up] [Down]                                       │                              │
+│  artifact_attempt_files: 4096│                                                                            │                              │
+│  output_bytes: 67108864 bytes╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1190,6 +1190,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                                                        │
 │  Validation model: claude/sonnet / high [user defaults]                                                                                  │
 │  Remediation model: claude/fable / high [user defaults]                                                                                  │
+│  Ops model: claude/haiku [user defaults]                                                                                                 │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                                              │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                                        │
 │  Build cache: Off                                                                                                                        │
@@ -1201,7 +1202,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_bytes: 67108864 bytes [built-in]                                                                                                 │
 │  output_rows: 100000 rows [built-in]                                                                                                     │
 │  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
-│                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │
@@ -1236,18 +1236,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / │/tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/proj│                              │
 │  Validation model: claude/son│ect                                                                         │                              │
 │  Remediation model: claude/fa│Maintenance: Off                                                            │                              │
-│  Work categories: 0 project o│The command runs from this folder before fresh tasks. The project owns its  │                              │
-│  Review lens overrides: 0 pro│cache and coordinates with other builds.                                    │                              │
-│  Build cache: Off            │Project command (blank turns it off)                                        │                              │
-│  scratch_bytes: 4294967296 by│▏                                                                           │                              │
-│  scratch_entries: 200000 entr│Timeout (ms)                                                                │                              │
-│  artifact_file_bytes: 1342177│30000                                                                       │                              │
-│  artifact_attempt_bytes: 1073│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
-│  artifact_attempt_files: 4096│                                                                            │                              │
-│  output_bytes: 67108864 bytes│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
-│  output_rows: 100000 rows [bu│                                                                            │                              │
-│  runner_log_bytes: 8388608 by╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                                                          │
+│  Ops model: claude/haiku [use│The command runs from this folder before fresh tasks. The project owns its  │                              │
+│  Work categories: 0 project o│cache and coordinates with other builds.                                    │                              │
+│  Review lens overrides: 0 pro│Project command (blank turns it off)                                        │                              │
+│  Build cache: Off            │▏                                                                           │                              │
+│  scratch_bytes: 4294967296 by│Timeout (ms)                                                                │                              │
+│  scratch_entries: 200000 entr│30000                                                                       │                              │
+│  artifact_file_bytes: 1342177│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                              │
+│  artifact_attempt_bytes: 1073│                                                                            │                              │
+│  artifact_attempt_files: 4096│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                              │
+│  output_bytes: 67108864 bytes│                                                                            │                              │
+│  output_rows: 100000 rows [bu╰────────────────────────────────────────────────────────────────────────────╯                              │
+│  runner_log_bytes: 8388608 bytes [built-in]                                                                                              │
 │                                                                                                                                          │
 │                                                                                                                                          │
 │                                                                                                                                          │

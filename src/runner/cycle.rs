@@ -2,7 +2,7 @@
 use super::{
     Context, Outcome, agent, check_timeout, checks, dependency, evidence,
     judge::remediate,
-    record_pause, resource_breach,
+    ops, record_pause, resource_breach,
     turn::{ai, ai_with_notes},
     workspace::ReviewScope,
 };
@@ -169,7 +169,12 @@ fn phases(
                 let base = review_range(service, run, ctx, &tree)?;
                 checks::run(service, run, ctx, checks, (&tree, base.base()), checks::Purpose::Baseline)?
             }
-            Phase::Judge | Phase::FinalJudge => remediate(service, run, ctx)?,
+            Phase::Judge | Phase::FinalJudge => {
+                if ops_retries(service, run, ctx, progress)? {
+                    continue;
+                }
+                remediate(service, run, ctx)?
+            }
             Phase::Check | Phase::VerifyFix => verify_work(service, run, ctx, checks, progress)?,
             Phase::Review if run.lenses.is_empty() => {
                 ai(service, run, ctx, "review", &progress.evidence)?
@@ -662,6 +667,55 @@ fn escalate(
         format!("{trigger} · {why}")
     };
     service.note(run, &format!("{why} · the remediator takes over"))
+}
+
+/// Ops reads an escalation first when a step failed without a verdict on the work. True when
+/// it settled it: the step is repeated, once per revision, and no remediator turn is spent.
+fn ops_retries(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    progress: &mut Progress,
+) -> Result<bool> {
+    let taken_over = super::judge::taken_over(service, run)?;
+    let scope = format!("retry:{}:", run.revision);
+    let Some(step) = service.unjudged_failure(taken_over)? else {
+        return Ok(false);
+    };
+    if service.ops_has_settled(run.task, &scope)? {
+        return Ok(false);
+    }
+    let case = ops::Case {
+        subject: format!("{scope}{step}"),
+        settlement: ops::Settlement::Retry,
+        evidence: &progress.context,
+    };
+    match ops::first(service, run, ctx, &case)? {
+        ops::Ruling::Settled(evidence) => {
+            progress.phase = if service.at_starting_state(run)? {
+                Phase::Baseline
+            } else if ctx.workspace.clean()? {
+                Phase::Implement
+            } else {
+                Phase::Check
+            };
+            progress.context =
+                format!("A step failed outside this task's work and is being repeated: {evidence}");
+            progress.evidence.clone_from(&progress.context);
+            progress.verified_tree.clear();
+            progress.why.clear();
+            service.save_progress(run, progress)?;
+            Ok(true)
+        }
+        ops::Ruling::PassOn(reading) => {
+            let note = ops::reading(reading.as_deref());
+            if !progress.context.contains(&note) {
+                progress.context.push_str(&note);
+                service.save_progress(run, progress)?;
+            }
+            Ok(false)
+        }
+    }
 }
 
 /// The final judge kept blockers: the worker fixes them in the next round.

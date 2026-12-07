@@ -246,7 +246,7 @@ fn model_defaults_accept_any_name_and_reject_bad_structure(
     screen(t, mouse, "Use provider/model")?;
     assert!(
         service(root)?
-            .project_defaults()?
+            .project_overrides()?
             .iter()
             .all(Option::is_none)
     );
@@ -651,8 +651,8 @@ fn a_new_project_is_set_up_from_readiness_and_later_projects_start_with_its_defa
             t.screen(&label, |s| field(s, &label).contains(model))?;
         }
         // Clicking a choice's label cycles it; the keyboard moves there and presses Space.
-        // Past the remediation effort.
-        activate(&mut t, mouse, "\t\t ", "New projects")?;
+        // Past the remediation effort and the ops fields.
+        activate(&mut t, mouse, "\t\t\t\t ", "New projects")?;
         screen(&t, mouse, "< Start with these >")?;
         apply(&mut t, mouse)?;
         let saved = at(&project)?.project_defaults()?;
@@ -1213,7 +1213,7 @@ fn stale_user_defaults_never_overwrite_newer_models_from_any_writer() -> Result 
         ),
         (
             "project models: start with these",
-            |s, v| s.merge_new_project_defaults(&[None, v[1].clone(), None, None, None]),
+            |s, v| s.merge_new_project_defaults(&[None, v[1].clone(), None, None, None, None]),
             {
                 let mut values = effort(2, "low");
                 values[1] = claude("sonnet");
@@ -1345,7 +1345,8 @@ fn real_stale_user_defaults_form_keeps_a_newer_model_with_keyboard_and_mouse() -
             if mouse {
                 t.click("Timeout (ms)")?;
             } else {
-                t.send(&"\t".repeat(12))?;
+                // Past each role's two fields, the network and the baseline checks.
+                t.send(&"\t".repeat(2 * MODEL_ROLES.len() + 2))?;
             }
             t.send(&format!("\x01{value}"))?;
             t.screen("timeout edited", |s| {

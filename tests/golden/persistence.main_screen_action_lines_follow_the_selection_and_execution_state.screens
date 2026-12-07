@@ -627,10 +627,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                │
 │  Validation model: claude/sonnet / high [user defaults]                                          │
 │  Remediation model: claude/fable / high [user defaults]                                          │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │
@@ -658,10 +658,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review m│Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
 │  Validati│                                                                            │          │
 │  Remediat│[Copy] [Close] [Up] [Down]                                                  │          │
-│  Work cat│                                                                            │          │
-│  Review l╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Ops mode│                                                                            │          │
+│  Work cat╰────────────────────────────────────────────────────────────────────────────╯          │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │  Build cache: Off                                                                                │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                      │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │

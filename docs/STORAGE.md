@@ -60,12 +60,12 @@ A runner that died leaves its attempt running; whoever next holds the workspace 
 TUI's refresh or `run`) settles it to paused with its work kept.
 
 `default_models` and the one-row `user_defaults` hold what a newly registered project starts
-with (five role models, agent network, baseline checks, check timeout, planner approval,
+with (six role models, agent network, baseline checks, check timeout, planner approval,
 delivery mode, default profile). Registration copies the settings into the project. The
 initial planner approval applies until the project saves its own preferences file. Existing projects change settings only through
 `apply_user_defaults`, after `defaults_preview`.
 
-Role models are resolved, not copied. For each of the five roles the first layer that sets it
+Role models are resolved, not copied. For each of the six roles the first layer that sets it
 wins: the project's own `project_models` row (override), the profile the project selected
 (`projects.profile_id`, from `model_profiles`/`model_profile_roles`), then `default_models`.
 Clearing an override deletes its row, so the role inherits again. A new task or revision
@@ -342,6 +342,8 @@ erDiagram
     attempts ||--o{ questions : "attempt_id"
     tasks ||--o{ owner_interventions : "task_id"
     attempts o|--o{ owner_interventions : "attempt_id, task_id"
+    tasks ||--o{ ops_records : "task_id, project_id"
+    attempts o|--o{ ops_records : "attempt_id, task_id"
     tasks ||--o{ owner_waits : "task_id"
     attempts o|--o{ owner_waits : "attempt_id, task_id"
     attempts o|--o{ events : "attempt_id, task_id"
@@ -749,7 +751,7 @@ The user-wide model defaults, the lowest layer of role resolution. Every project
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
-| `role` | TEXT | no | planning, execution, review, validation, and remediation. |
+| `role` | TEXT | no | planning, execution, review, validation, remediation, and ops. |
 | `provider` | TEXT | no | Provider/adapter identifier; never a credential. |
 | `model` | TEXT | no | Explicit model identifier. |
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting. |
@@ -1306,7 +1308,7 @@ Billable provider requests, including project planning before a task exists. Inp
 | `revision` | INTEGER | yes | Exact task revision; NULL together with task_id. |
 | `step_id` | INTEGER | yes | Attempt phase, if this call belongs to execution. |
 | `session_id` | INTEGER | yes | Actual session when applicable; NULL for calls without a session. |
-| `role` | TEXT | no | planning, execution, review, validation, remediation. |
+| `role` | TEXT | no | planning, execution, review, validation, remediation, ops. |
 | `provider` | TEXT | no | Provider/adapter identifier; never a credential. |
 | `model` | TEXT | no | Explicit model identifier. |
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting, not an invented sentinel. |
@@ -1332,6 +1334,33 @@ Billable provider requests, including project planning before a task exists. Inp
 - Index `ix_calls_task`: `INDEX ix_calls_task ON model_calls(task_id, revision, id)`.
 - Index `ix_calls_project`: `INDEX ix_calls_project ON model_calls(project_id, id)`.
 - UQ `(request_key)`.
+
+### ops_records
+
+What the ops role said or did about a task: the one-sentence summary of a failure, fault or
+item that needs the owner, a routine case it settled or passed on, and an owner request it
+carried out or declined. Every row is an AI's; all but summaries also appear in `events` as
+`ops.*`. A summary's `subject` is the SHA-256 of the raw text it stands in for, so it is shown
+only beside exactly that text and each text is asked about once; a case's `subject` names the
+case, recorded before it is applied so an interrupted settlement is not applied twice. Reads use
+`ix_ops_records_task`.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Row identity. |
+| `project_id` | INTEGER | no | Owning project. |
+| `task_id` | INTEGER | no | Task concerned. |
+| `attempt_id` | INTEGER | yes | The attempt concerned; NULL before a task's first one. |
+| `kind` | TEXT | no | summary, settled, passed_on, action or declined. |
+| `subject` | TEXT | no | Digest of the summarized text, or the name of the case or request. |
+| `sentence` | TEXT | yes | One plain sentence; NULL only for a summary ops could not give, leaving the raw text. |
+| `evidence` | TEXT | yes | What a settlement or action rested on; required for both. |
+| `author` | TEXT | no | Provider and model that answered. |
+| `recorded_at_ms` | INTEGER | no | When the answer was recorded. |
+
+- PK `(id)`.
+- FK `(task_id, project_id)` → `tasks(id, project_id)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 
 ### output_pruning
 
@@ -1622,7 +1651,7 @@ The roles one profile sets. A role without a row inherits the user defaults.
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `profile_id` | INTEGER | no | Owning profile; deleting a profile deletes its roles first. |
-| `role` | TEXT | no | planning, execution, review, validation, and remediation. |
+| `role` | TEXT | no | planning, execution, review, validation, remediation, and ops. |
 | `provider` | TEXT | no | Provider/adapter identifier; never a credential. |
 | `model` | TEXT | no | Explicit model identifier, chosen by the owner. |
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting. |
@@ -1651,7 +1680,7 @@ A project's own model overrides, the layer above its selected profile. A role wi
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `project_id` | INTEGER | no | Owning project. |
-| `role` | TEXT | no | planning, execution, review, validation, and remediation. |
+| `role` | TEXT | no | planning, execution, review, validation, remediation, and ops. |
 | `provider` | TEXT | no | Provider/adapter identifier; never a credential. |
 | `model` | TEXT | no | Explicit model identifier. |
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting, not an invented sentinel. |

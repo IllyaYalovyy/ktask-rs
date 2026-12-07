@@ -42,6 +42,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         controls.extend(alternate);
     }
     controls.extend([
+        ("! Full text", FullText),
         ("w Answer", Answer),
         ("v Approve", Approve),
         ("n Reject", Reject),
@@ -306,6 +307,19 @@ fn status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
     (label, tone)
 }
 
+/// Ops' sentence for what the current task asks the owner to read: its latest attempt's
+/// failure, fault or wait, else why the queue would not start it.
+pub(super) fn ops_reason(app: &App, task: &Task) -> Option<String> {
+    let stored = app.backend.stored_task(task.id)?;
+    let latest = stored.attempts.last().and_then(|a| a.summary.as_deref());
+    let refusal = app
+        .execution_session
+        .as_ref()
+        .filter(|session| matches!(session.state.as_str(), "stopped" | "waiting"))
+        .and_then(|session| stored.sentence(&session.reason));
+    Some(format!("{} (ops summary)", latest.or(refusal)?))
+}
+
 fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String> {
     if app.supervisor_alive == Some(false)
         && let Some(session) = &app.execution_session
@@ -315,6 +329,10 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
             .starts_with("Continuation could not be confirmed:")
     {
         return Some(session.reason.clone());
+    }
+    // The sentence stands in for the stored text, which ! Full text keeps one key away.
+    if let Some(sentence) = ops_reason(app, task) {
+        return Some(sentence);
     }
     let attempt = task.attempts.last();
     match status {

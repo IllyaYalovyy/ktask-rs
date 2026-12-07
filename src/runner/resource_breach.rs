@@ -8,7 +8,7 @@ use super::{
     backoff::Notice,
     check_output,
     diagnosis::{self, Diagnosed, Inquiry, Judgment},
-    record_pause,
+    ops, record_pause,
 };
 use crate::{
     application::{
@@ -77,6 +77,20 @@ fn judge(
     let extension = service.extension_for(run, breach.limit, &ctx.scratch_root())?;
     let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
     let mut context = context(service, run, progress, breach, repair_available, extension)?;
+    if let Some(limit) = extension {
+        let case = ops::Case {
+            subject: format!("extend:breach:{}", breach.id),
+            settlement: ops::Settlement::Extend,
+            evidence: &context,
+        };
+        match ops::first(service, run, ctx, &case)? {
+            ops::Ruling::Settled(evidence) => {
+                let decision = Decision::Extend(format!("Ops: {evidence}"), limit);
+                return decide(service, run, progress, breach, &decision);
+            }
+            ops::Ruling::PassOn(reading) => context.push_str(&ops::reading(reading.as_deref())),
+        }
+    }
     let mut reconsidering = false;
     let judgment = loop {
         let judgment = match diagnosis::diagnose(

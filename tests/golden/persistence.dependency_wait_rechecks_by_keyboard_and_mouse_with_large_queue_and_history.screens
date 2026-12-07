@@ -76,8 +76,8 @@ Dependency setup required · r Recheck                                          
 │  Review model: codex/review [project override]                                                   │
 │  Validation model: codex/validation [project override]                                           │
 │  Remediation model: codex/remediation [project override]                                         │
+│  Ops model: claude/haiku [user defaults]                                                         │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                      │
-│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                │
 │Mouse                                                                                             │
 │Enabled                                                                                           │
 │                                                                                                  │

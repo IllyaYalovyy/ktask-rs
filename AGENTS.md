@@ -66,6 +66,19 @@
   filing a draft to fix, replace or remove it. It gets three decided turns per task; then the task
   stops for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
   pause/resume. Preserve historical failed records.
+- The ops role makes ktask's routine judgement calls, too fuzzy to script and needing no strong
+  model. It is a model role like the others and does exactly three things. It summarizes every
+  failure, fault and item that needs the owner in one sentence, with the stored text one key or
+  one CLI flag away. It reads a routine case before the remediator or a dependency turn and
+  settles it on stated evidence, or passes it on unchanged with its reading. It carries out a
+  plain owner request to stop, resume, retry or recheck through the lifecycle state machine.
+  One rule says what is routine: the hand-over offers a settlement the supervisor applies by
+  itself (a probed prerequisite is met, the one bounded limit raise, one repeat of a step that
+  failed outside the work). Ops never edits project files, runs project commands, decides a
+  finding or changes a task's goal or criteria. Its decisions and actions are AI-attributed
+  with their evidence in Activity. It is never a prerequisite: without an answer the stored
+  text shows and the work goes on. Settle through a new settlement of the same rule, never a
+  path of its own for one example.
 - A test count is a signal, never a verdict: the supervisor reports a drop to the final judge as
   an advisory and forces nothing. Measure quality with standard tools and report formats, not
   custom scripts or counts.

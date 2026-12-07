@@ -13,6 +13,8 @@ pub enum Detail {
     Overview,
     /// The overview plus each attempt's report, artifacts, checks, verdicts and output.
     Full,
+    /// Full, with the stored failure texts in place of ops' sentences for them.
+    Raw,
 }
 
 /// Usage across all of a task's attempts.
@@ -272,7 +274,7 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
     if task.stop_after_completion {
         text.push_str("Stop after completion\n");
     }
-    if detail == Detail::Full {
+    if detail != Detail::Overview {
         let answer = if task.remediated { "yes" } else { "no" };
         let _ = writeln!(text, "Remediated: {answer}");
     }
@@ -305,6 +307,11 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
         }
     }
     for (number, attempt) in (1..).zip(&task.attempts) {
+        let summary = attempt.summary.as_deref().filter(|_| detail != Detail::Raw);
+        let outcome = summary.map_or_else(
+            || escape(attempt.outcome.as_deref().unwrap_or("in progress")),
+            |sentence| format!("{} (ops summary)", escape(sentence)),
+        );
         // The task's own count, then the id that stashes and commits name.
         text.push_str(&format!(
             "Attempt {number} · #{}: {} · revision {} · active {} · waiting {}\n  Outcome: {}\n  Usage: {}\n",
@@ -313,7 +320,7 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
             attempt.revision,
             limits::elapsed(attempt.active_ms),
             limits::elapsed(attempt.waiting_ms),
-            escape(attempt.outcome.as_deref().unwrap_or("in progress")),
+            outcome,
             attempt.usage.label()
         ));
         for role in &attempt.role_usage {
@@ -333,9 +340,10 @@ pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
                 escape(&truncated.note)
             ));
         }
-        if detail == Detail::Full {
+        if detail != Detail::Overview {
             repairs(&mut text, attempt, escape);
-            evidence(&mut text, attempt, escape);
+            let stored = attempt.report.as_deref().filter(|_| summary.is_none());
+            evidence(&mut text, attempt, stored, escape);
         }
     }
     if let Some(reason) = &task.resolution_reason {
@@ -413,7 +421,12 @@ fn steps(text: &mut String, a: &crate::application::Attempt, escape: fn(&str) ->
 }
 
 /// An attempt's recorded evidence, indented under its summary.
-fn evidence(text: &mut String, a: &crate::application::Attempt, escape: fn(&str) -> String) {
+fn evidence(
+    text: &mut String,
+    a: &crate::application::Attempt,
+    report: Option<&str>,
+    escape: fn(&str) -> String,
+) {
     if a.output_pruning_records > 0 {
         text.push_str(&format!(
             "  PARTIALLY PRUNED: {} stored output bytes were removed by retention; remaining records are shown.\n",
@@ -422,7 +435,7 @@ fn evidence(text: &mut String, a: &crate::application::Attempt, escape: fn(&str)
     } else if a.output_pruned {
         text.push_str("  PRUNED: stored output was removed by retention.\n");
     }
-    if let Some(report) = &a.report {
+    if let Some(report) = report {
         text.push_str(&format!("  Supervisor outcome: {}\n", escape(report)));
     }
     for artifact in &a.artifacts {
@@ -540,6 +553,7 @@ mod tests {
             resolved_by: None,
             lifecycle_events: Vec::new(),
             dependency_history: Vec::new(),
+            ops_summaries: Vec::new(),
             revisions: vec![
                 revision_with(1, "retired", "First take"),
                 revision_with(2, "ready", "Current take"),
@@ -572,6 +586,7 @@ mod tests {
                 observer_blocker: None,
                 worker_claim: None,
                 question: None,
+                summary: None,
                 steps: Vec::new(),
                 workflow: None,
                 lens_reviews: Vec::new(),

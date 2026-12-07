@@ -48,7 +48,8 @@ const BY_TASK: [&str; 10] = [
     "task_revisions",
     "task_lifecycle_events",
 ];
-const BY_PROJECT: [&str; 29] = [
+const BY_PROJECT: [&str; 30] = [
+    "ops_records",
     "resource_limit_settings",
     "resource_high_water",
     "pending_controls",

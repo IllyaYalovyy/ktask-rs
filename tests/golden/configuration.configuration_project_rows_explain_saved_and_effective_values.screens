@@ -81,7 +81,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │review: claude/fallback / high [user defaults]                      │
 │validation: unconfigured [unset]                                    │
 │remediation: unconfigured [unset]                                   │
-│                                                                    │
+│ops: claude/haiku [user defaults]                                   │
 │Profile                                                             │
 │< No profile for this project >   click / Space to change           │
 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
@@ -188,7 +188,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
 ╭ Config · This project ─────────────────────────────────────────────╮
-│  Remediation model: unconfigured [unset]                           │
+│  Ops model: claude/haiku [user defaults]                           │
 │  Work categories: 1 project override · 0 user · 2 built-in         │
 │  Review lens overrides: 1 project override · 0 user · 6 built-in   │
 │› Build cache: printf '%s' keep build cache keep build cache keep b…│
@@ -248,6 +248,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
@@ -257,7 +258,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 100000 rows [built-in]                                                                                 │
 │Mouse                                                                                                                 │
 │Enabled                                                                                                               │
 │                                                                                                                      │
@@ -285,6 +285,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
@@ -294,7 +295,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 100000 rows [built-in]                                                                                 │
 │Delivery                                                                                                              │
 │Direct push · remote or base branch not set                                                                           │
 │                                                                                                                      │
@@ -322,6 +322,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                          │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                                    │
 │  Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
@@ -331,7 +332,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 100000 rows [built-in]                                                                                 │
 │Storage                                                                                                               │
 │task output · 30 days retention                                                                                       │
 │Effective budget: 2097152 bytes · 900 files/directories                                                               │
@@ -356,10 +356,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Default review len│review: claude/fallback / high [user defaults]                              │                    │
 │  Planning model: un│validation: unconfigured [unset]                                            │                    │
 │  Execution model: u│remediation: unconfigured [unset]                                           │                    │
-│  Review model: clau│                                                                            │                    │
-│  Validation model: │Profiles:                                                                   │                    │
-│  Remediation model:│Preset v1 · used by the default for new projects · review                   │                    │
-│  Work categories: 0│claude/profile-review / high                                                │                    │
+│  Review model: clau│ops: claude/haiku [user defaults]                                           │                    │
+│  Validation model: │                                                                            │                    │
+│  Remediation model:│Profiles:                                                                   │                    │
+│  Ops model: claude/│Preset v1 · used by the default for new projects · review                   │                    │
+│  Work categories: 0│claude/profile-review / high, ops claude/haiku                              │                    │
 │  Review lens overri│Changes reach only tasks defined afterwards; existing revisions and         │                    │
 │  Build cache: print│attempts stay pinned, and pending tasks change only when you apply the      │p build cache keep …│
 │  scratch_bytes: 429│current defaults from their Models form.                                    │                    │
@@ -368,10 +369,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_b│< No profile for this project >   click / Space to change                   │                    │
 │  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
-│Project profile     │                                                                            │                    │
-│None                ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                                                      │
+│Project profile     │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│None                │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [w Work categories] [F8 More]
 Mouse capture on · drag selects text
@@ -396,16 +396,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Save in                                                                     │                    │
 │  Validation model: │< Project scope >   click / Space to change                                 │                    │
 │  Remediation model:│Project checks                                                              │                    │
-│› Work categories: 0│< Apply >   click / Space to change                                         │                    │
-│  Review lens overri│Description                                                                 │                    │
-│  Build cache: print│Source code: project checks gate it and the diff is held to the Clean Code b│p build cache keep …│
-│  scratch_bytes: 429│Execution template                                                          │                    │
-│  scratch_entries: 2│Own this high-level task end to end: inspect the repository, infer the neces│                    │
-│  artifact_file_byte│Review template                                                             │                    │
-│  artifact_attempt_b│Independently review the change as a senior engineer holding the Clean Code │                    │
-│  artifact_attempt_f│Validation template                                                         │                    │
-│  output_bytes: 6710│Independently validate that the objective was achieved as written, not a nar│                    │
-│  output_rows: 10000│Remediation template                                                        │                    │
+│  Ops model: claude/│< Apply >   click / Space to change                                         │                    │
+│› Work categories: 0│Description                                                                 │                    │
+│  Review lens overri│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
+│  Build cache: print│Execution template                                                          │p build cache keep …│
+│  scratch_bytes: 429│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  scratch_entries: 2│Review template                                                             │                    │
+│  artifact_file_byte│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  artifact_attempt_b│Validation template                                                         │                    │
+│  artifact_attempt_f│Independently validate that the objective was achieved as written, not a nar│                    │
+│  output_bytes: 6710│Remediation template                                                        │                    │
 │Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
 │0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -433,16 +433,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Save in                                                                     │                    │
 │  Validation model: │< Project scope >   click / Space to change                                 │                    │
 │  Remediation model:│Project checks                                                              │                    │
-│› Work categories: 0│< Apply >   click / Space to change                                         │                    │
-│  Review lens overri│Description                                                                 │                    │
-│  Build cache: print│Source code: project checks gate it and the diff is held to the Clean Code b│p build cache keep …│
-│  scratch_bytes: 429│Execution template                                                          │                    │
-│  scratch_entries: 2│Own this high-level task end to end: inspect the repository, infer the neces│                    │
-│  artifact_file_byte│Review template                                                             │                    │
-│  artifact_attempt_b│Independently review the change as a senior engineer holding the Clean Code │                    │
-│  artifact_attempt_f│Validation template                                                         │                    │
-│  output_bytes: 6710│Independently validate that the objective was achieved as written, not a nar│                    │
-│  output_rows: 10000│Remediation template                                                        │                    │
+│  Ops model: claude/│< Apply >   click / Space to change                                         │                    │
+│› Work categories: 0│Description                                                                 │                    │
+│  Review lens overri│Source code: project checks gate it and the diff is held to the Clean Code b│                    │
+│  Build cache: print│Execution template                                                          │p build cache keep …│
+│  scratch_bytes: 429│Own this high-level task end to end: inspect the repository, infer the neces│                    │
+│  scratch_entries: 2│Review template                                                             │                    │
+│  artifact_file_byte│Independently review the change as a senior engineer holding the Clean Code │                    │
+│  artifact_attempt_b│Validation template                                                         │                    │
+│  artifact_attempt_f│Independently validate that the objective was achieved as written, not a nar│                    │
+│  output_bytes: 6710│Remediation template                                                        │                    │
 │Work categories     │Remediate the reported problems of this code task. Hold the Clean Code bar. │                    │
 │0 project overrides │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
 │                    │                                                                            │                    │
@@ -470,16 +470,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Lens name                                                                   │                    │
 │  Validation model: │▏                                                                           │                    │
 │  Remediation model:│Action                                                                      │                    │
-│  Work categories: 1│< Save >   click / Space to change                                          │                    │
-│› Review lens overri│Save in                                                                     │                    │
-│  Build cache: print│< Project scope >   click / Space to change                                 │p build cache keep …│
-│  scratch_bytes: 429│Description                                                                 │                    │
-│  scratch_entries: 2│                                                                            │                    │
-│  artifact_file_byte│Instructions                                                                │                    │
-│  artifact_attempt_b│Specialist review through the security lens: trust boundaries. Look at where│                    │
-│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Ops model: claude/│< Save >   click / Space to change                                          │                    │
+│  Work categories: 1│Save in                                                                     │                    │
+│› Review lens overri│< Project scope >   click / Space to change                                 │                    │
+│  Build cache: print│Description                                                                 │p build cache keep …│
+│  scratch_bytes: 429│                                                                            │                    │
+│  scratch_entries: 2│Instructions                                                                │                    │
+│  artifact_file_byte│Specialist review through the security lens: trust boundaries. Look at where│                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  artifact_attempt_f│                                                                            │                    │
+│  output_bytes: 6710│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │Review lens override│                                                                            │                    │
 │0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
@@ -507,16 +507,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: clau│Lens name                                                                   │                    │
 │  Validation model: │concurrency▏                                                                │                    │
 │  Remediation model:│Action                                                                      │                    │
-│  Work categories: 1│< Save >   click / Space to change                                          │                    │
-│› Review lens overri│Save in                                                                     │                    │
-│  Build cache: print│< Project scope >   click / Space to change                                 │p build cache keep …│
-│  scratch_bytes: 429│Description                                                                 │                    │
-│  scratch_entries: 2│Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
-│  artifact_file_byte│Instructions                                                                │                    │
-│  artifact_attempt_b│Specialist review through the concurrency lens: shared state and ordering. L│                    │
-│  artifact_attempt_f│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  output_bytes: 6710│                                                                            │                    │
-│  output_rows: 10000│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Ops model: claude/│< Save >   click / Space to change                                          │                    │
+│  Work categories: 1│Save in                                                                     │                    │
+│› Review lens overri│< Project scope >   click / Space to change                                 │                    │
+│  Build cache: print│Description                                                                 │p build cache keep …│
+│  scratch_bytes: 429│Races, locking, atomicity, cancellation and cleanup, each with a concrete in│                    │
+│  scratch_entries: 2│Instructions                                                                │                    │
+│  artifact_file_byte│Specialist review through the concurrency lens: shared state and ordering. L│                    │
+│  artifact_attempt_b│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  artifact_attempt_f│                                                                            │                    │
+│  output_bytes: 6710│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │Review lens override│                                                                            │                    │
 │0 project overrides ╰────────────────────────────────────────────────────────────────────────────╯                    │
 │                                                                                                                      │
@@ -544,6 +544,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/fallback / high [user defaults]                                                                │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
+│  Ops model: claude/haiku [user defaults]                                                                             │
 │  Work categories: 1 project override · 0 user · 2 built-in                                                           │
 │  Review lens overrides: 1 project override · 0 user · 6 built-in                                                     │
 │› Build cache: printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep …│
@@ -553,7 +554,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  artifact_attempt_bytes: 1073741824 bytes [built-in]                                                                 │
 │  artifact_attempt_files: 4096 files [built-in]                                                                       │
 │  output_bytes: 67108864 bytes [built-in]                                                                             │
-│  output_rows: 100000 rows [built-in]                                                                                 │
 │Build cache                                                                                                           │
 │printf '%s' keep build cache keep build cache keep build cache keep build cache keep build cache keep build cache     │
 │keep build cache keep build cache keep build cache keep build cache keep build cache  cache-command-tail              │
@@ -578,7 +578,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Review model: claude/profile-review / high [profile Preset]                                                         │
 │  Validation model: unconfigured [unset]                                                                              │
 │  Remediation model: unconfigured [unset]                                                                             │
-│                                                                                                                      │
+│  Ops model: claude/haiku [profile Preset]                                                                            │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

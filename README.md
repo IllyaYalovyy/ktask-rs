@@ -326,6 +326,7 @@ keep separate settings.
 
 **Built-in role models.** Every fresh instance starts with Claude Opus for planning and review,
 Sonnet for execution and validation, and Fable for remediation, all at high effort.
+The `ops` role uses Claude Haiku with no effort setting.
 A new task pins its four execution roles when its revision is created. Use `model-default` to
 override a role:
 
@@ -667,6 +668,20 @@ and deletes lenses and sets the project defaults; the task form's **Review lens 
 choose the ordered selection (the first reads Project default, None or a lens; the others add
 lenses). Task details list **Review lenses**, and each attempt's report and Reviews view
 label every lens verdict and its findings.
+
+## Ops: short summaries and plain requests
+
+The `ops` model makes the routine calls that need no strong model. It writes one sentence for
+each failure, fault, question or wait (`!` in the TUI or `--raw` shows the stored text), reads a
+routine case before the remediator does, and carries out a plain request:
+
+```sh
+ktask ops "stop the current task, I want to rewrite it"
+```
+
+It can only stop, resume, retry or recheck, as far as the task's state allows. It never edits
+files, runs project commands, judges findings or changes a task. If its CLI is not installed,
+ktask works as without it.
 
 ## Task discussion
 

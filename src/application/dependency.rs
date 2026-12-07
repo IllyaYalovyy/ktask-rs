@@ -22,6 +22,8 @@ use std::{
 mod version;
 pub use version::VersionBound;
 
+/// What the setup requirement observes once the admission check passes again.
+pub(crate) const SETUP_AVAILABLE: &str = "Project setup is now available";
 pub(crate) const INTERRUPTED_RECHECK: &str = "Dependency remediator was interrupted.";
 pub(crate) const PROJECT_SETUP: &str = "Project execution setup";
 pub(crate) const SETUP_ACTION: &str = "Fix the project setup and Recheck, or Stop";
@@ -738,9 +740,9 @@ impl Service {
             )?;
         } else {
             db.execute(
-                "UPDATE task_requirements SET reproduction='Project setup is now available'
+                "UPDATE task_requirements SET reproduction=?4
                  WHERE task_id=?1 AND attempt_id=?2 AND item=?3 AND requested_by='supervisor' AND state<>'satisfied'",
-                params![run.task,run.attempt,item],
+                params![run.task,run.attempt,item,SETUP_AVAILABLE],
             )?;
         }
         Ok(())

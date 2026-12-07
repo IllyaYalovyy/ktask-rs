@@ -204,10 +204,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model: claude/opus / high [user defaults]                                                          │
 │  Validation model: claude/sonnet / high [user defaults]                                                    │
 │  Remediation model: claude/fable / high [user defaults]                                                    │
+│  Ops model: claude/haiku [user defaults]                                                                   │
 │  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
 │  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -235,10 +235,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Review model:│Wheel / PgUp / PgDn: scroll · Esc: close                                    │               │
 │  Validation mo│                                                                            │               │
 │  Remediation m│[Copy] [Close] [Up] [Down]                                                  │               │
-│  Work categori│                                                                            │               │
-│  Review lens o╰────────────────────────────────────────────────────────────────────────────╯               │
+│  Ops model: cl│                                                                            │               │
+│  Work categori╰────────────────────────────────────────────────────────────────────────────╯               │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
 │  Build cache: Off                                                                                          │
-│  scratch_bytes: 4294967296 bytes [built-in]                                                                │
 │Mouse                                                                                                       │
 │Enabled                                                                                                     │
 │                                                                                                            │
@@ -322,13 +322,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │Shift-arrows extend selection; Enter copies; Esc clears.                    │               │
 │               │F7 releases mouse capture for native terminal selection.                    │ the cursor and│
 │               │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │a longer title │
-│               │Current: D mark done, x cancel pending, R supersede pending                 │               │
+│               │Current: D mark done, x cancel, R supersede pending, O ask ops              │               │
 │               │Current: c models/limits, e edit, b break down; v approve, n reject         │ry: 1 finished │
 │               │Current: w answer, o results / raw log, u readiness, B stop after completion│               │
 │               │Queue: a add, i insert, e edit, m move, b break down, r run current         │r returns to   │
 │               │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │               │
 │               │Queue: c models/limits, B stop after completion, v approve, n reject        │               │
-│               │Queue/History: / search, f filter, Esc clear                                │               │
+│               │Queue/History: / search, f filter, Esc clear · !: full summary text         │               │
 │               │History: C copy to queue, V reviews, F failures                             │               │
 │               │j/k or arrows: move/scroll; PgUp/PgDn: page                                 │               │
 │               │Home/End: first/last; End follows current output                            │               │
@@ -615,7 +615,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │F7 releases mouse capture for native terminal selection.            │
 │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to  │
 │Pending)                                                            │
-│Current: D mark done, x cancel pending, R supersede pending         │
+│Current: D mark done, x cancel, R supersede pending, O ask ops      │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │

@@ -1,0 +1,472 @@
+//! The ops role through the real binary: a fake `claude`, the default ops model, beside the
+//! fake `codex` of every other role.
+use super::*;
+
+const SENTENCE: &str = "missing-runtime-tool is not on PATH: install it, then press r to recheck.";
+const OUTAGE: &str = "The provider answered 503 three times; ktask starts a fresh attempt.";
+/// What the remediator itself wrote: the raw text behind the sentence.
+const RAW: &str = "The probe could not use it. The fixture check needs it.";
+
+const OPS: &str = r#"#!/bin/sh
+prompt=$(cat)
+printf '%s\n--- end ---\n' "$prompt" >> "$HOME/ops-prompts"
+printf '{"type":"system","subtype":"init","session_id":"ops-%s"}\n' "$$"
+reply() {
+ printf '{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":%s,"total_cost_usd":0.0001,"usage":{"input_tokens":10,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"output_tokens":5}}\n' "$1"
+ exit 0
+}
+case "$prompt" in
+ *"Say in one plain sentence"*"upstream connect error"*)
+  reply '{"sentence":"OUTAGE"}';;
+ *"Say in one plain sentence"*) reply '{"sentence":"SENTENCE"}';;
+ *"A routine case is about to go to a stronger model"*)
+  if [ -f "$HOME/ops-settles" ]; then
+   rm -f "$HOME/provider-is-down" "$HOME/hook-is-down"
+   reply '{"settle":true,"evidence":"The output shows the cause is gone","reading":"Nothing in the work caused this."}'
+  fi
+  reply '{"settle":false,"evidence":"","reading":"The output does not settle it."}';;
+ *"Halt this one"*) reply '{"action":"stop","sentence":"The owner wants the task stopped."}';;
+esac
+reply '{"action":"none","sentence":"That is not something ops does."}'
+"#;
+
+/// The fixture's `codex`, keeping every prompt it is given and failing the executor while the
+/// provider is down.
+const CODEX: &str = r#"#!/bin/sh
+case "$*" in *"-m execution"*)
+ if [ -f "$HOME/provider-is-down" ]; then echo 'upstream connect error: 503' >&2; exit 1; fi;;
+esac
+tee -a "$HOME/codex-prompts" | "$(dirname "$0")/codex-fixture" "$@"
+"#;
+
+fn project(mode: &str) -> Result<Fixture> {
+    let f = Fixture::new()?;
+    f.provider(mode)?;
+    let bin = f.scratch.path().join("bin");
+    fs::rename(bin.join("codex"), bin.join("codex-fixture"))?;
+    support::write_executable(&bin.join("codex"), CODEX)?;
+    support::write_executable(
+        &bin.join("claude"),
+        OPS.replace("SENTENCE", SENTENCE).replace("OUTAGE", OUTAGE),
+    )?;
+    Ok(f)
+}
+
+fn install_tool(f: &Fixture) -> Result {
+    support::write_executable(
+        &f.scratch.path().join("bin/missing-runtime-tool"),
+        b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
+    )?;
+    Ok(())
+}
+
+fn mark(f: &Fixture, name: &str) -> Result {
+    Ok(fs::write(f.scratch.path().join(name), "")?)
+}
+
+fn read(f: &Fixture, name: &str) -> String {
+    fs::read_to_string(f.scratch.path().join(name)).unwrap_or_default()
+}
+
+fn text(f: &Fixture, args: &[&str]) -> Result<String> {
+    let output = f.process().args(args).output()?;
+    assert!(
+        output.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    Ok(String::from_utf8(output.stdout)?)
+}
+
+fn remediator_turns(f: &Fixture) -> usize {
+    read(f, "provider-network")
+        .lines()
+        .filter(|line| line.starts_with("remediation "))
+        .count()
+}
+
+/// What ops recorded besides summaries, as Activity shows it.
+fn activity(f: &Fixture) -> Result<Vec<String>> {
+    let db = f.db()?;
+    let mut query = db
+        .connection()
+        .prepare("SELECT message FROM events WHERE kind GLOB 'ops.*' ORDER BY id")?;
+    let rows = query.query_map([], |row| row.get(0))?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}
+
+/// A task waiting for a tool only the owner can install.
+fn waiting() -> Result<Fixture> {
+    let f = project("dependency-request")?;
+    f.add("Wait for a runtime tool")?;
+    f.ok(&["run"])?;
+    Ok(f)
+}
+
+#[test]
+fn ops_is_configured_like_any_role_and_starts_on_the_cheapest_model() -> Result {
+    let f = Fixture::new()?;
+    let ops = |f: &Fixture| -> Result<Value> {
+        let effective = f.ok(&["profile", "effective"])?;
+        let roles = effective["roles"].as_array().ok_or("no roles")?;
+        let ops = roles.iter().find(|role| role["role"] == "ops");
+        Ok(ops.ok_or("no ops role")?.clone())
+    };
+    let built_in = ops(&f)?;
+    assert_eq!(built_in["model"]["provider"], "claude", "{built_in}");
+    assert_eq!(built_in["model"]["model"], "haiku", "{built_in}");
+    assert_eq!(built_in["source"]["layer"], "user_defaults");
+
+    f.ok(&[
+        "profile",
+        "create",
+        "Local",
+        "--model",
+        "ops=opencode/vendor/small",
+    ])?;
+    f.ok(&["profile", "select", "Local"])?;
+    assert_eq!(ops(&f)?["model"]["provider"], "opencode");
+    // Any provider and model name is taken as given.
+    f.ok(&[
+        "model-default",
+        "ops",
+        "--provider",
+        "codex",
+        "--model",
+        "any-name",
+    ])?;
+    let own = ops(&f)?;
+    assert_eq!(own["model"]["model"], "any-name", "{own}");
+    assert_eq!(own["source"]["layer"], "project");
+    Ok(())
+}
+
+#[test]
+fn what_needs_the_owner_reads_as_one_sentence_with_the_raw_text_one_flag_away() -> Result {
+    let f = waiting()?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["state"], "needs_dependency", "{task}");
+    assert_eq!(task["attempts"][0]["summary"], SENTENCE);
+
+    for args in [&["show", "1"][..], &["current"]] {
+        let shown = text(&f, args)?;
+        assert!(shown.contains(SENTENCE), "{shown}");
+        assert!(shown.contains("(ops summary)"), "{shown}");
+        assert!(shown.contains("ktask show 1 --raw"), "{shown}");
+    }
+    assert!(text(&f, &["list"])?.contains(SENTENCE));
+    for args in [&["show", "1", "--raw"][..], &["current", "--raw"]] {
+        let raw = text(&f, args)?;
+        assert!(raw.contains(RAW), "{raw}");
+    }
+    // Ops is asked about the missing tool only once, and its call is counted.
+    f.process().args(["run"]).output()?;
+    assert_eq!(
+        read(&f, "ops-prompts")
+            .matches("Say in one plain sentence")
+            .count(),
+        1
+    );
+    let calls: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM model_calls WHERE role='ops' AND state='succeeded' AND input_tokens=10",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(calls, 1);
+    // A missing tool leaves ops nothing to settle.
+    assert!(!read(&f, "ops-prompts").contains("A routine case"));
+    Ok(())
+}
+
+#[test]
+fn ops_settles_a_routine_case_on_stated_evidence_instead_of_the_remediator() -> Result {
+    let f = project("dependency-request")?;
+    install_tool(&f)?;
+    mark(&f, "ops-settles")?;
+    f.add("Use a tool that is already installed")?;
+    f.ok(&["run"])?;
+
+    assert_eq!(f.ok(&["show", "1"])?["state"], "done");
+    assert_eq!(remediator_turns(&f), 0);
+    let activity = activity(&f)?;
+    assert_eq!(
+        activity,
+        [
+            "Ops settled: Nothing in the work caused this. · Evidence: The output shows the cause is gone · AI claude/haiku"
+        ]
+    );
+    Ok(())
+}
+
+#[test]
+fn an_uncertain_case_goes_to_the_remediator_unchanged_with_the_ops_reading() -> Result {
+    let f = project("dependency-request")?;
+    install_tool(&f)?;
+    f.add("Use a tool that ops is unsure of")?;
+    f.ok(&["run"])?;
+
+    assert_eq!(f.ok(&["show", "1"])?["state"], "done");
+    assert_eq!(remediator_turns(&f), 1);
+    let prompts = read(&f, "codex-prompts");
+    let remediator = prompts
+        .split("Resolve this execution blocker as the task's remediator")
+        .nth(1)
+        .ok_or("no remediator prompt")?;
+    assert!(
+        remediator.contains("Current probe output: OK:"),
+        "{remediator}"
+    );
+    assert!(
+        remediator.contains(
+            "Ops reading (a small model's first look; verify it): The output does not settle it."
+        ),
+        "{remediator}"
+    );
+    assert_eq!(
+        activity(&f)?,
+        ["Ops passed on: The output does not settle it. · AI claude/haiku"]
+    );
+    Ok(())
+}
+
+#[test]
+fn a_failure_outside_the_work_is_retried_once_on_ops_evidence() -> Result {
+    let f = project("normal")?;
+    mark(&f, "provider-is-down")?;
+    mark(&f, "ops-settles")?;
+    f.add("Survive a provider outage")?;
+    f.process().args(["run"]).output()?;
+
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["state"], "done", "{task}");
+    // The failed attempt keeps its record; the next one repeats the work without the
+    // remediator it would have opened with.
+    assert_eq!(task["attempts"][0]["state"], "failed");
+    assert_eq!(task["attempts"][1]["state"], "succeeded");
+    assert_eq!(remediator_turns(&f), 0);
+    assert!(activity(&f)?[0].starts_with("Ops settled: "));
+    Ok(())
+}
+
+#[test]
+fn a_delivery_stop_ops_can_retry_never_reaches_the_remediator() -> Result {
+    let f = project("normal")?;
+    mark(&f, "hook-is-down")?;
+    mark(&f, "ops-settles")?;
+    support::write_executable(
+        &f.root.join(".git/hooks/pre-commit"),
+        b"#!/bin/sh\nif [ -f \"$HOME/hook-is-down\" ]; then echo 'network is unreachable'; exit 1; fi\n",
+    )?;
+    f.add("Commit past a hook outage")?;
+    f.process().args(["run"]).output()?;
+
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["state"], "done", "{task}");
+    assert_eq!(remediator_turns(&f), 0);
+    assert!(!read(&f, "codex-prompts").contains("Can the supervisor reasonably resolve"));
+    assert!(activity(&f)?[0].starts_with("Ops settled: "));
+    Ok(())
+}
+
+#[test]
+fn a_retry_that_did_not_help_goes_to_the_remediator() -> Result {
+    let f = project("normal")?;
+    mark(&f, "ops-settles")?;
+    // Unlike an outage, this hook keeps failing.
+    support::write_executable(
+        &f.root.join(".git/hooks/pre-commit"),
+        b"#!/bin/sh\necho 'release manifest rejected'\nexit 1\n",
+    )?;
+    f.add("Commit past a hook that always fails")?;
+    f.process().args(["run"]).output()?;
+
+    assert!(read(&f, "codex-prompts").contains("Can the supervisor reasonably resolve"));
+    let settled: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM ops_records WHERE kind='settled' AND subject GLOB 'retry:recovery:*'",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(settled, 1);
+    Ok(())
+}
+
+#[test]
+fn ops_grants_a_progressing_check_its_one_bounded_raise() -> Result {
+    let f = project("check-timeout")?;
+    mark(&f, "ops-settles")?;
+    f.add("Finish a progressing verification")?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "/usr/bin/printf 'suite started\\n'; sleep 1.3; test -f result.txt",
+        "--timeout-ms",
+        "1000",
+    ])?;
+    f.process().args(["run"]).output()?;
+
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["state"], "done", "{task}");
+    assert_eq!(remediator_turns(&f), 0);
+    let activity = activity(&f)?;
+    assert!(
+        activity
+            .iter()
+            .any(|line| line.starts_with("Ops settled: ")),
+        "{activity:?}"
+    );
+    Ok(())
+}
+
+#[test]
+fn an_owner_stop_request_is_carried_out_as_ops_and_nothing_else_is() -> Result {
+    let f = waiting()?;
+    let refused = f
+        .process()
+        .args(["ops", "Make the result prettier"])
+        .output()?;
+    assert_eq!(refused.status.code(), Some(4), "{refused:?}");
+    assert_eq!(f.ok(&["show", "1"])?["state"], "needs_dependency");
+
+    let done = f.ok(&["ops", "Halt this one, please"])?;
+    assert_eq!(done["action"], "stop", "{done}");
+    assert_eq!(done["id"], 1);
+    assert_eq!(f.ok(&["show", "1"])?["state"], "pending");
+    // The command ran with the owner's words, attributed to an AI, not to the owner.
+    let task = f.ok(&["show", "1"])?;
+    let ended = task["attempts"][0]["outcome"].as_str().unwrap_or_default();
+    assert!(
+        ended.contains("Owner request: Halt this one, please"),
+        "{task}"
+    );
+    let as_owner: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM owner_interventions WHERE action='stop'",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(as_owner, 0);
+    let activity = activity(&f)?;
+    assert!(
+        activity[0].starts_with("Ops declined: That is not something ops does."),
+        "{activity:?}"
+    );
+    assert!(
+        activity[1].starts_with("Ops acted: Stop task #1. ")
+            && activity[1].contains("Evidence: Owner request: Halt this one, please"),
+        "{activity:?}"
+    );
+
+    // The state machine, not ops, says what the stopped task allows.
+    let again = f.process().args(["ops", "Halt this one"]).output()?;
+    assert_eq!(again.status.code(), Some(4), "{again:?}");
+    Ok(())
+}
+
+/// Both sizes by both input paths, each on its own project.
+fn terminals(
+    project: fn() -> Result<Fixture>,
+    mut inspect: impl FnMut(&mut Terminal, bool, bool) -> Result,
+) -> Result {
+    for (cols, rows) in [(70, 22), (140, 40)] {
+        for mouse in [false, true] {
+            let f = project()?;
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("navigation ready", |s| s.contains("2 Queue"))?;
+            inspect(&mut t, mouse, cols >= 100)?;
+            t.send("q\r")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
+fn open_view(t: &mut Terminal, mouse: bool, tab: &str) -> Result {
+    if mouse {
+        t.click(tab)
+    } else {
+        t.send(&tab[..1])
+    }
+}
+
+#[test]
+fn current_and_queue_show_the_sentence_and_ask_ops_stops_the_task() -> Result {
+    terminals(waiting, |t, mouse, wide| {
+        let screen = t.screen("summary on Current", |s| s.contains("(ops summary)"))?;
+        support::record("OPS SUMMARY ON CURRENT", mouse, &screen);
+        press(t, mouse, "! Full text", "!")?;
+        let screen = t.screen("full text", |s| {
+            s.contains("Full text · #1") && s.contains("The fixture check")
+        })?;
+        support::record("OPS FULL TEXT", mouse, &screen);
+        press(t, mouse, "Close", "\x1b")?;
+        t.screen("full text closed", |s| !s.contains("Full text · #1"))?;
+
+        open_view(t, mouse, "2 Queue")?;
+        t.screen("Queue", |s| s.contains("execution order"))?;
+        if !wide {
+            press(t, mouse, "Enter Details", "\r")?;
+        }
+        let screen = t.screen("summary in Queue details", |s| s.contains("(ops summary)"))?;
+        support::record("OPS SUMMARY IN QUEUE DETAILS", mouse, &screen);
+        if !wide {
+            press(t, mouse, "Close", "\x1b")?;
+            t.screen("details closed", |s| !s.contains("(ops summary)"))?;
+        }
+        open_view(t, mouse, "1 Current")?;
+        t.screen("back on Current", |s| {
+            s.contains("Workflow") && s.contains("(ops summary)")
+        })?;
+
+        press(t, mouse, "O Ask ops", "O")?;
+        t.screen("request form", |s| s.contains("Ask ops · #1"))?;
+        t.send("Halt this one")?;
+        let screen = t.screen("request typed", |s| s.contains("Halt this one"))?;
+        support::record("OPS REQUEST", mouse, &screen);
+        press(t, mouse, "Ask", "\r")?;
+        let screen = t.screen("ops stopped the task", |s| {
+            s.contains("Ops: ") && s.contains("back to Pending")
+        })?;
+        support::record("OPS STOPPED THE TASK", mouse, &screen);
+        Ok(())
+    })
+}
+
+/// A finished task whose first attempt failed outside the work.
+fn recovered() -> Result<Fixture> {
+    let f = project("normal")?;
+    mark(&f, "provider-is-down")?;
+    mark(&f, "ops-settles")?;
+    f.add("Survive a provider outage")?;
+    f.process().args(["run"]).output()?;
+    Ok(f)
+}
+
+#[test]
+fn history_shows_the_sentence_with_the_raw_text_one_key_away() -> Result {
+    terminals(recovered, |t, mouse, wide| {
+        open_view(t, mouse, "3 History")?;
+        t.screen("History", |s| {
+            s.contains("closed tasks") && s.contains("Survive a")
+        })?;
+        if !wide {
+            press(t, mouse, "Enter Details", "\r")?;
+        }
+        // The narrow details wrap the sentence wherever the width falls.
+        let screen = t.screen("summary in History", |s| {
+            s.contains("Attempt 1: The provider answered")
+        })?;
+        support::record("OPS SUMMARY IN HISTORY", mouse, &screen);
+        if !wide {
+            press(t, mouse, "Close", "\x1b")?;
+            t.screen("details closed", |s| !s.contains("Attempt 1: The provider"))?;
+        }
+        press(t, mouse, "! Full text", "!")?;
+        let screen = t.screen("full text from History", |s| {
+            s.contains("Full text · #1") && s.contains("upstream connect error")
+        })?;
+        support::record("OPS FULL TEXT IN HISTORY", mouse, &screen);
+        press(t, mouse, "Close", "\x1b")?;
+        t.screen("full text closed", |s| !s.contains("Full text · #1"))
+            .map(drop)
+    })
+}

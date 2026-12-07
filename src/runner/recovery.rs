@@ -1,9 +1,10 @@
 //! Consult the configured remediator while the attempt still owns its work.
-use super::{Context, Outcome, attempt, backoff, cycle, dependency, diagnosis, turn};
+use super::{Context, Outcome, attempt, backoff, cycle, dependency, diagnosis, ops, turn};
 use crate::{
     application::{
         Service,
         execution::{ObserverHandoff, Run},
+        ops::digest,
         progress::REPAIR_ROUNDS,
         prompt::TemplateHash,
         session::{recovery_blocker, recovery_repair_key},
@@ -120,6 +121,13 @@ pub(super) fn run(
         let blocker = recovery_blocker(&reason);
         let retry_key = (!network_can_recover)
             .then(|| recovery_key(&tree, &reason, "retry without changing evidence"));
+        let mut settled = ops_retries(
+            service,
+            run,
+            ctx,
+            (&outcome, &reason, retry_key.as_deref()),
+            &mut instructions,
+        )?;
         let result = backoff::bounded(
             service,
             run,
@@ -130,6 +138,9 @@ pub(super) fn run(
             },
             turn::operational_failure,
             |service, ctx| {
+                if let Some(decision) = settled.take() {
+                    return Ok(decision);
+                }
                 let decision = match diagnosis::judge_once(
                     service,
                     run,
@@ -257,6 +268,42 @@ pub(super) fn run(
         }
         failures = failures.saturating_add(1);
     }
+}
+
+/// A diagnosis can end in one retry the supervisor applies by itself, so ops reads it first.
+/// It settles that once per revision, and never repeats a retry already tried unchanged.
+fn ops_retries(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    (outcome, reason, retry_key): (&Outcome, &str, Option<&str>),
+    instructions: &mut String,
+) -> Result<Option<Outcome>> {
+    let scope = format!("retry:recovery:{}:", run.revision);
+    let tried = match retry_key {
+        Some(key) => service.tried_recovery(run.task, run.revision, key)?,
+        None => false,
+    };
+    if matches!(outcome, Outcome::WorkerQuestion(_))
+        || tried
+        || service.ops_has_settled(run.task, &scope)?
+    {
+        return Ok(None);
+    }
+    let case = ops::Case {
+        subject: format!("{scope}{}", digest(reason)),
+        settlement: ops::Settlement::Retry,
+        evidence: instructions,
+    };
+    Ok(match ops::first(service, run, ctx, &case)? {
+        ops::Ruling::Settled(evidence) => Some(Outcome::Diagnosis(diagnosis::Judgment::Extend {
+            reason: format!("Ops: {evidence}"),
+        })),
+        ops::Ruling::PassOn(reading) => {
+            instructions.push_str(&ops::reading(reading.as_deref()));
+            None
+        }
+    })
 }
 
 fn observer_handoff(
