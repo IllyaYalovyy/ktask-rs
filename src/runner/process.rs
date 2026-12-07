@@ -39,6 +39,9 @@ pub struct Invocation {
     pub unset_env: Vec<String>,
     #[serde(default)]
     pub scratch_limits: Option<(u64, u64)>,
+    /// A turn with staged input counts its outer scratch and its worker scratch together.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(super) scratch_scope: Option<PathBuf>,
     /// How long the command may run after the guardian successfully spawns it.
     /// Guardian setup and post-exit cleanup are outside this budget.
     #[serde(default)]
@@ -75,6 +78,7 @@ impl Invocation {
             env: Vec::new(),
             unset_env: Vec::new(),
             scratch_limits: None,
+            scratch_scope: None,
             time_limit_ms: None,
             probe_start: false,
             cwd,
@@ -521,6 +525,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
         io::Seek::rewind(&mut *lease)?;
     }
     let scratch = Scratch::new(&spec.scratch_root)?;
+    let scratch_scope = spec.scratch_scope.as_deref().unwrap_or(scratch.path());
     // If this guardian dies without cleanup, the next lease holder finds and stops its
     // workers by this scratch directory, which every worker inherits as TMPDIR.
     writeln!(&mut *lease, "guardian {}", std::process::id())?;
@@ -613,7 +618,7 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     while !disconnected || code.is_none() || pending_message.is_some() {
         if quota.is_none() && last_scan.elapsed() >= Duration::from_millis(250) {
             last_scan = Instant::now();
-            quota = capacity(scratch.path(), spec.scratch_limits, &mut peak)?;
+            quota = capacity(scratch_scope, spec.scratch_limits, &mut peak)?;
             if quota.is_some() {
                 child.stop()?;
                 code.get_or_insert(130);
@@ -687,11 +692,11 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
         .join()
         .map_err(|_| io::Error::other("stderr reader panicked"))?;
     if quota.is_none() {
-        quota = capacity(scratch.path(), spec.scratch_limits, &mut peak)?;
+        quota = capacity(scratch_scope, spec.scratch_limits, &mut peak)?;
     }
     // The scratch is summarized while it is whole: a breach is diagnosed from this.
     let final_error = quota.map(|quota| match quota {
-        Quota::Scratch => Final::Breach(scratch_breach(scratch.path(), spec.scratch_limits)),
+        Quota::Scratch => Final::Breach(scratch_breach(scratch_scope, spec.scratch_limits)),
         Quota::Reason(reason) => Final::Text(reason),
     });
     // The producer has stopped: archiving its evidence completes or degrades with a note.

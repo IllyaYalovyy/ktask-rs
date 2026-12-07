@@ -79,7 +79,7 @@ pub(crate) fn active(paths: &Paths, project: i64) -> Result<Option<File>> {
     held(&lease_path(paths, project))
 }
 
-fn held(path: &std::path::Path) -> Result<Option<File>> {
+pub(super) fn held(path: &std::path::Path) -> Result<Option<File>> {
     let lease = match File::open(path) {
         Ok(lease) => lease,
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),

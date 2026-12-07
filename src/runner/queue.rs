@@ -5,6 +5,7 @@ use super::{
     attempt::{self, Then},
     control, cycle, evidence, process, provider,
     provider::Provider,
+    queue_review,
     registration::Registration,
     sandbox, session, workspace,
 };
@@ -94,6 +95,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     if options.observed_launch.is_none() {
         super::observer::ensure(paths);
     }
+    let mut draft_preparation = queue_review::Background::new(generation, stop.clone());
     let result = run_inner(
         service,
         paths,
@@ -103,11 +105,15 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             workspace: &workspace,
             stop: &stop,
         },
+        &mut draft_preparation,
     );
     if stop.load(Ordering::Relaxed) {
         service.disable_observer()?;
     }
     let requested = settle_session(service, &result)?;
+    if stop.load(Ordering::Relaxed) || session_paused(service)? {
+        draft_preparation.finish();
+    }
     // The control is owned by this supervisor, not the terminal that requested it.
     control::finish_pending_with_workspace(service, &workspace)?;
     if workspace.setup_problem.is_none()
@@ -142,6 +148,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             Err(error) => note!("Transcript recovery deferred ({error})"),
         }
     }
+    draft_preparation.finish();
     result
 }
 
@@ -252,6 +259,7 @@ fn run_inner(
     paths: &Paths,
     options: &Options,
     launch: &attempt::Launch<'_>,
+    draft_preparation: &mut queue_review::Background,
 ) -> Result<String> {
     let workspace = launch.workspace;
     let stop = launch.stop;
@@ -270,7 +278,6 @@ fn run_inner(
         id: claim.task,
         version: claim.version,
     });
-    let mut draft_preparation = super::queue_review::BetweenTasks::default();
     loop {
         if let Some(halt) = halted(service, stop)? {
             return Ok(halt);
@@ -300,6 +307,9 @@ fn run_inner(
             false
         };
         if let Some(stopped) = admit(service, &task, notified, rechecking)? {
+            if !notified && task.state() == State::NeedsApproval {
+                draft_preparation.schedule(service, paths, workspace);
+            }
             return Ok(stopped);
         }
         if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
@@ -367,7 +377,7 @@ fn run_inner(
             Ok(Then::Return(_)) | Err(_) => true,
         };
         if between_tasks {
-            draft_preparation.prepare(service, paths, stop);
+            draft_preparation.schedule(service, paths, workspace);
         }
         match result? {
             Then::Continue => {}

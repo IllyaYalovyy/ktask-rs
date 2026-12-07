@@ -454,6 +454,17 @@ pub(super) fn readonly_proposal_while(
     cwd: &std::path::Path,
     continue_turn: impl FnMut() -> Result<bool>,
 ) -> Result<String> {
+    readonly_proposal_observed(turn, paths, cwd, |_| Ok(()), continue_turn, &mut None)
+}
+
+pub(super) fn readonly_proposal_observed(
+    turn: ReadOnlyTurn<'_>,
+    paths: &crate::instance::Paths,
+    cwd: &std::path::Path,
+    configure: impl FnOnce(&mut super::process::Invocation) -> Result<()>,
+    continue_turn: impl FnMut() -> Result<bool>,
+    usage: &mut Option<(crate::storage::usage::TokenUsage, Option<i64>)>,
+) -> Result<String> {
     use crate::scratch::Scratch;
     let ReadOnlyTurn {
         name,
@@ -465,7 +476,7 @@ pub(super) fn readonly_proposal_while(
     let provider = Provider::of(model)?;
     let launch = provider.launch(model, None, Access::ReadOnly, false, &schema, prompt);
     let scratch = Scratch::new(&paths.cache.join("workers"))?;
-    let invocation = super::provider_invocation(
+    let mut invocation = super::provider_invocation(
         provider,
         launch,
         Access::ReadOnly,
@@ -474,20 +485,28 @@ pub(super) fn readonly_proposal_while(
         scratch.path().join("worker"),
         scratch.path().join("worker.lock"),
     )?;
+    configure(&mut invocation)?;
     let (code, stdout, stderr) = super::process::capture_readonly_while(
         &paths.executable,
         &invocation,
         timeout,
         continue_turn,
     )?;
+    let mut stream = Stream::new(provider);
+    let parsed = stream.feed(&stdout).map(|events| {
+        for event in events {
+            if let super::provider::Event::Usage(tokens, cost) = event {
+                *usage = Some((tokens, cost));
+            }
+        }
+    });
     if code != 0 {
         return Err(Error::Conflict(format!(
             "{name} provider failed: {}",
             String::from_utf8_lossy(&stderr).trim()
         )));
     }
-    let mut stream = Stream::new(provider);
-    stream.feed(&stdout)?;
+    parsed?;
     if !stream.completed || stream.failed {
         return Err(Error::Conflict(format!(
             "{name} provider returned an incomplete response"

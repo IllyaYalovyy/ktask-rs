@@ -1,7 +1,7 @@
 //! Owner controls that must reach a live runner: Pause, Stop and Mark done. Each stops the
 //! worker and waits for its supervisor to exit before changing the task, so no worker is
 //! ever left running against a task that moved on.
-use super::{Workspace, registration, supervisor_alive, workspace};
+use super::{Workspace, queue_review, registration, supervisor_alive, workspace};
 use crate::{
     application::{Service, Task, VersionedTask, lifecycle::State, require},
     instance::Paths,
@@ -19,7 +19,8 @@ pub const PATIENCE: Duration = Duration::from_secs(120);
 /// Pause whatever the project's runner is doing and wait until it has exited. None when no
 /// runner was running; otherwise the task it paused, if it was working on one.
 pub fn pause(service: &mut Service, paths: &Paths) -> Result<Option<Option<i64>>> {
-    let was_running = supervisor_alive(service)?;
+    let was_running =
+        supervisor_alive(service)? || queue_review::active(paths, service.project_id)?.is_some();
     let session = service.execution_session()?;
     let deadline = Instant::now() + PATIENCE;
     if let Some(session) = session.as_ref().filter(|session| session.pause_pending()) {
@@ -119,6 +120,9 @@ pub(crate) fn settle_pause(service: &mut Service, paths: &Paths, generation: i64
     if !pending_pause(service, generation)? {
         return Ok(false);
     }
+    if queue_review::active(paths, service.project_id)?.is_some() {
+        return Ok(false);
+    }
     let Some(_registration) = registration::claim(paths, service.project_id)? else {
         return Ok(false);
     };
@@ -199,20 +203,38 @@ pub struct Saved {
 
 /// Stop: the task returns to Pending, its open attempt ends and its uncommitted changes are
 /// saved as a named stash, so the next Run starts from a clean tree with full limits.
-pub fn stop(service: &mut Service, target: VersionedTask, reason: &str) -> Result<Saved> {
+pub fn stop(
+    service: &mut Service,
+    paths: &Paths,
+    target: VersionedTask,
+    reason: &str,
+) -> Result<Saved> {
     if live_target(service, target)? {
         return defer_and_wait(service, target, "stop", reason);
     }
     let (target, saved) = halt(service, target)?;
     service.stop_task(target, reason)?;
+    if service
+        .execution_session()?
+        .is_some_and(|s| s.state == "stopped")
+        && let Some(lease) = queue_review::active(paths, service.project_id)?
+    {
+        wait_for_lease(&lease, Instant::now() + PATIENCE)?;
+    }
     restore_after_control(service);
     Ok(saved)
 }
 
-pub fn restart(service: &mut Service, target: VersionedTask, reason: &str) -> Result<Saved> {
+pub fn restart(
+    service: &mut Service,
+    paths: &Paths,
+    target: VersionedTask,
+    reason: &str,
+) -> Result<Saved> {
     service.require_restart(target)?;
     stop(
         service,
+        paths,
         target,
         if reason.trim().is_empty() {
             "Restart requested"

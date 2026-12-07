@@ -27,6 +27,8 @@ pub struct Sandbox {
     /// The command sees and can signal only the processes it started.
     #[serde(default)]
     private_processes: bool,
+    #[serde(default)]
+    committed_source: Option<(PathBuf, PathBuf)>,
 }
 
 impl Sandbox {
@@ -40,6 +42,7 @@ impl Sandbox {
             network,
             rebound: Vec::new(),
             private_processes: false,
+            committed_source: None,
         })
     }
 
@@ -89,7 +92,19 @@ impl Sandbox {
             network: true,
             rebound: Vec::new(),
             private_processes: false,
+            committed_source: None,
         })
+    }
+
+    /// Keep paths from task descriptions pointed at the same committed source
+    /// as the planner's working directory. A project can also contain instance
+    /// directories, which must stay available to the sandbox and the provider.
+    pub(super) fn use_committed_source(&mut self, live: PathBuf, committed: PathBuf) {
+        if self.read_only.iter().any(|path| path.starts_with(&live)) {
+            self.read_only.insert(0, live);
+        } else {
+            self.committed_source = Some((live, committed));
+        }
     }
 
     /// A command that runs `program` inside the sandbox. The turn's own scratch directory
@@ -103,6 +118,9 @@ impl Sandbox {
             }
         } else {
             command.args(["--dev-bind", "/", "/"]);
+        }
+        if let Some((live, committed)) = &self.committed_source {
+            command.arg("--ro-bind").arg(committed).arg(live);
         }
         // A protected folder that contains a rebound one is mounted before it, any other
         // (including one inside it) after it.

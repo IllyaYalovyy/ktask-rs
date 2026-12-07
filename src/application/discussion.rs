@@ -1236,7 +1236,7 @@ impl Service {
         snapshot: super::queue_review::Snapshot,
         model: ModelConfig,
         proposal: super::queue_review::Proposal,
-        automatic: bool,
+        generation: Option<i64>,
     ) -> Result<super::queue_review::Review> {
         use super::queue_review::{DiscussionReceipt, Snapshot};
 
@@ -1249,15 +1249,22 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if automatic {
+        if let Some(generation) = generation {
             require(
-                !super::session::read_session(&tx, self.project_id)?
-                    .is_some_and(|session| session.state == "paused"),
+                super::queue_review::preparation_allowed(
+                    super::session::read_session(&tx, self.project_id)?,
+                    generation,
+                ),
                 "Queue review cancelled",
             )?;
         }
-        let mut current_snapshot = (Snapshot::read(&tx, self.project_id)?.id() == snapshot_id)
-            .then(|| snapshot_id.clone());
+        let current = Snapshot::read(&tx, self.project_id, generation.is_some())?;
+        let matches = if generation.is_some() {
+            snapshot.matches_preparation(&current, &proposal)
+        } else {
+            current.id() == snapshot_id
+        };
+        let mut current_snapshot = matches.then(|| current.id());
         let mut discussion = Vec::new();
         let mut prepared = Vec::new();
         if current_snapshot.is_some() {
@@ -1313,7 +1320,8 @@ impl Service {
             }
             prepared = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
             if !prepared.is_empty() {
-                current_snapshot = Some(Snapshot::read(&tx, self.project_id)?.id());
+                current_snapshot =
+                    Some(Snapshot::read(&tx, self.project_id, generation.is_some())?.id());
             }
         }
         tx.commit()?;

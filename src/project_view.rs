@@ -29,6 +29,7 @@ pub(crate) struct ProjectData {
     pub supervisor_alive: bool,
     pub observer_alive: bool,
     pub runner_registered: bool,
+    pub draft_preparation: Option<String>,
 }
 
 pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, String> {
@@ -56,6 +57,16 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
                 .is_some(),
             observer_alive: crate::runner::registration::observer_alive(paths)
                 .map_err(|e| e.to_string())?,
+            draft_preparation: if crate::runner::queue_review::active(paths, service.project_id)
+                .map_err(|e| e.to_string())?
+                .is_some()
+            {
+                service
+                    .draft_preparation_status()
+                    .map_err(|e| e.to_string())?
+            } else {
+                None
+            },
         })
     })
 }
@@ -112,6 +123,7 @@ pub(crate) fn show(
     screen.launch_storage_pause = data.launch_storage_pause;
     screen.supervisor_alive = Some(data.supervisor_alive);
     screen.queue = queue;
+    screen.draft_preparation = data.draft_preparation;
     screen.history = history;
     screen.task_events = screen
         .current()

@@ -22,7 +22,7 @@ pub(crate) struct Snapshot {
     available_lenses: Vec<AvailableLens>,
 }
 
-#[derive(Serialize)]
+#[derive(PartialEq, Serialize)]
 struct AvailableLens {
     name: String,
     description: String,
@@ -45,7 +45,7 @@ struct QueueTask {
     prerequisites: Vec<dependency::Dependency>,
 }
 
-#[derive(Serialize)]
+#[derive(PartialEq, Serialize)]
 struct Plan {
     revision: i64,
     lifecycle: String,
@@ -117,7 +117,7 @@ pub(crate) enum DraftAction {
     ProposeRejection,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Decision {
     Revise,
@@ -135,7 +135,7 @@ impl Decision {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub(crate) struct Preparation {
     pub decision: Decision,
     pub reason: String,
@@ -226,7 +226,7 @@ pub(crate) struct DiscussionReceipt {
 }
 
 impl Snapshot {
-    pub(super) fn read(db: &Connection, project_id: i64) -> Result<Self> {
+    pub(super) fn read(db: &Connection, project_id: i64, automatic: bool) -> Result<Self> {
         use std::{ffi::OsString, os::unix::ffi::OsStringExt};
 
         let root = db.query_row(
@@ -240,7 +240,10 @@ impl Snapshot {
                     coalesce(CASE WHEN attempt_state IN ('running','paused','waiting')
                                   THEN attempt_revision END, revision, pending_revision,
                              (SELECT max(revision) FROM task_revisions WHERE task_id=queue_tasks.id)),
-                    pending_revision
+                    pending_revision,
+                    EXISTS (SELECT 1 FROM attempts origin
+                            JOIN tasks t ON t.origin_attempt_id=origin.id
+                            WHERE t.id=queue_tasks.id AND origin.state='running')
              FROM queue_tasks WHERE project_id=?1 ORDER BY {TASK_ORDER}"
         ))?;
         let rows = statement.query_map([project_id], |row| {
@@ -254,6 +257,7 @@ impl Snapshot {
                 row.get::<_, bool>(6)?,
                 row.get(7)?,
                 row.get::<_, Option<i64>>(8)?,
+                row.get::<_, bool>(9)?,
             ))
         })?;
         let mut tasks = Vec::new();
@@ -269,6 +273,7 @@ impl Snapshot {
                 ready,
                 revision,
                 draft,
+                origin_running,
             ) = row?;
             let definition = Plan::read(db, id, revision)?;
             let pending_draft = draft
@@ -278,13 +283,15 @@ impl Snapshot {
             let lifecycle = State::of(&state, wait.as_deref());
             source_in_use |= lifecycle == State::Running;
             let editable = lifecycle.allows(Action::Edit);
-            let prepare_revision = draft.filter(|_| editable).filter(|_| {
-                pending_draft
-                    .as_ref()
-                    .unwrap_or(&definition)
-                    .preparation
-                    .is_none()
-            });
+            let prepare_revision = draft
+                .filter(|_| editable && (!automatic || !ready && !origin_running))
+                .filter(|_| {
+                    pending_draft
+                        .as_ref()
+                        .unwrap_or(&definition)
+                        .preparation
+                        .is_none()
+                });
             tasks.push(QueueTask {
                 id,
                 version,
@@ -302,7 +309,7 @@ impl Snapshot {
             });
         }
         // A manual review can still give advice while a worker is changing the source.
-        if source_in_use {
+        if source_in_use && !automatic {
             for task in &mut tasks {
                 task.prepare_revision = None;
                 task.draft_order_slot = false;
@@ -347,6 +354,46 @@ impl Snapshot {
         self.tasks
             .iter()
             .filter_map(|task| Some((task.id, task.prepare_revision?)))
+    }
+
+    pub(super) fn matches_preparation(&self, current: &Self, proposal: &Proposal) -> bool {
+        let current_tasks: BTreeMap<_, _> =
+            current.tasks.iter().map(|task| (task.id, task)).collect();
+        let reviewed_tasks: BTreeMap<_, _> =
+            self.tasks.iter().map(|task| (task.id, task)).collect();
+        // Attempts can start and finish during the turn. Guard the drafts and the
+        // tasks the response acts on, including merge targets and draft slots.
+        self.root == current.root
+            && self.available_lenses == current.available_lenses
+            && self
+                .tasks
+                .iter()
+                .filter(|task| task.prepare_revision.is_some())
+                .all(|task| {
+                    current_tasks.get(&task.id).is_some_and(|live| {
+                        live.version == task.version
+                            && live.prepare_revision == task.prepare_revision
+                            && (proposal.draft_order.is_none() || live.order_key == task.order_key)
+                    })
+                })
+            && proposal
+                .draft_decisions
+                .iter()
+                .all(|draft| match draft.action {
+                    DraftAction::Merge { merge_task_id } => {
+                        current_tasks.get(&merge_task_id).is_some_and(|live| {
+                            let reviewed = reviewed_tasks[&merge_task_id];
+                            live.definition == reviewed.definition
+                                && live.pending_draft == reviewed.pending_draft
+                        })
+                    }
+                    _ => true,
+                })
+            && proposal.questions.iter().all(|question| {
+                current_tasks
+                    .get(&question.task_id)
+                    .is_some_and(|live| live.version == reviewed_tasks[&question.task_id].version)
+            })
     }
 
     pub(super) fn finish(
@@ -664,26 +711,32 @@ impl Plan {
 
 impl Service {
     pub(crate) fn queue_review_snapshot(&self) -> Result<Snapshot> {
+        self.read_queue_review(false)
+    }
+
+    pub(crate) fn read_queue_review(&self, automatic: bool) -> Result<Snapshot> {
         let tx = self.db.connection().unchecked_transaction()?;
-        let snapshot = Snapshot::read(&tx, self.project_id)?;
+        let snapshot = Snapshot::read(&tx, self.project_id, automatic)?;
         tx.commit()?;
         Ok(snapshot)
     }
 
-    /// Draft preparation is opportunistic at a task boundary. A busy writer may
-    /// postpone publication while the normal supervisor retains its usual wait.
-    pub(crate) fn between_task_review(
-        &mut self,
-        review: impl FnOnce(&mut Self) -> Result<()>,
-    ) -> Result<()> {
-        self.db
+    pub(crate) fn draft_preparation_allowed(&self, generation: i64) -> Result<bool> {
+        Ok(preparation_allowed(self.execution_session()?, generation))
+    }
+
+    pub(crate) fn draft_preparation_status(&self) -> Result<Option<String>> {
+        let message: Option<String> = self
+            .db
             .connection()
-            .busy_timeout(std::time::Duration::ZERO)?;
-        let result = review(self);
-        self.db
-            .connection()
-            .busy_timeout(crate::storage::BUSY_TIMEOUT)?;
-        result
+            .query_row(
+                "SELECT message FROM events WHERE project_id=?1 AND kind='queue_review.progress'
+             ORDER BY id DESC LIMIT 1",
+                [self.project_id],
+                |row| row.get(0),
+            )
+            .optional()?;
+        Ok(message.filter(|message| message.starts_with("Preparing ")))
     }
 
     pub(crate) fn queue_review_progress(&self, message: &str) -> Result<()> {
@@ -694,4 +747,59 @@ impl Service {
         )?;
         Ok(())
     }
+
+    pub(crate) fn record_draft_planning(
+        &self,
+        model: &ModelConfig,
+        started: i64,
+        error: Option<&Error>,
+        interrupted: bool,
+        usage: Option<(crate::storage::usage::TokenUsage, Option<i64>)>,
+    ) -> Result<()> {
+        let (state, error) = if interrupted {
+            (
+                "interrupted",
+                Some("Draft preparation cancelled".to_owned()),
+            )
+        } else if let Some(error) = error {
+            ("failed", Some(error.to_string()))
+        } else {
+            ("succeeded", None)
+        };
+        let (tokens, cost) = usage.unzip();
+        self.db.connection().execute(
+            "INSERT INTO model_calls(project_id,role,provider,model,effort,request_key,state,
+                started_at_ms,finished_at_ms,input_tokens,cache_read_tokens,cache_write_tokens,
+                output_tokens,cost_microusd,error)
+             VALUES (?1,'planning',?2,?3,?4,'queue-review:' || lower(hex(randomblob(16))),
+                ?5,?6,max(?6,?7),?8,?9,?10,?11,?12,?13)",
+            params![
+                self.project_id,
+                model.provider,
+                model.model,
+                model.effort,
+                state,
+                started,
+                now_ms(),
+                tokens.as_ref().and_then(|t| t.input_tokens),
+                tokens.as_ref().and_then(|t| t.cache_read_tokens),
+                tokens.as_ref().and_then(|t| t.cache_write_tokens),
+                tokens.as_ref().and_then(|t| t.output_tokens),
+                cost.flatten(),
+                error,
+            ],
+        )?;
+        Ok(())
+    }
+}
+
+pub(super) fn preparation_allowed(
+    session: Option<session::ExecutionSession>,
+    generation: i64,
+) -> bool {
+    session.is_some_and(|session| {
+        session.generation == generation
+            && !matches!(session.state.as_str(), "paused" | "stopped")
+            && session.stopped_after_task.is_none()
+    })
 }

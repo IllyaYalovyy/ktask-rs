@@ -395,6 +395,15 @@ impl StoredWorkspace {
                 }
             }
             Ok(false) => {
+                if screen.draft_preparation.is_some()
+                    && screen.instance.paths().is_ok_and(|paths| {
+                        crate::runner::queue_review::active(&paths, self.service.project_id)
+                            .is_ok_and(|lease| lease.is_none())
+                    })
+                {
+                    screen.draft_preparation = None;
+                    return true;
+                }
                 let pause_pending = screen
                     .execution_session
                     .as_ref()
@@ -740,10 +749,11 @@ impl StoredWorkspace {
                 }
             ));
         } else {
+            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
             let saved = if action == Action::Restart {
-                crate::runner::control::restart(&mut self.service, target, &reason)
+                crate::runner::control::restart(&mut self.service, &paths, target, &reason)
             } else if action == Action::Stop {
-                crate::runner::control::stop(&mut self.service, target, &reason)
+                crate::runner::control::stop(&mut self.service, &paths, target, &reason)
             } else {
                 crate::runner::control::mark_done(&mut self.service, target, &reason)
             }

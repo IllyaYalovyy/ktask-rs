@@ -547,6 +547,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         }
         let saved = crate::runner::control::restart(
             &mut service,
+            &paths,
             application::VersionedTask {
                 id: current.id,
                 version: current.version,
