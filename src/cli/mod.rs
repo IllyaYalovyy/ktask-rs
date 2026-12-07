@@ -619,6 +619,8 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                 .map(serde_json::from_str)
                 .transpose()
                 .map_err(|error| Failure::usage(format!("Invalid dependency recheck: {error}")))?,
+            fixture_active_clock: instance == Instance::Development
+                && std::env::var("KTASK_TEST_ACTIVE_CLOCK").as_deref() == Ok("1"),
         };
         let message = if *background {
             crate::runner::background_run(&mut service, &paths, &options)?;

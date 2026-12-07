@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cargo and libtest output stays in the transcript. Only this adapter writes report records.
+# Nextest's JSON events and human diagnostics both stay in the transcript.
 set -eu
 set -o pipefail
 screens=$1
@@ -13,7 +13,7 @@ fi
 capture=$(mktemp)
 trap 'rm -f -- "$capture"' EXIT
 status=0
-CARGO_TERM_COLOR=never "$@" 2>&1 | tee "$capture" >&2 || status=$?
+CARGO_TERM_COLOR=never "$@" | tee "$capture" || status=$?
 report_status=0
 cargo run --locked --quiet --example cargo_check_report -- "$capture" "$screens" "$status" || report_status=$?
 if [ "$status" != 0 ]; then

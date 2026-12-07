@@ -70,6 +70,7 @@ pub struct Options {
     pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
     pub dependency_recheck: Option<crate::application::VersionedTask>,
+    pub(crate) fixture_active_clock: bool,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]

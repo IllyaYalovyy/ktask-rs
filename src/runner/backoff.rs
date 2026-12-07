@@ -62,7 +62,9 @@ pub(super) fn operational_backoff(
     ctx: &Context<'_>,
     retry: u32,
 ) -> Result<Option<Outcome>> {
-    let until = Instant::now() + Duration::from_secs(1 << retry);
+    let delay = Duration::from_secs(1 << retry);
+    let until = Instant::now() + delay;
+    let fixture_until = ctx.fixture_ms().map(|now| now + delay.as_millis() as i64);
     loop {
         if ctx.interrupted(service, run)? {
             ctx.persist_active_time(service, run)?;
@@ -72,7 +74,10 @@ pub(super) fn operational_backoff(
             ctx.persist_active_time(service, run)?;
             return Ok(Some(outcome));
         }
-        if Instant::now() >= until {
+        let elapsed = fixture_until
+            .and_then(|until| ctx.fixture_ms().map(|now| now >= until))
+            .unwrap_or_else(|| Instant::now() >= until);
+        if elapsed {
             ctx.persist_active_time(service, run)?;
             return Ok(None);
         }

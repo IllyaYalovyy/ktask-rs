@@ -398,7 +398,8 @@ fn starting_outside_a_project_opens_projects_and_adds_the_folder_only_on_request
         fs::create_dir(&fresh)?;
         let mut t = Terminal::open_project(DEV, root, &fresh, 110, 30)?;
         let started = t.screen("projects at startup", |s| {
-            s.contains("Projects · 1 registered")
+            s.contains("Projects · 1 registered · 0 running · 1 need you")
+                && s.contains("State: Missing check and role models")
                 && s.contains("is not a project · n adds it")
                 && s.contains("[n Add this folder]")
         })?;

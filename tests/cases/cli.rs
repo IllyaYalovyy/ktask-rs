@@ -259,10 +259,9 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
         let started = Instant::now();
         f.ok(&["run"])?;
         let reply = f.ok(&["show", "1"])?;
-        assert!(
-            started.elapsed() < Duration::from_secs(6),
-            "{fixture} took too long"
-        );
+        let elapsed = started.elapsed();
+        println!("{fixture}: {} ms of 6000 ms", elapsed.as_millis());
+        assert!(elapsed < Duration::from_secs(6), "{fixture} took too long");
         let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
         if fixture == "denied_launch" {
             assert!(observed.starts_with("DENIED:"), "{observed}");
@@ -348,8 +347,10 @@ int fstatat(int dirfd, const char *path, struct stat *buf, int flags) {
         .output()?;
     assert!(output.status.success(), "{output:?}");
     let reply = f.ok(&["current"])?;
+    let elapsed = started.elapsed();
+    println!("lookup: {} ms of 6000 ms", elapsed.as_millis());
     assert!(
-        started.elapsed() < Duration::from_secs(6),
+        elapsed < Duration::from_secs(6),
         "lookup escaped guardian deadline"
     );
     let observed = reply["dependencies"][0]["observed"].as_str().unwrap();

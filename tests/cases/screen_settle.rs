@@ -5,7 +5,35 @@ use crate::support::{
     settle::{CYCLE, QUIET, Settle, Watch},
 };
 use rusqlite::Connection;
-use std::time::{Duration, Instant};
+use std::{
+    sync::{
+        atomic::{AtomicUsize, Ordering},
+        mpsc,
+    },
+    time::{Duration, Instant},
+};
+
+#[test]
+fn the_pty_reader_publishes_each_frame_when_markers_span_reads() {
+    let mut parser = vt100::Parser::new(24, 80, 0);
+    let (send, frames) = mpsc::channel();
+    let erased = AtomicUsize::new(0);
+    let mut pending = Vec::new();
+    let mut erasing = false;
+    for bytes in [
+        b"\x1b[".as_slice(),
+        b"2Jfirst\x1b[?202",
+        b"6l second\x1b[?2026l",
+    ] {
+        pending.extend_from_slice(bytes);
+        support::parse_frames(&mut parser, &mut pending, &mut erasing, &send, &erased);
+    }
+    assert_eq!(frames.try_recv().unwrap().trim(), "first");
+    assert_eq!(frames.try_recv().unwrap().trim(), "first second");
+    assert!(frames.try_recv().is_err());
+    assert_eq!(erased.load(Ordering::SeqCst), 1);
+    assert!(pending.is_empty());
+}
 
 #[test]
 fn a_screen_is_settled_only_once_the_tui_can_have_refreshed_after_the_store_changed() {
@@ -66,6 +94,34 @@ fn the_active_time_heartbeat_is_not_a_change_of_the_store() -> support::Result {
 }
 
 #[test]
+fn the_watch_reopens_a_replaced_store_even_when_the_data_version_matches() -> support::Result {
+    let sandbox = support::sandbox()?;
+    let home = sandbox.path().join("state");
+    let instance = home.join("ktask-dev");
+    std::fs::create_dir_all(&instance)?;
+    let path = instance.join("ktask.sqlite3");
+    let replacement = instance.join("replacement.sqlite3");
+    for (file, value) in [(&path, 1), (&replacement, 2)] {
+        let writer = Connection::open(file)?;
+        writer.execute("CREATE TABLE marker(value INTEGER)", [])?;
+        writer.execute("INSERT INTO marker VALUES (?)", [value])?;
+    }
+    let mut watch = Watch::new(&home);
+    assert_eq!(
+        watch.before_launch(),
+        None,
+        "leave journal setup to the TUI"
+    );
+    let before = watch.content().unwrap();
+    std::fs::rename(replacement, &path)?;
+    let after = watch.content().unwrap();
+    assert_ne!(before, after);
+    std::fs::remove_file(&path)?;
+    assert_eq!(watch.content(), None);
+    Ok(())
+}
+
+#[test]
 #[should_panic(expected = "screen \"LOOKED AT\" was only looked at")]
 fn a_screen_no_wait_settled_cannot_be_recorded() {
     let terminal = Terminal::open(70, 22).unwrap();
@@ -75,6 +131,22 @@ fn a_screen_no_wait_settled_cannot_be_recorded() {
     })
     .unwrap();
     support::record("LOOKED AT", false, &seen);
+}
+
+#[test]
+fn an_intermediate_input_observation_cannot_be_recorded() -> support::Result {
+    let mut terminal = Terminal::open(100, 28)?;
+    terminal.screen("opened", |s| s.contains("Current"))?;
+    terminal.send("2")?;
+    terminal.observe("queue opened", |s| s.contains("execution order"))?;
+    let frame = terminal.current_screen();
+    assert!(frame.contains("execution order"));
+    assert!(
+        support::accepted("QUEUE TRANSITION", Input::Keyboard, &frame)
+            .is_err_and(|refusal| refusal.contains("never settled by a wait"))
+    );
+    terminal.send("\x03")?;
+    terminal.finish()
 }
 
 #[test]

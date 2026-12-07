@@ -25,10 +25,24 @@ pub(super) struct Context<'a> {
     pub(super) started: Option<Instant>,
     pub(super) prior_ms: i64,
     pub(super) earlier_task_ms: i64,
+    /// A development fixture may advance this attempt's active clock at a known event.
+    pub(super) fixture_active_clock: Option<PathBuf>,
 }
 
 impl Context<'_> {
+    pub(super) fn fixture_ms(&self) -> Option<i64> {
+        self.fixture_active_clock
+            .as_ref()
+            .filter(|_| self.started.is_some())
+            .and_then(|path| std::fs::read_to_string(path).ok())
+            .and_then(|text| text.parse::<u32>().ok())
+            .map(i64::from)
+    }
+
     pub(super) fn active_ms(&self) -> i64 {
+        if let Some(fixture_ms) = self.fixture_ms() {
+            return self.prior_ms.max(fixture_ms);
+        }
         let elapsed = self.started.map_or(0, |start| start.elapsed().as_millis());
         self.prior_ms
             .saturating_add(elapsed.min(i64::MAX as u128) as i64)

@@ -15,6 +15,7 @@ use crate::{
 };
 use std::{
     collections::BTreeMap,
+    path::PathBuf,
     time::{Duration, Instant},
 };
 
@@ -27,6 +28,7 @@ pub(crate) struct DemoWorkspace {
     files: BTreeMap<String, String>,
     next_id: usize,
     tick_ms: u64,
+    tick_hold: Option<PathBuf>,
     review_required: bool,
     cleanup_fail_once: bool,
     clean_retry: bool,
@@ -52,6 +54,9 @@ impl DemoWorkspace {
             files: mock::files(),
             next_id: 241,
             tick_ms: 400,
+            tick_hold: (screen.instance == crate::instance::Instance::Development)
+                .then(|| std::env::var_os("KTASK_TEST_DEMO_HOLD").map(PathBuf::from))
+                .flatten(),
             review_required: false,
             cleanup_fail_once: false,
             clean_retry: false,
@@ -1127,7 +1132,9 @@ impl Backend for DemoWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if screen.last_tick.elapsed() < Duration::from_millis(self.tick_ms) {
+        if screen.last_tick.elapsed() < Duration::from_millis(self.tick_ms)
+            || self.tick_hold.as_ref().is_some_and(|hold| hold.is_file())
+        {
             return false;
         }
         screen.last_tick = Instant::now();

@@ -64,6 +64,7 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
     );
     let reference = format!("artifact:{ARTIFACT}");
     let f = declared_project(&command, Some(&reference))?;
+    f.keep_evidence_packets()?;
     let head = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
     f.ok(&["run"])?;
     f.state("succeeded")?;
@@ -178,6 +179,7 @@ fn report_required_and_the_producer_survive_export_and_import() -> Result {
 #[test]
 fn an_unrelated_project_with_golden_files_receives_ordinary_review() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     fs::create_dir_all(f.root.join("tests/golden"))?;
     fs::write(
         f.root.join("tests/golden/ui.screens"),
@@ -317,6 +319,7 @@ fn a_retried_review_resolves_evidence_from_the_reused_check_step() -> Result {
         artifact_command()
     );
     let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
+    f.keep_evidence_packets()?;
     f.provider("reuse-unchanged")?;
     f.ok(&["run"])?;
     f.state("succeeded")?;
@@ -354,6 +357,7 @@ fn published_check_is_reused_for_the_baseline_but_not_for_a_new_review_base() ->
         "printf '%s\\n' \"$KTASK_BASE_COMMIT\" | tee \"$KTASK_ARTIFACT_DIR/{ARTIFACT}\" >> \"$HOME/check-bases\""
     );
     let f = declared_project(&command, Some(&format!("artifact:{ARTIFACT}")))?;
+    f.keep_evidence_packets()?;
     f.git(&["branch", "-M", "main"])?;
     f.git(&["init", "--bare", "-q", "../remote.git"])?;
     f.git(&["remote", "add", "origin", "../remote.git"])?;

@@ -29,6 +29,7 @@ pub(super) struct Launch<'a> {
     pub(super) paths: &'a Paths,
     pub(super) workspace: &'a Workspace,
     pub(super) stop: &'a Arc<AtomicBool>,
+    pub(super) fixture_active_clock: bool,
 }
 
 /// What the queue does once an attempt has settled.
@@ -252,6 +253,13 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         started: None,
         prior_ms: run.active_ms,
         earlier_task_ms: service.earlier_task_active_ms(&run)?,
+        fixture_active_clock: launch.fixture_active_clock.then(|| {
+            launch
+                .paths
+                .state
+                .join("run")
+                .join(format!("attempt-{}-clock-ms", run.attempt))
+        }),
     };
     // Launch receipts are already durable. Maintenance has the workspace to itself
     // and spends none of the task's active time, including when it pauses the attempt.

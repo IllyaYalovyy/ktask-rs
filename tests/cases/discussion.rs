@@ -581,10 +581,12 @@ fn open_knowledge_editor(t: &mut Terminal, mouse: bool, id: &str) -> Result {
 
 #[test]
 fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog() -> Result {
+    let f = setup()?;
+    let other = f.second_project("another")?;
+    let ready = f.scratch.snapshot()?;
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup()?;
-            let other = f.second_project("another")?;
+            ready.restore()?;
             f.ok(&[
                 "discussion",
                 "1",
@@ -607,7 +609,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
                 )?;
             }
             choose(&mut t, mouse, "Action", "Edit entry")?;
-            t.screen("draft action selected", |s| {
+            t.observe("draft action selected", |s| {
                 s.contains("< Draft from message >")
             })?;
             let source = t.screen("source message chosen by what it says", |s| {
@@ -640,7 +642,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             let search = f.ok(&["knowledge", "search", "retry", "--all"])?;
             let id = search["entries"][0]["id"].as_str().unwrap();
             choose(&mut t, mouse, "Scope", "This project")?;
-            t.screen("instance scope", |s| {
+            t.observe("instance scope", |s| {
                 s.contains("< All my projects on this instance >")
             })?;
             if mouse {
@@ -684,7 +686,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             })?;
             support::record("edit actively shared entry", mouse, &active_editor);
             press(&mut t, mouse, "Cancel", "\x1b")?;
-            t.screen("active editor closed", |s| !s.contains("Edit guidance"))?;
+            t.observe("active editor closed", |s| !s.contains("Edit guidance"))?;
 
             let peer = propose_file_rule(
                 &f,
@@ -744,7 +746,7 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
             assert_eq!(retained["status"], "active");
             assert_eq!(retained["publication"]["status"], "withdrawn");
             press(&mut t, mouse, "Cancel", "\x1b")?;
-            t.screen("knowledge closed", |s| !s.contains("Project knowledge"))?;
+            t.observe("knowledge closed", |s| !s.contains("Project knowledge"))?;
             t.send("q")?;
             t.finish()?;
             f.shutdown()?;
@@ -755,9 +757,11 @@ fn pty_previews_selected_discussion_guidance_and_withdraws_from_the_same_catalog
 
 #[test]
 fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
+    let f = setup_with_observer()?;
+    let ready = f.scratch.snapshot()?;
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup_with_observer()?;
+            ready.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let empty = t.still("empty discussion", |s| {
@@ -776,6 +780,9 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             ])?;
             open(&mut t, mouse)?;
             t.still("initial topic available", |s| s.contains("< Open topic >"))?;
+            // From here the terminal owns the topic edits. The new session
+            // below watches for the planner's external writes.
+            t.local_input_only();
             choose(&mut t, mouse, "Action", "Open topic")?;
             t.screen("new topic selected", |s| s.contains("< New topic >"))?;
             submit(&mut t, mouse, "New topic")?;
@@ -858,7 +865,7 @@ fn pty_topics_are_independent_and_promotion_keeps_the_original() -> Result {
             assert!(!reopened.contains("#2 ·") && !reopened.contains("from topic"));
             support::record("topics after restart", mouse, &reopened);
             submit(&mut t, mouse, "Open")?;
-            t.screen("original topic reopened", |s| {
+            t.observe("original topic reopened", |s| {
                 s.contains("Use an atomic rename")
             })?;
             choose(&mut t, mouse, "Action", "Reply")?;
@@ -1093,9 +1100,11 @@ fn live_constraint(f: &Fixture) -> Result<Value> {
 
 #[test]
 fn pty_final_boundary_shows_planner_wait_and_forwards_failed_constraint() -> Result {
+    let f = setup_with_observer()?;
+    let ready = f.scratch.snapshot()?;
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup_with_observer()?;
+            ready.restore()?;
             f.ok(&[
                 "discussion",
                 "1",
@@ -1173,12 +1182,12 @@ while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
                 Ok((topics[1]["messages"][0]["planning"] == "ready").then_some(()))
             })?;
             open(&mut t, mouse)?;
-            t.screen("late topic available", |s| s.contains("Late discussion"))?;
+            t.observe("late topic available", |s| s.contains("Late discussion"))?;
             if !mouse {
                 t.send("\t")?;
             }
             choose(&mut t, mouse, "Topic", "Output paths")?;
-            t.screen("late topic selected", |s| s.contains("< Late discussion >"))?;
+            t.observe("late topic selected", |s| s.contains("< Late discussion >"))?;
             submit(&mut t, mouse, "Open")?;
             let late_frame = t.screen("post-seal message", |s| {
                 s.contains("After the final boundary")
@@ -1187,7 +1196,7 @@ while [ -f "$HOME/hold-commit" ]; do sleep 0.05; done
             support::record("after the final boundary", mouse, &late_frame);
             close(&mut t, mouse)?;
             fs::remove_file(file(&f, "hold-commit"))?;
-            t.screen("same attempt finishes without a pause", support::finished)?;
+            t.observe("same attempt finishes without a pause", support::finished)?;
             t.send("q")?;
             t.finish()?;
             let db = f.db()?;

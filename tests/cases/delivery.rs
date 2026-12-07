@@ -1392,17 +1392,6 @@ exec /usr/bin/git "$@"
 }
 #[test]
 fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
-    for (cols, rows) in [(132, 30), (70, 22)] {
-        for mouse in [false, true] {
-            for crashed in [false, true] {
-                assert_push_clock(cols, rows, mouse, crashed)?;
-            }
-        }
-    }
-    Ok(())
-}
-
-fn assert_push_clock(cols: u16, rows: u16, mouse: bool, crashed: bool) -> Result {
     let f = Fixture::new()?;
     let bare = remote(&f)?;
     support::write_executable(
@@ -1416,6 +1405,26 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Recover push timing")?;
+    let ready = f.scratch.snapshot()?;
+    for (cols, rows) in [(132, 30), (70, 22)] {
+        for mouse in [false, true] {
+            for crashed in [false, true] {
+                ready.restore()?;
+                assert_push_clock(&f, &bare, cols, rows, mouse, crashed)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn assert_push_clock(
+    f: &Fixture,
+    bare: &Path,
+    cols: u16,
+    rows: u16,
+    mouse: bool,
+    crashed: bool,
+) -> Result {
     f.ok(&["run", "--background"])?;
     support::eventually("push held", || {
         Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
@@ -1431,11 +1440,11 @@ exec /usr/bin/git "$@"
     f.guardian_finished()?;
     f.supervisor_stopped()?;
     if crashed {
-        age_attempt_timestamps(&f)?;
+        age_attempt_timestamps(f)?;
     }
 
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-    t.screen("push paused", |s| {
+    t.observe("push paused", |s| {
         crate::support::paused(s) && s.contains(" : ‖ #1 ") && s.contains("‖ Push")
     })?;
     let time = if crashed {
@@ -1465,19 +1474,20 @@ exec /usr/bin/git "$@"
         &paused,
     );
     press(&mut t, mouse, "Close", "\x1b")?;
-    t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+    t.observe("path closed", |s| !s.contains("Attempt workflow"))?;
     fs::write(f.scratch.path().join("release-push"), "")?;
     press(&mut t, mouse, "r Resume", "r")?;
-    t.screen("push completed", |s| s.contains("Queue complete."))?;
+    t.observe("push completed", |s| s.contains("Queue complete."))?;
+    f.supervisor_stopped()?;
     assert_eq!(
-        remote_ref(&bare, "refs/heads/main")?,
+        remote_ref(bare, "refs/heads/main")?,
         Some(f.git(&["rev-parse", "HEAD"])?.trim().into())
     );
-    one_attempt(&f)?;
+    one_attempt(f)?;
 
     if crashed {
         press(&mut t, mouse, "3 History", "3")?;
-        t.screen("delivered task in history", |s| {
+        t.observe("delivered task in history", |s| {
             shows_view(s, "History") && s.contains("Recover push timing")
         })?;
         press(&mut t, mouse, "g Path", "g")?;
@@ -1486,7 +1496,7 @@ exec /usr/bin/git "$@"
         })?;
         support::record("PUSH RESUMED AFTER CRASH", mouse, &resumed);
         press(&mut t, mouse, "Close", "\x1b")?;
-        t.screen("history path closed", |s| !s.contains("Attempt workflow"))?;
+        t.observe("history path closed", |s| !s.contains("Attempt workflow"))?;
     }
     t.send("q")?;
     t.finish()?;
@@ -2522,11 +2532,44 @@ fn delivery_repair_fixture(f: &Fixture) -> Result<PathBuf> {
     Ok(bare)
 }
 
+/// Compare both frame sizes over the same keyboard and mouse sessions.
+fn delivery_views(
+    f: &Fixture,
+    quit: &str,
+    mut inspect: impl FnMut(&mut Terminal, bool, u16, u16) -> Result,
+) -> Result {
+    let scratch = f.scratch.path();
+    let mut terminals = [
+        Terminal::open_project(BIN, scratch, &f.root, 70, 22)?,
+        Terminal::open_project(BIN, scratch, &f.root, 70, 22)?,
+    ];
+    // The repair is held, or the queue has completed. The inspections below
+    // are driven by input to each terminal.
+    for terminal in &mut terminals {
+        terminal.local_input_only();
+    }
+    for (cols, rows) in [(70, 22), (120, 35)] {
+        for (mouse, terminal) in [false, true].into_iter().zip(&mut terminals) {
+            if cols != 70 {
+                terminal.resize(cols, rows)?;
+            }
+            inspect(terminal, mouse, cols, rows)?;
+        }
+    }
+    for mut terminal in terminals {
+        terminal.send(quit)?;
+        terminal.finish()?;
+    }
+    Ok(())
+}
+
 #[test]
 fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
+    let f = Fixture::new()?;
+    let bare = delivery_repair_fixture(&f)?;
+    let ready = f.scratch.snapshot()?;
     for stage in ["Commit", "Push", "PR"] {
-        let f = Fixture::new()?;
-        let bare = delivery_repair_fixture(&f)?;
+        ready.restore()?;
         let scratch = f.scratch.path();
         if stage == "Commit" {
             fs::remove_file(scratch.join("hooks/pre-push"))?;
@@ -2609,30 +2652,26 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         let diagnosed = format!("✓ Repair · passed · {}", elapsed(diagnosis_ms));
         let passed = format!("✓ {stage} · passed · ");
         let turn = format!("↶ {stage} → Repair · The checked release manifest is missing");
-        for (cols, rows) in [(70, 22), (120, 35)] {
-            for mouse in [false, true] {
-                let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
-                let rail = t.screen("failed delivery leads to repair on the rail", |s| {
-                    s.contains("▶ Repair")
-                        && s.contains("Why: The checked release manifest is missing")
-                        && s.find(&format!("✗ {stage}"))
-                            .zip(s.find("▶ Repair"))
-                            .is_some_and(|(failed, repair)| failed < repair)
-                })?;
-                support::record(&format!("{stage} REPAIR RAIL"), mouse, &rail);
-                press(&mut t, mouse, "g Path", "g")?;
-                let path = t.screen("failed visit has its own time", |s| {
-                    s.contains("Attempt workflow") && s.contains(&failed_visit) && s.contains(&turn)
-                })?;
-                assert!(path.contains(&failed), "expected {failed}\n{path}");
-                assert!(path.contains(&diagnosed), "expected {diagnosed}\n{path}");
-                support::record(&format!("{stage} REPAIR PATH"), mouse, &path);
-                t.send("\x1b")?;
-                t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
-                t.send("q\r")?;
-                t.finish()?;
-            }
-        }
+        delivery_views(&f, "q\r", |t, mouse, _, _| {
+            let rail = t.screen("failed delivery leads to repair on the rail", |s| {
+                s.contains("▶ Repair")
+                    && s.contains("Why: The checked release manifest is missing")
+                    && s.find(&format!("✗ {stage}"))
+                        .zip(s.find("▶ Repair"))
+                        .is_some_and(|(failed, repair)| failed < repair)
+            })?;
+            support::record(&format!("{stage} REPAIR RAIL"), mouse, &rail);
+            press(t, mouse, "g Path", "g")?;
+            let path = t.screen("failed visit has its own time", |s| {
+                s.contains("Attempt workflow") && s.contains(&failed_visit) && s.contains(&turn)
+            })?;
+            assert!(path.contains(&failed), "expected {failed}\n{path}");
+            assert!(path.contains(&diagnosed), "expected {diagnosed}\n{path}");
+            support::record(&format!("{stage} REPAIR PATH"), mouse, &path);
+            t.send("\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            Ok(())
+        })?;
         f.ok(&["pause"])?;
         assert!(runner.0.wait()?.success());
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
@@ -2648,47 +2687,49 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         assert_eq!(history["tasks"][0]["status"], "succeeded");
         assert_eq!(history["tasks"][0]["remediated"], false);
         let recheck = "↶ Repair → Verify · Worktree changed since verification";
-        for (cols, rows) in [(70, 22), (120, 35)] {
-            for mouse in [false, true] {
-                let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
-                t.screen("run one has finished", |s| s.contains("No current task"))?;
-                press(&mut t, mouse, "3 History", "3")?;
-                t.screen(
-                    "delivered release in history without a remediation marker",
-                    |s| shows_view(s, "History") && s.contains(" Done "),
-                )?;
-                press(&mut t, mouse, "g Path", "g")?;
-                let path = t.screen(
-                    "delivery failure retained in history with the same time",
-                    |s| s.contains("Attempt workflow") && s.contains(&failed) && s.contains(&turn),
-                )?;
-                let path = if let Some(retried) = path.rfind(&passed) {
-                    assert!(path.find(&failed).unwrap() < retried, "{path}");
-                    path
-                } else {
-                    support::record(&format!("{stage} RETAINED FAILURE"), mouse, &path);
-                    if mouse {
-                        for _ in 0..5 {
-                            t.wheel(true, cols / 2, rows / 2)?;
-                        }
-                    } else {
-                        t.send("\x1b[4~")?;
+        delivery_views(&f, "q", |t, mouse, cols, rows| {
+            t.screen("run one has finished", |s| s.contains("No current task"))?;
+            press(t, mouse, "3 History", "3")?;
+            t.screen(
+                "delivered release in history without a remediation marker",
+                |s| shows_view(s, "History") && s.contains(" Done "),
+            )?;
+            press(t, mouse, "g Path", "g")?;
+            let path = t.screen(
+                "delivery failure retained in history with the same time",
+                |s| s.contains("Attempt workflow") && s.contains(&failed) && s.contains(&turn),
+            )?;
+            let path = if let Some(retried) = path.rfind(&passed) {
+                assert!(path.find(&failed).unwrap() < retried, "{path}");
+                path
+            } else {
+                support::record(&format!("{stage} RETAINED FAILURE"), mouse, &path);
+                if mouse {
+                    for _ in 0..5 {
+                        t.wheel(true, cols / 2, rows / 2)?;
                     }
-                    // The retry is in view before the last wheel step reaches the end.
-                    t.screen("successful retry in the same path", |s| {
-                        support::scrolled_to_end(s) && s.contains(&passed)
-                    })?
-                };
-                let retry = path.lines().rfind(|line| line.contains(&passed)).unwrap();
-                assert!(!retry.contains("time unknown"), "{path}");
-                assert!(path.contains(recheck), "{path}");
-                support::record(&format!("{stage} RETRIED PATH"), mouse, &path);
-                t.send("\x1b")?;
-                t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
-                t.send("q")?;
-                t.finish()?;
+                } else {
+                    t.send("\x1b[4~")?;
+                }
+                // The retry is in view before the last wheel step reaches the end.
+                t.screen("successful retry in the same path", |s| {
+                    support::scrolled_to_end(s) && s.contains(&passed)
+                })?
+            };
+            let retry = path.lines().rfind(|line| line.contains(&passed)).unwrap();
+            assert!(!retry.contains("time unknown"), "{path}");
+            assert!(path.contains(recheck), "{path}");
+            support::record(&format!("{stage} RETRIED PATH"), mouse, &path);
+            t.send("\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            if cols == 70 {
+                press(t, mouse, "1 Current", "1")?;
+                t.screen("returned to Current before resizing", |s| {
+                    s.contains("No current task") && !shows_view(s, "History")
+                })?;
             }
-        }
+            Ok(())
+        })?;
     }
     Ok(())
 }

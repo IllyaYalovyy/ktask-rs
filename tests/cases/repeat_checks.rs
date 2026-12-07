@@ -4,6 +4,7 @@ use serde_json::Value;
 #[test]
 fn repeat_checks_execute_each_suite_even_after_an_unchanged_repair() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.provider("reuse-unchanged")?;
     f.ok(&["init", "--check-before-task", "on"])?;
     f.ok(&[

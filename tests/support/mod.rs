@@ -8,7 +8,7 @@ pub use screens::{accepted, record};
 
 use std::{
     io::{Read, Write},
-    path::{Path, PathBuf},
+    path::Path,
     process::Stdio,
     sync::{
         Arc, Mutex,
@@ -30,6 +30,45 @@ pub const PATIENCE: Duration = Duration::from_secs(60);
 const FRAME_END: &[u8] = b"\x1b[?2026l";
 /// Erases the whole screen. The TUI sends it only in the frame it draws for a new terminal size.
 const ERASE: &[u8] = b"\x1b[2J";
+
+/// Feed the emulator in batches, publishing each complete synchronized frame.
+pub(crate) fn parse_frames(
+    parser: &mut vt100::Parser,
+    pending: &mut Vec<u8>,
+    erasing: &mut bool,
+    frames: &mpsc::Sender<String>,
+    erased: &AtomicUsize,
+) {
+    let mut parsed = 0;
+    let mut scan = 0;
+    loop {
+        let Some(escape) = pending[scan..].iter().position(|&byte| byte == b'\x1b') else {
+            scan = pending.len();
+            break;
+        };
+        scan += escape;
+        let sequence = &pending[scan..];
+        if sequence.starts_with(FRAME_END) {
+            scan += FRAME_END.len();
+            parser.process(&pending[parsed..scan]);
+            parsed = scan;
+            if std::mem::take(erasing) {
+                erased.fetch_add(1, Ordering::SeqCst);
+            }
+            let _ = frames.send(parser.screen().contents());
+        } else if sequence.starts_with(ERASE) {
+            *erasing = true;
+            scan += ERASE.len();
+        } else if FRAME_END.starts_with(sequence) || ERASE.starts_with(sequence) {
+            // Only a possible prefix of a marker needs the next read.
+            break;
+        } else {
+            scan += 1;
+        }
+    }
+    parser.process(&pending[parsed..scan]);
+    pending.drain(..scan);
+}
 
 /// A private Git baseline for storage fixtures; generated fixture/state files stay ignored.
 pub fn empty_repository(root: &Path) -> Result {
@@ -356,8 +395,7 @@ pub struct Terminal {
     exited: bool,
     /// The screen before input that no wait has observed yet.
     before_input: Mutex<Option<String>>,
-    /// Where the stores are whose changes this TUI shows.
-    state_home: PathBuf,
+    store: Option<Mutex<settle::Watch>>,
     settle: Mutex<settle::Settle>,
     /// Whether this terminal has been sent mouse input, so its later frames are not proof
     /// of the keyboard path.
@@ -375,7 +413,17 @@ impl Terminal {
     }
 
     pub fn open_at(binary: &str, sandbox: &Path, cols: u16, rows: u16) -> Result<Self> {
-        Self::open_mode(binary, sandbox, sandbox, cols, rows, true, &[])
+        Self::open_demo_with_env(binary, sandbox, cols, rows, &[])
+    }
+
+    pub fn open_demo_with_env(
+        binary: &str,
+        sandbox: &Path,
+        cols: u16,
+        rows: u16,
+        env: &[(&str, &str)],
+    ) -> Result<Self> {
+        Self::open_mode(binary, sandbox, sandbox, cols, rows, true, env)
     }
 
     pub fn open_real(binary: &str, sandbox: &Path, cols: u16, rows: u16) -> Result<Self> {
@@ -445,6 +493,14 @@ impl Terminal {
             command.env(key, value);
         }
         command.cwd(project);
+        let mut store = (!demo).then(|| settle::Watch::new(&state_home));
+        let mut settle = settle::Settle::new(Instant::now());
+        if let Some(watch) = &mut store {
+            // This snapshot predates the TUI's initial load. Only a later store
+            // change needs the extra refresh window.
+            settle.store(watch.before_launch(), Instant::now());
+            settle.settled();
+        }
         let mut child = pair.slave.spawn_command(command)?;
         let killer = child.clone_killer();
         drop(pair.slave);
@@ -459,7 +515,7 @@ impl Terminal {
         let read_erased = Arc::clone(&erased);
         let reader = thread::spawn(move || {
             let mut bytes = [0; 4096];
-            let mut marker = Vec::new();
+            let mut pending = Vec::new();
             let mut erasing = false;
             while let Ok(count) = stream.read(&mut bytes) {
                 if count == 0 {
@@ -469,22 +525,16 @@ impl Terminal {
                     .lock()
                     .unwrap()
                     .extend_from_slice(&bytes[..count]);
-                let mut parser = read_parser.lock().unwrap();
-                for byte in &bytes[..count] {
-                    parser.process(&[*byte]);
-                    marker.push(*byte);
-                    erasing |= marker.ends_with(ERASE);
-                    if marker.ends_with(FRAME_END) {
-                        if std::mem::take(&mut erasing) {
-                            read_erased.fetch_add(1, Ordering::SeqCst);
-                        }
-                        let _ = send_frame.send(parser.screen().contents());
-                    }
-                    if marker.len() > FRAME_END.len() {
-                        marker.remove(0);
-                    }
-                }
+                pending.extend_from_slice(&bytes[..count]);
+                parse_frames(
+                    &mut read_parser.lock().unwrap(),
+                    &mut pending,
+                    &mut erasing,
+                    &send_frame,
+                    &read_erased,
+                );
             }
+            read_parser.lock().unwrap().process(&pending);
         });
         let (send_exit, exit) = mpsc::channel();
         thread::spawn(move || {
@@ -502,8 +552,8 @@ impl Terminal {
             reader: Some(reader),
             exited: false,
             before_input: Mutex::new(None),
-            state_home,
-            settle: Mutex::new(settle::Settle::new(Instant::now())),
+            store: store.map(Mutex::new),
+            settle: Mutex::new(settle),
             mouse_used: false,
             _sandbox: None,
         })
@@ -520,6 +570,21 @@ impl Terminal {
         self.writer.write_all(keys.as_bytes())?;
         self.writer.flush()?;
         Ok(())
+    }
+
+    /// Use while only this terminal can modify the fixture's store. The screen
+    /// predicate observes the result without a second refresh window.
+    pub fn local_input_only(&mut self) {
+        self.store = None;
+    }
+
+    /// Starts watching a fixture again just before it launches an external writer.
+    pub fn watch_external_updates(&mut self, state_home: &Path) {
+        let mut watch = settle::Watch::new(state_home);
+        let settle = self.settle.get_mut().unwrap();
+        settle.store(watch.content(), Instant::now());
+        settle.settled();
+        self.store = Some(Mutex::new(watch));
     }
 
     pub fn output_bytes(&self) -> Vec<u8> {
@@ -697,6 +762,21 @@ impl Terminal {
     /// The condition must depend only on the screen text it is given; for state outside the
     /// text (selection colour, redraw count) check it is false before the input, then `still`.
     pub fn screen(&self, description: &str, matches: impl Fn(&str) -> bool) -> Result<String> {
+        self.after_input(description, matches, true)
+    }
+
+    /// Waits for an explicit transition before sending the next input. A frame
+    /// observed this way cannot be recorded as golden evidence.
+    pub fn observe(&self, description: &str, matches: impl Fn(&str) -> bool) -> Result {
+        self.after_input(description, matches, false).map(drop)
+    }
+
+    fn after_input(
+        &self,
+        description: &str,
+        matches: impl Fn(&str) -> bool,
+        settled: bool,
+    ) -> Result<String> {
         if let Some(before) = self.before_input.lock().unwrap().take()
             && matches(&before)
         {
@@ -705,33 +785,45 @@ impl Terminal {
             )
             .into());
         }
-        self.wait_for(description, matches)
+        self.wait_for(description, matches, settled)
     }
 
     /// Like `screen`, for a condition the screen met before the input too. It cannot prove
     /// the input was handled, only that the screen still matches.
     pub fn still(&self, description: &str, matches: impl Fn(&str) -> bool) -> Result<String> {
         self.before_input.lock().unwrap().take();
-        self.wait_for(description, matches)
+        self.wait_for(description, matches, true)
     }
 
-    /// Returns the first matching screen that is settled ([`settle`]): quiet, and not
-    /// behind what the store held a refresh cycle ago. Only such a screen can be recorded.
-    fn wait_for(&self, description: &str, matches: impl Fn(&str) -> bool) -> Result<String> {
+    /// Waits for a quiet matching frame, and optionally settles it against the store.
+    fn wait_for(
+        &self,
+        description: &str,
+        matches: impl Fn(&str) -> bool,
+        settled: bool,
+    ) -> Result<String> {
         let deadline = Instant::now() + PATIENCE;
         let mut last = self.parser.lock().unwrap().screen().contents();
         let accepted = |screen: &str| matches(screen) && !leaving(screen);
         let mut matched = accepted(&last);
-        let mut store = settle::Watch::new(&self.state_home);
-        let mut settle = self.settle.lock().unwrap_or_else(|held| held.into_inner());
-        settle.store(store.content(), Instant::now());
+        let mut store = self
+            .store
+            .as_ref()
+            .filter(|_| settled)
+            .map(|store| store.lock().unwrap_or_else(|held| held.into_inner()));
+        let mut content = || store.as_mut().and_then(|store| store.content());
+        let mut transient = settle::Settle::new(Instant::now());
+        let mut shared =
+            settled.then(|| self.settle.lock().unwrap_or_else(|held| held.into_inner()));
+        let settle = shared.as_deref_mut().unwrap_or(&mut transient);
+        settle.store(content(), Instant::now());
         settle.frame(&last, Instant::now());
         loop {
             let now = Instant::now();
             if matched && now >= settle.due() {
                 settle.settled();
                 let (rows, cols) = self.parser.lock().unwrap().screen().size();
-                screens::shown(&last, (cols, rows), true, self.mouse_used);
+                screens::shown(&last, (cols, rows), settled, self.mouse_used);
                 return Ok(last);
             }
             if now >= deadline {
@@ -753,7 +845,7 @@ impl Terminal {
                     return Err(format!("{description}: {error}\nLast screen:\n{last}").into());
                 }
             }
-            settle.store(store.content(), Instant::now());
+            settle.store(content(), Instant::now());
         }
     }
 
@@ -776,6 +868,7 @@ impl Terminal {
     }
 
     pub fn finish(&mut self) -> Result {
+        self.store.take();
         let status = self.exit.recv_timeout(PATIENCE)??;
         self.exited = true;
         assert!(status.success(), "exit status: {status:?}");
@@ -799,6 +892,7 @@ impl Terminal {
     }
 
     pub fn kill(&mut self) -> Result {
+        self.store.take();
         self.killer.kill()?;
         self.exit.recv_timeout(PATIENCE)??;
         self.exited = true;
@@ -811,6 +905,7 @@ impl Terminal {
 
 impl Drop for Terminal {
     fn drop(&mut self) {
+        self.store.take();
         if !self.exited {
             let _ = self.killer.kill();
             let _ = self.exit.recv_timeout(PATIENCE);
@@ -849,9 +944,88 @@ pub struct Sandbox {
     lease: Mutex<Option<std::fs::File>>,
 }
 
+/// A stopped fixture's initial files, restored at the same paths so persisted project
+/// identities and Git remotes stay valid. Each branch starts with an independent copy.
+pub struct FixtureSnapshot<'a> {
+    sandbox: &'a Sandbox,
+    copy: tempfile::TempDir,
+}
+
+const SNAPSHOTS: &str = ".fixture-snapshots";
+
+fn copy_fixture(entries: &[std::path::PathBuf], to: &Path) -> Result {
+    if !entries.is_empty() {
+        let status = std::process::Command::new("cp")
+            .args(["-a", "--reflink=auto", "--"])
+            .args(entries)
+            .arg(to)
+            .status()?;
+        assert!(
+            status.success(),
+            "copying fixture to {}: {status}",
+            to.display()
+        );
+    }
+    Ok(())
+}
+
+impl FixtureSnapshot<'_> {
+    /// Call after closing all terminals and database handles from the previous branch.
+    pub fn restore(&self) -> Result {
+        let sandbox = self.sandbox;
+        sandbox.wait_for_children()?;
+        let observer_held = sandbox.lease.lock().unwrap().take().is_some();
+        for path in sandbox.fixture_entries()? {
+            if path.symlink_metadata()?.is_dir() {
+                std::fs::remove_dir_all(path)?;
+            } else {
+                std::fs::remove_file(path)?;
+            }
+        }
+        let entries = std::fs::read_dir(self.copy.path())?
+            .map(|entry| entry.map(|entry| entry.path()))
+            .collect::<std::io::Result<Vec<_>>>()?;
+        copy_fixture(&entries, sandbox.path())?;
+        if observer_held {
+            sandbox.hold_observer()?;
+        }
+        Ok(())
+    }
+}
+
 impl Sandbox {
     pub fn path(&self) -> &Path {
         self.scratch.as_ref().expect("open sandbox").path()
+    }
+
+    /// Capture a fixture after its processes and database handles have closed.
+    pub fn snapshot(&self) -> Result<FixtureSnapshot<'_>> {
+        self.wait_for_children()?;
+        let parent = self.path().join(SNAPSHOTS);
+        std::fs::create_dir_all(&parent)?;
+        let copy = tempfile::tempdir_in(parent)?;
+        copy_fixture(&self.fixture_entries()?, copy.path())?;
+        Ok(FixtureSnapshot {
+            sandbox: self,
+            copy,
+        })
+    }
+
+    fn fixture_entries(&self) -> std::io::Result<Vec<std::path::PathBuf>> {
+        std::fs::read_dir(self.path())?
+            .filter_map(|entry| match entry {
+                Ok(entry) if entry.file_name() == ".lease" || entry.file_name() == SNAPSHOTS => {
+                    None
+                }
+                entry => Some(entry.map(|entry| entry.path())),
+            })
+            .collect()
+    }
+
+    fn wait_for_children(&self) -> Result {
+        eventually("fixture processes exit before copying state", || {
+            Ok(processes_using(self.path()).is_empty().then_some(()))
+        })
     }
 
     /// Holds the lease of the `ktask-dev` instance observer, so that no observer starts in
@@ -974,25 +1148,25 @@ fn processes_using(dir: &Path) -> Vec<(i32, String)> {
             let proc = Path::new("/proc").join(pid.to_string());
             let cmdline = std::fs::read(proc.join("cmdline")).ok()?;
             let cmdline = String::from_utf8_lossy(&cmdline).replace('\0', " ");
-            let cwd = std::fs::read_link(proc.join("cwd")).ok();
-            let home = std::fs::read(proc.join("environ"))
-                .ok()
-                .and_then(|environ| {
+            let uses = cmdline.contains(&needle)
+                || std::fs::read_link(proc.join("cwd")).is_ok_and(|cwd| cwd.starts_with(dir))
+                || std::fs::read(proc.join("environ")).is_ok_and(|environ| {
                     environ
                         .split(|&b| b == 0)
-                        .find_map(|var| var.strip_prefix(b"HOME=").map(|v| v.to_vec()))
+                        .find_map(|var| var.strip_prefix(b"HOME="))
+                        .is_some_and(|home| {
+                            Path::new(&*String::from_utf8_lossy(home)).starts_with(dir)
+                        })
                 });
-            let uses = cmdline.contains(&needle)
-                || cwd.is_some_and(|cwd| cwd.starts_with(dir))
-                || home.is_some_and(|home| {
-                    Path::new(&*String::from_utf8_lossy(&home)).starts_with(dir)
-                });
+            if !uses {
+                return None;
+            }
             // A zombie has exited; its parent reaps it.
             let zombie = std::fs::read_to_string(proc.join("stat")).is_ok_and(|stat| {
                 stat.rsplit_once(')')
                     .is_some_and(|(_, rest)| rest.starts_with(" Z"))
             });
-            (uses && !zombie).then_some((pid, cmdline))
+            (!zombie).then_some((pid, cmdline))
         })
         .collect()
 }

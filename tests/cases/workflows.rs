@@ -814,7 +814,19 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
 
 #[test]
 fn mouse_execution_logs_attempts_and_statistics() -> Result {
-    let mut t = Terminal::open(70, 22)?;
+    let sandbox = support::sandbox()?;
+    let tick_hold = sandbox.path().join("hold-demo-ticks");
+    std::fs::write(&tick_hold, [])?;
+    let mut t = Terminal::open_demo_with_env(
+        env!("CARGO_BIN_EXE_ktask-dev"),
+        sandbox.path(),
+        70,
+        22,
+        &[(
+            "KTASK_TEST_DEMO_HOLD",
+            tick_hold.to_str().ok_or("hold path")?,
+        )],
+    )?;
     ready(&t)?;
     guided(&mut t)?;
     let log = click(&mut t, "o Log", "Log · following")?;
@@ -841,6 +853,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     closed(&t, "Stop #1", " : ‖ #1 ")?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
     click(&mut t, "Apply", " : ○ #1 ")?;
+    std::fs::remove_file(tick_hold)?;
     click(&mut t, "r Run", " : ▶ #1 ")?;
     t.screen("fresh run failed", |s| {
         s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")

@@ -3510,19 +3510,27 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
         stage_timeout_ms: None,
         check_runs: 1,
     };
-    let tasks = service.create(&vec![definition; 900], None, true)?;
-    for task in tasks {
-        let version = service.current_task()?.unwrap().version;
-        let run = service.begin_run(
-            VersionedTask { id: task, version },
-            &format!("closed-{task}"),
-            "fixture-base",
-            false,
-        )?;
-        service.finish_run(&run, "succeeded", None, "Closed", None)?;
-    }
-    f.add("Run after automatic cleanup")?;
+    service.create(&vec![definition; 900], None, true)?;
+    // Start with a backlog of completed attempts. Executing 900 task transitions
+    // would spend most of this test preparing history before cleanup can begin.
     let db = f.db()?;
+    let history = db.connection().unchecked_transaction()?;
+    history.execute(
+        "INSERT INTO attempts(project_id,task_id,revision,number,state,execution_token,
+                              started_at_ms,finished_at_ms,outcome,base_commit)
+         SELECT project_id,id,1,1,'succeeded','closed-' || id,
+                created_at_ms,created_at_ms,'Closed','fixture-base'
+         FROM tasks ORDER BY id",
+        [],
+    )?;
+    history.execute(
+        "UPDATE tasks SET lifecycle='succeeded',closed_at_ms=created_at_ms,
+                          resolution_reason='Closed',resolved_by_kind='system',
+                          resolved_by='Supervisor'",
+        [],
+    )?;
+    history.commit()?;
+    f.add("Run after automatic cleanup")?;
     db.connection()
         .execute_batch("PRAGMA wal_checkpoint(TRUNCATE)")?;
     // The launch reserve must hold the history metadata and room for cleanup receipts and WAL.
@@ -3733,6 +3741,7 @@ fn detached_logger_process_rotates_continuous_stderr_with_finite_storage() -> Re
 #[test]
 fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.provider("artifact-malformed")?;
     f.add("Archive worker evidence")?;
     f.ok(&[
@@ -5368,6 +5377,7 @@ fn historical_transcript_recovery_runs_after_launch_and_resumes_past_an_oversize
 #[test]
 fn oversized_check_transcript_is_rejected_without_state_file() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.ok(&[
         "check-set",
         "build",
@@ -5402,6 +5412,7 @@ fn oversized_check_transcript_is_rejected_without_state_file() -> Result {
 #[test]
 fn failed_check_capture_is_read_by_next_repair_turn() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.provider("read-repair-capture")?;
     f.ok(&["check-set","build","--command", "if [ ! -f \"$HOME/checked-once\" ]; then touch \"$HOME/checked-once\"; printf 'diagnostic capture\\n' > \"$KTASK_ARTIFACT_DIR/diagnostic.txt\"; exit 7; fi; test -f result.txt"])?;
     f.add("Use failing check capture")?;
@@ -8112,32 +8123,36 @@ fn an_arbitrary_model_name_reaches_the_provider_command_line_unchanged() -> Resu
 #[test]
 fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
     use ktask_rs_mk3::storage::execution::StartAttempt;
+    let f = Fixture::new()?;
+    f.add("Invalid stored model")?;
+    let ready = f.scratch.snapshot()?;
     for resume in [false, true] {
         for role in ["execution", "review", "validation", "remediation"] {
+            ready.restore()?;
+            let mut db = f.db()?;
+            if resume {
+                let attempt = db.start_attempt(StartAttempt {
+                    task_id: 1,
+                    expected_version: 1,
+                    execution_token: "pinned-model",
+                    now_ms: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)?
+                        .as_millis() as i64,
+                })?;
+                db.connection()
+                    .execute("UPDATE attempts SET state='paused' WHERE id=?1", [attempt])?;
+                db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) SELECT project_id,task_id,id,started_at_ms,'supervisor.released','info','Fixture handoff' FROM attempts WHERE id=?1", [attempt])?;
+            }
+            // The executor is the task's own; the other roles are the project defaults.
+            if role == "execution" {
+                db.connection().execute("UPDATE revision_models SET model='typo-model', effort='hight' WHERE task_id=1 AND revision=1 AND role=?1", [role])?;
+            } else {
+                db.connection().execute("INSERT INTO project_models(project_id,role,provider,model,effort) SELECT id,?1,'codex','typo-model','hight' FROM projects WHERE true ON CONFLICT(project_id,role) DO UPDATE SET provider=excluded.provider, model=excluded.model, effort=excluded.effort", [role])?;
+            }
+            drop(db);
+            let invalid = f.scratch.snapshot()?;
             for mouse in [false, true] {
-                let f = Fixture::new()?;
-                f.add("Invalid stored model")?;
-                let mut db = f.db()?;
-                if resume {
-                    let attempt = db.start_attempt(StartAttempt {
-                        task_id: 1,
-                        expected_version: 1,
-                        execution_token: "pinned-model",
-                        now_ms: std::time::SystemTime::now()
-                            .duration_since(std::time::UNIX_EPOCH)?
-                            .as_millis() as i64,
-                    })?;
-                    db.connection()
-                        .execute("UPDATE attempts SET state='paused' WHERE id=?1", [attempt])?;
-                    db.connection().execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) SELECT project_id,task_id,id,started_at_ms,'supervisor.released','info','Fixture handoff' FROM attempts WHERE id=?1", [attempt])?;
-                }
-                // The executor is the task's own; the other roles are the project defaults.
-                if role == "execution" {
-                    db.connection().execute("UPDATE revision_models SET model='typo-model', effort='hight' WHERE task_id=1 AND revision=1 AND role=?1", [role])?;
-                } else {
-                    db.connection().execute("INSERT INTO project_models(project_id,role,provider,model,effort) SELECT id,?1,'codex','typo-model','hight' FROM projects WHERE true ON CONFLICT(project_id,role) DO UPDATE SET provider=excluded.provider, model=excluded.model, effort=excluded.effort", [role])?;
-                }
-                drop(db);
+                invalid.restore()?;
                 let rejected = f.process().args(["--json", "run"]).output()?;
                 assert_eq!(rejected.status.code(), Some(4));
                 let message = String::from_utf8_lossy(&rejected.stderr);
@@ -8149,6 +8164,8 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
                     "{message}"
                 );
                 let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
+                // No runner can launch with these models and the observer is held.
+                terminal.local_input_only();
                 terminal.screen("invalid model current", |s| {
                     s.contains("Invalid stored model")
                 })?;
@@ -9126,60 +9143,49 @@ impl Fixture {
         f.git(&["config", "user.name", "Project Author"])?;
         f.git(&["config", "user.email", "project@example.com"])?;
         f.provider("normal")?;
-        // This fixture exercises local delivery with offline fake providers.
-        f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
-        for role in ["execution", "review", "validation", "remediation"] {
-            f.ok(&[
-                "model-default",
-                role,
-                "--provider",
-                "codex",
-                "--model",
-                role,
-            ])?;
+        let mut service = f.configure_project(&f.root)?;
+        // The first project uses local delivery with offline fake providers.
+        let delivery = service.delivery_config()?;
+        let mut local = delivery.clone();
+        local.mode = "local".into();
+        local.base_branch = "main".into();
+        if local != delivery {
+            service.save_delivery_config(&delivery, &local)?;
         }
-        f.ok(&["delivery", "--mode", "local", "--base", "main"])?;
-        f.ok(&[
-            "defaults",
-            "--delivery-mode",
-            "local",
-            "--agent-network",
-            "off",
-        ])?;
-        f.skip_starting_checks(&f.root)?;
+        let defaults = service.user_defaults()?;
+        let mut offline = defaults.clone();
+        offline.delivery_mode = "local".into();
+        offline.agent_network = false;
+        if offline != defaults {
+            service.save_user_defaults(&defaults, &offline)?;
+        }
         Ok(f)
     }
-    /// The fixture check passes only once a worker writes result.txt. Most tests focus
-    /// on later workflow stages; the starting-check tests switch baseline checks on.
-    fn skip_starting_checks(&self, project: &Path) -> Result {
-        let o = self
-            .process_in(project)
-            .args([
-                "--json",
-                "init",
-                "--check-before-task",
-                "off",
-                "--agent-network",
-                "off",
-            ])
-            .output()?;
-        // init saves the setting first; exit 4 only reports readiness gaps some tests create.
-        assert!(
-            matches!(o.status.code(), Some(0 | 4)),
-            "{}",
-            String::from_utf8_lossy(&o.stderr)
-        );
-        // Most tests exercise the ordinary single review; lens tests choose their own lenses.
-        let cleared = self
-            .process_in(project)
-            .args(["lens", "defaults", "--clear"])
-            .output()?;
-        assert!(
-            cleared.status.success(),
-            "{}",
-            String::from_utf8_lossy(&cleared.stderr)
-        );
-        Ok(())
+    /// Seed through the application's commands on one connection. Each fixture still
+    /// owns its database, and tests drive the real CLI and TUI for the behavior under test.
+    fn configure_project(&self, root: &Path) -> Result<Service> {
+        let mut service = Service::open(self.db()?, root, None)?;
+        service.configure_check("build", "test -f result.txt", None, None, None)?;
+        let previous = service.project_overrides()?;
+        let mut models = previous.clone();
+        for (slot, role) in models
+            .iter_mut()
+            .zip(ktask_rs_mk3::application::configuration::MODEL_ROLES)
+        {
+            if ktask_rs_mk3::application::ROLES.contains(&role) {
+                *slot = Some(ModelConfig {
+                    provider: "codex".into(),
+                    model: role.into(),
+                    effort: None,
+                });
+            }
+        }
+        service.save_project_overrides(&previous, &models)?;
+        // This check first passes after execution, and the lens tests select their own lenses.
+        service.set_check_before_task(false)?;
+        service.set_agent_network(false)?;
+        service.save_lens_defaults(&service.lens_defaults()?, &[])?;
+        Ok(service)
     }
     /// Another Git project, set up like the first, in the same ktask instance.
     fn second_project(&self, name: &str) -> Result<PathBuf> {
@@ -9200,22 +9206,7 @@ impl Fixture {
         ])?;
         git(&["config", "user.name", "Project Author"])?;
         git(&["config", "user.email", "project@example.com"])?;
-        self.ok_in(
-            &root,
-            &["check-set", "build", "--command", "test -f result.txt"],
-        )?;
-        for role in ["execution", "review", "validation", "remediation"] {
-            let args = [
-                "model-default",
-                role,
-                "--provider",
-                "codex",
-                "--model",
-                role,
-            ];
-            self.ok_in(&root, &args)?;
-        }
-        self.skip_starting_checks(&root)?;
+        self.configure_project(&root)?;
         Ok(root)
     }
     pub(super) fn git(&self, args: &[&str]) -> Result<String> {
@@ -9291,13 +9282,28 @@ impl Fixture {
             .without_observer_hold(|| self.ok(&["shutdown"]))?
     }
     fn wait_task_state(&self, state: &str) -> Result<Value> {
+        // A fixture can create execution intent through Service. The first CLI
+        // read starts its observer, just as an ordinary command would.
+        let initial = self.ok(&["show", "1"])?;
+        let mut service =
+            Service::find(self.db()?, &self.root)?.ok_or("fixture project missing")?;
+        if initial["state"] == state && !ktask_rs_mk3::runner::supervisor_alive(&service)? {
+            return Ok(initial);
+        }
         support::eventually(state, || {
-            let task = self.ok(&["show", "1"])?;
-            let service =
-                Service::find(self.db()?, &self.root)?.ok_or("fixture project missing")?;
+            if ktask_rs_mk3::runner::supervisor_alive(&service)? {
+                return Ok(None);
+            }
+            let task = service.task(1)?.ok_or("fixture task missing")?;
+            if serde_json::to_value(task.state())? != state {
+                return Ok(None);
+            }
+            // Callers still assert on the real CLI report. Polling needs only its
+            // state and the lease, without rebuilding and serializing the report.
+            let report = self.ok(&["show", "1"])?;
             Ok(
-                (task["state"] == state && !ktask_rs_mk3::runner::supervisor_alive(&service)?)
-                    .then_some(task),
+                (report["state"] == state && !ktask_rs_mk3::runner::supervisor_alive(&service)?)
+                    .then_some(report),
             )
         })
     }
@@ -9330,6 +9336,14 @@ impl Fixture {
         ])?;
         Ok(())
     }
+    /// Retain the ephemeral packet for tests that inspect it after the provider exits.
+    fn keep_evidence_packets(&self) -> Result {
+        Ok(fs::write(
+            self.scratch.path().join("keep-evidence-packets"),
+            "",
+        )?)
+    }
+
     fn packet_text(&self, role: &str, name: &str) -> Result<String> {
         let directory = fs::read_to_string(self.scratch.path().join(format!("packet-{role}")))?;
         Ok(fs::read_to_string(Path::new(&directory).join(name))?)
@@ -9349,12 +9363,15 @@ impl Fixture {
         )?)
     }
     fn state(&self, state: &str) -> Result {
-        let mut last = Value::Null;
+        let db = self.db()?;
+        let mut query = db
+            .connection()
+            .prepare("SELECT status FROM task_details WHERE id=1")?;
         support::eventually(&format!("task 1 {state}"), || {
-            last = self.ok(&["show", "1"])?;
-            Ok((last["status"] == state).then_some(()))
+            let status: String = query.query_row([], |row| row.get(0))?;
+            Ok((status == state).then_some(()))
         })
-        .map_err(|error| format!("{error}; last: {last}").into())
+        .map_err(|error| format!("{error}; last: {:?}", self.ok(&["show", "1"])).into())
     }
     fn observer_hook(&self) -> Result {
         support::write_executable(
@@ -9428,10 +9445,12 @@ if [ '{mode}' = observer-second-look ] && [ "$model" = remediation ]; then
  esac
 fi
 printf '%s' "$prompt" > "$HOME/input-$model"
-packet=$(printf '%s\n' "$prompt" | sed -n 's/^Read-only index directory: //p' | head -n 1)
+packet=$(printf '%s\n' "$prompt" | sed -n '/^Read-only index directory: /{{s///p; q;}}')
 if [ -n "$packet" ]; then
- cp -R "$packet" "$HOME/evidence-$model-$$"
- printf '%s' "$HOME/evidence-$model-$$" > "$HOME/packet-$model"
+ if [ -f "$HOME/keep-evidence-packets" ]; then
+  cp -R "$packet" "$HOME/evidence-$model-$$"
+  printf '%s' "$HOME/evidence-$model-$$" > "$HOME/packet-$model"
+ fi
  context=$(cat "$packet/workflow.txt")
  prompt="$prompt
 $context"
@@ -9485,7 +9504,14 @@ if [ "$model" = review ] && [ -f "$HOME/first-review-prompt" ] && [ ! -f "$HOME/
 if [ "$model" = review ] && [ ! -f "$HOME/first-review-prompt" ]; then printf '%s' "$prompt" > "$HOME/first-review-prompt"; fi
 if [ "$model" = validation ] && [ ! -f "$HOME/first-validation-prompt" ]; then printf '%s' "$prompt" > "$HOME/first-validation-prompt"; fi
 repair=no
-case "$prompt" in *"Fix what Context reports"*) repair=yes; cp "$HOME/packet-$model" "$HOME/packet-repair-worker"; printf '%s' "$prompt" > "$HOME/prompt-repair-worker";; esac
+case "$prompt" in
+ *"Fix what Context reports"*)
+  repair=yes
+  if [ -f "$HOME/keep-evidence-packets" ]; then
+   cp "$HOME/packet-$model" "$HOME/packet-repair-worker"
+  fi
+  printf '%s' "$prompt" > "$HOME/prompt-repair-worker";;
+esac
 [ -n "$session" ] || session="session-$model-$$"
 printf '{{"type":"thread.started","thread_id":"%s"}}\n' "$session"
 printf '%s\n' "$model" >> "$HOME/provider-invocations"
@@ -10132,6 +10158,14 @@ esac"#,
             )? == 1)
         })
     }
+    /// The overlap provider marks the start of execution after its model call is durable.
+    /// It then waits for release or cancellation.
+    fn await_held_execution(&self) -> Result {
+        let started = self.scratch.path().join("overlap-started");
+        support::eventually("held execution provider started", || {
+            Ok(started.is_file().then_some(()))
+        })
+    }
     /// A running task is not yet a running provider. Interrupt only after the provider
     /// has started, its reusable session is durable, and the guardian owns scratch.
     fn interrupt_worker_started(&self) -> Result<(i32, i32)> {
@@ -10552,17 +10586,19 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
 
 #[test]
 fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
+    let f = Fixture::new()?;
+    f.add("Normal review and fix cycle")?;
+    f.add("Next task")?;
+    f.ok(&["edit", "1", "--attempt-limit", "1"])?;
+    let ready = f.scratch.snapshot()?;
     for (mouse, cols, rows) in [(false, 70, 22), (true, 120, 30)] {
         for critical in [false, true] {
-            let f = Fixture::new()?;
+            ready.restore()?;
             f.provider(if critical {
                 "review-critical"
             } else {
                 "review-minor"
             })?;
-            f.add("Normal review and fix cycle")?;
-            f.add("Next task")?;
-            f.ok(&["edit", "1", "--attempt-limit", "1"])?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             crate::support::record(
                 &format!("REVIEW LOOP READY critical={critical}"),
@@ -10574,6 +10610,10 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                 f.await_critical_review_decision()?;
             }
             f.state(if critical { "failed" } else { "succeeded" })?;
+            f.supervisor_stopped()?;
+            // The whole queue is settled. Capture the decision without a second
+            // refresh window after the final stored state has reached the screen.
+            t.local_input_only();
             crate::support::record(
                 &format!("REVIEW LOOP DECISION critical={critical}"),
                 mouse,
@@ -10912,10 +10952,12 @@ fn explicitly_selected_execution_model_can_fill_each_judge_role() -> Result {
 
 #[test]
 fn mandatory_criteria_and_validation_findings_still_block_after_ten_rounds() -> Result {
+    let f = Fixture::new()?;
+    f.add("Mandatory evidence cannot be waived")?;
+    let ready = f.scratch.snapshot()?;
     for (mode, mouse) in [("minor-required", false), ("validation-critical", true)] {
-        let f = Fixture::new()?;
+        ready.restore()?;
         f.provider(mode)?;
-        f.add("Mandatory evidence cannot be waived")?;
         assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
         f.state("failed")?;
         let task = f.ok(&["show", "1"])?;
@@ -11214,6 +11256,7 @@ fn run_with_scratch_limits(f: &Fixture, bytes: u64, entries: u64) -> Result {
 #[test]
 fn reviewers_receive_current_proof_and_authorized_repair_context() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.ok(&[
         "check-set",
         "build",
@@ -11593,6 +11636,7 @@ fn worker_workflow_markers_cannot_change_supervisor_phase_or_model() -> Result {
 #[test]
 fn failed_check_transcript_is_retained_for_remediation() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.ok(&[
         "check-set",
         "build",
@@ -12019,25 +12063,27 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
 
 #[test]
 fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> Result {
-    for (cols, rows) in [(70, 22), (120, 30)] {
-        for mouse in [false, true] {
-            let f = Fixture::new()?;
-            f.provider("overlap")?;
-            f.add("Keep the current log open")?;
-            f.add("Next task starts with output closed")?;
-            let marker = |name| f.scratch.path().join(name);
-            fs::write(marker("hold-repair"), "")?;
-            f.ok(&[
-                "check-set",
-                "build",
-                "--command",
-                r#"if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ]; then
+    let f = Fixture::new()?;
+    f.provider("overlap")?;
+    f.add("Keep the current log open")?;
+    f.add("Next task starts with output closed")?;
+    let marker = |name| f.scratch.path().join(name);
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        r#"if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ]; then
                     : > "$HOME/verify-ran"
                     until [ -f "$HOME/release-verify" ]; do sleep 0.05; done
                     echo 'Verify needs one repair'
                     exit 7
                 fi"#,
-            ])?;
+    ])?;
+    let ready = f.scratch.snapshot()?;
+    for (cols, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            ready.restore()?;
+            fs::write(marker("hold-repair"), "")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let bar_row = usize::from(rows - 3);
             let bar = |screen: &str| screen.lines().nth(bar_row).unwrap_or_default().to_owned();
@@ -12074,10 +12120,10 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             crate::support::record("IMPLEMENT OUTPUT ACTION", mouse, &implement);
 
             bar_output(&mut t, &implement, "[o Log]")?;
-            t.screen("bar opens the log", log_open)?;
+            t.observe("bar opens the log", log_open)?;
 
             press(&mut t, mouse, "2 Queue", "2")?;
-            t.screen("Queue opens", |s| s.contains("Queue · 2 shown"))?;
+            t.observe("Queue opens", |s| s.contains("Queue · 2 shown"))?;
             press(&mut t, mouse, "1 Current", "1")?;
             let returned = t.screen("log is still open after visiting Queue", log_open)?;
             crate::support::record("LOG AFTER NAVIGATION", mouse, &returned);
@@ -12107,9 +12153,9 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             })?;
             crate::support::record("REPORT DURING REPAIR", mouse, &report);
             bar_output(&mut t, &report, "[o Log]")?;
-            t.screen("Log action switches back from report", log_open)?;
+            t.observe("Log action switches back from report", log_open)?;
             press(&mut t, mouse, "Esc Close", "\x1b")?;
-            t.screen("Esc closes the log", |s| {
+            t.observe("Esc closes the log", |s| {
                 !log_open(s) && !s.contains("╭ Report ") && !s.contains("[Esc Close]")
             })?;
             if mouse {
@@ -12117,7 +12163,7 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             } else {
                 t.send("o")?;
             }
-            t.screen(
+            t.observe(
                 "Workflow button reopens the log before the task changes",
                 log_open,
             )?;
@@ -12126,7 +12172,7 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             fs::write(marker("repair-released"), "")?;
             f.state("succeeded")?;
             f.supervisor_stopped()?;
-            t.screen("successor is current", |s| s.contains(" : ○ #2 "))?;
+            t.observe("successor is current", |s| s.contains(" : ○ #2 "))?;
             fs::remove_file(marker("release"))?;
             press(&mut t, mouse, "r Run", "r")?;
             let next = t.screen("successor starts with output closed", |s| {
@@ -12137,7 +12183,7 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             assert!(!log_open(&next), "{next}");
             crate::support::record("SUCCESSOR OUTPUT CLOSED", mouse, &next);
             press(&mut t, mouse, "p Pause", "p")?;
-            t.screen("successor paused", |s| {
+            t.observe("successor paused", |s| {
                 s.contains(" : ‖ #2 ") && crate::support::paused(s)
             })?;
             f.supervisor_stopped()?;
@@ -12199,6 +12245,7 @@ fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
 #[test]
 fn versioned_project_reports_reach_runner_review_and_terminal() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.provider("hold-repair")?;
     fs::write(
         f.root.join("shell-check"),
@@ -12622,6 +12669,7 @@ fn remediator_can_rewrite_the_task_without_spending_budget() -> Result {
 #[test]
 fn remediator_evidence_stays_within_the_provider_input_limit() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.provider("judge-noisy")?;
     // Two remediator turns in one attempt: the second reads a 1.5 MB check transcript
     // recorded after the first one's decision. Eleven failures spend the rounds and call the
@@ -13411,11 +13459,11 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
 fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
     for (state, mouse) in [("paused", false), ("waiting", true)] {
         let f = Fixture::new()?;
-        f.provider(if state == "paused" { "slow" } else { "rate" })?;
+        f.provider(if state == "paused" { "overlap" } else { "rate" })?;
         f.add("Lost supervisor")?;
         let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
         if state == "paused" {
-            f.state("running")?;
+            f.await_held_execution()?;
             f.ok(&["pause"])?;
             run.0.wait()?;
             f.state("paused")?;
@@ -14377,6 +14425,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
     ])?;
     f.provider("overlap")?;
     let mut run = Running(f.process().args(["run"]).spawn()?);
+    f.await_held_execution()?;
     for (cols, rows) in [(120, 35), (70, 22)] {
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let rail = terminal.screen("mixed baseline is one timed pass", |s| {
@@ -14860,15 +14909,19 @@ fn dead_guardian_marker_is_cleared_automatically_before_execution() -> Result {
 
 #[test]
 fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() -> Result {
+    let f = Fixture::new()?;
+    f.add("First configured task")?;
+    f.add("Selected later task")?;
+    f.add("Task after the marker")?;
+    let ready = f.scratch.snapshot()?;
     for (columns, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
             for marked in [false, true] {
-                let f = Fixture::new()?;
-                f.add("First configured task")?;
-                f.add("Selected later task")?;
-                f.add("Task after the marker")?;
+                ready.restore()?;
                 let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
-                t.screen("startup", |s| s.contains("First configured task"))?;
+                // Only the terminal writes while choosing and marking a queue row.
+                t.local_input_only();
+                t.observe("startup", |s| s.contains("First configured task"))?;
                 crate::support::record(
                     &format!("CURRENT BEFORE RUN marked={marked}"),
                     mouse,
@@ -14939,6 +14992,7 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                     &selected,
                 );
                 assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], marked);
+                t.watch_external_updates(&f.scratch.path().join("state"));
                 press(&mut t, mouse, "r Run", "r")?;
                 let result = t.screen("queue run outcome", |s| {
                     if marked {
@@ -17445,14 +17499,16 @@ fn automatic_prerequisite_preserves_work_and_original_repair_round() -> Result {
 
 #[test]
 fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis() -> Result {
+    let f = Fixture::new()?;
+    f.provider("review-critical")?;
+    f.add("Original at its coding limit")?;
+    f.ok(&["edit", "1", "--attempt-limit", "1"])?;
+    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
+    assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 1);
+    f.provider("normal")?;
+    let exhausted = f.scratch.snapshot()?;
     for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("review-critical")?;
-        f.add("Original at its coding limit")?;
-        f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-        assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
-        assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 1);
-        f.provider("normal")?;
+        exhausted.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 40)?;
         crate::support::record(
             "EXHAUSTED CURRENT",
@@ -18747,6 +18803,7 @@ fn real_tui_preserves_large_output_and_full_review_evidence_through_queue() -> R
 fn review_failure_is_confirmed_repaired_and_queue_continues_automatically() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
+        f.keep_evidence_packets()?;
         f.provider("review-once")?;
         f.ok(&["check-set", "build", "--command", "printf 'review proof\\n' > \"$KTASK_ARTIFACT_DIR/review-proof.txt\"; test -f result.txt"])?;
         f.add("Review repair")?;
@@ -19187,8 +19244,21 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
             "--attempt-limit",
             "3",
         ])?;
-        let mut t =
-            Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
+        let clock = f
+            .scratch
+            .path()
+            .join("state/ktask-dev/run/attempt-1-clock-ms");
+        fs::create_dir_all(clock.parent().unwrap())?;
+        fs::write(&clock, "0")?;
+        let clock = tempfile::TempPath::try_from_path(clock)?;
+        let mut t = Terminal::open_project_with_env(
+            binary.to_str().unwrap(),
+            f.scratch.path(),
+            &f.root,
+            120,
+            34,
+            &[("KTASK_TEST_ACTIVE_CLOCK", "1")],
+        )?;
         t.screen("deadline launch fixture ready", |s| s.contains("r Run"))?;
         if mouse {
             t.click_action("r Run")?;
@@ -19197,10 +19267,6 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         }
         t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
         press(&mut t, mouse, "o Log", "o")?;
-        let held = pause_supervisor_in_backoff(&f, 1)?;
-        // The supervisor counts active time from before it announced the retry, and the
-        // time it is held for is active time like any other.
-        let limit_passed = Instant::now() + Duration::from_millis(limit.unsigned_abs());
         crate::support::record(
             "CHECK LAUNCH DEADLINE BACKOFF",
             mouse,
@@ -19208,10 +19274,11 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
                 s.contains("Check infrastructure failed")
             })?,
         );
-        // Held until the limit has passed, it is the limit that ends the backoff, however
-        // long the screen took to draw: no second launch can come first.
-        thread::sleep(limit_passed.saturating_duration_since(Instant::now()));
-        drop(held);
+        // Both clocks reach their deadline. Publish the jump in one rename so the
+        // supervisor cannot read an empty clock between truncation and the write.
+        let advanced = clock.with_extension("next");
+        fs::write(&advanced, &limit_arg)?;
+        fs::rename(advanced, &*clock)?;
         let expired = t
             .screen("configured deadline expired", |s| {
                 s.contains(" : ✗ #1 ") && s.contains("configured task-wide limit")

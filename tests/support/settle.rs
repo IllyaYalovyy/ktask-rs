@@ -7,7 +7,9 @@
 //! the screen last changed.
 use rusqlite::{Connection, OpenFlags, types::ValueRef};
 use std::{
+    collections::BTreeMap,
     hash::{DefaultHasher, Hash, Hasher},
+    os::unix::fs::MetadataExt,
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
@@ -84,76 +86,112 @@ fn words(screen: &str) -> String {
 }
 
 /// The stores a TUI shows: `<state home>/<instance>/ktask.sqlite3`, read as the TUI reads
-/// them, by `PRAGMA data_version`. They are opened read-only, never created, and only while
-/// a wait is watching.
-pub struct Watch<'a> {
-    home: &'a Path,
-    open: Vec<Open>,
+/// them, by `PRAGMA data_version`. Keep the read-only handles across screen waits, which
+/// lets SQLite tell us whether the previous snapshot is still current.
+pub struct Watch {
+    home: PathBuf,
+    open: BTreeMap<PathBuf, Open>,
 }
 
 struct Open {
-    path: PathBuf,
+    identity: (u64, u64),
     store: Connection,
     version: i64,
     content: u64,
 }
 
-impl<'a> Watch<'a> {
-    pub fn new(home: &'a Path) -> Self {
+impl Watch {
+    pub fn new(home: &Path) -> Self {
         Self {
-            home,
-            open: Vec::new(),
+            home: home.to_owned(),
+            open: BTreeMap::new(),
         }
     }
 
     /// What the stores hold, apart from the heartbeat; `None` while there is none.
     pub fn content(&mut self) -> Option<u64> {
-        self.open_new();
-        for open in &mut self.open {
-            open.refresh();
-        }
+        self.read(false)
+    }
+
+    /// Watch existing WAL stores before the TUI opens and reads them. Leave databases
+    /// in other journal modes for the TUI to initialize without another reader.
+    pub fn before_launch(&mut self) -> Option<u64> {
+        self.read(true)
+    }
+
+    fn read(&mut self, wal_only: bool) -> Option<u64> {
+        self.open
+            .retain(|path, open| identity(path) == Some(open.identity));
+        self.open_new(wal_only);
         let mut hash = DefaultHasher::new();
-        for open in &self.open {
-            (&open.path, open.content).hash(&mut hash);
+        for (path, open) in &mut self.open {
+            open.refresh();
+            (path, open.content).hash(&mut hash);
         }
         (!self.open.is_empty()).then(|| hash.finish())
     }
 
     /// Opens the stores that exist by now; one created during a wait is picked up.
-    fn open_new(&mut self) {
-        let Ok(instances) = std::fs::read_dir(self.home) else {
+    fn open_new(&mut self, wal_only: bool) {
+        let Ok(instances) = std::fs::read_dir(&self.home) else {
             return;
         };
         for instance in instances.flatten() {
             let path = instance.path().join("ktask.sqlite3");
-            if self.open.iter().any(|open| open.path == path) || !path.is_file() {
+            if self.open.contains_key(&path) {
                 continue;
             }
+            let Some(identity) = identity(&path) else {
+                continue;
+            };
             let Ok(store) = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
             else {
                 continue;
             };
+            if wal_only
+                && !store
+                    .pragma_query_value(None, "journal_mode", |row| row.get::<_, String>(0))
+                    .is_ok_and(|mode| mode == "wal")
+            {
+                continue;
+            }
+            // A scan uses a statement per table. Keep those preparations for the next change.
+            store.set_prepared_statement_cache_capacity(128);
             // A store still being created reads as not there yet.
+            let Ok(version) = data_version(&store) else {
+                continue;
+            };
             let Ok(content) = content(&store) else {
                 continue;
             };
-            self.open.push(Open {
+            self.open.insert(
                 path,
-                store,
-                version: 0,
-                content,
-            });
+                Open {
+                    identity,
+                    store,
+                    version,
+                    content,
+                },
+            );
         }
     }
 }
 
+fn identity(path: &Path) -> Option<(u64, u64)> {
+    let metadata = path.metadata().ok()?;
+    metadata.is_file().then(|| (metadata.dev(), metadata.ino()))
+}
+
+fn data_version(store: &Connection) -> rusqlite::Result<i64> {
+    store
+        .prepare_cached("PRAGMA data_version")?
+        .query_row([], |row| row.get(0))
+}
+
 impl Open {
     fn refresh(&mut self) {
-        let version = self
-            .store
-            .query_row("PRAGMA data_version", [], |row| row.get(0));
         // A read that fails while another process writes is repeated at the next look.
-        if let Ok(version) = version
+        if let Ok(version) = data_version(&self.store)
             && version != self.version
             && let Ok(content) = content(&self.store)
         {
@@ -167,13 +205,13 @@ impl Open {
 fn content(store: &Connection) -> rusqlite::Result<u64> {
     let snapshot = store.unchecked_transaction()?;
     let tables = snapshot
-        .prepare("SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name")?
+        .prepare_cached("SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name")?
         .query_map([], |row| row.get::<_, String>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut hash = DefaultHasher::new();
     for table in tables {
         table.hash(&mut hash);
-        let mut all = snapshot.prepare(&format!("SELECT * FROM \"{table}\""))?;
+        let mut all = snapshot.prepare_cached(&format!("SELECT * FROM \"{table}\""))?;
         let kept: Vec<usize> = (0..all.column_count())
             .filter(|&column| all.column_name(column).is_ok_and(|name| name != HEARTBEAT))
             .collect();

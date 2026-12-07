@@ -1,7 +1,7 @@
 use super::{BIN, Fixture, Running};
 use crate::support::{self, Result, Terminal};
 use ktask_rs_mk3::scratch::Scratch;
-use std::{fs, os::unix::fs::MetadataExt, path::Path, process::Stdio};
+use std::{fs, os::unix::fs::MetadataExt, path::Path, process::Stdio, time::Instant};
 
 fn ignore_targets(root: &Path) -> Result {
     fs::write(root.join(".git/info/exclude"), "/target/\n/Cargo.toml\n")?;
@@ -223,7 +223,9 @@ fn opted_in_maintenance_stays_with_the_selected_project_and_respects_a_live_buil
 
 #[test]
 fn maintenance_timeout_leaves_the_active_budget_for_the_task() -> Result {
-    maintenance_timeout("4000", 4000, Some("20000"))
+    // Maintenance takes the task's whole limit, so the limit must also hold the
+    // attempt's own work on a loaded host.
+    maintenance_timeout("8000", 8000, Some("20000"))
 }
 
 #[test]
@@ -256,17 +258,19 @@ fn maintenance_timeout(
         "--timeout-ms",
         task_timeout,
     ])?;
+    let run = Instant::now();
     let output = f.bounded_output(f.process().args(["run"]), "task after maintenance timeout")?;
+    let run_ms = i64::try_from(run.elapsed().as_millis())?;
     assert!(output.status.success(), "{output:?}");
     let finished = f.ok(&["show", "1"])?;
     assert_eq!(finished["status"], "succeeded", "{finished}");
     let attempt = &finished["attempts"][0];
-    if task_timeout != "unlimited" {
-        assert!(
-            attempt["active_ms"].as_i64().unwrap() < maintenance_ms,
-            "{attempt}"
-        );
-    }
+    // The active clock starts once maintenance has ended, so both fit in the run however
+    // slow the host is. Maintenance counted as active time would not.
+    assert!(
+        attempt["active_ms"].as_i64().unwrap() + maintenance_ms <= run_ms,
+        "{attempt} in a run of {run_ms} ms"
+    );
     let events = f.ok(&["events", "--after", "0"])?;
     let notes = events["events"].as_array().unwrap();
     let maintenance_event = |kind| {

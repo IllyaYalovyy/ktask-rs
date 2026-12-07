@@ -3,7 +3,11 @@
 # What the PTY tests recorded in the last run, compared with tests/golden.
 SCREENS := $(CURDIR)/target/screens
 # The suite gets no artifact directory: only the screen gate writes evidence.
-SUITE := env -u KTASK_ARTIFACT_DIR KTASK_SCREENS_DIR="$(SCREENS)" cargo test --locked --all-targets
+SUITE_ENV := env -u KTASK_ARTIFACT_DIR KTASK_SCREENS_DIR="$(SCREENS)"
+SUITE := $(SUITE_ENV) NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1 cargo nextest run --locked --all-targets \
+	--profile default --ignore-default-filter --test-threads num-cpus --retries 0 --no-fail-fast \
+	--run-ignored default --success-output final \
+	--message-format libtest-json-plus --message-format-version 0.1
 
 run:
 	cargo run --locked
@@ -13,7 +17,7 @@ check:
 	cargo clippy --locked --all-targets -- -D warnings
 	cargo deny --offline check bans licenses sources
 	rm -rf "$(SCREENS)"
-	bash scripts/check-tests.sh "$(SCREENS)" $(SUITE) -- --show-output
+	bash scripts/check-tests.sh "$(SCREENS)" $(SUITE)
 	cargo build --locked
 
 # Known vulnerabilities and unmaintained crates in the dependency tree. It needs the network
@@ -25,7 +29,7 @@ audit:
 # approved set is left to `check`, so it cannot stop the set from being regenerated.
 golden:
 	rm -rf "$(SCREENS)"
-	$(SUITE) -- --skip every_screen_recorded_before_the_golden_set_is_in_it
+	$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'
 	cargo run --locked --quiet --example screens -- update "$(SCREENS)"
 
 install:

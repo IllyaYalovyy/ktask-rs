@@ -276,17 +276,27 @@ fn the_suite_runs_without_the_artifact_directory() {
         std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("Makefile")).unwrap();
     let name = ["KTASK", "ARTIFACT", "DIR"].join("_");
     assert!(makefile.contains(&format!("env -u {name} ")), "{makefile}");
-    assert_eq!(makefile.matches("cargo test").count(), 1, "{makefile}");
+    assert_eq!(
+        makefile.matches("cargo nextest run").count(),
+        1,
+        "{makefile}"
+    );
     // Only `golden` rewrites the set, and `check` runs every test and then verifies.
     let (check, golden) = makefile
         .split_once("\ncheck:\n")
         .and_then(|(_, rest)| rest.split_once("\ngolden:\n"))
         .expect("check and golden targets");
     assert!(
-        check.contains("scripts/check-tests.sh \"$(SCREENS)\" $(SUITE) -- --show-output\n"),
+        check.contains("scripts/check-tests.sh \"$(SCREENS)\" $(SUITE)\n"),
         "{check}"
     );
     assert!(!check.contains("-- update"), "{check}");
+    assert!(
+        golden.contains(
+            "$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'"
+        ),
+        "{golden}"
+    );
     assert!(golden.contains("-- update \"$(SCREENS)\""), "{golden}");
 }
 

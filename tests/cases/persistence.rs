@@ -900,6 +900,32 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
 
 #[test]
 fn approval_is_immediate_from_current_queue_readiness_and_more_actions() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    drop(service(root)?);
+    let empty = scratch.snapshot()?;
+    let mut fixtures = std::collections::BTreeMap::new();
+    for queue in [false, true] {
+        for ready in [false, true] {
+            empty.restore()?;
+            let mut writer = service(root)?;
+            if queue {
+                writer.create(&[definition("Other current task")], None, true)?;
+            }
+            let draft = definition("Draft to approve");
+            let id = if ready {
+                let id = writer.create(&[definition("Effective ready task")], None, true)?[0];
+                let old = target(&mut writer, id)?;
+                writer.revise(old, &draft, false)?;
+                id
+            } else {
+                writer.create(&[draft], None, false)?[0]
+            };
+            drop(writer);
+            fixtures.insert((queue, ready), (id, scratch.snapshot()?));
+        }
+    }
+    drop(empty);
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
             for (entry, ready) in [
@@ -912,23 +938,14 @@ fn approval_is_immediate_from_current_queue_readiness_and_more_actions() -> Resu
                 ("More actions", false),
                 ("More actions", true),
             ] {
-                let scratch = support::sandbox()?;
-                let root = scratch.path();
+                let (id, fixture) = &fixtures[&(entry == "Queue", ready)];
+                let id = *id;
+                fixture.restore()?;
                 let mut writer = service(root)?;
-                if entry == "Queue" {
-                    writer.create(&[definition("Other current task")], None, true)?;
-                }
-                let draft = definition("Draft to approve");
-                let id = if ready {
-                    let id = writer.create(&[definition("Effective ready task")], None, true)?[0];
-                    let old = target(&mut writer, id)?;
-                    writer.revise(old, &draft, false)?;
-                    id
-                } else {
-                    writer.create(&[draft], None, false)?[0]
-                };
                 let revision = if ready { 2 } else { 1 };
                 let mut t = terminal_at(root, cols, rows)?;
+                // Once keys or clicks start, this fixture only reads the saved revision.
+                t.local_input_only();
                 t.screen("current loaded", on_current)?;
                 let shown = match entry {
                     "Queue" => {
@@ -3337,7 +3354,11 @@ fn evidence_contents(root: &Path) -> Result<Vec<Vec<String>>> {
 
 fn table_contents(root: &Path, table: &str) -> Result<Vec<String>> {
     let db = Database::open_in(&root.join("state/ktask-dev"))?;
-    let mut stmt = db.connection().prepare(&format!("SELECT * FROM {table}"))?;
+    contents_in(db.connection(), table)
+}
+
+fn contents_in(connection: &rusqlite::Connection, table: &str) -> Result<Vec<String>> {
+    let mut stmt = connection.prepare(&format!("SELECT * FROM {table}"))?;
     let count = stmt.column_count();
     Ok(stmt
         .query_map([], |row| {
@@ -3355,16 +3376,15 @@ fn attempts_contents(root: &Path) -> Result<Vec<String>> {
     table_contents(root, "attempts")
 }
 fn storage_contents(root: &Path) -> Result<Vec<Vec<String>>> {
-    let db = Database::open_in(&root.join("state/ktask-dev"))?;
-    let mut stmt = db
-        .connection()
-        .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")?;
-    let tables = stmt
+    let mut db = Database::open_in(&root.join("state/ktask-dev"))?;
+    let snapshot = db.connection_mut().transaction()?;
+    let tables = snapshot
+        .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")?
         .query_map([], |r| r.get::<_, String>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     tables
         .iter()
-        .map(|name| table_contents(root, name))
+        .map(|name| contents_in(&snapshot, name))
         .collect()
 }
 
@@ -4678,125 +4698,137 @@ fn breakdown_requires_a_version_reason_before_replacing_the_parent() -> Result {
 #[test]
 fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
     use ktask_rs_mk3::application::preferences::{PlannerApproval, Preferences};
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    provider_fixture(root, breakdown_proposal(), false)?;
+    let empty = scratch.snapshot()?;
+    let mut fixtures = Vec::new();
+    for stopped in [false, true] {
+        empty.restore()?;
+        let id = if stopped {
+            stopped_failure(root)?
+        } else {
+            service(root)?.create(&[definition("Pending original")], None, true)?[0]
+        };
+        let mut writer = service(root)?;
+        let mut models = writer.project_overrides()?;
+        let old = models.clone();
+        models[0] = Some(ModelConfig {
+            provider: "codex".into(),
+            model: "planning-fixture".into(),
+            effort: Some("high".into()),
+        });
+        writer.save_project_overrides(&old, &models)?;
+        let config = root.join("config/ktask-dev");
+        for approval in [PlannerApproval::Automatic, PlannerApproval::ReviewRequired] {
+            let previous = writer.preferences(&config)?;
+            if previous.planner_approval != approval {
+                writer.save_preferences(
+                    &config,
+                    &previous,
+                    &Preferences {
+                        version: 0,
+                        mouse: true,
+                        planner_approval: approval,
+                    },
+                )?;
+            }
+            // Close SQLite before copying the database and its journal.
+            drop(writer);
+            fixtures.push((stopped, approval, id, scratch.snapshot()?));
+            writer = service(root)?;
+        }
+    }
     for mouse in [false, true] {
-        for stopped in [false, true] {
-            for approval in [PlannerApproval::Automatic, PlannerApproval::ReviewRequired] {
-                for cancel in [false, true] {
-                    let scratch = support::sandbox()?;
-                    let root = scratch.path();
-                    let id = if stopped {
-                        stopped_failure(root)?
+        for (stopped, approval, id, configured) in &fixtures {
+            for cancel in [false, true] {
+                configured.restore()?;
+                let before = storage_contents(root)?;
+                let attempts = attempts_contents(root)?;
+                let mut service = service(root)?;
+                let mut terminal = terminal(root)?;
+                // The planner returns its proposal to the terminal, which owns the writes.
+                terminal.local_input_only();
+                terminal.screen("original", |s| {
+                    s.contains(if *stopped {
+                        "Failed current"
                     } else {
-                        service(root)?.create(&[definition("Pending original")], None, true)?[0]
-                    };
-                    let mut service = service(root)?;
-                    let mut models = service.project_overrides()?;
-                    let old = models.clone();
-                    models[0] = Some(ModelConfig {
-                        provider: "codex".into(),
-                        model: "planning-fixture".into(),
-                        effort: Some("high".into()),
-                    });
-                    service.save_project_overrides(&old, &models)?;
-                    if approval == PlannerApproval::ReviewRequired {
-                        let config = root.join("config/ktask-dev");
-                        let previous = service.preferences(&config)?;
-                        service.save_preferences(
-                            &config,
-                            &previous,
-                            &Preferences {
-                                version: 0,
-                                mouse: true,
-                                planner_approval: approval,
-                            },
-                        )?;
-                    }
-                    let before = storage_contents(root)?;
-                    let attempts = attempts_contents(root)?;
-                    provider_fixture(root, breakdown_proposal(), false)?;
-                    let mut terminal = terminal(root)?;
-                    terminal.screen("original", |s| {
-                        s.contains(if stopped {
-                            "Failed current"
-                        } else {
-                            "Pending original"
-                        })
-                    })?;
-                    if mouse {
-                        terminal.click_action("b Break down")?;
-                    } else {
-                        terminal.send("b")?;
-                    }
-                    let screen = terminal.screen("Breakdown proposal", |s| {
-                        s.contains("Breakdown proposal · replace task")
-                    })?;
-                    crate::support::record(
-                        &format!(
-                            "BREAKDOWN stopped={stopped} approval={approval:?} cancel={cancel} PROPOSAL"
-                        ),
-                        mouse,
-                        &screen,
-                    );
-                    assert!(
-                        fs::read_to_string(root.join("provider-prompt"))?
-                            .contains("Acceptance checks:")
-                    );
-                    assert!(
-                        fs::read_to_string(root.join("provider-args"))?
-                            .contains("planning-fixture")
-                    );
-                    assert!(
-                        fs::read_to_string(root.join("provider-args"))?
-                            .contains("sandbox_mode=\"read-only\"")
-                    );
-                    if cancel {
-                        if mouse {
-                            terminal.click("Cancel")?;
-                        } else {
-                            terminal.send("\x1b")?;
-                        }
-                        crate::support::record(
-                            "BREAKDOWN CANCELLED",
-                            mouse,
-                            &terminal.screen("cancelled", |s| !s.contains("Breakdown proposal"))?,
-                        );
-                        assert_eq!(storage_contents(root)?, before);
-                    } else {
-                        if mouse {
-                            terminal.click("Apply")?;
-                        } else {
-                            terminal.send("\x13")?;
-                        }
-                        let screen = terminal.screen("applied", |s| s.contains("Saved"))?;
-                        crate::support::record("BREAKDOWN APPLIED", mouse, &screen);
-                        let snapshot = service.snapshot()?;
-                        assert_eq!(snapshot.queue.len(), 2);
-                        assert_eq!(
-                            snapshot.queue[0].definition().definition.title,
-                            "Plan the implementation"
-                        );
-                        assert_eq!(
-                            snapshot.queue[1].definition().definition.title,
-                            "Verify the result"
-                        );
-                        assert_eq!(
-                            snapshot.queue[0].revisions[0].actor.as_deref(),
-                            Some("ai: planner")
-                        );
-                        assert_eq!(
-                            snapshot.queue[0].definition().lifecycle,
-                            if approval == PlannerApproval::Automatic {
-                                "ready"
-                            } else {
-                                "draft"
-                            }
-                        );
-                        assert_eq!(snapshot.history[0].id, id);
-                        assert_eq!(snapshot.history[0].lifecycle, "superseded");
-                    }
-                    assert_eq!(attempts_contents(root)?, attempts);
-                    quit(&mut terminal)?;
+                        "Pending original"
+                    })
+                })?;
+                if mouse {
+                    terminal.click_action("b Break down")?;
+                } else {
+                    terminal.send("b")?;
                 }
+                let screen = terminal.screen("Breakdown proposal", |s| {
+                    s.contains("Breakdown proposal · replace task")
+                })?;
+                crate::support::record(
+                    &format!(
+                        "BREAKDOWN stopped={stopped} approval={approval:?} cancel={cancel} PROPOSAL"
+                    ),
+                    mouse,
+                    &screen,
+                );
+                assert!(
+                    fs::read_to_string(root.join("provider-prompt"))?
+                        .contains("Acceptance checks:")
+                );
+                assert!(
+                    fs::read_to_string(root.join("provider-args"))?.contains("planning-fixture")
+                );
+                assert!(
+                    fs::read_to_string(root.join("provider-args"))?
+                        .contains("sandbox_mode=\"read-only\"")
+                );
+                if cancel {
+                    if mouse {
+                        terminal.click("Cancel")?;
+                    } else {
+                        terminal.send("\x1b")?;
+                    }
+                    crate::support::record(
+                        "BREAKDOWN CANCELLED",
+                        mouse,
+                        &terminal.screen("cancelled", |s| !s.contains("Breakdown proposal"))?,
+                    );
+                    assert_eq!(storage_contents(root)?, before);
+                } else {
+                    if mouse {
+                        terminal.click("Apply")?;
+                    } else {
+                        terminal.send("\x13")?;
+                    }
+                    let screen = terminal.screen("applied", |s| s.contains("Saved"))?;
+                    crate::support::record("BREAKDOWN APPLIED", mouse, &screen);
+                    let snapshot = service.snapshot()?;
+                    assert_eq!(snapshot.queue.len(), 2);
+                    assert_eq!(
+                        snapshot.queue[0].definition().definition.title,
+                        "Plan the implementation"
+                    );
+                    assert_eq!(
+                        snapshot.queue[1].definition().definition.title,
+                        "Verify the result"
+                    );
+                    assert_eq!(
+                        snapshot.queue[0].revisions[0].actor.as_deref(),
+                        Some("ai: planner")
+                    );
+                    assert_eq!(
+                        snapshot.queue[0].definition().lifecycle,
+                        if *approval == PlannerApproval::Automatic {
+                            "ready"
+                        } else {
+                            "draft"
+                        }
+                    );
+                    assert_eq!(snapshot.history[0].id, *id);
+                    assert_eq!(snapshot.history[0].lifecycle, "superseded");
+                }
+                assert_eq!(attempts_contents(root)?, attempts);
+                quit(&mut terminal)?;
             }
         }
     }
@@ -6213,6 +6245,12 @@ fn two_real_windows_reject_stale_forms_and_refresh_external_changes() -> Result 
         key(t, "e", "Edit task")?;
     }
     submit(&mut a, "\x01First writer\r", "╭ Edit task", "First writer")?;
+    // A readiness change refreshes the workspace behind the open form. The
+    // form must still submit with the version it captured when it was opened.
+    service(scratch.path())?.set_check("build", "true", 1000)?;
+    b.screen("first writer visible behind the stale form", |s| {
+        s.starts_with(" project : ○ #1 First writer") && s.contains("╭ Edit task")
+    })?;
     crate::support::record(
         "CONFLICT",
         false,

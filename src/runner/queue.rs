@@ -104,6 +104,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             paths,
             workspace: &workspace,
             stop: &stop,
+            fixture_active_clock: options.fixture_active_clock,
         },
         &mut draft_preparation,
     );

@@ -52,6 +52,7 @@ const SIZES: [(u16, u16); 2] = [(120, 36), (80, 24)];
 #[test]
 fn a_passing_check_with_too_much_evidence_completes_with_a_full_manifest() -> Result {
     let f = Fixture::new()?;
+    f.keep_evidence_packets()?;
     f.ok(&[
         "limits",
         "artifact_attempt_files",
@@ -174,6 +175,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
 #[test]
 fn an_oversized_transcript_stays_pending_without_pausing_the_finished_check() -> Result {
     let f = pending_transcript_fixture("Archive the recorded check later")?;
+    f.keep_evidence_packets()?;
     f.provider("read-pending-check")?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
@@ -952,6 +954,7 @@ fn paused_by_storage_fixture(title: &str) -> Result<Fixture> {
 fn exited_checks_keep_verdict_and_exact_output_while_transcript_publication_is_pending() -> Result {
     for (code, state) in [(0, "succeeded"), (7, "failed")] {
         let f = Fixture::new()?;
+        f.keep_evidence_packets()?;
         let archive = f.scratch.path().join("state/ktask-dev");
         if code == 0 {
             // Give the file budget room for a narrow reserve that admits output

@@ -795,6 +795,8 @@ A frame that is identical for keyboard and mouse is stored once as `keyboard+mou
 Only a settled frame can be recorded: after the store the TUI shows changes (apart from a
 running worker's active-time heartbeat), a wait returns a screen only once two refresh
 intervals have passed without a further change to the store or to the words on the screen.
+Tests can wait for an explicit intermediate transition without that store-settling step.
+Only waits that settle a frame can supply it to `support::record`.
 A frame of a terminal that has received mouse input is refused with a keyboard label.
 
 Before comparison the helper normalises only volatile tokens, by the named rules documented in
@@ -834,6 +836,10 @@ the adapters that translate native tool output into version 1 records. Optional 
 supports unversioned records and exit-code-only checks. See [Check reporting](docs/REPORTING.md)
 for examples and migration guidance. Full transcripts remain archived under the finite safeguards
 in [resource limits](docs/RESOURCE_LIMITS.md).
+
+`make check` uses Cargo Nextest. Its libtest JSON events include an `exec_time` in seconds
+for each completed test in the check transcript. The supervised report also lists the ten
+slowest. Nextest uses one test slot per available CPU. The gate sets no duration threshold.
 
 Opt-in live verification (incurs model usage; disposable project and app state):
 ```sh

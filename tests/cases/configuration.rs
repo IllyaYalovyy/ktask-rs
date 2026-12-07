@@ -1469,6 +1469,8 @@ fn configuration_scope_browser_edits_effective_settings() -> Result {
                 rows,
                 &[("KTASK_RUNNER_LOG_BYTES", "45000")],
             )?;
+            // Fixture settings are seeded above. The terminal makes all later changes.
+            t.local_input_only();
             t.screen("project open", |s| s.contains("No current task"))?;
             activate(&mut t, mouse, "9", "9 Config")?;
             t.screen("scope tabs", |s| {
