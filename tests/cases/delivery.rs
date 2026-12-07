@@ -865,9 +865,11 @@ exec /usr/bin/git "$@"
 
 #[test]
 fn stopped_checkpoint_uses_current_delivery_settings_in_real_remotes() -> Result {
+    let f = Fixture::new()?;
+    let checkpoint = stopped_checkpoint(&f)?;
+    let stopped = f.scratch.snapshot()?;
     for change in ["local", "remote", "base", "unchanged"] {
-        let f = Fixture::new()?;
-        let checkpoint = stopped_checkpoint(&f)?;
+        stopped.restore()?;
         let old_remote = f.git(&["ls-remote", "origin", "refs/heads/main"])?;
         let target = match change {
             "local" => {
@@ -1406,10 +1408,15 @@ exec /usr/bin/git "$@"
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Recover push timing")?;
     let ready = f.scratch.snapshot()?;
+    interrupt_push(&f, false)?;
+    let paused = f.scratch.snapshot()?;
+    ready.restore()?;
+    interrupt_push(&f, true)?;
+    let killed = f.scratch.snapshot()?;
     for (cols, rows) in [(132, 30), (70, 22)] {
         for mouse in [false, true] {
-            for crashed in [false, true] {
-                ready.restore()?;
+            for (crashed, interrupted) in [(false, &paused), (true, &killed)] {
+                interrupted.restore()?;
                 assert_push_clock(&f, &bare, cols, rows, mouse, crashed)?;
             }
         }
@@ -1417,14 +1424,8 @@ exec /usr/bin/git "$@"
     Ok(())
 }
 
-fn assert_push_clock(
-    f: &Fixture,
-    bare: &Path,
-    cols: u16,
-    rows: u16,
-    mouse: bool,
-    crashed: bool,
-) -> Result {
+/// Holds a run at its push, then ends its supervisor by a crash or by the owner's pause.
+fn interrupt_push(f: &Fixture, crashed: bool) -> Result {
     f.ok(&["run", "--background"])?;
     support::eventually("push held", || {
         Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
@@ -1442,7 +1443,17 @@ fn assert_push_clock(
     if crashed {
         age_attempt_timestamps(f)?;
     }
+    Ok(())
+}
 
+fn assert_push_clock(
+    f: &Fixture,
+    bare: &Path,
+    cols: u16,
+    rows: u16,
+    mouse: bool,
+    crashed: bool,
+) -> Result {
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.observe("push paused", |s| {
         crate::support::paused(s) && s.contains(" : ‖ #1 ") && s.contains("‖ Push")
@@ -1657,15 +1668,6 @@ exec /usr/bin/git "$@"
 
 #[test]
 fn history_credits_a_direct_push_after_a_crash_and_remote_advance() -> Result {
-    for (cols, rows) in [(70, 22), (120, 34)] {
-        for mouse in [false, true] {
-            assert_direct_push_after_remote_advance(cols, rows, mouse)?;
-        }
-    }
-    Ok(())
-}
-
-fn assert_direct_push_after_remote_advance(cols: u16, rows: u16, mouse: bool) -> Result {
     let f = Fixture::new()?;
     let bare = remote(&f)?;
     f.git(&["remote", "set-url", "origin", "../remote.git"])?;
@@ -1706,6 +1708,31 @@ exec /usr/bin/git "$@"
     assert_ne!(advanced, pushed);
     assert_eq!(f.git_in(&bare, &["rev-parse", "main^"])?.trim(), pushed);
 
+    let interrupted = f.scratch.snapshot()?;
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            interrupted.restore()?;
+            resume_advanced_push(&f, cols, rows, mouse, &pushed, &advanced)?;
+            assert_eq!(receipt()?, (None, Some(pushed.clone())));
+            assert_eq!(
+                remote_ref(&bare, "refs/heads/main")?,
+                Some(advanced.clone())
+            );
+            one_attempt(&f)?;
+            f.no_scratch()?;
+        }
+    }
+    Ok(())
+}
+
+fn resume_advanced_push(
+    f: &Fixture,
+    cols: u16,
+    rows: u16,
+    mouse: bool,
+    pushed: &str,
+    advanced: &str,
+) -> Result {
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.screen("interrupted push can resume", |s| s.contains("r Resume"))?;
     press(&mut t, mouse, "r Resume", "r")?;
@@ -1726,13 +1753,7 @@ exec /usr/bin/git "$@"
     t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
     t.send("q")?;
     t.finish()?;
-
-    assert_eq!(receipt()?, (None, Some(pushed)));
-    assert_eq!(remote_ref(&bare, "refs/heads/main")?, Some(advanced));
-    one_attempt(&f)?;
-    f.supervisor_stopped()?;
-    f.no_scratch()?;
-    Ok(())
+    f.supervisor_stopped()
 }
 
 #[test]
@@ -1955,12 +1976,12 @@ fn remediator_revise_and_insert_transfer_integration_ownership() -> Result {
     for mode in ["judge-revise", "judge-insert"] {
         let f = Fixture::new()?;
         remote(&f)?;
-        // The worker resolves the conflict, but the merged work fails its checks until the
-        // rounds are spent, so the remediator replans while the integration is still open.
+        // The worker resolves the conflict, but the merged work fails a check the worker reports
+        // it did not cause, so the remediator replans while the integration is still open.
         advance_then(
             &f,
             true,
-            r#"n=$(cat "$HOME/merged-checks" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$HOME/merged-checks"; [ "$n" -gt 11 ]"#,
+            r#"[ -f "$HOME/merged-red" ] || { touch "$HOME/merged-red" "$HOME/worker-not-caused"; exit 1; }"#,
         )?;
         f.provider(mode)?;
         let path = f.scratch.path().join("bin/codex");
@@ -2207,95 +2228,95 @@ fn recheck_sources(f: &Fixture) -> Result<Vec<String>> {
 
 #[test]
 fn content_changed_by_commit_hooks_is_verified_before_any_delivery() -> Result {
-    for mode in ["local", "direct", "pr"] {
-        for change in ["stamp", "break"] {
-            let f = Fixture::new()?;
-            let base = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
-            let bare = if mode == "local" {
-                None
+    // Hooks run at the checkpoint, before the delivery modes part: one case verifies a
+    // harmless change, and each remote mode proves that broken output is never published.
+    for (mode, change) in [("local", "stamp"), ("direct", "break"), ("pr", "break")] {
+        let f = Fixture::new()?;
+        let base = f.git(&["rev-parse", "HEAD"])?.trim().to_owned();
+        let bare = if mode == "local" {
+            None
+        } else {
+            Some(remote(&f)?)
+        };
+        if mode == "pr" {
+            mock_pr_destination(&f, "origin")?;
+            gh(&f, false)?;
+        }
+        f.ok(&["delivery", "--mode", mode])?;
+        f.ok(&[
+            "check-set",
+            "build",
+            "--command",
+            "test \"$(cat result.txt)\" = verified",
+        ])?;
+        mutating_hook(&f, change)?;
+        f.add("Verify what commit hooks committed")?;
+        f.ok(&["run"])?;
+        let case = format!("{mode}/{change}");
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded", "{case}: {task}");
+        assert!(
+            task.to_string().contains("Commit hooks changed checkpoint"),
+            "{case}: {task}"
+        );
+        one_attempt(&f)?;
+        assert_eq!(recheck_sources(&f)?, ["commit"], "{case}");
+        let checks = step_states(&f, "check")?;
+        let reviews = step_states(&f, "review")?;
+        let validations = step_states(&f, "validation")?;
+        let runs = fs::read_to_string(f.scratch.path().join("hook-runs"))?;
+        if change == "stamp" {
+            // The hook's output is verified once; that proof needs no second commit.
+            assert_eq!(checks, ["succeeded", "succeeded"], "{case}");
+            assert_eq!(reviews, ["succeeded", "succeeded"], "{case}");
+            assert_eq!(validations, ["succeeded", "succeeded"], "{case}");
+            assert_eq!(runs.lines().count(), 1, "{case}");
+            assert_eq!(f.git(&["show", "HEAD:stamp.txt"])?, "stamp\n", "{case}");
+        } else {
+            // The failing check sends the hook's output to repair; the repaired tree is
+            // verified again and amended into the checkpoint before delivery.
+            assert_eq!(checks, ["succeeded", "failed", "succeeded"], "{case}");
+            assert_eq!(reviews.len(), 2, "{case}: {reviews:?}");
+            assert_eq!(validations.len(), 2, "{case}: {validations:?}");
+            assert_eq!(runs.lines().count(), 2, "{case}");
+        }
+        assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n", "{case}");
+        assert_eq!(f.git(&["rev-parse", "HEAD^"])?.trim(), base, "{case}");
+        assert!(f.git(&["status", "--porcelain"])?.is_empty(), "{case}");
+        if let Some(bare) = bare {
+            let refs = Command::new("git")
+                .arg("-C")
+                .arg(&bare)
+                .args(["for-each-ref", "--format=%(objectname) %(refname)"])
+                .output()?;
+            let refs = String::from_utf8(refs.stdout)?;
+            let head = f.git(&["rev-parse", "HEAD"])?;
+            let published = if mode == "direct" {
+                format!("{} refs/heads/main", head.trim())
             } else {
-                Some(remote(&f)?)
+                format!("{} refs/heads/", head.trim())
             };
-            if mode == "pr" {
-                mock_pr_destination(&f, "origin")?;
-                gh(&f, false)?;
-            }
-            f.ok(&["delivery", "--mode", mode])?;
-            f.ok(&[
-                "check-set",
-                "build",
-                "--command",
-                "test \"$(cat result.txt)\" = verified",
-            ])?;
-            mutating_hook(&f, change)?;
-            f.add("Verify what commit hooks committed")?;
-            f.ok(&["run"])?;
-            let case = format!("{mode}/{change}");
-            let task = f.ok(&["show", "1"])?;
-            assert_eq!(task["status"], "succeeded", "{case}: {task}");
+            assert!(refs.contains(&published), "{case}: {refs}");
+            // Unverified hook output never reached the remote.
+            let broken = f.scratch.path().join("broken.txt");
+            fs::write(&broken, "broken\n")?;
+            let blob = f.git(&["hash-object", broken.to_str().unwrap()])?;
+            let present = Command::new("git")
+                .arg("-C")
+                .arg(&bare)
+                .args(["cat-file", "-e", blob.trim()])
+                .status()?;
             assert!(
-                task.to_string().contains("Commit hooks changed checkpoint"),
-                "{case}: {task}"
-            );
-            one_attempt(&f)?;
-            assert_eq!(recheck_sources(&f)?, ["commit"], "{case}");
-            let checks = step_states(&f, "check")?;
-            let reviews = step_states(&f, "review")?;
-            let validations = step_states(&f, "validation")?;
-            let runs = fs::read_to_string(f.scratch.path().join("hook-runs"))?;
-            if change == "stamp" {
-                // The hook's output is verified once; that proof needs no second commit.
-                assert_eq!(checks, ["succeeded", "succeeded"], "{case}");
-                assert_eq!(reviews, ["succeeded", "succeeded"], "{case}");
-                assert_eq!(validations, ["succeeded", "succeeded"], "{case}");
-                assert_eq!(runs.lines().count(), 1, "{case}");
-                assert_eq!(f.git(&["show", "HEAD:stamp.txt"])?, "stamp\n", "{case}");
-            } else {
-                // The failing check sends the hook's output to repair; the repaired tree is
-                // verified again and amended into the checkpoint before delivery.
-                assert_eq!(checks, ["succeeded", "failed", "succeeded"], "{case}");
-                assert_eq!(reviews.len(), 2, "{case}: {reviews:?}");
-                assert_eq!(validations.len(), 2, "{case}: {validations:?}");
-                assert_eq!(runs.lines().count(), 2, "{case}");
-            }
-            assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n", "{case}");
-            assert_eq!(f.git(&["rev-parse", "HEAD^"])?.trim(), base, "{case}");
-            assert!(f.git(&["status", "--porcelain"])?.is_empty(), "{case}");
-            if let Some(bare) = bare {
-                let refs = Command::new("git")
-                    .arg("-C")
-                    .arg(&bare)
-                    .args(["for-each-ref", "--format=%(objectname) %(refname)"])
-                    .output()?;
-                let refs = String::from_utf8(refs.stdout)?;
-                let head = f.git(&["rev-parse", "HEAD"])?;
-                let published = if mode == "direct" {
-                    format!("{} refs/heads/main", head.trim())
-                } else {
-                    format!("{} refs/heads/", head.trim())
-                };
-                assert!(refs.contains(&published), "{case}: {refs}");
-                // Unverified hook output never reached the remote.
-                let broken = f.scratch.path().join("broken.txt");
-                fs::write(&broken, "broken\n")?;
-                let blob = f.git(&["hash-object", broken.to_str().unwrap()])?;
-                let present = Command::new("git")
-                    .arg("-C")
-                    .arg(&bare)
-                    .args(["cat-file", "-e", blob.trim()])
-                    .status()?;
-                assert!(
-                    !present.success(),
-                    "{case}: unverified content was published"
-                );
-            }
-            println!(
-                "case={case}\nchecks={checks:?}\nreviews={reviews:?}\nvalidations={validations:?}\nhook_runs={}\nhead={}\nlog:\n{}",
-                runs.lines().count(),
-                f.git(&["rev-parse", "HEAD"])?.trim(),
-                f.git(&["log", "--format=%H %s", "-3"])?
+                !present.success(),
+                "{case}: unverified content was published"
             );
         }
+        println!(
+            "case={case}\nchecks={checks:?}\nreviews={reviews:?}\nvalidations={validations:?}\nhook_runs={}\nhead={}\nlog:\n{}",
+            runs.lines().count(),
+            f.git(&["rev-parse", "HEAD"])?.trim(),
+            f.git(&["log", "--format=%H %s", "-3"])?
+        );
     }
     Ok(())
 }

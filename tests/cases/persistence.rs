@@ -12,54 +12,56 @@ use std::path::{Path, PathBuf};
 #[test]
 fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history() -> Result {
     use ktask_rs_mk3::application::dependency::Requirement;
-    for mouse in [false, true] {
-        let fixture = super::runner::Fixture::new()?;
-        let root = fixture.scratch.path();
-        let mut service = Service::find(fixture.db()?, &fixture.root)?.ok_or("fixture project")?;
-        let tasks: Vec<_> = (1..=220)
-            .map(|n| {
-                let mut task = definition(&format!("Dependency fixture {n}"));
-                task.models = ktask_rs_mk3::application::ROLES.map(|role| {
-                    Some(ModelConfig {
-                        provider: "codex".into(),
-                        model: role.into(),
-                        effort: None,
-                    })
-                });
-                task
-            })
-            .collect();
-        let ids = service.create(&tasks, None, true)?;
-        for id in &ids[..110] {
-            service.mark_done(
-                VersionedTask {
-                    id: *id,
-                    version: 1,
-                },
-                "fixture history",
-            )?;
-        }
-        let executable = root.join("bin/fixture-rg");
-        let requirement = Requirement {
-            kind: "executable".into(),
-            item: "fixture-rg".into(),
-            version: Some("14.1.1".into()),
-            version_bound: Default::default(),
-            version_reason: Some("The baseline requires rg 14.1.1 search behavior".into()),
-            scope: "project".into(),
-            stage: "baseline".into(),
-            reproduction: "rg: command not found".into(),
-        };
-        service.declare_requirement(
+    let fixture = super::runner::Fixture::new()?;
+    let root = fixture.scratch.path();
+    let mut service = Service::find(fixture.db()?, &fixture.root)?.ok_or("fixture project")?;
+    let tasks: Vec<_> = (1..=220)
+        .map(|n| {
+            let mut task = definition(&format!("Dependency fixture {n}"));
+            task.models = ktask_rs_mk3::application::ROLES.map(|role| {
+                Some(ModelConfig {
+                    provider: "codex".into(),
+                    model: role.into(),
+                    effort: None,
+                })
+            });
+            task
+        })
+        .collect();
+    let ids = service.create(&tasks, None, true)?;
+    for id in &ids[..110] {
+        service.mark_done(
             VersionedTask {
-                id: ids[110],
+                id: *id,
                 version: 1,
             },
-            &requirement,
+            "fixture history",
         )?;
-        drop(service);
-        fixture.ok(&["stop-after", "111"])?;
-        fixture.ok(&["run"])?;
+    }
+    let executable = root.join("bin/fixture-rg");
+    let requirement = Requirement {
+        kind: "executable".into(),
+        item: "fixture-rg".into(),
+        version: Some("14.1.1".into()),
+        version_bound: Default::default(),
+        version_reason: Some("The baseline requires rg 14.1.1 search behavior".into()),
+        scope: "project".into(),
+        stage: "baseline".into(),
+        reproduction: "rg: command not found".into(),
+    };
+    service.declare_requirement(
+        VersionedTask {
+            id: ids[110],
+            version: 1,
+        },
+        &requirement,
+    )?;
+    drop(service);
+    fixture.ok(&["stop-after", "111"])?;
+    fixture.ok(&["run"])?;
+    let blocked = fixture.scratch.snapshot()?;
+    for mouse in [false, true] {
+        blocked.restore()?;
         let mut t = terminal_at(root, 100, 28)?;
         let current = t.screen("dependency current", |s| {
             s.contains(" : ! #111 ") && s.contains("r Recheck")
@@ -3948,10 +3950,11 @@ fn repeated_retention_removes_files_and_empty_directories_but_preserves_unresolv
     let policy = service.retention_policy()?;
     service.set_retention(policy, 0)?;
     drop(service);
-    let mut closed_attempts = Vec::new();
-    for cycle in 0..3 {
+    // The second cycle starts from the sweep position the first one left behind. Bounded
+    // passes over a long history are proven by the retention unit tests.
+    for cycle in 0..2 {
         let mut last_attempt = (0, 0);
-        for _ in 0..24 {
+        for _ in 0..2 {
             let (task, attempt) = failed_task(root)?;
             let mut service = self::service(root)?;
             let target = target(&mut service, task)?;
@@ -3966,7 +3969,6 @@ fn repeated_retention_removes_files_and_empty_directories_but_preserves_unresolv
             let artifact_step = steps[0];
             let empty_step = steps[1];
             last_attempt = (attempt, empty_step);
-            closed_attempts.push((attempt, empty_step));
             let directory = evidence.join(format!("attempt-{attempt}/step-{artifact_step}"));
             fs::create_dir_all(&directory)?;
             let transcript = directory.join("file-1-0");
@@ -3977,7 +3979,7 @@ fn repeated_retention_removes_files_and_empty_directories_but_preserves_unresolv
         }
         let mut service = self::service(root)?;
         let preview = service.storage_preview()?;
-        assert_eq!(preview.candidates.len(), 24, "cycle {cycle}");
+        assert_eq!(preview.candidates.len(), 2, "cycle {cycle}");
         service.cleanup_storage(&preview)?;
         drain_empty_evidence(&mut service, &evidence)?;
         println!(
@@ -4010,61 +4012,32 @@ fn repeated_retention_removes_files_and_empty_directories_but_preserves_unresolv
             "cycle {cycle}: interrupted publication remained"
         );
     }
-    // Empty directories with no artifact rows require a bounded history sweep.
-    for (attempt, step) in &closed_attempts {
-        fs::create_dir_all(evidence.join(format!("attempt-{attempt}/step-{step}")))?;
-    }
-    let db = Database::open_in(&state)?;
-    db.connection().execute("UPDATE evidence_sweep SET last_attempt_id=0,active_attempt_id=0,last_step_id=0,last_artifact_id=0", [])?;
-    drop(db);
     let mut service = self::service(root)?;
-    let empty_preview = service.storage_preview()?;
-    service.cleanup_storage(&empty_preview)?;
-    println!(
-        "bounded sweep first pass: evidence entries={}",
-        fs::read_dir(&evidence)?.count()
-    );
-    let first_pass = fs::read_dir(&evidence)?.count();
-    assert!((1..72).contains(&first_pass));
+    let task = service.create(&[runnable("Paused success")], None, true)?[0];
+    let start = target(&mut service, task)?;
+    let run = service.begin_run(start, "success-token", "fixture-base", false)?;
+    service.finish_run(&run, "paused", None, "Paused for later work", None)?;
+    let transcript = evidence.join(format!("attempt-{}/step-999.log", run.attempt));
+    fs::create_dir_all(transcript.parent().unwrap())?;
+    fs::write(&transcript, "retained while paused")?;
+    let db = Database::open_in(&state)?;
+    db.connection().execute("INSERT INTO artifacts(attempt_id,name,media_type,relative_path,size_bytes,created_at_ms) VALUES (?1,'paused check','text/plain',?2,21,1)", rusqlite::params![run.attempt,format!("evidence/attempt-{}/step-999.log",run.attempt)])?;
+    assert!(service.storage_preview()?.deferred_for_live_work);
+    assert!(transcript.exists());
+    let resume = target(&mut service, task)?;
+    let resumed = service.begin_run(resume, "unused", "fixture-base", false)?;
+    assert_eq!(resumed.attempt, run.attempt);
+    service.finish_run(&resumed, "succeeded", None, "Successful after resume", None)?;
+    let preview = service.storage_preview()?;
+    assert_eq!(preview.candidates.len(), 1);
+    service.cleanup_storage(&preview)?;
     drain_empty_evidence(&mut service, &evidence)?;
     println!(
-        "bounded sweep second pass: evidence entries={}",
+        "pause/resume success: evidence entries={}",
         fs::read_dir(&evidence)?.count()
     );
     assert_eq!(fs::read_dir(&evidence)?.count(), 0);
     drop(service);
-    for cycle in 0..3 {
-        let mut service = self::service(root)?;
-        let task = service.create(&[runnable(&format!("Paused success {cycle}"))], None, true)?[0];
-        let start = target(&mut service, task)?;
-        let run = service.begin_run(
-            start,
-            &format!("success-token-{cycle}"),
-            "fixture-base",
-            false,
-        )?;
-        service.finish_run(&run, "paused", None, "Paused for later work", None)?;
-        let transcript = evidence.join(format!("attempt-{}/step-999.log", run.attempt));
-        fs::create_dir_all(transcript.parent().unwrap())?;
-        fs::write(&transcript, "retained while paused")?;
-        let db = Database::open_in(&state)?;
-        db.connection().execute("INSERT INTO artifacts(attempt_id,name,media_type,relative_path,size_bytes,created_at_ms) VALUES (?1,'paused check','text/plain',?2,21,1)", rusqlite::params![run.attempt,format!("evidence/attempt-{}/step-999.log",run.attempt)])?;
-        assert!(service.storage_preview()?.deferred_for_live_work);
-        assert!(transcript.exists());
-        let resume = target(&mut service, task)?;
-        let resumed = service.begin_run(resume, "unused", "fixture-base", false)?;
-        assert_eq!(resumed.attempt, run.attempt);
-        service.finish_run(&resumed, "succeeded", None, "Successful after resume", None)?;
-        let preview = service.storage_preview()?;
-        assert_eq!(preview.candidates.len(), 1);
-        service.cleanup_storage(&preview)?;
-        drain_empty_evidence(&mut service, &evidence)?;
-        println!(
-            "pause/resume success {cycle}: evidence entries={}",
-            fs::read_dir(&evidence)?.count()
-        );
-        assert_eq!(fs::read_dir(&evidence)?.count(), 0);
-    }
     let (unresolved, attempt) = failed_task(root)?;
     let preserved = evidence.join(format!("attempt-{attempt}/step-3"));
     fs::create_dir_all(&preserved)?;

@@ -1513,38 +1513,41 @@ fn queued_planning_restarts_and_its_brief_stays_with_the_selected_revision() -> 
 #[test]
 fn pty_owner_answers_an_ai_question_and_reads_replies_that_arrive_while_open() -> Result {
     let ai = ["--actor-kind", "ai", "--actor", "worker"];
+    let f = setup_with_observer()?;
+    f.ok(&[
+        "discussion",
+        "1",
+        "topic",
+        "Fallback paths",
+        "Ask what is unresolved",
+        "--plan",
+    ])?;
+    support::eventually("planner question", || {
+        Ok((discussion(&f)?[0]["messages"].as_array().unwrap().len() == 2).then_some(()))
+    })?;
+    f.ok(&[
+        "discussion",
+        "1",
+        "reply",
+        "1",
+        "Checking the project layout.",
+    ])?;
+    f.ok(&[
+        ai[0],
+        ai[1],
+        ai[2],
+        ai[3],
+        "discussion",
+        "1",
+        "reply",
+        "1",
+        "Waiting for the directory.",
+    ])?;
+    f.shutdown()?;
+    let asked = f.scratch.snapshot()?;
     for (width, height) in [(70, 22), (100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = setup_with_observer()?;
-            f.ok(&[
-                "discussion",
-                "1",
-                "topic",
-                "Fallback paths",
-                "Ask what is unresolved",
-                "--plan",
-            ])?;
-            support::eventually("planner question", || {
-                Ok((discussion(&f)?[0]["messages"].as_array().unwrap().len() == 2).then_some(()))
-            })?;
-            f.ok(&[
-                "discussion",
-                "1",
-                "reply",
-                "1",
-                "Checking the project layout.",
-            ])?;
-            f.ok(&[
-                ai[0],
-                ai[1],
-                ai[2],
-                ai[3],
-                "discussion",
-                "1",
-                "reply",
-                "1",
-                "Waiting for the directory.",
-            ])?;
+            asked.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             submit(&mut t, mouse, "Open")?;

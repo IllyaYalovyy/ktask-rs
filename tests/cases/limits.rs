@@ -270,21 +270,23 @@ fn read_transcript(f: &Fixture, path: &Path) -> Result<String> {
 
 #[test]
 fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
+    let f = paused_producer_fixture("Resume from the terminal")?;
+    f.ok(&["run"])?;
+    f.state("paused")?;
+    f.supervisor_stopped()?;
+    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+    f.ok(&[
+        "limits",
+        "scratch_bytes",
+        "--value",
+        "4194304",
+        "--ceiling",
+        "8388608",
+    ])?;
+    let raised_pause = f.scratch.snapshot()?;
     for (cols, rows) in SIZES {
         for mouse in [false, true] {
-            let f = paused_producer_fixture("Resume from the terminal")?;
-            f.ok(&["run"])?;
-            f.state("paused")?;
-            f.supervisor_stopped()?;
-            let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
-            f.ok(&[
-                "limits",
-                "scratch_bytes",
-                "--value",
-                "4194304",
-                "--ceiling",
-                "8388608",
-            ])?;
+            raised_pause.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let resumed_bar = "[r Resume] [+ Raise and resume]";
             let raised = t.screen("Resume leads after an external increase", |s| {

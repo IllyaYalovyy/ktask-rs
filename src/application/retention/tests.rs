@@ -2172,9 +2172,10 @@ fn breach_transcript_is_bounded_and_ends_at_the_recorded_breach() -> Result<()> 
         "fixture-base",
         false,
     )?;
-    for line in 0..4000 {
-        service.output(&run, "stdout", &format!("line {line}\n"))?;
-    }
+    let rows: Vec<_> = (0..4000)
+        .map(|line| ("stdout".to_owned(), format!("line {line}\n")))
+        .collect();
+    service.output_rows(&run, &rows)?;
     service.record_breach(
         &run,
         &crate::resource::Breach {

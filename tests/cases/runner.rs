@@ -697,11 +697,13 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
 
 #[test]
 fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
+    let f = Fixture::new()?;
+    let (attempt, id) = retro_work_dependency_wait(&f)?;
+    f.provider("normal")?;
+    let sdk_wait = f.scratch.snapshot()?;
     for (width, height) in [(100, 28), (140, 45)] {
         for mouse in [false, true] {
-            let f = Fixture::new()?;
-            let (attempt, id) = retro_work_dependency_wait(&f)?;
-            f.provider("normal")?;
+            sdk_wait.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             let waiting = t.screen("SDK wait shows the kind and Decline", |s| {
                 s.contains(" : ! #1 ")
@@ -1207,34 +1209,36 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
 #[test]
 
 fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Result {
+    let f = Fixture::new()?;
+    f.provider("dependency-with-owner-update")?;
+    let setup = f.root.join("ktask-dependencies.json");
+    fs::write(
+        &setup,
+        r#"[{"kind":"executable","item":"missing-runtime-tool","version":"1.2.3","install_script":"./setup-runtime"}]"#,
+    )?;
+    support::write_executable(
+        &f.root.join("setup-runtime"),
+        "#!/bin/sh\ntouch setup-ran\n",
+    )?;
+    f.git(&["add", "ktask-dependencies.json", "setup-runtime"])?;
+    f.git(&["commit", "-qm", "Record owner setup instructions"])?;
+    f.add("Resume dependency in Current")?;
+    f.ok(&["run"])?;
+    let waiting = f.ok(&["current"])?;
+    assert_eq!(waiting["state"], "needs_dependency");
+    let explanation = waiting["explanation"].as_str().unwrap();
+    assert!(
+        explanation.contains("Missing from PATH. The fixture check needs it. Run ./setup-runtime.")
+    );
+    assert!(explanation.contains("Recheck asks the remediator to look again"));
+    assert_eq!(f.ok(&["show", "1"])?["explanation"], explanation);
+    let attempt = waiting["attempts"][0]["id"].clone();
+    let missing = f.scratch.snapshot()?;
+    // Each terminal below gets an instance observer, as an owner's would.
+    f.scratch.release_observer();
     for (cols, rows) in [(70, 22), (100, 28)] {
         for mouse in [false, true] {
-            let f = Fixture::with_observer()?;
-            f.provider("dependency-with-owner-update")?;
-            let setup = f.root.join("ktask-dependencies.json");
-            fs::write(
-                &setup,
-                r#"[{"kind":"executable","item":"missing-runtime-tool","version":"1.2.3","install_script":"./setup-runtime"}]"#,
-            )?;
-            support::write_executable(
-                &f.root.join("setup-runtime"),
-                "#!/bin/sh\ntouch setup-ran\n",
-            )?;
-            f.git(&["add", "ktask-dependencies.json", "setup-runtime"])?;
-            f.git(&["commit", "-qm", "Record owner setup instructions"])?;
-            f.add("Resume dependency in Current")?;
-            f.ok(&["run"])?;
-            let waiting = f.ok(&["current"])?;
-            assert_eq!(waiting["state"], "needs_dependency");
-            let explanation = waiting["explanation"].as_str().unwrap();
-            assert!(
-                explanation.contains(
-                    "Missing from PATH. The fixture check needs it. Run ./setup-runtime."
-                )
-            );
-            assert!(explanation.contains("Recheck asks the remediator to look again"));
-            assert_eq!(f.ok(&["show", "1"])?["explanation"], explanation);
-            let attempt = waiting["attempts"][0]["id"].clone();
+            missing.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let wait = t.screen("dependency Current wait", |s| {
                 s.contains("Needs dependency")
@@ -1318,6 +1322,7 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
                 "{discussion}"
             );
             assert!(!f.root.join("setup-ran").exists());
+            f.shutdown()?;
         }
     }
     Ok(())
@@ -2670,10 +2675,12 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
 
 #[test]
 fn stop_after_completion_survives_a_storage_wait() -> Result {
+    let f = launch_capacity_fixture()?;
+    f.add("Successor stays ready")?;
+    assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
+    let waiting = f.scratch.snapshot()?;
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
-        let f = launch_capacity_fixture()?;
-        f.add("Successor stays ready")?;
-        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
+        waiting.restore()?;
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("waiting Queue session", |screen| {
@@ -7671,18 +7678,27 @@ fn assert_resumed_a_stash(
 
 #[test]
 fn resumed_a_after_completed_b_controls_survive_cli_and_pty_exit() -> Result {
+    let (f, attempt, session, b_head) = paused_a_after_completed_b()?;
+    let paused = f.scratch.snapshot()?;
     for action in ["stop", "done"] {
         for issuer in ["cli", "keyboard", "mouse"] {
-            resumed_a_control_after_issuer_exit(action, issuer)?;
+            paused.restore()?;
+            resumed_a_control_after_issuer_exit(&f, &attempt, &session, &b_head, action, issuer)?;
         }
     }
     Ok(())
 }
 
-fn resumed_a_control_after_issuer_exit(action: &str, issuer: &str) -> Result {
-    let (f, attempt, session, b_head) = paused_a_after_completed_b()?;
-    let worker = resumed_a_work(&f)?;
-    let paused_supervisor = pause_supervisor_when_db_idle(&f)?;
+fn resumed_a_control_after_issuer_exit(
+    f: &Fixture,
+    attempt: &Value,
+    session: &Value,
+    b_head: &str,
+    action: &str,
+    issuer: &str,
+) -> Result {
+    let worker = resumed_a_work(f)?;
+    let paused_supervisor = pause_supervisor_when_db_idle(f)?;
     if issuer == "cli" {
         let mut caller = f
             .process()
@@ -7743,8 +7759,8 @@ fn resumed_a_control_after_issuer_exit(action: &str, issuer: &str) -> Result {
     drop(paused_supervisor);
     f.supervisor_stopped()?;
     f.guardian_finished()?;
-    wait_for_control_cleanup(&f, worker)?;
-    assert_resumed_a_stash(&f, action, &attempt, &session, &b_head)?;
+    wait_for_control_cleanup(f, worker)?;
+    assert_resumed_a_stash(f, action, attempt, session, b_head)?;
     let db = f.db()?;
     let receipt: (String, String, String, Option<String>) = db.connection().query_row(
         "SELECT state,actor,reason,stash FROM pending_controls WHERE task_id=1",
@@ -7786,15 +7802,6 @@ fn resumed_a_control_after_issuer_exit(action: &str, issuer: &str) -> Result {
 
 #[test]
 fn paused_resumed_a_after_completed_b_controls_stash_its_work() -> Result {
-    for action in ["stop", "done"] {
-        for issuer in ["cli", "keyboard", "mouse"] {
-            paused_resumed_a_control(action, issuer)?;
-        }
-    }
-    Ok(())
-}
-
-fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
     let (f, attempt, session, b_head) = paused_a_after_completed_b()?;
     let worker = resumed_a_work(&f)?;
     f.ok(&["pause"])?;
@@ -7802,6 +7809,24 @@ fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
     f.guardian_finished()?;
     wait_for_control_cleanup(&f, worker)?;
     assert_eq!(f.ok(&["show", "1"])?["state"], "paused");
+    let paused = f.scratch.snapshot()?;
+    for action in ["stop", "done"] {
+        for issuer in ["cli", "keyboard", "mouse"] {
+            paused.restore()?;
+            paused_resumed_a_control(&f, &attempt, &session, &b_head, action, issuer)?;
+        }
+    }
+    Ok(())
+}
+
+fn paused_resumed_a_control(
+    f: &Fixture,
+    attempt: &Value,
+    session: &Value,
+    b_head: &str,
+    action: &str,
+    issuer: &str,
+) -> Result {
     if issuer == "cli" {
         let receipt = f.ok(&[
             "--actor",
@@ -7847,7 +7872,7 @@ fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
         t.send("q")?;
         t.finish()?;
     }
-    assert_resumed_a_stash(&f, action, &attempt, &session, &b_head)?;
+    assert_resumed_a_stash(f, action, attempt, session, b_head)?;
     let a = f.ok(&["show", "1"])?;
     if action == "done" {
         assert_eq!(a["resolution_reason"], "Paused resumed A verdict");
@@ -7878,36 +7903,38 @@ fn paused_resumed_a_control(action: &str, issuer: &str) -> Result {
 
 #[test]
 fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -> Result {
+    let f = Fixture::new()?;
+    f.provider("slow-review")?;
+    f.add("Survive a killed runner")?;
+    f.ok(&["run", "--background"])?;
+    support::eventually("review worker entered", || {
+        Ok(f.scratch
+            .path()
+            .join("review-started")
+            .exists()
+            .then_some(()))
+    })?;
+    let supervisor = f.supervisor_pid()?;
+    nix::sys::signal::kill(
+        nix::unistd::Pid::from_raw(supervisor),
+        nix::sys::signal::Signal::SIGKILL,
+    )?;
+    // The guardian outlives the killed supervisor and reaps its worker.
+    f.guardian_finished()?;
+    f.supervisor_stopped()?;
+    let running = f.ok(&["show", "1"])?;
+    assert_eq!(running["status"], "running");
+    let active = running["attempts"][0]["active_ms"].as_i64().unwrap();
+    assert!(active > 0);
+    age_attempt_timestamps(&f)?;
+    let orphaned = f.scratch.snapshot()?;
     for (cols, rows, mouse) in [
         (120, 30, false),
         (120, 30, true),
         (70, 22, false),
         (70, 22, true),
     ] {
-        let f = Fixture::new()?;
-        f.provider("slow-review")?;
-        f.add("Survive a killed runner")?;
-        f.ok(&["run", "--background"])?;
-        support::eventually("review worker entered", || {
-            Ok(f.scratch
-                .path()
-                .join("review-started")
-                .exists()
-                .then_some(()))
-        })?;
-        let supervisor = f.supervisor_pid()?;
-        nix::sys::signal::kill(
-            nix::unistd::Pid::from_raw(supervisor),
-            nix::sys::signal::Signal::SIGKILL,
-        )?;
-        // The guardian outlives the killed supervisor and reaps its worker.
-        f.guardian_finished()?;
-        f.supervisor_stopped()?;
-        let running = f.ok(&["show", "1"])?;
-        assert_eq!(running["status"], "running");
-        let active = running["attempts"][0]["active_ms"].as_i64().unwrap();
-        assert!(active > 0);
-        age_attempt_timestamps(&f)?;
+        orphaned.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let paused = t.screen("orphan settled to paused", |s| {
             crate::support::paused(s) && s.contains(" : ‖ #1 ") && s.contains("‖ Review   ?")
@@ -8151,18 +8178,32 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
             }
             drop(db);
             let invalid = f.scratch.snapshot()?;
+            let nothing_started = || -> Result {
+                let task = f.ok(&["show", "1"])?;
+                assert_eq!(
+                    task["attempts"].as_array().unwrap().len(),
+                    usize::from(resume)
+                );
+                if resume {
+                    assert_eq!(task["attempts"][0]["state"], "paused");
+                    assert_eq!(task["attempts"][0]["revision"], 1);
+                }
+                assert!(!f.scratch.path().join("provider-invocations").exists());
+                Ok(())
+            };
+            let rejected = f.process().args(["--json", "run"]).output()?;
+            assert_eq!(rejected.status.code(), Some(4));
+            let message = String::from_utf8_lossy(&rejected.stderr);
+            assert!(
+                message.contains(role)
+                    && message.contains("codex/typo-model")
+                    && message.contains("hight")
+                    && message.contains("accepted values"),
+                "{message}"
+            );
+            nothing_started()?;
             for mouse in [false, true] {
                 invalid.restore()?;
-                let rejected = f.process().args(["--json", "run"]).output()?;
-                assert_eq!(rejected.status.code(), Some(4));
-                let message = String::from_utf8_lossy(&rejected.stderr);
-                assert!(
-                    message.contains(role)
-                        && message.contains("codex/typo-model")
-                        && message.contains("hight")
-                        && message.contains("accepted values"),
-                    "{message}"
-                );
                 let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
                 // No runner can launch with these models and the observer is held.
                 terminal.local_input_only();
@@ -8197,16 +8238,7 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
                 );
                 terminal.send("q")?;
                 terminal.finish()?;
-                let task = f.ok(&["show", "1"])?;
-                assert_eq!(
-                    task["attempts"].as_array().unwrap().len(),
-                    usize::from(resume)
-                );
-                if resume {
-                    assert_eq!(task["attempts"][0]["state"], "paused");
-                    assert_eq!(task["attempts"][0]["revision"], 1);
-                }
-                assert!(!f.scratch.path().join("provider-invocations").exists());
+                nothing_started()?;
             }
         }
     }
@@ -10895,6 +10927,15 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
                     .get::<_, i64>(0))?,
             10
         );
+        let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
+        for expected in [
+            "Blockers remain after 10 repair rounds",
+            "This is remediator turn 1 of 3 for this task.",
+        ] {
+            assert!(prompt.contains(expected), "{expected}: {prompt}");
+        }
+        assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+        assert_eq!(f.git(&["status", "--porcelain"])?, "");
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
@@ -13155,12 +13196,14 @@ fn needs_input_task_is_marked_done_in_one_command() -> Result {
 }
 #[test]
 fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mouse() -> Result {
+    let f = Fixture::new()?;
+    f.provider("question")?;
+    f.add("Ask owner")?;
+    f.ok(&["run"])?;
+    f.state("waiting")?;
+    let asked = f.scratch.snapshot()?;
     for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("question")?;
-        f.add("Ask owner")?;
-        f.ok(&["run"])?;
-        f.state("waiting")?;
+        asked.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         // The question itself is on the screen, before any dialog opens.
         let waiting = t.screen("question panel", |s| {
@@ -15387,14 +15430,16 @@ fn missing_project_git_identity_reports_readiness_and_rechecks() -> Result {
 
 #[test]
 fn failed_current_with_a_dead_workers_marker_retries_without_losing_attempts() -> Result {
+    let f = Fixture::new()?;
+    f.add("Failed with stale worker")?;
+    f.fail_provider()?;
+    let before = f.ok(&["show", "1"])?;
+    assert_eq!(before["status"], "failed");
+    let marker = f.root.join(".git/ktask-worker.lock");
+    fs::write(&marker, "stale guardian marker")?;
+    let failed = f.scratch.snapshot()?;
     for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.add("Failed with stale worker")?;
-        f.fail_provider()?;
-        let before = f.ok(&["show", "1"])?;
-        assert_eq!(before["status"], "failed");
-        let marker = f.root.join(".git/ktask-worker.lock");
-        fs::write(&marker, "stale guardian marker")?;
+        failed.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         t.screen("failed task ready for readiness", |s| {
             s.contains("Failed with stale worker")
@@ -15898,7 +15943,11 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
             "Proposed for the next attempt",
         ])?;
 
-        assert_paused_revision_decisions_refused(&f)?;
+        // The CLI's answers do not depend on the terminal; one combination asks them.
+        let asks_cli = (cols, mouse) == (70, false);
+        if asks_cli {
+            assert_paused_revision_decisions_refused(&f)?;
+        }
 
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         t.screen("paused current", |s| {
@@ -15965,9 +16014,11 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         crate::support::record("RESUME BLOCKED BY THE NEWER DRAFT", mouse, &refused);
 
         // A fresh CLI invocation must reach the same decision and leave the same attempt.
-        let retry = f.bounded_output(f.process().args(["run"]), "blocked Resume retry")?;
-        assert_eq!(retry.status.code(), Some(4), "{retry:?}");
-        assert!(String::from_utf8(retry.stderr)?.contains(refusal));
+        if asks_cli {
+            let retry = f.bounded_output(f.process().args(["run"]), "blocked Resume retry")?;
+            assert_eq!(retry.status.code(), Some(4), "{retry:?}");
+            assert!(String::from_utf8(retry.stderr)?.contains(refusal));
+        }
         let after_resume = f.ok(&["show", "1"])?;
         assert_eq!(after_resume["version"], before_resume["version"]);
         assert_eq!(after_resume["state"], "paused");
@@ -17429,12 +17480,17 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
             assert_eq!(f.ok(&["current"])?["stop_after_completion"], true);
             t.send("q")?;
             t.finish()?;
-            f.provider("normal")?;
-            f.ok(&["run"])?;
-            assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
-            assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-            f.ok(&["run"])?;
-            assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+            // What the stored marker does at completion does not depend on the terminal that
+            // set it, so one combination runs the queue on.
+            if (cols, mouse) == (70, false) {
+                f.provider("normal")?;
+                f.ok(&["run"])?;
+                assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
+                assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
+                f.ok(&["run"])?;
+                assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
+            }
+            f.guardian_finished()?;
             f.no_scratch()?;
         }
     }
@@ -18565,11 +18621,26 @@ fn zero_round_replan_returns_to_the_remediator_before_the_next_worker() -> Resul
 fn retry_reservation_preserves_revision_history_and_rejects_stale_edit() -> Result {
     use ktask_rs_mk3::application::{Service, VersionedTask};
     let f = Fixture::new()?;
-    f.provider("review-critical")?;
     f.add("Original with exhausted limit")?;
     f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
     let mut service = Service::open(f.db()?, &f.root, None)?;
+    let first = service.current_task()?.unwrap();
+    let run = service.begin_run(
+        VersionedTask {
+            id: first.id,
+            version: first.version,
+        },
+        "exhausted-limit",
+        f.git(&["rev-parse", "HEAD"])?.trim(),
+        false,
+    )?;
+    service.finish_run(
+        &run,
+        "failed",
+        Some("check"),
+        "Spent the only attempt",
+        None,
+    )?;
     let original = service.current_task()?.unwrap();
     let target = VersionedTask {
         id: original.id,
@@ -18588,7 +18659,6 @@ fn retry_reservation_preserves_revision_history_and_rejects_stale_edit() -> Resu
             .revise(target, &original.definition().definition, true)
             .is_err()
     );
-    f.no_scratch()?;
     Ok(())
 }
 
@@ -19173,11 +19243,12 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
         f.launch_workers_reaped()?;
         f.supervisor_stopped()?;
         fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
-        thread::sleep(Duration::from_millis(2200));
         assert_eq!(
             assert_check_launch_records(&f, failures..=failures, LastLaunch::Fails)?,
             before
         );
+        // A long pause, without waiting through one.
+        age_attempt_timestamps(&f)?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
         assert_eq!(
             f.ok(&["show", "1"])?["attempts"][0]["active_ms"],
@@ -19190,7 +19261,6 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
                 .unwrap()
                 .is_empty()
         );
-        let resumed_at = Instant::now();
         if mouse {
             t.click_action("r Resume")?;
         } else {
@@ -19208,14 +19278,11 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
         assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(first["attempts_used"], 1);
         let resumed_active = first["attempts"][0]["active_ms"].as_i64().unwrap();
-        assert!(resumed_active >= paused_active);
         assert!(
-            resumed_active - paused_active <= resumed_at.elapsed().as_millis() as i64 + 100,
-            "resume counted paused time or the previous segment twice"
+            (paused_active..ORPHAN_GAP_MS).contains(&resumed_active),
+            "resume counted paused time: {paused_active} -> {resumed_active}"
         );
-        println!(
-            "CHECK LAUNCH RESUMED ACTIVE TIME {paused_active} -> {resumed_active}; 2200ms pause excluded"
-        );
+        println!("CHECK LAUNCH RESUMED ACTIVE TIME {paused_active} -> {resumed_active}");
         assert_check_launch_records(&f, failures..=failures, LastLaunch::Passes)?;
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
@@ -20485,45 +20552,6 @@ fn final_judge_defers_an_out_of_scope_finding_as_one_draft_at_the_end_of_the_que
 }
 
 #[test]
-fn remediator_accepts_work_whose_blockers_outlast_ten_rounds() -> Result {
-    let f = Fixture::new()?;
-    f.provider("review-critical")?;
-    fs::write(f.scratch.path().join("remediator-accepts"), "")?;
-    f.add("Blockers that never clear")?;
-    f.ok(&["run"])?;
-    let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["status"], "succeeded", "{task}");
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-    assert!(
-        task["attempts"][0]["outcome"]
-            .as_str()
-            .unwrap()
-            .starts_with(
-                "Accepted by the remediator: The goal is met; the remaining finding is out of scope"
-            ),
-        "{task}"
-    );
-    assert_eq!(repair_rounds(&f)?, 10);
-    assert_eq!(
-        fs::read_to_string(f.scratch.path().join("remediator-turns"))?
-            .lines()
-            .count(),
-        1
-    );
-    let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
-    for expected in [
-        "Blockers remain after 10 repair rounds",
-        "This is remediator turn 1 of 3 for this task.",
-    ] {
-        assert!(prompt.contains(expected), "{expected}: {prompt}");
-    }
-    assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
-    assert_eq!(f.git(&["status", "--porcelain"])?, "");
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
 fn remediator_acceptance_while_a_check_fails_still_commits_the_work() -> Result {
     let f = Fixture::new()?;
     fs::write(f.scratch.path().join("remediator-accepts"), "")?;
@@ -20643,56 +20671,6 @@ fn exhausted_remediation() -> String {
 }
 
 #[test]
-fn checks_that_never_pass_stop_the_task_after_three_remediator_turns() -> Result {
-    let f = Fixture::new()?;
-    f.ok(&[
-        "check-set",
-        "build",
-        "--command",
-        "echo 'external service unavailable'; exit 1",
-    ])?;
-    f.add("Diagnose a persistent external failure")?;
-    f.add("Later work must wait")?;
-    let run = f.process().args(["run"]).output()?;
-    assert_eq!(run.status.code(), Some(4));
-    let error = String::from_utf8_lossy(&run.stderr);
-    assert!(
-        error.contains("Remediation did not finish the task after 3 remediator turns")
-            && error.contains("what to accept or change is your decision"),
-        "{error}"
-    );
-    f.state("failed")?;
-    let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(task["attempts"][0]["failure_category"], "check");
-    assert!(
-        task["attempts"][0]["outcome"]
-            .as_str()
-            .unwrap()
-            .starts_with("Remediation did not finish the task after 3 remediator turns")
-    );
-    assert_eq!(invocations(&f)?, exhausted_remediation());
-    assert_eq!(
-        fs::read_to_string(f.scratch.path().join("remediator-turns"))?
-            .lines()
-            .count(),
-        3
-    );
-    assert_eq!(f.ok(&["show", "2"])?["status"], "ready");
-    assert_eq!(f.git(&["log", "-1", "--format=%s"])?.trim(), "baseline");
-    assert!(
-        f.root.join("result.txt").exists(),
-        "useful work is retained"
-    );
-    // A deliberate retry starts a new budget, and recovered infrastructure can pass.
-    f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
-    f.ok(&["run"])?;
-    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
 fn transient_check_failure_recovers_after_remediation_without_source_changes() -> Result {
     let f = Fixture::new()?;
     f.ok(&["check-set", "build", "--command",
@@ -20737,6 +20715,7 @@ fn remediator_budget_survives_pause_during_a_check() -> Result {
     "#,
     ])?;
     f.add("Keep the recovery budget across pause")?;
+    f.add("Later work must wait")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("check after the remediator's first turn", || {
         Ok(f.scratch
@@ -20749,9 +20728,18 @@ fn remediator_budget_survives_pause_during_a_check() -> Result {
     runner.0.wait()?;
     f.state("paused")?;
     fs::write(f.scratch.path().join("check-release"), "")?;
-    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
+    let run = f.process().args(["run"]).output()?;
+    assert_eq!(run.status.code(), Some(4));
+    let error = String::from_utf8_lossy(&run.stderr);
+    assert!(
+        error.contains("Remediation did not finish the task after 3 remediator turns")
+            && error.contains("what to accept or change is your decision"),
+        "{error}"
+    );
+    f.state("failed")?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(task["attempts"][0]["failure_category"], "check");
     assert!(
         task["attempts"][0]["outcome"]
             .as_str()
@@ -20759,6 +20747,23 @@ fn remediator_budget_survives_pause_during_a_check() -> Result {
             .starts_with("Remediation did not finish the task after 3 remediator turns")
     );
     assert_eq!(invocations(&f)?, exhausted_remediation());
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("remediator-turns"))?
+            .lines()
+            .count(),
+        3
+    );
+    assert_eq!(f.ok(&["show", "2"])?["status"], "ready");
+    assert_eq!(f.git(&["log", "-1", "--format=%s"])?.trim(), "baseline");
+    assert!(
+        f.root.join("result.txt").exists(),
+        "useful work is retained"
+    );
+    // A deliberate retry starts a new budget, and recovered infrastructure can pass.
+    f.ok(&["check-set", "build", "--command", "test -f result.txt"])?;
+    f.ok(&["stop-after", "1"])?;
+    f.ok(&["run"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     f.no_scratch()?;
     Ok(())
 }
