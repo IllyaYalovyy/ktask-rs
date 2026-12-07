@@ -9106,6 +9106,8 @@ mod lenses;
 mod providers;
 #[path = "settings.rs"]
 mod settings;
+#[path = "step_provenance.rs"]
+mod step_provenance;
 pub(super) struct Fixture {
     pub(super) scratch: support::Sandbox,
     pub(super) root: PathBuf,

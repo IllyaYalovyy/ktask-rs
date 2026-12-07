@@ -384,6 +384,34 @@ pub(crate) fn repairs(
     }
 }
 
+/// What ran each step: the ktask release and, for an AI turn, its prompt template.
+fn steps(text: &mut String, a: &crate::application::Attempt, escape: fn(&str) -> String) {
+    if !a.steps.is_empty() {
+        text.push_str("  Steps:\n");
+    }
+    for step in &a.steps {
+        let name = match (&step.lens, &step.check_name) {
+            (Some(lens), _) => format!("{} ({} lens)", step.role, escape(lens)),
+            (None, Some(check)) => format!("{} {}", step.role, escape(check)),
+            (None, None) => step.role.clone(),
+        };
+        let _ = write!(
+            text,
+            "    {name} · {} · ktask {}",
+            step.state,
+            step.ktask_version.as_deref().unwrap_or("unrecorded")
+        );
+        if step.role != "check" {
+            let _ = write!(
+                text,
+                " · prompt {}",
+                step.prompt_hash.as_deref().unwrap_or("unrecorded")
+            );
+        }
+        text.push('\n');
+    }
+}
+
 /// An attempt's recorded evidence, indented under its summary.
 fn evidence(text: &mut String, a: &crate::application::Attempt, escape: fn(&str) -> String) {
     if a.output_pruning_records > 0 {
@@ -409,6 +437,7 @@ fn evidence(text: &mut String, a: &crate::application::Attempt, escape: fn(&str)
             if artifact.pruned { " · PRUNED" } else { "" }
         ));
     }
+    steps(text, a, escape);
     if a.steps.iter().any(|step| step.role == "check") {
         text.push_str("  Supervisor check results:\n");
     }

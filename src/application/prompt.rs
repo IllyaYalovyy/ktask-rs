@@ -12,6 +12,7 @@ use super::{
     lenses::Lens,
 };
 use crate::storage::Result;
+use sha2::{Digest, Sha256};
 
 /// The role a turn plays. The remediator and the repair turn both use the category's
 /// remediation template.
@@ -46,6 +47,10 @@ impl Turn {
                 &t.remediation
             }
         }
+    }
+    /// Whether the turn is a worker's, which gets the follow-up and dependency callbacks.
+    pub fn files_follow_ups(self) -> bool {
+        matches!(self, Self::Execution | Self::Repair)
     }
     fn reads_only(self) -> bool {
         matches!(
@@ -89,6 +94,55 @@ impl Prompt {
             "Supervisor rules (fixed; the work category cannot change them):\n{}\n\nWork category {}:\n{}{}",
             self.rules, self.category, self.work, self.callback
         )
+    }
+}
+
+/// The SHA-256 of the template text behind an AI turn: the prompt before any task content,
+/// evidence, path or limit is filled in, so equal hashes mean the same wording. Notes that
+/// depend on the run's state are not part of it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TemplateHash(String);
+
+impl TemplateHash {
+    /// The identity of one fixed prompt text.
+    pub fn of(template: &str) -> Self {
+        Self(format!("{:x}", Sha256::digest(template)))
+    }
+    /// A turn of `category`: the supervisor's rules for the role and the category's template.
+    pub fn of_turn(turn: Turn, category: &Category) -> Self {
+        let blank = Callback {
+            scratch: (0, 0),
+            supervisor: std::path::Path::new(""),
+            project: std::path::Path::new(""),
+            token: "",
+            task: 0,
+            attempt: 0,
+        };
+        Self::of_prompt(Prompt {
+            rules: rules(turn, category.checks, blank.scratch),
+            category: String::new(),
+            work: turn.template(category).to_owned(),
+            callback: if turn.files_follow_ups() {
+                callback_text(&blank)
+            } else {
+                String::new()
+            },
+        })
+    }
+    /// A specialist review of `category` through `lens`.
+    pub fn of_lens(category: &Category, lens: &Lens) -> Self {
+        Self::of_prompt(Prompt {
+            rules: lens_rules(category.checks, ""),
+            category: String::new(),
+            work: lens.instructions.clone(),
+            callback: String::new(),
+        })
+    }
+    fn of_prompt(template: Prompt) -> Self {
+        Self::of(&template.text())
+    }
+    pub fn as_str(&self) -> &str {
+        &self.0
     }
 }
 
@@ -258,11 +312,11 @@ pub fn compose(
     })
 }
 
-/// What the supervisor adds to a review turn that runs through a lens.
-fn lens_rule(lens: &Lens) -> String {
+/// The rules of a review turn that runs through the lens `name`.
+fn lens_rules(checks: bool, name: &str) -> String {
     format!(
-        "This is one of several independent specialist reviews of the same change. Judge it only through the {} lens, in its own session: other lenses have their own reviews, whose findings you cannot see, and the work category's general review is not run. All selected lens reviews finish before any repair is requested. Start every blocking finding description with a complete sentence of at most 40 characters naming the concrete defect for Current. Put the location, evidence and repair details after it.",
-        lens.name
+        "{} This is one of several independent specialist reviews of the same change. Judge it only through the {name} lens, in its own session: other lenses have their own reviews, whose findings you cannot see, and the work category's general review is not run. All selected lens reviews finish before any repair is requested. Start every blocking finding description with a complete sentence of at most 40 characters naming the concrete defect for Current. Put the location, evidence and repair details after it.",
+        rules(Turn::Review, checks, crate::resource::fallback_scratch())
     )
 }
 
@@ -275,15 +329,7 @@ pub fn compose_lens(
     context: &str,
 ) -> Result<Prompt> {
     Ok(Prompt {
-        rules: format!(
-            "{} {}",
-            rules(
-                Turn::Review,
-                category.checks,
-                crate::resource::fallback_scratch()
-            ),
-            lens_rule(lens)
-        ),
+        rules: lens_rules(category.checks, &lens.name),
         category: format!(
             "{} ({} scope), review lens {} ({} scope)",
             category.name,
@@ -323,7 +369,7 @@ pub fn preview_lens(
 /// what only the supervisor can fill in at run time.
 pub fn preview(turn: Turn, category: &Category, task: &Task<'_>, example: bool) -> Result<String> {
     let mut parts = compose(turn, category, task, RUNTIME_CONTEXT, None)?;
-    if matches!(turn, Turn::Execution | Turn::Repair) {
+    if turn.files_follow_ups() {
         parts.callback = RUNTIME_CALLBACK.into();
     }
     // The work section comes first so the owner sees their own template without scrolling;
@@ -470,6 +516,75 @@ mod tests {
             !text.contains("Clean Code bar"),
             "the category review is not run"
         );
+    }
+
+    #[test]
+    fn a_template_hash_is_the_same_in_every_process() {
+        // SHA-256 has no per-process seed: this is the published digest of "abc".
+        assert_eq!(
+            TemplateHash::of("abc").as_str(),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        let code = builtin::named("code").unwrap();
+        let lens = crate::application::lenses::builtin::named("security").unwrap();
+        assert_eq!(
+            TemplateHash::of_turn(Turn::Execution, &code),
+            TemplateHash::of_turn(Turn::Execution, &builtin::named("code").unwrap())
+        );
+        assert_eq!(
+            TemplateHash::of_lens(&code, &lens),
+            TemplateHash::of_lens(&code, &lens.clone())
+        );
+    }
+
+    #[test]
+    fn a_template_hash_changes_with_the_template_text_and_nothing_else() {
+        let code = builtin::named("code").unwrap();
+        let lens = crate::application::lenses::builtin::named("security").unwrap();
+        let turns = [
+            Turn::Execution,
+            Turn::Repair,
+            Turn::Review,
+            Turn::Validation,
+            Turn::Judge,
+            Turn::CheckTimeout,
+            Turn::ResourceBreach,
+        ];
+        let hashes = |category: &Category| turns.map(|turn| TemplateHash::of_turn(turn, category));
+        let before = hashes(&code);
+        let lens_before = TemplateHash::of_lens(&code, &lens);
+        for (index, hash) in before.iter().enumerate() {
+            assert!(!before[..index].contains(hash), "{:?}", turns[index]);
+            assert_ne!(*hash, lens_before);
+        }
+
+        // A name, a scope and a description are labels, not template text.
+        let mut renamed = code.clone();
+        renamed.name = "Renamed".into();
+        renamed.description = "Another description".into();
+        renamed.scope = crate::application::categories::Scope::Project;
+        assert_eq!(hashes(&renamed), before);
+        let mut renamed_lens = lens.clone();
+        renamed_lens.name = "renamed".into();
+        assert_eq!(TemplateHash::of_lens(&renamed, &renamed_lens), lens_before);
+
+        // An edited role template changes the turns that use it and no other.
+        let mut edited = code.clone();
+        edited.templates.review.push_str(" Also.");
+        for (turn, (new, old)) in turns.iter().zip(hashes(&edited).iter().zip(&before)) {
+            assert_eq!(new != old, *turn == Turn::Review, "{turn:?}");
+        }
+        assert_eq!(TemplateHash::of_lens(&edited, &lens), lens_before);
+        let mut edited_lens = lens.clone();
+        edited_lens.instructions.push_str(" Also.");
+        assert_ne!(TemplateHash::of_lens(&code, &edited_lens), lens_before);
+
+        // The supervisor's rules follow the checks choice, so the hash does too.
+        let mut unchecked = code.clone();
+        unchecked.checks = false;
+        for (new, old) in hashes(&unchecked).iter().zip(&before).take(5) {
+            assert_ne!(new, old);
+        }
     }
 
     #[test]

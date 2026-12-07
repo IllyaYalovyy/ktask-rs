@@ -815,6 +815,9 @@ CREATE TABLE attempt_steps (
     repair_summary TEXT CHECK (repair_summary IS NULL OR (role='review' AND state='changes_requested')),
     discussion_context TEXT CHECK (discussion_context IS NULL OR
         (role='execution' AND discussion_context IN ('offered','received'))),
+    -- NULL on steps recorded before ktask stored them.
+    ktask_version TEXT CHECK (length(trim(ktask_version)) > 0),
+    prompt_hash TEXT CHECK (prompt_hash IS NULL OR (role <> 'check' AND length(prompt_hash) = 64)),
     CHECK ((repeat_check_after_step IS NULL) = (repeat_check_run IS NULL)),
     UNIQUE (attempt_id, ordinal),
     UNIQUE (id, project_id, task_id, revision),

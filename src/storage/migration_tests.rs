@@ -388,6 +388,53 @@ fn v1_reconciliation_adds_nullable_column_without_losing_rows() -> Result {
 }
 
 #[test]
+fn v1_reconciliation_leaves_earlier_steps_without_a_release_or_prompt_hash() -> Result {
+    let old: String = ALL[0]
+        .sql
+        .lines()
+        .filter(|line| {
+            let line = line.trim_start();
+            !line.starts_with("ktask_version TEXT") && !line.starts_with("prompt_hash TEXT")
+        })
+        .map(|line| format!("{line}\n"))
+        .collect();
+    let mut db = Connection::open_in_memory()?;
+    let previous = Migration {
+        name: ALL[0].name,
+        sql: Box::leak(old.into_boxed_str()),
+    };
+    apply(&mut db, &[previous])?;
+    db.execute_batch(
+        "INSERT INTO projects(id, name, root_path, created_at_ms) VALUES (1, 'kept', x'2f776f726b', 1);
+         INSERT INTO tasks(id, project_id, order_key, lifecycle, origin, created_at_ms, updated_at_ms)
+             VALUES (1, 1, '8', 'new', 'human', 1, 1);
+         INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, created_by_kind, created_by, created_at_ms)
+             VALUES (1, 1, 'draft', 'ai', 'Task', 'Goal', 'ai', 'test', 1);
+         INSERT INTO attempts(id, project_id, task_id, revision, number, state, execution_token, started_at_ms)
+             VALUES (1, 1, 1, 1, 1, 'running', 'token', 1);
+         INSERT INTO attempt_steps(attempt_id, project_id, task_id, revision, ordinal, role, state,
+             command, working_directory, timeout_ms, started_at_ms, finished_at_ms)
+             VALUES (1, 1, 1, 1, 1, 'check', 'succeeded', 'true', '.', 1000, 1, 2);",
+    )?;
+
+    apply(&mut db, ALL)?;
+
+    assert_eq!(
+        db.query_row(
+            "SELECT command, ktask_version, prompt_hash FROM attempt_steps",
+            [],
+            |row| Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<String>>(2)?
+            )),
+        )?,
+        ("true".into(), None, None)
+    );
+    Ok(())
+}
+
+#[test]
 fn v1_registers_no_maintenance_authorization_for_existing_projects() -> Result {
     let scratch = sandbox()?;
     let prior = ALL[0]

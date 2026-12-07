@@ -201,9 +201,12 @@ fn ai_turn(
     }
     let scope = turn.provider.auth_scope()?;
     // A lens review starts its own session; its nudge continues that same session.
+    let template = agent::template(run, role, nudge.is_some(), lens.map(|l| l.lens));
     let step = match lens.filter(|_| nudge.is_none()) {
-        Some(_) => service.start_independent_step(run, configured, model, &scope)?,
-        None => service.start_ai_step(run, configured, model, &scope, nudge.is_some())?,
+        Some(_) => service.start_independent_step(run, configured, model, &scope, &template)?,
+        None => {
+            service.start_ai_step(run, configured, model, &scope, nudge.is_some(), &template)?
+        }
     };
     let notice = producer_notice(
         service,

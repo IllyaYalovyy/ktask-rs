@@ -3,6 +3,7 @@ use super::check_report::Report as CheckReport;
 use super::commands::{allowed, labelled, reason_or};
 use super::lifecycle::Action;
 use super::progress::{Decision, Progress};
+use super::prompt::TemplateHash;
 use super::{delivery::Stage, *};
 use crate::resource::{Breach, Limit};
 use crate::storage::{execution::StartAttempt, usage::TokenUsage};
@@ -259,6 +260,20 @@ fn save_check_result(
         )? == 1,
         "Check step changed before its result was recorded",
     )
+}
+
+/// The ktask release recording a step: the one that runs it, or that reused its result.
+const KTASK_VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// How an AI step opens its provider session.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Opening {
+    /// Resumes the role's open session, or starts one.
+    Continuing,
+    /// Asks the same session again after a blocked answer.
+    Nudge,
+    /// Always a session of its own.
+    Independent,
 }
 
 pub(crate) struct ReusedCheck {
@@ -1415,8 +1430,14 @@ impl Service {
         model: &ModelConfig,
         scope: &str,
         nudge: bool,
+        template: &TemplateHash,
     ) -> Result<Step> {
-        self.begin_ai_step(run, role, model, scope, nudge, false)
+        let opening = if nudge {
+            Opening::Nudge
+        } else {
+            Opening::Continuing
+        };
+        self.begin_ai_step(run, role, model, scope, opening, template)
     }
     /// A step that starts a provider session of its own, never resuming an earlier one: a
     /// specialist review is independent of every other review.
@@ -1426,8 +1447,9 @@ impl Service {
         role: &str,
         model: &ModelConfig,
         scope: &str,
+        template: &TemplateHash,
     ) -> Result<Step> {
-        self.begin_ai_step(run, role, model, scope, false, true)
+        self.begin_ai_step(run, role, model, scope, Opening::Independent, template)
     }
     fn begin_ai_step(
         &mut self,
@@ -1435,8 +1457,8 @@ impl Service {
         role: &str,
         model: &ModelConfig,
         scope: &str,
-        nudge: bool,
-        independent: bool,
+        opening: Opening,
+        template: &TemplateHash,
     ) -> Result<Step> {
         let tx = self
             .db
@@ -1455,7 +1477,7 @@ impl Service {
                 [run.task],
             )?;
         }
-        let previous: Option<(i64, Option<String>)> = if independent {
+        let previous: Option<(i64, Option<String>)> = if opening == Opening::Independent {
             None
         } else {
             tx.query_row("SELECT s.id,s.provider_session_id FROM ai_sessions s JOIN attempt_steps p ON p.session_id=s.id WHERE s.project_id=?1 AND s.task_id=?2 AND s.role=?3 AND s.provider=?4 AND s.provider_scope=?5 AND s.state='open' AND p.model=?6 AND p.effort IS ?7 ORDER BY p.id DESC LIMIT 1", params![self.project_id,run.task,role,model.provider,scope,model.model,model.effort], |r| Ok((r.get(0)?,r.get(1)?))).optional()?
@@ -1468,15 +1490,36 @@ impl Service {
         };
         tx.execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
-                session_id,provider,model,effort,invocation,started_at_ms,workflow_phase,workflow_event_id)
-             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11,
+                session_id,provider,model,effort,invocation,started_at_ms,ktask_version,prompt_hash,
+                workflow_phase,workflow_event_id)
+             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11,?12,?13,
                 CASE WHEN ?5='execution' AND EXISTS(
                     SELECT 1 FROM attempts WHERE id=?1 AND supervisor_repair_prompt IS NOT NULL
                 ) THEN 'fix' ELSE (SELECT phase FROM attempt_progress WHERE attempt_id=?1) END,
                 (SELECT id FROM events WHERE attempt_id=?1
                     AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
              FROM attempt_steps WHERE attempt_id=?1",
-            params![run.attempt,self.project_id,run.task,run.revision,role,session,model.provider,model.model,model.effort,if nudge {"nudge"} else if provider_session.is_some() {"resume"} else {"start"},now_ms()],
+            params![
+                run.attempt,
+                self.project_id,
+                run.task,
+                run.revision,
+                role,
+                session,
+                model.provider,
+                model.model,
+                model.effort,
+                if opening == Opening::Nudge {
+                    "nudge"
+                } else if provider_session.is_some() {
+                    "resume"
+                } else {
+                    "start"
+                },
+                now_ms(),
+                KTASK_VERSION,
+                template.as_str()
+            ],
         )?;
         let id = tx.last_insert_rowid();
         tx.execute("INSERT INTO model_calls(project_id,task_id,revision,step_id,session_id,role,provider,model,effort,request_key,state,started_at_ms) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,'running',?11)", params![self.project_id,run.task,run.revision,id,session,role,model.provider,model.model,model.effort,format!("{}:{id}",run.token),now_ms()])?;
@@ -1552,12 +1595,12 @@ impl Service {
         self.db.connection().execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
                 project_check_id,check_name,command,working_directory,timeout_ms,started_at_ms,report_required,
-                workflow_phase,workflow_event_id,repeat_check_after_step,repeat_check_run)
+                workflow_phase,workflow_event_id,repeat_check_after_step,repeat_check_run,ktask_version)
              SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,'check','running',?5,?6,?7,?8,?9,?10,?11,
                 (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
                 (SELECT id FROM events WHERE attempt_id=?1
                     AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1),
-                ?12,?13
+                ?12,?13,?14
              FROM attempt_steps WHERE attempt_id=?1",
             params![
                 run.attempt,
@@ -1573,6 +1616,7 @@ impl Service {
                 check.report_required,
                 repeat.map(|position| position.after_step),
                 repeat.map(|position| position.run_number),
+                KTASK_VERSION,
             ],
         )?;
         Ok(Step {
@@ -1658,14 +1702,14 @@ impl Service {
         );
         let encoded = serde_json::to_string(&source.check_report).map_err(std::io::Error::other)?;
         require(tx.execute(
-            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report,report_required,check_report,workflow_phase,workflow_event_id)
+            "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,project_check_id,check_name,command,working_directory,timeout_ms,source_tree,reused_from_step_id,exit_code,passed_count,failed_count,ignored_count,started_at_ms,finished_at_ms,report,report_required,check_report,ktask_version,workflow_phase,workflow_event_id)
              SELECT id,project_id,task_id,revision,(SELECT coalesce(max(ordinal),0)+1 FROM attempt_steps WHERE attempt_id=?1),
-                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13,?15,?16,
+                    'check','succeeded',?2,?3,?4,?5,?6,?7,?8,0,?9,?10,?11,?12,?12,?13,?15,?16,?17,
                     (SELECT phase FROM attempt_progress WHERE attempt_id=?1),
                     (SELECT id FROM events WHERE attempt_id=?1
                         AND kind IN ('workflow.progress','workflow.recheck') ORDER BY id DESC LIMIT 1)
              FROM attempts WHERE id=?1 AND execution_token=?14 AND state='running'",
-            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token,check.report_required,encoded],
+            params![run.attempt,check.id,check.name,check.command,check.directory,check.timeout_ms,tree,source.step,source.counts.map(|c|c.passed),source.counts.map(|c|c.failed),source.counts.map(|c|c.ignored),now_ms(),report,run.token,check.report_required,encoded,KTASK_VERSION],
         )? == 1, "Runner lost ownership before recording the reused check")?;
         tx.commit()?;
         Ok(Some(source))

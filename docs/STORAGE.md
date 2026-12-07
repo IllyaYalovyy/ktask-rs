@@ -639,6 +639,8 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
 | `repair_summary` | TEXT | yes | The reviewer's explanation of the blockers in a review step with state changes_requested. |
 | `discussion_context` | TEXT | yes | An executor step has offered or received guidance previously delivered in another session of the same attempt. The original delivery receipts stay with their steps. |
+| `ktask_version` | TEXT | yes | The ktask release that recorded the step: the one that ran it, or that reused an earlier check result. NULL on steps older than the column. |
+| `prompt_hash` | TEXT | yes | SHA-256 of an AI turn's prompt template: the supervisor's rules for the role and the category or lens template before task content, evidence, paths and limits are filled in. Notes that depend on the run's state are not part of it. NULL for checks and for steps older than the column. |
 
 - PK `(id)`.
 - FK `(project_check_id, project_id)` → `project_checks(id, project_id)`.

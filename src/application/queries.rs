@@ -1282,7 +1282,7 @@ fn attempts(
             }
         }
         let mut steps = db.prepare_cached(
-            "SELECT s.role, s.state, s.report, coalesce(s.check_name,c.name), s.passed_count, s.failed_count, s.ignored_count, s.provider, s.model, l.lens, s.check_report
+            "SELECT s.role, s.state, s.report, coalesce(s.check_name,c.name), s.passed_count, s.failed_count, s.ignored_count, s.provider, s.model, l.lens, s.check_report, s.ktask_version, s.prompt_hash
              FROM attempt_steps s LEFT JOIN project_checks c ON c.id=s.project_check_id
              LEFT JOIN lens_reviews l ON l.step_id=s.id
              WHERE s.attempt_id = ?1 ORDER BY s.ordinal",
@@ -1320,6 +1320,8 @@ fn attempts(
                         }),
                         None => None,
                     },
+                    ktask_version: r.get(11)?,
+                    prompt_hash: r.get(12)?,
                 })
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;

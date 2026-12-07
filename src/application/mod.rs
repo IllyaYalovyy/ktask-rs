@@ -388,6 +388,10 @@ pub struct Step {
     pub counts: Option<CheckCounts>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub check_report: Option<check_report::Report>,
+    /// The ktask release that recorded the step; null on steps older than the record.
+    pub ktask_version: Option<String>,
+    /// SHA-256 of the AI turn's prompt template; null for checks and older steps.
+    pub prompt_hash: Option<String>,
 }
 #[derive(Clone, Copy, Debug, Serialize, PartialEq, Eq)]
 pub struct CheckCounts {

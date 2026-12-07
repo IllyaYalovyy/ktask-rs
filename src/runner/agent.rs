@@ -5,7 +5,7 @@ use crate::{
         categories::Category,
         execution::Run,
         lenses::Lens,
-        prompt::{self, Callback, Turn, compose},
+        prompt::{self, Callback, TemplateHash, Turn, compose},
         repair_round,
     },
     storage::{Error, Result},
@@ -556,7 +556,7 @@ pub fn prompt(
     scratch: (u64, u64),
 ) -> Result<String> {
     let turn = Turn::parse(role);
-    let callback = matches!(turn, Turn::Execution | Turn::Repair).then_some(Callback {
+    let callback = turn.files_follow_ups().then_some(Callback {
         scratch,
         supervisor,
         project,
@@ -576,6 +576,17 @@ pub fn prompt(
         callback.as_ref(),
     )
     .map(|prompt| prompt.text())
+}
+/// The template behind a turn of `role`: a nudge replaces the role's or the lens's prompt.
+pub fn template(run: &Run, role: &str, nudged: bool, lens: Option<&Lens>) -> TemplateHash {
+    if nudged {
+        return TemplateHash::of(&nudge(role, ""));
+    }
+    let category = run.effective_category();
+    match lens {
+        Some(lens) => TemplateHash::of_lens(&category, lens),
+        None => TemplateHash::of_turn(Turn::parse(role), &category),
+    }
 }
 /// The prompt of one specialist review turn of `run`.
 pub fn lens_prompt(run: &Run, lens: &Lens, context: &str) -> Result<String> {

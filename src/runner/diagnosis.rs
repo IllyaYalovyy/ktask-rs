@@ -4,7 +4,7 @@ use super::{
     Context, Outcome,
     backoff::{self, Notice},
     cycle,
-    judge::read_only_turn,
+    judge::{Request, read_only_turn},
     turn::operational_failure,
 };
 use crate::{
@@ -12,7 +12,7 @@ use crate::{
         Service,
         execution::Run,
         progress::{BASELINE_FAILURE_NOTE, Phase, Progress},
-        prompt::{self, Turn},
+        prompt::{self, TemplateHash, Turn},
         stop::CHECK_TIMEOUT_DIAGNOSIS_LIMIT,
     },
     storage::Result,
@@ -84,9 +84,11 @@ pub(super) fn diagnose(
         inquiry.context,
         ctx.paths.executable.display()
     );
+    let category = run.effective_category();
+    let template = TemplateHash::of_turn(inquiry.turn, &category);
     let prompt = prompt::compose(
         inquiry.turn,
-        &run.effective_category(),
+        &category,
         &prompt::Task {
             title: &run.definition.title,
             goal: &run.definition.goal,
@@ -103,7 +105,10 @@ pub(super) fn diagnose(
         ctx,
         inquiry.notice,
         operational_failure,
-        |service, ctx| judge_once(service, run, ctx, &prompt, &schema, inquiry.names),
+        |service, ctx| {
+            let request = (prompt.clone(), schema.clone(), template.clone());
+            judge_once(service, run, ctx, request, inquiry.names)
+        },
     )?;
     if let Some(outcome) = ctx.deadline_outcome(run) {
         return Ok(Diagnosed::Stop(outcome));
@@ -180,8 +185,7 @@ pub(super) fn judge_once(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
-    prompt: &str,
-    schema: &Value,
+    request: Request,
     names: (&str, &str),
 ) -> Result<Outcome> {
     #[derive(Deserialize)]
@@ -190,13 +194,7 @@ pub(super) fn judge_once(
         judgment: Judgment,
     }
 
-    let (step, stream, outcome) = read_only_turn(
-        service,
-        run,
-        ctx,
-        names,
-        (prompt.to_owned(), schema.clone()),
-    )?;
+    let (step, stream, outcome) = read_only_turn(service, run, ctx, names, request)?;
     if let Some(outcome) = outcome {
         return Ok(outcome);
     }

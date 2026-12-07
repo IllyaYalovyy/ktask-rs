@@ -17,6 +17,7 @@ use crate::{
         execution::{Run, Step},
         preferences::PlannerApproval,
         progress::REMEDIATOR_TURNS,
+        prompt::{self, TemplateHash},
         stop::REMEDIATION_EXHAUSTED,
     },
     instance::Paths,
@@ -110,7 +111,11 @@ fn remediate_once(
         run,
         ctx,
         ("remediator", "Remediation"),
-        (agent::judge_prompt(run, &evidence)?, agent::judge_schema()),
+        (
+            agent::judge_prompt(run, &evidence)?,
+            agent::judge_schema(),
+            TemplateHash::of_turn(prompt::Turn::Judge, &run.effective_category()),
+        ),
         Access::Write,
         false,
     )?;
@@ -168,13 +173,17 @@ fn remediate_once(
     })
 }
 
+/// What a remediation turn is asked: its prompt, the response schema and the template the
+/// prompt was built from.
+pub(super) type Request = (String, serde_json::Value, TemplateHash);
+
 /// Run a read-only remediation turn using the configured provider.
 pub(super) fn read_only_turn(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
     scope: (&str, &str),
-    request: (String, serde_json::Value),
+    request: Request,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
     remediation_turn(service, run, ctx, scope, request, Access::ReadOnly, false)
 }
@@ -185,7 +194,7 @@ pub(super) fn dependency_turn(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
-    request: (String, serde_json::Value),
+    request: Request,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
     remediation_turn(
         service,
@@ -204,7 +213,7 @@ fn remediation_turn(
     run: &Run,
     ctx: &mut Context<'_>,
     (scope, label): (&str, &str),
-    (mut prompt, schema): (String, serde_json::Value),
+    (mut prompt, schema, template): Request,
     access: Access,
     independent: bool,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
@@ -217,9 +226,9 @@ fn remediation_turn(
     }
     let scope = format!("{}#{scope}", provider.auth_scope()?);
     let step = if independent {
-        service.start_independent_step(run, "remediation", model, &scope)?
+        service.start_independent_step(run, "remediation", model, &scope, &template)?
     } else {
-        service.start_ai_step(run, "remediation", model, &scope, false)?
+        service.start_ai_step(run, "remediation", model, &scope, false, &template)?
     };
     let mut stream = provider::Stream::new(provider);
     let notice = format!(

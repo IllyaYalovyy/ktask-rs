@@ -2,7 +2,7 @@ use crate::support::{self, Result, Terminal, copy, copy_key, drag, location, mou
 use ktask_rs_mk3::{
     application::{
         Actor, ActorKind, Definition, EvidenceCursor, EvidenceSearch, Kind, ModelConfig, Service,
-        VersionedTask, transfer,
+        VersionedTask, prompt::TemplateHash, transfer,
     },
     storage::{Database, Error},
 };
@@ -1841,7 +1841,14 @@ fn recovered_open_intervals_and_json_timing_remain_fixed() -> Result {
         model: "fixture-model".into(),
         effort: None,
     };
-    writer.start_ai_step(&run, "execution", &model, "fixture", false)?;
+    writer.start_ai_step(
+        &run,
+        "execution",
+        &model,
+        "fixture",
+        false,
+        &TemplateHash::of("fixture"),
+    )?;
     let db = Database::open_in(&root.join("state/ktask-dev"))?;
     let start = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)?
@@ -1898,7 +1905,14 @@ fn running_step_and_token_expansion_stay_visible_at_minimum_size() -> Result {
         model: "fixture-model".into(),
         effort: None,
     };
-    writer.start_ai_step(&run, "execution", &model, "fixture", false)?;
+    writer.start_ai_step(
+        &run,
+        "execution",
+        &model,
+        "fixture",
+        false,
+        &TemplateHash::of("fixture"),
+    )?;
     let db = Database::open_in(&root.join("state/ktask-dev"))?;
     db.connection().execute(
         "UPDATE model_calls SET input_tokens=123456789012,cache_read_tokens=98765432109,cache_write_tokens=87654321098,output_tokens=76543210987 WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id=?1)",
@@ -2357,7 +2371,14 @@ fn history_opens_each_attempt_review_and_failure_without_log_scrolling() -> Resu
         format!("First review finding\n{}", "review detail\n".repeat(60)),
         "Second review finding".to_owned(),
     ] {
-        let step = writer.start_ai_step(&run, "review", &model, "fixture", false)?;
+        let step = writer.start_ai_step(
+            &run,
+            "review",
+            &model,
+            "fixture",
+            false,
+            &TemplateHash::of("fixture"),
+        )?;
         writer.finish_step(&step, false, &finding)?;
     }
     writer.finish_run(
@@ -2811,6 +2832,7 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
         original.models[0].as_ref().unwrap(),
         "pinned-inputs",
         false,
+        &TemplateHash::of("fixture"),
     )?;
     let session = step.session.unwrap();
     writer.record_session(&step, "original-provider-session")?;
@@ -3417,7 +3439,14 @@ fn failed_task(root: &Path) -> Result<(i64, i64)> {
             model: "fixture-model".into(),
             effort: None,
         };
-        let step = service.start_ai_step(&run, role, &model, "fixture", false)?;
+        let step = service.start_ai_step(
+            &run,
+            role,
+            &model,
+            "fixture",
+            false,
+            &TemplateHash::of("fixture"),
+        )?;
         service.criterion(&run, &step, 1, false, &format!("{role} criterion evidence"))?;
         service.finish_step(&step, false, &format!("{role} structured finding"))?;
     }
@@ -7442,7 +7471,14 @@ fn history_keeps_earlier_pushes_and_labels_unchanged_verified_revisions() -> Res
         model: "fixture-judge".into(),
         effort: None,
     };
-    let validation = writer.start_ai_step(&run, "validation", &model, "fixture", false)?;
+    let validation = writer.start_ai_step(
+        &run,
+        "validation",
+        &model,
+        "fixture",
+        false,
+        &TemplateHash::of("fixture"),
+    )?;
     writer.finish_step(&validation, true, "Verified existing HEAD")?;
     writer.finish_run(
         &run,

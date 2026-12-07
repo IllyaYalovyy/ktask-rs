@@ -1,5 +1,6 @@
 //! The remediation model settles prerequisites before execution can wait for the owner.
 use super::{Context, Outcome, judge::dependency_turn, process, sandbox, turn::role_model};
+use crate::application::prompt::TemplateHash;
 use crate::{
     application::{
         Service,
@@ -137,7 +138,11 @@ fn resolve_pending(
             serde_json::to_string(&run.definition.criteria).expect("criteria serialization"),
             ctx.paths.executable.display(),
         );
-        let turn = dependency_turn(service, run, ctx, (prompt, schema()));
+        let template = TemplateHash::of(&format!(
+            "{INSTRUCTIONS}\n{}",
+            crate::application::prompt::VERSION_REQUIREMENT
+        ));
+        let turn = dependency_turn(service, run, ctx, (prompt, schema(), template));
         let mut model = None;
         let mut result_step = None;
         let resolution = match turn {

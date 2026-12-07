@@ -5,11 +5,16 @@ use crate::{
         Service,
         execution::{ObserverHandoff, Run},
         progress::REPAIR_ROUNDS,
+        prompt::TemplateHash,
         session::{recovery_blocker, recovery_repair_key},
         stop::unresolvable,
     },
     storage::{Error, Result},
 };
+
+/// The fixed wording of the recovery question, before and after the run's own limits.
+const QUESTION: &str = "Can the supervisor reasonably resolve this issue and resume? Choose repair with a concrete workspace repair plan, extend to retry if the external condition can have cleared, or escalate only if no feasible authorized recovery remains. Explain why. Preserve work, repository identity, configured branch, hooks and verification.";
+const BOUNDS: &str = "The worker cannot change delivery policy or publish. Never repeat an ineffective plan without new evidence.";
 
 /// A delivery failure retains its attempt and checkpoint. Ask the remediation
 /// model before yielding to the owner, then reconcile Git again after a repair.
@@ -101,9 +106,10 @@ pub(super) fn run(
                 .attempt_limit
                 .is_none_or(|limit| attempts_used < limit);
         let mut instructions = format!(
-            "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nPrevious recovery: {previous}\nCan the supervisor reasonably resolve this issue and resume? Choose repair with a concrete workspace repair plan, extend to retry if the external condition can have cleared, or escalate only if no feasible authorized recovery remains. Explain why. Preserve work, repository identity, configured branch, hooks and verification. Workspace repair available within the attempt budget: {repair_available}. The worker cannot change delivery policy or publish. Never repeat an ineffective plan without new evidence.",
+            "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nPrevious recovery: {previous}\n{QUESTION} Workspace repair available within the attempt budget: {repair_available}. {BOUNDS}",
             run.definition.title, run.definition.goal
         );
+        let template = TemplateHash::of(&format!("{QUESTION}\n{BOUNDS}"));
         let network_can_recover = matches!(
             outcome,
             Outcome::Failed("transport", _)
@@ -128,8 +134,11 @@ pub(super) fn run(
                     service,
                     run,
                     ctx,
-                    &instructions,
-                    &diagnosis::schema(repair_available, true),
+                    (
+                        instructions.clone(),
+                        diagnosis::schema(repair_available, true),
+                        template.clone(),
+                    ),
                     ("supervisor-diagnosis", "Diagnosing supervisor stop"),
                 ) {
                     Ok(decision) => decision,
