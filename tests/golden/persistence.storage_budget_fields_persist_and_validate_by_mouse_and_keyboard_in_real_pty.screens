@@ -11,9 +11,9 @@
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 1024000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Default review len│reusable SQLite: 0 · protected: 1024000 bytes                               │                    │
-│  Planning model: cl│SQLite: 950272 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Project profile: N│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
+│  Planning model: cl│SQLite: 978944 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │  Review model: clau│referenced by reused checks · 0 bytes of open work                          │                    │
 │  Validation model: │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -54,9 +54,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 1024000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Default review len│reusable SQLite: 0 · protected: 1024000 bytes                               │                    │
-│  Planning model: cl│SQLite: 950272 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Project profile: N│Allocated: 1052672 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1052672 bytes                               │                    │
+│  Planning model: cl│SQLite: 978944 · WAL: 40960 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
 │  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
 │  Review model: clau│referenced by reused checks · 0 bytes of open work                          │                    │
 │  Validation model: │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
@@ -97,27 +97,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 1032192 bytes in 10 files/directories · eligible files: 0 ·      │                    │
-│  Default review len│reusable SQLite: 0 · protected: 1032192 bytes                               │                    │
-│  Planning model: cl│SQLite: 950272 · WAL: 49152 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
-│  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
-│  Review model: clau│referenced by reused checks · 0 bytes of open work                          │                    │
-│  Validation model: │Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
-│  Remediation model:│                                                                            │                    │
-│  Work categories: 0│Retain completed attempts (days)                                            │                    │
-│  Review lens overri│30▏                                                                         │                    │
-│  Build cache: Off  │Action                                                                      │                    │
-│  scratch_bytes: 429│< Save policy >   click / Space to change                                   │                    │
-│  scratch_entries: 2│Maximum allocated bytes                                                     │                    │
-│  artifact_file_byte│2097152                                                                     │                    │
-│  artifact_attempt_b│Maximum files and directories                                               │                    │
-│  artifact_attempt_f│500                                                                         │                    │
-│  output_bytes: 6710│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
-│  output_rows: 10000│                                                                            │                    │
-│  runner_log_bytes: │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│  Project profile: N│Allocated: 1060864 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Default review len│reusable SQLite: 0 · protected: 1060864 bytes · WORK PAUSED AT CAPACITY     │                    │
+│  Planning model: cl│RESERVE                                                                     │                    │
+│  Execution model: c│SQLite: 978944 · WAL: 49152 · runner logs: 0 · evidence: 0 · directories: 4 │                    │
+│  Review model: clau│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
+│  Validation model: │referenced by reused checks · 0 bytes of open work                          │                    │
+│  Remediation model:│Other links retain 0 allocated bytes after eligible paths are removed.      │                    │
+│  Work categories: 0│                                                                            │                    │
+│  Review lens overri│Retain completed attempts (days)                                            │                    │
+│  Build cache: Off  │30▏                                                                         │                    │
+│  scratch_bytes: 429│Action                                                                      │                    │
+│  scratch_entries: 2│< Save policy >   click / Space to change                                   │                    │
+│  artifact_file_byte│Maximum allocated bytes                                                     │                    │
+│  artifact_attempt_b│2097152                                                                     │                    │
+│  artifact_attempt_f│Maximum files and directories                                               │                    │
+│  output_bytes: 6710│500                                                                         │                    │
+│  output_rows: 10000│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│  runner_log_bytes: │                                                                            │                    │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │Mouse                                                                                                                 │
@@ -168,9 +168,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
 │› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
 │  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Agent netw│Allocated: 1040384 bytes in 10 files/directories · eligible files: 0 ·      │             │
-│  Check befo│reusable SQLite: 0 · protected: 1040384 bytes                               │             │
-│  Delivery: │SQLite: 950272 · WAL: 57344 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│  Agent netw│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Check befo│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
+│  Delivery: │SQLite: 978944 · WAL: 57344 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Project ch│referenced by reused checks · 0 bytes of open work                          │             │
 │  Project pr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -201,9 +201,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
 │› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
 │  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Agent netw│Allocated: 1040384 bytes in 10 files/directories · eligible files: 0 ·      │             │
-│  Check befo│reusable SQLite: 0 · protected: 1040384 bytes                               │             │
-│  Delivery: │SQLite: 950272 · WAL: 57344 · runner logs: 0 · evidence: 0 · directories: 4 │             │
+│  Agent netw│Allocated: 1069056 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Check befo│reusable SQLite: 0 · protected: 1069056 bytes                               │             │
+│  Delivery: │SQLite: 978944 · WAL: 57344 · runner logs: 0 · evidence: 0 · directories: 4 │             │
 │  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Project ch│referenced by reused checks · 0 bytes of open work                          │             │
 │  Project pr│Other links retain 0 allocated bytes after eligible paths are removed.      │             │
@@ -233,10 +233,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑╭ Storage retention ─────────────────────────────────────────────────────────╮  [Enter Edit]
 ╭ Config · Th│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │─────────────╮
 │› Mouse: Ena│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Planner ap│Allocated: 5234688 bytes in 11 files/directories · eligible files: 0 ·      │             │
-│  Agent netw│reusable SQLite: 0 · protected: 5234688 bytes · WORK PAUSED AT CAPACITY     │             │
+│  Planner ap│Allocated: 5263360 bytes in 11 files/directories · eligible files: 0 ·      │             │
+│  Agent netw│reusable SQLite: 0 · protected: 5263360 bytes · WORK PAUSED AT CAPACITY     │             │
 │  Check befo│RESERVE                                                                     │             │
-│  Delivery: │SQLite: 950272 · WAL: 57344 · runner logs: 4194304 · evidence: 0 ·          │             │
+│  Delivery: │SQLite: 978944 · WAL: 57344 · runner logs: 4194304 · evidence: 0 ·          │             │
 │  Storage: t│directories: 4                                                              │             │
 │  Project ch│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
 │  Project pr│referenced by reused checks · 0 bytes of open work                          │             │

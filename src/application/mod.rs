@@ -76,6 +76,7 @@ pub(crate) mod direction;
 pub mod discussion;
 pub mod execution;
 pub(crate) mod explanation;
+pub mod interventions;
 pub(crate) mod knowledge;
 pub mod lenses;
 pub mod lifecycle;
@@ -312,6 +313,8 @@ pub struct Attempt {
     pub active_ms: i64,
     /// Live waits advance until the attempt finishes; closed intervals remain fixed.
     pub waiting_ms: i64,
+    #[serde(flatten)]
+    pub owner: interventions::OwnerEffort,
     pub usage: usage_report::UsageTotals,
     pub role_usage: Vec<usage_report::RoleUsage>,
     pub wait_reason: Option<String>,
@@ -418,6 +421,8 @@ pub struct Task {
     pub revisions: Vec<Revision>,
     pub attempts: Vec<Attempt>,
     pub attempts_used: i64,
+    /// Owner effort on the task, over all its attempts and before the first one.
+    pub owner: interventions::OwnerEffort,
     /// Whether a remediator turn was recorded on any attempt of this task.
     pub remediated: bool,
     /// Attempts before this count belong to earlier runs; Run and Retry restart the limits.
@@ -641,6 +646,9 @@ impl Service {
             vacuum_failure: None,
             reported_evidence: Default::default(),
         }
+    }
+    pub(crate) fn actor(&self) -> &Actor {
+        &self.actor
     }
     pub fn set_actor(&mut self, actor: Actor) -> Result<()> {
         require(!actor.name.trim().is_empty(), "Actor name is required")?;

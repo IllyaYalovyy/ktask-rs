@@ -1108,7 +1108,10 @@ fn queue_review_runner_pause_interrupts_idle_preparation_and_run_retries_it() ->
     let pause = f.bounded_output(f.process().arg("pause"), "pause while preparing drafts")?;
     assert!(pause.status.success(), "{pause:?}");
     assert!(runner.0.wait()?.success());
-    assert_eq!(f.ok(&["show", "2"])?, draft);
+    let stopped = f.ok(&["show", "2"])?;
+    // The pause itself is one owner action on the current draft.
+    assert_kept(&draft, &stopped, 1);
+    assert!(stopped["owner_wait_ms"].as_i64() > Some(0), "{stopped}");
     let events = f.ok(&["events", "--limit", "100"])?;
     assert!(events["events"].as_array().unwrap().iter().any(|event| {
         event["kind"] == "queue_review.progress"
@@ -1147,7 +1150,9 @@ fn queue_review_runner_retries_a_draft_edited_during_preparation() -> Result {
     release_review(&f)?;
     support::eventually("stale preparation exits", || Ok(runner.0.try_wait()?))?;
     assert!(runner.0.wait()?.success());
-    assert_eq!(f.ok(&["show", "2"])?, edited);
+    let stopped = f.ok(&["show", "2"])?;
+    assert_kept(&edited, &stopped, 0);
+    assert!(stopped["owner_wait_ms"].as_i64() > Some(0), "{stopped}");
     let mut decision = cleanup_revision(2);
     decision["revision"] = json!(2);
     reply(&f, review_with_decisions(vec![decision]))?;

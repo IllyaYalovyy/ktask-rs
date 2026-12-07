@@ -3,7 +3,11 @@
 //! ever left running against a task that moved on.
 use super::{Workspace, queue_review, registration, supervisor_alive, workspace};
 use crate::{
-    application::{Service, Task, VersionedTask, lifecycle::State, require},
+    application::{
+        Service, Task, VersionedTask,
+        lifecycle::{Action, State},
+        require,
+    },
     instance::Paths,
     storage::{Error, Result},
 };
@@ -209,11 +213,26 @@ pub fn stop(
     target: VersionedTask,
     reason: &str,
 ) -> Result<Saved> {
+    stop_as(service, paths, target, Action::Stop, reason)
+}
+
+/// Stop, recorded as the owner's `action`: Stop itself, or the Restart it begins.
+fn stop_as(
+    service: &mut Service,
+    paths: &Paths,
+    target: VersionedTask,
+    action: Action,
+    reason: &str,
+) -> Result<Saved> {
     if live_target(service, target)? {
-        return defer_and_wait(service, target, "stop", reason);
+        return defer_and_wait(service, target, action, reason);
     }
     let (target, saved) = halt(service, target)?;
-    service.stop_task(target, reason)?;
+    if action == Action::Restart {
+        service.stop_for_restart(target, reason)?;
+    } else {
+        service.stop_task(target, reason)?;
+    }
     if service
         .execution_session()?
         .is_some_and(|s| s.state == "stopped")
@@ -232,10 +251,11 @@ pub fn restart(
     reason: &str,
 ) -> Result<Saved> {
     service.require_restart(target)?;
-    stop(
+    stop_as(
         service,
         paths,
         target,
+        Action::Restart,
         if reason.trim().is_empty() {
             "Restart requested"
         } else {
@@ -248,7 +268,7 @@ pub fn restart(
 /// commit them before marking done to keep them in the tree.
 pub fn mark_done(service: &mut Service, target: VersionedTask, reason: &str) -> Result<Saved> {
     if live_target(service, target)? {
-        return defer_and_wait(service, target, "done", reason);
+        return defer_and_wait(service, target, Action::MarkDone, reason);
     }
     let (target, saved) = halt(service, target)?;
     service.mark_done(target, reason)?;
@@ -279,10 +299,15 @@ fn live_target(service: &mut Service, target: VersionedTask) -> Result<bool> {
 fn defer_and_wait(
     service: &mut Service,
     target: VersionedTask,
-    action: &str,
+    action: Action,
     reason: &str,
 ) -> Result<Saved> {
     service.request_control(target, action, reason)?;
+    let stored = if action == Action::MarkDone {
+        "done"
+    } else {
+        "stop"
+    };
     wait_for_exit(service)?;
     // The runner normally completes this while holding the lease. If it died after the
     // request, the caller claims the released lease and completes the recorded intent.
@@ -293,7 +318,7 @@ fn defer_and_wait(
         .pending_control()?
         .ok_or_else(|| Error::Conflict("Control receipt disappeared".into()))?;
     require(
-        pending.completed && pending.task == target.id && pending.action == action,
+        pending.completed && pending.task == target.id && pending.action == stored,
         "Control did not complete",
     )?;
     Ok(Saved {

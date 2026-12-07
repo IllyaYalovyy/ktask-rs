@@ -28,6 +28,8 @@ mod discussion;
 mod knowledge;
 #[path = "limits.rs"]
 mod limits;
+#[path = "owner_effort.rs"]
+mod owner_effort;
 #[path = "queue_review.rs"]
 mod queue_review;
 #[path = "repair_summaries.rs"]
@@ -4688,8 +4690,10 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         } else {
             terminal.send("3")?;
         }
+        // The session stops when task #1 completes; the header settles once the runner exits.
         let history = terminal.screen("blocked delivery recovered history", |screen| {
-            screen.contains("History · 1 shown")
+            screen.contains(" : ○ #2 ")
+                && screen.contains("History · 1 shown")
                 && screen.contains("Keep blocked outcome")
                 && screen.contains("Done")
         })?;
@@ -9141,6 +9145,28 @@ mod providers;
 mod settings;
 #[path = "step_provenance.rs"]
 mod step_provenance;
+/// Asserts that the task or attempt record `after` still holds everything in `before`. Only
+/// owner effort moves: `actions` more owner interventions, and a wait that never runs back.
+fn assert_kept(before: &Value, after: &Value, actions: i64) {
+    let split = |record: &Value| {
+        let mut record = record.clone();
+        let fields = record.as_object_mut().unwrap();
+        let mut take = |name| {
+            fields
+                .remove(name)
+                .and_then(|value| value.as_i64())
+                .unwrap()
+        };
+        let effort = (take("interventions"), take("owner_wait_ms"));
+        (record, effort)
+    };
+    let (before, (counted, waited)) = split(before);
+    let (after, (count, wait)) = split(after);
+    assert_eq!(after, before);
+    assert_eq!(count, counted + actions);
+    assert!(wait >= waited, "owner wait fell from {waited} to {wait}");
+}
+
 pub(super) struct Fixture {
     pub(super) scratch: support::Sandbox,
     pub(super) root: PathBuf,
@@ -10363,15 +10389,26 @@ esac"#,
     }
     /// The pid of this fixture's detached supervisor.
     fn supervisor_pid(&self) -> Result<i32> {
+        self.detached_supervisor()?
+            .ok_or_else(|| "no detached supervisor for this fixture".into())
+    }
+    fn detached_supervisor(&self) -> Result<Option<i32>> {
         let project = self.root.to_string_lossy().into_owned();
         for entry in fs::read_dir("/proc")?.flatten() {
             let cmdline = fs::read(entry.path().join("cmdline")).unwrap_or_default();
             let cmdline = String::from_utf8_lossy(&cmdline).replace('\0', " ");
             if cmdline.contains(&project) && cmdline.contains(" run --notify") {
-                return Ok(entry.file_name().to_string_lossy().parse()?);
+                return Ok(Some(entry.file_name().to_string_lossy().parse()?));
             }
         }
-        Err("no detached supervisor for this fixture".into())
+        Ok(None)
+    }
+    /// The supervisor still archives transcripts and prepares drafts after the queue stops;
+    /// this waits until it has exited.
+    fn supervisor_exited(&self) -> Result {
+        support::eventually("detached supervisor exited", || {
+            Ok(self.detached_supervisor()?.is_none().then_some(()))
+        })
     }
     fn no_scratch(&self) -> Result {
         let root = self.scratch.path().join("cache/ktask-dev/workers");
@@ -14168,7 +14205,9 @@ fn escaped_descendants_are_stopped_and_duplicate_runners_are_rejected() -> Resul
 fn real_tui_question_answer_mouse_and_keyboard_automatically_resume() -> Result {
     fn stable_evidence(mut attempts: Value) -> Value {
         for attempt in attempts.as_array_mut().unwrap() {
-            attempt.as_object_mut().unwrap().remove("waiting_ms");
+            let fields = attempt.as_object_mut().unwrap();
+            fields.remove("waiting_ms");
+            fields.remove("owner_wait_ms");
             for role in attempt["role_usage"].as_array_mut().unwrap() {
                 role.as_object_mut().unwrap().remove("provider_elapsed_ms");
             }
@@ -14224,6 +14263,11 @@ fn real_tui_question_answer_mouse_and_keyboard_automatically_resume() -> Result 
                 .as_i64()
                 .unwrap()
                 >= waiting_task["attempts"][0]["waiting_ms"].as_i64().unwrap()
+        );
+        assert!(
+            after_rejected["attempts"][0]["owner_wait_ms"].as_i64()
+                > waiting_task["attempts"][0]["owner_wait_ms"].as_i64(),
+            "{after_rejected}"
         );
         for (before_role, after_role) in waiting_task["attempts"][0]["role_usage"]
             .as_array()
@@ -15470,7 +15514,9 @@ fn failed_current_with_a_dead_workers_marker_retries_without_losing_attempts() -
         assert_eq!(after["state"], "done");
         let attempts = after["attempts"].as_array().unwrap();
         let earlier = before["attempts"].as_array().unwrap();
-        assert_eq!(&attempts[..earlier.len()], &earlier[..]);
+        let (retried, older) = earlier.split_last().unwrap();
+        assert_eq!(&attempts[..older.len()], older);
+        assert_kept(retried, &attempts[older.len()], 1);
         assert_eq!(attempts.len(), earlier.len() + 1);
         t.send("q")?;
         t.finish()?;
@@ -16992,10 +17038,9 @@ fn legacy_execution_session_keeps_its_current_task_and_stops_after_resume() -> R
     f.supervisor_stopped()?;
     let mut before = f.ok(&["show", "1"])?;
     assert_eq!(before["state"], "paused");
-    before["attempts"][0]
-        .as_object_mut()
-        .unwrap()
-        .remove("waiting_ms");
+    let timers = before["attempts"][0].as_object_mut().unwrap();
+    timers.remove("waiting_ms");
+    let owner_waited = timers.remove("owner_wait_ms").unwrap().as_i64();
 
     // Recreate a database written by the previous schema, with the same ledger
     // and live definition. Neither opening process can observe a half-upgrade.
@@ -17037,10 +17082,9 @@ fn legacy_execution_session_keeps_its_current_task_and_stops_after_resume() -> R
         let mut reply: Value = serde_json::from_slice(&output.stdout)?;
         let task = &mut reply["data"];
         assert_eq!(task["stop_after_completion"], true);
-        task["attempts"][0]
-            .as_object_mut()
-            .unwrap()
-            .remove("waiting_ms");
+        let timers = task["attempts"][0].as_object_mut().unwrap();
+        timers.remove("waiting_ms");
+        assert!(timers.remove("owner_wait_ms").unwrap().as_i64() >= owner_waited);
         assert_eq!(task["attempts"], before["attempts"]);
     }
     drop(db);
@@ -19411,7 +19455,7 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         );
         let recovered = f.ok(&["show", "1"])?;
         assert_eq!(recovered["status"], "succeeded");
-        assert_eq!(recovered["attempts"][0], first_attempt);
+        assert_kept(&first_attempt, &recovered["attempts"][0], 1);
         assert_eq!(recovered["attempts"].as_array().unwrap().len(), 2);
         assert!(
             recovered["attempts"][1]["active_ms"].as_i64().unwrap() < limit,
@@ -20658,6 +20702,7 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         );
         t.send("q")?;
         t.finish()?;
+        f.supervisor_exited()?;
         f.no_scratch()?;
     }
     Ok(())

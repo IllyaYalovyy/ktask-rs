@@ -172,6 +172,11 @@ Provider and process-launch failures retain bounded retries and the infrastructu
 `ktask stats` reports
 cost to result (time, new and cached tokens, repair rounds) per delivered task by execution
 model.
+It also measures owner effort: `show --json` carries `interventions` (actions a human owner
+took) and `owner_wait_ms` (time work waited on the owner) for the task and each attempt, and
+`stats --json` carries both totals plus `owner_effort_per_delivered_task` (`tasks`, and the
+average `interventions` and `owner_wait_ms`, null until a task is delivered). Actions issued
+with `--actor-kind ai` are not counted.
 
 The **remediator** takes over when the normal loop does not finish: blockers remain after ten
 repair rounds, checks keep failing, or an attempt failed. It is a turn of the remediation model

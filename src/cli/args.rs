@@ -374,6 +374,8 @@ pub enum Command {
         background: bool,
         #[arg(long, hide = true)]
         notify: bool,
+        #[arg(long, hide = true, requires = "notify")]
+        restarted: bool,
         /// Internal handoff after an intervention in an existing queue session.
         #[arg(long, hide = true)]
         continue_session: bool,

@@ -1,6 +1,7 @@
 //! Task-owned discussion, revision-scoped planner input, and attempt-scoped delivery receipts.
 use super::{
     execution::{Run, Step},
+    interventions::{self, Intervention},
     knowledge::{Audience, used_notice},
     *,
 };
@@ -335,6 +336,7 @@ impl Service {
                 [task],
                 |row| row.get(0),
             )?;
+        interventions::record(&tx, self.project_id, task, &self.actor, Intervention::Reply)?;
         tx.commit()?;
         Ok(Posted {
             topic,
@@ -376,6 +378,15 @@ impl Service {
             params![task, message],
             |r| r.get(0),
         )?;
+        if inserted > 0 {
+            interventions::record(
+                &tx,
+                self.project_id,
+                task,
+                &self.actor,
+                Intervention::Promote,
+            )?;
+        }
         tx.commit()?;
         Ok(Promoted {
             topic: id,

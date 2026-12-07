@@ -87,6 +87,7 @@ fn continue_session_inner(
         )
         || service.open_question(task.id)?.is_some()
     {
+        service.await_owner(task.id)?;
         return Ok(false);
     }
     if intervention {
@@ -138,13 +139,18 @@ pub(crate) fn background_from_terminal(
     service: &mut Service,
     paths: &Paths,
     previous: Option<&ExecutionSession>,
+    restarted: bool,
 ) -> Result<TerminalLaunch> {
     if let Some(previous) = previous
         && let Some(launch) = terminal_queue_start(service, paths, previous)?
     {
         return Ok(launch);
     }
-    match background(service, paths, false) {
+    let options = Options {
+        restarted,
+        ..Options::default()
+    };
+    match background_run(service, paths, &options) {
         Ok(()) => Ok(TerminalLaunch::Admitted),
         Err(error) => {
             if matches!(&error, Error::Conflict(message) if message == WORKSPACE_BUSY)
@@ -293,15 +299,24 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
         .spawn()?;
     let log_pipe = logger.stdin.take().expect("piped logger stdin");
     let mut command = Command::new(&paths.executable);
+    command.arg("--project").arg(service.project_root()?);
+    // The child records an explicit start as the intervention of whoever asked for it.
+    if !options.continue_session {
+        let actor = service.actor();
+        command
+            .args(["--actor-kind", actor.kind.as_str(), "--actor"])
+            .arg(&actor.name);
+    }
     command
-        .arg("--project")
-        .arg(service.project_root()?)
         .args(["run", "--notify"])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::from(log_pipe));
     if options.continue_session {
         command.arg("--continue-session");
+    }
+    if options.restarted {
+        command.arg("--restarted");
     }
     if let Some(claim) = &options.observed_launch {
         command

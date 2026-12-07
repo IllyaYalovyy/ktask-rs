@@ -36,6 +36,12 @@ impl Event {
 
 // Takeover survives interruption and retry. Read all attempts and distinguish the writable
 // remediator from read-only diagnoses, which also use the remediation role.
+fn task_columns() -> String {
+    format!(
+        "{TASK_COLUMNS}, {}",
+        super::interventions::effort_columns("task_id=t.id")
+    )
+}
 const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason,
     attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id,
     counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages,
@@ -77,6 +83,10 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
             new: r.get(14)?,
         },
         remediated: r.get(15)?,
+        owner: super::interventions::OwnerEffort {
+            interventions: r.get(16)?,
+            owner_wait_ms: r.get(17)?,
+        },
     })
 }
 fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
@@ -874,7 +884,8 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {TASK_COLUMNS} FROM task_details t WHERE project_id = ?1 AND id = ?2"
+                    "SELECT {} FROM task_details t WHERE project_id = ?1 AND id = ?2",
+                    task_columns()
                 ),
                 params![self.project_id, id],
                 task_row,
@@ -890,7 +901,8 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {TASK_COLUMNS} FROM current_tasks t WHERE project_id = ?1 AND id = ?2 AND status = 'ready'"
+                    "SELECT {} FROM current_tasks t WHERE project_id = ?1 AND id = ?2 AND status = 'ready'",
+                    task_columns()
                 ),
                 params![self.project_id, id],
                 task_row,
@@ -937,7 +949,10 @@ impl Service {
         let mut queue = Vec::new();
         let mut history = Vec::new();
         {
-            let mut stmt = tx.prepare_cached(&format!("SELECT {TASK_COLUMNS} FROM task_details t WHERE project_id = ?1 ORDER BY {TASK_ORDER}"))?;
+            let mut stmt = tx.prepare_cached(&format!(
+                "SELECT {} FROM task_details t WHERE project_id = ?1 ORDER BY {TASK_ORDER}",
+                task_columns()
+            ))?;
             let rows = stmt.query_map([self.project_id], task_row)?;
             for row in rows {
                 let mut task = row?;
@@ -1186,7 +1201,7 @@ fn attempts(
     historical_logs: bool,
     mut live: Option<&mut LiveOutput>,
 ) -> Result<Vec<Attempt>> {
-    let mut stmt = db.prepare_cached("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, (SELECT prompt FROM questions WHERE attempt_id = a.id AND state = 'open' ORDER BY id DESC LIMIT 1), EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0), a.observer_handoff, a.observer_blocker FROM attempts a WHERE task_id = ?1 ORDER BY number")?;
+    let mut stmt = db.prepare_cached(&format!("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, (SELECT prompt FROM questions WHERE attempt_id = a.id AND state = 'open' ORDER BY id DESC LIMIT 1), EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0), a.observer_handoff, a.observer_blocker, {} FROM attempts a WHERE task_id = ?1 ORDER BY number", super::interventions::effort_columns("task_id=a.task_id AND attempt_id=a.id")))?;
     let mut attempts = stmt
         .query_map([task], |r| {
             Ok(Attempt {
@@ -1197,6 +1212,10 @@ fn attempts(
                 failure_category: r.get(12)?,
                 active_ms: r.get(4)?,
                 waiting_ms: 0,
+                owner: super::interventions::OwnerEffort {
+                    interventions: r.get(17)?,
+                    owner_wait_ms: r.get(18)?,
+                },
                 usage: Default::default(),
                 role_usage: Vec::new(),
                 wait_reason: r.get(5)?,

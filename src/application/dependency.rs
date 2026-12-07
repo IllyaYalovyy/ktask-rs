@@ -1,7 +1,12 @@
 //! Durable local prerequisites and their resolution.
 use super::{
-    Service, VersionedTask, bump, commands::allowed, execution::Run, lifecycle, now_ms,
-    progress::Decision, require,
+    Service, VersionedTask, bump,
+    commands::allowed,
+    execution::Run,
+    interventions::{self, Intervention},
+    lifecycle, now_ms,
+    progress::Decision,
+    require,
 };
 use crate::instance::Paths;
 use crate::storage::{Error, Result};
@@ -329,7 +334,15 @@ impl Service {
                 && task.state() == lifecycle::State::Pending,
             "Declare prerequisites on the pending current task before execution",
         )?;
-        self.insert_requirement(task.id, None, None, Some(target.version), req, None)
+        let id = self.insert_requirement(task.id, None, None, Some(target.version), req, None)?;
+        interventions::record(
+            self.db.connection(),
+            self.project_id,
+            task.id,
+            &self.actor,
+            Intervention::Require,
+        )?;
+        Ok(id)
     }
 
     pub fn request_live_requirement(
@@ -840,16 +853,26 @@ impl Service {
                  WHERE id=?1 AND state='waiting' AND wait_reason='dependency'",
                 params![attempt, DECLINED_RESUME],
             )?;
-            if paused > 0 {
-                super::session::request_dependency_continuation(
+            // Without a continuing session the paused task still needs the owner.
+            if paused > 0
+                && super::session::request_dependency_continuation(
                     &tx,
                     self.project_id,
                     target.id,
                     now,
-                )?;
+                )?
+            {
+                interventions::end_wait(&tx, target.id, now)?;
             }
         }
         bump(&tx, target, now)?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::DeclineDependency,
+        )?;
         tx.commit()?;
         Ok(decline)
     }

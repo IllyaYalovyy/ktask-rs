@@ -332,8 +332,10 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         );
     }
     match cli.command {
-        Some(Command::Pause { all: true }) => return emit(pause_all::run(false)?, cli.json),
-        Some(Command::Shutdown) => return emit(pause_all::run(true)?, cli.json),
+        Some(Command::Pause { all: true }) => {
+            return emit(pause_all::run(false, &actor(cli))?, cli.json);
+        }
+        Some(Command::Shutdown) => return emit(pause_all::run(true, &actor(cli))?, cli.json),
         Some(Command::Projects) => return emit(projects(&instance.paths()?)?, cli.json),
         Some(Command::ProjectMove { id, ref folder }) => {
             return emit(project_move(instance, id, folder)?, cli.json);
@@ -554,7 +556,10 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             },
             reason,
         )?;
-        let options = crate::runner::Options::default();
+        let options = crate::runner::Options {
+            restarted: true,
+            ..Default::default()
+        };
         let message = if *background {
             crate::runner::background_run(&mut service, &paths, &options)?;
             "Runner started; inspect Current in the TUI".to_owned()
@@ -577,6 +582,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         storage_resume,
         recheck_dependency,
         raise,
+        restarted,
     } = command
     {
         if *notify {
@@ -610,6 +616,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             }
         }
         let options = crate::runner::Options {
+            restarted: *restarted,
             notify: *notify,
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),

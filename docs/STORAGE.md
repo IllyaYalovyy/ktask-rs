@@ -350,6 +350,10 @@ erDiagram
     tasks o|--o{ model_calls : "task_id, project_id"
     projects ||--o{ model_calls : "project_id"
     attempts ||--o{ questions : "attempt_id"
+    tasks ||--o{ owner_interventions : "task_id"
+    attempts o|--o{ owner_interventions : "attempt_id, task_id"
+    tasks ||--o{ owner_waits : "task_id"
+    attempts o|--o{ owner_waits : "attempt_id, task_id"
     attempts o|--o{ events : "attempt_id, task_id"
     tasks o|--o{ events : "task_id, project_id"
     projects ||--o{ events : "project_id"
@@ -1417,6 +1421,51 @@ also carries an eligible attempt across batches after its last artifact is prune
 
 - PK `(attempt_id)`.
 - FK `(attempt_id)` → `attempts(id)`.
+
+### owner_interventions
+
+One row per action a human owner took on a task, written with the action: approve, reject,
+edit, move, run, resume, retry, restart, pause, stop, mark done, stop after, cancel, supersede,
+copy, breakdown, answer, reply, promote, require, recheck and decline of a prerequisite. An AI
+actor's action is never recorded, and neither is an automatic continuation. One action is one
+row, including a Restart (stop, then start) and a Stop completed later by a running worker.
+Indexed by `ix_owner_interventions_task`.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Row identity. |
+| `task_id` | INTEGER | no | Task acted on. |
+| `attempt_id` | INTEGER | yes | The task's latest attempt when the owner acted; NULL before its first one. |
+| `action` | TEXT | no | What the owner did. |
+| `actor` | TEXT | no | Nonblank name of the human actor. |
+| `occurred_at_ms` | INTEGER | no | When the action was recorded. |
+
+- PK `(id)`.
+- FK `(task_id)` → `tasks(id)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
+
+### owner_waits
+
+Intervals in which work waited on the owner, apart from an attempt's active and provider-wait
+time. An interval opens when an attempt pauses, fails, asks a question or waits for a
+prerequisite (the `owner_wait_attempt_*` triggers record this; they change no task state), or
+when the queue reaches a draft, Human work or a storage reserve. It ends with the action that
+resolves it; an edit, a move or a reply leaves it open. An interval the supervisor resolves by
+itself (automatic recovery, a provider wait, inserted prerequisites) is deleted. A task has at
+most one open interval (`ux_owner_waits_open`); reads by task and attempt use
+`ix_owner_waits_task`.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Row identity. |
+| `task_id` | INTEGER | no | Waiting task. |
+| `attempt_id` | INTEGER | yes | The task's latest attempt when the wait began; NULL before its first one. |
+| `started_at_ms` | INTEGER | no | When work first needed the owner. |
+| `ended_at_ms` | INTEGER | yes | When the owner resolved it; NULL while it is still waiting. |
+
+- PK `(id)`.
+- FK `(task_id)` → `tasks(id)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 
 ### pending_controls
 

@@ -70,6 +70,8 @@ pub struct Options {
     pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
     pub dependency_recheck: Option<crate::application::VersionedTask>,
+    /// This run finishes a Restart, already recorded as the owner's one action.
+    pub restarted: bool,
     pub(crate) fixture_active_clock: bool,
 }
 

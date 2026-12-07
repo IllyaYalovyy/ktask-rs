@@ -1,3 +1,4 @@
+use super::interventions::{self, Intervention};
 use super::lifecycle::{Action, State};
 use super::*;
 use crate::storage::ordering;
@@ -438,6 +439,13 @@ impl Service {
             "task.superseded",
             reason,
         )?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Breakdown,
+        )?;
         tx.commit()?;
         Ok(ids)
     }
@@ -546,6 +554,7 @@ impl Service {
             ids.push(id);
         }
 
+        interventions::drop_wait(&tx, target.id)?;
         if let Some(first) = ids.first() {
             tx.execute("UPDATE attempt_delivery SET handoff_target=?2 WHERE handoff_target=?1 AND handoff_claimed_by IS NULL AND attempt_id IN (SELECT id FROM attempts WHERE project_id=?3 AND state IN ('failed','interrupted'))",params![target.id,first,self.project_id])?;
         }
@@ -691,6 +700,7 @@ impl Service {
                 },
             ),
         )?;
+        interventions::record(&tx, self.project_id, target.id, actor, Intervention::Edit)?;
         tx.commit()?;
         Ok(())
     }
@@ -784,6 +794,12 @@ impl Service {
                 self.actor.name
             ),
         )?;
+        let decision = if approve {
+            Intervention::Approve
+        } else {
+            Intervention::Reject
+        };
+        interventions::record(&tx, self.project_id, target.id, &self.actor, decision)?;
         tx.commit()?;
         Ok(())
     }
@@ -848,6 +864,13 @@ impl Service {
             "task.moved",
             &format!("#{} moved", target.id),
         )?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Move,
+        )?;
         tx.commit()?;
         Ok(())
     }
@@ -879,6 +902,13 @@ impl Service {
                     "Stop after completion cleared"
                 },
             )?;
+            interventions::record(
+                &tx,
+                self.project_id,
+                target.id,
+                &self.actor,
+                Intervention::StopAfter,
+            )?;
         }
         tx.commit()?;
         Ok(())
@@ -900,6 +930,13 @@ impl Service {
             "cancelled",
             &reason,
             now_ms(),
+        )?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Cancel,
         )?;
         tx.commit()?;
         Ok(())
@@ -947,6 +984,13 @@ impl Service {
             &reason,
             now_ms(),
         )?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Supersede,
+        )?;
         tx.commit()?;
         Ok(())
     }
@@ -963,6 +1007,13 @@ impl Service {
         let ready = matches!(self.actor.kind, ActorKind::Human);
         let id = self.create(&[definition], before, ready)?.remove(0);
         self.db.connection().execute("INSERT INTO task_links(project_id,task_id,related_task_id,kind) VALUES (?1,?2,?3,'derived_from')", params![self.project_id,id,target.id])?;
+        interventions::record(
+            self.db.connection(),
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Copy,
+        )?;
         Ok(id)
     }
 }

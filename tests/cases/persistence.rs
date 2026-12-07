@@ -7858,7 +7858,11 @@ fn recorded_mark_done_wins_a_racing_runner_success() -> Result {
         name: "reviewer".into(),
     })?;
     let running = target(&mut writer, id)?;
-    writer.request_control(running, "done", "Owner accepted")?;
+    writer.request_control(
+        running,
+        ktask_rs_mk3::application::lifecycle::Action::MarkDone,
+        "Owner accepted",
+    )?;
     writer.finish_run(&run, "succeeded", None, "Runner accepted", Some(&head))?;
     assert_eq!(
         writer.task(id)?.unwrap().state(),
@@ -7899,7 +7903,11 @@ fn interrupted_control_recovers_branch_prefixed_stash_once() -> Result {
     })?;
     fs::write(checkout.join("a-work.rs"), "A work\n")?;
     let running = target(&mut writer, a)?;
-    writer.request_control(running, "done", "Accepted A")?;
+    writer.request_control(
+        running,
+        ktask_rs_mk3::application::lifecycle::Action::MarkDone,
+        "Accepted A",
+    )?;
     let label = "ktask: task #1 attempt #1";
     let saved = std::process::Command::new("git")
         .arg("-C")

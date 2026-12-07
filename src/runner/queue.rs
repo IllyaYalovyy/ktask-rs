@@ -12,6 +12,7 @@ use super::{
 use crate::{
     application::{
         Definition, Kind, ROLES, Service, Task, VersionedTask,
+        interventions::Intervention,
         lifecycle::State,
         require,
         retention::{HousekeepingProgress, Preview, ScanProgress, contention_backoff},
@@ -272,6 +273,7 @@ fn run_inner(
     let mut recheck = options.dependency_recheck;
     // Only a run the owner started skips a provider-limit wait; continuations honour it.
     let mut owner_start = !options.continue_session;
+    let mut unrecorded_start = owner_start && !options.restarted;
     // Set by a failure: the next attempt is the supervisor's own repair. A replanned task's
     // is too, whenever it is current again (after any inserted prerequisites).
     let mut repairing = false;
@@ -307,6 +309,9 @@ fn run_inner(
         } else {
             false
         };
+        let start = std::mem::take(&mut unrecorded_start)
+            .then(|| Intervention::start(task.state(), rechecking))
+            .flatten();
         if let Some(stopped) = admit(service, &task, notified, rechecking)? {
             if !notified && task.state() == State::NeedsApproval {
                 draft_preparation.schedule(service, paths, workspace);
@@ -314,6 +319,10 @@ fn run_inner(
             return Ok(stopped);
         }
         if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
+            if let Some(start) = start {
+                service.record_start(task.id, start)?;
+            }
+            service.await_owner(task.id)?;
             return Ok(halt);
         }
         let (task, revised) = if rechecking {
@@ -352,6 +361,10 @@ fn run_inner(
             }
         }
         let opening = opening(service, workspace, &task, revised, repair)?;
+        // Before the attempt moves, so the owner's action ends the wait it answers.
+        if let Some(start) = start {
+            service.record_start(task.id, start)?;
+        }
         let begun = match attempt::begin(service, workspace, &task, opening, rechecking) {
             Ok(begun) => begun,
             Err(error) => return completion_stop(service)?.ok_or(error),
@@ -592,6 +605,10 @@ fn capacity_reached(storage: &Preview) -> String {
 /// runner's own provider-limit wait once the limit lifts.
 fn admit(service: &Service, task: &Task, notified: bool, recheck: bool) -> Result<Option<String>> {
     let human = task.definition().definition.kind == Kind::Human;
+    if !recheck {
+        // Human work, approvals and dependencies hold the queue for the owner.
+        service.await_owner(task.id)?;
+    }
     if notified && human {
         return Ok(Some(format!("Human task #{} needs Mark done", task.id)));
     }

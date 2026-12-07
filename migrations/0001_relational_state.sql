@@ -1037,6 +1037,36 @@ CREATE TABLE events (
     CHECK (attempt_id IS NULL OR task_id IS NOT NULL)
 ) STRICT;
 
+-- One row per action a human owner took on a task, written with the action itself.
+-- An action issued by an AI actor is never recorded here.
+CREATE TABLE owner_interventions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id INTEGER NOT NULL REFERENCES tasks(id),
+    -- The task's latest attempt when the owner acted; NULL before its first one.
+    attempt_id INTEGER,
+    action TEXT NOT NULL CHECK (action IN ('approve', 'reject', 'edit', 'move', 'run', 'resume',
+        'retry', 'restart', 'pause', 'stop', 'mark_done', 'stop_after', 'cancel', 'supersede',
+        'copy', 'breakdown', 'answer', 'reply', 'promote', 'require', 'recheck', 'decline_dependency')),
+    actor TEXT NOT NULL CHECK (length(trim(actor)) > 0),
+    occurred_at_ms INTEGER NOT NULL CHECK (occurred_at_ms >= 0),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
+) STRICT;
+CREATE INDEX ix_owner_interventions_task ON owner_interventions(task_id, attempt_id);
+
+-- Time work waited on the owner: from the moment it needed them until it was resolved.
+-- Active work and provider waits are never part of it, and an interval the supervisor
+-- resolves by itself is deleted, because that work never waited on the owner.
+CREATE TABLE owner_waits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id INTEGER NOT NULL REFERENCES tasks(id),
+    attempt_id INTEGER,
+    started_at_ms INTEGER NOT NULL CHECK (started_at_ms >= 0),
+    ended_at_ms INTEGER CHECK (ended_at_ms >= started_at_ms),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id)
+) STRICT;
+CREATE UNIQUE INDEX ux_owner_waits_open ON owner_waits(task_id) WHERE ended_at_ms IS NULL;
+CREATE INDEX ix_owner_waits_task ON owner_waits(task_id, attempt_id);
+
 -- The phase event identifies a repair even if a replan reuses its displayed round number.
 CREATE TABLE repair_rounds (
     event_id INTEGER PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
@@ -1316,6 +1346,25 @@ CREATE INDEX ix_questions_attempt ON questions(attempt_id, id);
 CREATE INDEX ix_events_project ON events(project_id, id);
 CREATE INDEX ix_events_task ON events(task_id, id);
 CREATE INDEX ix_events_attempt ON events(attempt_id, id);
+
+-- An attempt that stops on the owner starts their wait with the same write. A pause that
+-- only carries out a pending Stop or Mark done is the owner's own action, not a wait.
+CREATE TRIGGER owner_wait_attempt_stopped AFTER UPDATE OF state, wait_reason ON attempts
+WHEN old.state <> new.state OR old.wait_reason IS NOT new.wait_reason
+BEGIN
+    DELETE FROM owner_waits WHERE task_id = new.task_id AND ended_at_ms IS NULL
+        AND (new.state = 'running' OR new.wait_reason IN ('rate_limit', 'provider_unavailable'));
+    INSERT OR IGNORE INTO owner_waits(task_id, attempt_id, started_at_ms)
+        SELECT new.task_id, new.id, CAST(unixepoch('subsec') * 1000 AS INTEGER)
+        WHERE (new.state IN ('paused', 'failed') OR coalesce(new.wait_reason, '') IN ('question', 'dependency'))
+          AND NOT EXISTS (SELECT 1 FROM pending_controls WHERE attempt_id = new.id AND state = 'requested');
+END;
+-- A wait still open when the next attempt starts was never ended by anyone: drop it.
+CREATE TRIGGER owner_wait_attempt_started AFTER INSERT ON attempts
+WHEN new.state = 'running'
+BEGIN
+    DELETE FROM owner_waits WHERE task_id = new.task_id AND ended_at_ms IS NULL;
+END;
 
 -- The stage and its timestamp commit together, including during checkpoint recovery.
 -- Keep the event shape in sync with Service::begin_checkpoint in src/application/delivery.rs.

@@ -1,6 +1,7 @@
 //! Runner-facing commands. Attempts own live state; clients request control through events.
 use super::check_report::Report as CheckReport;
 use super::commands::{allowed, labelled, reason_or};
+use super::interventions::{self, Intervention};
 use super::lifecycle::Action;
 use super::progress::{Decision, Progress};
 use super::prompt::TemplateHash;
@@ -413,23 +414,25 @@ impl Service {
             if task.state() == super::lifecycle::State::Pending {
                 Ok(())
             } else {
-                self.stop_task(
+                self.stop_as(
                     VersionedTask {
                         id: task.id,
                         version: task.version,
                     },
                     &control.reason,
+                    None,
                 )
             }
         } else if matches!(task.state(), super::lifecycle::State::Done) {
             Ok(())
         } else {
-            self.mark_done(
+            self.done_as(
                 VersionedTask {
                     id: task.id,
                     version: task.version,
                 },
                 &control.reason,
+                None,
             )
         };
         self.actor = previous;
@@ -586,6 +589,19 @@ impl Service {
     /// with full limits. The caller holds the workspace lease, so no worker is alive, and has
     /// already saved the attempt's uncommitted changes.
     pub fn stop_task(&mut self, target: VersionedTask, reason: &str) -> Result<()> {
+        self.stop_as(target, reason, Some(Intervention::Stop))
+    }
+    /// The Stop that begins a Restart, which counts as that one action.
+    pub(crate) fn stop_for_restart(&mut self, target: VersionedTask, reason: &str) -> Result<()> {
+        self.stop_as(target, reason, Some(Intervention::Restart))
+    }
+    /// `action` is None when completing a control the owner's request already recorded.
+    fn stop_as(
+        &mut self,
+        target: VersionedTask,
+        reason: &str,
+        action: Option<Intervention>,
+    ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
@@ -624,6 +640,9 @@ impl Service {
             "Back to Pending; the next Run starts fresh",
         )?;
         bump(&tx, target, now)?;
+        if let Some(action) = action {
+            interventions::record(&tx, self.project_id, target.id, &self.actor, action)?;
+        }
         tx.commit()?;
         Ok(())
     }
@@ -679,6 +698,14 @@ impl Service {
     /// Mark done from any unfinished state: the owner's judgment overrides the supervisor's.
     /// An open attempt ends first; the caller holds the workspace lease, as for Stop.
     pub fn mark_done(&mut self, target: VersionedTask, reason: &str) -> Result<()> {
+        self.done_as(target, reason, Some(Intervention::MarkDone))
+    }
+    fn done_as(
+        &mut self,
+        target: VersionedTask,
+        reason: &str,
+        action: Option<Intervention>,
+    ) -> Result<()> {
         let tx = self
             .db
             .connection_mut()
@@ -729,6 +756,9 @@ impl Service {
                 "UPDATE execution_sessions SET state=CASE WHEN EXISTS(SELECT 1 FROM current_tasks WHERE project_id=?1) THEN 'stopped' ELSE 'completed' END,reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state='paused' AND stopped_after_task IS NULL",
                 params![self.project_id,reason,now],
             )?;
+        }
+        if let Some(action) = action {
+            interventions::record(&tx, self.project_id, target.id, &self.actor, action)?;
         }
         tx.commit()?;
         Ok(())
@@ -1200,11 +1230,16 @@ impl Service {
     pub fn request_control(
         &mut self,
         target: VersionedTask,
-        action: &str,
+        action: Action,
         reason: &str,
     ) -> Result<()> {
-        require(matches!(action, "stop" | "done"), "Invalid control action")?;
-        self.request_pause_for(Some(target), Some((action, reason)))
+        let stored = match action {
+            Action::Stop => ("stop", Intervention::Stop),
+            Action::Restart => ("stop", Intervention::Restart),
+            Action::MarkDone => ("done", Intervention::MarkDone),
+            _ => return Err(Error::Conflict("Invalid control action".into())),
+        };
+        self.request_pause_for(Some(target), Some((stored, reason)))
             .map(drop)
     }
     pub(crate) fn request_current_pause(&mut self) -> Result<PauseRequest> {
@@ -1214,7 +1249,7 @@ impl Service {
     fn request_pause_for(
         &mut self,
         target: Option<VersionedTask>,
-        control: Option<(&str, &str)>,
+        control: Option<((&str, Intervention), &str)>,
     ) -> Result<PauseRequest> {
         let tx = self
             .db
@@ -1241,14 +1276,18 @@ impl Service {
                 ));
             }
         };
-        let session: Option<(i64, String, bool)> = tx
+        let session: Option<(i64, String, bool, bool)> = tx
             .query_row(
-                "SELECT generation,state,coalesce(observer_enabled,0) FROM execution_sessions WHERE project_id=?1",
+                "SELECT generation,state,coalesce(observer_enabled,0),
+                     state='paused' AND reason LIKE 'Pause requested;%'
+                 FROM execution_sessions WHERE project_id=?1",
                 [self.project_id],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
             )
             .optional()?;
-        let active = session.as_ref().is_some_and(|(_, state, observes)| {
+        // Repeating a Pause that is still pending changes nothing.
+        let pending = session.as_ref().is_some_and(|session| session.3);
+        let active = session.as_ref().is_some_and(|(_, state, observes, _)| {
             *observes || matches!(state.as_str(), "running" | "waiting" | "resume_requested")
         });
         let attempt = if matches!(status.as_str(), "running" | "waiting") {
@@ -1260,7 +1299,7 @@ impl Service {
             attempt.is_some() || active,
             "Only an active current or queue handoff can pause",
         )?;
-        if let Some((action, control_reason)) = control {
+        if let Some(((action, _), control_reason)) = control {
             require(
                 lifecycle::State::of(&status, wait_reason.as_deref()) == lifecycle::State::Running
                     && attempt.is_some(),
@@ -1290,10 +1329,22 @@ impl Service {
         }
         tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
         super::session::revoke_observer(&tx, self.project_id, None)?;
+        let intervention = control.map(|((_, intervention), _)| intervention);
+        if let Some(id) = id
+            && (intervention.is_some() || !pending)
+        {
+            interventions::record(
+                &tx,
+                self.project_id,
+                id,
+                &self.actor,
+                intervention.unwrap_or(Intervention::Pause),
+            )?;
+        }
         tx.commit()?;
         Ok(PauseRequest {
             task: id,
-            generation: session.map(|(generation, _, _)| generation),
+            generation: session.map(|(generation, ..)| generation),
         })
     }
     pub fn control_cursor(&self, run: &Run) -> Result<i64> {
@@ -1416,6 +1467,13 @@ impl Service {
             now_ms(),
             "question.answered",
             "Answer saved; the task continues",
+        )?;
+        interventions::record(
+            &tx,
+            self.project_id,
+            target.id,
+            &self.actor,
+            Intervention::Answer,
         )?;
         tx.commit()?;
         Ok(())

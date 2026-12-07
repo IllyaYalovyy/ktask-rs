@@ -1,6 +1,6 @@
 use super::{Failure, Result, output};
 use crate::{
-    application::Service,
+    application::{Actor, Service},
     instance::{Instance, Paths, Shutdown},
     runner::{control, registration, workspace::Workspace},
     storage::Database,
@@ -17,6 +17,7 @@ use std::{
 struct Project<'a> {
     instance: Instance,
     paths: &'a Paths,
+    actor: &'a Actor,
     id: i64,
     name: String,
     root: PathBuf,
@@ -33,6 +34,7 @@ struct Target<'a> {
 fn projects<'a>(
     instance: Instance,
     paths: &'a Paths,
+    actor: &'a Actor,
     errors: &mut Vec<Failure>,
 ) -> Result<Vec<Project<'a>>> {
     let Some(db) = Database::open_existing(paths)? else {
@@ -50,6 +52,7 @@ fn projects<'a>(
             Ok((lease, common)) => projects.push(Project {
                 instance,
                 paths,
+                actor,
                 id,
                 name,
                 root,
@@ -65,7 +68,9 @@ fn projects<'a>(
 fn service(project: &Project<'_>) -> Result<Service> {
     let db = Database::open_existing(project.paths)?
         .ok_or_else(|| Failure::missing("Registered project database disappeared"))?;
-    Ok(Service::registered(db, project.id, project.name.clone())?)
+    let mut service = Service::registered(db, project.id, project.name.clone())?;
+    service.set_actor(project.actor.clone())?;
+    Ok(service)
 }
 
 fn request<'a>(project: &'a Project<'a>, mut service: Service, lease: File) -> Result<Target<'a>> {
@@ -167,7 +172,7 @@ fn request_targets<'a>(
     paused
 }
 
-pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
+pub(super) fn run(shutdown: bool, actor: &Actor) -> Result<output::Reply> {
     let mut errors = Vec::new();
     let mut instances = Vec::new();
     let mut terminals = Vec::new();
@@ -201,7 +206,7 @@ pub(super) fn run(shutdown: bool) -> Result<output::Reply> {
         }
     }
     for (instance, paths) in &instances {
-        match projects(*instance, paths, &mut errors) {
+        match projects(*instance, paths, actor, &mut errors) {
             Ok(projects) => candidates.extend(projects),
             Err(error) => errors.push(context(error, *instance, None)),
         }

@@ -280,7 +280,7 @@ impl StoredWorkspace {
             Ok(notice) => {
                 self.committed(screen, &notice);
                 if action == Action::Restart {
-                    self.run(screen);
+                    self.start(screen, true);
                 } else if action == Action::MarkDone {
                     self.continue_execution(screen, crate::runner::continue_after_intervention);
                 }
@@ -442,6 +442,11 @@ impl StoredWorkspace {
     }
 
     pub(crate) fn run(&mut self, screen: &mut Screen) {
+        self.start(screen, false);
+    }
+
+    /// `restarted` marks the start that completes a Restart.
+    fn start(&mut self, screen: &mut Screen, restarted: bool) {
         if self.pending_queue_launch.is_some() {
             return;
         }
@@ -481,6 +486,7 @@ impl StoredWorkspace {
                     &mut self.service,
                     &paths,
                     screen.execution_session.as_ref(),
+                    restarted,
                 )
                 .map_err(|e| e.to_string())
             });
@@ -731,10 +737,10 @@ impl StoredWorkspace {
             self.service
                 .request_control(
                     target,
-                    if matches!(action, Action::Stop | Action::Restart) {
-                        "stop"
-                    } else {
-                        "done"
+                    match action {
+                        Action::Restart => domain::lifecycle::Action::Restart,
+                        Action::Stop => domain::lifecycle::Action::Stop,
+                        _ => domain::lifecycle::Action::MarkDone,
                     },
                     &reason,
                 )
@@ -761,7 +767,7 @@ impl StoredWorkspace {
             self.saved_notice = Some(control_notice(target.id, action, saved.stash));
             if action == Action::Restart {
                 self.committed(screen, "Restart prepared · starting from current HEAD");
-                self.run(screen);
+                self.start(screen, true);
                 self.saved_notice = None;
             }
         }

@@ -117,6 +117,8 @@ pub fn task_value(task: &Task) -> Value {
         ),
     );
     object.insert("attempts".into(), json!(task.attempts));
+    object.insert("interventions".into(), json!(task.owner.interventions));
+    object.insert("owner_wait_ms".into(), json!(task.owner.owner_wait_ms));
     object.insert("resolution_reason".into(), json!(task.resolution_reason));
     object.insert("resolved_by".into(), json!(task.resolved_by));
     object.insert("lifecycle_events".into(), json!(task.lifecycle_events));

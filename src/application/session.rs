@@ -13,15 +13,15 @@ pub(super) fn request_dependency_continuation(
     project: i64,
     task: i64,
     now: i64,
-) -> Result<()> {
-    tx.execute(
+) -> Result<bool> {
+    let requested = tx.execute(
         "UPDATE execution_sessions SET state='resume_requested',
             reason='Dependency declined; waiting for supervisor handoff',updated_at_ms=?2
          WHERE project_id=?1 AND state IN ('running','waiting')
            AND (stopped_after_task IS NULL OR completion_continuation_task=?3)",
         params![project, now, task],
     )?;
-    Ok(())
+    Ok(requested > 0)
 }
 
 pub(crate) const ORPHANED: &str =
