@@ -1,7 +1,7 @@
 # Working agreement
 
-- High-level tasks are the default. A capable execution model owns investigation, design,
-  implementation and verification within the task; independent models review and remediate.
+- High-level tasks are the default. The worker owns investigation, design,
+  implementation and verification within the task; independent agents review and remediate.
   Keep planning brief. Separate specifications and breakdown are optional, never prerequisites
   merely because implementation details are unspecified. Preserve the full goal and acceptance bar.
 
@@ -9,9 +9,7 @@
   Run project checks on the clean starting commit first. A red start goes to the
   remediator with the failing evidence; it is not a hard stop and not the task's fault.
 - The normal lifecycle is implement → check → review → final judge → fix within one attempt.
-  In this project Sol (Codex) implements, Claude Opus reviews, and Claude Fable is the final
-  judge (validation) and the remediator: the models that judge the work come from a different
-  provider than the one that wrote it. Sol applies each fix in its resumed implementation session.
+  The worker applies each fix in its resumed implementation session.
   A failing check goes straight back to the worker with its failing tests and errors, for as
   long as the task has rounds. A worker reports a failure its task did not cause instead of
   editing unrelated code; the remediator then takes over at once. A red start also goes to the
@@ -111,7 +109,7 @@
   instructions. Normalise only volatile tokens,
   by a named rule; never mask a frame or a test, and never drop a screen.
 - The owner authorized persistence, CLI and real orchestration. All use shared application
-  commands. Codex execution must pass supervisor checks plus independent review/validation
+  commands. Execution must pass supervisor checks plus independent review/validation
   before success. Never present simulated outcomes as real. CLI JSON and exit codes are contracts.
 - The owner has authorized the relational SQLite schema and migration layer. This is
   application code, not disposable scaffolding. TUI mutations use `application::Service`;
