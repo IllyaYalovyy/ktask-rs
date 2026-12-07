@@ -52,6 +52,7 @@ macro_rules! stored_names {
 }
 
 pub(crate) mod artifacts;
+pub mod brief;
 pub(crate) mod check_report;
 pub(crate) mod check_timeout;
 mod commands;
@@ -432,6 +433,8 @@ pub struct Task {
     pub counted_from: i64,
     /// When the task completed, failed-skipped, was cancelled or superseded; None while open.
     pub closed_at_ms: Option<i64>,
+    /// Ops' latest brief of the discussion.
+    pub brief: Option<brief::Brief>,
     pub(crate) ops_summaries: Vec<ops::Summary>,
 }
 #[derive(Clone, Debug, Serialize)]

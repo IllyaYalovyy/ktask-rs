@@ -1,13 +1,16 @@
 //! The Discussion dialogs: every topic of a task reads as a chat thread, a reply is one
-//! text box, and a new topic is a title and a message. The owner never types or sees an ID.
+//! text box, and a new topic is a title and a message. The task's brief stays on top. The
+//! owner never types an ID; each message shows the number the brief cites it by.
 use crate::{
     application::{
         Service,
+        brief::Brief,
         discussion::{Message, Topic},
         now_ms,
     },
     clock::format_local,
     dialog::{Dialog, DialogKind, Field},
+    presentation::task_text::brief_text,
 };
 use std::{collections::HashMap, fmt::Write};
 
@@ -42,7 +45,8 @@ pub(crate) fn show(
     selected: Option<i64>,
 ) -> Result<(Dialog, bool), String> {
     let topics = service.discussion(task).map_err(plain)?;
-    let dialog = browser(task, selected, &topics);
+    let brief = service.brief(task).map_err(plain)?;
+    let dialog = browser(task, selected, &topics, brief.as_ref());
     let marked = service.mark_discussion_seen(task, &topics).map_err(plain)?;
     Ok((dialog, marked))
 }
@@ -56,7 +60,7 @@ pub(crate) fn submit_label(dialog: &Dialog) -> &'static str {
     }
 }
 
-fn browser(task: i64, selected: Option<i64>, topics: &[Topic]) -> Dialog {
+fn browser(task: i64, selected: Option<i64>, topics: &[Topic], brief: Option<&Brief>) -> Dialog {
     let named = named(topics);
     let chosen = named
         .iter()
@@ -87,6 +91,9 @@ fn browser(task: i64, selected: Option<i64>, topics: &[Topic]) -> Dialog {
         &body,
         fields,
     );
+    if let Some(brief) = brief {
+        dialog.pinned = brief_text(brief, visible);
+    }
     // The discussion opens at its newest message, as a chat does.
     dialog.scroll = usize::MAX;
     dialog
@@ -99,8 +106,9 @@ pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<Refresh,
     let topics = service.discussion(task).map_err(plain)?;
     // Whatever arrives while the discussion is open is read as it arrives.
     let counts = service.mark_discussion_seen(task, &topics).map_err(plain)?;
-    let mut next = browser(task, None, &topics);
-    if next.body == dialog.body {
+    let brief = service.brief(task).map_err(plain)?;
+    let mut next = browser(task, None, &topics, brief.as_ref());
+    if next.body == dialog.body && next.pinned == dialog.pinned {
         return Ok(Refresh {
             dialog: false,
             counts,
@@ -120,6 +128,7 @@ pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<Refresh,
     dialog.focus = dialog.focus.min(next.fields.len() - 1);
     dialog.fields = next.fields;
     dialog.body = next.body;
+    dialog.pinned = next.pinned;
     Ok(Refresh {
         dialog: true,
         counts,
@@ -263,7 +272,8 @@ fn thread(topic: &Topic) -> String {
 
 fn heading(message: &Message, now: i64) -> String {
     format!(
-        "{} · {}",
+        "#{} · {} · {}",
+        message.id,
         visible(&message.byline()),
         format_local(message.created_at_ms, now)
     )

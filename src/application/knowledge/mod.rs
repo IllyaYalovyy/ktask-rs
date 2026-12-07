@@ -887,6 +887,77 @@ fn propose_from_discussion(
     )
 }
 
+/// The owner said how the project works: ops' wording of it is active at once, with that
+/// message as its source. Guidance on the same topic is archived in the same step and named
+/// in the history, so [`Service::revert_knowledge`] can restore it. None when this wording
+/// is already active.
+pub(super) fn adopt(
+    db: &Connection,
+    project: i64,
+    actor: &Actor,
+    advice: Advice,
+    task: i64,
+    message: i64,
+) -> Result<Option<String>> {
+    advice.validate()?;
+    let now = now_ms();
+    let catalog = ensure_catalog(db, project, now)?;
+    let mut stmt = db.prepare(&format!(
+        "SELECT {ENTRY_COLUMNS} FROM knowledge_entries
+         WHERE project_id=?1 AND topic=?2 AND status<>'archived' ORDER BY created_at_ms,id"
+    ))?;
+    let replaced: Vec<Entry> = stmt
+        .query_map(params![project, advice.topic], Entry::read)?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+        .into_iter()
+        .filter(|other| advice.overlaps(&other.advice))
+        .collect();
+    if replaced
+        .iter()
+        .any(|other| other.status == Status::Active && other.advice.guidance == advice.guidance)
+    {
+        return Ok(None);
+    }
+    let source = Source::local(db, &catalog, Kind::Discussion, format!("{task}/{message}"))?;
+    let id: String = db.query_row("SELECT lower(hex(randomblob(16)))", [], |r| r.get(0))?;
+    let reason = format!("The owner's message #{message} of task #{task}");
+    let entry = Entry {
+        provenance: Provenance {
+            original_entry_id: id.clone(),
+            origin: catalog.origin.clone(),
+            project: catalog.name.clone(),
+            author_kind: actor.kind.as_str().into(),
+            author: actor.name.clone(),
+        },
+        id: id.clone(),
+        advice,
+        status: Status::Proposed,
+        created_at_ms: now,
+        reviewed_at_ms: None,
+        source_withheld: false,
+        reason: reason.clone(),
+    };
+    entry.provenance.validate()?;
+    insert(db, project, &entry, &[])?;
+    let audit = Audit {
+        db,
+        project,
+        actor,
+        now,
+    };
+    audit.confirm_source(&id, &source, &reason)?;
+    for other in replaced {
+        audit.status(&other.id, Status::Archived, &reason, Some(&id))?;
+    }
+    audit.record(&id, ADOPTED, &reason, None)?;
+    audit.status(&id, Status::Active, &reason, None)?;
+    generation_changed(db, project)?;
+    Ok(Some(id))
+}
+
+/// The history action of guidance ops took directly from the owner's words.
+const ADOPTED: &str = "adopted";
+
 fn confirm_and_admit(
     audit: &Audit<'_>,
     catalog: &Catalog,
@@ -1025,6 +1096,57 @@ impl Service {
             confirm_and_admit(&audit, &catalog, &candidate, witnesses, reason)?;
         } else if candidate.status != Status::Archived {
             audit.status(id, Status::Archived, reason, None)?;
+        }
+        generation_changed(&tx, project)?;
+        let result = detail(&tx, &catalog, required_entry(&tx, project, id)?, true, None)?;
+        tx.commit()?;
+        Ok(result)
+    }
+
+    /// Undoes an update ops made from a discussion message: the entry is archived and what
+    /// it replaced is active again.
+    pub(crate) fn revert_knowledge(&mut self, id: &str, reason: &str) -> Result<Option<Detail>> {
+        field(reason, 400, "Decision reason")?;
+        require(
+            matches!(self.actor.kind, ActorKind::Human),
+            "This decision requires the owner",
+        )?;
+        let (project, now) = (self.project_id, now_ms());
+        let tx = self
+            .db
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let catalog = catalog(&tx, project)?
+            .ok_or_else(|| Error::Conflict("Knowledge base is empty".into()))?;
+        let entry = required_entry(&tx, project, id)?;
+        let adopted: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM knowledge_history
+             WHERE project_id=?1 AND entry_id=?2 AND action=?3)",
+            params![project, id, ADOPTED],
+            |row| row.get(0),
+        )?;
+        require(
+            adopted && entry.status == Status::Active,
+            "Only an active update ops made from a discussion can be reverted; archive other entries",
+        )?;
+        let audit = Audit {
+            db: &tx,
+            project,
+            actor: &self.actor,
+            now,
+        };
+        let replaced: Vec<String> = tx
+            .prepare(
+                "SELECT entry_id FROM knowledge_history
+                 WHERE project_id=?1 AND related_id=?2 AND action='archived' ORDER BY seq",
+            )?
+            .query_map(params![project, id], |row| row.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        audit.status(id, Status::Archived, reason, None)?;
+        for other in replaced {
+            audit.status(&other, Status::Active, reason, Some(id))?;
+            // Archiving it had withdrawn its publication; that is undone too.
+            sharing::restore(&audit, &other, &entry.reason, reason)?;
         }
         generation_changed(&tx, project)?;
         let result = detail(&tx, &catalog, required_entry(&tx, project, id)?, true, None)?;

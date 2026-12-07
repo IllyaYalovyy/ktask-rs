@@ -391,6 +391,10 @@ fn run_inner(
         notified = true;
         let result = attempt::run(service, launch, begun);
         super::ops::summarize(service, paths, task.id, None, stop);
+        // What ktask itself posted as the attempt ended.
+        super::brief::refresh(service, paths, task.id, |_| {
+            Ok(!stop.load(Ordering::Relaxed))
+        });
         let between_tasks = match &result {
             Ok(Then::Continue) => service.current_id().is_ok_and(|id| id != Some(task.id)),
             Ok(Then::Repair) => false,

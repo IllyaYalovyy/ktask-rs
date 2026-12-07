@@ -3,7 +3,7 @@
 //!
 //! Every lens reads the same review scope and evidence in a session of its own. A finished
 //! review is kept with the source state it judged, so pausing and resuming never repeats
-//! a lens for an unchanged tree. The reviews are aggregated into the one outcome the
+//! a lens for an unchanged tree and brief. The reviews are aggregated into the one outcome the
 //! ordinary review would have produced; the repair budget and the remediator are the
 //! attempt's own, never the lens's.
 use super::{Context, Outcome, agent, turn::ai_lens};
@@ -80,7 +80,9 @@ pub(super) fn review(
     let mut reviews = Vec::new();
     for (index, lens) in run.lenses.iter().enumerate() {
         let ordinal = index as i64 + 1;
-        if let Some(done) = service.lens_review(run, round, tree, ordinal)? {
+        if let Some(done) = service.lens_review(run, round, tree, ordinal)?
+            && !service.brief_outdated(done.step)?
+        {
             reviews.push(done);
             continue;
         }
@@ -263,6 +265,7 @@ mod tests {
             id: 9,
             session: Some(1),
             provider_session: None,
+            brief: 0,
         }
     }
 

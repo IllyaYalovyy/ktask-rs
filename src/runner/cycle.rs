@@ -1,6 +1,6 @@
 //! Findings are normal work within one durable attempt, not failed attempts.
 use super::{
-    Context, Outcome, agent, check_timeout, checks, dependency, evidence,
+    Context, Outcome, agent, brief, check_timeout, checks, dependency, evidence,
     judge::remediate,
     ops, record_pause, resource_breach,
     turn::{ai, ai_with_notes},
@@ -89,6 +89,7 @@ fn phases(
         // Reviewers are given complete evidence, or the fact that it is truncated.
         evidence::finish(service, ctx.workspace, &ctx.scratch_root())?;
         refresh_verified_proof(service, run, ctx, progress)?;
+        redo_outdated_verdict(service, run, ctx, progress)?;
         if let Some(breach) = service.pending_breach(run)? {
             match resource_breach::resolve(service, run, ctx, progress, &breach) {
                 Ok(Some(outcome)) => return Ok(outcome),
@@ -218,7 +219,10 @@ fn phases(
             // A replanned attempt has ended; its successor opens with the remediator.
             Phase::Replanned => return Err(Error::Conflict("Unknown workflow phase".into())),
         };
-        if matches!(outcome, Outcome::CheckTimedOut | Outcome::Dependency(_)) {
+        if matches!(
+            outcome,
+            Outcome::CheckTimedOut | Outcome::Dependency(_) | Outcome::Rebriefed
+        ) {
             continue;
         }
         if progress.phase == Phase::Baseline {
@@ -293,9 +297,7 @@ fn phases(
                     // Only a remediator's verdict on never-reviewed work is still standing
                     // here; the review it then received belongs in the result.
                     if !progress.why.is_empty() {
-                        progress
-                            .why
-                            .push_str(" · independent review and validation then passed");
+                        progress.why.push_str(THEN_PASSED);
                     }
                     progress.phase = Phase::Complete;
                 }
@@ -487,6 +489,37 @@ fn refresh_verified_proof(
     progress.verified_tree.clear();
     service.note(run, &change)?;
     service.recheck_workflow(run, progress, previous, &change)
+}
+
+const THEN_PASSED: &str = " · independent review and validation then passed";
+
+/// A verdict given against an older brief does not carry the work: it is given again.
+fn redo_outdated_verdict(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    progress: &mut Progress,
+) -> Result<()> {
+    brief::catch_up(service, run, ctx);
+    let Some(phase) = service.verdict_to_redo(run.attempt, progress, !run.lenses.is_empty())?
+    else {
+        return Ok(());
+    };
+    let verdict = if phase == Phase::Review {
+        "review"
+    } else {
+        "validation"
+    };
+    let change = format!(
+        "The task brief changed after the {verdict} verdict · {verdict} runs again against the new brief"
+    );
+    progress.phase = phase;
+    progress.evidence.push_str(&format!("\n{change}"));
+    if let Some(why) = progress.why.strip_suffix(THEN_PASSED) {
+        progress.why = why.to_owned();
+    }
+    service.note(run, &change)?;
+    service.save_progress(run, progress)
 }
 
 /// What the reviewers examine: the attempt's change from its baseline to the verified tree.

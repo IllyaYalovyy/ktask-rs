@@ -211,14 +211,15 @@ pub(super) fn dependency_turn(
 }
 
 /// One turn of the remediation model in its own session `scope`. Only the remediator writes.
+/// A brief changed during the turn resumes that session until a reply read the latest one.
 fn remediation_turn(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
     (scope, label): (&str, &str),
-    (mut prompt, schema, template): Request,
+    (asked, schema, template): Request,
     access: Access,
-    independent: bool,
+    mut independent: bool,
 ) -> Result<(Step, provider::Stream, Option<Outcome>)> {
     let model = role_model(run, "remediation")
         .ok_or_else(|| Error::Conflict("Configure the remediation provider and model".into()))?;
@@ -228,12 +229,6 @@ fn remediation_turn(
         provider.writable_network(network)?;
     }
     let scope = format!("{}#{scope}", provider.auth_scope()?);
-    let step = if independent {
-        service.start_independent_step(run, "remediation", model, &scope, &template)?
-    } else {
-        service.start_ai_step(run, "remediation", model, &scope, false, &template)?
-    };
-    let mut stream = provider::Stream::new(provider);
     let notice = format!(
         "{label}: {}/{}{}",
         model.provider,
@@ -244,45 +239,68 @@ fn remediation_turn(
             ""
         }
     );
-    if let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)? {
-        return Ok((step, stream, Some(outcome)));
+    let mut rebriefed = false;
+    loop {
+        super::brief::catch_up(service, run, ctx);
+        let step = if independent {
+            service.start_independent_step(run, "remediation", model, &scope, &template)?
+        } else {
+            service.start_ai_step(run, "remediation", model, &scope, false, &template)?
+        };
+        let mut stream = provider::Stream::new(provider);
+        if let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)? {
+            return Ok((step, stream, Some(outcome)));
+        }
+        let mut prompt = asked.clone();
+        if let Some(notice) = super::knowledge::task_guidance(
+            service,
+            run,
+            crate::application::knowledge::Audience::Remediation,
+            &mut prompt,
+        )? && let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)?
+        {
+            return Ok((step, stream, Some(outcome)));
+        }
+        prompt.push_str(&service.brief_prompt(run.task, step.brief)?);
+        if rebriefed {
+            prompt.push_str(super::brief::CONTINUE);
+        }
+        let launch = provider.launch(
+            model,
+            step.provider_session.as_deref(),
+            access,
+            network,
+            &schema,
+            prompt,
+        );
+        let invocation = provider_invocation(
+            provider,
+            launch,
+            access,
+            &ctx.workspace.root,
+            ctx.paths,
+            ctx.scratch_root(),
+            ctx.workspace.worker_lock.clone(),
+        )?;
+        let outcome = provider_turn(
+            service,
+            run,
+            &step,
+            ctx,
+            &invocation,
+            &mut stream,
+            "remediation",
+        )?;
+        rebriefed = match outcome {
+            Some(Outcome::Rebriefed) => true,
+            Some(_) => false,
+            None => super::brief::overtaken(service, run, ctx, &step)?,
+        };
+        if !rebriefed {
+            return Ok((step, stream, outcome));
+        }
+        independent = false;
     }
-    if let Some(notice) = super::knowledge::task_guidance(
-        service,
-        run,
-        crate::application::knowledge::Audience::Remediation,
-        &mut prompt,
-    )? && let ControlFlow::Break(outcome) = producer_notice(service, run, ctx, &notice)?
-    {
-        return Ok((step, stream, Some(outcome)));
-    }
-    let launch = provider.launch(
-        model,
-        step.provider_session.as_deref(),
-        access,
-        network,
-        &schema,
-        prompt,
-    );
-    let invocation = provider_invocation(
-        provider,
-        launch,
-        access,
-        &ctx.workspace.root,
-        ctx.paths,
-        ctx.scratch_root(),
-        ctx.workspace.worker_lock.clone(),
-    )?;
-    let outcome = provider_turn(
-        service,
-        run,
-        &step,
-        ctx,
-        &invocation,
-        &mut stream,
-        "remediation",
-    )?;
-    Ok((step, stream, outcome))
 }
 
 /// What the remediator reads about attempt `failed`: the recorded evidence, and the notes

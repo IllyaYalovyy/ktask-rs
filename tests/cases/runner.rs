@@ -18,6 +18,8 @@ use std::{
 const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
 const STORAGE_PRESSURE_PROOF_BYTES: i64 = 2 * 1024 * 1024;
 
+#[path = "brief.rs"]
+mod brief;
 #[path = "cache_maintenance.rs"]
 mod cache_maintenance;
 #[path = "direction.rs"]

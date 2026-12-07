@@ -67,6 +67,7 @@ pub(super) fn execute(
         started: Instant::now(),
         stage_ms: timeout.filter(|_| ai),
         accepts_dependencies,
+        ai_step: ai.then_some(step.id),
     };
     let mut sink = Sink::new(stream, |service| limit.reached(service, run, ctx));
     let mut interrupted = None;
@@ -198,6 +199,8 @@ struct Limit {
     /// The stage limit of an AI turn.
     stage_ms: Option<i64>,
     accepts_dependencies: bool,
+    /// The step of an AI turn, stopped when the brief it reads is outdated.
+    ai_step: Option<i64>,
 }
 
 impl Limit {
@@ -213,6 +216,11 @@ impl Limit {
         }
         if let Some(outcome) = ctx.deadline_outcome(run) {
             return Ok(Some(outcome));
+        }
+        if let Some(step) = self.ai_step
+            && service.brief_interrupts(step)?
+        {
+            return Ok(Some(Outcome::Rebriefed));
         }
         if let Some(limit) = self
             .stage_ms

@@ -1,14 +1,15 @@
 @@ topic with owner and AI messages · 70x22 · keyboard+mouse
  project : ○ #1 Discuss the result
 ╭ Task #1 · Discussion ──────────────────────────────────────────────╮
-│── Fallback paths ──                                                │
-│owner · <date>                                                      │
+│Brief v3 not updated through #3: the ops model is unavailable       │
+│────────────────────────────────────────────────────────────────────│
+│#1 · owner · <date>                                                 │
 │Where to?                                                           │
 │                                                                    │
-│worker · <date>                                                     │
+│#2 · worker · <date>                                                │
 │Checking the project layout.                                        │
 │                                                                    │
-│remediator (codex/x) · <date>                                       │
+│#3 · remediator (codex/x) · <date>                                  │
 │The cache is writable.                                              │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
@@ -19,20 +20,19 @@
 │[Copy] [Reply] [Close] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI reply while the discussion is open · 70x22 · keyboard+mouse
  project : ○ #1 Discuss the result
 ╭ Task #1 · Discussion ──────────────────────────────────────────────╮
-│Checking the project layout.                                        │
-│                                                                    │
-│remediator (codex/x) · <date>                                       │
+│Brief v5 not updated through #5: the ops model is unavailable       │
+│────────────────────────────────────────────────────────────────────│
+│#3 · remediator (codex/x) · <date>                                  │
 │The cache is writable.                                              │
 │                                                                    │
-│owner · <date>                                                      │
+│#4 · owner · <date>                                                 │
 │Use the cache directory.                                            │
 │                                                                    │
-│ops (claude) · <date>                                               │
+│#5 · ops (claude) · <date>                                          │
 │Thanks, continuing.                                                 │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
@@ -48,16 +48,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Discuss the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-╰──────────│── Fallback paths ──                                                        │──────────╯
-╭ Activity │owner · <date>                                                              │r Details]╮
-│• Task cre│Where to?                                                                   │ified     │
-│          │                                                                            │          │
-│          │worker · <date>                                                             │          │
+│Ready     ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│○ Setup → │Brief v3 not updated through #3: the ops model is unavailable               │h         │
+╰──────────│────────────────────────────────────────────────────────────────────────────│──────────╯
+╭ Activity │── Fallback paths ──                                                        │r Details]╮
+│• Brief v1│#1 · owner · <date>                                                         │ified     │
+│  unavaila│Where to?                                                                   │          │
+│• Task cre│                                                                            │          │
+│          │#2 · worker · <date>                                                        │          │
 │          │Checking the project layout.                                                │          │
 │          │                                                                            │          │
-│          │remediator (codex/x) · <date>                                               │          │
+│          │#3 · remediator (codex/x) · <date>                                          │          │
 │          │The cache is writable.                                                      │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -68,7 +69,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
@@ -76,20 +76,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AI reply while the discussion is open · 100x28 · keyboard+mouse
  project : ○ #1 Discuss the result
  1 Current ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮0 Projects
-╭ Workflow │── Fallback paths ──                                                        │──────────╮
-│Ready     │owner · <date>                                                              │          │
-│○ Setup → │Where to?                                                                   │h         │
-╰──────────│                                                                            │──────────╯
-╭ Activity │worker · <date>                                                             │r Details]╮
-│• Task cre│Checking the project layout.                                                │ified     │
+╭ Workflow │Brief v5 not updated through #5: the ops model is unavailable               │──────────╮
+│Ready     │────────────────────────────────────────────────────────────────────────────│          │
+│○ Setup → │#1 · owner · <date>                                                         │h         │
+╰──────────│Where to?                                                                   │──────────╯
+╭ Activity │                                                                            │r Details]╮
+│• Brief v4│#2 · worker · <date>                                                        │ified     │
+│  unavaila│Checking the project layout.                                                │          │
+│• Brief v1│                                                                            │          │
+│  unavaila│#3 · remediator (codex/x) · <date>                                          │          │
+│• Task cre│The cache is writable.                                                      │          │
 │          │                                                                            │          │
-│          │remediator (codex/x) · <date>                                               │          │
-│          │The cache is writable.                                                      │          │
-│          │                                                                            │          │
-│          │owner · <date>                                                              │          │
+│          │#4 · owner · <date>                                                         │          │
 │          │Use the cache directory.                                                    │          │
 │          │                                                                            │          │
-│          │ops (claude) · <date>                                                       │          │
+│          │#5 · ops (claude) · <date>                                                  │          │
 │          │Thanks, continuing.                                                         │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -97,10 +98,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │< Fallback paths >   click / Space to change                                │          │
 │          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
 │          │                                                                            │          │
-│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-╰──────────│                                                                            │──────────╯
-[r Run] [D ╰────────────────────────────────────────────────────────────────────────────╯ [F8 More]
-
+╰──────────│[Copy] [Reply] [Close] [Up] [Down]                                          │──────────╯
+[r Run] [D │                                                                            │ [F8 More]
+           ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ topic with owner and AI messages · 140x45 · keyboard+mouse
  project : ○ #1 Discuss the result
@@ -110,21 +110,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v3 not updated through #3: the ops model is unavailable               │                              │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Fallback paths ──                                                        │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Where to?                                                                   │                              │
 │                              │                                                                            │                              │
-│                              │worker · <date>                                                             │                              │
+│                              │#2 · worker · <date>                                                        │                              │
 │                              │Checking the project layout.                                                │                              │
 │                              │                                                                            │                              │
-│                              │remediator (codex/x) · <date>                                               │                              │
+│                              │#3 · remediator (codex/x) · <date>                                          │                              │
 │                              │The cache is writable.                                                      │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -135,7 +136,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -156,24 +156,25 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│• Brief v4 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│  brief and the messages stand│Brief v5 not updated through #5: the ops model is unavailable               │                              │
+│• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Fallback paths ──                                                        │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Where to?                                                                   │                              │
 │                              │                                                                            │                              │
-│                              │worker · <date>                                                             │                              │
+│                              │#2 · worker · <date>                                                        │                              │
 │                              │Checking the project layout.                                                │                              │
 │                              │                                                                            │                              │
-│                              │remediator (codex/x) · <date>                                               │                              │
+│                              │#3 · remediator (codex/x) · <date>                                          │                              │
 │                              │The cache is writable.                                                      │                              │
 │                              │                                                                            │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#4 · owner · <date>                                                         │                              │
 │                              │Use the cache directory.                                                    │                              │
 │                              │                                                                            │                              │
-│                              │ops (claude) · <date>                                                       │                              │
+│                              │#5 · ops (claude) · <date>                                                  │                              │
 │                              │Thanks, continuing.                                                         │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -184,7 +185,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

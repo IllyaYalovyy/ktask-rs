@@ -75,6 +75,11 @@ impl StoredWorkspace {
                 // Read before publication so a concurrent queue edit always triggers refresh.
                 let data_version = self.service.data_version()?;
                 let reviewed = response.finish(&mut self.service)?;
+                for receipt in &reviewed.discussion {
+                    if let Err(error) = self.brief_in_background(screen, receipt.task_id) {
+                        screen.message(error);
+                    }
+                }
                 let body = queue_review_text::review(&reviewed);
                 if !reviewed.prepared_drafts.is_empty()
                     && let Err(error) = self.reload(screen)

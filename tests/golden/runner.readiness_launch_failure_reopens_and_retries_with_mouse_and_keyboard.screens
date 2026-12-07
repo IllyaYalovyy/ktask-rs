@@ -113,7 +113,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Readiness recovery
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 2 blocker(s)                                                  │[g Path]─[o Results]╮
-│Needs dependency · 0│                                                                            │                    │
+│Needs dependency · <t>│                                                                            │                    │
 │✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
 │Why: Remediator fail│remediator to look again                                                    │gain                │
 ╰────────────────────│BLOCK · registered_tool Project execution setup · baseline: Remediator      │────────────────────╯
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Readiness recovery
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │[g Path]─[o Results]╮
-│Needs dependency · 0│                                                                            │                    │
+│Needs dependency · <t>│                                                                            │                    │
 │✓ Setup <t> → – Base│Remediator failed: codex executable not found on PATH · Recheck asks the    │t → – Push          │
 │Why: Remediator fail│remediator to look again                                                    │gain                │
 ╰────────────────────│BLOCK · registered_tool Project execution setup · baseline: Remediator      │────────────────────╯

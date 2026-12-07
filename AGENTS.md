@@ -67,11 +67,12 @@
   stops for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
   pause/resume. Preserve historical failed records.
 - The ops role makes ktask's routine judgement calls, too fuzzy to script and needing no strong
-  model. It is a model role like the others and does exactly three things. It summarizes every
+  model. It is a model role like the others and does exactly four things. It summarizes every
   failure, fault and item that needs the owner in one sentence, with the stored text one key or
   one CLI flag away. It reads a routine case before the remediator or a dependency turn and
   settles it on stated evidence, or passes it on unchanged with its reading. It carries out a
   plain owner request to stop, resume, retry or recheck through the lifecycle state machine.
+  It keeps each task's brief of its discussion (below).
   One rule says what is routine: the hand-over offers a settlement the supervisor applies by
   itself (a probed prerequisite is met, the one bounded limit raise, one repeat of a step that
   failed outside the work). Ops never edits project files, runs project commands, decides a
@@ -126,6 +127,14 @@
   role (owner, planner, worker, reviewer, judge, remediator, ops, ktask), and an AI is never the
   owner. The worker reads the stored discussion on every turn. Add no delivery state, planner
   requests or message actions.
+- After each new message ops rewrites the task's brief: short lines of what the owner wants and
+  what is open, citing message numbers. Planner, worker, reviewers, final judge and remediator
+  read the latest brief on every turn, and each step records the version it read. A brief that
+  changes during a turn resumes that agent's session with it, and a verdict given against an older
+  brief is given again before acceptance. A failed brief keeps the previous one with a note and
+  the raw messages, and never stops work. What the owner says about how the whole project works,
+  ops writes to the knowledge base at once, without a proposal: AI-attributed, naming the source
+  message, and revertible.
 - The owner authorized persistence, CLI and real orchestration. All use shared application
   commands. Execution must pass supervisor checks plus independent review/validation
   before success. Never present simulated outcomes as real. CLI JSON and exit codes are contracts.

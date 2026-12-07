@@ -1,0 +1,207 @@
+@@ discussion with a brief · 70x22 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+│Brief v1 · ops (AI claude/haiku)                                    │
+│- Keep the header row (#1)                                          │
+│────────────────────────────────────────────────────────────────────│
+│── Wishes ──                                                        │
+│#1 · owner · <date>                                                 │
+│Keep the header row                                                 │
+│Action                                                              │
+│< Reply >   click / Space to change                                 │
+│Topic                                                               │
+│< Wishes >   click / Space to change                                │
+│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
+│close                                                               │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ discussion with a brief left behind · 70x22 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+│Brief v2 · ops (AI claude/haiku)                                    │
+│Not updated through #2: the ops call failed                         │
+│- Keep the header row (#1)                                          │
+│────────────────────────────────────────────────────────────────────│
+│── Wishes ──                                                        │
+│#1 · owner · <date>                                                 │
+│Keep the header row                                                 │
+│                                                                    │
+│#2 · owner · <date>                                                 │
+│Also sort the rows                                                  │
+│Action                                                              │
+│< Reply >   click / Space to change                                 │
+│Topic                                                               │
+│< Wishes >   click / Space to change                                │
+│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
+│close                                                               │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ task details with a brief · 70x22 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 v1 · Pending · ai                                                │
+│Follow what the owner says                                          │
+│Brief v2 · ops (AI claude/haiku)                                    │
+│Not updated through #2: the ops call failed                         │
+│- Keep the header row (#1)                                          │
+│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or      │
+│clear stop after completion                                         │
+│Current Revision 1 · Follow what the owner says                     │
+│Approval: ready · human: owner · Category: code (built-in, checks   │
+│apply)                                                              │
+│Goal: Create result.txt containing verified                         │
+│Acceptance: 1: result.txt contains verified                         │
+│Find output                                                         │
+│▏                                                                   │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ discussion with a brief · 140x45 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││Goal: Create result.txt containing verified                         │
+│• Task created                                                      ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v1 · ops (AI claude/haiku)                                            │                              │
+│                              │- Keep the header row (#1)                                                  │                              │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
+│                              │── Wishes ──                                                                │                              │
+│                              │#1 · owner · <date>                                                         │                              │
+│                              │Keep the header row                                                         │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Wishes >   click / Space to change                                        │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ discussion with a brief left behind · 140x45 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Brief v2 not updated: the ops call failed. The previous brief and ││Goal: Create result.txt containing verified                         │
+│  the messages stand · AI claude/haiku                              ││Proof: result.txt contains verified                                 │
+│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││                                                                    │
+│• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v2 · ops (AI claude/haiku)                                            │                              │
+│                              │Not updated through #2: the ops call failed                                 │                              │
+│                              │- Keep the header row (#1)                                                  │                              │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
+│                              │── Wishes ──                                                                │                              │
+│                              │#1 · owner · <date>                                                         │                              │
+│                              │Keep the header row                                                         │                              │
+│                              │                                                                            │                              │
+│                              │#2 · owner · <date>                                                         │                              │
+│                              │Also sort the rows                                                          │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Wishes >   click / Space to change                                        │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ task details with a brief · 140x45 · keyboard+mouse
+ project : ○ #1 Follow what the owner says
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
+│› #1   Pending  Follow what the owner says                                     codex/execution 2││Follow what the owner says              │
+│                                                                                                ││#1 · Ready · AI                         │
+│                                                                                                ││                                        │
+│                                                                                                ││Discussion: 2 total · 0 new             │
+│                                                                                                ││                                        │
+│                                                                                                ││Goal: Create result.txt containing      │
+│                              ╭ Task details / attempts ───────────────────────────────────────────────────╮                              │
+│                              │#1 v1 · Pending · ai                                                        │                              │
+│                              │Follow what the owner says                                                  │ult.txt contains verified     │
+│                              │Brief v2 · ops (AI claude/haiku)                                            │                              │
+│                              │Not updated through #2: the ops call failed                                 │0 · none yet                  │
+│                              │- Keep the header row (#1)                                                  │                              │
+│                              │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │ codex/execution / none       │
+│                              │after completion                                                            │                              │
+│                              │Current Revision 1 · Follow what the owner says                             │                              │
+│                              │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                              │
+│                              │Goal: Create result.txt containing verified                                 │                              │
+│                              │Acceptance: 1: result.txt contains verified                                 │                              │
+│                              │execution: codex/execution / none                                           │                              │
+│                              │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                              │
+│                              │Task usage: none yet                                                        │                              │
+│                              │No attempt evidence recorded.                                               │                              │
+│                              │Find output                                                                 │                              │
+│                              │▏                                                                           │                              │
+│                              │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                              │
+│                              │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                              │
+│                              │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                              │
+│                              │[Refresh] [Up] [Down] [Close] [Copy]                                        │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

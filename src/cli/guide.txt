@@ -40,8 +40,9 @@ CONCEPTS
              planning (project default only) serves breakdown, queue and knowledge review.
              ops (project default only; claude/haiku until set) writes the one-sentence
              summary of each failure and owner-needed item (show --raw gives the full
-             text), reads routine cases before a stronger model does, and carries out
-             ktask ops "stop it" and the like (stop, resume, retry, recheck). Models are written
+             text), reads routine cases before a stronger model does, carries out
+             ktask ops "stop it" and the like (stop, resume, retry, recheck), and briefs
+             task discussions. Models are written
              PROVIDER/MODEL: codex/gpt-6-sol, claude/sonnet, opencode/VENDOR/MODEL. A bare
              "claude" means claude/sonnet. Providers: codex, claude or opencode.
 
@@ -106,7 +107,10 @@ TASK DISCUSSION
   A discussion is topics with plain messages. Each message shows its author's role: owner,
   planner, worker, reviewer, judge, remediator, ops or ktask. A person is the owner; an
   AI actor (--actor-kind ai --actor NAME) takes the role its name says, otherwise ops.
-  The worker reads the task's discussion at the start of each of its turns.
+  After each message ops rewrites the task's brief (what the owner wants and what is open,
+  citing message numbers); discussion ID and show ID print it. Every agent reads the latest
+  brief on every turn, a running one is resumed with a changed brief, and the worker also
+  reads the whole discussion.
   Use --json for topic and message IDs, role, author and revision.
 
 MOVING A PROJECT TO ANOTHER COMPUTER
@@ -234,6 +238,7 @@ Project and instance knowledge
   ktask knowledge save ID --scope instance --reason REASON --apply TOKEN
   ktask knowledge approve ID --reason REASON
   ktask knowledge archive ID --reason REASON
+  ktask knowledge revert ID --reason REASON     # undo what ops wrote from a discussion
   ktask knowledge export FILE ID [ID ...]
   ktask --project DEST --project-name NAME knowledge import FILE
   ktask --project DEST --project-name NAME knowledge import FILE --apply
@@ -249,6 +254,9 @@ approve the surviving claim. Reuse the topic key for claims about the same
 decision. Use exact version and environment labels for different applicable
 guidance. The observer runs bounded reviews when due and
 resumes the persisted schedule when the instance starts again.
+
+Ops writes project-wide guidance the owner states in a discussion straight into the
+knowledge base, naming the message. Revert it to restore what it replaced.
 
 From a discussion, propose a card using
 --source-kind discussion --source TASK/MESSAGE. Use knowledge save to preview

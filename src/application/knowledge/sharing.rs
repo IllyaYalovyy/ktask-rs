@@ -625,6 +625,24 @@ pub(super) fn withdraw(audit: &Audit<'_>, id: &str, reason: &str) -> Result<()> 
     )
 }
 
+/// Reinstates a publication that `withdrawn_for` ended, when that change is undone.
+pub(super) fn restore(
+    audit: &Audit<'_>,
+    id: &str,
+    withdrawn_for: &str,
+    reason: &str,
+) -> Result<()> {
+    if audit.db.execute(
+        "UPDATE knowledge_publications SET status='active',reason=?3
+         WHERE project_id=?1 AND entry_id=?2 AND status='withdrawn' AND reason=?4",
+        params![audit.project, id, reason, withdrawn_for],
+    )? != 0
+    {
+        audit.record(id, "sharing_restored", reason, None)?;
+    }
+    Ok(())
+}
+
 pub(super) fn narrow(audit: &Audit<'_>, id: &str, reason: &str) -> Result<()> {
     set_restriction(
         audit,

@@ -63,10 +63,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Ready                                                                                             │
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task cre╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified     │
-│          │── Storage ──                                                               │          │
-│          │owner · <date>                                                              │          │
+╭ Activity ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮r Details]╮
+│• Brief v1│Brief v1 not updated through #1: the ops model is unavailable               │ified     │
+│  unavaila│────────────────────────────────────────────────────────────────────────────│          │
+│• Task cre│── Storage ──                                                               │          │
+│          │#1 · owner · <date>                                                         │          │
 │          │Use an atomic rename                                                        │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -80,7 +81,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
@@ -90,14 +90,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
-╭ Activity │── Storage ──                                                               │r Details]╮
-│• Task cre│owner · <date>                                                              │ified     │
-│          │Use an atomic rename                                                        │          │
-│          │                                                                            │          │
-│          │── Encoding ──                                                              │          │
-│          │owner · <date>                                                              │          │
+│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
+╰──────────│Brief v2 not updated through #2: the ops model is unavailable               │──────────╯
+╭ Activity │────────────────────────────────────────────────────────────────────────────│r Details]╮
+│• Brief v2│── Storage ──                                                               │ified     │
+│  unavaila│#1 · owner · <date>                                                         │          │
+│• Brief v1│Use an atomic rename                                                        │          │
+│  unavaila│                                                                            │          │
+│• Task cre│── Encoding ──                                                              │          │
+│          │#2 · owner · <date>                                                         │          │
 │          │Use UTF-8                                                                   │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -108,7 +109,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
@@ -122,11 +122,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task created                                  ││Goal: Create result.txt containing verified     │
-│          ╭ Storage ───────────────────────────────────────────────────────────────────╮          │
-│          │owner · <date>                                                              │          │
-│          │Use an atomic rename                                                        │          │
-│          │                                                                            │          │
+│• Brief v2 not updated: the ops model is        ││Goal: Create result.txt containing verified     │
+│  unavaila╭ Storage ───────────────────────────────────────────────────────────────────╮          │
+│• Brief v1│#1 · owner · <date>                                                         │          │
+│  unavaila│Use an atomic rename                                                        │          │
+│• Task cre│                                                                            │          │
 │          │                                                                            │          │
 │          │Message                                                                     │          │
 │          │▏                                                                           │          │
@@ -147,17 +147,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Discuss the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-╰──────────│── Encoding ──                                                              │──────────╯
-╭ Activity │owner · <date>                                                              │r Details]╮
-│• Task cre│Use UTF-8                                                                   │ified     │
-│          │                                                                            │          │
-│          │── Storage ──                                                               │          │
-│          │owner · <date>                                                              │          │
-│          │Use an atomic rename                                                        │          │
-│          │                                                                            │          │
-│          │owner · <date>                                                              │          │
+│Ready     ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│○ Setup → │Brief v3 not updated through #3: the ops model is unavailable               │h         │
+╰──────────│────────────────────────────────────────────────────────────────────────────│──────────╯
+╭ Activity │── Encoding ──                                                              │r Details]╮
+│• Brief v3│#2 · owner · <date>                                                         │ified     │
+│  unavaila│Use UTF-8                                                                   │          │
+│• Brief v2│                                                                            │          │
+│  unavaila│── Storage ──                                                               │          │
+│• Brief v1│#1 · owner · <date>                                                         │          │
+│  unavaila│Use an atomic rename                                                        │          │
+│• Task cre│                                                                            │          │
+│          │#3 · owner · <date>                                                         │          │
 │          │Sync the file first                                                         │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -167,8 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -176,17 +176,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Discuss the result
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-╰──────────│── Encoding ──                                                              │──────────╯
-╭ Activity │owner · <date>                                                              │r Details]╮
-│• Task cre│Use UTF-8                                                                   │ified     │
-│          │                                                                            │          │
-│          │── Storage ──                                                               │          │
-│          │owner · <date>                                                              │          │
-│          │Use an atomic rename                                                        │          │
-│          │                                                                            │          │
-│          │owner · <date>                                                              │          │
+│Ready     ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│○ Setup → │Brief v3 not updated through #3: the ops model is unavailable               │h         │
+╰──────────│────────────────────────────────────────────────────────────────────────────│──────────╯
+╭ Activity │── Encoding ──                                                              │r Details]╮
+│• Brief v3│#2 · owner · <date>                                                         │ified     │
+│  unavaila│Use UTF-8                                                                   │          │
+│• Brief v2│                                                                            │          │
+│  unavaila│── Storage ──                                                               │          │
+│• Brief v1│#1 · owner · <date>                                                         │          │
+│  unavaila│Use an atomic rename                                                        │          │
+│• Task cre│                                                                            │          │
+│          │#3 · owner · <date>                                                         │          │
 │          │Sync the file first                                                         │          │
 │          │Action                                                                      │          │
 │          │< Reply >   click / Space to change                                         │          │
@@ -196,8 +197,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │                                                                            │          │
 │          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
 │          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -301,18 +301,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v1 not updated through #1: the ops model is unavailable               │                              │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Storage ──                                                               │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -323,7 +324,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -347,20 +347,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││                                                                    │
+│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v2 not updated through #2: the ops model is unavailable               │                              │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Storage ──                                                               │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │                                                                            │                              │
 │                              │── Encoding ──                                                              │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#2 · owner · <date>                                                         │                              │
 │                              │Use UTF-8                                                                   │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -371,7 +372,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -393,17 +393,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││                                                                    │
+│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Storage ───────────────────────────────────────────────────────────────────╮                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │                                                                            │                              │
 │                              │                                                                            │                              │
@@ -439,21 +439,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││                                                                    │
+│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
+│• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Encoding ──                                                              │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#2 · owner · <date>                                                         │                              │
 │                              │Use UTF-8                                                                   │                              │
 │                              │                                                                            │                              │
 │                              │── Storage ──                                                               │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │                                                                            │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#3 · owner · <date>                                                         │                              │
 │                              │Sync the file first                                                         │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -464,7 +465,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -485,21 +485,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
+│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││                                                                    │
+│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
+│• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Encoding ──                                                              │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#2 · owner · <date>                                                         │                              │
 │                              │Use UTF-8                                                                   │                              │
 │                              │                                                                            │                              │
 │                              │── Storage ──                                                               │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#1 · owner · <date>                                                         │                              │
 │                              │Use an atomic rename                                                        │                              │
 │                              │                                                                            │                              │
-│                              │owner · <date>                                                              │                              │
+│                              │#3 · owner · <date>                                                         │                              │
 │                              │Sync the file first                                                         │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -510,7 +511,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

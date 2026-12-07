@@ -55,6 +55,7 @@ pub(crate) struct StoredWorkspace {
     pending_queue_launch: Option<ExecutionSession>,
     pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
     ops_job: Option<Job<(), (crate::runner::ops::Request, crate::runner::ops::Understood)>>,
+    brief_jobs: Vec<Job<(), ()>>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
@@ -113,6 +114,7 @@ impl StoredWorkspace {
             pending_queue_launch: None,
             pr_check: None,
             ops_job: None,
+            brief_jobs: Vec::new(),
             saved_notice: None,
             launch_issue: None,
             review_required: false,
@@ -325,6 +327,28 @@ impl StoredWorkspace {
         }
     }
 
+    /// Ops briefs a new message while the screen stays usable; the open discussion shows
+    /// the new brief when it arrives. What closing the terminal cuts short, the runner or
+    /// the next message completes.
+    fn brief_in_background(&mut self, screen: &Screen, task: i64) -> Result<(), String> {
+        let paths = screen.instance.paths().map_err(|e| e.to_string())?;
+        let project = self.service.project_id;
+        let name = self.service.project_name.clone();
+        self.brief_jobs.retain(|job| !job.is_finished());
+        self.brief_jobs.push(Job::spawn((), move |stop| {
+            let Ok(Some(db)) = crate::storage::Database::open_existing(&paths) else {
+                return;
+            };
+            let mut service = Service::for_inspection(db, project, name);
+            // The screen has no place for a storage failure; the brief stays behind and the
+            // next caller tries again.
+            let _ = crate::runner::brief::update(&mut service, &paths, task, |_| {
+                Ok(!stop.load(Ordering::Relaxed))
+            });
+        }));
+        Ok(())
+    }
+
     fn propose_breakdown(&mut self, screen: &Screen) -> Result<Dialog, String> {
         let id = screen.selected_task().ok_or("No selected task")?.id;
         let task = self
@@ -342,13 +366,20 @@ impl StoredWorkspace {
         let paths = screen.instance.paths().map_err(|e| e.to_string())?;
         let cwd = self.service.project_root().map_err(|e| e.to_string())?;
         let target = self.target(id)?;
+        let version = self
+            .service
+            .brief_version(id as i64)
+            .map_err(|e| e.to_string())?;
+        let brief = self
+            .service
+            .brief_prompt(id as i64, version)
+            .map_err(|e| e.to_string())?;
         self.proposal_job = Some(Job::spawn(target, move |stop| {
             crate::runner::agent::propose_breakdown(
                 stop,
                 &model,
-                &definition.title,
-                &definition.goal,
-                &definition.criteria,
+                &definition,
+                (version, &brief),
                 &paths,
                 &cwd,
             )
@@ -1459,9 +1490,15 @@ impl Backend for StoredWorkspace {
             dialog.kind,
             DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }
         ) {
-            let editing = matches!(dialog.kind, DialogKind::DiscussionEdit { .. });
+            let posting = match dialog.kind {
+                DialogKind::DiscussionEdit { task, .. } => Some(task),
+                _ => None,
+            };
             let marked = crate::discussion_ui::apply(&mut self.service, dialog)?;
-            if editing || marked {
+            if let Some(task) = posting {
+                self.brief_in_background(screen, task)?;
+            }
+            if posting.is_some() || marked {
                 self.reload(screen)?;
             }
             return Ok(false);
@@ -1602,8 +1639,9 @@ impl Backend for StoredWorkspace {
             let refreshed = crate::discussion_ui::refresh(&self.service, dialog);
             return match refreshed {
                 Ok(refresh) => {
-                    // Messages read while the topic is open stop counting as new behind it.
-                    if refresh.counts
+                    // What arrived while the discussion is open is current behind it too:
+                    // read messages stop counting as new, and Task Details has the brief.
+                    if (refresh.counts || refresh.dialog)
                         && let Err(error) = self.reload(screen)
                         && let Some(dialog) = &mut screen.dialog
                     {

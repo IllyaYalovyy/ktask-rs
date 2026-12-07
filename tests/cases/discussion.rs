@@ -339,9 +339,12 @@ fn a_resumed_worker_reads_what_was_said_while_its_turn_was_interrupted() -> Resu
     ] {
         assert!(resumed.contains(text), "missing {text}: {resumed}");
     }
+    // Reviewers and the final judge read the brief, which carries what ops could not brief.
     for role in ["review", "validation"] {
         let prompt = fs::read_to_string(file(&f, &format!("discussion-prompt-{role}")))?;
-        assert!(!prompt.contains("Said while it was running"), "{prompt}");
+        for text in ["Task brief v2", "Said while it was running"] {
+            assert!(prompt.contains(text), "missing {text}: {prompt}");
+        }
     }
     f.shutdown()?;
     Ok(())
@@ -365,7 +368,7 @@ fn shows_internals(screen: &str) -> bool {
     .any(|text| screen.contains(text))
 }
 
-fn open(terminal: &mut Terminal, mouse: bool) -> Result {
+pub(super) fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.still("task controls", |s| {
         s.contains("#1 ") && (s.contains("[d Discussion]") || s.contains("[F8 More]"))
     })?;
@@ -373,13 +376,13 @@ fn open(terminal: &mut Terminal, mouse: bool) -> Result {
     terminal.screen("discussion", |s| s.contains("Task #1 · Discussion"))?;
     Ok(())
 }
-fn close(terminal: &mut Terminal, mouse: bool) -> Result {
+pub(super) fn close(terminal: &mut Terminal, mouse: bool) -> Result {
     press(terminal, mouse, "Close", "\x1b")?;
     terminal.screen("discussion closed", |s| !s.contains("[Close]"))?;
     Ok(())
 }
 
-fn submit(terminal: &mut Terminal, mouse: bool, label: &str) -> Result {
+pub(super) fn submit(terminal: &mut Terminal, mouse: bool, label: &str) -> Result {
     if mouse {
         terminal.click(label)
     } else {
@@ -388,7 +391,7 @@ fn submit(terminal: &mut Terminal, mouse: bool, label: &str) -> Result {
 }
 
 /// Posts the message in the single text box: Enter, or the Save button.
-fn post(terminal: &mut Terminal, mouse: bool) -> Result {
+pub(super) fn post(terminal: &mut Terminal, mouse: bool) -> Result {
     if mouse {
         terminal.click("Save")
     } else {
@@ -408,7 +411,7 @@ fn choose_new_topic(terminal: &mut Terminal, mouse: bool) -> Result {
 }
 
 /// Types the title and message of a new topic and saves it.
-fn fill_topic(terminal: &mut Terminal, mouse: bool, title: &str, body: &str) -> Result {
+pub(super) fn fill_topic(terminal: &mut Terminal, mouse: bool, title: &str, body: &str) -> Result {
     terminal.send(title)?;
     if mouse {
         terminal.click("Body")?;

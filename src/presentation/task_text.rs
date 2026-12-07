@@ -2,7 +2,7 @@
 //! page through each attempt's evidence in their own sections.
 use super::{model_setting, role_setting};
 use crate::application::{
-    Definition, ROLES, Revision, Task, categories::Category, lenses::Lens, limits,
+    Definition, ROLES, Revision, Task, brief::Brief, categories::Category, lenses::Lens, limits,
     usage_report::RoleUsage, usage_report::UsageTotals,
 };
 use std::fmt::Write;
@@ -246,12 +246,43 @@ pub fn role_usage(role: &RoleUsage) -> String {
     )
 }
 
+/// "Brief v2 · ops (AI claude/haiku)", why it is behind when it is, then its text. A brief
+/// ops never wrote is one line saying why.
+pub(crate) fn brief_text(brief: &Brief, escape: fn(&str) -> String) -> String {
+    let behind = brief.note.as_ref().map(|note| {
+        format!(
+            "not updated through #{}: {}",
+            brief.through_message,
+            escape(note)
+        )
+    });
+    let Some(body) = &brief.text else {
+        return format!("Brief v{} {}\n", brief.version, behind.unwrap_or_default());
+    };
+    let mut text = format!(
+        "Brief v{} · ops (AI {})\n",
+        brief.version,
+        escape(&brief.author)
+    );
+    if let Some(behind) = behind {
+        let _ = writeln!(text, "N{}", &behind[1..]);
+    }
+    for line in body.lines() {
+        let _ = writeln!(text, "{}", escape(line));
+    }
+    text
+}
+
 pub fn task(task: &Task, detail: Detail, escape: fn(&str) -> String) -> String {
     let selected = task.definition();
     let state = task.state();
     let total = usage(task);
+    let brief = task
+        .brief
+        .as_ref()
+        .map_or_else(String::new, |brief| brief_text(brief, escape));
     let mut text = format!(
-        "#{} v{} · {} · {}\n{}\nActions: {}\nCurrent {}\nTask usage: {}{}\n",
+        "#{} v{} · {} · {}\n{}\n{brief}Actions: {}\nCurrent {}\nTask usage: {}{}\n",
         task.id,
         task.version,
         state.label(),
@@ -598,6 +629,7 @@ mod tests {
             attempts_used: 1,
             counted_from: 0,
             closed_at_ms: None,
+            brief: None,
         }
     }
 

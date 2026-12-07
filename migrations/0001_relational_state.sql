@@ -338,6 +338,7 @@ CREATE TABLE draft_preparations (
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
     merge_task_id INTEGER REFERENCES tasks(id),
     planner TEXT NOT NULL CHECK (length(trim(planner)) > 0),
+    brief_version INTEGER CHECK (brief_version > 0),
     PRIMARY KEY (task_id, revision),
     FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision) ON DELETE CASCADE,
     CHECK ((decision = 'merge') = (merge_task_id IS NOT NULL)),
@@ -374,6 +375,26 @@ CREATE INDEX ix_discussion_ai_messages ON discussion_messages(task_id, id) WHERE
 CREATE TABLE discussion_reads (
     task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
     seen_message_id INTEGER NOT NULL CHECK (seen_message_id > 0)
+) STRICT;
+
+-- Ops' brief of a discussion: one version for each batch of new messages. A version whose
+-- call failed keeps the text before it and says why in `note`. `material` marks a version
+-- every agent has to see: the text changed or the owner spoke.
+CREATE TABLE task_briefs (
+    task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    version INTEGER NOT NULL CHECK (version > 0),
+    -- The newest message this version accounts for, and the newest one its text covers.
+    through_message INTEGER NOT NULL CHECK (through_message > 0),
+    text_message INTEGER NOT NULL CHECK (text_message BETWEEN 0 AND through_message),
+    text TEXT CHECK (length(trim(text)) > 0),
+    note TEXT CHECK (length(trim(note)) > 0),
+    material INTEGER NOT NULL CHECK (material IN (0, 1)),
+    -- The ops model asked, an AI.
+    author TEXT NOT NULL CHECK (length(trim(author)) > 0),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    PRIMARY KEY (task_id, version),
+    UNIQUE (task_id, through_message),
+    CHECK (note IS NOT NULL OR (text IS NOT NULL AND text_message = through_message))
 ) STRICT;
 
 -- Project-owned guidance. The generated catalog key travels with local source
@@ -774,6 +795,8 @@ CREATE TABLE attempt_steps (
     -- NULL on steps recorded before ktask stored them.
     ktask_version TEXT CHECK (length(trim(ktask_version)) > 0),
     prompt_hash TEXT CHECK (prompt_hash IS NULL OR (role <> 'check' AND length(prompt_hash) = 64)),
+    -- The brief version in an AI turn's prompt; 0 when the discussion had none.
+    brief_version INTEGER CHECK (brief_version IS NULL OR (role <> 'check' AND brief_version >= 0)),
     CHECK ((repeat_check_after_step IS NULL) = (repeat_check_run IS NULL)),
     UNIQUE (attempt_id, ordinal),
     UNIQUE (id, project_id, task_id, revision),

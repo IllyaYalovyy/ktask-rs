@@ -77,15 +77,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Existing attempt resumed       ││Goal: Create result.txt containi…│
-│• Supervisor yielded this        ││Proof: result.txt contains verif…│
+│• Brief v3 not updated: the ops  ││Proof: result.txt contains verif…│
+│  model is unavailable. The…     ││                                 │
+│• Supervisor yielded this        ││                                 │
 │  attempt for resume             ││                                 │
 │• missing-runtime-tool. Missing  ││                                 │
 │  from PATH. The fixture check…  ││                                 │
 │• executable                     ││                                 │
 │  missing-runtime-tool:…         ││                                 │
 │• Existing attempt resumed       ││                                 │
-│• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Dependency recheck started
@@ -210,7 +210,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Existing attempt resumed                      ││Goal: Create result.txt containing verified     │
-│• Supervisor yielded this attempt for resume    ││Proof: result.txt contains verified             │
+│• Brief v3 not updated: the ops model is        ││Proof: result.txt contains verified             │
+│  unavailable. The previous brief and the…      ││                                                │
+│• Supervisor yielded this attempt for resume    ││                                                │
 │• missing-runtime-tool. Missing from PATH. The  ││                                                │
 │  fixture check needs it. Run ./setup-runtime.… ││                                                │
 │• executable missing-runtime-tool:              ││                                                │
@@ -223,8 +225,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  missing-runtime-tool. Missing from PATH. The… ││                                                │
 │• executable missing-runtime-tool ≥1.2.3 · The  ││                                                │
 │  fixture requires the tool API in version…     ││                                                │
-│• Entered Implement                             ││                                                │
-│• Current task attempt recorded                 ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
 Dependency recheck started

@@ -116,15 +116,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ owner opened Discussion · 70x22 · keyboard+mouse
  project : ○ #1 Check the complete discussion count on a task with a …
 ╭ Task #1 · Discussion ──────────────────────────────────────────────╮
-│── Worker's topic ──                                                │
-│worker · <date>                                                     │
+│Brief v3 not updated through #3: the ops model is unavailable       │
+│────────────────────────────────────────────────────────────────────│
 │An AI topic opener                                                  │
 │                                                                    │
 │── Owner's topic ──                                                 │
-│owner · <date>                                                      │
+│#1 · owner · <date>                                                 │
 │An owner message                                                    │
 │                                                                    │
-│planner · <date>                                                    │
+│#3 · planner · <date>                                               │
 │An AI reply                                                         │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
@@ -401,17 +401,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││#1 · Ready · AI                         │
 │                                                                                                ││                                        │
 │                                                                                                ││Discussion: 3 total · 0 new             │
-│                                                                                                ││                                        │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮te result.txt containing      │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │Brief v3 not updated through #3: the ops model is unavailable               │te result.txt containing      │
+│                              │────────────────────────────────────────────────────────────────────────────│                              │
 │                              │── Worker's topic ──                                                        │                              │
-│                              │worker · <date>                                                             │                              │
-│                              │An AI topic opener                                                          │ult.txt contains verified     │
+│                              │#2 · worker · <date>                                                        │ult.txt contains verified     │
+│                              │An AI topic opener                                                          │                              │
+│                              │                                                                            │0 · none yet                  │
+│                              │── Owner's topic ──                                                         │                              │
+│                              │#1 · owner · <date>                                                         │ codex/execution / none       │
+│                              │An owner message                                                            │                              │
 │                              │                                                                            │                              │
-│                              │── Owner's topic ──                                                         │0 · none yet                  │
-│                              │owner · <date>                                                              │                              │
-│                              │An owner message                                                            │ codex/execution / none       │
-│                              │                                                                            │                              │
-│                              │planner · <date>                                                            │                              │
+│                              │#3 · planner · <date>                                                       │                              │
 │                              │An AI reply                                                                 │                              │
 │                              │Action                                                                      │                              │
 │                              │< Reply >   click / Space to change                                         │                              │
@@ -422,7 +423,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │

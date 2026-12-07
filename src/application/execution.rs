@@ -313,6 +313,8 @@ pub struct Step {
     pub id: i64,
     pub session: Option<i64>,
     pub provider_session: Option<String>,
+    /// The version of the task's brief an AI turn reads; 0 for none.
+    pub brief: i64,
 }
 
 pub(crate) enum AssessmentNote<'a> {
@@ -1533,11 +1535,16 @@ impl Service {
             tx.execute("INSERT INTO ai_sessions(project_id,task_id,role,provider,provider_scope,state,created_at_ms,last_used_at_ms) VALUES (?1,?2,?3,?4,?5,'open',?6,?6)", params![self.project_id,run.task,role,model.provider,scope,now_ms()])?;
             (tx.last_insert_rowid(), None)
         };
+        let brief: i64 = tx.query_row(
+            "SELECT coalesce(max(version),0) FROM task_briefs WHERE task_id=?1",
+            [run.task],
+            |row| row.get(0),
+        )?;
         tx.execute(
             "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
                 session_id,provider,model,effort,invocation,started_at_ms,ktask_version,prompt_hash,
-                workflow_phase,workflow_event_id)
-             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11,?12,?13,
+                brief_version,workflow_phase,workflow_event_id)
+             SELECT ?1,?2,?3,?4,coalesce(max(ordinal),0)+1,?5,'running',?6,?7,?8,?9,?10,?11,?12,?13,?14,
                 CASE WHEN ?5='execution' AND EXISTS(
                     SELECT 1 FROM attempts WHERE id=?1 AND supervisor_repair_prompt IS NOT NULL
                 ) THEN 'fix' ELSE (SELECT phase FROM attempt_progress WHERE attempt_id=?1) END,
@@ -1563,7 +1570,8 @@ impl Service {
                 },
                 now_ms(),
                 KTASK_VERSION,
-                template.as_str()
+                template.as_str(),
+                brief
             ],
         )?;
         let id = tx.last_insert_rowid();
@@ -1573,6 +1581,7 @@ impl Service {
             id,
             session: Some(session),
             provider_session,
+            brief,
         })
     }
     pub fn record_session(&self, step: &Step, session: &str) -> Result<()> {
@@ -1668,6 +1677,7 @@ impl Service {
             id: self.db.connection().last_insert_rowid(),
             session: None,
             provider_session: None,
+            brief: 0,
         })
     }
     pub(crate) fn reuse_check(

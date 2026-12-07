@@ -717,7 +717,7 @@ pub(super) fn command(
         Command::Discussion {
             target,
             action: Some(action),
-        } => super::discussion::command(service, target, action),
+        } => super::discussion::command(service, paths, target, action),
         Command::Discussion { action: None, .. } => unreachable!("discussion read dispatch"),
         Command::Delivery {
             mode,

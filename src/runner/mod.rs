@@ -3,10 +3,11 @@
 //! the remediator; `checks` runs project checks; `worker_io` streams a worker into the
 //! attempt; `backoff` bounds automatic retries and waits; `session` continues a detached
 //! supervisor; `log` keeps its runner log; `ops` is the small model's summaries, first look
-//! at routine cases and plain owner requests.
+//! at routine cases and plain owner requests; `brief` its summary of a task's discussion.
 pub(crate) mod agent;
 mod attempt;
 mod backoff;
+pub(crate) mod brief;
 pub(crate) mod callback;
 mod check_output;
 mod check_timeout;
@@ -118,6 +119,9 @@ enum Outcome {
     WorkerQuestion(String),
     Question(String),
     Dependency(String),
+    /// The task's brief changed under a review or validation turn: the workflow picks the
+    /// turn to give again.
+    Rebriefed,
     /// Provider rate or usage limit, with its own reset time when it names one.
     RateLimit(Option<i64>),
     /// The remediator changed the plan (task revised or work inserted);

@@ -36,7 +36,8 @@ const BY_ATTEMPT: [&str; 18] = [
     "artifact_reservations",
 ];
 /// Rows that belong to a task and carry no project of their own.
-const BY_TASK: [&str; 10] = [
+const BY_TASK: [&str; 11] = [
+    "task_briefs",
     "owner_interventions",
     "owner_waits",
     "criterion_results",

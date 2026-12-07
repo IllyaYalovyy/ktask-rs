@@ -149,6 +149,11 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         .map(|index| field_height(&dialog.fields[index], editor_height))
         .sum();
     let lines = wrapped(&body_text, width);
+    let pinned = if dialog.pinned.is_empty() {
+        Vec::new()
+    } else {
+        wrapped(dialog.pinned.trim_end(), width)
+    };
     // Errors wrap in full: their end often names the file or value to fix.
     let history_inspect =
         app.view == View::History && matches!(dialog.kind, DialogKind::Inspect { .. });
@@ -180,7 +185,8 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     } else {
         2
     };
-    let height = (lines.len() + all_field_rows + 2 + hint_rows + action_rows)
+    let pinned_rows = pinned.len() + usize::from(!pinned.is_empty());
+    let height = (pinned_rows + lines.len() + all_field_rows + 2 + hint_rows + action_rows)
         .max(12)
         .min(usize::from(area.height - 2)) as u16;
     let popup = Rect::new(
@@ -225,6 +231,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         Constraint::Length(action_rows),
     ])
     .areas(inner);
+    let body = draw_pinned(frame, app, body, pinned);
     position_dialog(
         &mut dialog,
         &body_text,
@@ -285,6 +292,28 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     };
     buttons(frame, app, actions, &controls, true);
     app.dialog = Some(dialog);
+}
+
+/// Draws `lines` above a rule at the top of `area` and returns what is left for the
+/// scrolling body, which keeps at least three rows.
+fn draw_pinned(frame: &mut Frame, app: &mut App, area: Rect, mut lines: Vec<String>) -> Rect {
+    if lines.is_empty() {
+        return area;
+    }
+    let room = usize::from(area.height.saturating_sub(4)).max(1);
+    if lines.len() > room {
+        lines.truncate(room - 1);
+        lines.push("… the full brief is in Task Details".into());
+    }
+    lines.push("─".repeat(usize::from(area.width)));
+    let [top, rest] =
+        Layout::vertical([Constraint::Length(lines.len() as u16), Constraint::Min(0)]).areas(area);
+    frame.render_widget(
+        Paragraph::new(lines.into_iter().map(Line::raw).collect::<Vec<_>>()),
+        top,
+    );
+    app.selection.zone(top);
+    rest
 }
 
 fn controls(

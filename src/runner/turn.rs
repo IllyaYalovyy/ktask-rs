@@ -3,7 +3,7 @@
 use super::{
     Context, Outcome, agent,
     backoff::{self, Notice},
-    callback,
+    brief, callback,
     lens::LensTurn,
     process::Invocation,
     provider::{self, Access, Provider},
@@ -98,6 +98,7 @@ pub(super) fn ai_with_notes(
             lens: None,
             supervisor_repair: None,
             preparation_nudge: None,
+            rebriefed: false,
         },
     )
 }
@@ -120,6 +121,7 @@ pub(super) fn supervisor_repair(
             lens: None,
             supervisor_repair: Some(prompt),
             preparation_nudge: None,
+            rebriefed: false,
         },
     )
 }
@@ -144,6 +146,7 @@ pub(super) fn ai_lens(
             lens: Some(lens),
             supervisor_repair: None,
             preparation_nudge: None,
+            rebriefed: false,
         },
     )
 }
@@ -185,7 +188,11 @@ fn ai_turn(
     ask: Ask<'_>,
 ) -> Result<Outcome> {
     let Ask {
-        role, nudge, lens, ..
+        role,
+        nudge,
+        lens,
+        rebriefed,
+        ..
     } = ask;
     let configured = agent::model_role(role);
     let model = role_model(run, configured).expect("preflight models");
@@ -195,9 +202,10 @@ fn ai_turn(
         provider: Provider::of(model)?,
     };
     let scope = turn.provider.auth_scope()?;
-    // A lens review starts its own session; its nudge continues that same session.
+    // A lens review starts its own session; its nudge and a changed brief continue it.
     let template = agent::template(run, role, nudge.is_some(), lens.map(|l| l.lens));
-    let step = match lens.filter(|_| nudge.is_none()) {
+    brief::catch_up(service, run, ctx);
+    let step = match lens.filter(|_| nudge.is_none() && !rebriefed) {
         Some(_) => service.start_independent_step(run, configured, model, &scope, &template)?,
         None => {
             service.start_ai_step(run, configured, model, &scope, nudge.is_some(), &template)?
@@ -249,6 +257,8 @@ struct Ask<'a> {
     lens: Option<&'a LensTurn<'a>>,
     supervisor_repair: Option<&'a str>,
     preparation_nudge: Option<&'a str>,
+    /// The brief changed during the turn before this one, which it continues.
+    rebriefed: bool,
 }
 
 /// The provider process and the recorded verdict of a turn whose step has started.
@@ -341,11 +351,15 @@ fn answered_turn(
     {
         return Ok(outcome);
     }
+    prompt.push_str(&service.brief_prompt(run.task, step.brief)?);
+    if ask.rebriefed {
+        prompt.push_str(brief::CONTINUE);
+    }
     if configured == "execution" {
-        prompt.push_str(&service.discussion_brief(run.task)?);
+        prompt.push_str(&service.discussion_transcript(run.task)?);
     }
     let invocation = turn.invocation(service, run, ctx, step, prompt)?;
-    if let Some(outcome) = provider_turn(
+    let stopped = provider_turn(
         service,
         run,
         step,
@@ -353,13 +367,34 @@ fn answered_turn(
         &invocation,
         &mut stream,
         configured,
-    )? {
-        return Ok(outcome);
-    }
+    )?;
+    let rebriefed = match stopped {
+        Some(Outcome::Rebriefed) => true,
+        Some(outcome) => return Ok(outcome),
+        None => false,
+    };
     let preparation_tree = match preparation_origin {
         Some(origin) => super::delivery::preparation_repair_result(service, run, ctx, &origin)?,
         None => None,
     };
+    if rebriefed || brief::overtaken(service, run, ctx, step)? {
+        // A worker or lens goes on in its session at once; a reviewer or the final judge is
+        // asked again by the workflow, which first settles what the new brief reopens.
+        if matches!(role, "review" | "validation") && lens.is_none() {
+            return Ok(Outcome::Rebriefed);
+        }
+        return ai_turn(
+            service,
+            run,
+            ctx,
+            Ask {
+                nudge: None,
+                preparation_nudge: preparation_tree.as_deref(),
+                rebriefed: true,
+                ..*ask
+            },
+        );
+    }
     let assessment = match agent::assessment(&stream, run.definition.criteria.len()) {
         Ok(a) => a,
         Err(e) => {
@@ -689,8 +724,10 @@ pub(super) fn provider_turn(
         Finish::Exited(code) => exit_failure(run, stream, role, code),
         Finish::Stopped(outcome) => outcome,
     };
-    if let Outcome::Failed(_, message) = &outcome {
-        service.finish_step(step, false, message)?;
+    match &outcome {
+        Outcome::Failed(_, message) => service.finish_step(step, false, message)?,
+        Outcome::Rebriefed => service.interrupt_step(step, brief::REBRIEFED)?,
+        _ => {}
     }
     Ok(Some(outcome))
 }

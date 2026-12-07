@@ -475,6 +475,17 @@ fn workflow_active_time_normalises_when_a_modal_covers_the_attempt_label() {
             "│Running · 2s╭ Task details ╮\n",
             "│Running · <t>╭ Task details ╮\n",
         ),
+        // A dialog covers the end of the time.
+        (
+            "│Running · 5s│#1 v2 · Running · ai│\n",
+            "│Running · 18│#1 v2 · Running · ai│\n",
+            "│Running · <t>│#1 v2 · Running · ai│\n",
+        ),
+        (
+            "│Needs dependency · 0│Outcome│\n",
+            "│Needs dependency · 1│Outcome│\n",
+            "│Needs dependency · <t>│Outcome│\n",
+        ),
         (
             "│Failed · 9s │Outcome: failure│\n",
             "│Failed · 14s│Outcome: failure│\n",

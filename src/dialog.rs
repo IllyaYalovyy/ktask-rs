@@ -460,6 +460,8 @@ pub struct Dialog {
     pub kind: DialogKind,
     pub title: String,
     pub body: String,
+    /// Stays above the scrolling body.
+    pub pinned: String,
     /// Whether the receipt shown in the History Overview includes a PR URL.
     pub(crate) has_recorded_pr: bool,
     pub fields: Vec<Field>,
@@ -481,6 +483,7 @@ impl Dialog {
             kind,
             title: title.into(),
             body: body.into(),
+            pinned: String::new(),
             has_recorded_pr: false,
             fields,
             focus: 0,

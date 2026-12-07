@@ -182,6 +182,7 @@ pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result
             )?;
             lookup_reply(json!(service.get_knowledge(&id, true)?))
         }
+        Revert { id, reason } => lookup_reply(json!(service.revert_knowledge(id, reason)?)),
         Approve { id, reason } | Archive { id, reason } => lookup_reply(json!(
             service.decide_knowledge(id, matches!(action, Approve { .. }), reason)?
         )),

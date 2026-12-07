@@ -905,6 +905,14 @@ pub enum KnowledgeAction {
         #[arg(long)]
         reason: String,
     },
+    /// Undo an update ops made from a discussion message, restoring what it replaced.
+    Revert {
+        /// Stable ID of the entry ops added, as Activity names it.
+        id: String,
+        /// Why the project should not follow it.
+        #[arg(long)]
+        reason: String,
+    },
     /// Withdraw a claim while retaining its sources and history.
     Archive {
         /// Stable ID of the entry to archive.

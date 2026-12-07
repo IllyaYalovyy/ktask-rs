@@ -524,6 +524,9 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
                     && !session.close_requested()?)
             })?;
         let review = response.finish(&mut service)?;
+        for receipt in &review.discussion {
+            crate::runner::brief::refresh(&mut service, &paths, receipt.task_id, |_| Ok(true));
+        }
         session.close()?;
         return emit(
             output::Reply {
@@ -694,13 +697,14 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             .clone()
             .ok_or_else(|| storage::Error::Conflict("Configure a planning model first".into()))?;
         service.validate_model("planning", &model)?;
+        crate::runner::brief::refresh(&mut service, &paths, task.id, |_| Ok(true));
+        let version = service.brief_version(task.id)?;
         let definition = &task.definition().definition;
         let proposal = crate::runner::agent::propose_breakdown(
             crate::runner::process::stopped()?.as_ref(),
             &model,
-            &definition.title,
-            &definition.goal,
-            &definition.criteria,
+            definition,
+            (version, &service.brief_prompt(task.id, version)?),
             &paths,
             &root,
         )?;
@@ -848,8 +852,9 @@ fn execute_project_command(
     } = command
     {
         let topics = service.discussion(target.id)?;
+        let brief = service.brief(target.id)?;
         (
-            discussion::transcript(target.id, &topics),
+            discussion::transcript(target.id, brief.as_ref(), &topics),
             Some((target.id, topics)),
         )
     } else {

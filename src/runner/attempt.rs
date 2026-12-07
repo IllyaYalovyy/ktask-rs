@@ -391,10 +391,30 @@ pub(super) fn drive(
             Checkpointed::Reverify => continue,
             Checkpointed::Blocked(outcome) => return Ok(outcome),
         };
+        if outdated_before_delivery(service, run, ctx)? {
+            delivery::reset_verification(
+                service,
+                run,
+                &head,
+                "The task brief changed after the verdict · checks, review and validation run again",
+            )?;
+            continue;
+        }
         if let Some(outcome) = deliver(service, run, ctx, &summary, &head, &mut delivery_retries)? {
             return Ok(outcome);
         }
     }
+}
+
+/// Whether a message arrived, while the work was committed, that a verdict has not read.
+fn outdated_before_delivery(service: &mut Service, run: &Run, ctx: &Context<'_>) -> Result<bool> {
+    super::brief::catch_up(service, run, ctx);
+    let Some(progress) = service.progress(run)? else {
+        return Ok(false);
+    };
+    Ok(service
+        .verdict_to_redo(run.attempt, &progress, !run.lenses.is_empty())?
+        .is_some())
 }
 
 fn resolve_dependencies(
@@ -662,6 +682,7 @@ fn settle(
         | Outcome::VerificationFailed { .. }
         | Outcome::NotCaused(_)
         | Outcome::CheckTimedOut
+        | Outcome::Rebriefed
         | Outcome::Diagnosis(_) => unreachable!(),
     }
 }

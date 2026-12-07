@@ -140,10 +140,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ○ #1 Export CSV
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Task #3 · Discussion ──────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable       │
+│────────────────────────────────────────────────────────────────────│
 │── Queue review: Which report behavior should change? ──            │
-│planner (queue codex/queue-planner) · <date>                        │
+│#1 · planner (queue codex/queue-planner) · <date>                   │
 │Which report behavior should change?                                │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
@@ -154,7 +155,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Reply] [Close] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 
@@ -353,21 +353,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Queue · 3 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
 │  #1   Pending  Export CSV                                       codex/execution  ││Improve reports                   │
 │  #2   Pending  Define report schema                             codex/execution  ││#3 · Queued · AI                  │
-│› #3   Pending  Improve reports                                  codex/execution 1││                                  │
-│  #4   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮total · 0 new       │
-│                    │── Queue review: Which report behavior should change? ──                    │                    │
-│                    │planner (queue codex/queue-planner) · <date>                                │reports             │
-│                    │Which report behavior should change?                                        │                    │
-│                    │Action                                                                      │ are better         │
-│                    │< Reply >   click / Space to change                                         │                    │
-│                    │Topic                                                                       │none yet            │
-│                    │< Queue review: Which report behavior should change? >   click / Space to ch│                    │
-│                    │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │ex/execution / none │
+│› #3   Pending  Impr╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮                    │
+│  #4   Pending  Expo│Brief v1 not updated through #1: the ops model is unavailable               │total · 0 new       │
+│                    │────────────────────────────────────────────────────────────────────────────│                    │
+│                    │── Queue review: Which report behavior should change? ──                    │reports             │
+│                    │#1 · planner (queue codex/queue-planner) · <date>                           │                    │
+│                    │Which report behavior should change?                                        │ are better         │
+│                    │Action                                                                      │                    │
+│                    │< Reply >   click / Space to change                                         │none yet            │
+│                    │Topic                                                                       │                    │
+│                    │< Queue review: Which report behavior should change? >   click / Space to ch│ex/execution / none │
+│                    │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Reply] [Close] [Up] [Down]                                          │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │

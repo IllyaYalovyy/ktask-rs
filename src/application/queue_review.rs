@@ -1,6 +1,6 @@
 //! Queue review publishes advice and prepares drafts only while the reviewed queue still matches.
 use super::{
-    dependency,
+    brief, dependency,
     lifecycle::{Action, State},
     queries::{TASK_ORDER, revision_at},
     *,
@@ -43,6 +43,14 @@ struct QueueTask {
     definition: Plan,
     pending_draft: Option<Plan>,
     prerequisites: Vec<dependency::Dependency>,
+    brief: Option<TaskBrief>,
+}
+
+/// What the owner said in the task's discussion, as the planner reads it.
+#[derive(Serialize)]
+struct TaskBrief {
+    version: i64,
+    text: String,
 }
 
 #[derive(PartialEq, Serialize)]
@@ -216,6 +224,8 @@ pub(crate) struct ReviewedTask {
     pub version: i64,
     pub revision: i64,
     pub pending_revision: Option<i64>,
+    /// The version of the task's brief the planner read; 0 for none.
+    pub brief_version: i64,
 }
 
 #[derive(Serialize)]
@@ -292,7 +302,17 @@ impl Snapshot {
                         .preparation
                         .is_none()
                 });
+            let briefed = brief::material_version(db, id)?;
+            let brief = (briefed > 0)
+                .then(|| {
+                    Ok::<_, Error>(TaskBrief {
+                        version: briefed,
+                        text: brief::prompt_block(db, id, briefed)?,
+                    })
+                })
+                .transpose()?;
             tasks.push(QueueTask {
+                brief,
                 id,
                 version,
                 order_key,
@@ -418,6 +438,7 @@ impl Snapshot {
                     version: task.version,
                     revision: task.definition.revision,
                     pending_revision: task.pending_draft.as_ref().map(|draft| draft.revision),
+                    brief_version: task.brief.as_ref().map_or(0, |brief| brief.version),
                 })
                 .collect(),
             model,
@@ -565,6 +586,11 @@ impl Snapshot {
             .iter()
             .map(|task| (task.id, task.version))
             .collect();
+        let briefs: BTreeMap<_, _> = self
+            .tasks
+            .iter()
+            .filter_map(|task| Some((task.id, task.brief.as_ref()?.version)))
+            .collect();
         for draft in &proposal.draft_decisions {
             let task = draft.task_id;
             let (revision, decision, merge_task_id) = match &draft.action {
@@ -610,9 +636,9 @@ impl Snapshot {
             };
             let reason = draft.reason.trim();
             tx.execute(
-                "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner)
-                 VALUES (?1,?2,?3,?4,?5,?6)",
-                params![task, revision, decision.as_str(), reason, merge_task_id, actor.name],
+                "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner,brief_version)
+                 VALUES (?1,?2,?3,?4,?5,?6,?7)",
+                params![task, revision, decision.as_str(), reason, merge_task_id, actor.name, briefs.get(&task)],
             )?;
             bump(
                 tx,

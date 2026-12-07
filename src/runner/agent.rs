@@ -375,16 +375,18 @@ pub fn breakdown_schema() -> Value {
 pub fn propose_breakdown(
     cancelled: &std::sync::atomic::AtomicBool,
     model: &ModelConfig,
-    title: &str,
-    goal: &str,
-    criteria: &[String],
+    definition: &crate::application::Definition,
+    (brief_version, brief): (i64, &str),
     paths: &crate::instance::Paths,
     cwd: &std::path::Path,
 ) -> Result<BreakdownProposal> {
     let prompt = format!(
-        "You are a read-only task planner. Do not edit files or run commands. Break this task into one or more ordinary, independently verifiable subtasks in execution order. Preserve the full goal and acceptance checks across them. Return tasks and a short reason. List any local tool prerequisites for each task in requirements. {} Use null for version and version_reason when naming the tool alone. Use minimum by default and choose exact or maximum only when the quoted evidence supports that bound.\nTask: {title}\nGoal: {goal}\nAcceptance checks:\n{}",
+        "You are a read-only task planner. Do not edit files or run commands. Break this task into one or more ordinary, independently verifiable subtasks in execution order. Preserve the full goal and acceptance checks across them. Return tasks and a short reason. List any local tool prerequisites for each task in requirements. {} Use null for version and version_reason when naming the tool alone. Use minimum by default and choose exact or maximum only when the quoted evidence supports that bound.\nTask: {}\nGoal: {}\nAcceptance checks:\n{}{brief}",
         crate::application::prompt::VERSION_REQUIREMENT,
-        criteria
+        definition.title,
+        definition.goal,
+        definition
+            .criteria
             .iter()
             .enumerate()
             .map(|(i, c)| format!("{}. {c}", i + 1))
@@ -403,7 +405,12 @@ pub fn propose_breakdown(
         paths,
         cwd,
     )?;
-    parse_breakdown(&response)
+    let mut proposal = parse_breakdown(&response)?;
+    if brief_version > 0 {
+        // The reason is stored with the applied breakdown, and so is what the planner read.
+        proposal.reason = format!("{} (task brief v{brief_version})", proposal.reason.trim());
+    }
+    Ok(proposal)
 }
 
 fn parse_breakdown(response: &str) -> Result<BreakdownProposal> {

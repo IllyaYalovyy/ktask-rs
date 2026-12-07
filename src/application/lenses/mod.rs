@@ -484,6 +484,13 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        // A review given against an older brief is replaced by the one that follows it.
+        for table in ["lens_review_findings", "lens_reviews"] {
+            tx.execute(
+                &format!("DELETE FROM {table} WHERE attempt_id=?1 AND repair_round=?2 AND source_tree=?3 AND ordinal=?4"),
+                params![run.attempt, review.round, tree, review.ordinal],
+            )?;
+        }
         tx.execute(
             "INSERT INTO lens_reviews(attempt_id, repair_round, source_tree, ordinal, lens, step_id, critical, summary) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
             params![run.attempt, review.round, tree, review.ordinal, review.lens, review.step, review.critical, review.summary],

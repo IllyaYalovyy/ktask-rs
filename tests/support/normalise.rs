@@ -17,6 +17,7 @@
 //!   long that it wrapped onto its own line, which a dialog may hide, is put back where a
 //!   short one fits. What a dialog leaves of a Workflow rail time reads as the same columns
 //!   of ` 0s`, and a rail time whose stage name a dialog covers reads as `<t>` like any other.
+//!   The Workflow summary's time reads as `<t>` also where a dialog covers its end.
 //! - **measured storage**: on a `storage_max_bytes` pause, the bytes it measured as needed
 //!   and the budget proposed from them read as zeros. The live byte and file counts in
 //!   a capacity stop vary as SQLite and the observer run. The launch wait banner and raise
@@ -333,6 +334,8 @@ fn rail_stage_end() -> String {
 
 const DURATION: &str =
     r"(?:\d+d \d+h|\d+h \d\dm(?: \d\ds)?|\d+m \d\ds|\d+(?:\.\d+)?(?:ms|s|m|h|d))";
+/// What a dialog over the end of a duration leaves of it.
+const CUT_DURATION_START: &str = r"\d+(?:[dhm] ?\d*)?";
 const MONTH: &str = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
 
 /// Rules that replace a token, in order: later ones may rely on earlier replacements.
@@ -348,10 +351,10 @@ static TOKENS: LazyLock<Vec<Rule>> = LazyLock::new(|| {
         rule(&format!(r"(?P<v>\b{MONTH}) *(?:│|$)"), "<mon>"),
         rule(r"(?P<v>\b1[6-9]\d{11}\b)", "<epoch>"),
         // Active time in the Current Workflow summary changes with the supervisor's heartbeat.
-        // A modal can cover part or all of the following attempt label.
+        // A modal can cover part or all of the following attempt label, or the end of the time.
         rule(
             &format!(
-                r"^│(?:Running|Starting|Runner stopped|Paused|Needs input|Needs dependency|Waiting for provider(?: reset)?|Answer saved|Failed|Capacity limit) · (?P<v>{DURATION})(?: · attempt |(?: · [a-z]{{0,7}}| )?[│╭╮╰╯])"
+                r"^│(?:Running|Starting|Runner stopped|Paused|Needs input|Needs dependency|Waiting for provider(?: reset)?|Answer saved|Failed|Capacity limit) · (?P<v>{DURATION}|{CUT_DURATION_START})(?: · attempt |(?: · [a-z]{{0,7}}| )?[│╭╮╰╯])"
             ),
             "<t>",
         ),
@@ -428,7 +431,7 @@ static SCRATCH: LazyLock<Regex> = LazyLock::new(|| {
 /// A runtime duration its pane cuts off: the digits left of it read as zeros.
 static CUT_DURATION: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(&format!(
-        r"{RUNTIME} +(?P<v>\d+(?:[dhm] ?\d*)?)(?P<end>[│╭╮╰╯])"
+        r"{RUNTIME} +(?P<v>{CUT_DURATION_START})(?P<end>[│╭╮╰╯])"
     ))
     .expect("cut durations")
 });

@@ -311,6 +311,7 @@ erDiagram
     tasks ||--o| discussion_reads : "task_id"
     discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
     task_revisions ||--o{ discussion_messages : "task_id, revision"
+    tasks ||--o{ task_briefs : "task_id"
 ```
 
 ### Project knowledge
@@ -636,6 +637,7 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `repair_summary` | TEXT | yes | The reviewer's explanation of the blockers in a review step with state changes_requested. |
 | `ktask_version` | TEXT | yes | The ktask release that recorded the step: the one that ran it, or that reused an earlier check result. NULL on steps older than the column. |
 | `prompt_hash` | TEXT | yes | SHA-256 of an AI turn's prompt template: the supervisor's rules for the role and the category or lens template before task content, evidence, paths and limits are filled in. Notes that depend on the run's state are not part of it. NULL for checks and for steps older than the column. |
+| `brief_version` | INTEGER | yes | Version of the task brief in an AI turn's prompt; 0 when there was none. NULL for checks and for steps older than the column. |
 
 - PK `(id)`.
 - FK `(project_check_id, project_id)` → `project_checks(id, project_id)`.
@@ -824,6 +826,7 @@ The owner decides whether to approve or reject the draft.
 | `reason` | TEXT | no | Nonblank explanation of the decision. |
 | `merge_task_id` | INTEGER | yes | Required for a merge and must identify a different task. |
 | `planner` | TEXT | no | Nonblank AI planner attribution. |
+| `brief_version` | INTEGER | yes | Version of the task brief the planner read; NULL when there was none. |
 
 - PK `(task_id, revision)`.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)` ON DELETE CASCADE.
@@ -1530,6 +1533,29 @@ Why a paused attempt waits on a limit or the storage budget; resuming the attemp
 
 - PK `(attempt_id)`.
 - FK `(attempt_id)` → `attempts(id)`.
+
+### task_briefs
+
+Ops' brief of a task's discussion, one version for each batch of new messages. A failed call is a
+version too: it keeps the previous text and says why in `note`. Agents read the latest version;
+`attempt_steps.brief_version` records which one each AI turn read, and a verdict is stale when a
+newer `material` version exists.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Briefed task. |
+| `version` | INTEGER | no | Version, from 1. |
+| `through_message` | INTEGER | no | Newest message this version accounts for. |
+| `text_message` | INTEGER | no | Newest message the text covers; 0 without text. |
+| `text` | TEXT | yes | The brief, citing message numbers. |
+| `note` | TEXT | yes | Why this version has no new text. |
+| `material` | INTEGER | no | Whether the owner spoke or the text changed. |
+| `author` | TEXT | no | Ops model asked, an AI. |
+| `created_at_ms` | INTEGER | no | Time written. |
+
+- PK `(task_id, version)`.
+- Unique `(task_id, through_message)`.
+- FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
 
 ### tool_generations
 
